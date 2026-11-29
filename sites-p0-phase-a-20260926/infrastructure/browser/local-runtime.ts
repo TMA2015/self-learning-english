@@ -131,3 +131,10 @@ export async function localCourseRuntime(){
   }
   return {courses,scope,load,select};
 }
+
+/** Read-only owned snapshot for prospective formative Writing review; no curriculum import. */
+export async function readLocalAcademicReviewSource(){
+ const {academic}=repositories();
+ const [attempts,packages]=await Promise.all([academic.attempts(LOCAL_OWNER_ID),academic.packages()]);
+ return {attempts,packages};
+}

@@ -9,6 +9,8 @@ import {createTutorService} from '../../ai/service';
 import {CEFR_WRITING_CRITERIA} from '../../domain/writing-studio-reference';
 import {reviewWeek2SavedPlan,type Week2AIAdvice} from '../../application/writing-week2-ai-feedback';
 import type {AITutor} from '../../ai/contracts';
+import {reviewSourceFreeSavedWriting} from '../../ai/writing-formative-saved.mjs';
+import {readLocalAcademicReviewSource} from './local-runtime';
 import {
   FirebaseAILogicProvider,
   type FirebaseAILogicGenerateInput,
@@ -34,6 +36,14 @@ let aiInstance:ReturnType<typeof getAI>|null=null;
 let appCheckReady=false;
 let appCheckInstance:ReturnType<typeof initializeAppCheck>|null=null;
 let cachedTutor:AITutor|null=null;
+let sharedBrowserProvider:FirebaseAILogicProvider|null=null;
+function browserProvider(){
+ if(sharedBrowserProvider)return sharedBrowserProvider;
+ const config=readFirebasePublicAIConfig();
+ if(!config||typeof window==='undefined')return null;
+ sharedBrowserProvider=new FirebaseAILogicProvider(new FirebaseBrowserAILogicTransport(config),safeDiagnostic);
+ return sharedBrowserProvider;
+}
 const lessonLifecycle=new FirebaseRequestLifecycle();
 function writingStudioOutputSchema(){return Schema.object({properties:{
  summary:Schema.string(),
@@ -113,7 +123,8 @@ class FirebaseBrowserAILogicTransport implements FirebaseAILogicTransport{
           responseMimeType:input.responseMimeType,
           // Structured Writing ratings need more than 1,200 tokens when
           // including six rubric criteria and concise correction hints.
-          maxOutputTokens:input.writingStudioStructured?3200:2400,
+          maxOutputTokens:input.writingStudioStructured||input.formativeStructured?3200:2400,
+          ...(input.formativeStructured?{temperature:input.temperature}:{}),
           ...(input.writingStudioStructured?{responseSchema:writingStudioOutputSchema()}:{}) ,
         },
       });
@@ -129,8 +140,8 @@ export function browserTutorConfigured(){
 
 export function browserTutorService():AITutor{
   if(cachedTutor)return cachedTutor;
-  const config=readFirebasePublicAIConfig();
-  if(!config){
+  const provider=browserProvider();
+  if(!provider){
     cachedTutor=createTutorService(new FirebaseAILogicProvider({
       available:false,
       model:'unconfigured',
@@ -138,12 +149,22 @@ export function browserTutorService():AITutor{
     }));
     return cachedTutor;
   }
-  cachedTutor=createTutorService(
-    new FirebaseAILogicProvider(new FirebaseBrowserAILogicTransport(config),safeDiagnostic),
-  );
+  cachedTutor=createTutorService(provider);
   return cachedTutor;
 }
 
+
+/** Candidate-only bridge. No UI caller or release policy is activated here.
+ * readPolicy must come from the application release/eligibility authority, not editable form data.
+ * The owned repository is read without auto-import or storage writes.
+ */
+export async function reviewSavedSourceFreeWritingWithGemini(
+ request:{attemptId:string;activityId:string;consent:boolean;responseLanguage?:'en'|'vi'},
+ readPolicy:()=>Promise<{providerEligible:boolean;packageVersion:string;packageDigest:string}>,
+){
+ const provider=browserProvider();
+ return reviewSourceFreeSavedWriting(readLocalAcademicReviewSource,readPolicy,request,provider);
+}
 
 /** Week 2 saved-plan coaching through the existing Firebase AI Logic SDK.
  * Reuses App Check, Gemini model and the academically approved Option A prompt.
