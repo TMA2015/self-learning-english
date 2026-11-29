@@ -179,11 +179,57 @@
         ],
         "verdict": "PASS",
         "integration": "AUTHORING_ONLY; Q5 forward-only wording; four unscored explanation supplements, mapping; advisory links in approved handoff; C2 rubric design only, all media and Writing/preparation holds retained; schema/runtime QA pending"
+      },
+      {
+        "packet": "SLE-CURR1-LEGACY-CORE2-R1-20261128",
+        "sourceGitBlob": "1656bc66a425f63a76cd105e0c6dfdb8e04c5e4e",
+        "lessonIds": [
+          "LIS-A2-01",
+          "LIS-B1-01",
+          "SPE-A2-01",
+          "SPE-B1-01",
+          "LIS-A1-01",
+          "LIS-A2-02",
+          "LIS-B1-02",
+          "LIS-A2-03",
+          "LIS-B1-04",
+          "LIS-A1-03",
+          "LIS-A1-04",
+          "LIS-A1-05",
+          "LIS-A2-04",
+          "LIS-A2-05",
+          "LIS-A2-06",
+          "LIS-B1-05",
+          "LIS-B1-06",
+          "LIS-B1-07"
+        ],
+        "verdict": "PASS",
+        "integration": "18 prospective teaching-only supplements; existing activities unchanged; runtime QA pending"
+      },
+      {
+        "packet": "SLE-CURR1-MEDIA-CORE2-INTEGRATION",
+        "sourceGitBlob": "c273d52b1366e6e4cde2cb45ecc17ce7f7a3555b",
+        "lessonIds": [
+          "LIS-B2-02",
+          "LIS-B2-03",
+          "LIS-B2-04",
+          "LIS-C1-01",
+          "LIS-C1-02",
+          "LIS-C1-03",
+          "LIS-C1-04",
+          "LIS-C2-01",
+          "LIS-C2-02",
+          "LIS-C2-03",
+          "LIS-C2-04"
+        ],
+        "verdict": "PASS_SOURCE",
+        "integration": "11 held Listening lessons mapped as authoring-only with weight 0 until media gates; 66 exact reviewed items; provisional C1/C2 skill tags and 30-minute duration; five separate transfer routes pending"
       }
     ]
   },
   "mediaHold": [
-    "LIS-B2-01: reviewed audio not integrated in repository"
+    "LIS-B2-01 and 11 new Listening lessons: exact media staged, MED-01/runtime/rights-register activation pending; no active import",
+    "Five separate transfer recordings staged; safe transfer delivery pending; C2-U10 also Writing HOLD"
   ],
   "curriculum": {
     "package_id": "ai-english-tutor-academic-seed-2026-09-v1",
@@ -192,7 +238,7 @@
     "language": "en",
     "support_language": "vi",
     "content_note": "Newly authored instructional content. Does not reproduce copyrighted textbook exercises. CEFR tags are curricular targets, not certified difficulty calibrations.",
-    "status": "C1_U04_B04_ACADEMIC_PASS_SOURCE_ONLY_PENDING_TECHNICAL_QA_NO_RELEASE",
+    "status": "CURRICULUM_1_AUTHORING_ONLY_MEDIA_AND_WRITING_HOLDS",
     "import_contract": {
       "idempotency_key": "package_id + schema_version",
       "on_collision": "never_overwrite_user_data; update_seed_content_only_if_matching_content_id_and_explicit_admin_confirmation",
@@ -453,7 +499,18 @@
         "REA-C2-07",
         "REA-C2-08",
         "REA-C2-09",
-        "REA-C2-10"
+        "REA-C2-10",
+        "LIS-B2-02",
+        "LIS-B2-03",
+        "LIS-B2-04",
+        "LIS-C1-01",
+        "LIS-C1-02",
+        "LIS-C1-03",
+        "LIS-C1-04",
+        "LIS-C2-01",
+        "LIS-C2-02",
+        "LIS-C2-03",
+        "LIS-C2-04"
       ],
       "prerequisites": []
     },
@@ -4508,10 +4565,12 @@
           "Identify time, cost and required items"
         ],
         "explanation": {
-          "en": "Listen once for the situation. Listen again for details such as time and materials. The transcript is available only after submitting your answers.",
+          "en": "Listen once for the situation. Listen again for details such as time and materials. The transcript is available only after submitting your answers.\n\nStrategy / situation: Separate arrangements, requirements and what is supplied; mark each detail with its meaning.\n\nPitfall repair / independent practice: Listen for verbs such as bring, supply and cost; do not put every mentioned object into the bring list.",
           "vi": "Nghe lần đầu nắm tình huống, lần sau tìm chi tiết."
         },
-        "examples": [],
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: The sewing session begins at seven in the evening. Bring some thread; fabric will be supplied. The charge is three euros.\nReasoning / annotation: Seven is the start time, thread is the participant's responsibility, fabric is supplied. Three euros is a charge, not a time."
+        ],
         "activities": [
           {
             "id": "LIS-A2-01-Q1",
@@ -4703,10 +4762,12 @@
           "Recognise a qualified conclusion"
         ],
         "explanation": {
-          "en": "Listen for contrast words such as although and but. A speaker’s overall conclusion may differ from one isolated example.",
+          "en": "Listen for contrast words such as although and but. A speaker’s overall conclusion may differ from one isolated example.\n\nStrategy / situation: Distinguish a speaker's concession from the overall judgment and its condition.\n\nPitfall repair / independent practice: Replay around the contrast and conclusion; retain qualifiers instead of converting them to always or never.",
           "vi": "Chú ý các từ chỉ tương phản và quan điểm tổng thể của người nói."
         },
-        "examples": [],
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: The digital menu is convenient for many visitors, although some prefer a printed menu. The café should offer both formats when possible.\nReasoning / annotation: Although acknowledges a limitation; the final recommendation is conditional. It is not a rejection of the digital menu."
+        ],
         "activities": [
           {
             "id": "LIS-B1-01-Q1",
@@ -5258,10 +5319,12 @@
           "Use time expressions and common verbs"
         ],
         "explanation": {
-          "en": "Plan three points, then speak naturally. Do not read a prepared script word for word. Recording alone is not a speaking evaluation.",
+          "en": "Plan three points, then speak naturally. Do not read a prepared script word for word. Recording alone is not a speaking evaluation.\n\nStrategy / situation: Situation: describe a favourite weekend outing. Idea bank: place, one action, one feeling, one reason. Toolkit: On Saturdays…; then…; I enjoy… because…\n\nPitfall repair / independent practice: New practice: describe an afternoon at a community festival. Plan three keywords (place/action/reason), put the model away, speak for 20–40 seconds, and check whether the sequence and reason were clear. No required recording, grade or oral proficiency evidence.",
           "vi": "Lập ba ý, nói tự nhiên; chỉ ghi âm chưa đủ để chấm kỹ năng nói."
         },
-        "examples": [],
+        "examples": [
+          "Speaking preparation — unassessed · Independent worked example: Independent model: On Sundays, I visit the market with my uncle. Then we look at the flower stalls. I enjoy going there because the flowers are beautiful. We usually head home after that.\nReasoning / annotation: Annotation: the time phrase establishes the situation; then connects actions; because explains a preference. Avoid a list of disconnected nouns."
+        ],
         "activities": [
           {
             "id": "SPE-A2-01-Q1",
@@ -5332,10 +5395,12 @@
           "Respond to one follow-up question"
         ],
         "explanation": {
-          "en": "State your position, explain one or two reasons and illustrate one point. Pause briefly to organise your thoughts.",
+          "en": "State your position, explain one or two reasons and illustrate one point. Pause briefly to organise your thoughts.\n\nStrategy / situation: Situation: explain a preference about a public space. Idea bank: purpose, benefits, trade-off, example. Toolkit: I'd prefer…; One reason is…; For instance…; On the other hand…\n\nPitfall repair / independent practice: New practice: should a community hall have a mural or a display of local history? Plan position/reason/example/alternative in keywords; close the model, speak aloud, then answer when the other choice might be useful. Self-check coherence and fair qualification. No required recording, score or oral proficiency evidence.",
           "vi": "Trình bày quan điểm, lý do và ví dụ; không cần nói thật nhanh."
         },
-        "examples": [],
+        "examples": [
+          "Speaking preparation — unassessed · Independent worked example: Independent model: I'd prefer more trees in the square. They provide shade, which makes the space comfortable. For instance, someone waiting for a friend could sit out of the sun. An open area might be better for a large event.\nReasoning / annotation: Annotation: a concrete example supports the reason; the alternative is acknowledged without withdrawing the original preference. Avoid repeating the claim as its own reason."
+        ],
         "activities": [
           {
             "id": "SPE-B1-01-Q1",
@@ -22484,10 +22549,12 @@
           "Follow a simple instruction for new club members."
         ],
         "explanation": {
-          "en": "Listen once to understand the situation. Listen again for simple details such as the day, room number, start time and what students should bring. Do not use the transcript before answering.",
+          "en": "Listen once to understand the situation. Listen again for simple details such as the day, room number, start time and what students should bring. Do not use the transcript before answering.\n\nStrategy / situation: Find the event first; on a replay listen for one detail at a time.\n\nPitfall repair / independent practice: If you miss a detail, listen again for the relevant place or time word.",
           "vi": "Nghe lần đầu để hiểu tình huống chung. Nghe lại để tìm các chi tiết đơn giản như ngày, phòng, giờ bắt đầu và đồ cần mang theo. Không xem transcript trước khi trả lời."
         },
-        "examples": [],
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text (not audio): The dance show is in Hall C on Sunday. It begins at half past six.\nReasoning / annotation: The event is a dance show. Hall C is where, and half past six is when. Do not write a place in the time box."
+        ],
         "audio_asset": {
           "id": "AUD-SCHOOL-CLUB-A1",
           "source_text": "Teacher: Hello, students. Here is a message about the photography club. The club meets this Thursday in Room 12. The meeting starts at four o'clock and finishes at five. Please bring a pencil and your phone or camera if you have one. You do not need to bring money. The club will provide paper and photo cards. New students should arrive ten minutes early to write their names on the club list. If you cannot come this week, the next meeting is on Thursday the fourteenth.",
@@ -22844,10 +22911,12 @@
           "Make simple inferences from reasons and conditions in the conversation."
         ],
         "explanation": {
-          "en": "When a plan changes, listen for contrast between the old plan and the new one. Separate the meeting time from the departure time, and notice reasons such as because or so. Listen twice before answering if needed.",
+          "en": "When a plan changes, listen for contrast between the old plan and the new one. Separate the meeting time from the departure time, and notice reasons such as because or so. Listen twice before answering if needed.\n\nStrategy / situation: Track the earlier plan, the revision and its reason in separate columns.\n\nPitfall repair / independent practice: On replay, listen around but, so and instead; do not keep the old arrangement as the new one.",
           "vi": "Khi kế hoạch thay đổi, hãy phân biệt thông tin cũ và mới. Tách giờ gặp khỏi giờ khởi hành, và chú ý lý do với các từ như because hoặc so."
         },
-        "examples": [],
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: We planned to rehearse outside, but the ground is wet, so we'll practise in the gym instead. The rehearsal lasts an hour.\nReasoning / annotation: Outside was the earlier plan. The wet ground explains the change; the gym is the updated place. The duration is separate."
+        ],
         "audio_asset": {
           "id": "AUD-SATURDAY-PLAN-A2",
           "source_text": "Emma: Hi Ben. I'm calling about our science museum trip on Saturday. The bus was going to leave school at nine, but the driver has changed the time. It will leave at nine thirty now, so please meet at the school gate at nine fifteen. Ben: Okay. Do we still need to bring lunch? Emma: Yes. The museum café is closed for repairs, so bring a packed lunch. The school will provide water. Ben: Do we need money for the ticket? Emma: No, the teacher has already paid for the tickets. You only need money if you want to buy something in the gift shop. Ben: What time will we get back? Emma: Around three forty-five. Also, if your plans change and you cannot come, tell Ms Brown by Friday at twelve.",
@@ -23205,10 +23274,12 @@
           "Infer why speakers prefer one solution or explanation over another."
         ],
         "explanation": {
-          "en": "At B1, listen for the problem, the options speakers consider and the reason they finally prefer one option. Contrast words and practical constraints often reveal attitude and intention. Exact details such as deadlines still matter.",
+          "en": "At B1, listen for the problem, the options speakers consider and the reason they finally prefer one option. Contrast words and practical constraints often reveal attitude and intention. Exact details such as deadlines still matter.\n\nStrategy / situation: Map the obstacle, suggested response and constraint; check the agreed action.\n\nPitfall repair / independent practice: If several responses are discussed, listen for acceptance and the condition that shapes it.",
           "vi": "Ở mức B1, hãy nghe để xác định vấn đề, các phương án được cân nhắc và lý do người nói chọn một phương án. Các từ chỉ tương phản và hạn chế thực tế thường thể hiện thái độ hoặc ý định."
         },
-        "examples": [],
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: The costumes do not fit all performers. B: We can adjust the sleeves, but the fabric is limited. A: Let's alter only the ones that restrict movement. B: Agreed.\nReasoning / annotation: The fabric constraint explains why they choose a limited alteration rather than altering every costume."
+        ],
         "audio_asset": {
           "id": "AUD-GROUP-PROJECT-B1",
           "source_text": "Maya: We need to finish our presentation by Friday. The slides are almost done, but the survey chart is hard to read because I tried to show all sixty responses at once. Leo: Why don't we group similar responses into three categories? We can keep the full data in our notes in case the teacher asks about it. Maya: Good idea. I was also going to print colour copies for everyone, but that will be expensive. Leo: Let's make one large poster and share the full file online. The school printer can produce an A3 poster for free, but we have to send the file before four o'clock on Wednesday. Maya: Then I'll revise the chart tonight and send you a draft on Tuesday. Could you check it before lunch on Wednesday? Leo: Yes. I have football after school, so morning is better for me. Maya: One more thing. Twelve students skipped one survey question, and I'm worried people will think our data is incomplete. Leo: Add a note explaining that the question was optional. That makes the missing answers clear. Maya: Right. And during the presentation, let's focus on two main findings instead of reading every number.",
@@ -29192,9 +29263,11 @@
           "make a simple inference about a final choice."
         ],
         "explanation": {
-          "en": "- Two clearly different voices.\n- Natural conversational pace for A2.\n- No background music/effects.\n- Script must be spoken exactly enough that all answer evidence remains unchanged.\n- Real MP3 required before import.\n- Full playback required before scoring.\n- Transcript hidden until submission."
+          "en": "- Two clearly different voices.\n- Natural conversational pace for A2.\n- No background music/effects.\n- Script must be spoken exactly enough that all answer evidence remains unchanged.\n- Real MP3 required before import.\n- Full playback required before scoring.\n- Transcript hidden until submission.\n\nStrategy / situation: Compare alternatives against the speaker's actual constraint; infer only from stated information.\n\nPitfall repair / independent practice: Track option, constraint and response; an attractive feature does not prove a final preference."
         },
-        "examples": [],
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: Shall we order the large desk? B: It won't fit in the alcove. A: The narrow one has fewer drawers. B: That's fine; it will fit.\nReasoning / annotation: The narrow desk meets the space requirement. More drawers are not decisive because the large desk will not fit."
+        ],
         "activities": [
           {
             "id": "LIS-A2-03-Q1",
@@ -29502,9 +29575,11 @@
           "recognise a qualified final decision."
         ],
         "explanation": {
-          "en": "- Two distinct teenage/young-adult voices.\n- Natural but clear B1 conversational pace.\n- No music or sound effects.\n- Preserve wording that carries answer evidence.\n- Real MP3 required before import.\n- Full playback required before scoring.\n- Transcript hidden until submission."
+          "en": "- Two distinct teenage/young-adult voices.\n- Natural but clear B1 conversational pace.\n- No music or sound effects.\n- Preserve wording that carries answer evidence.\n- Real MP3 required before import.\n- Full playback required before scoring.\n- Transcript hidden until submission.\n\nStrategy / situation: Distinguish a preference, a compromise and the condition attached to it.\n\nPitfall repair / independent practice: Do not treat a preference as the final decision; listen for provided, if and the other person's response."
         },
-        "examples": [],
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: I'd prefer a full menu. B: We have one oven available. A: Then a smaller menu makes sense, provided we can include a vegetarian dish. B: We can do that.\nReasoning / annotation: A prefers the full menu but accepts a smaller one if the vegetarian dish is included. This is conditional acceptance."
+        ],
         "activities": [
           {
             "id": "LIS-B1-04-Q1",
@@ -30032,10 +30107,12 @@
           "Use spoken evidence to select one supported answer."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Keep the first request separate from the final choice.\n\nPitfall repair / independent practice: On replay, follow the words after the change rather than stopping at the first request.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: A yellow balloon, please. B: We only have orange ones. A: I'll take an orange one.\nReasoning / annotation: The yellow balloon was requested, but the last line changes the choice. The final item is orange."
+        ]
       },
       {
         "id": "LIS-A1-04",
@@ -30260,10 +30337,12 @@
           "Use spoken evidence to select one supported answer."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Attach each detail to the person or thing it describes.\n\nPitfall repair / independent practice: On replay, make one small note per person; do not swap the two.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: Leo likes chess. His cousin Sam likes singing. They often visit a pond.\nReasoning / annotation: Chess belongs to Leo; singing belongs to Sam. A nearby name is not always the person described."
+        ]
       },
       {
         "id": "LIS-A1-05",
@@ -30489,10 +30568,12 @@
           "Use spoken evidence to select one supported answer."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Listen for corrections, then match the complete description.\n\nPitfall repair / independent practice: If two descriptions sound similar, replay the correction before deciding.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: Is this your striped bag? B: No, mine has circles. A: Here is a bag with circles. B: Yes, that's mine.\nReasoning / annotation: The first bag is rejected. Circles identify the bag in the final exchange; stripes do not."
+        ]
       },
       {
         "id": "LIS-A2-04",
@@ -30751,10 +30832,12 @@
           "Use spoken evidence to select one supported answer."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Distinguish an earlier arrangement from an alternative, and the reason from the action.\n\nPitfall repair / independent practice: Replay to link the action to the selected alternative, not to the unavailable plan.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: The outdoor film screening is unavailable because the projector has failed. We can watch a different film indoors, but we need to collect new passes first.\nReasoning / annotation: The projector failure explains the change. The indoor film is an alternative; collecting passes is a step before it."
+        ]
       },
       {
         "id": "LIS-A2-05",
@@ -31012,10 +31095,12 @@
           "Use spoken evidence to select one supported answer."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: A reminder can revise one instruction while leaving other information in place.\n\nPitfall repair / independent practice: Listen for not, still and please; mark change, unchanged condition and instruction separately.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: For the craft demonstration, use the upstairs studio, not the courtyard. Your original reservation is still valid. Please switch off notifications during the talk.\nReasoning / annotation: The location changes; the reservation does not. The last sentence is a request, not another location."
+        ]
       },
       {
         "id": "LIS-A2-06",
@@ -31275,10 +31360,12 @@
           "Make simple inferences supported by the speakers."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Distinguish a possibility from a promise, and a suggestion from an accepted plan.\n\nPitfall repair / independent practice: Replay the response to each suggestion; do not turn may into will.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: The tailor may finish your jacket this evening. B: I need it for a ceremony. A: You could wear the plain coat. B: Yes, I'll do that.\nReasoning / annotation: May is uncertain, not a promise. The plain coat is first a suggestion, then accepted by the final response."
+        ]
       },
       {
         "id": "LIS-B1-05",
@@ -31572,10 +31659,12 @@
           "Identify the speaker’s intention from the conversation."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Follow how a speaker's position develops; identify the reason for a change rather than guessing a feeling.\n\nPitfall repair / independent practice: Compare the initial and final statements; preserve the scope of the final commitment.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: I'm doubtful about the new noticeboard. B: It will include a large-print section. A: That addresses my main concern. I'd support a trial.\nReasoning / annotation: The speaker moves from doubt to support for a trial because the concern is addressed. The speaker has not endorsed permanent adoption."
+        ]
       },
       {
         "id": "LIS-B1-06",
@@ -31867,10 +31956,12 @@
           "Make simple inferences supported by the speakers."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Separate what happened from the speaker's later interpretation and next action.\n\nPitfall repair / independent practice: Use separate notes for event, result, interpretation and future plan; do not turn the insight into an observed fact.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: Our choir's first rehearsal sounded uneven. We changed the seating, and the voices blended better. I realised that the arrangement mattered more than singing louder. Next week, we'll test two layouts.\nReasoning / annotation: Changing seats is the action; better blending is the observed result. The final insight concerns arrangement, and the next test is still planned."
+        ]
       },
       {
         "id": "LIS-B1-07",
@@ -32164,10 +32255,12 @@
           "Identify the speaker’s intention from the conversation."
         ],
         "explanation": {
-          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.",
+          "en": "Listen to the recording first, then answer the questions. Replay to check the details. The transcript is available only after submitting your answers.\n\nStrategy / situation: Separate direct observations, possible interpretations and evidence limits.\n\nPitfall repair / independent practice: If a claim sounds confident, check whether the speaker actually provides support; preserve perhaps and other limits.",
           "vi": "Nghe audio trước khi trả lời. Có thể nghe lại để kiểm tra chi tiết. Chỉ xem bản chép lời sau khi nộp bài."
         },
-        "examples": []
+        "examples": [
+          "Example text — not audio · Independent worked example: Example text: A: The attendance register shows fewer visitors this month. B: Perhaps the new timetable matters, but we haven't asked them. A: We should collect responses before changing the schedule.\nReasoning / annotation: Fewer visits is an observation; the timetable is a possible explanation, not established causation. Responses are proposed as additional evidence."
+        ]
       },
       {
         "id": "WRI-A2-05",
@@ -52961,6 +53054,2514 @@
           "body": "A. Evaluation note (internal): During a six-week trial, every scheduled quiet-hour visit for which a guide had been booked started within its allocated window. Visitors who arrived without a booking sometimes waited for a guide, and the note records neither the number who left before being registered nor whether the waiting time was acceptable. The evaluators describe booked access as reliable on the narrow measure of start-time punctuality. They expressly decline to draw a conclusion about access for unscheduled visitors.\nB. Visitor panel letter (public): The panel welcomes the quiet-hour provision, but says “a predictable experience is not the same as a predictable opportunity to have that experience.” The panel is concerned about people who cannot plan a visit in advance. It does not dispute the punctuality finding; it argues that the finding answers a different question from whether people with unpredictable schedules can use the gallery. Its request is for a limited walk-in option, not abandonment of bookings.\nC. Operations memorandum: The gallery can reserve one guide for a walk-in period on Wednesdays if the repair team releases a second staff member to cover the main entrance. This release is not yet confirmed. If confirmed, the walk-in option would be a four-week trial; existing quiet-hour bookings would continue. The operations manager may plan the rota but only the gallery board can authorise the trial. Staff should record unregistered enquiries and the reason a visit could not be offered, while avoiding personal details.\nD. Draft publicity copy: “The quiet-hour trial has delivered reliable access for everyone. The gallery will now extend this successful arrangement to walk-in visitors.” The editor explains in a margin note that the wording was adapted from A before B and C were circulated. The copy has not been published. The board has asked for a revised statement that is accurate without sounding dismissive of the improvement achieved so far.",
           "display_to_learner": true
         }
+      },
+      {
+        "id": "LIS-B2-02",
+        "module": "listening",
+        "cefr_target": "B2",
+        "title": "Follow the structure of an extended explanation",
+        "estimated_minutes": 30,
+        "objectives": [
+          "You are helping a school club understand a talk about a trial for improving a shared space. After listening, identify the purpose, how supporting points are organised, a limitation and the next step. Focus on meaning rather than catching every word."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal and context. You are helping a school club understand a talk about a trial for improving a shared space. After listening, identify the purpose, how supporting points are organised, a limitation and the next step. Focus on meaning rather than catching every word.\n\nCORE-2 — Learn the method. On the first listen, identify the speaker's main question and rough stages (context → proposal → support → limitation → next step). On a focused listen, attach details to the stage they support. Signals like “however”, “for instance”, “the point is”, and “before we decide” can reveal structure, but do not treat them as automatic answer keys. A claim that something *may* help is not proof that it did. Separate what was observed from what is only proposed.\n\nLearner-facing pre-playback situation only: A volunteer explains a possible improvement to a school club's shared space. First listen for the purpose. Then listen again for evidence, limitations and the proposed next step. Do not reveal the following transcript or answers until the assessment is submitted.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent worked demonstration (reading about listening strategy, not assessed audio): “The garden club wants to reuse pots. One volunteer has sorted the clean ones. However, the shed has no dry shelf. Before buying more pots, the club will check whether existing shelves can be rearranged.” Main goal: find a feasible reuse arrangement. Sorting is a supporting preparation detail; the dry shelf is a limitation; checking storage is the next step, not a purchase. A tempting wrong note is “Buy more pots” because it ignores “before”. This miniature model uses different facts from the assessed script."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-B2-02",
+          "source_text": "Last month, our school opened a small quiet room where students could spend part of the lunch break. The original idea was to offer an alternative to the crowded hall, especially for students who wanted to read or finish a small piece of work. We are now considering how to make the room more useful, rather than simply increasing the number of chairs.\n\nLet me explain what we noticed during the first two weeks. Several students used the room regularly, but the volunteer on duty said that newcomers sometimes stood at the door because they were unsure whether they needed permission to enter. That is an observation about how the room was used, not evidence that students disliked it. A clearer sign could help newcomers understand the basic arrangements.\n\nThere is also a practical issue with space. The room has a narrow route between the shelves and the tables. Adding more chairs might make it harder for people to move around. Instead, we could try moving one table nearer the window, while keeping the route clear. The caretaker would need to check that the arrangement is safe.\n\nI should emphasise that neither suggestion has been approved yet. We also do not know whether a sign alone would change how students use the room. Before deciding, I would suggest asking the caretaker about the layout, then trying a temporary sign for a week if the school agrees. Volunteers could note whether newcomers still ask how to enter. That information would help us decide whether the sign should stay, or whether we need to explain the arrangements in another way.",
+          "language": "en",
+          "roles": [
+            "speaker"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-B2-02-Q1",
+            "type": "single_choice",
+            "prompt": "What is the overall purpose of the talk?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Announce a permanent expansion of the school hall."
+              },
+              {
+                "id": "B",
+                "text": "Explain observations and propose a cautious improvement trial for the quiet room."
+              },
+              {
+                "id": "C",
+                "text": "Compare students' reading scores before and after lunch."
+              },
+              {
+                "id": "D",
+                "text": "Prove that students no longer need the quiet room."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Wrong setting and decision status.\nB. Key B. Connects the initial purpose, observations, space concern and limited next action.\nC. No learning scores are mentioned.\nD. The speaker aims to improve it, not discontinue it."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-02-Q2",
+            "type": "single_choice",
+            "prompt": "Why did some newcomers stand at the door?",
+            "options": [
+              {
+                "id": "A",
+                "text": "They were unsure whether permission was required."
+              },
+              {
+                "id": "B",
+                "text": "The door was locked during lunch."
+              },
+              {
+                "id": "C",
+                "text": "They were waiting for an exam."
+              },
+              {
+                "id": "D",
+                "text": "They had been told all seats were taken."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. The volunteer's observation explicitly concerns entry arrangements.\nB. No lock is reported.\nC. No exam is mentioned.\nD. This invents an explanation."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-02-Q3",
+            "type": "single_choice",
+            "prompt": "What is the speaker's concern about adding chairs?",
+            "options": [
+              {
+                "id": "A",
+                "text": "They would cost more than a sign."
+              },
+              {
+                "id": "B",
+                "text": "They would prevent students from reading."
+              },
+              {
+                "id": "C",
+                "text": "They might obstruct movement through the room."
+              },
+              {
+                "id": "D",
+                "text": "The caretaker had already refused to move furniture."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. No price comparison is made.\nB. Unsupported absolute consequence.\nC. Key C. The narrow route is the stated concern.\nD. A safety check is proposed, not a refusal."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-02-Q4",
+            "type": "single_choice",
+            "prompt": "Which note accurately preserves the status of the sign?",
+            "options": [
+              {
+                "id": "A",
+                "text": "“Sign already approved; permanent.”"
+              },
+              {
+                "id": "B",
+                "text": "“Sign shown to improve grades.”"
+              },
+              {
+                "id": "C",
+                "text": "“Sign unnecessary because everyone understands.”"
+              },
+              {
+                "id": "D",
+                "text": "“Temporary trial possible, subject to school agreement; effect not known.”"
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. Conflicts with explicit lack of approval.\nB. No such evidence.\nC. Contradicts the observation.\nD. Key D. Preserves conditional status and uncertain effect."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-02-Q5",
+            "type": "single_choice",
+            "prompt": "What does the speaker recommend checking before the trial?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Whether the caretaker considers the proposed layout safe."
+              },
+              {
+                "id": "B",
+                "text": "Whether another school has purchased chairs."
+              },
+              {
+                "id": "C",
+                "text": "Whether students have paid for the shelves."
+              },
+              {
+                "id": "D",
+                "text": "Whether a volunteer can teach a reading class."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. The speaker explicitly proposes asking the caretaker first.\nB. Not part of the plan.\nC. Unsupported.\nD. Not the stated next action."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-02-Q6",
+            "type": "single_choice",
+            "prompt": "If newcomers still ask how to enter during the trial, what conclusion is consistent with the talk?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The quiet room must be closed."
+              },
+              {
+                "id": "B",
+                "text": "The sign may not be enough; consider explaining the arrangements differently."
+              },
+              {
+                "id": "C",
+                "text": "The furniture definitely caused the confusion."
+              },
+              {
+                "id": "D",
+                "text": "All students dislike the room."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Unsupported drastic response.\nB. Key B. Follows the speaker's proposed decision criterion without claiming causation.\nC. The talk does not establish this causal connection.\nD. The observation cannot justify that conclusion."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-B2-03",
+        "module": "listening",
+        "cefr_target": "B2",
+        "title": "Select notes that preserve evidence and limitations",
+        "estimated_minutes": 30,
+        "objectives": [
+          "You are preparing notes for a library meeting after a report on a book-exchange trial. Distinguish a reported observation, an example, a limitation, and a conditional recommendation. Select useful details without transcribing every sentence."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal and context. You are preparing notes for a library meeting after a report on a book-exchange trial. Distinguish a reported observation, an example, a limitation, and a conditional recommendation. Select useful details without transcribing every sentence.\n\nCORE-2 — Learn the method. Use a compact note structure: claim/question | observed support | exception/limit | next action. Separate numbers from their denominators or context; a count of responses is not the whole population. When the speaker says “some”, “among those who replied”, “we cannot yet tell”, or gives an example, preserve the scope. Do not convert reported comments into measured outcomes. A good note is short but not less accurate than the original.\n\nLearner-facing pre-playback situation: A library coordinator reports on a trial. On the first listen identify the question being investigated; on subsequent listens choose notes that preserve the evidence and limits. Transcript reviewer/production-only until submitted.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent worked demonstration (different content): “Eight people replied to a survey about an after-school drawing session. Six of those eight liked the time. We have not heard from students who could not attend. Ask them before changing the schedule.” Notes: six of eight respondents liked time; non-attendees absent; consult them before change. “Most students approve” wrongly changes the denominator and generalises beyond respondents. The example teaches the method, not the assessed facts."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-B2-03",
+          "source_text": "We have finished the first month of a small book-exchange trial at the community library. The exchange is designed for people who want to pass on a book they have read and choose another one, without needing to buy anything. We wanted to find out whether the arrangement was easy to use, not whether it increased the amount of reading in the whole neighbourhood.\n\nWe collected two kinds of information. First, the volunteers kept a record of books placed on the exchange shelf. They recorded forty-six additions over four Saturdays. That number tells us how often books were added. It does not tell us how many different people contributed, because the same person could bring several books. Secondly, we invited visitors to leave a short comment. Fourteen of the eighteen people who chose to comment said the instructions were clear. Two comments mentioned that the shelf was difficult to reach when the nearby reading table was busy.\n\nWe must be careful about treating those comments as representative. Some visitors did not leave a comment, and we did not ask people who had never tried the exchange. In other words, the feedback can help us improve the shelf, but it cannot tell us what everyone in the neighbourhood thinks. One volunteer suggested opening another exchange point at the sports centre. That might be worth considering later, although nobody has checked whether the sports centre has suitable space or staff.\n\nFor the next month, I would recommend keeping the existing shelf and testing a different position for the reading table, subject to the library manager's agreement. We can ask both users and non-users about accessibility. After that, we can decide whether an additional exchange point is justified. We should not announce an expansion before we understand the practical requirements.",
+          "language": "en",
+          "roles": [
+            "speaker"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-B2-03-Q1",
+            "type": "single_choice",
+            "prompt": "What did the trial primarily investigate?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The amount of reading throughout the neighbourhood."
+              },
+              {
+                "id": "B",
+                "text": "Whether all books should be sold."
+              },
+              {
+                "id": "C",
+                "text": "Whether the existing exchange arrangement was easy to use."
+              },
+              {
+                "id": "D",
+                "text": "The cost of employing sports-centre staff."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Speaker explicitly distinguishes this from the aim.\nB. The exchange does not require buying.\nC. Key C. This is the stated investigation.\nD. No such cost study."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-03-Q2",
+            "type": "single_choice",
+            "prompt": "What does the figure forty-six refer to?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Distinct contributors."
+              },
+              {
+                "id": "B",
+                "text": "Books added over four Saturdays."
+              },
+              {
+                "id": "C",
+                "text": "Visitors who left comments."
+              },
+              {
+                "id": "D",
+                "text": "Books read to completion."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Same person could bring several books.\nB. Key B. Exact recorded quantity and context.\nC. Eighteen commented.\nD. Not measured."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-03-Q3",
+            "type": "single_choice",
+            "prompt": "Which note preserves the scope of the feedback?",
+            "options": [
+              {
+                "id": "A",
+                "text": "“All library visitors found the instructions clear.”"
+              },
+              {
+                "id": "B",
+                "text": "“14/18 volunteers approved the expansion.”"
+              },
+              {
+                "id": "C",
+                "text": "“14 people confirmed reading increased.”"
+              },
+              {
+                "id": "D",
+                "text": "“14 of 18 voluntary commenters found instructions clear; non-users not surveyed.”"
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. Extends beyond respondents.\nB. Wrong group and conclusion.\nC. Wrong measured question.\nD. Key D. Correct denominator and limitation."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-03-Q4",
+            "type": "single_choice",
+            "prompt": "What problem did two comments mention?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Difficulty reaching the shelf when the nearby table was busy."
+              },
+              {
+                "id": "B",
+                "text": "A shortage of books in the sports centre."
+              },
+              {
+                "id": "C",
+                "text": "High book prices."
+              },
+              {
+                "id": "D",
+                "text": "Volunteers refusing to accept comments."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Directly reported access issue.\nB. No sports-centre exchange exists in the report.\nC. No purchase required.\nD. Not reported."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-03-Q5",
+            "type": "single_choice",
+            "prompt": "Why does the speaker mention an exchange at the sports centre?",
+            "options": [
+              {
+                "id": "A",
+                "text": "To announce its opening date."
+              },
+              {
+                "id": "B",
+                "text": "To present a possible later option whose feasibility has not been checked."
+              },
+              {
+                "id": "C",
+                "text": "To say it already has sufficient staff."
+              },
+              {
+                "id": "D",
+                "text": "To replace the library shelf immediately."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. No decision.\nB. Key B. Reflects suggestion plus uncertainty.\nC. Staff availability unknown.\nD. Speaker recommends retaining it."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-03-Q6",
+            "type": "single_choice",
+            "prompt": "Which recommendation best follows the evidence?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Close the exchange because two visitors raised a problem."
+              },
+              {
+                "id": "B",
+                "text": "Open the second point immediately because forty-six books were added."
+              },
+              {
+                "id": "C",
+                "text": "Subject to agreement, test a layout adjustment and ask users and non-users before deciding on expansion."
+              },
+              {
+                "id": "D",
+                "text": "Claim that everyone in the area supports the exchange."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Disproportionate.\nB. Count does not establish feasibility.\nC. Key C. Preserves conditional action and evidence gap.\nD. Unrepresentative data."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-B2-04",
+        "module": "listening",
+        "cefr_target": "B2",
+        "title": "Track speaker positions, qualifications and decisions",
+        "estimated_minutes": 30,
+        "objectives": [
+          "You are helping a community committee prepare a neutral account of a discussion about a possible repair workshop. Follow two speakers' changing positions, distinguish agreement on a limited step from agreement on a full plan, and infer the evidence that matters to each speaker."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal and context. You are helping a community committee prepare a neutral account of a discussion about a possible repair workshop. Follow two speakers' changing positions, distinguish agreement on a limited step from agreement on a full plan, and infer the evidence that matters to each speaker.\n\nCORE-2 — Learn the method. Draw a two-column note grid, one column per speaker. For each, capture initial view, reason, concern, response to new information and final position. “I could support it if…” is conditional, not full agreement; “I see your point” acknowledges another view without necessarily adopting it. Listen for references and qualification across turns, not isolated keywords. A final plan may be narrower than the initial suggestion.\n\nLearner-facing pre-playback situation: Two committee members discuss an activity proposal. Listen for initial positions, reasons and the final decision. The following script is reviewer/recording-only until submission.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent worked demonstration (different content): “Nora: I'd like a weekly music club. Ken: I support music activities, but we don't know if a room is free every week. Nora: Then could we check for a single trial session first? Ken: Yes, let's ask about one session.” Notes: Nora shifts from weekly plan to a trial enquiry; Ken supports asking about availability, not weekly sessions. Agreement is on an enquiry only. Do not infer Ken dislikes music."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-B2-04",
+          "source_text": "Lina: I've been thinking about the unused corner of the community hall. Several neighbours have asked where they can get help with simple repairs, such as tightening a loose screw or replacing a missing button. I wondered whether we could run a monthly repair workshop. People might learn a useful skill as well as keeping an item for longer.\n\nBen: I like the educational purpose, but I'm not ready to promise a monthly event. Last time the hall hosted a practical activity, the organisers needed someone who could supervise the equipment and make sure the space was left clear. We haven't established who would take responsibility for that.\n\nLina: That's fair. I hadn't thought about the supervision arrangements. I wasn't imagining electrical repairs or anything involving dangerous equipment. We could start with ordinary clothes repairs and simple demonstrations using safe materials.\n\nBen: That narrows the proposal, which makes it easier to discuss. Even so, I'd want to know whether there are volunteers with the appropriate skills and whether the hall manager is comfortable with the plan. We should also find out what residents actually want to learn rather than assume that the requests we've heard reflect everyone.\n\nLina: Instead of asking the manager to approve a regular programme now, how about asking whether a single supervised demonstration would be possible? We could invite residents to suggest topics on a short voluntary form before planning the session.\n\nBen: I could support that enquiry. If the manager agrees in principle, we can then check volunteer availability and the suitable materials. But we shouldn't advertise a date or invite people to bring items yet.\n\nLina: Agreed. I'll draft a short message asking the manager about a possible demonstration. You can help me make sure it doesn't promise anything.\n\nBen: Yes. The decision today is to ask, not to run the workshop. We can discuss whether a longer programme is worthwhile once we know more.",
+          "language": "en",
+          "roles": [
+            "Lina",
+            "Ben"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-B2-04-Q1",
+            "type": "single_choice",
+            "prompt": "What is the main issue discussed?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Whether to close the hall permanently."
+              },
+              {
+                "id": "B",
+                "text": "Whether and how a possible repair activity could be considered safely."
+              },
+              {
+                "id": "C",
+                "text": "How to sell broken electrical equipment."
+              },
+              {
+                "id": "D",
+                "text": "Which workshop date has been confirmed."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Not the issue.\nB. Key B. Both speakers discuss a proposed activity and conditions.\nC. Not proposed.\nD. No date is confirmed."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-04-Q2",
+            "type": "single_choice",
+            "prompt": "What is Ben's initial concern?",
+            "options": [
+              {
+                "id": "A",
+                "text": "He believes residents do not enjoy learning."
+              },
+              {
+                "id": "B",
+                "text": "He wants the hall to be used only for sports."
+              },
+              {
+                "id": "C",
+                "text": "He is unsure who would supervise the equipment and clear space."
+              },
+              {
+                "id": "D",
+                "text": "He says all volunteers have already refused."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. No such belief expressed.\nB. Not mentioned.\nC. Key C. He cites the unresolved responsibility from a previous practical activity.\nD. Availability has not been checked."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-04-Q3",
+            "type": "single_choice",
+            "prompt": "What is Lina doing when she suggests ordinary clothes repairs and safe materials?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Narrowing her initial proposal in response to Ben's concern."
+              },
+              {
+                "id": "B",
+                "text": "Rejecting all suggestions from Ben."
+              },
+              {
+                "id": "C",
+                "text": "Announcing approval for a different event."
+              },
+              {
+                "id": "D",
+                "text": "Promising that no supervision will be necessary."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. She acknowledges supervision and limits activity type.\nB. She explicitly accepts the concern.\nC. Still a proposal.\nD. A supervised demonstration remains the later suggestion."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-04-Q4",
+            "type": "single_choice",
+            "prompt": "Which description of Ben's final stance is best supported?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Opposed to every repair activity."
+              },
+              {
+                "id": "B",
+                "text": "Fully committed to a monthly workshop."
+              },
+              {
+                "id": "C",
+                "text": "Uninterested in the manager's decision."
+              },
+              {
+                "id": "D",
+                "text": "Open to a limited enquiry, with practical conditions still unresolved."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. He supports the educational aim and enquiry.\nB. He repeatedly withholds that commitment.\nC. The manager's agreement is a condition.\nD. Key D. Preserves his conditional support."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-04-Q5",
+            "type": "single_choice",
+            "prompt": "What did Lina agree to do?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Invite residents to bring items on a fixed date."
+              },
+              {
+                "id": "B",
+                "text": "Draft a message asking the manager about a possible demonstration."
+              },
+              {
+                "id": "C",
+                "text": "Buy new equipment."
+              },
+              {
+                "id": "D",
+                "text": "Recruit a full team for a monthly programme."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Ben explicitly says not to do that yet.\nB. Key B. This is her stated action.\nC. Not agreed.\nD. Not authorised."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-B2-04-Q6",
+            "type": "single_choice",
+            "prompt": "Which statement accurately reports the decision to an absent committee member?",
+            "options": [
+              {
+                "id": "A",
+                "text": "“A monthly workshop has been approved.”"
+              },
+              {
+                "id": "B",
+                "text": "“The committee rejected the whole idea.”"
+              },
+              {
+                "id": "C",
+                "text": "“They agreed to ask about one supervised demonstration; no date or programme is confirmed.”"
+              },
+              {
+                "id": "D",
+                "text": "“They verified residents' demand and volunteer availability.”"
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Confuses an enquiry with approval.\nB. Misstates conditional support.\nC. Key C. Captures the narrow decision.\nD. Both are outstanding."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C1-01",
+        "module": "listening",
+        "cefr_target": "C1",
+        "title": "Trace a lecturer's argument beyond explicit signposts",
+        "estimated_minutes": 30,
+        "objectives": [
+          "Follow a short extended lecture in which the speaker first presents an apparently attractive interpretation, then revises its scope. Distinguish the main proposition, illustrative counterexample, qualification and methodological implication. Make concise notes without turning a rhetorical setup into the lecturer's conclusion."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal/context. Follow a short extended lecture in which the speaker first presents an apparently attractive interpretation, then revises its scope. Distinguish the main proposition, illustrative counterexample, qualification and methodological implication. Make concise notes without turning a rhetorical setup into the lecturer's conclusion.\nCORE-2 — Learn the method. Note what each segment *does*, not every word: introduces a tempting view; provides an example; exposes an assumption; qualifies; draws a limited implication. An example may be a counterexample rather than supporting evidence. Expressions such as “the difficulty with that account”, “what follows is not that…”, or “the distinction matters because…” can signal a change in argumentative function; meaning across sentences, not the marker alone, decides. Distinguish a lecturer's reported view from the view endorsed.\n\nLearner-facing situation before audio: A lecturer discusses how a digital catalogue can shape interpretation of a collection. First listen for the line of argument; then note the role of examples and the limits of the conclusion. Do not expose the assessed transcript or answers.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written model (not assessed source): “A theatre's booking page lists every performance. It is tempting to call that equal access. Yet the page cannot tell us whether a visitor can reach the building. This does not make the page useless; it makes the claim about access too broad.” Note: listing coverage ≠ practical access; counterexample is travel; value retained; narrower claim. Common error: “The speaker opposes the booking page.” The speaker rejects the broad claim, not the tool."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C1-01",
+          "source_text": "When an archive makes its catalogue searchable, we tend to imagine that a previously inaccessible collection has simply become visible. That is a reasonable starting point, provided we remember what is meant by visibility. A catalogue can make a document much easier to locate; it can also determine which document is likely to be located in the first place. Those are related benefits and risks, rather than two separate technologies.\n\nConsider a fictional collection of notebooks from an amateur weather society. Some contributors recorded observations under the names of villages, while others used informal descriptions such as the fields beyond the railway. A search organised around current place names would make the first group of notebooks relatively easy to retrieve. The second group would not necessarily be missing from the collection, nor would it necessarily be less valuable. It would be less likely to appear in the results of that particular search. The distinction matters because a researcher could mistake an uneven route into the collection for an uneven distribution of historical observations.\n\nOne might respond that a more comprehensive set of labels would solve the problem. It would certainly help. But there is a complication: a label that makes sense to a present-day reader may not faithfully represent the categories used by the people who produced the records. If we replace every ambiguous description with a confident modern equivalent, we may be making a decision on the researcher's behalf while appearing merely to improve the interface. That is not an argument for preserving every difficulty of the original material. It is an argument for making consequential editorial choices visible.\n\nNotice that the example does not establish how often such a distortion occurs in actual archives. It describes a mechanism by which it could occur. Measuring its prevalence would require a different investigation. For our purposes, the immediate question is whether a catalogue allows a reader to distinguish what was originally written, what an editor has inferred, and what has been left uncertain. A useful catalogue need not answer every historical question. It should make it possible to recognise which questions the catalogue itself cannot answer.",
+          "language": "en",
+          "roles": [
+            "speaker"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C1-01-Q1",
+            "type": "single_choice",
+            "prompt": "Which proposition best captures the lecturer's main argument?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Searchable catalogues generally reduce the historical value of records."
+              },
+              {
+                "id": "B",
+                "text": "Modern terminology should be excluded from archive searches."
+              },
+              {
+                "id": "C",
+                "text": "Search systems improve access while shaping discoverability; editorial interpretations and uncertainty should be visible."
+              },
+              {
+                "id": "D",
+                "text": "Archive research is reliable only when original materials are difficult to locate."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Confuses discoverability with value.\nB. Speaker accepts its benefits.\nC. Key C. Retains both benefits and the central qualification.\nD. Speaker explicitly rejects preserving all difficulty."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-01-Q2",
+            "type": "single_choice",
+            "prompt": "What is the rhetorical function of the weather-notebook example?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Demonstrate a mechanism through which uneven search results could be mistaken for uneven historical evidence."
+              },
+              {
+                "id": "B",
+                "text": "Establish that rural observers were less systematic than other contributors."
+              },
+              {
+                "id": "C",
+                "text": "Prove current place-name searches usually omit important notebooks."
+              },
+              {
+                "id": "D",
+                "text": "Recommend standardising the society's original observations."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Illustrates an interpretive risk, not measured frequency.\nB. No such comparison.\nC. General prevalence not established.\nD. Not the function of the example."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-01-Q3",
+            "type": "single_choice",
+            "prompt": "Why does the lecturer acknowledge that more comprehensive labels would help?",
+            "options": [
+              {
+                "id": "A",
+                "text": "To withdraw the earlier concern about search results."
+              },
+              {
+                "id": "B",
+                "text": "To concede a practical benefit before introducing a distinct problem of interpretation."
+              },
+              {
+                "id": "C",
+                "text": "To imply that ambiguous descriptions are historically inaccurate."
+              },
+              {
+                "id": "D",
+                "text": "To show that the researcher should never inspect original wording."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Concern remains.\nB. Key B. A qualified concession, followed by an editorial risk.\nC. Ambiguity does not imply inaccuracy.\nD. Opposes the final recommendation."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-01-Q4",
+            "type": "single_choice",
+            "prompt": "What is implied by “making a decision on the researcher's behalf”?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The researcher will necessarily accept every label as true."
+              },
+              {
+                "id": "B",
+                "text": "Editors should leave all search terms undefined."
+              },
+              {
+                "id": "C",
+                "text": "A confident modern label can conceal an interpretive choice by making it appear to be neutral retrieval."
+              },
+              {
+                "id": "D",
+                "text": "A catalogue must reproduce each document in full."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Not established.\nB. Not advocated.\nC. Key C. Connects editorial inference with apparent interface improvement.\nD. No such requirement."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-01-Q5",
+            "type": "single_choice",
+            "prompt": "Which distinction does the lecturer make about the example's evidential status?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It measures the frequency of distortion in actual archives."
+              },
+              {
+                "id": "B",
+                "text": "It proves that every search interface distorts evidence."
+              },
+              {
+                "id": "C",
+                "text": "It documents the historical weather society's actual search system."
+              },
+              {
+                "id": "D",
+                "text": "It explains a possible mechanism; its prevalence would need separate investigation."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. Explicitly denied.\nB. Unsupported universal claim.\nC. Fictional illustration.\nD. Key D. Preserves mechanism versus frequency."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-01-Q6",
+            "type": "single_choice",
+            "prompt": "Which note best preserves the final implication?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Make original wording, editorial inference and unresolved uncertainty distinguishable; acknowledge catalogue limits."
+              },
+              {
+                "id": "B",
+                "text": "Maximise labels until uncertainty disappears."
+              },
+              {
+                "id": "C",
+                "text": "Rank documents by historical value using search frequency."
+              },
+              {
+                "id": "D",
+                "text": "Avoid modern categories even where they clarify retrieval."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Accurately captures the proposed principle.\nB. Ignores irreducible uncertainty.\nC. Confuses discoverability with value.\nD. Too strong."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C1-02",
+        "module": "listening",
+        "cefr_target": "C1",
+        "title": "Infer the logic of challenges and concessions in a debate",
+        "estimated_minutes": 30,
+        "objectives": [
+          "Follow a two-speaker debate on how to assess a programme. Reconstruct each speaker's underlying criterion, detect when a challenge concerns interpretation rather than the data, and identify a concession that narrows rather than abandons a position."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal/context. Follow a two-speaker debate on how to assess a programme. Reconstruct each speaker's underlying criterion, detect when a challenge concerns interpretation rather than the data, and identify a concession that narrows rather than abandons a position.\nCORE-2 — Learn the method. Distinguish evidence, warrant (why evidence supports a claim), rival explanation and evaluation criterion. A speaker who accepts a datum need not accept the inference drawn from it. A challenge can move from “Did this happen?” to “What would count as success?” Track the point disputed in each turn.\n\nPre-audio situation: Two speakers discuss the evaluation of a volunteer mentoring programme. Listen for the criterion each speaker uses, how the disagreement develops, and what is actually conceded.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written model: A club's organisers report 30 visitors to a demonstration. A supports repeating it because it attracted attention; B accepts the count but asks whether the aim was attention or acquiring a skill. A accepts that both outcomes require different evidence and still favours a small repetition. The disagreement is about a criterion, not arithmetic."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C1-02",
+          "source_text": "Asha: Our mentoring programme was meant to make the transition into the school less intimidating. The pilot attracted more applications than places, and most participants completed all four meetings. I would hesitate to redesign something before giving it a fair chance to develop. We have at least established that students were willing to take part.\n\nDaniel: I don't dispute that. What troubles me is the language in the draft report: it says the pilot improved students' confidence. Completing four meetings is compatible with feeling more confident, but also with feeling obliged to attend once a teacher has introduced you to a mentor. The problem isn't the attendance figure; it's the job we are asking that figure to do.\n\nAsha: Fair enough. The report should say participation was sustained rather than confidence improved. But I wouldn't treat the absence of confidence measures as a reason to suspend the meetings. If we insist on collecting perfect evidence before any activity can continue, the students who might benefit would lose the opportunity while we design our evaluation.\n\nDaniel: I'm not asking for perfect evidence. I am asking whether the programme might be evaluated in a way that gives the students who did not apply some visibility. If the participants were already comfortable asking for help, high attendance might tell us very little about reaching those who find the school hardest to navigate. A short confidential invitation to a wider group could explore that question without requiring them to identify themselves to the mentors.\n\nAsha: That changes how I'd frame the next stage. I'd still keep a small version of the existing programme available, but I would not describe it as a successful intervention yet. The wider invitation could inform whether the next version needs a different entry route. We should be clear that a response to the invitation would be evidence of a reported experience, not a direct measure of changed confidence.\n\nDaniel: I could accept that distinction. My remaining reservation is that we should set a review point before expanding the number of places. Otherwise an initially modest continuation can become a permanent commitment without anyone explicitly deciding it. If the report records the continuation as provisional, and states what is still unknown, I wouldn't oppose it.\n\nAsha: Then we agree on maintaining access at a limited scale while reconsidering the way we evaluate it. The decision about expansion remains open. Neither of us has evidence yet that mentoring caused an improvement in confidence.",
+          "language": "en",
+          "roles": [
+            "Asha",
+            "Daniel"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C1-02-Q1",
+            "type": "single_choice",
+            "prompt": "What is Daniel's first substantive objection?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The reported attendance figure is probably arithmetically wrong."
+              },
+              {
+                "id": "B",
+                "text": "Attendance is being used to justify a claim about confidence that it cannot establish."
+              },
+              {
+                "id": "C",
+                "text": "Students should be required to attend more meetings."
+              },
+              {
+                "id": "D",
+                "text": "The original aim should be replaced with a numerical attendance target."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. He accepts the figure.\nB. Key B. Challenges the warrant rather than the data.\nC. Not proposed.\nD. Opposite concern."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-02-Q2",
+            "type": "single_choice",
+            "prompt": "What does Asha's first concession change?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Her support for offering any mentoring meetings."
+              },
+              {
+                "id": "B",
+                "text": "Her account of how many students participated."
+              },
+              {
+                "id": "C",
+                "text": "Her claim about the measured outcome, while retaining a limited practical case for continuation."
+              },
+              {
+                "id": "D",
+                "text": "Her view that no further evaluation is necessary."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. She explicitly retains continuation.\nB. Count not disputed.\nC. Key C. Sustained participation replaces improvement in confidence.\nD. Not her stated view."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-02-Q3",
+            "type": "single_choice",
+            "prompt": "Why does Daniel bring up students who did not apply?",
+            "options": [
+              {
+                "id": "A",
+                "text": "To argue that the current participants should be removed."
+              },
+              {
+                "id": "B",
+                "text": "To assert that non-applicants have definitely been harmed."
+              },
+              {
+                "id": "C",
+                "text": "To propose replacing mentors with classroom teachers."
+              },
+              {
+                "id": "D",
+                "text": "To question whether participation evidence addresses the intended reach of the programme."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. Not suggested.\nB. No evidence.\nC. Not discussed.\nD. Key D. The selection issue matters to the programme's purpose."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-02-Q4",
+            "type": "single_choice",
+            "prompt": "Which inference about Asha's final position is best supported?",
+            "options": [
+              {
+                "id": "A",
+                "text": "She accepts a narrower continuation and revised evaluation, not a claim of demonstrated effectiveness."
+              },
+              {
+                "id": "B",
+                "text": "She has abandoned the original aim of easing transition."
+              },
+              {
+                "id": "C",
+                "text": "She now considers attendance data worthless."
+              },
+              {
+                "id": "D",
+                "text": "She regards wider invitations as direct measurements of confidence change."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. She distinguishes practical access from causal proof.\nB. Unsupported.\nC. She still accepts participation evidence.\nD. Explicitly denied."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-02-Q5",
+            "type": "single_choice",
+            "prompt": "What concern does Daniel's final reservation add?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Confidential invitations cannot produce any useful information."
+              },
+              {
+                "id": "B",
+                "text": "The review should retrospectively remove the first four meetings."
+              },
+              {
+                "id": "C",
+                "text": "A provisional continuation could turn into an unexamined permanent commitment."
+              },
+              {
+                "id": "D",
+                "text": "The programme must expand before a review can occur."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Not his claim.\nB. Not proposed.\nC. Key C. Concerns decision governance, not simply outcome measures.\nD. Reverse of his condition."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-02-Q6",
+            "type": "single_choice",
+            "prompt": "Which summary captures the genuine common ground?",
+            "options": [
+              {
+                "id": "A",
+                "text": "They have verified confidence improvement but disagree on the expansion date."
+              },
+              {
+                "id": "B",
+                "text": "They support limited provisional access and improved evaluation; expansion and causal conclusions remain open."
+              },
+              {
+                "id": "C",
+                "text": "They agree to suspend all meetings pending a perfect evaluation."
+              },
+              {
+                "id": "D",
+                "text": "They have decided participation alone is the success criterion."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Outcome unverified.\nB. Key B. Both final qualifications retained.\nC. Neither proposes this.\nD. The central disagreement rejects that inference."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C1-03",
+        "module": "listening",
+        "cefr_target": "C1",
+        "title": "Interpret implied positioning and reconstruct a qualified conclusion",
+        "estimated_minutes": 30,
+        "objectives": [
+          "In an interview, identify a speaker's indirect resistance to a question's premise, distinguish a pragmatic qualification from a denial, and reconstruct the position without attributing an exaggerated claim. Use a note grid for attributed claims, implied limits, evidential status and decisions."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal/context. In an interview, identify a speaker's indirect resistance to a question's premise, distinguish a pragmatic qualification from a denial, and reconstruct the position without attributing an exaggerated claim. Use a note grid for attributed claims, implied limits, evidential status and decisions.\nCORE-2 — Learn the method. An interviewer may frame an issue as a forced choice; a speaker can reject the framing rather than choose one side. Expressions such as “that is one way to describe it”, “I would put it differently”, or a question in return may politely challenge a premise. Infer the function using the full turn and subsequent clarification; tone alone is insufficient. Do not infer private motives. A qualified answer can acknowledge both a benefit and a cost, with a narrower recommendation.\n\nPre-audio situation: An interviewer and an organiser discuss a trial that changed how students access feedback on their work. Listen for shifts in the question's framing and the organiser's evidence limits.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written example: Interviewer: “So the evening class failed?” Tutor: “That depends on what it was expected to achieve. It gave existing learners extra practice; it did not attract many new learners. I'd revise the invitation rather than describe the class as unsuccessful.” Note: rejects single success/failure frame; different goals, different outcomes; retains activity with revision."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C1-03",
+          "source_text": "Host: You've moved part of the feedback process from written comments to brief consultations. The trial report says students asked fewer follow-up questions afterwards. Is that an indication that the consultations are simply more effective than written feedback?\n\nOrganiser: It is one possible interpretation, although I'd put the comparison slightly differently. A written comment remains available when a student returns to a draft two days later; a conversation can allow the student to question a suggestion immediately. We were trying to understand when each form of feedback is useful. Counting later questions gives us a small part of that picture.\n\nHost: But surely fewer questions means there was less confusion. Otherwise why would you have introduced the consultations in the first place?\n\nOrganiser: Fewer recorded questions means exactly that. A student may have resolved a difficulty during a consultation, but another may have decided not to raise a further question. We did not collect the same information about both students' reasons. I would rather not let the convenience of a count make that count a substitute for the thing we want to understand.\n\nHost: So are you suggesting the trial hasn't told you very much?\n\nOrganiser: Not about a general improvement in understanding, no. It has told us something more specific. Several students who attended said that discussing one unclear comment helped them decide what to do next. Other students said they wanted to retain a written record so they could revisit the advice. Those reports are useful for planning a subsequent version, even though they do not tell us how many students improved their work as a result.\n\nHost: If both forms have a purpose, the obvious answer would be to offer every student a full consultation and a full set of written comments.\n\nOrganiser: That might be desirable in an ideal timetable. The issue in this particular department is how to use the same allocation of staff time. We could test written comments with a brief optional clarification slot, especially for students who cannot identify a next step. I wouldn't promise identical access to individual consultations until we know what scheduling is feasible.\n\nHost: Then your position is that a consultation is a supplement rather than a replacement?\n\nOrganiser: For the next limited trial, yes. I would not turn that into a general rule for every subject or every student. The aim is to see whether students can explain and carry out a next revision step, and to collect feedback from those who do not request a consultation. If we learn that the arrangement leaves some students with unresolved difficulties, that would be a reason to reconsider it.",
+          "language": "en",
+          "roles": [
+            "Host",
+            "Organiser"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C1-03-Q1",
+            "type": "single_choice",
+            "prompt": "What is the organiser doing in the first response?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Challenging the single effectiveness comparison by distinguishing the functions of two feedback forms."
+              },
+              {
+                "id": "B",
+                "text": "Accepting that consultations are always more effective."
+              },
+              {
+                "id": "C",
+                "text": "Claiming written comments are unsuitable for any student."
+              },
+              {
+                "id": "D",
+                "text": "Refusing to discuss the trial findings."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Rejects an oversimplified premise without denying a possible benefit.\nB. Explicit qualification.\nC. Acknowledges their value.\nD. Gives substantive interpretation."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-03-Q2",
+            "type": "single_choice",
+            "prompt": "What is implied by “let the convenience of a count make that count a substitute for the thing we want to understand”?",
+            "options": [
+              {
+                "id": "A",
+                "text": "All numerical data should be discarded."
+              },
+              {
+                "id": "B",
+                "text": "The recorded count has been fabricated."
+              },
+              {
+                "id": "C",
+                "text": "Students' understanding and recorded follow-up questions are not equivalent measures."
+              },
+              {
+                "id": "D",
+                "text": "The sole purpose of feedback is to reduce staff workload."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Not the implication.\nB. No claim.\nC. Key C. Separates convenient proxy from target outcome.\nD. Unsupported."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-03-Q3",
+            "type": "single_choice",
+            "prompt": "How does the organiser respond to the host's suggestion that the trial has told them very little?",
+            "options": [
+              {
+                "id": "A",
+                "text": "By asserting a verified general improvement in understanding."
+              },
+              {
+                "id": "B",
+                "text": "By treating every student comment as unreliable."
+              },
+              {
+                "id": "C",
+                "text": "By arguing that only formal examinations can inform feedback."
+              },
+              {
+                "id": "D",
+                "text": "By distinguishing limited useful reported experiences from evidence of improved work."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. Explicitly declines.\nB. Recognises planning value.\nC. Not stated.\nD. Key D. Rejects all-or-nothing evaluation."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-03-Q4",
+            "type": "single_choice",
+            "prompt": "Why is offering everyone both full forms not adopted as the immediate recommendation?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Written feedback has been banned."
+              },
+              {
+                "id": "B",
+                "text": "The relevant constraint is the existing allocation of staff time and unverified scheduling feasibility."
+              },
+              {
+                "id": "C",
+                "text": "Students have voted unanimously against consultations."
+              },
+              {
+                "id": "D",
+                "text": "The organiser believes consultation is educationally worthless."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. False.\nB. Key B. Practical limit qualifies the proposal.\nC. Unsupported.\nD. Contradicts reported benefits."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-03-Q5",
+            "type": "single_choice",
+            "prompt": "What limitation is placed on the label “supplement rather than a replacement”?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It applies only if all students already understand feedback."
+              },
+              {
+                "id": "B",
+                "text": "It describes a verified permanent policy for all departments."
+              },
+              {
+                "id": "C",
+                "text": "It is a working position for the next limited trial, not a universal rule."
+              },
+              {
+                "id": "D",
+                "text": "It means that written comments alone have been proved superior."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Not a condition stated.\nB. Opposite.\nC. Key C. Scope explicitly narrowed.\nD. No such proof."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-03-Q6",
+            "type": "single_choice",
+            "prompt": "Which note best captures the organiser's final position and evaluation plan?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Reduce questions as the primary success measure and extend consultations everywhere."
+              },
+              {
+                "id": "B",
+                "text": "Continue both full services without reviewing staff time."
+              },
+              {
+                "id": "C",
+                "text": "Stop written comments and rely exclusively on interviews."
+              },
+              {
+                "id": "D",
+                "text": "Test written comments plus optional clarification within constraints; examine revision actions and feedback from non-users before wider claims."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. Contradicts rationale.\nB. Not the proposal.\nC. Opposite.\nD. Key D. Preserves proposal, outcome criterion and overlooked group."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C1-04",
+        "module": "listening",
+        "cefr_target": "C1",
+        "title": "Reconstruct a revised position from extended spoken evidence",
+        "estimated_minutes": 30,
+        "objectives": [
+          "Listen to a discussion in which new information changes an earlier interpretation. Track the original proposition, its correction or qualification, a participant's revised position and the exact limited decision. Distinguish what the speakers report from what they infer."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal/context. Listen to a discussion in which new information changes an earlier interpretation. Track the original proposition, its correction or qualification, a participant's revised position and the exact limited decision. Distinguish what the speakers report from what they infer.\nCORE-2 — Teach/model. First listen for the decision question and changes in the speakers' positions; on a focused replay, note speaker → evidence → correction/qualification → remaining condition → agreed next action. Mark a changed claim rather than deleting the entire earlier position. Listen for discourse moves such as “that was my reading at first”, “what the record actually shows”, “that changes the basis, not the aim”, and “we can agree to examine”; they are clues, not answer formulas. A pause or polite acknowledgement is not proof of consent.\n\nLearner-facing situation before audio: a project team reviews a trial of a shared resource directory. Listen for how the evidence and the decision are revised. No transcript or answers before valid graded submit.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written demonstration (not hearing evidence, different scenario): A volunteer says “I thought the two sessions were equally accessible, but the new note only compared travel time. I still favour checking both venues.” The claim of equal access is withdrawn, not the aim of comparing venues. If the chair says “we can ask for costs”, this is not permission to spend."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C1-04",
+          "source_text": "A: When we met last month, I argued that the shared directory was reducing the amount of time volunteers spent answering routine questions. I had based that view partly on the enquiry log: it showed fewer requests to the central desk during the trial. I also had the impression that volunteers at the smaller centres were finding the directory useful. I still think the idea deserves attention, but the way I described the evidence needs revisiting.\n\nB: The change in requests to the central desk is real, as far as the log goes. The difficulty is that the smaller centres started keeping their own enquiry records halfway through the trial. Before that, a request referred to the central desk was much more likely to appear in the central log. We don't have a consistent network-wide count for the two periods. So it is possible that work shifted between desks without the overall amount of work falling.\n\nA: That is an important distinction. I had treated the central desk as if it were the whole network. The figures could still tell us something about where requests were handled, but they cannot settle whether volunteers saved time. I wouldn't want to lose the observation about the central desk altogether. We need to narrow the claim, rather than pretend the log tells us nothing.\n\nB: And there is a second issue. Some volunteers reported that they could find the standard forms more quickly. Others said they spent longer checking whether the version they had found was current. Those were comments from an optional discussion, not timed observations of everyone using the system. We can use them to identify two different things to investigate: retrieval and verification. It would be misleading to average impressions and call the result a time saving.\n\nA: In that case I would change the request I brought to this meeting. Instead of asking the committee to roll the directory out to every centre, I would ask whether we can design a comparison in which participating centres use the same enquiry categories and record time spent both finding and checking a document. We should also keep the existing route for people who cannot use the directory. There may be a benefit even if the total number of enquiries does not change, but that is a question for the evaluation, not a result we already have.\n\nB: I can support developing that plan. We have not yet agreed how many centres can take part or who would check the consistency of the records. Let's agree that we will draft the measurement plan and ask the centre coordinators what capacity they have. We are not authorising another trial today, let alone a network-wide rollout. If we return with a feasible proposal, the committee can make a separate decision.",
+          "language": "en",
+          "roles": [
+            "A",
+            "B"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C1-04-Q1",
+            "type": "single_choice",
+            "prompt": "What is the main development in the discussion?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The speakers decide to withdraw the directory from every centre."
+              },
+              {
+                "id": "B",
+                "text": "They establish that the directory saves time and agree a rollout."
+              },
+              {
+                "id": "C",
+                "text": "They revise an interpretation of the trial and narrow the immediate request to developing a feasible evaluation plan."
+              },
+              {
+                "id": "D",
+                "text": "They replace enquiry measurement with a survey of directory appearance."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. No withdrawal authorised.\nB. Evidence and approval do not support this.\nC. Key C. Captures the change in claim and decision.\nD. Not proposed."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-04-Q2",
+            "type": "single_choice",
+            "prompt": "Why does the introduction of local enquiry records matter?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It proves the smaller centres had no enquiries before the trial."
+              },
+              {
+                "id": "B",
+                "text": "It changes the recording coverage, so fewer central requests cannot establish less network-wide work."
+              },
+              {
+                "id": "C",
+                "text": "It invalidates the central desk log as a record of central requests."
+              },
+              {
+                "id": "D",
+                "text": "It confirms the directory increased every volunteer's workload."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Not established.\nB. Key B. Distinguishes central routing from overall workload.\nC. The observation itself is retained.\nD. Unsupported."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-04-Q3",
+            "type": "single_choice",
+            "prompt": "What does A do after acknowledging the first limitation?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Withdraws the broad time-saving interpretation while retaining the narrower central-desk observation."
+              },
+              {
+                "id": "B",
+                "text": "Treats the correction as proof of a network-wide time increase."
+              },
+              {
+                "id": "C",
+                "text": "Rejects the local records and maintains the original causal claim."
+              },
+              {
+                "id": "D",
+                "text": "Claims that the central log already measures time rather than enquiries."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Revises scope, not all evidence.\nB. Not claimed.\nC. Opposite to the response.\nD. Confuses variables."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-04-Q4",
+            "type": "single_choice",
+            "prompt": "Why does B distinguish retrieval from verification?",
+            "options": [
+              {
+                "id": "A",
+                "text": "To establish that verification is always more costly than retrieval."
+              },
+              {
+                "id": "B",
+                "text": "To show that voluntary comments are equivalent to timed observations."
+              },
+              {
+                "id": "C",
+                "text": "To justify discarding the volunteers' accounts altogether."
+              },
+              {
+                "id": "D",
+                "text": "To identify different potential effects worth investigating without treating reported impressions as a measured net saving."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. No measured comparison.\nB. Explicitly denied.\nC. Comments identify questions.\nD. Key D. Preserves mechanisms and evidence limits."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-04-Q5",
+            "type": "single_choice",
+            "prompt": "Which proposed measurement best matches the revised evaluation?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Count how often the directory's title appears in meeting notes."
+              },
+              {
+                "id": "B",
+                "text": "Use consistent enquiry categories across participating centres and record both finding and checking time."
+              },
+              {
+                "id": "C",
+                "text": "Record only central desk requests again and assume they cover the network."
+              },
+              {
+                "id": "D",
+                "text": "Ask whether volunteers like the directory and treat preference as time saved."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Irrelevant.\nB. Key B. Matches A's revised proposal.\nC. Repeats the original flaw.\nD. Incompatible measure."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C1-04-Q6",
+            "type": "single_choice",
+            "prompt": "What is agreed at the end?",
+            "options": [
+              {
+                "id": "A",
+                "text": "A second trial with all centres is authorised immediately."
+              },
+              {
+                "id": "B",
+                "text": "The committee has rejected the directory permanently."
+              },
+              {
+                "id": "C",
+                "text": "Draft a measurement plan and consult coordinators about capacity; a further trial requires a separate decision."
+              },
+              {
+                "id": "D",
+                "text": "All centres have confirmed participation and a record checker has been appointed."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Explicitly not.\nB. No rejection.\nC. Key C. Correct scope and outstanding conditions.\nD. Both remain unresolved."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C2-01",
+        "module": "listening",
+        "cefr_target": "C2",
+        "title": "Trace layered attribution and argument in an extended lecture",
+        "estimated_minutes": 30,
+        "objectives": [
+          "Reconstruct an extended spoken argument whose apparent conclusion is successively reframed through quoted views, a counterexample, a distinction and a final synthesis. Attribute claims and keep the scope of a later qualification rather than treating a quoted proposition as the lecturer's own."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal/context. Reconstruct an extended spoken argument whose apparent conclusion is successively reframed through quoted views, a counterexample, a distinction and a final synthesis. Attribute claims and keep the scope of a later qualification rather than treating a quoted proposition as the lecturer's own.\nCORE-2 — Teach/model. Build a listening map: voice/source → claim → function → later revision → retained limit. First hear the trajectory; on replay note shifts in attributed speech, referents and what a contrast changes. A speaker may cite a compelling objection to expose its premise, not reject everything associated with it.\n\nNeutral pre-playback orientation: a lecturer discusses an exhibition team's way of explaining a restoration project.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written model: a fictional textile exhibition curator quotes a visitor saying that a timeline makes the display objective, then distinguishes the order of dates from the selection of events. The chronology may be accurate; the selection still shapes interpretation. The quoted praise, the curator's distinction and the resulting recommendation belong in separate notes. This is not assessed audio."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C2-01",
+          "source_text": "When people visit a restored building, they are often invited to notice the parts that have been returned to their original condition. There is a reassuring simplicity to that invitation, although the word original conceals a choice. Buildings have histories rather than a single birthday. One visitor may have in mind the day the building opened, another the period in which it became familiar to the neighbourhood. A later alteration can be historically significant without having been part of the first design. Let me use an imaginary restoration to illustrate why the way we explain such choices matters.\n\nThe exhibition team has prepared two diagrams of a small assembly hall. The first depicts the hall at the time of its opening; the second identifies additions made during the years in which it served as a training centre. A member of the team objects: if we show visitors both diagrams, surely we will undermine the claim that the restoration is historically faithful. I think the objection deserves a better answer than simply insisting that more information is always beneficial. Two diagrams could indeed create confusion if neither made clear which period it depicted. But the uncertainty in that case would be a feature of the explanation, not an inevitable consequence of showing more than one period.\n\nThere is another argument that sounds rather attractive. We might say that the building should be allowed to speak for itself. I would welcome that principle if it meant not dictating what visitors ought to feel. If, however, it meant presenting the restored hall without indicating which surviving features were retained and which were reconstructed, the apparent neutrality of the display would depend on visitors overlooking decisions that had already been made on their behalf. The absence of an explanatory label would not remove the interpretation; it would make its origin harder to identify.\n\nThis is where we need to distinguish uncertainty about a historical fact from openness about its significance. The team may be able to establish when a partition was installed and still have good reason to leave open the question of which period is most meaningful to a visitor. Conversely, inviting different personal responses is no substitute for acknowledging that a particular construction date is uncertain. In neither case do we improve the exhibition by pretending the other kind of uncertainty has disappeared.\n\nMy recommendation is therefore not to turn every label into a history of the entire building. Identify the period and evidence relevant to the restoration decision, mark any uncertainty in that evidence, and indicate how a visitor can examine the other period if it interests them. We can explain why a choice was made without suggesting that it is the only legitimate way to value the building. That, rather than the production of an apparently definitive account, is the kind of historical fidelity I would defend.",
+          "language": "en",
+          "roles": [
+            "speaker"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C2-01-Q1",
+            "type": "single_choice",
+            "prompt": "What role does the opening contrast between possible meanings of “original” play?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It establishes that restoration should always favour the most recent alteration."
+              },
+              {
+                "id": "B",
+                "text": "It makes a hidden choice of historical reference visible before the lecturer examines how that choice is explained."
+              },
+              {
+                "id": "C",
+                "text": "It proves that the opening date of a building cannot be known."
+              },
+              {
+                "id": "D",
+                "text": "It argues that visitors' memories are more reliable than documentary evidence."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. No period is given universal priority.\nB. Key B. It prepares the distinction that structures the argument.\nC. The issue is significance and reference, not universal uncertainty about dates.\nD. No such comparison is made."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-01-Q2",
+            "type": "single_choice",
+            "prompt": "How does the lecturer respond to the team member's objection about two diagrams?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Accepts that unclear diagrams could confuse, but locates that risk in the explanation rather than in showing two periods itself."
+              },
+              {
+                "id": "B",
+                "text": "Dismisses the objection because extra information can never confuse a visitor."
+              },
+              {
+                "id": "C",
+                "text": "Concedes that historical fidelity requires a single diagram."
+              },
+              {
+                "id": "D",
+                "text": "Recommends omitting both diagrams because their dates are unverified."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Preserves the objection's useful condition without endorsing its general conclusion.\nB. Explicitly rejected.\nC. Not the conclusion.\nD. Dates are not challenged in that example."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-01-Q3",
+            "type": "single_choice",
+            "prompt": "What is the function of the conditional welcome for letting the building “speak for itself”?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It endorses removing all interpretive information from exhibits."
+              },
+              {
+                "id": "B",
+                "text": "It implies that visitors should agree with the exhibition team's emotional response."
+              },
+              {
+                "id": "C",
+                "text": "It separates freedom of personal response from concealment of reconstruction choices."
+              },
+              {
+                "id": "D",
+                "text": "It withdraws the lecturer's earlier distinction between historical periods."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. The next qualification rejects that implication.\nB. The welcomed meaning is the opposite.\nC. Key C. The same slogan can license different practices.\nD. That distinction remains."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-01-Q4",
+            "type": "single_choice",
+            "prompt": "Why does the lecturer distinguish uncertainty about facts from openness about significance?",
+            "options": [
+              {
+                "id": "A",
+                "text": "To argue that uncertain construction dates should be treated as personal preferences."
+              },
+              {
+                "id": "B",
+                "text": "To suggest that known dates determine what a visitor ought to value."
+              },
+              {
+                "id": "C",
+                "text": "To establish that either factual evidence or visitor interpretation can replace the other."
+              },
+              {
+                "id": "D",
+                "text": "To show that documenting evidence and allowing different valuations are compatible, but neither resolves the other's uncertainty."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. Confuses evidence and valuation.\nB. The lecturer denies this implication.\nC. Both have distinct roles.\nD. Key D. Captures both directions of the distinction."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-01-Q5",
+            "type": "single_choice",
+            "prompt": "Which action best follows the final recommendation?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Label the restoration's relevant period and evidence, mark uncertainty and provide a route to explore another period."
+              },
+              {
+                "id": "B",
+                "text": "List all periods on every label so no interpretation can remain open."
+              },
+              {
+                "id": "C",
+                "text": "Identify only the reconstructed features and leave their historical basis implicit."
+              },
+              {
+                "id": "D",
+                "text": "Remove labels whenever visitors might value different periods."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Retains explanation without demanding exhaustive labels.\nB. Excessive detail and false closure.\nC. Omits relevant evidence and purpose.\nD. Treats open valuation as a reason to conceal choices."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-01-Q6",
+            "type": "single_choice",
+            "prompt": "Which synthesis preserves the lecture's layered conclusion?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Fidelity means reconstructing the earliest documented state and discouraging competing interpretations."
+              },
+              {
+                "id": "B",
+                "text": "Fidelity involves making the basis and limits of restoration choices recoverable while leaving room for different valuations."
+              },
+              {
+                "id": "C",
+                "text": "The lecturer concludes that factual accuracy is less important than emotional responses."
+              },
+              {
+                "id": "D",
+                "text": "Historical explanation should remain neutral by avoiding reference to any reconstruction decision."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Not advocated.\nB. Key B. Integrates the two diagrams, the slogan and the final distinction.\nC. No hierarchy of that kind is asserted.\nD. The lecturer shows why that apparent neutrality can conceal choices."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C2-02",
+        "module": "listening",
+        "cefr_target": "C2",
+        "title": "Recover pragmatic force and referents in compact exchanges",
+        "estimated_minutes": 30,
+        "objectives": [
+          "Track a naturally brisk discussion in which abbreviated replies, reformulation, an interrupted proposal and a local repair change the action under discussion. Interpret pragmatic force using surrounding turns and later uptake; do not equate quick assent, hedging or tone with agreement."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal/context. Track a naturally brisk discussion in which abbreviated replies, reformulation, an interrupted proposal and a local repair change the action under discussion. Interpret pragmatic force using surrounding turns and later uptake; do not equate quick assent, hedging or tone with agreement.\nCORE-2 — Teach/model. On replay reconstruct elliptical referents: what does “that”, “the other one”, or “as it stands” refer to at that moment? Separate agreement with a wording, a process and an operational decision. Record the original proposal, repair and remaining disagreement.\n\nNeutral pre-playback orientation: three colleagues discuss a proposed community magazine issue. Listen for how their proposals and references change.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written model: A says “Can we send the schedule?” B replies “The outline, perhaps—not the times.” A says “So the outline only?” B says “For internal checking.” The abbreviated assent is to a restricted object and audience, not permission to publish. This written illustration is not hearing evidence."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C2-02",
+          "source_text": "Nia: We have enough material for the issue, at least on paper. Could we tell the contributors we're going ahead with the evening launch?\n\nOwen: With the issue, yes. The evening is a different matter.\n\nPriya: I thought the room had been reserved.\n\nOwen: A room has been held for us until Friday. Not necessarily that one, and not for the hours in the draft notice.\n\nNia: Right, so we can put the notice out without the time—\n\nPriya: I'd rather we didn't call it a launch notice yet. People might take the word launch as a promise that there will be an event.\n\nNia: Even if we say details to follow?\n\nPriya: Especially if we say that. It suggests the event is settled and only the details remain. Could we let contributors know that the editorial work is continuing? They needn't hear about a venue at all.\n\nOwen: That would deal with the immediate message. It doesn't quite deal with the practical question, though. The evening option assumes one of the volunteers can stay late.\n\nNia: I wouldn't rule it out on that account. We haven't actually asked.\n\nOwen: Nor would I. I was objecting to treating the answer as already known, not to asking the question.\n\nPriya: Then an internal enquiry about availability, separately from the contributors' update?\n\nNia: Yes, that makes sense. And if the room is confirmed we can send the launch notice?\n\nOwen: Confirmed for the right hours, and with a volunteer. Even then, we'd need the editor to approve the event. I'm not the person who can give that permission.\n\nPriya: Perhaps leave the notice out of today's action list. We can draft it privately, of course, but the action is to find out whether the evening is feasible.\n\nNia: Fair enough. I'll change the heading on our task list from “confirm launch” to “check evening option”. Does the contributor message still say we're going ahead?\n\nPriya: With editing, yes. I'd make the object explicit this time.\n\nOwen: Agreed. We have enough material to continue editing. That's what we can say now.",
+          "language": "en",
+          "roles": [
+            "Nia",
+            "Owen",
+            "Priya"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C2-02-Q1",
+            "type": "single_choice",
+            "prompt": "What does Owen's first “yes” agree to?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The evening event, but not the printed issue."
+              },
+              {
+                "id": "B",
+                "text": "The publication schedule and a confirmed venue."
+              },
+              {
+                "id": "C",
+                "text": "Going ahead with work on the issue, not the evening launch."
+              },
+              {
+                "id": "D",
+                "text": "Sending a launch notice without a stated time."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. Reverses the distinction.\nB. Adds decisions not made.\nC. Key C. His immediate qualification and later turns delimit the assent.\nD. That proposal comes later and is not accepted."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-02-Q2",
+            "type": "single_choice",
+            "prompt": "Why does Priya object to “details to follow” in the notice?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It can imply that the event itself is settled and only arrangements remain."
+              },
+              {
+                "id": "B",
+                "text": "It necessarily reveals which venue is being held."
+              },
+              {
+                "id": "C",
+                "text": "She wants the contributors to approve the event."
+              },
+              {
+                "id": "D",
+                "text": "It announces that editorial work has stopped."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. She challenges an implication, not the omission of a time alone.\nB. It reveals no venue.\nC. No such approval role is proposed.\nD. Not its implication in this context."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-02-Q3",
+            "type": "single_choice",
+            "prompt": "What is Owen doing when he says “Nor would I” after Nia refuses to rule out the evening?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Withdrawing his concern about late volunteer availability."
+              },
+              {
+                "id": "B",
+                "text": "Refusing to consider the evening option."
+              },
+              {
+                "id": "C",
+                "text": "Confirming that a volunteer has already been found."
+              },
+              {
+                "id": "D",
+                "text": "Repairing a possible misunderstanding: he supports asking but not assuming the answer."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. The concern remains.\nB. Opposite to the elliptical agreement.\nC. Availability has not been checked.\nD. Key D. The following sentence makes the distinction explicit."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-02-Q4",
+            "type": "single_choice",
+            "prompt": "What is the status of a future launch notice if a suitable room and volunteer are confirmed?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It can be sent automatically because Owen has approved it."
+              },
+              {
+                "id": "B",
+                "text": "Feasibility conditions may be met, but the editor must still approve the event."
+              },
+              {
+                "id": "C",
+                "text": "The issue itself must be cancelled before the notice can be sent."
+              },
+              {
+                "id": "D",
+                "text": "The contributors' editorial update must wait for the event approval."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Owen explicitly lacks approval authority.\nB. Key B. Separates practical conditions from authority.\nC. Unsupported.\nD. The update is a separate immediate action."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-02-Q5",
+            "type": "single_choice",
+            "prompt": "What does the change from “confirm launch” to “check evening option” repair?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It transfers the decision authority to Nia."
+              },
+              {
+                "id": "B",
+                "text": "It changes the issue's editorial content."
+              },
+              {
+                "id": "C",
+                "text": "It prevents a feasibility enquiry from being recorded as a settled event decision."
+              },
+              {
+                "id": "D",
+                "text": "It records a decision that the evening cannot be feasible."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. No transfer of authority.\nB. The change is to an action heading.\nC. Key C. Preserves the narrower practical action.\nD. Neither feasibility nor refusal is established."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-02-Q6",
+            "type": "single_choice",
+            "prompt": "What are the final agreements?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Continue editing, give contributors an explicit editing update, and check the evening option internally; event approval remains separate."
+              },
+              {
+                "id": "B",
+                "text": "Announce a launch with details to follow and then ask volunteers."
+              },
+              {
+                "id": "C",
+                "text": "Publish the issue immediately and cancel the evening event."
+              },
+              {
+                "id": "D",
+                "text": "Obtain a venue confirmation and treat that as the editor's approval."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Integrates the distinct referents and decision boundaries.\nB. The notice is rejected.\nC. Neither is agreed.\nD. Confuses independent conditions."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C2-03",
+        "module": "listening",
+        "cefr_target": "C2",
+        "title": "Synthesise multiple spoken perspectives without false consensus",
+        "estimated_minutes": 30,
+        "objectives": [
+          "Follow a moderated multi-speaker discussion in which participants share vocabulary but use distinct criteria, respond to objections asymmetrically and make a limited joint recommendation. Represent each speaker's rationale and the unresolved relationship between criteria."
+        ],
+        "explanation": {
+          "en": "CORE-1 — Goal/context. Follow a moderated multi-speaker discussion in which participants share vocabulary but use distinct criteria, respond to objections asymmetrically and make a limited joint recommendation. Represent each speaker's rationale and the unresolved relationship between criteria.\nCORE-2 — Teach/model. Build a comparison grid: speaker → criterion → evidence → response to another speaker → remaining condition. Identify where shared words conceal different meanings; a joint action can be justified by different reasons.\n\nNeutral pre-playback orientation: a moderated discussion examines how a community storytelling programme should evaluate a proposed change.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written model: a choir organiser calls a rehearsal accessible because the room is near transport; a participant means that the printed music can be read easily. Both support a trial but for different reasons. A summary must preserve both criteria, not declare access fully established. This is a written model only."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C2-03",
+          "source_text": "Moderator: The storytelling programme has been running in small neighbourhood groups. A proposal would bring some sessions together in a larger hall. Before we talk about a trial, I'd like to know what each of you would count as continuity. The word appears in all three of your notes, but I suspect you mean rather different things by it.\n\nLeena: From the point of view of the coordinators, continuity means that a group can still meet when its usual facilitator is away. At present, when a session is cancelled, the other groups can't readily offer a replacement because their rooms are small. The larger hall might allow a session to go ahead with a substitute. I'm not saying people would necessarily attend it. We haven't tried the arrangement.\n\nTomas: For me the continuity worth protecting is the conversation itself. In the smaller group, someone can refer to a story told three weeks ago and expect the others to know what they mean. Bringing groups together might create new connections, which I welcome, but a larger meeting could also interrupt that shared thread. A record showing that the scheduled session took place would not tell us whether that continuity was preserved.\n\nRuth: And I would distinguish both from continuity of access. A participant might know the group and be willing to talk, but not be able to reach the larger hall. The travel enquiry we ran asked people already attending sessions how they usually got there. It did not ask those who had stopped attending. I don't want an apparently reassuring set of replies to settle a question we didn't ask.\n\nModerator: Leena, would you accept Tomas's point that a session can go ahead and still lose something the programme values?\n\nLeena: Entirely. I would still like to know whether we can avoid cancellations, but I wouldn't call the number of meetings an adequate success measure. In fact, I'd prefer to test a substitute arrangement in one existing group before assuming that bringing groups together is the way to achieve it.\n\nTomas: That would make the question more manageable. I would not make a new facilitator reproduce every earlier conversation. I'd ask whether participants can pick up a topic they consider important and whether newcomers can join it. Those are two different possibilities, and continuity need not mean that nothing changes.\n\nRuth: I could support investigating that smaller option, provided the enquiry includes people who haven't been coming recently. I don't yet have evidence about why they stopped. I wouldn't want the plan to assume it was travel, or assume it wasn't.\n\nModerator: So there are at least three things to design for: whether a session can be maintained, whether conversations can develop, and who can actually take part. Can we agree to draft an evaluation plan for one existing group, including a way to invite views from non-attenders, and establish whether a substitute is available? A trial itself would need a separate decision.\n\nLeena: Yes, that's a useful first step.\n\nTomas: Yes, provided the conversation measures aren't reduced to attendance.\n\nRuth: And provided the enquiry doesn't presume the reason someone stopped attending.",
+          "language": "en",
+          "roles": [
+            "Moderator",
+            "Leena",
+            "Tomas",
+            "Ruth"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C2-03-Q1",
+            "type": "single_choice",
+            "prompt": "Why does the moderator begin by asking what “continuity” means?",
+            "options": [
+              {
+                "id": "A",
+                "text": "To establish one dictionary definition before rejecting the others."
+              },
+              {
+                "id": "B",
+                "text": "To reveal that a shared term masks different evaluation goals."
+              },
+              {
+                "id": "C",
+                "text": "To obtain agreement on moving every group to the hall."
+              },
+              {
+                "id": "D",
+                "text": "To show that the three notes contradict the schedule."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. The discussion preserves different criteria.\nB. Key B. The opening structures the subsequent comparison.\nC. No such decision.\nD. No schedule contradiction is discussed."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-03-Q2",
+            "type": "single_choice",
+            "prompt": "Which distinction best represents Leena and Tomas's initial positions?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Leena focuses on maintaining sessions despite absences; Tomas focuses on the development of shared conversations even if sessions occur."
+              },
+              {
+                "id": "B",
+                "text": "Leena wants permanent consolidation; Tomas opposes every new connection."
+              },
+              {
+                "id": "C",
+                "text": "Leena measures access through travel; Tomas measures facilitator availability."
+              },
+              {
+                "id": "D",
+                "text": "Both treat the number of meetings as sufficient evidence."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. Distinguishes logistical and conversational continuity.\nB. Both positions are overstated.\nC. Misattributes criteria.\nD. Tomas explicitly rejects this inference."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-03-Q3",
+            "type": "single_choice",
+            "prompt": "What is Ruth's concern about the travel enquiry?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It establishes that travel is the main reason for every absence."
+              },
+              {
+                "id": "B",
+                "text": "It invalidates all replies from current participants."
+              },
+              {
+                "id": "C",
+                "text": "It samples current participants and therefore does not answer why others stopped attending."
+              },
+              {
+                "id": "D",
+                "text": "It proves a larger hall is less accessible than every current room."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "A. No reason for cessation is established.\nB. Their replies remain limited evidence.\nC. Key C. Identifies the missing group and evidence boundary.\nD. The enquiry does not establish that comparison."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-03-Q4",
+            "type": "single_choice",
+            "prompt": "How does Leena's later response change her initial proposal?",
+            "options": [
+              {
+                "id": "A",
+                "text": "She withdraws the aim of preventing cancellations altogether."
+              },
+              {
+                "id": "B",
+                "text": "She concludes that conversation continuity has already been demonstrated."
+              },
+              {
+                "id": "C",
+                "text": "She accepts a merger on the condition that current attendance is unchanged."
+              },
+              {
+                "id": "D",
+                "text": "She accepts that session counts are insufficient and proposes investigating substitution within one existing group."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "A. The aim is retained.\nB. No such evidence.\nC. She instead narrows the proposed investigation.\nD. Key D. Captures concession plus a revised means."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-03-Q5",
+            "type": "single_choice",
+            "prompt": "Why is Tomas's distinction between picking up topics and joining them important?",
+            "options": [
+              {
+                "id": "A",
+                "text": "It allows conversational continuity to include both existing threads and new participation, rather than requiring exact repetition."
+              },
+              {
+                "id": "B",
+                "text": "It proves newcomers have already improved the meetings."
+              },
+              {
+                "id": "C",
+                "text": "It means only long-standing participants can assess continuity."
+              },
+              {
+                "id": "D",
+                "text": "It reduces conversational continuity to a count of attendees."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "A. Key A. He explicitly allows change while preserving a meaningful thread.\nB. No observed result.\nC. Newcomers are explicitly relevant.\nD. Rejects that reduction."
+            },
+            "skill_tags": [
+              "listening.inference"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-03-Q6",
+            "type": "single_choice",
+            "prompt": "Which account of the closing agreement is most faithful?",
+            "options": [
+              {
+                "id": "A",
+                "text": "All speakers now define continuity solely as maintaining scheduled sessions."
+              },
+              {
+                "id": "B",
+                "text": "They agree to design a bounded evaluation and check substitute availability, with different criteria and conditions retained; a trial is not yet approved."
+              },
+              {
+                "id": "C",
+                "text": "They have approved a trial and confirmed a substitute."
+              },
+              {
+                "id": "D",
+                "text": "They agree travel explains the non-attendance and should be the sole measure."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "A. Criteria remain distinct.\nB. Key B. Synthesises shared action without erasing differences.\nC. Both remain pending.\nD. Ruth explicitly rejects assuming the reason."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          }
+        ]
+      },
+      {
+        "id": "LIS-C2-04",
+        "module": "listening",
+        "cefr_target": "C2",
+        "title": "Recover a qualified compromise from a complex spoken discussion",
+        "estimated_minutes": 30,
+        "objectives": [
+          "Follow embedded reported views, reformulation, conditional uptake and a late change of criterion in natural spoken English. Reconstruct what is agreed operationally versus what remains disputed in principle."
+        ],
+        "explanation": {
+          "en": "CORE-1: Follow embedded reported views, reformulation, conditional uptake and a late change of criterion in natural spoken English. Reconstruct what is agreed operationally versus what remains disputed in principle.\nCORE-2: Listen first for the question the speakers are trying to resolve. On replay, trace voice → reported position → qualification → what is accepted → what is unresolved. “I can live with that” can accept a procedure without endorsing its rationale; use the subsequent explanation, not intonation alone.\n\nNeutral learner orientation: hear a discussion about a proposed restoration trial and note how the speakers' positions develop. First listen for overall direction, then replay for conditions and reasons.\n\nCORE-3: Play the verified recording when available. Listen for the goal and replay for detail as needed. If playback cannot be verified, Listening remains UNASSESSED.\n\nCORE-4: After valid submission, review the option explanations and replay the recording to repair misunderstandings. The assessed transcript is not available before valid submission."
+        },
+        "examples": [
+          "Example text — not audio · Independent written model (not hearing evidence): a library volunteer quotes a member saying that the reading room should be silent, then agrees to test quiet periods but rejects a permanent silence rule. The quoted position belongs to the member; the temporary test is agreed, the principle is not. Do not show the actual script or keys before valid submission."
+        ],
+        "audio_asset": {
+          "id": "AUD-LIS-C2-04",
+          "source_text": "Chair: The former quarry is being considered for a short public interpretation trail. Some correspondence makes it sound as though we have to decide between preserving a working landscape and providing access. I wonder whether that is quite the decision before us. We're discussing a trial route, not the eventual management of the whole site.\n\nEcologist: That distinction helps, but I would not want the temporary route to become the default simply because it has been used. A survey last spring identified a sheltered section where nesting activity was recorded. It didn't establish that every part of the quarry is equally sensitive. Nor did it establish that the sheltered section will remain occupied throughout the year. My concern is with what would count as a reason to change a route once visitors have become accustomed to it.\n\nHistorian: I have heard the suggestion that we should put the interpretation panels at the points with the best surviving industrial features. That sounds reasonable, until you realise that some of the most informative traces are also the least visible from the permitted path. I am not asking for access to every trace. I would rather that the interpretation acknowledged the limits of what can be seen, instead of treating the visible features as a representative sample.\n\nChair: So, could we agree that a route might be useful even if it is not representative of the entire site?\n\nHistorian: Certainly, provided the panels explain the distinction. I would not call it an account of the whole quarry.\n\nEcologist: I can accept that description. What I cannot accept is an assumption that an educational route is therefore environmentally acceptable. If we trial it, the stopping condition needs to be explicit. I would support a reversible route outside the sheltered section, subject to a current survey.\n\nChair: That sounds like support for a trial with conditions, rather than agreement that this is the right permanent route. May I record it that way?\n\nEcologist: Yes. And if the survey calls the route into question, the trial should not start. If conditions change later, it should be suspended.\n\nHistorian: From my side, I would add that the panels should not imply that everything absent from the route is unimportant. A visitor should understand why a partial account is being offered.\n\nChair: Then the shared proposal is to prepare a reversible route and a qualified interpretation plan, pending the survey and the site committee's approval. We have not decided a permanent route, and we have not settled how future access should be balanced against conservation. I will record those as separate unresolved matters.",
+          "language": "en",
+          "roles": [
+            "Chair",
+            "Ecologist",
+            "Historian"
+          ],
+          "transcript_reveal": "after_submission",
+          "requires_real_playback": true,
+          "fallback": "UNASSESSED when the verified recording is unavailable, unplayable or incomplete."
+        },
+        "activities": [
+          {
+            "id": "LIS-C2-04-Q1",
+            "type": "single_choice",
+            "prompt": "What distinction does the chair introduce at the start?",
+            "options": [
+              {
+                "id": "A",
+                "text": "A trial route is a narrower decision than permanent management."
+              },
+              {
+                "id": "B",
+                "text": "Interpretation must precede any conservation survey."
+              },
+              {
+                "id": "C",
+                "text": "Public access and industrial preservation cannot coexist."
+              },
+              {
+                "id": "D",
+                "text": "The committee has approved a permanent route."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "Key A. A matches the explicit distinction; B invents order; C repeats a framing the chair questions; D reverses status. Repair: replay the opening and locate the scope of the decision."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-04-Q2",
+            "type": "single_choice",
+            "prompt": "What is the ecologist's concern about the temporary route becoming the default?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Visitors will inevitably damage all nesting sites."
+              },
+              {
+                "id": "B",
+                "text": "A spring survey shows that the entire site is permanently occupied."
+              },
+              {
+                "id": "C",
+                "text": "Familiarity could make later changes harder despite new evidence."
+              },
+              {
+                "id": "D",
+                "text": "A trial should be made permanent before visitors grow accustomed to it."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "C"
+            },
+            "feedback": {
+              "explanation_en": "Key C. A invents inevitability; B contradicts survey limits; C captures the concern about criteria for change; D reverses it. Repair: separate evidence recorded from the risk raised."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-04-Q3",
+            "type": "single_choice",
+            "prompt": "Why does the historian qualify the suggested panel locations?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The panels should avoid discussing industrial history."
+              },
+              {
+                "id": "B",
+                "text": "Visible traces may not represent the wider site."
+              },
+              {
+                "id": "C",
+                "text": "The best features are all on the permitted path."
+              },
+              {
+                "id": "D",
+                "text": "The historian requires visitors to see every trace."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "Key B. A contradicts interpretation goal; B captures visibility versus representativeness; C reverses the premise; D explicitly rejected. Repair: replay the reported suggestion and the response."
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-04-Q4",
+            "type": "single_choice",
+            "prompt": "What does the ecologist accept when saying “I can accept that description”?",
+            "options": [
+              {
+                "id": "A",
+                "text": "A permanent route is environmentally acceptable."
+              },
+              {
+                "id": "B",
+                "text": "The historian's interpretation removes the need for a survey."
+              },
+              {
+                "id": "C",
+                "text": "The entire quarry can be represented by the route."
+              },
+              {
+                "id": "D",
+                "text": "A route can be educationally useful without representing the entire site."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "D"
+            },
+            "feedback": {
+              "explanation_en": "Key D. A/B conflate educational and environmental criteria; C contradicts partial account; D follows the immediately preceding exchange. Repair: trace the referent of “that description.”"
+            },
+            "skill_tags": [
+              "listening.speaker_intention"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-04-Q5",
+            "type": "single_choice",
+            "prompt": "Which condition is explicitly stated for the trial?",
+            "options": [
+              {
+                "id": "A",
+                "text": "A current survey must support the route before it starts; later changes can require suspension."
+              },
+              {
+                "id": "B",
+                "text": "A spring survey guarantees that a route outside the sheltered section is safe."
+              },
+              {
+                "id": "C",
+                "text": "Visitors must endorse a permanent route before the trial starts."
+              },
+              {
+                "id": "D",
+                "text": "The historian can authorise the route if panels mention the limitations."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "A"
+            },
+            "feedback": {
+              "explanation_en": "Key A. A preserves start and stopping conditions; B overclaims old findings; C invents a condition; D misattributes authority. Repair: list condition before start and condition after start separately."
+            },
+            "skill_tags": [
+              "listening.detail"
+            ],
+            "evidence_weight": 0
+          },
+          {
+            "id": "LIS-C2-04-Q6",
+            "type": "single_choice",
+            "prompt": "What is the final status of the discussion?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The participants settle the long-term conservation/access balance."
+              },
+              {
+                "id": "B",
+                "text": "They agree to prepare a conditional proposal but leave permanent management unresolved."
+              },
+              {
+                "id": "C",
+                "text": "They reject all trials because no site-wide evidence exists."
+              },
+              {
+                "id": "D",
+                "text": "The site committee has approved the trial."
+              }
+            ],
+            "answer": {
+              "correct_option_id": "B"
+            },
+            "feedback": {
+              "explanation_en": "Key B. A contradicts explicit unresolved matter; B follows the chair's summary; C contradicts qualified support; D substitutes approval for a proposal pending it. Repair: replay final summary and distinguish proposal from decision."
+            },
+            "skill_tags": [
+              "listening.gist"
+            ],
+            "evidence_weight": 0
+          }
+        ]
       }
     ],
     "integrated_journey": {
