@@ -1,0 +1,3 @@
+# Focused transfer R1 — Academic PASS receipt
+
+Owner-supplied independent NotebookLM verdict: SLE-CURR1-TRANSFER-R1-20261129, reviewed packet Git blob 1f2357c5347ab64cc94e5011ba2104f29f7519b0, Master v2.2.0. Q1–Q5 PASS; A2-U06, A2-U07, B2-U02 PASS; formative /6 check PASS; MUST_FIX NONE. Optional: expandable Vietnamese guidance and three separate Q&A fields for A2-U07. No wording changes to the reviewed packet. Actual Gemini, engineering and production OUT_OF_SCOPE / NOT_TESTED. Teaching additions to existing Grammar lessons; independent tasks and post-attempt feedback retained separately in approved staging; B2 append targets existing main Knowledge transfer, not a duplicate lesson. No import or release authorization.
