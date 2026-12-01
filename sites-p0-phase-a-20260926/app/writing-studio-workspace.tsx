@@ -1,9 +1,11 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {WritingAIReview} from './writing-ai-review';
+import {generateWritingStudioAdaptivePlan} from '../infrastructure/browser/firebase-ai-browser';
+import type {AdaptivePlanResult} from '../domain/writing-studio-adaptive';
 import {buildStudioDocument,readSubmittedStudioVersion,sameStudioReview,STUDIO_WORKSPACE_KEY,STUDIO_FEEDBACK_PREFIX,type StudioReviewSelection} from './writing-studio-document';
 
-type StudioWindow=Window&{sleStudioOpenReview?:(candidate:StudioReviewSelection)=>void};
+type StudioWindow=Window&{sleStudioOpenReview?:(candidate:StudioReviewSelection)=>void;sleStudioGenerateAdaptive?:(settings:unknown)=>Promise<AdaptivePlanResult>};
 const CACHE_PREFIX='g-learning:english:ai-feedback:v1:'+STUDIO_FEEDBACK_PREFIX;
 
 function savedVersion(n:number){
@@ -27,6 +29,11 @@ export function WritingStudioWorkspace({showVi,onReturn}:{showVi:boolean;onRetur
  function attach(){
   const win=frame.current?.contentWindow as StudioWindow|null;
   if(!win)return;
+  win.sleStudioGenerateAdaptive=async settings=>{
+   if(frame.current?.contentWindow!==win)return {status:'unavailable',reason:'Writing Studio was closed. Open it again to request a plan.'};
+   const result=await generateWritingStudioAdaptivePlan(settings);
+   return frame.current?.contentWindow===win?result:{status:'unavailable',reason:'Writing Studio was closed. No plan was applied.'};
+  };
   win.sleStudioOpenReview=candidate=>{
    if(frame.current?.contentWindow!==win)return;
    const exact=savedVersion(candidate?.n);
