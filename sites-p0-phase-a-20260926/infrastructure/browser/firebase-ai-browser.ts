@@ -115,7 +115,6 @@ class FirebaseBrowserAILogicTransport implements FirebaseAILogicTransport{
           // Structured Writing ratings need more than 1,200 tokens when
           // including six rubric criteria and concise correction hints.
           maxOutputTokens:input.writingStudioAdaptive?8192:input.writingStudioStructured?3200:2400,
-          ...(input.writingStudioAdaptive?{temperature:input.temperature}:{}),
           ...(input.writingStudioStructured?{responseSchema:writingStudioOutputSchema()}:{}) ,
         },
       });
