@@ -81,6 +81,7 @@ function makeHarness({failSave=false}={}){
    if(name==='react')return fakeReact;
    if(name==='react/jsx-runtime')return require('react/jsx-runtime');
    if(name==='./writing-ai-review')return {WritingAIReview:StubAI};
+   if(name==='./writing-studio-workspace')return {WritingStudioWorkspace:()=>null}; // Separate real-browser workspace test covers this new entry.
    if(name==='../domain/writing-studio-reference')return {
      CEFR_WRITING_LEVELS:['A1','A2','B1','B2','C1','C2'],
      normalizeWritingStudioReference(value){
