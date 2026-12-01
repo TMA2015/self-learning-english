@@ -7,6 +7,7 @@ export type FirebaseAILogicGenerateInput={
   temperature:number;
   responseMimeType:'application/json';
   writingStudioStructured?:boolean;
+  writingStudioAdaptive?:boolean;
 };
 
 export interface FirebaseAILogicTransport{
