@@ -95,8 +95,52 @@ export function buildStudioDocument(){
  };
  $('livePlan').onclick=liveGenerate;
  modeView();
+ // The authoritative project owns native review records. Store synchronously
+ // against the exact existing workspace; never overwrite another tab's state.
+ window.sleStudioStoreReview=function(record){
+  try{
+   const sel=record?.selection,v=state.versions[sel?.n-1];
+   if(!v||record.schema!=='SLE_STUDIO_REVIEW_1'||sel.n!==v.n||sel.time!==v.time||sel.task!==state.task||sel.text!==v.text||sel.level!==template().level)return false;
+   const before=JSON.stringify(state);
+   if(localStorage.getItem(KEY)!==before)return false;
+   const old=v.nativeReviews;
+   if(old!==undefined&&(!Array.isArray(old)||old.length>=100))return false;
+   const copy=JSON.parse(JSON.stringify(record));
+   if(old?.some(item=>JSON.stringify(item)===JSON.stringify(copy)))return true;
+   v.nativeReviews=[...(old||[]),copy];
+   try{
+    const next=JSON.stringify(state);
+    if(next.length>MAX_FILE)throw Error();
+    localStorage.setItem(KEY,next);
+    if(localStorage.getItem(KEY)!==next)throw Error();
+   }catch{if(old===undefined)delete v.nativeReviews;else v.nativeReviews=old;return false;}
+   say('AI feedback saved with V'+v.n+'. Export the project to keep a backup.','reviewStatus');
+   if(state.tab==='review')renderReview();
+   return true;
+  }catch{return false;}
+ };
  const originalRenderReview=renderReview;
- renderReview=function(){originalRenderReview();nativeButton.disabled=!state.versions.length;};
+ renderReview=function(){
+  originalRenderReview();nativeButton.disabled=!state.versions.length;
+  if(typeof window.sleStudioReviewInfo!=='function')return;
+  const rows=$('history').querySelectorAll('.versionrow');
+  [...state.versions].reverse().forEach((v,i)=>{
+   const info=window.sleStudioReviewInfo(v.n);
+   if(!info||!rows[i])return;
+   const summary=rows[i].querySelector('summary');
+   if(summary)summary.textContent='V'+v.n+' · '+info;
+   rows[i].append(btn('View saved AI feedback',()=>{$('feedbackVersion').value=String(v.n);nativeButton.click();}));
+  });
+ };
+ const originalRenderCompare=renderCompare;
+ renderCompare=function(){
+  originalRenderCompare();
+  if(comparePair&&typeof window.sleStudioCompareInfo==='function'){
+   const info=window.sleStudioCompareInfo(...comparePair);
+   if(info)say(info,'compareScore');
+  }
+ };
+ window.sleStudioRefreshHistory=function(){if(state.tab==='review')renderReview();};
  if(state.tab==='review')renderReview();
 })();
 </script>`;
