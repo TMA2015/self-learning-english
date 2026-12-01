@@ -67,7 +67,8 @@ export function WritingAIReview({reviewId,task,fields,kind,enabled,sourceSample=
      const result=await requestWritingAI(task,fields,kind,responseLanguage,reviewMode,reviewMode==='any-topic'&&reference.kind==='cefr'?reference.level:null);
      // The learner may edit or navigate while a request is in flight. Never
      // display an old response as an assessment of a newer draft.
-     if(!mounted.current||!currentlyEligible.current||latestSignature.current!==requestedSignature||(verifySaved&&!verifySaved()))return;
+     if(!mounted.current||!currentlyEligible.current||latestSignature.current!==requestedSignature)return;
+     if(verifySaved&&!verifySaved())return;
      if(result.status==='validated'){
        if(reviewMode==='any-topic'&&(result.feedback.level!==null||
          !Number.isInteger(result.feedback.totalScore)||result.feedback.maxScore!==WRITING_STUDIO_MAX_SCORE||
