@@ -40,6 +40,7 @@ export function buildStudioDocument(){
  s=replaceOnce(s,'Offline prototype: submission saves a version locally. Copy the review request to Gemini or ChatGPT, then record the response below. No AI connection or automatic scoring yet.','Submit a version to save it locally. Open the website AI Tutor to request feedback on that exact saved version.');
  s=replaceOnce(s,'Studio V1.4 preview · Offline prototype · Local workspace · Export a project to keep a backup.','Writing Studio · Browser-local workspace · Export a project to keep a backup.');
  s=replaceOnce(s,'saved locally. Copy the request to obtain external feedback.','recorded. Open AI Tutor after a successful local save.');
+ s=replaceOnce(s,'Generate planning questions for this exact task. Your notes and drafts are not sent. For this offline HTML, copy the request to Gemini and paste its JSON response here.','Generate planning questions with Gemini. Only the task, CEFR target, selected writing type and optional word target are sent. Do not include personal information in the task. Your notes and drafts are not sent. Manual request/import remains available.');
  const adapter=`<script>
 (function(){
  'use strict';
@@ -62,8 +63,38 @@ export function buildStudioDocument(){
  for(const e of $('reviewActions').querySelectorAll('h3,hr,label[for="score"],label[for="feedback"]'))e.hidden=true;
  $('reviewActions').querySelectorAll('.field').forEach(e=>{if(e.querySelector('#score,#feedback'))e.hidden=true;});
  // No new provider call. The existing website's review button initiates it.
- // The manual Adaptive Plan remains as in the accepted source until its direct
- // existing-Firebase connection is separately integrated.
+ // Use the existing native Firebase bridge; never call the obsolete /api/plan.
+ const originalModeView=modeView;
+ modeView=function(){
+  originalModeView();
+  const adaptive=$('planMode').value==='ai';
+  $('livePlan').hidden=!adaptive;
+  $('livePlan').disabled=liveBusy;
+  if(adaptive&&liveBusy)$('start').disabled=true;
+ };
+ $('startView').onchange=modeView;
+ liveGenerate=async function(){
+  if(liveBusy)return;
+  let o;try{o=settings();if(o.mode!=='ai')return;}catch(e){say(e.message,'aiStatus');return;}
+  if(typeof window.sleStudioGenerateAdaptive!=='function'){say('Website AI Tutor is not connected. Use the offline or manual plan.','aiStatus');return;}
+  if(!confirm('Send this writing task and selected planning settings to Gemini? Your notes and drafts will not be sent. Do not include personal information.'))return;
+  const serial=++requestSerial,project=state;
+  liveBusy=true;modeView();say('Generating planning questions…','aiStatus');
+  try{
+   const response=await window.sleStudioGenerateAdaptive({task:o.task,level:o.level,target:o.target,preferredType:o.preferredType,writingTypeName:o.t.name});
+   if(serial!==requestSerial||state!==project)return;
+   if(response?.status!=='received'||typeof response.raw!=='string'){
+    say((typeof response?.reason==='string'?response.reason:'Gemini is unavailable.')+' Use the manual request or offline template.','aiStatus');return;
+   }
+   const next=parsePlan(response.raw,o);
+   $('aiResponse').value=response.raw;
+   say('Plan received. Review the proposed questions before starting.','aiStatus');
+   showPreview(next);
+  }catch{if(serial===requestSerial&&state===project)say('Gemini did not return a valid plan. Your project is unchanged. Use the manual request or offline template.','aiStatus');}
+  finally{liveBusy=false;modeView();}
+ };
+ $('livePlan').onclick=liveGenerate;
+ modeView();
  const originalRenderReview=renderReview;
  renderReview=function(){originalRenderReview();nativeButton.disabled=!state.versions.length;};
  if(state.tab==='review')renderReview();
