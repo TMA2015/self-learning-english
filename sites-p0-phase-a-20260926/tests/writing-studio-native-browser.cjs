@@ -1,0 +1,59 @@
+'use strict';
+// Real React + same-origin srcDoc + actual localStorage. Only AI boundaries
+// are replaced, so this cannot access Gemini, App Check or learner data.
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const http=require('node:http'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+(async()=>{
+ const {build}=await import('vite');
+ const out=path.join(root,'.sites-runtime/writing-studio-native-browser');
+ await build({root,configFile:false,logLevel:'error',plugins:[{
+  name:'sle-qa-native-studio-provider-stub',enforce:'pre',
+  resolveId(source,importer){
+   if(source==='../infrastructure/browser/firebase-ai-browser'&&importer?.endsWith('/app/writing-studio-workspace.tsx'))return '\0sle-qa-plan';
+   if(source==='../infrastructure/browser/client-services'&&importer?.endsWith('/app/writing-ai-review.tsx'))return '\0sle-qa-review';
+  },
+  load(id){
+   if(id==='\0sle-qa-plan')return "export async function generateWritingStudioAdaptivePlan(){return {status:'unavailable',reason:'Synthetic only'}}";
+   if(id==='\0sle-qa-review')return `
+   export async function requestWritingAI(task,fields,kind,responseLanguage,mode,target){
+    window.sleQARequests.push({task,fields,kind,responseLanguage,mode,target});
+    if(window.sleQAUnavailable)return {status:'unavailable',reason:'Synthetic provider unavailable'};
+    const text=fields.draft,score=text.includes('because')?4:3;
+    const ids=['task-response','ideas-and-support','organization','vocabulary','grammar-and-mechanics','register-and-tone'];
+    const criteria=ids.map(criterion=>({criterion,score,observation:'Synthetic observation',evidence:text,nextStep:'Add a detail'}));
+    return {status:'validated',feedback:{provider:'firebase-ai-logic',model:'synthetic',reviewedAt:Date.now(),kind:'draft',framework:'cefr',targetCEFR:target,rubricVersion:'cefr-written-production-2020-scored-v2',level:null,summary:'Synthetic review',exercise:'Practise a new sentence',strengths:[],improvements:[],corrections:[],criteria,scores:Object.fromEntries(ids.map(id=>[id,score])),totalScore:score*6,maxScore:30}};
+   }`;
+  }
+ }],define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,'tests/writing-studio-native-browser-entry.tsx'),formats:['iife'],name:'SleStudioNativeQA',fileName:()=> 'bundle.js'}}});
+ const bin=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(name=>{try{return cp.execFileSync('which',[name],{encoding:'utf8'}).trim()}catch{return ''}}).find(Boolean);
+ if(!bin)throw Error('Native Chromium missing');
+ const profile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-studio-native-'));
+ const bundle=fs.readFileSync(path.join(out,'bundle.js'));
+ const html='<!doctype html><meta charset="utf-8"><div id="app"></div><div id="sle-test-result">STARTED</div><script src="/bundle.js"></script>';
+ const server=http.createServer((req,res)=>{
+  // External script avoids altering the exact frozen HTML source in the bundle.
+  if(req.url==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(bundle);return;}
+  res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"});res.end(html);
+ });
+ async function open(url){
+  return new Promise((resolve,reject)=>{
+   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--virtual-time-budget=65000','--dump-dom','--user-data-dir='+profile,url],{stdio:['ignore','pipe','pipe']});
+   let stdout='',stderr='',expired=false;
+   const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},55000);
+   child.stdout.on('data',d=>stdout+=String(d));child.stderr.on('data',d=>stderr+=String(d));child.on('error',reject);
+   child.on('close',code=>{clearTimeout(timer);if(expired||code!==0)return reject(Error('Chrome exit '+code+' '+stderr.slice(-900)));
+    const result=stdout.match(/<div id="sle-test-result">([\s\S]*?)<\/div>/)?.[1]??'';
+    if(!result.startsWith('PASS_'))return reject(Error('Studio native browser FAILED: '+result.slice(0,1500)+' '+stderr.slice(-400)));
+    resolve(result);
+   });
+  });
+ }
+ try{
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
+  const url='http://127.0.0.1:'+server.address().port;
+  assert.equal(await open(url+'/?phase=save'),'PASS_SAVE_REASSESS');
+  assert.equal(await open(url+'/?phase=restore'),'PASS_RESTORE');
+  console.log(JSON.stringify({result:'PASS',gate:'Writing-Studio-native-React-Chromium',realLocalStorage:true,reload:true,savedV1V2:true,reassessment:true,providerFailurePreservesScore:true,syntheticProvider:true,liveProviderCalls:0}));
+ }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});}
+})().catch(e=>{console.error(e);process.exitCode=1});
