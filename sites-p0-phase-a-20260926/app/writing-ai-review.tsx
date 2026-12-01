@@ -12,9 +12,9 @@ function fingerprint(value:string){
  for(let i=0;i<value.length;i++){const c=value.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519);}
  return (a>>>0).toString(16)+(b>>>0).toString(16);
 }
-export function WritingAIReview({reviewId,task,fields,kind,enabled,sourceSample=false,responseLanguage='en',reviewMode='standard',reference={kind:'general'}}:{
+export function WritingAIReview({reviewId,task,fields,kind,enabled,sourceSample=false,responseLanguage='en',reviewMode='standard',reference={kind:'general'},verifySaved}:{
  reviewId:string;task:string;fields:Record<string,string>;
- kind:'draft'|'planning'|'revision';enabled:boolean;sourceSample?:boolean;responseLanguage?:'en'|'vi';reviewMode?:'standard'|'any-topic';reference?:WritingStudioReference;
+ kind:'draft'|'planning'|'revision';enabled:boolean;sourceSample?:boolean;responseLanguage?:'en'|'vi';reviewMode?:'standard'|'any-topic';reference?:WritingStudioReference;verifySaved?:()=>boolean;
 }){
  const signature=JSON.stringify([task,fields,kind,...(kind==='revision'?[responseLanguage]:[]),...(reviewMode==='any-topic'?[reviewMode,responseLanguage,WRITING_STUDIO_SCORING_VERSION,...(reference.kind==='cefr'?[reference.kind,reference.level,WRITING_STUDIO_CEFR_RUBRIC_VERSION]:[])]:[])]);
  const latestSignature=useRef(signature);
@@ -54,13 +54,14 @@ export function WritingAIReview({reviewId,task,fields,kind,enabled,sourceSample=
  },[storageKey,enabled]);
  async function request(){
    if(busy||!enabled)return;
+   if(verifySaved&&!verifySaved()){setFeedback(null);setReason('The saved version changed. Select it again before requesting feedback.');return;}
    setBusy(true);setReason('');
    const requestedSignature=signature;
    try{
      const result=await requestWritingAI(task,fields,kind,responseLanguage,reviewMode,reviewMode==='any-topic'&&reference.kind==='cefr'?reference.level:null);
      // The learner may edit or navigate while a request is in flight. Never
      // display an old response as an assessment of a newer draft.
-     if(!mounted.current||!currentlyEligible.current||latestSignature.current!==requestedSignature)return;
+     if(!mounted.current||!currentlyEligible.current||latestSignature.current!==requestedSignature||(verifySaved&&!verifySaved()))return;
      if(result.status==='validated'){
        if(reviewMode==='any-topic'&&(result.feedback.level!==null||
          !Number.isInteger(result.feedback.totalScore)||result.feedback.maxScore!==WRITING_STUDIO_MAX_SCORE||
