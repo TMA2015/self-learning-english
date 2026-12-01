@@ -87,6 +87,7 @@ const coreTests=[
 
 const fullRegressionTests=[
   "p0-writing-review-browser.cjs",
+  "writing-studio-native-browser.cjs",
   "foundation-writing-u01-browser.cjs",
   "foundation-writing-radio-layout-browser.cjs",
   "foundation-writing-u02-u03-browser.cjs",
