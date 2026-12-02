@@ -127,7 +127,8 @@ export function readC2ReviewHistory(attempts,packages,approvedPackage,attemptId,
 export function createC2ReviewSession(repository,owner,selection,readPolicy,provider,makeId,clock=Date.now){
  const {attemptId,activityId}=selection;
  const readOwned=async()=>({attempts:await repository.attempts(owner),packages:await repository.packages()});
- let busy=false,pending=null;
+ let busy=false,pending=null,epoch=0;
+ const currentPolicy=async token=>{const value=await readPolicy();return token===epoch?value:{...value,providerEligible:false}};
  const unavailable=reason=>({status:"unavailable",reason});
  async function load(){
   const {attempts,packages}=await readOwned(),policy=await readPolicy();
@@ -137,15 +138,17 @@ export function createC2ReviewSession(repository,owner,selection,readPolicy,prov
   const a=previous.records.at(-1),b=current.records.at(-1);
   const x=a?.result,y=b?.result;
   const comparable=x&&y&&y.provenance.previousDraftId===x.provenance.draftId&&x.provenance.activityId===y.provenance.activityId&&x.provenance.taskVersion===y.provenance.taskVersion&&x.provenance.sourceVersion===y.provenance.sourceVersion&&x.provenance.rubricVersion===y.provenance.rubricVersion&&x.score.textWeight===y.score.textWeight&&JSON.stringify(x.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]))===JSON.stringify(y.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]));
-  return {...current,eligible:policy?.providerEligible===true&&!!provider?.available,comparison:comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage}:null};
+  const eligible=!!provider?.available&&resolveC2LinkedWriting(attempts,packages,{attemptId,activityId,consent:true},policy).status==="resolved";
+  return {...current,eligible,comparison:comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage}:null};
  }
- async function save(){
-  if(!pending)return unavailable("no-pending-review");
+ async function save(token){
+  if(token!==epoch||!pending)return unavailable("no-pending-review");
   // Bind the append target to the exact prepared submission, independently
   // of the selection and repository callback. Do not use a client-provided ID.
   if(pending.snapshot.draftId!==attemptId||pending.snapshot.activityId!==activityId)return unavailable("selection-changed");
   try{
-   const policy=await readPolicy();
+   const policy=await currentPolicy(token);
+   if(token!==epoch)return unavailable("selection-changed");
    const result=repository.appendFormativeReview(owner,attemptId,(attempts,packages)=>prepareC2ReviewAppend(attempts,packages,policy,pending));
    if(result!=="saved")return {status:"save-pending",reason:"saved-context-changed"};
    pending=null;return {status:"saved"};
@@ -153,17 +156,18 @@ export function createC2ReviewSession(repository,owner,selection,readPolicy,prov
  }
  async function request(responseLanguage,consent){
   if(busy||pending)return unavailable("review-already-pending");
-  busy=true;
+  busy=true;const token=epoch;
   try{
-   const reply=await requestC2ReviewForStorage(readOwned,readPolicy,{attemptId,activityId,consent,responseLanguage},provider,makeId(),clock);
+   const reply=await requestC2ReviewForStorage(readOwned,()=>currentPolicy(token),{attemptId,activityId,consent,responseLanguage},provider,makeId(),clock);
+   if(token!==epoch)return unavailable("selection-changed");
    if(reply.status!=="ready-to-save")return reply;
-   pending=reply.pending;return await save();
+   pending=reply.pending;return await save(token);
   }catch{return unavailable("review-unavailable")}
   finally{busy=false}
  }
  async function retrySave(){
   if(busy)return unavailable("review-already-pending");
-  busy=true;try{return await save()}finally{busy=false}
+  busy=true;try{return await save(epoch)}finally{busy=false}
  }
- return {load,request,retrySave,discard(){if(!busy)pending=null;}};
+ return {load,request,retrySave,discard(){if(!busy)pending=null;},invalidate(){epoch++;pending=null;}};
 }

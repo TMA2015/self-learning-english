@@ -54,6 +54,9 @@ const root=path.resolve(__dirname,'..');
   const url='http://127.0.0.1:'+server.address().port;
   assert.equal(await open(url+'/?phase=save'),'PASS_SAVE_REASSESS');
   assert.equal(await open(url+'/?phase=restore'),'PASS_RESTORE');
+  assert.equal(await open(url+'/?phase=curriculum-save'),'PASS_CURRICULUM_SAVE');
+  assert.equal(await open(url+'/?phase=curriculum-restore'),'PASS_CURRICULUM_RESTORE');
+  console.log(JSON.stringify({result:'PASS',gate:'Curriculum Writing synthetic browser pilot',actualRepository:true,recoveryV2:true,saveRetryNoProvider:true,scope:'four-task isolated fixture; one representative browser flow',liveProviderCalls:0}));
   console.log(JSON.stringify({result:'PASS',gate:'Writing-Studio-native-React-Chromium',realLocalStorage:true,reload:true,savedV1V2:true,reassessment:true,providerFailurePreservesScore:true,syntheticProvider:true,liveProviderCalls:0}));
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

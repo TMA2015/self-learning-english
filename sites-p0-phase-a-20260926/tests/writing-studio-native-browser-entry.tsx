@@ -1,4 +1,5 @@
 import React from 'react';
+import {runCurriculumFixture} from './writing-curriculum-fixture.jsx';
 import {createRoot} from 'react-dom/client';
 import {AnyTopicWritingReview} from '../app/any-topic-writing-review';
 import {STUDIO_WORKSPACE_KEY} from '../app/writing-studio-document';
@@ -26,6 +27,7 @@ const project=()=>JSON.parse(read()||'{}');
 const text1='I like the school reading club. We read stories together.';
 const text2='I like the school reading club because we share stories and discuss new words.';
 async function run(){
+ if(phase==='curriculum-save'||phase==='curriculum-restore')return runCurriculumFixture(phase,result);
  if(phase==='save')localStorage.removeItem(STUDIO_WORKSPACE_KEY);
  qa.sleQARequests=[];
  createRoot(document.getElementById('app')!).render(<AnyTopicWritingReview/>);
