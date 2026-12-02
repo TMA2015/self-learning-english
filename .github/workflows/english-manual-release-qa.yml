@@ -85,6 +85,9 @@ jobs:
       - name: Frozen dependency install
         run: pnpm install --frozen-lockfile
 
+      - name: Early semantic TypeScript preflight before FFmpeg
+        run: pnpm exec tsc --noEmit --incremental false
+
       - name: Ensure FFmpeg and FFprobe with bounded installation
         run: |
           set -euo pipefail
