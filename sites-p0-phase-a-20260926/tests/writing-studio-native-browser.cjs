@@ -39,7 +39,7 @@ const root=path.resolve(__dirname,'..');
  });
  async function open(url,profileDir=profile){
   return new Promise((resolve,reject)=>{
-   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--virtual-time-budget=65000','--dump-dom','--user-data-dir='+profileDir,url],{stdio:['ignore','pipe','pipe']});
+   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--virtual-time-budget=90000','--dump-dom','--user-data-dir='+profileDir,url],{stdio:['ignore','pipe','pipe']});
    let stdout='',stderr='',expired=false;
    const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},55000);
    child.stdout.on('data',d=>stdout+=String(d));child.stderr.on('data',d=>stderr+=String(d));child.on('error',reject);
@@ -57,7 +57,7 @@ const root=path.resolve(__dirname,'..');
   assert.equal(await open(url+'/?phase=restore'),'PASS_RESTORE');
   assert.equal(await open(url+'/?phase=curriculum-save',curriculumProfile),'PASS_CURRICULUM_SAVE');
   assert.equal(await open(url+'/?phase=curriculum-restore',curriculumProfile),'PASS_CURRICULUM_RESTORE');
-  console.log(JSON.stringify({result:'PASS',gate:'Curriculum Writing synthetic browser pilot',actualRepository:true,recoveryV2:true,saveRetryNoProvider:true,scope:'four-task isolated fixture; one representative browser flow',liveProviderCalls:0}));
+  console.log(JSON.stringify({result:'PASS',gate:'Curriculum Writing synthetic browser pilot',actualRepository:true,recoveryV2:true,saveRetryNoProvider:true,scope:'all four exact task/source projections; save, revise and recover each',liveProviderCalls:0}));
   console.log(JSON.stringify({result:'PASS',gate:'Writing-Studio-native-React-Chromium',realLocalStorage:true,reload:true,savedV1V2:true,reassessment:true,providerFailurePreservesScore:true,syntheticProvider:true,liveProviderCalls:0}));
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});fs.rmSync(curriculumProfile,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

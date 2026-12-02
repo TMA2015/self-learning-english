@@ -41,7 +41,7 @@ function Fixture({activityId,initial}){
   }catch(e){setError(String(e));}
  }
  const task=c2WritingSourceContract(activityId);
- return <main><h1>Isolated C2 QA — {task.lessonId}</h1><details><summary>Task and sources</summary><p>{task.prompt}</p><p style={{whiteSpace:'pre-wrap'}}>{task.sourceText}</p></details>
+ return <main data-activity-id={activityId} data-attempt-id={attemptId??''}><h1>Isolated C2 QA — {task.lessonId}</h1><details><summary>Task and sources</summary><p>{task.prompt}</p><p style={{whiteSpace:'pre-wrap'}}>{task.sourceText}</p></details>
  <label>Writing response<textarea aria-label="Fixture writing response" value={draft} onChange={e=>setDraft(e.target.value)}/></label>
  <button disabled={!draft.trim()} onClick={()=>void submit()}>{attemptId?'Submit revision':'Submit original'}</button>
  {error&&<p role="alert">{error}</p>}{session&&<CurriculumWritingReview key={attemptId} session={session}/>}</main>;
@@ -50,24 +50,37 @@ function type(value){const el=document.querySelector('textarea');Object.getOwnPr
 async function consent(){const box=await wait(()=>document.querySelector('section[aria-label="Curriculum Writing Review"] input[type="checkbox"]'),'consent');if(!box.checked)box.click();}
 export async function runCurriculumFixture(phase,result){
  policy={packageVersion:version,packageDigest:await sourceDigest(source),providerEligible:true};
- const activityId=ids[0];
  if(phase==='curriculum-save'){
   await repo.addPackage({id,version,digest:policy.packageDigest,source,bundle:mapSeed(source),at:1});
-  const root=createRoot(document.getElementById('app'));root.render(<Fixture activityId={activityId}/>);
-  await wait(()=>document.querySelector('textarea'),'writing textarea');type(text1);await click('Submit original');
-  await consent();assert(requests===0,'no automatic AI on submission');await click('Get Curriculum feedback');
-  await wait(()=>document.body.textContent.includes('Text score: 60/100'),'V1 score');
-  type(text2);await click('Submit revision');await consent();failSave=true;await click('Get Curriculum feedback');
-  await wait(()=>button('Retry saving received feedback'),'retry save');assert(requests===2,'two explicit calls');
-  failSave=false;await click('Retry saving received feedback');await wait(()=>document.body.textContent.includes('Text score: 80/100'),'V2 score');
-  await wait(()=>document.querySelector('[aria-label="Curriculum revision comparison"]')?.textContent.includes('60/100 → 80/100'),'comparison');assert(requests===2,'no extra provider call on save retry');
-  failProvider=true;await click('Request updated Curriculum feedback');await wait(()=>document.body.textContent.includes('AI review is unavailable'),'provider failure');assert(document.body.textContent.includes('Text score: 80/100'),'previous feedback preserved');
-  const rows=await repo.attempts(owner);assert(rows.length===2&&rows.every(a=>a.formativeReviews?.length===1&&a.evidence.length===0),'both reviews retained; zero evidence');
+  const root=createRoot(document.getElementById('app'));
+  for(const activityId of ids){
+   const lesson=c2WritingSourceContract(activityId).lessonId;
+   const before=requests;
+   failProvider=false;failSave=false;
+   root.render(<Fixture key={activityId} activityId={activityId}/>);
+   await wait(()=>document.querySelector('main')?.dataset.activityId===activityId&&document.querySelector('textarea'),'writing '+lesson);
+   type(text1);await click('Submit original');await consent();
+   assert(requests===before,'no automatic AI on submission');
+   await click('Get Curriculum feedback');
+   await wait(()=>document.body.textContent.includes('Text score: 60/100'),'V1 score '+lesson);
+   const firstId=document.querySelector('main').dataset.attemptId;
+   assert(firstId,'first submitted ID');
+   type(text2);await click('Submit revision');
+   await wait(()=>{const current=document.querySelector('main')?.dataset.attemptId;return current&&current!==firstId;},'new submitted revision '+lesson);
+   await consent();failSave=true;await click('Get Curriculum feedback');
+   await wait(()=>button('Retry saving received feedback'),'retry save '+lesson);assert(requests===before+2,'two explicit calls');
+   failSave=false;await click('Retry saving received feedback');
+   await wait(()=>document.body.textContent.includes('Text score: 80/100'),'V2 score '+lesson);
+   await wait(()=>document.querySelector('[aria-label="Curriculum revision comparison"]')?.textContent.includes('60/100 → 80/100'),'comparison '+lesson);assert(requests===before+2,'no extra provider call on save retry');
+   failProvider=true;await click('Request updated Curriculum feedback');
+   await wait(()=>document.body.textContent.includes('AI review is unavailable'),'provider failure '+lesson);assert(document.body.textContent.includes('Text score: 80/100'),'previous feedback preserved');
+  }
+  const rows=await repo.attempts(owner);assert(rows.length===2*ids.length&&rows.every(a=>a.formativeReviews?.length===1&&a.evidence.length===0),'all four pairs retained; zero evidence');
   result.textContent='PASS_CURRICULUM_SAVE';
  }else if(phase==='curriculum-restore'){
-  const rows=await repo.attempts(owner);assert(rows.length===2,'browser reload');
-  const child=rows.find(a=>a.parentId);assert(child?.formativeReviews?.length===1,'restored review');
-  const backup=await exportLocalRecoveryV2();assert((await verifyLocalRecoveryV2(backup.text)).attempts===2,'recovery checksum');
+  const rows=await repo.attempts(owner);assert(rows.length===2*ids.length,'browser reload all four pairs');
+  const children=rows.filter(a=>a.parentId);assert(children.length===ids.length&&children.every(a=>a.formativeReviews?.length===1),'restored review pairs');
+  const backup=await exportLocalRecoveryV2();assert((await verifyLocalRecoveryV2(backup.text)).attempts===2*ids.length,'recovery checksum');
   // Disposable localhost test profile ONLY. Clear exact keys in the verified
   // fixture export, never Storage.clear(), and exercise actual Recovery V2.
   const envelope=JSON.parse(backup.text);
@@ -76,9 +89,15 @@ export async function runCurriculumFixture(phase,result){
   await restoreLocalRecoveryV2(backup.text,preview.token,true);
   const after=await repo.attempts(owner);assert(JSON.stringify(after)===JSON.stringify(rows),'exact attempt and feedback roundtrip');
   policy={...policy,providerEligible:false};
-  createRoot(document.getElementById('app')).render(<Fixture activityId={activityId} initial={child.id}/>);
-  await wait(()=>document.body.textContent.includes('Text score: 80/100'),'recovery UI readback');
-  assert(document.body.textContent.includes('60/100 → 80/100'),'matched comparison restored');assert(requests===0,'no provider on reload or recovery');
+  const root=createRoot(document.getElementById('app'));
+  for(const activityId of ids){
+   const child=children.find(a=>a.lessonId===c2WritingSourceContract(activityId).lessonId);
+   assert(child,'restored child');
+   root.render(<Fixture key={activityId} activityId={activityId} initial={child.id}/>);
+   await wait(()=>document.querySelector('main')?.dataset.activityId===activityId&&document.body.textContent.includes('Text score: 80/100'),'recovery UI readback '+activityId);
+   assert(document.body.textContent.includes('60/100 → 80/100'),'matched comparison restored');
+  }
+  assert(requests===0,'no provider on reload or recovery');
   result.textContent='PASS_CURRICULUM_RESTORE';
  }else throw Error('Unknown curriculum phase');
 }
