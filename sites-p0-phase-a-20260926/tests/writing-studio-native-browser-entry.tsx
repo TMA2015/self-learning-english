@@ -15,6 +15,12 @@ const wait=async<T,>(get:()=>T|undefined|null|false,message:string):Promise<T>=>
 };
 const button=(doc:Document,label:string)=>Array.from(doc.querySelectorAll('button')).find(b=>!b.disabled&&b.textContent?.trim().includes(label));
 const click=(doc:Document,label:string)=>{const b=button(doc,label);if(!b)throw Error('Missing button '+label);b.click()};
+function selectFeedbackVersion(doc:Document,version:number){
+ const select=doc.querySelector<HTMLSelectElement>('select#feedbackVersion');
+ if(!select)throw Error('Missing submitted-version selector');
+ select.value=String(version);
+ assert(select.value===String(version),'Submitted version '+version+' is not selectable');
+}
 const read=()=>localStorage.getItem(STUDIO_WORKSPACE_KEY);
 const project=()=>JSON.parse(read()||'{}');
 const text1='I like the school reading club. We read stories together.';
@@ -48,7 +54,7 @@ async function run(){
   click(document,'Return to writing');
   write(text2);
   await wait(()=>project().versions?.length===2,'V2 save');
-  (doc.getElementById('feedbackVersion') as HTMLSelectElement).value='2';
+  selectFeedbackVersion(doc,2);
   (doc.getElementById('nativeStudioReview') as HTMLButtonElement).click();
   await wait(()=>button(document,'Get AI feedback'),'V2 AI entry');
   click(document,'Get AI feedback');
@@ -67,7 +73,7 @@ async function run(){
   assert(readStudioReviewHistory(read(),1)[0]?.feedback.totalScore===18,'Restore V1');
   assert(readStudioReviewHistory(read(),2)[0]?.feedback.totalScore===24,'Restore V2');
   doc.querySelector<HTMLButtonElement>('[data-tab="review"]')!.click();
-  (doc.getElementById('feedbackVersion') as HTMLSelectElement).value='2';
+  selectFeedbackVersion(doc,2);
   (doc.getElementById('nativeStudioReview') as HTMLButtonElement).click();
   await wait(()=>document.body.textContent?.includes('Writing score: 24/30'),'restore actual React reviewer');
   assert(qa.sleQARequests!.length===0,'Restore without provider request');

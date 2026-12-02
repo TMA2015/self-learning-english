@@ -1,9 +1,21 @@
 #!/usr/bin/env node
 'use strict';
-// Executable subset of the sole canonical policy:
-// sites-p0-phase-a-20260926/docs/SLE_MASTER_CONTENT_AND_SELF_LEARNING_STANDARD.md
+// Executable subset of governance/SLE_TECHNICAL_STANDARD.md.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),dir=path.join(root,'.github/workflows');
+// Canonical document IDs and locations are stable identity contracts.
+// Semantic policy is reviewed at source, not tested by historical sentence matching.
+for(const [file,id] of [['AGENTS.md','SLE-AGENT-001'],['governance/SLE_MASTER_PLAN.md','SLE-MASTER-001'],['governance/SLE_ACADEMIC_STANDARD.md','SLE-ACADEMIC-001'],['governance/SLE_TECHNICAL_STANDARD.md','SLE-TECH-001']]){
+ const content=fs.readFileSync(path.join(root,file),'utf8');
+ assert(content.includes('**'+id+' ·'),'Missing canonical document identity: '+file);
+}
+// Audit tracked executable consumers and entry READMEs, not historical receipts.
+const {spawnSync}=require('node:child_process');
+const legacy='SLE_MASTER_CONTENT_AND_SELF_LEARNING_STANDARD.md';
+const scope=['*.cjs','*.mjs','*.js','*.ts','*.tsx','*.py','*.sh','*.yml','*.yaml','README.md',':(exclude)scripts/verify-actions-policy.cjs'];
+const refs=spawnSync('git',['grep','-l','-F',legacy,'--',...scope],{cwd:root,encoding:'utf8'});
+if(refs.error)throw refs.error;
+assert.equal(refs.status,1,'Legacy Master reference or incomplete source audit: '+(refs.stdout||refs.stderr||''));
 const files=fs.readdirSync(dir).filter(x=>/\.ya?ml$/.test(x)).sort();
 assert.deepEqual(files,['english-manual-release-qa.yml','english-pr-qa.yml'],
  'Exactly one PR QA and one English LIVE release workflow are allowed');
@@ -39,4 +51,21 @@ assert(pr.includes('run: node scripts/qa-scoped.mjs')&&live.includes('run: node 
 assert(live.indexOf('run: node scripts/qa-scoped.mjs')<deploy&&live.includes('FULL_QA')&&live.includes('SCOPED_QA'),'Selected QA must pass before deploy');
 assert(live.includes('SLE_QA_BASE: ${{ github.event.before }}')&&live.includes('SLE_ACTIONS_READ_TOKEN: ${{ github.token }}'),'Verify exact prior LIVE base for reduced QA');
 assert(pr.includes('SLE_QA_BASE: ${{ github.event.pull_request.base.sha }}')&&pr.includes('fetch-depth: 0')&&live.includes('fetch-depth: 0'));
+// A clean checkout must generate the exact existing Unit10 fixture before semantic tsc.
+const qaPackage=JSON.parse(fs.readFileSync(path.join(root,'sites-p0-phase-a-20260926/package.json'),'utf8'));
+assert.equal(qaPackage.scripts['qa:typecheck'],'node scripts/compose-unit10-v121-candidate.cjs && tsc --noEmit --incremental false','Typecheck must prepare the real fixture and fail closed on composer/compiler errors');
+// The workflow preflight is mandatory where FFmpeg installation precedes the runner.
+function verifyEarlyTypecheck(src,expected,mediaName){
+ const steps=src.split(/\n(?=      - name: )/);
+ const matches=steps.filter(s=>s.startsWith('      - name: Early semantic TypeScript preflight before FFmpeg\n'));
+ assert.equal(matches.length,1,'Exactly one early semantic typecheck step required');
+ assert.equal(matches[0].trimEnd(),expected,'Early typecheck must use the mandatory command and lane, without continue-on-error');
+ const install=steps.findIndex(s=>s.startsWith('      - name: Frozen dependency install\n'));
+ const media=steps.findIndex(s=>s.startsWith('      - name: '+mediaName+'\n'));
+ const check=steps.indexOf(matches[0]);
+ assert(install>=0&&check>install&&media>check,'Typecheck must follow frozen install and precede FFmpeg');
+}
+verifyEarlyTypecheck(pr,"      - name: Early semantic TypeScript preflight before FFmpeg\n        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}\n        working-directory: sites-p0-phase-a-20260926\n        run: pnpm run qa:typecheck",'Setup pinned FFmpeg and FFprobe binaries');
+verifyEarlyTypecheck(live,"      - name: Early semantic TypeScript preflight before FFmpeg\n        run: pnpm run qa:typecheck",'Ensure FFmpeg and FFprobe with bounded installation');
+
 console.log('CI_POLICY_PASS: single PR QA + owner-authorized main LIVE release, no Preview');
