@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {c2WritingSourceContract as get,c2WritingContractIds as ids} from '../ai/writing-formative-c2-sources.mjs';
-import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked,requestC2ReviewForStorage,prepareC2ReviewAppend,readC2ReviewHistory} from '../ai/writing-formative-c2-saved.mjs';
+import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked,requestC2ReviewForStorage,prepareC2ReviewAppend,readC2ReviewHistory,createC2ReviewSession} from '../ai/writing-formative-c2-saved.mjs';
 function check(assert,get,resolve,ids){
  const clone=x=>JSON.parse(JSON.stringify(x));
  for(const id of ids){
@@ -74,3 +74,29 @@ for(const id of ids()){
  const noCall=calls;prepareC2ReviewAppend(rows,[p],policy,pending.pending);assert.equal(calls,noCall);
 }
 console.log("C2 linked saved review contract PASS (synthetic provider only)");
+
+// Exercise the bound consumer with a simulated repository. Browser storage is
+// checked separately by the existing real Chromium and repository harnesses.
+for(const id of ids()){
+ const t=get(id),policy={providerEligible:true,packageVersion:"fixture",packageDigest:"synthetic-package"};
+ const a={id:"synthetic-v1",rootId:"synthetic-v1",lessonId:t.lessonId,packageId:"foundation",version:policy.packageVersion,status:"pending_review",createdAt:1,submittedAt:2,answers:{[id]:"Earlier wording."}};
+ const b={...a,id:"synthetic-v2",parentId:a.id,createdAt:3,submittedAt:4,answers:{[id]:"Revised wording."}};
+ const p={id:a.packageId,version:a.version,digest:policy.packageDigest,source:{lessons:[{id:a.lessonId,module:"writing",cefr_target:"C2",activities:[{id,type:"extended_response",prompt:t.prompt}],explanation:{en:"**CORE-3 — Independent source bundle (fictional).**\n"+t.sourceText+"\n**CORE-4 — Repair.**"}}]}};
+ let rows=[a,b],calls=0,serial=0,fail=false,eligible=true;
+ const repo={async attempts(owner){assert.equal(owner,"fixture-owner");return rows},async packages(){return [p]},appendFormativeReview(owner,attemptId,prepare){assert.equal(owner,"fixture-owner");if(fail)throw Error("quota");const rec=prepare(rows,[p]);if(!rec)return "unavailable";assert.equal(rec.result.provenance.draftId,attemptId);rows=rows.map(a=>a.id===attemptId?{...a,formativeReviews:[...(a.formativeReviews??[]),rec]}:a);return "saved"}};
+ const provider={available:true,async generate(request){calls++;const i=request.input,band=i.revisionSubmitted?4:3;return {provider:"firebase-ai-logic",model:"synthetic-only",result:{provenance:i.provenance,criteria:i.active.map(k=>({id:k,band,kind:"strength",evidence:k==="V"?{before:{field:"previousText",quote:"Earlier wording."},after:{field:"draft",quote:"Revised wording."}}:{field:"draft",quote:i.draft},reason:"Synthetic fixture",repair:"Check your change."}))}}}};
+ const session=attemptId=>createC2ReviewSession(repo,"fixture-owner",{attemptId,activityId:id},()=>({...policy,providerEligible:eligible}),provider,()=>"review-fixture-"+String(++serial),()=>100);
+ const first=session(a.id),second=session(b.id);
+ assert.equal((await first.load()).records.length,0);
+ assert.equal((await first.request("en",false)).status,"unavailable");assert.equal(calls,0);
+ assert.equal((await first.request("en",true)).status,"saved");assert.equal(calls,1);
+ fail=true;assert.equal((await second.request("en",true)).status,"save-pending");assert.equal(calls,2);
+ assert.equal((await second.load()).records.length,0);
+ assert.equal((await second.request("en",true)).status,"unavailable");assert.equal(calls,2);
+ fail=false;assert.equal((await second.retrySave()).status,"saved");assert.equal(calls,2);
+ const reopened=session(b.id);const history=await reopened.load();
+ assert.equal(history.records.length,1);assert.deepEqual(history.comparison,{before:60,after:80,caution:false});
+ eligible=false;assert.equal((await reopened.load()).eligible,false);assert.equal((await reopened.load()).records.length,1);
+ assert.equal((await reopened.request("en",true)).status,"unavailable");assert.equal(calls,2);
+}
+console.log("C2 bound review session PASS (simulated repository/provider)");

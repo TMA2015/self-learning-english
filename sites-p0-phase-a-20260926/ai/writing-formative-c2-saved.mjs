@@ -121,3 +121,49 @@ export function readC2ReviewHistory(attempts,packages,approvedPackage,attemptId,
   return {records,invalid};
  }catch{return {records:[],invalid:1}}
 }
+
+// Construct in the trusted runtime, never from editable lesson/answer fields.
+// The isolated test package is not authorization to enable a live provider.
+export function createC2ReviewSession(repository,owner,selection,readPolicy,provider,makeId,clock=Date.now){
+ const {attemptId,activityId}=selection;
+ const readOwned=async()=>({attempts:await repository.attempts(owner),packages:await repository.packages()});
+ let busy=false,pending=null;
+ const unavailable=reason=>({status:"unavailable",reason});
+ async function load(){
+  const {attempts,packages}=await readOwned(),policy=await readPolicy();
+  const current=readC2ReviewHistory(attempts,packages,policy,attemptId,activityId);
+  const matches=attempts.filter(a=>a.id===attemptId),parentId=matches.length===1?matches[0].parentId:undefined;
+  const previous=parentId?readC2ReviewHistory(attempts,packages,policy,parentId,activityId):{records:[],invalid:0};
+  const a=previous.records.at(-1),b=current.records.at(-1);
+  const x=a?.result,y=b?.result;
+  const comparable=x&&y&&y.provenance.previousDraftId===x.provenance.draftId&&x.provenance.activityId===y.provenance.activityId&&x.provenance.taskVersion===y.provenance.taskVersion&&x.provenance.sourceVersion===y.provenance.sourceVersion&&x.provenance.rubricVersion===y.provenance.rubricVersion&&x.score.textWeight===y.score.textWeight&&JSON.stringify(x.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]))===JSON.stringify(y.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]));
+  return {...current,eligible:policy?.providerEligible===true&&!!provider?.available,comparison:comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage}:null};
+ }
+ async function save(){
+  if(!pending)return unavailable("no-pending-review");
+  // Bind the append target to the exact prepared submission, independently
+  // of the selection and repository callback. Do not use a client-provided ID.
+  if(pending.snapshot.draftId!==attemptId||pending.snapshot.activityId!==activityId)return unavailable("selection-changed");
+  try{
+   const policy=await readPolicy();
+   const result=repository.appendFormativeReview(owner,attemptId,(attempts,packages)=>prepareC2ReviewAppend(attempts,packages,policy,pending));
+   if(result!=="saved")return {status:"save-pending",reason:"saved-context-changed"};
+   pending=null;return {status:"saved"};
+  }catch{return {status:"save-pending",reason:"storage-unavailable"}}
+ }
+ async function request(responseLanguage,consent){
+  if(busy||pending)return unavailable("review-already-pending");
+  busy=true;
+  try{
+   const reply=await requestC2ReviewForStorage(readOwned,readPolicy,{attemptId,activityId,consent,responseLanguage},provider,makeId(),clock);
+   if(reply.status!=="ready-to-save")return reply;
+   pending=reply.pending;return await save();
+  }catch{return unavailable("review-unavailable")}
+  finally{busy=false}
+ }
+ async function retrySave(){
+  if(busy)return unavailable("review-already-pending");
+  busy=true;try{return await save()}finally{busy=false}
+ }
+ return {load,request,retrySave,discard(){if(!busy)pending=null;}};
+}
