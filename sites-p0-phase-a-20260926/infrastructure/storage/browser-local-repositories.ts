@@ -314,7 +314,7 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
     else delete next.formativeReviews;
     rows[index]=next;
     writeJSON(this.storage,this.attemptsKey(owner),rows);
-    return clone(value);
+    return clone(next);
   }
 
   private assertNoRecording(value:Partial<AcademicAttempt>){

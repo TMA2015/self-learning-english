@@ -90,6 +90,42 @@ class MemoryStorage{
     /IndexedDB/
   );
 
+
+  // Storage contract only: actual C2 record validation is tested by the
+  // formative adapter. The repository callback here deliberately uses a fixture.
+  const w={...attempt,id:'writing-v1-fixture',lessonId:'WRI-C2-01',rootId:'writing-v1-fixture',status:'pending_review',submittedAt:3,answers:{'WRI-C2-01-Q1':'Saved response.'}};
+  await academic.start('family-a',w);
+  const record={id:'review-fixture-001',reviewedAt:4,responseLanguage:'en',result:{fixture:true}};
+  const prepare=(rows,packages)=>rows.some(a=>a.id===w.id)&&packages.some(p=>p.digest===pkg.digest)?record:null;
+  const readW=async()=>(await academic.attempts('family-a')).find(a=>a.id===w.id);
+  assert.equal(academic.appendFormativeReview('family-b',w.id,prepare),'unavailable');
+  assert.equal(academic.appendFormativeReview('family-a',w.id,prepare),'saved');
+  assert.equal(academic.appendFormativeReview('family-a',w.id,prepare),'saved');
+  assert.deepEqual((await readW()).formativeReviews,[record]);
+  assert.equal(academic.appendFormativeReview('family-a',w.id,()=>({...record,result:{different:true}})),'unavailable');
+  assert.equal(academic.appendFormativeReview('family-a',w.id,()=>null),'unavailable');
+  const second={...record,id:'review-fixture-002',reviewedAt:5};
+  const originalSet=storage.setItem.bind(storage);
+  storage.setItem=()=>{throw Error('fixture write failure')};
+  assert.throws(()=>academic.appendFormativeReview('family-a',w.id,()=>second),/fixture write failure/);
+  storage.setItem=originalSet;
+  assert.deepEqual((await readW()).formativeReviews,[record]);
+  assert.equal(academic.appendFormativeReview('family-a',w.id,()=>second),'saved');
+  // A previously read adult approval must not overwrite reviews saved later.
+  const approved=await academic.approve('family-a',{...w,status:'approved'});
+  assert.deepEqual(approved.formativeReviews,[record,second]);
+  assert.deepEqual((await readW()).answers,w.answers);
+  assert.deepEqual((await readW()).evidence,w.evidence);
+  await academic.saveDraft('family-a',w.id,{formativeReviews:[]});
+  assert.deepEqual((await readW()).formativeReviews,[record,second]);
+  const recoveryKey='g-learning:english:v1:recovery-pending-v2';
+  storage.setItem(recoveryKey,'fixture');
+  assert.equal(academic.appendFormativeReview('family-a',w.id,()=>({...record,id:'review-fixture-003'})),'unavailable');
+  storage.removeItem(recoveryKey);
+  const reopened=new BrowserLocalAcademicRepository(storage);
+  assert.deepEqual((await reopened.attempts('family-a')).find(a=>a.id===w.id).formativeReviews,[record,second]);
+  assert.equal((await reopened.attempts('family-b')).length,0);
+
   const factory=browserLocalRepositories('family-c','primary',storage);
   assert.equal(factory.scope.ownerId,'family-c');
   assert.ok(factory.learning&&factory.academic);
