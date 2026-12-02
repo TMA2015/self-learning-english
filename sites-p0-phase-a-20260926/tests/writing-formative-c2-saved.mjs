@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import {c2WritingSourceContract as get,c2WritingContractIds as ids} from '../ai/writing-formative-c2-sources.mjs';
+import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked} from '../ai/writing-formative-c2-saved.mjs';
+function check(assert,get,resolve,ids){
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ for(const id of ids){
+  const t=get(id),request={activityId:id,attemptId:"synthetic-c2-v1",consent:true};
+  const policy={providerEligible:true,packageVersion:"fixture",packageDigest:"synthetic-package"};
+  const a={id:request.attemptId,lessonId:t.lessonId,packageId:"foundation",version:policy.packageVersion,status:"pending_review",submittedAt:1,answers:{[id]:"Synthetic learner response, not an actual assessment."}};
+  const marker="**CORE-3 — Independent source bundle (fictional).**";
+  const p={id:a.packageId,version:a.version,digest:policy.packageDigest,source:{lessons:[{id:a.lessonId,module:"writing",cefr_target:"C2",activities:[{id,type:"extended_response",prompt:t.prompt}],explanation:{en:"**CORE-2 — Teach/model.** Do not send this model.\n\n"+marker+"\n"+t.sourceText+"\n\n**CORE-4 — Feedback/repair.**"}}]}};
+  const run=(aa=[a],pp=[p],rr=request,pol=policy)=>resolve(aa,pp,rr,pol);
+  const v=run();
+  assert(v.status==="resolved","resolve "+id);
+  assert(v.snapshot.sources[0]===t.sourceText,"exact source");
+  assert(v.snapshot.task===t.prompt,"exact task");
+  assert(v.snapshot.revisionSubmitted===false,"revision pending");
+  assert(!JSON.stringify(v.snapshot).includes("Do not send this model"),"no model");
+  const dup=clone(p);dup.source.lessons[0].explanation.en=dup.source.lessons[0].explanation.en.replace("\n\n**CORE-4",`\n\n${id} — ${t.prompt}\n\n**CORE-4`);
+  assert(run([a],[dup]).status==="resolved","duplicate prompt layout");
+  const bad=clone(p);bad.source.lessons[0].explanation.en=bad.source.lessons[0].explanation.en.replace(t.sourceText,t.sourceText+" Extra claim.");
+  assert(run([a],[bad]).reason==="source-version-mismatch","source mismatch");
+  const wrong=clone(p);wrong.source.lessons[0].activities[0].prompt+=" Changed.";
+  assert(run([a],[wrong]).reason==="task-version-mismatch","task mismatch");
+  assert(run([a],[p],{...request,consent:false}).status==="unavailable","consent");
+  assert(run([a],[p],request,{...policy,packageDigest:"wrong"}).status==="unavailable","digest");
+  assert(run([a],[p],{...request,activityId:"WRI-C2-05"}).status==="unavailable","audio excluded");
+  assert(run([{...a,parentId:"prior"}]).reason==="structured-revision-context-required","no inferred V1");
+  assert(run([a],[p],{...request,revisionSubmitted:true}).reason==="structured-revision-context-required","no fake V score");
+ }
+}
+check((ok,msg)=>assert.ok(ok,msg),get,resolveC2InitialWriting,ids());
+console.log('C2 initial saved-source resolution PASS (synthetic package only)');
+
+// Linked V1/V2 uses existing attempt ancestry; never infer a pair from retakes.
+for(const id of ids()){
+ const t=get(id),policy={providerEligible:true,packageVersion:"fixture",packageDigest:"synthetic-package"};
+ const a={id:"synthetic-v1",rootId:"synthetic-v1",lessonId:t.lessonId,packageId:"foundation",version:policy.packageVersion,status:"pending_review",createdAt:1,submittedAt:2,answers:{[id]:"Earlier wording."}};
+ const b={...a,id:"synthetic-v2",parentId:a.id,createdAt:3,submittedAt:4,answers:{[id]:"Revised wording. I explain the change."}};
+ const p={id:a.packageId,version:a.version,digest:policy.packageDigest,source:{lessons:[{id:a.lessonId,module:"writing",cefr_target:"C2",activities:[{id,type:"extended_response",prompt:t.prompt}],explanation:{en:"**CORE-3 — Independent source bundle (fictional).**\n"+t.sourceText+"\n**CORE-4 — Repair.**"}}]}};
+ const req={activityId:id,attemptId:b.id,consent:true,previousText:"Injected previous text",revisionNote:"Injected note"};
+ const run=(rows=[a,b],request=req,pol=policy)=>resolveLinked(rows,[p],request,pol);
+ const resolved=run();assert.equal(resolved.status,"resolved");assert.equal(resolved.snapshot.previousDraftId,a.id);assert.equal(resolved.snapshot.previousText,a.answers[id]);assert.equal(resolved.snapshot.draft,b.answers[id]);assert.equal(resolved.snapshot.revisionSubmitted,true);assert.equal(resolved.snapshot.revisionNote,undefined);
+ assert.equal(run([a,b],{...req,attemptId:a.id}).snapshot.revisionSubmitted,false);
+ assert.equal(run([a,b],{...req,attemptId:a.id,revisionSubmitted:true}).status,"unavailable");
+ const independent={...b,rootId:b.id};delete independent.parentId;
+ assert.equal(run([a,independent]).snapshot.revisionSubmitted,false);
+ for(const rows of [[b],[a,a,b],[{...a,rootId:"other"},b],[{...a,status:"started"},b],[{...a,version:"older"},b],[{...a,packageId:"different"},b],[{...a,submittedAt:5},b],[{...a,parentId:b.id},b],[a,{...b,parentId:b.id}],[a,{...b,rootId:"other"}],[{...a,answers:{}},b]])assert.equal(run(rows).status,"unavailable");
+ let calls=0,rows=[a,b],currentPolicy=policy,mutate=()=>{};
+ const provider={available:true,async generate(request){calls++;const i=request.input;
+  const result={provider:"firebase-ai-logic",model:"synthetic-only",result:{provenance:i.provenance,criteria:i.active.map(k=>({id:k,band:4,kind:"strength",evidence:k==="V"?{before:{field:"previousText",quote:"Earlier wording."},after:{field:"draft",quote:"Revised wording."}}:{field:"draft",quote:"Revised wording."},reason:"Synthetic fixture",repair:"Check your change."}))}};
+  mutate();return result;}};
+ const execute=()=>reviewLinked(async()=>({attempts:rows,packages:[p]}),async()=>currentPolicy,req,provider);
+ const result=await execute();assert.equal(result.status,"validated");assert.equal(result.score.textScore,80);assert.equal(result.score.finalScore,80);assert.equal(result.proficiencyWeight,0);
+ mutate=()=>{rows=[a,{...b,answers:{[id]:"Changed while waiting."}}]};assert.equal((await execute()).reason,"saved-context-changed");
+ rows=[a,b];mutate=()=>{currentPolicy={...policy,providerEligible:false}};assert.equal((await execute()).reason,"saved-context-changed");
+ const before=calls;assert.equal((await execute()).status,"unavailable");assert.equal(calls,before);
+}
+console.log("C2 linked saved review contract PASS (synthetic provider only)");
