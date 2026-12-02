@@ -6,7 +6,7 @@ Self-Learning English (SLE) is a browser-based English self-study application. P
 
 ## Governance
 
-Start with [AGENTS.md](AGENTS.md) and the owner-approved canonical sources on `main`: [Master Plan](governance/SLE_MASTER_PLAN.md), [Academic Standard](governance/SLE_ACADEMIC_STANDARD.md) and [Technical Standard](governance/SLE_TECHNICAL_STANDARD.md). Each defines its own scope; update the relevant file rather than creating competing copies. This change is effective only after owner-approved activation and merge. Historical policies and review receipts remain evidence in Git history, not operating rules.
+Start with [AGENTS.md](AGENTS.md) and the owner-approved canonical sources on `main`: [Master Plan](governance/SLE_MASTER_PLAN.md), [Academic Standard](governance/SLE_ACADEMIC_STANDARD.md) and [Technical Standard](governance/SLE_TECHNICAL_STANDARD.md). Each defines its own scope; update the relevant file rather than creating competing copies. Governance R2 is ACTIVE since 2026-12-02 (owner-approved PR #260 merged); the canonical documents on `main` govern. Historical policies and review receipts remain evidence in Git history, not operating rules.
 
 ## Simple working process
 

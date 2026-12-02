@@ -1,7 +1,7 @@
 # SELF-LEARNING ENGLISH — MASTER PLAN
 
 **SLE-MASTER-001 · v3.0.0 · 02/12/2026**  
-**Trạng thái:** chỉ có hiệu lực sau khi Owner phê duyệt kích hoạt và bản này được merge vào `main`; trước đó là bản migration.  
+**Trạng thái:** Governance R2 ACTIVE từ 02/12/2026 (Owner phê duyệt, PR #260 đã merge). Bản hiệu lực là bản trên `main`.  
 **Canonical:** `governance/SLE_MASTER_PLAN.md`  
 Repository: `TMA2015/self-learning-english`.
 

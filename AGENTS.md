@@ -1,7 +1,7 @@
 # AGENTS.md — SELF-LEARNING ENGLISH
 
 **SLE-AGENT-001 · v1.0.0 · 02/12/2026**  
-**Trạng thái:** chỉ có hiệu lực sau khi Owner phê duyệt kích hoạt và bản này được merge vào `main`; trước đó là bản migration. Canonical: `/AGENTS.md`.  
+**Trạng thái:** Governance R2 ACTIVE từ 02/12/2026 (Owner phê duyệt, PR #260 đã merge). Bản hiệu lực là bản trên `main`. Canonical: `/AGENTS.md`.  
 Phạm vi: mọi Agent, phiên ChatGPT/Work, automation và người tham gia `TMA2015/self-learning-english`.
 
 ## 1. Trách nhiệm và nguồn điều hành
@@ -24,7 +24,7 @@ Trong giai đoạn DRAFT/MIGRATING, xác minh nguồn đang hiệu lực trên m
 
 ## 2. Bắt đầu, tiếp tục và phối hợp
 
-Xác minh nhiệm vụ gốc, checkpoint mới nhất Issue #112 hoặc Issue chuyên biệt được giao, exact branch/PR, main, current verdict/CI/LIVE khi liên quan, quyền được cấp và vùng phải bảo vệ. Đối chiếu điều kiện dừng. Với công việc nhiều bước, làm hạng mục chưa hoàn thành trong checklist Issue hiện có; tick khi đủ bằng chứng, rồi chuyển bước tiếp. Việc đơn giản làm theo yêu cầu trực tiếp, không mở Issue/checklist mới. Không lấy trạng thái chat/automation thay dữ liệu GitHub, không suy quyền merge/deploy từ một nhiệm vụ khác. Xác minh công cụ và môi trường thật: đọc repo, thay đổi file, chạy code, dependencies, build, browser, quyền truy cập candidate. Nếu thiếu, không tuyên bố đã test; dùng phương án phù hợp có sẵn trong quyền, hoặc HOLD blocker cụ thể. Không dùng LIVE/tài khoản học sinh/dữ liệu thật để thử candidate.
+Xác minh nhiệm vụ gốc, checkpoint mới nhất Issue #112 hoặc Issue chuyên biệt được giao, exact branch/PR, main, current verdict/CI/LIVE khi liên quan, quyền được cấp và vùng phải bảo vệ. Đối chiếu điều kiện dừng. Với công việc nhiều bước, làm hạng mục chưa hoàn thành trong checklist Issue hiện có; tick khi đủ bằng chứng, rồi chuyển bước tiếp. Việc đơn giản làm theo yêu cầu trực tiếp, không mở Issue/checklist mới. Checkpoint chỉ bàn giao kết quả, việc chưa xong trong nhiệm vụ đã giao và bằng chứng; đề xuất ngoài phạm vi không tự trở thành backlog, blocker hay yêu cầu Owner quyết định. Trước khi tiếp tục một việc được nêu trong checkpoint, đối chiếu mục tiêu Owner và nguồn canonical; loại bỏ hướng đã bị thay thế, không lặp khảo sát hoặc xin lại quyết định đã chốt nếu không có thay đổi thực chất. Không lấy trạng thái chat/automation thay dữ liệu GitHub, không suy quyền merge/deploy từ một nhiệm vụ khác. Xác minh công cụ và môi trường thật: đọc repo, thay đổi file, chạy code, dependencies, build, browser, quyền truy cập candidate. Nếu thiếu, không tuyên bố đã test; dùng phương án phù hợp có sẵn trong quyền, hoặc HOLD blocker cụ thể. Không dùng LIVE/tài khoản học sinh/dữ liệu thật để thử candidate.
 
 Đọc nguồn đủ để hiểu toàn mạch phần đang viết/sửa, hợp đồng và consumer ảnh hưởng; đọc lịch sử có chọn lọc khi cần truy nguyên quyết định, PASS, delta hoặc xung đột. Dùng script cho diff, SHA, ID, schema, metadata, số lượng lớn; không dùng AI suy đoán dữ liệu có thể kiểm máy. Giữ dòng authoring và integration riêng khi nhiệm vụ đang tách; không ghi đè PR của Agent khác, không merge Draft nguồn chỉ để lấy code. Phối hợp bằng checkpoint, commit chính xác và phạm vi thật.
 
