@@ -29,6 +29,7 @@ const root=path.resolve(__dirname,'..');
  const bin=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(name=>{try{return cp.execFileSync('which',[name],{encoding:'utf8'}).trim()}catch{return ''}}).find(Boolean);
  if(!bin)throw Error('Native Chromium missing');
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-studio-native-'));
+ const curriculumProfile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-curriculum-native-'));
  const bundle=fs.readFileSync(path.join(out,'bundle.js'));
  const html='<!doctype html><meta charset="utf-8"><div id="app"></div><div id="sle-test-result">STARTED</div><script src="/bundle.js"></script>';
  const server=http.createServer((req,res)=>{
@@ -36,9 +37,9 @@ const root=path.resolve(__dirname,'..');
   if(req.url==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(bundle);return;}
   res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"});res.end(html);
  });
- async function open(url){
+ async function open(url,profileDir=profile){
   return new Promise((resolve,reject)=>{
-   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--virtual-time-budget=65000','--dump-dom','--user-data-dir='+profile,url],{stdio:['ignore','pipe','pipe']});
+   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--virtual-time-budget=65000','--dump-dom','--user-data-dir='+profileDir,url],{stdio:['ignore','pipe','pipe']});
    let stdout='',stderr='',expired=false;
    const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},55000);
    child.stdout.on('data',d=>stdout+=String(d));child.stderr.on('data',d=>stderr+=String(d));child.on('error',reject);
@@ -54,9 +55,9 @@ const root=path.resolve(__dirname,'..');
   const url='http://127.0.0.1:'+server.address().port;
   assert.equal(await open(url+'/?phase=save'),'PASS_SAVE_REASSESS');
   assert.equal(await open(url+'/?phase=restore'),'PASS_RESTORE');
-  assert.equal(await open(url+'/?phase=curriculum-save'),'PASS_CURRICULUM_SAVE');
-  assert.equal(await open(url+'/?phase=curriculum-restore'),'PASS_CURRICULUM_RESTORE');
+  assert.equal(await open(url+'/?phase=curriculum-save',curriculumProfile),'PASS_CURRICULUM_SAVE');
+  assert.equal(await open(url+'/?phase=curriculum-restore',curriculumProfile),'PASS_CURRICULUM_RESTORE');
   console.log(JSON.stringify({result:'PASS',gate:'Curriculum Writing synthetic browser pilot',actualRepository:true,recoveryV2:true,saveRetryNoProvider:true,scope:'four-task isolated fixture; one representative browser flow',liveProviderCalls:0}));
   console.log(JSON.stringify({result:'PASS',gate:'Writing-Studio-native-React-Chromium',realLocalStorage:true,reload:true,savedV1V2:true,reassessment:true,providerFailurePreservesScore:true,syntheticProvider:true,liveProviderCalls:0}));
- }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});}
+ }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});fs.rmSync(curriculumProfile,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

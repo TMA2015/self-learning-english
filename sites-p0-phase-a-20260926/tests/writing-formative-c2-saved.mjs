@@ -96,7 +96,16 @@ for(const id of ids()){
  fail=false;assert.equal((await second.retrySave()).status,"saved");assert.equal(calls,2);
  const reopened=session(b.id);const history=await reopened.load();
  assert.equal(history.records.length,1);assert.deepEqual(history.comparison,{before:60,after:80,caution:false});
+ // Invalidate while provider response is in flight; neither save nor display stale data.
+ let release;
+ const slow={available:true,async generate(request){const i=request.input;await new Promise(resolve=>{release=resolve});return provider.generate(request)}};
+ const interrupted=createC2ReviewSession(repo,"fixture-owner",{attemptId:b.id,activityId:id},()=>({...policy,providerEligible:eligible}),slow,()=>"review-cancel-"+String(++serial),()=>101);
+ const work=interrupted.request("en",true);
+ for(let i=0;i<50&&!release;i++)await Promise.resolve();
+ assert.ok(release,"provider started");interrupted.invalidate();release();
+ assert.equal((await work).status,"unavailable");assert.equal((await reopened.load()).records.length,1);
+ const callCount=calls;
  eligible=false;assert.equal((await reopened.load()).eligible,false);assert.equal((await reopened.load()).records.length,1);
- assert.equal((await reopened.request("en",true)).status,"unavailable");assert.equal(calls,2);
+ assert.equal((await reopened.request("en",true)).status,"unavailable");assert.equal(calls,callCount);
 }
 console.log("C2 bound review session PASS (simulated repository/provider)");

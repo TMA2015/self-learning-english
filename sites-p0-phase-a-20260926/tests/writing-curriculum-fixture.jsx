@@ -4,6 +4,7 @@ import {CurriculumWritingReview} from '../app/curriculum-writing-review.jsx';
 import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository} from '../infrastructure/storage/browser-local-repositories';
 import {academicService,sourceDigest} from '../application/academic-service';
 import {mapSeed} from '../domain/academic';
+import {englishLosslessStore} from '../infrastructure/browser/lossless-browser-storage';
 import {createC2ReviewSession} from '../ai/writing-formative-c2-saved.mjs';
 import {c2WritingContractIds,c2WritingSourceContract} from '../ai/writing-formative-c2-sources.mjs';
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
@@ -20,8 +21,8 @@ const wait=async(get,message)=>{for(let i=0;i<350;i++){const value=get();if(valu
 const button=label=>Array.from(document.querySelectorAll('button')).find(b=>!b.disabled&&b.textContent?.trim()===label);
 const click=async label=>{const b=await wait(()=>button(label),label);b.click()};
 let requests=0,failProvider=false,failSave=false;
-const realStore=localStorage;
-const storage={get length(){return realStore.length},key:i=>realStore.key(i),getItem:k=>realStore.getItem(k),setItem(k,v){if(failSave&&k.endsWith(':academic-attempts'))throw Error('Synthetic quota');realStore.setItem(k,v)},removeItem:k=>realStore.removeItem(k)};
+const realStore=localStorage,lossless=englishLosslessStore(realStore);
+const storage={get length(){return lossless.length},key:i=>lossless.key(i),getItem:k=>lossless.getItem(k),setItem(k,v){if(failSave&&k.endsWith(':academic-attempts'))throw Error('Synthetic quota');lossless.setItem(k,v)},removeItem:k=>lossless.removeItem(k)};
 const repo=new BrowserLocalAcademicRepository(storage);
 const learning=new BrowserLocalLearningRepository(storage);
 const service=academicService(repo,learning,owner);
