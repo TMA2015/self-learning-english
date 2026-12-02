@@ -1,9 +1,21 @@
 #!/usr/bin/env node
 'use strict';
-// Executable subset of the sole canonical policy:
-// sites-p0-phase-a-20260926/docs/SLE_MASTER_CONTENT_AND_SELF_LEARNING_STANDARD.md
+// Executable subset of governance/SLE_TECHNICAL_STANDARD.md.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),dir=path.join(root,'.github/workflows');
+// Canonical document IDs and locations are stable identity contracts.
+// Semantic policy is reviewed at source, not tested by historical sentence matching.
+for(const [file,id] of [['AGENTS.md','SLE-AGENT-001'],['governance/SLE_MASTER_PLAN.md','SLE-MASTER-001'],['governance/SLE_ACADEMIC_STANDARD.md','SLE-ACADEMIC-001'],['governance/SLE_TECHNICAL_STANDARD.md','SLE-TECH-001']]){
+ const content=fs.readFileSync(path.join(root,file),'utf8');
+ assert(content.includes('**'+id+' ·'),'Missing canonical document identity: '+file);
+}
+// Audit tracked executable consumers and entry READMEs, not historical receipts.
+const {spawnSync}=require('node:child_process');
+const legacy='SLE_MASTER_CONTENT_AND_SELF_LEARNING_STANDARD.md';
+const scope=['*.cjs','*.mjs','*.js','*.ts','*.tsx','*.py','*.sh','*.yml','*.yaml','README.md',':(exclude)scripts/verify-actions-policy.cjs'];
+const refs=spawnSync('git',['grep','-l','-F',legacy,'--',...scope],{cwd:root,encoding:'utf8'});
+if(refs.error)throw refs.error;
+assert.equal(refs.status,1,'Legacy Master reference or incomplete source audit: '+(refs.stdout||refs.stderr||''));
 const files=fs.readdirSync(dir).filter(x=>/\.ya?ml$/.test(x)).sort();
 assert.deepEqual(files,['english-manual-release-qa.yml','english-pr-qa.yml'],
  'Exactly one PR QA and one English LIVE release workflow are allowed');

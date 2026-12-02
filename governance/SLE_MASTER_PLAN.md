@@ -1,8 +1,8 @@
 # SELF-LEARNING ENGLISH — MASTER PLAN
 
-**SLE-MASTER-001 · v3.0.0 DRAFT R2 · 02/12/2026**  
-**Trạng thái:** đề xuất, chưa có hiệu lực.  
-**Canonical dự kiến:** `governance/SLE_MASTER_PLAN.md`  
+**SLE-MASTER-001 · v3.0.0 · 02/12/2026**  
+**Trạng thái:** chỉ có hiệu lực sau khi Owner phê duyệt kích hoạt và bản này được merge vào `main`; trước đó là bản migration.  
+**Canonical:** `governance/SLE_MASTER_PLAN.md`  
 Repository: `TMA2015/self-learning-english`.
 
 ## 1. Sứ mệnh

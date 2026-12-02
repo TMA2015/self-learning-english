@@ -1,8 +1,8 @@
 # SELF-LEARNING ENGLISH — ACADEMIC STANDARD
 
-**SLE-ACADEMIC-001 · v1.0.0 DRAFT R2 · 02/12/2026**  
-**Trạng thái:** đề xuất, chưa có hiệu lực.  
-**Canonical dự kiến:** `governance/SLE_ACADEMIC_STANDARD.md`.
+**SLE-ACADEMIC-001 · v1.0.0 · 02/12/2026**  
+**Trạng thái:** chỉ có hiệu lực sau khi Owner phê duyệt kích hoạt và bản này được merge vào `main`; trước đó là bản migration.  
+**Canonical:** `governance/SLE_ACADEMIC_STANDARD.md`.
 
 Phạm vi: thiết kế chương trình, học liệu, nhiệm vụ, đáp án, rubric, phản hồi và bằng chứng giáo dục. Đây là nơi duy nhất định nghĩa yêu cầu học thuật SLE; Master Plan định hướng sản phẩm, Technical Standard bảo đảm tích hợp đúng, AGENTS điều hành. Không dùng chuẩn này để tạo thêm quy trình khảo thí hay áp cùng bố cục cho tất cả kỹ năng.
 

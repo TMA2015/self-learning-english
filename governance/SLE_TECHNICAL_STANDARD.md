@@ -1,8 +1,8 @@
 # SELF-LEARNING ENGLISH — TECHNICAL STANDARD
 
-**SLE-TECH-001 · v1.0.0 DRAFT R2 · 02/12/2026**  
-**Trạng thái:** đề xuất, chưa có hiệu lực.  
-**Canonical dự kiến:** `governance/SLE_TECHNICAL_STANDARD.md`.
+**SLE-TECH-001 · v1.0.0 · 02/12/2026**  
+**Trạng thái:** chỉ có hiệu lực sau khi Owner phê duyệt kích hoạt và bản này được merge vào `main`; trước đó là bản migration.  
+**Canonical:** `governance/SLE_TECHNICAL_STANDARD.md`.
 
 Phạm vi: kiến trúc, tương tác, AI, media, dữ liệu, QA và phát hành. Master Plan định hướng sản phẩm; Academic Standard quy định ý nghĩa dạy/đánh giá; AGENTS điều hành công việc. Quy định bên dưới mô tả hợp đồng đích, không chứng nhận implementation hiện tại đã đáp ứng. Không tạo thêm một tầng checklist ngoài các kiểm tra có thể chạy.
 

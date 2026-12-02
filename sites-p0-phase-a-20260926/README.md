@@ -9,7 +9,7 @@
 - English and Math must retain separate web-app configuration, App Check identity, subject namespaces and releases.
 - This is **not** a ChatGPT Sites publication or the independent ChatGPT-in-chat English Tutor.
 
-The canonical product/release documentation lives in the [repository root README](../README.md) and [SLE-MASTER-001](docs/SLE_MASTER_CONTENT_AND_SELF_LEARNING_STANDARD.md) on `main`. Those sources override old issue descriptions, closed PRs, legacy docs and historical folder names.
+Start with the [repository root README](../README.md) for the owner-approved canonical governance sources on `main`. Historical issue descriptions, closed PRs, legacy docs and folder names are not operating rules.
 
 ## Development and release boundary
 

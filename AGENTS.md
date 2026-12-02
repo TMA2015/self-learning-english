@@ -1,7 +1,7 @@
 # AGENTS.md — SELF-LEARNING ENGLISH
 
-**SLE-AGENT-001 · v1.0.0 DRAFT R2 · 02/12/2026**  
-**Trạng thái:** đề xuất, chưa có hiệu lực. Canonical dự kiến: `/AGENTS.md`.  
+**SLE-AGENT-001 · v1.0.0 · 02/12/2026**  
+**Trạng thái:** chỉ có hiệu lực sau khi Owner phê duyệt kích hoạt và bản này được merge vào `main`; trước đó là bản migration. Canonical: `/AGENTS.md`.  
 Phạm vi: mọi Agent, phiên ChatGPT/Work, automation và người tham gia `TMA2015/self-learning-english`.
 
 ## 1. Trách nhiệm và nguồn điều hành
@@ -20,7 +20,7 @@ Sau khi bộ mới được kích hoạt, đọc theo đúng vai trò:
 | `NOTEBOOKLM_REVIEW_WORKFLOW_RULES_v1.0.md` | Cách bàn giao packet/reviewer; không quyết định học thuật hoặc release |
 | GitHub main, exact branch/CI, LIVE, source/receipt | Bằng chứng hiện trạng và kết quả, không tự tạo quy phạm |
 
-Trong giai đoạn DRAFT/MIGRATING, xác minh nguồn đang hiệu lực trên main theo Technical §7; các đường dẫn mới chỉ có thẩm quyền sau ACTIVE. Quy tắc dài hạn chỉ định nghĩa ở đúng nguồn có thẩm quyền, các nguồn khác dẫn chiếu. Không đọc hết lịch sử chỉ vì bắt đầu chat mới. Bản nháp, chat, issue đã đóng, batch verdict, test cũ, checkpoint và hồ sơ lịch sử không tự trở thành quy định hoặc quyền mới. Nguồn CEFR/academic/rubric/mẫu đã duyệt được đọc đúng phạm vi và phiên bản; phân biệt nguồn gốc với bản sao governance. Khi Owner đổi quyết định, cập nhật nguồn có thẩm quyền trong scope thay vì thêm quy định trái nhau. Nếu xung đột chưa giải được, HOLD đúng phần và đề xuất quyết định; tiếp tục phần độc lập được phép.
+Trong giai đoạn DRAFT/MIGRATING, xác minh nguồn đang hiệu lực trên main theo Technical §7; các đường dẫn mới chỉ có thẩm quyền sau ACTIVE. Quy tắc dài hạn chỉ định nghĩa ở đúng nguồn có thẩm quyền, các nguồn khác dẫn chiếu. Duy trì ít tài liệu nhất có thể: sửa trực tiếp file canonical khi cần, dùng Git history và Issue/PR hiện có để truy nguyên; chỉ đặt phiên bản tài liệu mới khi thay đổi thực chất đáng kể, không tạo bản sao theo mỗi lần sửa. Khi chuẩn bị bản mới, kế thừa giá trị và hợp đồng còn đúng từ nguồn cũ, không lấy cấu trúc, câu chữ hay trạng thái lịch sử làm ràng buộc. Không đọc hết lịch sử chỉ vì bắt đầu chat mới. Bản nháp, chat, issue đã đóng, batch verdict, test cũ, checkpoint và hồ sơ lịch sử không tự trở thành quy định hoặc quyền mới. Nguồn CEFR/academic/rubric/mẫu đã duyệt được đọc đúng phạm vi và phiên bản; phân biệt nguồn gốc với bản sao governance. Khi Owner đổi quyết định, cập nhật nguồn có thẩm quyền trong scope thay vì thêm quy định trái nhau. Nếu xung đột chưa giải được, HOLD đúng phần và đề xuất quyết định; tiếp tục phần độc lập được phép.
 
 ## 2. Bắt đầu, tiếp tục và phối hợp
 
@@ -30,7 +30,7 @@ Xác minh nhiệm vụ gốc, checkpoint mới nhất Issue #112 hoặc Issue ch
 
 ## 3. Thiết kế và thực hiện
 
-Trước quyết định, hỏi: ích lợi cụ thể với người học? có làm giảm dạy/thực hành/chấm/feedback/cá nhân hóa? căn cứ thực chất? giải pháp đơn giản hơn? phù hợp Master và quyền Owner? Không phát triển tính năng hoặc thêm học liệu chỉ để tăng số lượng. Khảo sát mẫu/runtime hiện có, ưu tiên tái sử dụng thành phần và nguồn đã được kiểm chứng; không tự xây framework, rubric, bộ test, API, storage, automation hoặc workflow cạnh tranh. Với thay đổi lớn hay chương trình mới, thiết kế trước → mẫu đại diện → Owner duyệt hướng cần thiết → nhân rộng. Không áp pilot hoặc review toàn bộ cho mọi thay đổi nhỏ.
+Trước quyết định, hỏi: ích lợi cụ thể với người học? có làm giảm dạy/thực hành/chấm/feedback/cá nhân hóa? căn cứ thực chất? giải pháp đơn giản hơn? phù hợp Master và quyền Owner? Không phát triển tính năng hoặc thêm học liệu chỉ để tăng số lượng. Xác định yêu cầu, khảo sát hiện trạng và phụ thuộc, chọn giải pháp, tiêu chí nghiệm thu và cách kiểm chứng trước triển khai; sau khi làm, tự kiểm, đánh giá, sửa nguyên nhân gốc và rút kinh nghiệm vào nguồn/công cụ hiện hữu. Chuẩn hóa dần các thành phần theo chức năng, đầu vào/đầu ra và hợp đồng kiểm thử tương ứng, không tái cấu trúc hàng loạt chỉ để đạt sơ đồ lý tưởng. Khảo sát mẫu/runtime hiện có, ưu tiên tái sử dụng thành phần và nguồn đã được kiểm chứng; không tự xây framework, rubric, bộ test, API, storage, automation hoặc workflow cạnh tranh. Với thay đổi lớn hay chương trình mới, thiết kế trước → mẫu đại diện → Owner duyệt hướng cần thiết → nhân rộng. Không áp pilot hoặc review toàn bộ cho mọi thay đổi nhỏ.
 
 AUTHORING: tự kiểm nguồn, cấp độ, nội dung, bài mẫu, key/rubric và phản hồi theo Academic Standard; dùng NotebookLM cho scope cần review. Bàn giao một lần, có truy nguyên; không yêu cầu review lại nội dung bất biến hoặc tạo hồ sơ riêng chỉ để hoàn tất metadata. RELEASE/ENGINEERING: tích hợp đúng nguồn, xác minh hành vi/contract/QA theo Technical Standard; lỗi nội dung sửa tại nguồn đúng trách nhiệm, không sửa đáp án để đạt test. Một Agent có thể thực hiện tuần tự khi được giao, không tự thay đổi mục tiêu hoặc scope.
 
