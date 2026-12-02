@@ -1,4 +1,4 @@
-import {mapSeed,type AcademicAttempt,type AcademicPackage,type AcademicRepository} from '../../domain/academic';
+import {mapSeed,type AcademicAttempt,type AcademicPackage,type AcademicRepository,type FormativeReviewRecord} from '../../domain/academic';
 import {englishNativeBrowserStore} from '../browser/lossless-browser-storage';
 import {retainReferencedLessons,stripBundle,decodePackageDocument,type StoredAcademicPackage,type RetentionSnapshot} from '../../domain/storage-retention';
 import type {LearningRepository,LearnerState,Scope,Snapshot} from '../../domain/repository';
@@ -267,8 +267,33 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
     const rows=await this.attempts(owner);
     const index=rows.findIndex(row=>row.id===id);
     if(index<0)throw new Error('Attempt not found in local storage.');
-    rows[index]={...rows[index],...clone(patch)};
+    const safe=clone(patch);
+    delete safe.formativeReviews;
+    rows[index]={...rows[index],...safe};
     writeJSON(this.storage,this.attemptsKey(owner),rows);
+  }
+
+  /** Trusted adapter validates the current saved pair and package synchronously.
+   * Only the existing owner attempt key is written. */
+  appendFormativeReview(owner:string,id:string,prepare:(attempts:AcademicAttempt[],packages:StoredAcademicPackage[])=>FormativeReviewRecord|null):'saved'|'unavailable'{
+    if(this.storage.getItem(this.prefix+':recovery-pending-v2'))return 'unavailable';
+    const key=this.attemptsKey(owner);
+    const before=this.storage.getItem(key);
+    const rows=readJSON<AcademicAttempt[]>(this.storage,key,[]);
+    const matches=rows.filter(row=>row.id===id);
+    if(matches.length!==1||!['pending_review','approved'].includes(matches[0].status))return 'unavailable';
+    const packageRaw=this.storage.getItem(this.packagesKey());
+    const record=prepare(clone(rows),clone(this.storedDocument().records));
+    if(!record||!/^[-_A-Za-z0-9]{10,100}$/.test(record.id)||!Number.isSafeInteger(record.reviewedAt)||record.reviewedAt<0||!['en','vi'].includes(record.responseLanguage)||JSON.stringify(record).length>64000)return 'unavailable';
+    const existing=matches[0].formativeReviews??[];
+    if(!Array.isArray(existing))return 'unavailable';
+    if(before!==this.storage.getItem(key)||packageRaw!==this.storage.getItem(this.packagesKey())||this.storage.getItem(this.prefix+':recovery-pending-v2'))return 'unavailable';
+    const same=existing.filter(row=>row?.id===record.id);
+    if(same.length)return same.length===1&&JSON.stringify(same[0])===JSON.stringify(record)?'saved':'unavailable';
+    if(existing.length>=100)return 'unavailable';
+    matches[0].formativeReviews=[...existing,clone(record)];
+    writeJSON(this.storage,key,rows);
+    return 'saved';
   }
 
   async finish(owner:string,value:AcademicAttempt):Promise<AcademicAttempt>{
@@ -284,7 +309,10 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
     const rows=await this.attempts(owner);
     const index=rows.findIndex(row=>row.id===value.id);
     if(index<0)throw new Error('Attempt not found in local storage.');
-    rows[index]=clone(value);
+    const next=clone(value);
+    if(rows[index].formativeReviews!==undefined)next.formativeReviews=clone(rows[index].formativeReviews);
+    else delete next.formativeReviews;
+    rows[index]=next;
     writeJSON(this.storage,this.attemptsKey(owner),rows);
     return clone(value);
   }

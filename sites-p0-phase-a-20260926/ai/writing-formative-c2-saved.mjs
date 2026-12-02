@@ -55,7 +55,7 @@ export const resolveC2InitialWriting=(attempts,packages,request,policy)=>resolve
 // AcademicRepository, and readPolicy must be trusted release/provider policy.
 // No storage writes here: a later UI/repository consumer owns persistence.
 export const resolveC2LinkedWriting=(attempts,packages,request,policy)=>resolveC2SavedWriting(attempts,packages,request,policy,c2WritingSourceContract,true);
-export async function reviewC2LinkedWriting(readOwned,readPolicy,request,provider){
+async function runLinkedReview(readOwned,readPolicy,request,provider,reviewId,clock){
  const no=reason=>({status:"unavailable",reason,score:null,retryable:true});
  try{
   const selected={activityId:request?.activityId,attemptId:request?.attemptId,consent:request?.consent,responseLanguage:request?.responseLanguage,revisionSubmitted:request?.revisionSubmitted};
@@ -68,6 +68,56 @@ export async function reviewC2LinkedWriting(readOwned,readPolicy,request,provide
   const result=await provider.generate(prepared.request);
   const latest=await read();
   if(latest.status!=="resolved"||JSON.stringify(latest.snapshot)!==JSON.stringify(first.snapshot))return no("saved-context-changed");
-  return validateFormativeReview(prepared,result);
+  const validated=validateFormativeReview(prepared,result);
+  if(validated.status!=="validated"||reviewId===undefined)return validated;
+  const reviewedAt=clock();
+  if(!validRecordId(reviewId)||!Number.isSafeInteger(reviewedAt)||reviewedAt<0)return no("invalid-review-identity");
+  const record={id:reviewId,reviewedAt,responseLanguage:first.snapshot.responseLanguage,result:validated};
+  if(JSON.stringify(record).length>64000)return no("review-too-large");
+  return {status:"ready-to-save",pending:{snapshot:first.snapshot,record}};
  }catch{return no("review-unavailable")}
+}
+
+export const reviewC2LinkedWriting=(readOwned,readPolicy,request,provider)=>runLinkedReview(readOwned,readPolicy,request,provider);
+const validRecordId=id=>typeof id==="string"&&/^[A-Za-z0-9_-]{10,100}$/.test(id);
+// Pending is transient. Save retry does not accept a provider and never sends again.
+export function requestC2ReviewForStorage(readOwned,readPolicy,request,provider,reviewId,clock=Date.now){
+ if(!validRecordId(reviewId))return Promise.resolve({status:"unavailable",reason:"invalid-review-identity",score:null,retryable:true});
+ return runLinkedReview(readOwned,readPolicy,request,provider,reviewId,clock);
+}
+function validateSavedRecord(snapshot,record){
+ try{
+  if(!record||Object.keys(record).length!==4||!validRecordId(record.id)||!Number.isSafeInteger(record.reviewedAt)||record.reviewedAt<0||record.responseLanguage!==snapshot.responseLanguage||JSON.stringify(record).length>64000)return false;
+  const result=record.result;
+  const prepared=prepareFormativeReview(snapshot);
+  const valid=validateFormativeReview(prepared,{provider:result?.provider,model:result?.model,result:{provenance:result?.provenance,criteria:result?.feedback}});
+  return valid.status==="validated"&&JSON.stringify(valid)===JSON.stringify(result);
+ }catch{return false}
+}
+export function prepareC2ReviewAppend(attempts,packages,policy,pending){
+ try{
+  const expected=pending?.snapshot,record=pending?.record;
+  if(!expected||!record)return null;
+  const current=resolveC2LinkedWriting(attempts,packages,{activityId:expected.activityId,attemptId:expected.draftId,consent:expected.consent,responseLanguage:expected.responseLanguage},policy);
+  if(current.status!=="resolved"||JSON.stringify(current.snapshot)!==JSON.stringify(expected)||!validateSavedRecord(current.snapshot,record))return null;
+  return record;
+ }catch{return null}
+}
+// Historical readback is not permission to send data. The approved package
+// identity is still required; no provider is involved.
+export function readC2ReviewHistory(attempts,packages,approvedPackage,attemptId,activityId){
+ try{
+  const matches=attempts.filter(row=>row.id===attemptId);
+  if(matches.length!==1)return {records:[],invalid:0};
+  const stored=matches[0].formativeReviews;
+  if(stored===undefined)return {records:[],invalid:0};
+  if(!Array.isArray(stored))return {records:[],invalid:1};
+  const records=[];let invalid=0;const seen=new Set();
+  for(const record of stored){
+   const current=resolveC2LinkedWriting(attempts,packages,{attemptId,activityId,consent:true,responseLanguage:record?.responseLanguage},{packageVersion:approvedPackage?.packageVersion,packageDigest:approvedPackage?.packageDigest,providerEligible:true});
+   if(current.status!=="resolved"||seen.has(record?.id)||!validateSavedRecord(current.snapshot,record)){invalid++;continue;}
+   seen.add(record.id);records.push(JSON.parse(JSON.stringify(record)));
+  }
+  return {records,invalid};
+ }catch{return {records:[],invalid:1}}
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {c2WritingSourceContract as get,c2WritingContractIds as ids} from '../ai/writing-formative-c2-sources.mjs';
-import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked} from '../ai/writing-formative-c2-saved.mjs';
+import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked,requestC2ReviewForStorage,prepareC2ReviewAppend,readC2ReviewHistory} from '../ai/writing-formative-c2-saved.mjs';
 function check(assert,get,resolve,ids){
  const clone=x=>JSON.parse(JSON.stringify(x));
  for(const id of ids){
@@ -55,5 +55,22 @@ for(const id of ids()){
  mutate=()=>{rows=[a,{...b,answers:{[id]:"Changed while waiting."}}]};assert.equal((await execute()).reason,"saved-context-changed");
  rows=[a,b];mutate=()=>{currentPolicy={...policy,providerEligible:false}};assert.equal((await execute()).reason,"saved-context-changed");
  const before=calls;assert.equal((await execute()).status,"unavailable");assert.equal(calls,before);
+ currentPolicy=policy;mutate=()=>{};
+ const pending=await requestC2ReviewForStorage(async()=>({attempts:rows,packages:[p]}),async()=>policy,req,provider,"review-test-0001",()=>100);
+ assert.equal(pending.status,"ready-to-save");
+ const record=prepareC2ReviewAppend(rows,[p],policy,pending.pending);
+ assert.equal(record.id,"review-test-0001");assert.equal(record.result.score.finalScore,80);
+ const wrong=JSON.parse(JSON.stringify(pending.pending));wrong.record.result.score.finalScore=99;
+ assert.equal(prepareC2ReviewAppend(rows,[p],policy,wrong),null);
+ assert.equal(prepareC2ReviewAppend(rows,[p],{...policy,providerEligible:false},pending.pending),null);
+ assert.equal(prepareC2ReviewAppend([a,{...b,answers:{[id]:"Different."}}],[p],policy,pending.pending),null);
+ const saved=[a,{...b,formativeReviews:[record]}];
+ assert.equal(readC2ReviewHistory(saved,[p],policy,b.id,id).records.length,1);
+ assert.equal(readC2ReviewHistory(saved,[p],{...policy,providerEligible:false},b.id,id).records.length,1);
+ assert.equal(readC2ReviewHistory(saved,[p],{...policy,packageDigest:"wrong"},b.id,id).invalid,1);
+ assert.equal(readC2ReviewHistory([a,{...b,formativeReviews:[wrong.record]}],[p],policy,b.id,id).invalid,1);
+ assert.equal(readC2ReviewHistory(saved,[p],policy,a.id,id).records.length,0);
+ assert.equal(readC2ReviewHistory([a,{...b,formativeReviews:[record,record]}],[p],policy,b.id,id).invalid,1);
+ const noCall=calls;prepareC2ReviewAppend(rows,[p],policy,pending.pending);assert.equal(calls,noCall);
 }
 console.log("C2 linked saved review contract PASS (synthetic provider only)");
