@@ -24,8 +24,8 @@ for(const id of ['02','03','04','05','06','07','08','09','10','11','12']){
 assert(home.includes('FoundationWritingWave4'),'Wave4 real UI must be mounted for all 12 reviewed units');
 assert(home.includes('schemaVersion!==1'),'legacy saved schema guard remains');
 assert(home.includes('saveLearnerState'),'existing persistence remains');
-const workflow=read('docs/SLE_MASTER_CONTENT_AND_SELF_LEARNING_STANDARD.md');
-assert(workflow.includes('[release-english]'),'release authorization marker unchanged');
+const workflow=read('../.github/workflows/english-manual-release-qa.yml');
+assert(workflow.includes("contains(github.event.head_commit.message, '[release-english]')"),'actual LIVE workflow must require the release authorization marker');
 console.log(JSON.stringify({result:'PASS',gate:'FOUNDATION_WRITING_U01_U06_RELEASE_ENTRY',
  actualUnitsAvailable:12,academicSourceExpected:'U01–U12 from all four reviewed Waves',
  wave3:'INCLUDED',wave4:'INCLUDED_SOURCE_CHECKED',legacyStorage:'UNMODIFIED',firebaseWrites:0}));
