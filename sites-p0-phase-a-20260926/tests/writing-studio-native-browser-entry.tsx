@@ -16,8 +16,8 @@ const wait=async<T,>(get:()=>T|undefined|null|false,message:string):Promise<T>=>
 const button=(doc:Document,label:string)=>Array.from(doc.querySelectorAll('button')).find(b=>!b.disabled&&b.textContent?.trim().includes(label));
 const click=(doc:Document,label:string)=>{const b=button(doc,label);if(!b)throw Error('Missing button '+label);b.click()};
 function selectFeedbackVersion(doc:Document,version:number){
- const select=doc.querySelector<HTMLSelectElement>('select#feedbackVersion');
- if(!select)throw Error('Missing submitted-version selector');
+ const select=doc.getElementById('feedbackVersion');
+ if(!select||select.tagName!=='SELECT'||!('value' in select)||typeof select.value!=='string')throw Error('Missing or invalid submitted-version selector');
  select.value=String(version);
  assert(select.value===String(version),'Submitted version '+version+' is not selectable');
 }
