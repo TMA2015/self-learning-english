@@ -1,6 +1,8 @@
 import React,{useMemo,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {CurriculumWritingReview} from '../app/curriculum-writing-review.jsx';
+import {FoundationDemo} from '../app/foundation';
+import {LOCAL_OWNER_ID} from '../infrastructure/browser/local-runtime';
 import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository} from '../infrastructure/storage/browser-local-repositories';
 import {academicService,sourceDigest} from '../application/academic-service';
 import {mapSeed} from '../domain/academic';
@@ -12,9 +14,9 @@ import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,resto
 // source projection. Not a complete authored lesson or an import/release.
 const owner='synthetic-c2-owner',ids=c2WritingContractIds(),version='99.0.0',id='isolated-c2-fixture';
 const text1='Earlier wording.',text2='Revised wording. I explain the change.';
-const source={package_id:id,schema_version:version,course:{id,title:'Isolated C2 writing review pilot'},rubrics:{},lessons:ids.map(activityId=>{
+const source={package_id:id,schema_version:version,course:{id,title:'Isolated C2 writing review pilot',sequence:ids.map(x=>c2WritingSourceContract(x).lessonId)},integrated_journey:{title:'Synthetic Writing',steps:[c2WritingSourceContract(ids[0]).lessonId]},rubrics:{},lessons:ids.map(activityId=>{
  const t=c2WritingSourceContract(activityId);
- return {id:t.lessonId,module:'writing',cefr_target:'C2',title:t.lessonId,objectives:[],explanation:{en:'**CORE-3 — Independent source bundle (fictional).**\n'+t.sourceText+'\n**CORE-4 — Repair.**'},activities:[{id:activityId,type:'extended_response',prompt:t.prompt,answer:null,feedback:{pending_message:'Pending Review'},skill_tags:[],evidence_weight:0}]};
+ return {id:t.lessonId,module:'writing',cefr_target:'C2',title:t.lessonId,estimated_minutes:15,objectives:[],examples:[],explanation:{en:'**CORE-3 — Independent source bundle (fictional).**\n'+t.sourceText+'\n**CORE-4 — Repair.**'},activities:[{id:activityId,type:'extended_response',prompt:t.prompt,answer:null,feedback:{pending_message:'Pending Review'},skill_tags:[],evidence_weight:0}]};
 })};
 const assert=(ok,message)=>{if(!ok)throw Error(message)};
 const wait=async(get,message)=>{for(let i=0;i<350;i++){const value=get();if(value)return value;await new Promise(r=>setTimeout(r,40));}throw Error('Timeout: '+message)};
@@ -50,7 +52,37 @@ function type(value){const el=document.querySelector('textarea');Object.getOwnPr
 async function consent(){const box=await wait(()=>document.querySelector('section[aria-label="Curriculum Writing Review"] input[type="checkbox"]'),'consent');if(!box.checked)box.click();}
 export async function runCurriculumFixture(phase,result){
  policy={packageVersion:version,packageDigest:await sourceDigest(source),providerEligible:true};
- if(phase==='curriculum-save'){
+ if(phase==='foundation-route'){
+  // Real FoundationDemo + client-services + local-runtime, using a disposable
+  // browser profile and a test-only release declaration/provider at the boundary.
+  await repo.addPackage({id,version,digest:policy.packageDigest,source,bundle:mapSeed(source),at:1});
+  window.sleQARelease={version,canonicalSha256:policy.packageDigest};
+  window.sleQAFormativeProvider=provider;
+  const activityId=ids[0],lessonId=c2WritingSourceContract(activityId).lessonId;
+  const root=createRoot(document.getElementById('app'));
+  root.render(<FoundationDemo skill="writing"/>);
+  const entry=await wait(()=>Array.from(document.querySelectorAll('section[aria-label="Course catalog"] button')).find(b=>b.textContent.includes(lessonId)&&!b.disabled),'actual lesson catalog');
+  entry.click();await click('Start practice');
+  const write=async value=>{
+   const el=await wait(()=>document.querySelector('fieldset:not(:disabled) textarea'),'actual practice textarea');
+   Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(el,value);
+   el.dispatchEvent(new Event('input',{bubbles:true}));
+   await wait(()=>el.value===value,'draft input');
+   await click('Submit my work');
+   await consent();
+  };
+  await write(text1);assert(requests===0,'no automatic review on actual Foundation submission');
+  await click('Get Curriculum feedback');
+  await wait(()=>document.body.textContent.includes('Text score: 60/100'),'actual Foundation V1');
+  await click('Start a revision');
+  await write(text2);assert(requests===1,'no automatic review on actual Foundation revision');
+  await click('Get Curriculum feedback');
+  await wait(()=>document.querySelector('[aria-label="Curriculum revision comparison"]')?.textContent.includes('60/100 → 80/100'),'actual Foundation V2 comparison');
+  const rows=await repo.attempts(LOCAL_OWNER_ID),first=rows.find(a=>!a.parentId),second=rows.find(a=>a.parentId===first?.id);
+  assert(rows.length===2&&first?.answers[activityId]===text1&&second?.answers[activityId]===text2,'actual saved immutable pair');
+  assert(rows.every(a=>a.formativeReviews?.length===1&&a.evidence.length===0)&&requests===2,'actual review persistence and evidence isolation');
+  result.textContent='PASS_FOUNDATION_CURRICULUM';
+ }else if(phase==='curriculum-save'){
   await repo.addPackage({id,version,digest:policy.packageDigest,source,bundle:mapSeed(source),at:1});
   const root=createRoot(document.getElementById('app'));
   for(const activityId of ids){

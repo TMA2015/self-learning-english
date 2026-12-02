@@ -10,10 +10,14 @@ const root=path.resolve(__dirname,'..');
  await build({root,configFile:false,logLevel:'error',plugins:[{
   name:'sle-qa-native-studio-provider-stub',enforce:'pre',
   resolveId(source,importer){
+   if(source==='../../content/active-release.json'&&importer?.endsWith('/infrastructure/browser/client-services.ts'))return '\0sle-qa-active-release';
+   if(source==='./firebase-ai-browser'&&importer?.endsWith('/infrastructure/browser/client-services.ts')||source==='../infrastructure/browser/firebase-ai-browser'&&importer?.endsWith('/app/english-lesson-tutor.tsx'))return '\0sle-qa-foundation-provider';
    if(source==='../infrastructure/browser/firebase-ai-browser'&&importer?.endsWith('/app/writing-studio-workspace.tsx'))return '\0sle-qa-plan';
    if(source==='../infrastructure/browser/client-services'&&importer?.endsWith('/app/writing-ai-review.tsx'))return '\0sle-qa-review';
   },
   load(id){
+   if(id==='\0sle-qa-active-release')return 'export default {get version(){return window.sleQARelease?.version},get canonicalSha256(){return window.sleQARelease?.canonicalSha256}}';
+   if(id==='\0sle-qa-foundation-provider')return `export function browserFormativeWritingProvider(){if(!window.sleQAFormativeProvider)throw Error('Unexpected Curriculum provider construction');return window.sleQAFormativeProvider} export function browserTutorConfigured(){return true} export function browserTutorService(){throw Error('Unexpected legacy tutor request')} export function readAIFailure(){return null} export function resetAIFailure(){} export async function explainEnglishLessonAI(){throw Error('Unexpected knowledge tutor request')}`;
    if(id==='\0sle-qa-plan')return "export async function generateWritingStudioAdaptivePlan(){return {status:'unavailable',reason:'Synthetic only'}}";
    if(id==='\0sle-qa-review')return `
    export async function requestWritingAI(task,fields,kind,responseLanguage,mode,target){
@@ -25,11 +29,12 @@ const root=path.resolve(__dirname,'..');
     return {status:'validated',feedback:{provider:'firebase-ai-logic',model:'synthetic',reviewedAt:Date.now(),kind:'draft',framework:'cefr',targetCEFR:target,rubricVersion:'cefr-written-production-2020-scored-v2',level:null,summary:'Synthetic review',exercise:'Practise a new sentence',strengths:[],improvements:[],corrections:[],criteria,scores:Object.fromEntries(ids.map(id=>[id,score])),totalScore:score*6,maxScore:30}};
    }`;
   }
- }],define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,'tests/writing-studio-native-browser-entry.tsx'),formats:['iife'],name:'SleStudioNativeQA',fileName:()=> 'bundle.js'}}});
+ }],define:{'process.env.NODE_ENV':JSON.stringify('production'),'process.env.NEXT_PUBLIC_LEARNING_RUNTIME':JSON.stringify('browser'),'process.env.NEXT_PUBLIC_BASE_PATH':JSON.stringify('')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,'tests/writing-studio-native-browser-entry.tsx'),formats:['iife'],name:'SleStudioNativeQA',fileName:()=> 'bundle.js'}}});
  const bin=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(name=>{try{return cp.execFileSync('which',[name],{encoding:'utf8'}).trim()}catch{return ''}}).find(Boolean);
  if(!bin)throw Error('Native Chromium missing');
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-studio-native-'));
  const curriculumProfile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-curriculum-native-'));
+ const foundationProfile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-foundation-curriculum-'));
  const bundle=fs.readFileSync(path.join(out,'bundle.js'));
  const html='<!doctype html><meta charset="utf-8"><div id="app"></div><div id="sle-test-result">STARTED</div><script src="/bundle.js"></script>';
  const server=http.createServer((req,res)=>{
@@ -57,7 +62,9 @@ const root=path.resolve(__dirname,'..');
   assert.equal(await open(url+'/?phase=restore'),'PASS_RESTORE');
   assert.equal(await open(url+'/?phase=curriculum-save',curriculumProfile),'PASS_CURRICULUM_SAVE');
   assert.equal(await open(url+'/?phase=curriculum-restore',curriculumProfile),'PASS_CURRICULUM_RESTORE');
+  assert.equal(await open(url+'/?phase=foundation-route',foundationProfile),'PASS_FOUNDATION_CURRICULUM');
+  console.log(JSON.stringify({result:'PASS',gate:'Foundation actual Curriculum saved-result route',actualFoundation:true,actualClientServices:true,actualRepository:true,syntheticReleaseAndProvider:true,liveProviderCalls:0}));
   console.log(JSON.stringify({result:'PASS',gate:'Curriculum Writing synthetic browser pilot',actualRepository:true,recoveryV2:true,saveRetryNoProvider:true,scope:'all four exact task/source projections; save, revise and recover each',liveProviderCalls:0}));
   console.log(JSON.stringify({result:'PASS',gate:'Writing-Studio-native-React-Chromium',realLocalStorage:true,reload:true,savedV1V2:true,reassessment:true,providerFailurePreservesScore:true,syntheticProvider:true,liveProviderCalls:0}));
- }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});fs.rmSync(curriculumProfile,{recursive:true,force:true});}
+ }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});fs.rmSync(curriculumProfile,{recursive:true,force:true});fs.rmSync(foundationProfile,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

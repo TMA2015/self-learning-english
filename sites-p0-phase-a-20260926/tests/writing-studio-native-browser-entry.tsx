@@ -27,7 +27,7 @@ const project=()=>JSON.parse(read()||'{}');
 const text1='I like the school reading club. We read stories together.';
 const text2='I like the school reading club because we share stories and discuss new words.';
 async function run(){
- if(phase==='curriculum-save'||phase==='curriculum-restore')return runCurriculumFixture(phase,result);
+ if(phase==='curriculum-save'||phase==='curriculum-restore'||phase==='foundation-route')return runCurriculumFixture(phase,result);
  if(phase==='save')localStorage.removeItem(STUDIO_WORKSPACE_KEY);
  qa.sleQARequests=[];
  createRoot(document.getElementById('app')!).render(<AnyTopicWritingReview/>);
