@@ -2,10 +2,7 @@
 // Fail closed: only explicitly registered, isolated Knowledge surfaces qualify.
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
 const prefix='sites-p0-phase-a-20260926/';
-const groups={
- vocabulary:{css:'app/vocabulary-knowledge-v23.css',component:'app/vocabulary-knowledge-v23.tsx',content:['content/vocabulary-knowledge-v23.json'],tests:['vocabulary-knowledge-v23.cjs','vocabulary-knowledge-v23-browser.cjs']},
- grammar:{css:'app/grammar-knowledge-v23.css',component:'app/grammar-knowledge-v23.tsx',content:['wave1','wave2-a1','wave3a-a2','wave3b-a2','wave4a-b1','wave4b-b1-b2'].map(x=>'content/grammar-knowledge-v23-'+x+'.json'),tests:['grammar-knowledge-v23.cjs','grammar-knowledge-v23-browser.cjs']}
-};
+const {groups}=require('../sites-p0-phase-a-20260926/scripts/qa-scope-registry.cjs');
 function plan(changes,read){
  if(!changes.length)return {tier:3,skills:[],reason:'empty or uncertain diff'};
  const skills=new Set();let tier=1;
@@ -79,7 +76,7 @@ async function main(){
   const parts=git('diff','--name-status','--no-renames','-z',base,head).split('\0');parts.pop();
   if(parts.length%2)throw Error('unexpected diff format');
   const changes=[];for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
-  policyChange=changes.some(x=>['scripts/classify-release.cjs','scripts/verify-actions-policy.cjs','.github/workflows/english-pr-qa.yml','.github/workflows/english-manual-release-qa.yml',prefix+'scripts/qa-scoped.mjs'].includes(x.path));
+  policyChange=changes.some(x=>['scripts/classify-release.cjs','scripts/verify-actions-policy.cjs','.github/workflows/english-pr-qa.yml','.github/workflows/english-manual-release-qa.yml',prefix+'scripts/qa-scoped.mjs',prefix+'scripts/qa-scope-registry.cjs'].includes(x.path));
   result=plan(changes,(path,side)=>git('show',(side==='base'?base:head)+':'+path));
   if(result.tier<3&&process.env.GITHUB_EVENT_NAME==='push'){
    // A prior main commit is not necessarily deployed. Require exact successful
