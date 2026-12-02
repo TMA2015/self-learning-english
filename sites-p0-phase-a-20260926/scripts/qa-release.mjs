@@ -24,7 +24,7 @@ function test(name,args=[],aggregate=false){
 }
 // Keep local pnpm qa:release self-contained, not dependent on GitHub workflow gates.
 // Semantic type-check before browser, media and regression tests; local runner remains self-contained.
-run(pnpm,["exec","tsc","--noEmit","--incremental","false"]);
+run(pnpm,["run","qa:typecheck"]);
 test("stage3-release-activation-gate.cjs");
 // Cheap/current gates first, then remaining release and browser checks once.
 for(const name of [...new Set([...successorPreflight,"typescript-syntax.cjs","current-curriculum-integrity.cjs","current-curriculum-audio-readiness.cjs","lesson-overview.cjs","foundation-coaching.cjs","ux-v20-lesson-navigation.cjs","stage3-notebooklm-remediation.cjs","pronunciation-runtime-audio.cjs"])])test(name,[],true);

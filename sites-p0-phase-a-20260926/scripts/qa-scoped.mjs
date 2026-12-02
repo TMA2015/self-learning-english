@@ -13,7 +13,7 @@ function run(cmd,args,env=process.env){
  if(r.status!==0)process.exit(r.status??1);
 }
 // Semantic type-check before any expensive QA invocation.
-run(pnpm,['exec','tsc','--noEmit','--incremental','false']);
+run(pnpm,['run','qa:typecheck']);
 const tests=['sle-release-safety.cjs','stage3-release-activation-gate.cjs','stage3-multiversion-storage-gate.cjs','nov-2026-content-preflight.cjs',...skills.flatMap(s=>groups[s].tests)];
 if(tier==='2')tests.push('version-aware-attempt-ux.cjs','foundation-results-ux.cjs','foundation-compact-practice.cjs','foundation-compact-browser.cjs','storage-retention-v2.cjs','sle-combined-ui-browser.cjs');
 for(const test of [...new Set(tests)])run(process.execPath,['tests/'+test]);

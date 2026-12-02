@@ -51,6 +51,9 @@ assert(pr.includes('run: node scripts/qa-scoped.mjs')&&live.includes('run: node 
 assert(live.indexOf('run: node scripts/qa-scoped.mjs')<deploy&&live.includes('FULL_QA')&&live.includes('SCOPED_QA'),'Selected QA must pass before deploy');
 assert(live.includes('SLE_QA_BASE: ${{ github.event.before }}')&&live.includes('SLE_ACTIONS_READ_TOKEN: ${{ github.token }}'),'Verify exact prior LIVE base for reduced QA');
 assert(pr.includes('SLE_QA_BASE: ${{ github.event.pull_request.base.sha }}')&&pr.includes('fetch-depth: 0')&&live.includes('fetch-depth: 0'));
+// A clean checkout must generate the exact existing Unit10 fixture before semantic tsc.
+const qaPackage=JSON.parse(fs.readFileSync(path.join(root,'sites-p0-phase-a-20260926/package.json'),'utf8'));
+assert.equal(qaPackage.scripts['qa:typecheck'],'node scripts/compose-unit10-v121-candidate.cjs && tsc --noEmit --incremental false','Typecheck must prepare the real fixture and fail closed on composer/compiler errors');
 // The workflow preflight is mandatory where FFmpeg installation precedes the runner.
 function verifyEarlyTypecheck(src,expected,mediaName){
  const steps=src.split(/\n(?=      - name: )/);
@@ -62,7 +65,7 @@ function verifyEarlyTypecheck(src,expected,mediaName){
  const check=steps.indexOf(matches[0]);
  assert(install>=0&&check>install&&media>check,'Typecheck must follow frozen install and precede FFmpeg');
 }
-verifyEarlyTypecheck(pr,"      - name: Early semantic TypeScript preflight before FFmpeg\n        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}\n        working-directory: sites-p0-phase-a-20260926\n        run: pnpm exec tsc --noEmit --incremental false",'Setup pinned FFmpeg and FFprobe binaries');
-verifyEarlyTypecheck(live,"      - name: Early semantic TypeScript preflight before FFmpeg\n        run: pnpm exec tsc --noEmit --incremental false",'Ensure FFmpeg and FFprobe with bounded installation');
+verifyEarlyTypecheck(pr,"      - name: Early semantic TypeScript preflight before FFmpeg\n        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}\n        working-directory: sites-p0-phase-a-20260926\n        run: pnpm run qa:typecheck",'Setup pinned FFmpeg and FFprobe binaries');
+verifyEarlyTypecheck(live,"      - name: Early semantic TypeScript preflight before FFmpeg\n        run: pnpm run qa:typecheck",'Ensure FFmpeg and FFprobe with bounded installation');
 
 console.log('CI_POLICY_PASS: single PR QA + owner-authorized main LIVE release, no Preview');
