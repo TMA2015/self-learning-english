@@ -28,6 +28,9 @@ run(pnpm,["run","qa:typecheck"]);
 test("stage3-release-activation-gate.cjs");
 // Cheap/current gates first, then remaining release and browser checks once.
 for(const name of [...new Set([...successorPreflight,"typescript-syntax.cjs","current-curriculum-integrity.cjs","current-curriculum-audio-readiness.cjs","lesson-overview.cjs","foundation-coaching.cjs","ux-v20-lesson-navigation.cjs","stage3-notebooklm-remediation.cjs","pronunciation-runtime-audio.cjs"])])test(name,[],true);
+// Check AI contracts and scoring before expensive browser/audio work; keep the same release coverage.
+test("writing-ai-on-demand.cjs");
+for(const name of ["g3-firebase-browser-bridge.cjs","g3-firebase-ai-provider-contract.cjs","g3e-firebase-reliability.cjs","writing-formative-score.mjs","writing-formative-review.mjs","writing-formative-c2-sources.mjs","writing-formative-c2-saved.mjs"])test(name,qaTestArgs(name),true);
 // Fail early on the current Foundation Writing course before unrelated expensive browser/media tests.
 for(const name of foundationWritingChecks)test(name,[],true);
 test("stage3-multiversion-storage-gate.cjs");
@@ -56,7 +59,6 @@ if(rights.unit10_draft_assets?.candidate_version==="1.21.0"){
   test("storage-ui-browser.cjs");
 }
 test("audio-rights-release-gate.cjs", ["--require-clearance"]);
-test("writing-ai-on-demand.cjs");
 test("english-tutor-knowledge-only.cjs");
 for(const name of fullTests)test(name,qaTestArgs(name),true);
 if(fullTests.some(name=>!completed.has(name)))throw Error("Incomplete full QA");
