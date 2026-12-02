@@ -171,3 +171,19 @@ export function createC2ReviewSession(repository,owner,selection,readPolicy,prov
  }
  return {load,request,retrySave,discard(){if(!busy)pending=null;},invalidate(){epoch++;pending=null;}};
 }
+
+// Bind the Foundation route to the selected saved package, not UI prompt or text.
+// A historical or locally imported package can be read but cannot authorize a
+// new external request. Only the existing reviewed active-release identity can.
+export function createC2FoundationReviewSession(repository,owner,selection,readRelease,provider,makeId,clock=Date.now){
+ const readPolicy=async()=>{
+  const matches=(await repository.attempts(owner)).filter(a=>a.id===selection.attemptId);
+  if(matches.length!==1)return {providerEligible:false,packageVersion:'',packageDigest:''};
+  const a=matches[0];
+  const packages=(await repository.packages()).filter(p=>p.id===a.packageId&&p.version===a.version);
+  if(packages.length!==1)return {providerEligible:false,packageVersion:'',packageDigest:''};
+  const p=packages[0],release=await readRelease();
+  return {packageVersion:p.version,packageDigest:p.digest,providerEligible:provider?.available===true&&release?.version===p.version&&release?.canonicalSha256===p.digest};
+ };
+ return createC2ReviewSession(repository,owner,selection,readPolicy,provider,makeId,clock);
+}

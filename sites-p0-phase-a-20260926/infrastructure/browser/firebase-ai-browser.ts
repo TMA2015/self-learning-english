@@ -114,7 +114,8 @@ class FirebaseBrowserAILogicTransport implements FirebaseAILogicTransport{
           responseMimeType:input.responseMimeType,
           // Structured Writing ratings need more than 1,200 tokens when
           // including six rubric criteria and concise correction hints.
-          maxOutputTokens:input.writingStudioAdaptive?8192:input.writingStudioStructured?3200:2400,
+          maxOutputTokens:input.writingStudioAdaptive?8192:input.writingFormative?4096:input.writingStudioStructured?3200:2400,
+           ...(input.writingFormative?{temperature:input.temperature}:{}),
           ...(input.writingStudioStructured?{responseSchema:writingStudioOutputSchema()}:{}) ,
         },
       });
@@ -146,6 +147,13 @@ export async function generateWritingStudioAdaptivePlan(value:unknown):Promise<A
   const kind=error instanceof SafeProviderError?error.classification:'unavailable';
   return {status:'unavailable',reason:kind==='request-pending'||kind==='cooldown'?'Another AI request is still pending or has just finished. Try again later.':kind==='client-timeout'?'Gemini did not respond within 90 seconds. The request may still be finishing.':kind==='app-check-permission'?'Firebase App Check could not authorize this AI request.':'Gemini did not return a usable plan. Your project is unchanged.'};
  }
+}
+
+/** Same configured transport and request lifecycle as the existing Writing Studio. */
+export function browserFormativeWritingProvider(){
+ const config=readFirebasePublicAIConfig();
+ if(!config||typeof window==='undefined')return new FirebaseAILogicProvider({available:false,model:'unconfigured',async generateJSON(){return null}});
+ return new FirebaseAILogicProvider(sharedStudioTransport(config),safeDiagnostic);
 }
 
 export function browserTutorConfigured(){

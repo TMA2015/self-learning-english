@@ -5,7 +5,7 @@ import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository} from '../
 import {academicService,sourceDigest} from '../application/academic-service';
 import {mapSeed} from '../domain/academic';
 import {englishLosslessStore} from '../infrastructure/browser/lossless-browser-storage';
-import {createC2ReviewSession} from '../ai/writing-formative-c2-saved.mjs';
+import {createC2FoundationReviewSession} from '../ai/writing-formative-c2-saved.mjs';
 import {c2WritingContractIds,c2WritingSourceContract} from '../ai/writing-formative-c2-sources.mjs';
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 // Test-only package derived from the pinned exact prompt and independent
@@ -28,7 +28,7 @@ const learning=new BrowserLocalLearningRepository(storage);
 const service=academicService(repo,learning,owner);
 let policy;
 const provider={available:true,async generate(request){requests++;if(failProvider)return null;const i=request.input,band=i.revisionSubmitted?4:3;assert(i.draft===(i.revisionSubmitted?text2:text1),'exact saved text');assert(!i.revisionSubmitted||i.previousText===text1,'exact earlier response');return {provider:'firebase-ai-logic',model:'synthetic-browser-only',result:{provenance:i.provenance,criteria:i.active.map(k=>({id:k,band,kind:'strength',evidence:k==='V'?{before:{field:'previousText',quote:text1},after:{field:'draft',quote:'Revised wording.'}}:{field:'draft',quote:i.draft},reason:'Synthetic criterion observation',repair:'Synthetic next action'}))}}}};
-const makeSession=(attemptId,activityId)=>createC2ReviewSession(repo,owner,{attemptId,activityId},()=>policy,provider,()=>crypto.randomUUID());
+const makeSession=(attemptId,activityId)=>createC2FoundationReviewSession(repo,owner,{attemptId,activityId},()=>({version:policy.packageVersion,canonicalSha256:policy.packageDigest}),provider,()=>crypto.randomUUID());
 function Fixture({activityId,initial}){
  const [attemptId,setAttemptId]=useState(initial),[draft,setDraft]=useState(''),[error,setError]=useState('');
  const session=useMemo(()=>attemptId?makeSession(attemptId,activityId):null,[attemptId,activityId]);
@@ -88,7 +88,7 @@ export async function runCurriculumFixture(phase,result){
   const preview=await previewLocalRecoveryV2(backup.text);assert(preview.valid,'empty target recovery');
   await restoreLocalRecoveryV2(backup.text,preview.token,true);
   const after=await repo.attempts(owner);assert(JSON.stringify(after)===JSON.stringify(rows),'exact attempt and feedback roundtrip');
-  policy={...policy,providerEligible:false};
+  policy={...policy,providerEligible:false};provider.available=false;
   const root=createRoot(document.getElementById('app'));
   for(const activityId of ids){
    const child=children.find(a=>a.lessonId===c2WritingSourceContract(activityId).lessonId);

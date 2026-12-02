@@ -106,6 +106,12 @@ const {createTutorService}=require(path.join(out,'ai/service.js'));
   assert.equal(lastInput.userPayload.learnerContext.responseLanguage,'vi');
   assert.equal(calls,3,'Revision is one additional on-demand provider request');
 
+  const formative=await provider.generate({schemaVersion:1,purpose:'writing-formative-review',promptVersion:'SLE-WRI-R1',instructions:'FORMATIVE-SYSTEM',input:{draft:'Synthetic writing',provenance:{draftId:'saved-1'},active:['T','O','L']},temperature:0});
+  assert.equal(formative.provider,'firebase-ai-logic');
+  assert.equal(calls,4);
+  assert.deepEqual(lastInput,{systemInstruction:'FORMATIVE-SYSTEM',userPayload:{draft:'Synthetic writing',provenance:{draftId:'saved-1'},active:['T','O','L']},temperature:0,responseMimeType:'application/json',writingFormative:true});
+  assert.equal(lastInput.writingStudioStructured,undefined,'Do not apply the incompatible Any Topic schema');
+
   let disabledCalls=0;
   const disabled=new FirebaseAILogicProvider({
     available:false,

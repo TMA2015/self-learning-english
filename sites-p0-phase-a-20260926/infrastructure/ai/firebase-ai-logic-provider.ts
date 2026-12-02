@@ -8,6 +8,7 @@ export type FirebaseAILogicGenerateInput={
   responseMimeType:'application/json';
   writingStudioStructured?:boolean;
   writingStudioAdaptive?:boolean;
+  writingFormative?:boolean;
 };
 
 export interface FirebaseAILogicTransport{
@@ -43,6 +44,7 @@ export class FirebaseAILogicProvider implements AITutorProvider{
         temperature:request.temperature,
         responseMimeType:'application/json',
         ...(['any-topic-writing','cefr-writing-coaching'].includes(request.purpose)?{writingStudioStructured:true}:{}),
+        ...(request.purpose==='writing-formative-review'?{writingFormative:true}:{}),
       });
       if(result===null||result===undefined){this.reportFailure('invalid-response');return null}
       return {provider:'firebase-ai-logic',model:this.transport.model,result};

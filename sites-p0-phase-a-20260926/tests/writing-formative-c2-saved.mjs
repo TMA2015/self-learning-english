@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {c2WritingSourceContract as get,c2WritingContractIds as ids} from '../ai/writing-formative-c2-sources.mjs';
-import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked,requestC2ReviewForStorage,prepareC2ReviewAppend,readC2ReviewHistory,createC2ReviewSession} from '../ai/writing-formative-c2-saved.mjs';
+import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked,requestC2ReviewForStorage,prepareC2ReviewAppend,readC2ReviewHistory,createC2ReviewSession,createC2FoundationReviewSession} from '../ai/writing-formative-c2-saved.mjs';
 function check(assert,get,resolve,ids){
  const clone=x=>JSON.parse(JSON.stringify(x));
  for(const id of ids){
@@ -104,8 +104,19 @@ for(const id of ids()){
  for(let i=0;i<50&&!release;i++)await Promise.resolve();
  assert.ok(release,"provider started");interrupted.invalidate();release();
  assert.equal((await work).status,"unavailable");assert.equal((await reopened.load()).records.length,1);
+ // Exercise the same release-aware session factory as the actual Foundation route.
+ let activeDecl={version:p.version,canonicalSha256:p.digest};
+ const native=createC2FoundationReviewSession(repo,'fixture-owner',{attemptId:b.id,activityId:id},()=>activeDecl,provider,()=>"review-native-"+String(++serial),()=>102);
+ assert.equal((await native.load()).eligible,true);
+ assert.equal((await native.load()).records.length,1);
+ activeDecl={...activeDecl,canonicalSha256:'wrong'};const heldCalls=calls;
+ assert.equal((await native.load()).eligible,false);
+ assert.equal((await native.load()).records.length,1);
+ assert.equal((await native.request('en',true)).status,'unavailable');assert.equal(calls,heldCalls);
+ activeDecl={version:p.version,canonicalSha256:p.digest};
+ assert.equal((await native.request('en',true)).status,'saved');assert.equal(calls,heldCalls+1);
  const callCount=calls;
- eligible=false;assert.equal((await reopened.load()).eligible,false);assert.equal((await reopened.load()).records.length,1);
+ eligible=false;assert.equal((await reopened.load()).eligible,false);assert.equal((await reopened.load()).records.length,2);
  assert.equal((await reopened.request("en",true)).status,"unavailable");assert.equal(calls,callCount);
 }
 console.log("C2 bound review session PASS (simulated repository/provider)");
