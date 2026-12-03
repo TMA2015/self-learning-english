@@ -31,6 +31,8 @@ for(const name of [...new Set([...successorPreflight,"typescript-syntax.cjs","cu
 // Check AI contracts and scoring before expensive browser/audio work; keep the same release coverage.
 test("writing-ai-on-demand.cjs");
 for(const name of ["g3-firebase-browser-bridge.cjs","g3-firebase-ai-provider-contract.cjs","g3e-firebase-reliability.cjs","writing-formative-score.mjs","writing-formative-review.mjs","writing-formative-c2-sources.mjs","writing-formative-c2-saved.mjs"])test(name,qaTestArgs(name),true);
+// Validate the new saved-version Writing path before unrelated browser/media work.
+test("writing-studio-native-browser.cjs",qaTestArgs("writing-studio-native-browser.cjs"),true);
 // Fail early on the current Foundation Writing course before unrelated expensive browser/media tests.
 for(const name of foundationWritingChecks)test(name,[],true);
 test("stage3-multiversion-storage-gate.cjs");
