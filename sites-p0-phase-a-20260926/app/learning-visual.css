@@ -1,0 +1,43 @@
+/* Shared learning-visual primitives. Scope to the figure; no global font/theme changes. */
+.sle-visual{
+ --sle-v-ink:#182b45;
+ --sle-v-paper:#f7faff;
+ --sle-v-fill:#eaf1fb;
+ --sle-v-line:#64758d;
+ --sle-v-primary:#255cb5;
+ --sle-v-stroke:1.5px;
+ --sle-v-radius:8px;
+ --sle-v-label:.875rem;
+ --sle-v-small:.8125rem;
+ --sle-v-cap:30rem;
+ display:block;box-sizing:border-box;width:100%;max-width:var(--sle-v-cap);min-width:0;
+ margin:1rem auto;color:var(--sle-v-ink);font-family:inherit;
+}
+.sle-visual[data-size="small"]{--sle-v-cap:20rem}
+.sle-visual[data-size="wide"]{--sle-v-cap:40rem}
+.sle-visual *{box-sizing:border-box}
+.sle-visual .sle-v-surface{border:1px solid #dae4ef;border-radius:var(--sle-v-radius);padding:.75rem;background:var(--sle-v-paper);min-width:0}
+.sle-visual figcaption{font-size:var(--sle-v-small);line-height:1.5;margin:.5rem 0 0;color:var(--sle-v-ink);font-weight:400}
+.sle-visual .sle-v-label{font:inherit;font-size:var(--sle-v-label);line-height:1.35;overflow-wrap:anywhere;color:var(--sle-v-ink)}
+.sle-visual .sle-v-node{display:grid;place-items:center;min-width:0;min-height:2.5rem;padding:.4rem .5rem;text-align:center;border:var(--sle-v-stroke) solid var(--sle-v-line);border-radius:var(--sle-v-radius);background:var(--sle-v-fill)}
+.sle-visual .sle-v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.5rem;align-items:stretch}
+.sle-visual .sle-v-pictogram{display:block;width:100%;max-width:9rem;height:auto;aspect-ratio:1;object-fit:contain;margin:auto;color:var(--sle-v-primary)}
+.sle-visual .sle-v-graphic{display:block;max-width:100%;width:100%;height:auto;object-fit:contain}
+.sle-visual .sle-v-stroke{fill:none;stroke:var(--sle-v-line);stroke-width:var(--sle-v-stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sle-visual .sle-v-route{
+ --sle-v-road:1.5rem;
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--sle-v-road) minmax(0,1fr);
+ grid-template-rows:1fr 1fr var(--sle-v-road) 1fr 1fr;gap:0 .35rem;min-height:15rem;
+ isolation:isolate;align-items:center;
+}
+.sle-visual .sle-v-road-h,.sle-visual .sle-v-road-v{background:#d3deeb;border:var(--sle-v-stroke) solid var(--sle-v-line);z-index:-2;align-self:stretch}
+.sle-visual .sle-v-road-v{grid-column:2;grid-row:1/-1;border-block:0}
+.sle-visual .sle-v-road-h{grid-column:1/-1;grid-row:3;border-inline:0}
+.sle-visual .sle-v-crossing{grid-column:2;grid-row:3;align-self:stretch;background:#d3deeb;z-index:-1}
+.sle-visual .sle-v-place{margin:.15rem .1rem;z-index:0}
+.sle-visual .sle-v-nw{grid-column:1;grid-row:1}
+.sle-visual .sle-v-ne{grid-column:3;grid-row:1}
+.sle-visual .sle-v-sw{grid-column:1;grid-row:5}
+.sle-visual .sle-v-se{grid-column:3;grid-row:5}
+.sle-visual .sle-v-start{grid-column:1;grid-row:2;align-self:end;justify-self:start}
+.sle-visual .sle-v-junction{grid-column:3;grid-row:2;align-self:end;justify-self:start}

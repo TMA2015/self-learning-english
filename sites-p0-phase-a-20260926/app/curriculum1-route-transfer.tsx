@@ -1,28 +1,20 @@
 'use client';
 import {useId,useRef,useState} from 'react';
 import {routePlaybackComplete,type Curriculum1RouteAudio} from '../domain/curriculum1-knowledge-projection';
+import {LearningVisual} from './learning-visual';
 
-function RouteMap(){
- return <svg viewBox="0 0 320 280" width="100%" role="img" aria-label="Fictional map: School west of Corner Shop; road continues east. Park west and Café east of the north branch; Sports Hall west and Library east of the south branch. All four are equally far from the crossing. North is at the top.">
-  <rect width="320" height="280" rx="10" fill="#f8fafc"/>
-  <path d="M20 140H300M160 15V265" stroke="#64748b" strokeWidth="20" strokeLinecap="round"/>
-  <path d="M20 140H300M160 15V265" stroke="#f8fafc" strokeWidth="1.5" strokeDasharray="6 5"/>
-  <g fill="#e2e8f0" stroke="#64748b">
-   <rect x="20" y="98" width="74" height="28" rx="5"/>
-   <rect x="174" y="98" width="94" height="28" rx="5"/>
-   <rect x="35" y="43" width="106" height="34" rx="5"/>
-   <rect x="179" y="43" width="106" height="34" rx="5"/>
-   <rect x="35" y="203" width="106" height="34" rx="5"/>
-   <rect x="179" y="203" width="106" height="34" rx="5"/>
-  </g>
-  <g fill="#0f172a" fontSize="11" textAnchor="middle" fontFamily="system-ui,sans-serif">
-   <text x="57" y="116">School</text><text x="221" y="116">Corner Shop</text>
-   <text x="88" y="64">Park</text><text x="232" y="64">Café</text>
-   <text x="88" y="224">Sports Hall</text><text x="232" y="224">Library</text>
-   <text x="296" y="21" fontWeight="bold">N</text>
-  </g>
-  <path d="M296 40V26M292 31L296 26L300 31" stroke="#0f172a" strokeWidth="1.5" fill="none"/>
- </svg>;
+export function RouteMap(){
+ return <LearningVisual kind="map" caption="North ↑ · Schematic, not to scale">
+  <div className="sle-v-route" role="img" aria-label="Fictional map: School west of the Corner Shop crossing; road continues east. Park west and Café east of the north branch; Sports Hall west and Library east of the south branch. All four are equally far from the crossing. North is at the top.">
+   <span aria-hidden="true" className="sle-v-road-h"/><span aria-hidden="true" className="sle-v-road-v"/><span aria-hidden="true" className="sle-v-crossing"/>
+   <span className="sle-v-node sle-v-label sle-v-place sle-v-nw">Park</span>
+   <span className="sle-v-node sle-v-label sle-v-place sle-v-ne">Café</span>
+   <span className="sle-v-node sle-v-label sle-v-place sle-v-start">School</span>
+   <span className="sle-v-node sle-v-label sle-v-place sle-v-junction">Corner Shop</span>
+   <span className="sle-v-node sle-v-label sle-v-place sle-v-sw">Sports Hall</span>
+   <span className="sle-v-node sle-v-label sle-v-place sle-v-se">Library</span>
+  </div>
+ </LearningVisual>;
 }
 const questions=[{prompt:'What do you do at the shop?',options:['Turn left','Turn right','Go straight','Turn back']},{prompt:'Where do you arrive?',options:['Café','Library','Sports Hall','Park']}];
 export function Curriculum1RouteTransfer({audio}:{audio:Curriculum1RouteAudio|null}){
