@@ -12,6 +12,7 @@ import {
 
 type Props={
  lessons:UnitCatalogLesson[];
+ projectionVersion?:string;
  attempts:AcademicAttempt[];
  courseOrder:string[];
  level:UnitLevel;
@@ -26,8 +27,8 @@ type Props={
  * Uses the SAME canonical player, attempts, rubrics and audio as Skill Library.
  * The Unit screen never writes a second learner-progress record.
  */
-export function UnitBrowser({lessons,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson}:Props){
- const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder),[lessons,courseOrder]);
+export function UnitBrowser({lessons,projectionVersion,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson}:Props){
+ const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder,projectionVersion),[lessons,courseOrder,projectionVersion]);
  const selected=guide.units.find(u=>u.id===selectedId)??null;
  const levelUnits=guide.units.filter(u=>u.level===level);
  const activeUnits=guide.units.filter(u=>u.available).length;

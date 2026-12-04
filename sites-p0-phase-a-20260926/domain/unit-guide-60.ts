@@ -1,5 +1,6 @@
 import authoredUnits from '../content/sle-unit-catalog-v1.json';
 import primaryAssignments from '../content/sle-unit-navigation-map-v1.json';
+import {curriculum1Binding,matchesCurriculum1Package,type Curriculum1Binding} from './curriculum1-knowledge-projection';
 
 /**
  * Unit navigation is a read-only index over the CURRENT course catalog.
@@ -32,13 +33,23 @@ const assignments:Record<string,string>={
 };
 export const UNIT_LEVELS:UnitLevel[]=['A1','A2','B1','B2','C1','C2'];
 export const UNIT_DEFINITIONS=authoredUnits.units;
-export function primaryUnitForLessonId(lessonId:string):string|undefined{
- return assignments[lessonId];
+// The catalog service grants the marker only after checking the exact package
+// digest. Keep the two previously unmapped historical pilot IDs unmapped for
+// older packages, and never display lessons absent from the available catalog.
+function assignmentsForProjection(projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1Binding):Record<string,string>{
+ return binding&&projectionVersion===binding.version&&matchesCurriculum1Package(projectionVersion,binding.digest,binding)
+  ?{...assignments,...primaryAssignments.confirmed_curriculum1}:assignments;
+}
+export function primaryUnitForLessonId(lessonId:string,projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1Binding):string|undefined{
+ return assignmentsForProjection(projectionVersion,binding)[lessonId];
 }
 export function unitGuideForCatalog(
  lessons:readonly UnitCatalogLesson[],
- courseOrder:readonly string[]=[]
+ courseOrder:readonly string[]=[],
+ projectionVersion?:string,
+ binding:Curriculum1Binding|null=curriculum1Binding
 ):UnitGuide{
+ const currentAssignments=assignmentsForProjection(projectionVersion,binding);
  const unique=new Map<string,UnitCatalogLesson>();
  for(const lesson of lessons){
   if(!lesson?.id||!lesson.title||unique.has(lesson.id))
@@ -51,7 +62,7 @@ export function unitGuideForCatalog(
   (orderIndex.get(b.id)??Number.MAX_SAFE_INTEGER)||
   a.id.localeCompare(b.id);
  const units:UnitGuideItem[]=UNIT_DEFINITIONS.map(def=>{
-  const items=lessons.filter(l=>assignments[l.id]===def.id).sort(byOrder);
+  const items=lessons.filter(l=>currentAssignments[l.id]===def.id).sort(byOrder);
   return {
    id:def.id,title:def.title,level:def.id.slice(0,2) as UnitLevel,
    lessons:items,lessonCount:items.length,available:items.length>0,
@@ -59,7 +70,7 @@ export function unitGuideForCatalog(
   };
  });
  const known=new Set(units.map(u=>u.id));
- const unmappedLessons=lessons.filter(l=>!known.has(assignments[l.id])).sort(byOrder);
+ const unmappedLessons=lessons.filter(l=>!known.has(currentAssignments[l.id])).sort(byOrder);
  const mappedLessonCount=units.reduce((n,u)=>n+u.lessonCount,0);
  if(mappedLessonCount+unmappedLessons.length!==unique.size)
   throw Error('Unit mapping must preserve every available Lesson ID exactly once.');
