@@ -1,6 +1,6 @@
 'use client';
 import {createElement,type ReactNode} from 'react';
-import {LearningFlow,LearningTimeline,type LearningTimelineKind} from './learning-visual';
+import {LearningFlow,LearningTimeline,LearningDiagram,type LearningTimelineKind,type LearningDiagramKind} from './learning-visual';
 import type {SeedLesson} from '../domain/academic';
 import {CompactGrammarSelfCheck,type GrammarQuickCheck} from './grammar-a1-02-notes';
 import authored from '../content/grammar-knowledge-v23-wave1.json';
@@ -57,6 +57,45 @@ function registerTimeline(block:Block,lesson:string){
  for(const child of block.children??[])registerTimeline(child,lesson);
 }
 for(const id of ['GRA-A2-08','GRA-B1-01'])for(const section of LESSONS[id]?.sections??[])for(const block of section.blocks??[])registerTimeline(block,id);
+// Reviewed label-heavy diagrams; keep each source immutable and fail back
+// to the original renderer if the approved label/shape contract differs.
+type AdaptiveContract={lesson:string;variant:LearningDiagramKind;description:string;viewBox:string;labels:string[];shapes:string};
+const adaptiveContracts:AdaptiveContract[]=[
+ {lesson:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target in front of blue reference object",viewBox:"78 4 140 90",labels:["front","box"],shapes:"rect,path,circle"},
+ {lesson:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target behind blue reference object",viewBox:"78 4 140 113",labels:["front","box"],shapes:"rect,path,circle"},
+ {lesson:"GRA-A1-12",variant:"memory-tiers",description:"Memory pyramid: AT clock times; ON days and dates; IN months and years, with conventional expressions",viewBox:"0 0 300 230",labels:["AT","clock times","ON","days & dates","IN","months, years, parts of day"],shapes:"polygon,polygon,polygon"},
+ {lesson:"GRA-A1-03",variant:"routine",description:"Repeated routine shown as events across Monday, Tuesday, Wednesday and Thursday, not a single event now",viewBox:"0 0 360 100",labels:["Mon","Tue","Wed","Thu","A repeated habit"],shapes:"path,circle,circle,circle,circle"},
+ {lesson:"GRA-A1-09",variant:"demonstrative",description:"Near: one shell this, three shells these. Farther: one shell that, three shells those.",viewBox:"0 0 360 148",labels:["You","Near · here","Farther · there","this","that","these","those"],shapes:"rect,circle,rect,rect,circle,circle,circle,circle,circle,circle,circle,circle"},
+ {lesson:"GRA-A2-01",variant:"habit-progress",description:"Repeated events on different days contrasted with an action around now",viewBox:"0 0 360 125",labels:["Repeated habit","Now","Activity in progress"],shapes:"path,circle,circle,circle,circle,rect,path"},
+ {lesson:"GRA-A2-04",variant:"comparison",description:"Two columns compared and one tallest column in a group of three",viewBox:"0 0 360 126",labels:["Taller of two","Tallest in the group"],shapes:"rect,rect,rect,rect,rect"},
+ {lesson:"GRA-A2-07",variant:"progress",description:"An ongoing activity around the present, with now inside the activity",viewBox:"0 0 360 100",labels:["Activity around now","NOW"],shapes:"path,rect,path"},
+ {lesson:"GRA-B1-03",variant:"event-reference",description:"Earlier and later past events",viewBox:"0 0 360 100",labels:["Earlier event","Past reference","had + participle","past simple","Now"],shapes:"path,circle,circle,path"},
+ {lesson:"GRA-B1-06",variant:"condition",description:"Imagined condition and result",viewBox:"0 0 360 100",labels:["Imagined condition","if + past simple","Imagined result","would + base verb"],shapes:"rect,rect,path"},
+ {lesson:"GRA-B1-10",variant:"referent",description:"Defining selects one referent; non-defining adds information to a known referent",viewBox:"0 0 360 112",labels:["Identify which one","Add information","extra detail","defining"],shapes:"circle,circle,circle,circle,path,rect"},
+ {lesson:"GRA-B2-01",variant:"modal-time",description:"Earlier event and present state on a timeline",viewBox:"0 0 360 100",labels:["Earlier event","Now","modal + have + V3","modal + base verb"],shapes:"path,circle,circle"},
+ {lesson:"GRA-B2-02",variant:"conditional-comparison",description:"Third conditional past to past and mixed conditional past to present",viewBox:"0 0 360 124",labels:["Third","unreal past","past result","Mixed","unreal past","present result"],shapes:"rect,rect,path,rect,rect,path"}
+];
+const adaptiveByDescription=new Map(adaptiveContracts.map(c=>[c.description,c]));
+const reviewedAdaptiveBlocks=new Map<Block,{contract:AdaptiveContract;labels:string[];vectors:Block[]}>();
+function flattenDiagramNode(block:Block):Block[]{
+ return typeof block!=='string'&&block.tag==='g'?(block.children??[]).flatMap(flattenDiagramNode):[block];
+}
+function registerAdaptive(block:Block,lesson:string){
+ if(typeof block==='string')return;
+ if(block.tag==='svg'){
+  const contract=adaptiveByDescription.get(block.attrs?.['aria-label']??'');
+  if(!contract||contract.lesson!==lesson||(block.attrs?.viewBox??block.attrs?.viewbox)!==contract.viewBox)return;
+  const nodes=(block.children??[]).flatMap(flattenDiagramNode);
+  if(nodes.some(n=>typeof n==='string'))return;
+  const vectors=nodes.filter(n=>typeof n!=='string'&&n.tag!=='text');
+  const labels=nodes.filter(n=>typeof n!=='string'&&n.tag==='text').map(n=>typeof n!=='string'&&n.children?.length===1&&typeof n.children[0]==='string'?n.children[0]:null);
+  if(JSON.stringify(labels)!==JSON.stringify(contract.labels)||vectors.map(n=>typeof n==='string'?'text-node':n.tag).join(',')!==contract.shapes)return;
+  reviewedAdaptiveBlocks.set(block,{contract,labels:contract.labels,vectors});
+  return;
+ }
+ for(const child of block.children??[])registerAdaptive(child,lesson);
+}
+for(const id of new Set(adaptiveContracts.map(c=>c.lesson)))for(const section of LESSONS[id]?.sections??[])for(const block of section.blocks??[])registerAdaptive(block,id);
 /** Exact reviewed baseline; a future projection may append separately reviewed teaching. */
 export function grammarKnowledgeV23Baseline(lesson:SeedLesson):string|undefined{
  const entry=Object.prototype.hasOwnProperty.call(LESSONS,lesson.id)?LESSONS[lesson.id]:undefined;
@@ -81,6 +120,8 @@ function BlockView({block,showVi}:{block:Block;showVi:boolean}):ReactNode{
  if(flow)return <LearningFlow from={flow[0]} to={flow[1]} note={flow[2]}/>;
  const timeline=reviewedTimelineBlocks.get(block);
  if(timeline)return <LearningTimeline variant={timeline.variant} description={timeline.description} past={timeline.past} now={timeline.now} events={timeline.events} axis={timeline.axis.map((n,i)=><BlockView key={i} block={n} showVi={showVi}/>)} marks={timeline.marks.map((n,i)=><BlockView key={i} block={n} showVi={showVi}/>)}/>;
+ const adaptive=reviewedAdaptiveBlocks.get(block);
+ if(adaptive)return <LearningDiagram variant={adaptive.contract.variant} description={adaptive.contract.description} viewBox={adaptive.contract.viewBox} labels={adaptive.labels} vectors={adaptive.vectors.map((n,i)=><BlockView key={i} block={n} showVi={showVi}/>)} />;
  const props:Record<string,string|number>={};
  for(const [k,v] of Object.entries(block.attrs??{})){
   if(!attrs.has(k)||/url\s*\(/i.test(v))continue;

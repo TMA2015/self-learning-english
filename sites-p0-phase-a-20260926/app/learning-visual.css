@@ -87,3 +87,47 @@
 .sle-visual [data-variant="past"] .sle-v-time-marks circle{fill:#99601b}
 .sle-visual [data-variant="perfect"] .sle-v-time-marks circle,.sle-visual [data-variant="perfect"] .sle-v-time-marks path:last-child{fill:#0f766e}
 .sle-visual [data-variant="perfect"] .sle-v-time-marks path[stroke]{stroke:#0f766e}
+
+/* Semantic rows share the visual tokens and reflow before text can shrink. */
+.sle-visual .sle-v-adaptive-frame{container-type:inline-size;min-width:0}
+.sle-visual .sle-v-adaptive{display:grid;gap:.2rem;min-width:0;text-align:center}
+.sle-visual .sle-v-diagram-strip{display:block;width:100%;height:auto;min-width:0;margin:auto}
+.sle-visual .sle-v-diagram-strip [stroke]{vector-effect:non-scaling-stroke;stroke-width:var(--sle-v-stroke)}
+.sle-visual .sle-v-diagram-heading{font-weight:650}
+.sle-visual .sle-v-diagram-note{margin-top:.15rem}
+.sle-visual .sle-v-diagram-pair,.sle-visual .sle-v-spatial-depth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;align-items:stretch}
+.sle-visual .sle-v-spatial-depth{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center}
+.sle-visual .sle-v-diagram-panel{display:grid;gap:.15rem;min-width:0;align-content:start;justify-items:stretch}
+.sle-visual .sle-v-spatial-box{max-height:78px;max-width:78px}
+.sle-visual .sle-v-spatial-arrow{max-height:56px;max-width:20px}
+.sle-visual .sle-v-count-strip{max-width:80px}
+.sle-visual .sle-v-you-strip{max-width:28px}
+.sle-visual .sle-v-demonstrative{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,2fr);gap:.25rem;align-items:center}
+.sle-visual .sle-v-demonstrative-you{display:grid;justify-items:center;gap:.1rem;min-width:0}
+.sle-visual .sle-v-near-panel,.sle-visual .sle-v-far-panel{align-self:stretch;border:var(--sle-v-stroke) solid var(--sle-v-line);border-radius:var(--sle-v-radius);padding:.2rem .15rem;background:var(--sle-v-fill)}
+.sle-visual .sle-v-far-panel{background:#f3f0fc}
+.sle-visual .sle-v-memory-tiers{display:grid;gap:.15rem;justify-items:center}
+.sle-visual .sle-v-memory-tier{display:grid;gap:.1rem;border:var(--sle-v-stroke) solid var(--sle-v-line);border-radius:var(--sle-v-radius);width:100%;padding:.15rem .25rem;background:var(--sle-v-fill)}
+.sle-visual .sle-v-memory-tier:first-child{width:65%;border-color:#b45309;background:#fff0d7}
+.sle-visual .sle-v-memory-tier:nth-child(2){width:82%;border-color:#7552a7;background:#f2eafe}
+.sle-visual .sle-v-routine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem}
+.sle-visual .sle-v-routine-day{display:grid;justify-items:center;gap:.2rem;position:relative;min-width:0}
+.sle-visual .sle-v-routine-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--sle-v-primary)}
+.sle-visual .sle-v-routine-day:not(:last-child)::after{content:"";position:absolute;width:100%;left:50%;bottom:.2rem;height:var(--sle-v-stroke);background:var(--sle-v-line);z-index:0}
+.sle-visual .sle-v-routine-dot{position:relative;z-index:1}
+.sle-visual .sle-v-sequence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;min-width:0}
+.sle-visual .sle-v-sequence[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sle-visual .sle-v-sequence-cell{display:grid;place-content:center;gap:.1rem;min-width:0;padding:.25rem .15rem;position:relative;border:var(--sle-v-stroke) solid var(--sle-v-line);border-radius:var(--sle-v-radius);background:var(--sle-v-fill)}
+.sle-visual .sle-v-sequence-arrow{position:absolute;left:100%;top:50%;width:1.15rem;transform:translateY(-50%);font-size:1rem;line-height:1;color:var(--sle-v-primary)}
+.sle-visual .sle-v-extra-detail{border:var(--sle-v-stroke) solid var(--sle-v-line);background:var(--sle-v-fill);border-radius:var(--sle-v-radius);padding:.1rem}
+@container(max-width:12rem){
+ .sle-visual .sle-v-sequence,.sle-visual .sle-v-sequence[data-count="3"]{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .sle-visual .sle-v-sequence-arrow{left:50%;top:100%;transform:translateX(-50%) rotate(90deg);height:1rem}
+ .sle-visual .sle-v-routine{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sle-visual .sle-v-routine-day:nth-child(2)::after{display:none}
+ .sle-visual .sle-v-demonstrative{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sle-visual .sle-v-demonstrative-you{grid-column:1/-1;display:flex;justify-content:flex-start;align-items:center}
+ .sle-visual .sle-v-demonstrative-you svg{margin:0}
+ .sle-visual .sle-v-memory-tier:first-child{width:80%}
+ .sle-visual .sle-v-memory-tier:nth-child(2){width:90%}
+}

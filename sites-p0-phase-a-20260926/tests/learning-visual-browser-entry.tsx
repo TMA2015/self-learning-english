@@ -6,6 +6,10 @@ import {ReadingKnowledgeV23} from '../app/reading-knowledge-v23';
 import readingSource from '../content/reading-knowledge-v23.json';
 import wave3b from '../content/grammar-knowledge-v23-wave3b-a2.json';
 import wave1 from '../content/grammar-knowledge-v23-wave1.json';
+import wave2 from '../content/grammar-knowledge-v23-wave2-a1.json';
+import wave3a from '../content/grammar-knowledge-v23-wave3a-a2.json';
+import wave4a from '../content/grammar-knowledge-v23-wave4a-b1.json';
+import wave4b from '../content/grammar-knowledge-v23-wave4b-b1-b2.json';
 import type {SeedLesson} from '../domain/academic';
 import {RouteMap} from '../app/curriculum1-route-transfer';
 
@@ -54,6 +58,29 @@ const reviewedTimelines=[
  {id:'GRA-A2-08',variants:[{name:'interrupt',labels:['was watering','rang','PAST','NOW']},{name:'overlap',labels:['was knitting','was humming','PAST','NOW']}]},
  {id:'GRA-B1-01',variants:[{name:'past',labels:['bought','last autumn','PAST','NOW']},{name:'perfect',labels:['Result matters now','PAST','NOW']}]}
 ] as const;
+const adaptiveFixtures=[
+ {id:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target in front of blue reference object",labels:["front","box"]},
+ {id:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target behind blue reference object",labels:["front","box"]},
+ {id:"GRA-A1-12",variant:"memory-tiers",description:"Memory pyramid: AT clock times; ON days and dates; IN months and years, with conventional expressions",labels:["AT","clock times","ON","days & dates","IN","months, years, parts of day"]},
+ {id:"GRA-A1-03",variant:"routine",description:"Repeated routine shown as events across Monday, Tuesday, Wednesday and Thursday, not a single event now",labels:["Mon","Tue","Wed","Thu","A repeated habit"]},
+ {id:"GRA-A1-09",variant:"demonstrative",description:"Near: one shell this, three shells these. Farther: one shell that, three shells those.",labels:["You","Near · here","Farther · there","this","that","these","those"]},
+ {id:"GRA-A2-01",variant:"habit-progress",description:"Repeated events on different days contrasted with an action around now",labels:["Repeated habit","Now","Activity in progress"]},
+ {id:"GRA-A2-04",variant:"comparison",description:"Two columns compared and one tallest column in a group of three",labels:["Taller of two","Tallest in the group"]},
+ {id:"GRA-A2-07",variant:"progress",description:"An ongoing activity around the present, with now inside the activity",labels:["Activity around now","NOW"]},
+ {id:"GRA-B1-03",variant:"event-reference",description:"Earlier and later past events",labels:["Earlier event","Past reference","had + participle","past simple","Now"]},
+ {id:"GRA-B1-06",variant:"condition",description:"Imagined condition and result",labels:["Imagined condition","if + past simple","Imagined result","would + base verb"]},
+ {id:"GRA-B1-10",variant:"referent",description:"Defining selects one referent; non-defining adds information to a known referent",labels:["Identify which one","Add information","extra detail","defining"]},
+ {id:"GRA-B2-01",variant:"modal-time",description:"Earlier event and present state on a timeline",labels:["Earlier event","Now","modal + have + V3","modal + base verb"]},
+ {id:"GRA-B2-02",variant:"conditional-comparison",description:"Third conditional past to past and mixed conditional past to present",labels:["Third","unreal past","past result","Mixed","unreal past","present result"]}
+];
+const allGrammarEntries:Record<string,{title:string;baselineExplanation:string}>={...wave1.lessons,...wave2.lessons,...wave3a.lessons,...wave3b.lessons,...wave4a.lessons,...wave4b.lessons};
+function ReviewedAdaptiveSpecimens(){
+ return <>{[...new Set(adaptiveFixtures.map(f=>f.id))].map(id=>{
+  const entry=allGrammarEntries[id];
+  const lesson={id,module:'grammar',title:entry.title,explanation:{en:entry.baselineExplanation}} as SeedLesson;
+  return <GrammarKnowledgeV23 key={id} lesson={lesson} version={wave1.source_curriculum_version} showVi={true}/>;
+ })}</>;
+}
 function ReviewedTimelineSpecimens(){
  return <>{reviewedTimelines.map(({id})=>{
   const entry=wave1.lessons[id];
@@ -81,8 +108,8 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
  // Render the real reviewed grammar consumer on a separate host, then retain
  // the two actual rendered figures for the focused visual size checks.
  const host=document.createElement('div');document.body.appendChild(host);
- const grammarRoot=createRoot(host);grammarRoot.render(<><ReviewedGrammarSpecimens/><ReviewedTimelineSpecimens/></>);
- for(let i=0;i<100&&(host.querySelectorAll('.sle-v-flow').length<2||host.querySelectorAll('.sle-v-timeline').length<4);i++)await delay();
+ const grammarRoot=createRoot(host);grammarRoot.render(<><ReviewedGrammarSpecimens/><ReviewedTimelineSpecimens/><ReviewedAdaptiveSpecimens/></>);
+ for(let i=0;i<100&&(host.querySelectorAll('.sle-v-flow').length<2||host.querySelectorAll('.sle-v-timeline').length<4||host.querySelectorAll('.sle-v-adaptive').length<13);i++)await delay();
  for(const {id,labels} of approvedFlows){
   const section=host.querySelector('[data-lesson-id="'+id+'"]');
   const figure=section?.querySelector('.sle-visual');
@@ -101,6 +128,19 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   }
   grammarScope.appendChild(grid);
  }
+ for(const fixture of adaptiveFixtures){
+  const lesson=host.querySelector('[data-lesson-id="'+fixture.id+'"]');
+  const adaptive=[...lesson?.querySelectorAll('.sle-v-adaptive')??[]].find(e=>e.getAttribute('aria-label')===fixture.description);
+  const figure=adaptive?.closest('.sle-visual');
+  check(figure&&adaptive?.getAttribute('data-variant')===fixture.variant&&JSON.stringify([...figure.querySelectorAll('.sle-v-label')].map(e=>e.textContent).sort())===JSON.stringify([...fixture.labels].sort()),'exact reviewed adaptive labels '+fixture.description);
+  const parent=figure!.closest('.diagram,.module-card');
+  check(parent,'existing teaching frame '+fixture.description);
+  const frame=document.createElement(parent!.tagName.toLowerCase());frame.className=parent!.className;
+  frame.appendChild(figure!.cloneNode(true));
+  if(fixture.variant==='spatial-depth'){
+   const grid=document.createElement('div');grid.className='module-grid place-compact';grid.appendChild(frame);grammarScope.appendChild(grid);
+  }else grammarScope.appendChild(frame);
+ }
  shell.appendChild(grammarScope);
  grammarRoot.unmount();host.remove();
  const readingHost=document.createElement('div');document.body.appendChild(readingHost);
@@ -114,7 +154,7 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   const card=document.createElement('div');card.className='sle-rea-card';readingScope.appendChild(card);card.appendChild(figure!.cloneNode(true));shell.appendChild(readingScope);
  }
  readingRoot.unmount();readingHost.remove();
- check(shell.querySelectorAll('.sle-visual').length===13,'thirteen specimens including eight real reviewed lesson visuals');
+ check(shell.querySelectorAll('.sle-visual').length===26,'26 specimens including 21 real reviewed lesson visuals');
  let cases=0;
  for(const viewport of [320,375,768,1024,1440])for(const scale of [1,2]){
   shell.style.width=viewport+'px';document.documentElement.style.fontSize=16*scale+'px';await delay();
@@ -165,6 +205,24 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
    const t=findTimeline(name),dot=rect(t.querySelector('.sle-v-time-marks circle')!),nowMark=rect(t.querySelector('.sle-v-time-axis-shapes path:last-child')!);
    check(dot.right<nowMark.left,'past event before now '+name);
    if(name==='perfect'){const arc=rect(t.querySelector('.sle-v-time-marks path[stroke]')!);check(arc.left<=dot.right&&Math.abs(arc.right-nowMark.left)<Math.max(2,rect(t).width*.025),'past result connected toward now');}
+  }
+  const adaptive=(variant:string)=>shell.querySelector('.sle-v-adaptive[data-variant="'+variant+'"]')!;
+  const count=(e:Element,selector:string)=>e.querySelectorAll(selector).length;
+  const demo=adaptive('demonstrative');
+  check(count(demo,'.sle-v-near-panel .sle-v-count-strip:first-of-type circle')===1&&count(demo,'.sle-v-near-panel .sle-v-count-strip:last-of-type circle')===3&&count(demo,'.sle-v-far-panel .sle-v-count-strip:first-of-type circle')===1&&count(demo,'.sle-v-far-panel .sle-v-count-strip:last-of-type circle')===3,'demonstrative one vs three in each distance group');
+  check(rect(demo.querySelector('.sle-v-near-panel')!).right<=rect(demo.querySelector('.sle-v-far-panel')!).left+.5,'near/far reading order');
+  check(count(adaptive('routine'),'.sle-v-routine-dot')===4,'four repeated routine markers');
+  const tiers=[...adaptive('memory-tiers').querySelectorAll('.sle-v-memory-tier')].map(rect);
+  check(tiers.length===3&&tiers[0].width<tiers[1].width&&tiers[1].width<tiers[2].width,'memory tier widths');
+  const comparison=adaptive('comparison'),groups=[...comparison.querySelectorAll('.sle-v-diagram-panel')].map(e=>[...e.querySelectorAll('rect')].map(rect));
+  check(groups.length===2&&groups[0].length===2&&groups[1].length===3&&groups.every(g=>g.every((r,i)=>i===0||r.height>g[i-1].height)),'comparative/superlative geometry');
+  for(const kind of ['habit-progress','progress']){
+   const a=adaptive(kind),bar=a.querySelector('rect')!,centerMark=[...a.querySelectorAll('path')].at(-1)!;
+   const br=rect(bar),mr=rect(centerMark);check(br.left<mr.left&&mr.left<br.right,'now inside ongoing activity '+kind);
+  }
+  for(const fig of shell.querySelectorAll('.sle-v-adaptive'))for(const seq of fig.querySelectorAll('.sle-v-sequence')){
+   const cells=[...seq.querySelectorAll('.sle-v-sequence-cell')].map(rect);
+   check(cells.every((r,i)=>i===0||(!overlap(r,cells[i-1])&&(r.left>cells[i-1].left||r.top>cells[i-1].top))),'adaptive sequence reading order');
   }
   cases++;
  }
