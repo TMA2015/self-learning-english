@@ -29,15 +29,7 @@
 .sle-rea-v23 th,.sle-rea-v23 td{border:1px solid #dce6f1;padding:8px;text-align:left;vertical-align:top}
 .sle-rea-v23 th{background:#f3f7fd;color:#24518d}
 
-.sle-rea-v23 figure{margin:8px 0 0}
-.sle-rea-v23 figcaption{font-weight:650;color:#24518d;margin-bottom:8px}
-.sle-rea-v23 .sle-rea-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:center;text-align:center}
-.sle-rea-v23 .sle-rea-map span{padding:8px 4px;border:1px solid #bfd0e7;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
-.sle-rea-v23 .sle-rea-map .sle-rea-map-north,.sle-rea-v23 .sle-rea-map .sle-rea-map-link{grid-column:2}
-.sle-rea-v23 .sle-rea-map .sle-rea-map-link{padding:0;border:0}
-.sle-rea-v23 .sle-rea-map span:nth-child(3){grid-column:1}
-.sle-rea-v23 .sle-rea-timeline{padding-left:24px;margin:8px 0}
-.sle-rea-v23 .sle-rea-timeline li{padding:5px 0}
+.sle-rea-v23 figure.sle-visual{margin:1rem auto}
 @media(max-width:700px){
  .sle-rea-v23 .sle-rea-grid{grid-template-columns:minmax(0,1fr)}
  .sle-rea-v23 .sle-rea-card,.sle-rea-v23 .sle-rea-feedback{padding:13px 14px}

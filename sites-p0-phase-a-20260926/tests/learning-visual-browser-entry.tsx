@@ -2,6 +2,8 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {LearningVisual} from '../app/learning-visual';
 import {GrammarKnowledgeV23} from '../app/grammar-knowledge-v23';
+import {ReadingKnowledgeV23} from '../app/reading-knowledge-v23';
+import readingSource from '../content/reading-knowledge-v23.json';
 import wave3b from '../content/grammar-knowledge-v23-wave3b-a2.json';
 import type {SeedLesson} from '../domain/academic';
 import {RouteMap} from '../app/curriculum1-route-transfer';
@@ -36,6 +38,13 @@ function Specimens(){
  </>;
 }
 const shell=document.getElementById('app')!,out=document.getElementById('sle-test-result')!;
+const readingVisuals=[
+ {id:'REA-A1-09',labels:['N ↑ · E →','Fountain','Station','Post office','Flower shop']},
+ {id:'REA-A2-11',labels:['13:10 enter','13:25 ring during reading','13:40 introduction','14:05 interview','14:20 save']}
+] as const;
+function ReviewedReadingSpecimens(){
+ return <>{readingVisuals.map(({id})=><div key={id} data-reading-lesson={id}><ReadingKnowledgeV23 lesson={{id,module:'reading',title:readingSource.lessons[id].title} as SeedLesson} version={readingSource.version} showVi={true}/></div>)}</>;
+}
 const approvedFlows=[
  {id:'GRA-A2-14',labels:['Condition','Result','If-clause → result clause']},
  {id:'GRA-A2-16',labels:['Noun','Identifying clause','Person or thing → who / which / that + verb']}
@@ -69,7 +78,18 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   shell.appendChild(figure!.cloneNode(true));
  }
  grammarRoot.unmount();host.remove();
- check(shell.querySelectorAll('.sle-visual').length===7,'seven specimens including two real reviewed grammar flows');
+ const readingHost=document.createElement('div');document.body.appendChild(readingHost);
+ const readingRoot=createRoot(readingHost);readingRoot.render(<ReviewedReadingSpecimens/>);
+ for(let i=0;i<100&&readingHost.querySelectorAll('.sle-visual').length<2;i++)await delay();
+ for(const {id,labels} of readingVisuals){
+  const figure=readingHost.querySelector('[data-reading-lesson="'+id+'"] .sle-visual');
+  check(figure&&JSON.stringify([...figure.querySelectorAll('.sle-v-label')].map(e=>e.textContent))===JSON.stringify(labels),'exact reviewed reading visual '+id);
+  if(id==='REA-A2-11')check(figure?.querySelector('figcaption [lang="vi"]')?.textContent==='Sơ đồ thứ tự, không theo tỉ lệ.','preserve optional Vietnamese timeline caption');
+  const readingScope=document.createElement('section');readingScope.className='sle-rea-v23';
+  const card=document.createElement('div');card.className='sle-rea-card';readingScope.appendChild(card);card.appendChild(figure!.cloneNode(true));shell.appendChild(readingScope);
+ }
+ readingRoot.unmount();readingHost.remove();
+ check(shell.querySelectorAll('.sle-visual').length===9,'nine specimens including four real reviewed lesson visuals');
  let cases=0;
  for(const viewport of [320,375,768,1024,1440])for(const scale of [1,2]){
   shell.style.width=viewport+'px';document.documentElement.style.fontSize=16*scale+'px';await delay();
@@ -97,6 +117,10 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   check(Math.max(...distances)-Math.min(...distances)<2,'equal destination distance');
   const rows=[...shell.querySelectorAll('.sle-v-bar-row')];
   check(rows.length===4&&rows.every((r,i)=>{const track=rect(r.querySelector('.sle-v-bar-track')!),bar=rect(r.querySelector('.sle-v-bar-fill')!);return track.width>0&&Math.abs(bar.width/track.width-values[i].value/100)<.02}),'data bars match source values');
+  const north=rect(shell.querySelector('.sle-v-map-north')!),west=rect(shell.querySelector('.sle-v-map-west')!),center=rect(shell.querySelector('.sle-v-map-center')!),east=rect(shell.querySelector('.sle-v-map-east')!);
+  check(north.bottom<=center.top&&Math.abs(north.x+north.width/2-center.x-center.width/2)<1&&west.right<=center.left&&center.right<=east.left&&Math.abs(west.top-center.top)<1&&Math.abs(east.top-center.top)<1,'reading map directional contract');
+  const eventRows=[...shell.querySelectorAll('.sle-v-event-list li')];
+  check(eventRows.length===5&&eventRows.every((row,i)=>i===0||rect(eventRows[i-1]).bottom<=rect(row).top),'ordered event model');
   for(const flow of shell.querySelectorAll('.sle-v-flow')){
    const children=[...flow.children];
    check(children.length===3&&!overlap(rect(children[0]),rect(children[2])),'flow node overlap');
