@@ -29659,7 +29659,7 @@
               "correct_option_id": "A"
             },
             "feedback": {
-              "explanation_en": "Ms Patel is only available Wednesday and the drama club has booked the recording room."
+              "explanation_en": "Wednesday leaves little editing time, and the drama club has booked the recording room."
             },
             "skill_tags": [
               "listening.gist",
@@ -29888,7 +29888,7 @@
         ],
         "audio_asset": {
           "id": "AUD-LIS-B1-04",
-          "source_text": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but she can only meet us on Wednesday after school. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
+          "source_text": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but her first available time is Wednesday after school. She could also meet us briefly on Thursday lunchtime if necessary. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
           "language": "en",
           "roles": [
             "Nina",

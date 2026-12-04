@@ -1,6 +1,6 @@
 {
   "status": "ISOLATED_INTEGRATION_INPUT_NOT_ACTIVE_NOT_IMPORTABLE",
-  "working_blob": "bdce2fffbc4cf10e8b71c15e3ff271ca3ee0957e",
+  "working_blob": "fce3d00c68a13cb63b2992c9e390365fedc286e5",
   "baseline_manifest_blob": "26266f2e6cd5049d414d92a05ac2722b06d83c7f",
   "baseline_rights_blob": "4136e0720a24333d0e2f3b575283abe9af63df6d",
   "owner_decision_blob": "92e397dd83a49b379027ad6caa20db9540eb6af8",
@@ -42,9 +42,10 @@
       "duration": 58.566531
     },
     "LIS-B1-04": {
-      "source": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but she can only meet us on Wednesday after school. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
-      "url": "/foundation-audio/LIS-B1-04-v1.mp3",
-      "duration": 80.457143
+      "source": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but her first available time is Wednesday after school. She could also meet us briefly on Thursday lunchtime if necessary. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
+      "url": "/foundation-audio/LIS-B1-04-v2.mp3",
+      "duration": 84.576,
+      "sha256": "5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51"
     },
     "LIS-A1-02": {
       "source": "Teacher: Hello, class. Here is a quick change for Thursday's English club. We usually meet in Room 7, but another class needs that room this week. Please go to Room 14 instead. The club still starts at four o'clock and finishes at five. Bring your English notebook and a pencil. You do not need your course book because I will give you a short reading sheet. Please arrive five minutes early so we can begin on time.",
@@ -835,5 +836,48 @@
   "release_authorized": false,
   "import_authorized": false,
   "media01": "NOT_TESTED",
-  "notes": "33 complete lesson mappings, 5 distinct transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 scoped owner rights attestations, historical LIS-B2-01 exact voice IDs unknown. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import."
+  "notes": "33 complete lesson mappings, 5 distinct transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 scoped owner rights attestations, historical LIS-B2-01 exact voice IDs unknown. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import.",
+  "pending_assets": [
+    {
+      "id": "LIS-B1-04",
+      "source_path": "media-staging/curriculum1-pending/LIS-B1-04-v2.mp3",
+      "sidecar_path": "media-staging/curriculum1-pending/LIS-B1-04-v2.json",
+      "target_path": "public/foundation-audio/LIS-B1-04-v2.mp3",
+      "git_blob_sha1": "2dd99279bd7cc4f9609113e892d1fc8c77ad7761",
+      "sidecar_git_blob_sha1": "85cf49b2517811e76bd3e6f755b5b04f27894f66",
+      "sha256": "5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51",
+      "source_text_sha256": "4fced3b98823aff2a9cecea2ca6df78d9ea1b0580747e1e6be18aae16e0f8e37",
+      "bytes": 589368,
+      "decoded_seconds": 84.525,
+      "container_seconds": 84.576,
+      "source": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but her first available time is Wednesday after school. She could also meet us briefly on Thursday lunchtime if necessary. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
+      "owner_audio_qa": "PASS",
+      "owner_audio_qa_ref": "#112 comment 7407771500",
+      "academic_packet_blob": "748d8d4f1eb4af623c3d86c4b0d849aa9506d07b",
+      "release_clearance": "PENDING_EXACT_SHA_OWNER_WEBSITE_USE",
+      "delivery_status": "HOLD_RIGHTS_PLAYER_PACKAGE",
+      "historical_url": "/foundation-audio/LIS-B1-04-v1.mp3",
+      "historical_sha256": "4f515a56283db80d5342f4b6ce408b65d7a1888db6dad5b39d6c046d1c28511d"
+    },
+    {
+      "id": "VOC-A1-03-TRANSFER-01",
+      "source_path": "media-staging/curriculum1-pending/VOC-A1-03-TRANSFER-01-v1.mp3",
+      "sidecar_path": "media-staging/curriculum1-pending/VOC-A1-03-TRANSFER-01-v1.json",
+      "target_path": "public/foundation-audio/VOC-A1-03-TRANSFER-01-v1.mp3",
+      "git_blob_sha1": "d1343354c72ee18062420b6c900bcd44dca018a2",
+      "sidecar_git_blob_sha1": "5563f9c6f60f382c540c0b915caab179cad41211",
+      "sha256": "d2b0559afc5d279bc7cf16f63ad0680de2a3dae4dbe161d83474c24b960b127c",
+      "source_text_sha256": "60bfd6f7a958352eb0644b746c7c296132c039f66409f838eacd7f2821937058",
+      "bytes": 40200,
+      "decoded_seconds": 6,
+      "container_seconds": 6.048,
+      "source": "Start at the school. Go straight to the shop. Turn left at the shop. The place is on your left.",
+      "owner_audio_qa": "PASS",
+      "owner_audio_qa_ref": "#112 comment 7407771500",
+      "academic_packet_blob": "748d8d4f1eb4af623c3d86c4b0d849aa9506d07b",
+      "release_clearance": "PENDING_EXACT_SHA_OWNER_WEBSITE_USE",
+      "delivery_status": "HOLD_RIGHTS_PLAYER_PACKAGE",
+      "evidence_weight": 0
+    }
+  ]
 }
