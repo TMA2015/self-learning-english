@@ -152,6 +152,9 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
    const a=rect(children[0]),b=rect(children[2]);
    check(b.x>a.x||b.y>a.y,'flow reading order');
   }
+  for(const timeline of shell.querySelectorAll('.sle-v-timeline'))for(const graphic of timeline.querySelectorAll('.sle-v-time-graphic')){
+   check(Math.abs(rect(graphic).width-rect(timeline).width)<1,'timeline geometry and labels share width');
+  }
   const findTimeline=(variant:string)=>shell.querySelector('.sle-v-timeline[data-variant="'+variant+'"]')!;
   // Check the actual rendered geometry, not an invented numerical timescale.
   const interrupted=findTimeline('interrupt'),interruptBar=rect(interrupted.querySelector('.sle-v-time-marks rect')!),interruptDot=rect(interrupted.querySelector('.sle-v-time-marks circle')!);
@@ -161,7 +164,7 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   for(const name of ['past','perfect']){
    const t=findTimeline(name),dot=rect(t.querySelector('.sle-v-time-marks circle')!),nowMark=rect(t.querySelector('.sle-v-time-axis-shapes path:last-child')!);
    check(dot.right<nowMark.left,'past event before now '+name);
-   if(name==='perfect'){const arc=rect(t.querySelector('.sle-v-time-marks path[stroke]')!);check(arc.left<=dot.right&&Math.abs(arc.right-nowMark.left)<10,'past result connected toward now');}
+   if(name==='perfect'){const arc=rect(t.querySelector('.sle-v-time-marks path[stroke]')!);check(arc.left<=dot.right&&Math.abs(arc.right-nowMark.left)<Math.max(2,rect(t).width*.025),'past result connected toward now');}
   }
   cases++;
  }
