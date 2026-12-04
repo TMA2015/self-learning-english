@@ -110,8 +110,8 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   check(places.length===6&&places.every((a,i)=>places.slice(i+1).every(b=>!overlap(rect(a),rect(b)))),'map overlap');
   const crossing=rect(shell.querySelector('.sle-v-crossing')!);
   const cx=crossing.x+crossing.width/2,cy=crossing.y+crossing.height/2;
-  const center=(selector:string)=>{const r=rect(shell.querySelector(selector)!);return [r.x+r.width/2,r.y+r.height/2]};
-  const destinations=['.sle-v-nw','.sle-v-ne','.sle-v-sw','.sle-v-se'].map(center);
+  const destinationCenter=(selector:string)=>{const r=rect(shell.querySelector(selector)!);return [r.x+r.width/2,r.y+r.height/2]};
+  const destinations=['.sle-v-nw','.sle-v-ne','.sle-v-sw','.sle-v-se'].map(destinationCenter);
   check(destinations.every(([x,y],i)=>(i%2===0?x<cx:x>cx)&&(i<2?y<cy:y>cy)),'map quadrant contract');
   const distances=destinations.map(([x,y])=>Math.hypot(x-cx,y-cy));
   check(Math.max(...distances)-Math.min(...distances)<2,'equal destination distance');

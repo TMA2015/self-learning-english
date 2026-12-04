@@ -29,7 +29,6 @@
 .sle-rea-v23 th,.sle-rea-v23 td{border:1px solid #dce6f1;padding:8px;text-align:left;vertical-align:top}
 .sle-rea-v23 th{background:#f3f7fd;color:#24518d}
 
-.sle-rea-v23 figure.sle-visual{margin:1rem auto}
 @media(max-width:700px){
  .sle-rea-v23 .sle-rea-grid{grid-template-columns:minmax(0,1fr)}
  .sle-rea-v23 .sle-rea-card,.sle-rea-v23 .sle-rea-feedback{padding:13px 14px}
