@@ -46,3 +46,9 @@
 .sle-visual .sle-v-bar-row .sle-v-label:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .sle-visual .sle-v-bar-track{display:block;min-width:0;height:1.25rem;background:var(--sle-v-fill);border-radius:4px;overflow:hidden}
 .sle-visual .sle-v-bar-fill{display:block;height:100%;background:var(--sle-v-primary)}
+
+.sle-visual .sle-v-flow-frame{container-type:inline-size;min-width:0}
+.sle-visual .sle-v-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.5rem;align-items:center}
+.sle-visual .sle-v-flow-arrow{font-size:1.25rem;line-height:1;text-align:center;color:var(--sle-v-primary)}
+.sle-visual .sle-v-flow-note{text-align:center;margin:.65rem 0 0}
+@container (max-width:18rem){.sle-visual .sle-v-flow{grid-template-columns:minmax(0,1fr)}.sle-visual .sle-v-flow-arrow{transform:rotate(90deg)}}

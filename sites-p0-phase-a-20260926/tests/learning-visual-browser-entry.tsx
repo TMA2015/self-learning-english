@@ -1,6 +1,9 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {LearningVisual} from '../app/learning-visual';
+import {GrammarKnowledgeV23} from '../app/grammar-knowledge-v23';
+import wave3b from '../content/grammar-knowledge-v23-wave3b-a2.json';
+import type {SeedLesson} from '../domain/academic';
 import {RouteMap} from '../app/curriculum1-route-transfer';
 
 // Synthetic specimens only, never added to lesson content or learner data.
@@ -33,6 +36,17 @@ function Specimens(){
  </>;
 }
 const shell=document.getElementById('app')!,out=document.getElementById('sle-test-result')!;
+const approvedFlows=[
+ {id:'GRA-A2-14',labels:['Condition','Result','If-clause → result clause']},
+ {id:'GRA-A2-16',labels:['Noun','Identifying clause','Person or thing → who / which / that + verb']}
+] as const;
+function ReviewedGrammarSpecimens(){
+ return <>{approvedFlows.map(({id})=>{
+  const entry=wave3b.lessons[id];
+  const lesson={id,module:'grammar',title:entry.title,explanation:{en:entry.baselineExplanation}} as SeedLesson;
+  return <GrammarKnowledgeV23 key={id} lesson={lesson} version={wave3b.source_curriculum_version} showVi={false}/>;
+ })}</>;
+}
 const check=(value:unknown,message:string)=>{if(!value)throw Error(message)};
 const rect=(e:Element)=>e.getBoundingClientRect();
 const delay=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
@@ -43,6 +57,19 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
  createRoot(shell).render(<Specimens/>);
  for(let i=0;i<100&&!shell.querySelector('.sle-v-route');i++)await delay();
  check(shell.querySelectorAll('.sle-visual').length===5,'five representative specimens mounted');
+ // Render the real reviewed grammar consumer on a separate host, then retain
+ // the two actual rendered figures for the focused visual size checks.
+ const host=document.createElement('div');document.body.appendChild(host);
+ const grammarRoot=createRoot(host);grammarRoot.render(<ReviewedGrammarSpecimens/>);
+ for(let i=0;i<100&&host.querySelectorAll('.sle-v-flow').length<2;i++)await delay();
+ for(const {id,labels} of approvedFlows){
+  const section=host.querySelector('[data-lesson-id="'+id+'"]');
+  const figure=section?.querySelector('.sle-visual');
+  check(figure&&JSON.stringify([...figure.querySelectorAll('.sle-v-label')].map(e=>e.textContent))===JSON.stringify(labels),'exact reviewed flow '+id);
+  shell.appendChild(figure!.cloneNode(true));
+ }
+ grammarRoot.unmount();host.remove();
+ check(shell.querySelectorAll('.sle-visual').length===7,'seven specimens including two real reviewed grammar flows');
  let cases=0;
  for(const viewport of [320,375,768,1024,1440])for(const scale of [1,2]){
   shell.style.width=viewport+'px';document.documentElement.style.fontSize=16*scale+'px';await delay();
@@ -70,6 +97,12 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   check(Math.max(...distances)-Math.min(...distances)<2,'equal destination distance');
   const rows=[...shell.querySelectorAll('.sle-v-bar-row')];
   check(rows.length===4&&rows.every((r,i)=>{const track=rect(r.querySelector('.sle-v-bar-track')!),bar=rect(r.querySelector('.sle-v-bar-fill')!);return track.width>0&&Math.abs(bar.width/track.width-values[i].value/100)<.02}),'data bars match source values');
+  for(const flow of shell.querySelectorAll('.sle-v-flow')){
+   const children=[...flow.children];
+   check(children.length===3&&!overlap(rect(children[0]),rect(children[2])),'flow node overlap');
+   const a=rect(children[0]),b=rect(children[2]);
+   check(b.x>a.x||b.y>a.y,'flow reading order');
+  }
   cases++;
  }
  out.textContent='PASS_SLE_LEARNING_VISUAL_'+cases;

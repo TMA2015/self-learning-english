@@ -1,5 +1,6 @@
 'use client';
 import {createElement,type ReactNode} from 'react';
+import {LearningFlow} from './learning-visual';
 import type {SeedLesson} from '../domain/academic';
 import {CompactGrammarSelfCheck,type GrammarQuickCheck} from './grammar-a1-02-notes';
 import authored from '../content/grammar-knowledge-v23-wave1.json';
@@ -14,6 +15,20 @@ type Section={title:string;viTitle:string;step:string|null;blocks?:Block[];quiz?
 type Entry={title:string;baselineExplanation:string;sections:Section[]};
 const LESSONS={...authored.lessons,...wave2.lessons,...wave3b.lessons,...wave3a.lessons,...wave4a.lessons,...wave4b.lessons} as unknown as Record<string,Entry>;
 const VERSION=authored.source_curriculum_version;
+// Only two reviewed source blocks with the same two-node SVG structure.
+// Keep the JSON and historical content untouched; derive all words from it.
+const reviewedFlowBlocks=new Map<Block,[string,string,string]>();
+for(const id of ['GRA-A2-14','GRA-A2-16']){
+ for(const section of LESSONS[id]?.sections??[])for(const block of section.blocks??[]){
+  if(typeof block==='string'||block.tag!=='div'||block.attrs?.class!=='diagram'||block.children?.length!==1)continue;
+  const svg=block.children[0];
+  if(typeof svg==='string'||svg.tag!=='svg'||(svg.attrs?.viewBox??svg.attrs?.viewbox)!=='0 0 520 94')continue;
+  const nodes=svg.children??[];
+  if(nodes.length!==6||nodes.map(n=>typeof n==='string'?'text-node':n.tag).join(',')!=='rect,rect,path,text,text,text')continue;
+  const labels=nodes.slice(3).map(n=>typeof n!=='string'&&n.children?.length===1&&typeof n.children[0]==='string'?n.children[0]:undefined);
+  if(typeof labels[0]==='string'&&typeof labels[1]==='string'&&typeof labels[2]==='string'&&labels[2]===svg.attrs?.['aria-label'])reviewedFlowBlocks.set(block,[labels[0],labels[1],labels[2]]);
+ }
+}
 /** Exact reviewed baseline; a future projection may append separately reviewed teaching. */
 export function grammarKnowledgeV23Baseline(lesson:SeedLesson):string|undefined{
  const entry=Object.prototype.hasOwnProperty.call(LESSONS,lesson.id)?LESSONS[lesson.id]:undefined;
@@ -34,6 +49,8 @@ function BlockView({block,showVi}:{block:Block;showVi:boolean}):ReactNode{
  if(typeof block==='string')return block;
  if(!tags.has(block.tag))return null;
  if(!showVi&&block.attrs?.lang==='vi')return null;
+ const flow=reviewedFlowBlocks.get(block);
+ if(flow)return <LearningFlow from={flow[0]} to={flow[1]} note={flow[2]}/>;
  const props:Record<string,string|number>={};
  for(const [k,v] of Object.entries(block.attrs??{})){
   if(!attrs.has(k)||/url\s*\(/i.test(v))continue;
