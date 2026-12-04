@@ -84,3 +84,8 @@
  .sle-grammar-v23 .diagram:not(.pyramid-wrap) svg text{font-size:14px}
  .sle-grammar-v23 .diagram:not(.pyramid-wrap) svg[viewBox^="0 0 520 "] text{font-size:18px}
 }
+
+/* Existing teaching cards already supply a frame; avoid a nested empty frame. */
+.sle-grammar-v23 .module-card .sle-visual:has(.sle-v-timeline){margin:.375rem auto;max-width:22.5rem}
+.sle-grammar-v23 .module-card .sle-visual:has(.sle-v-timeline) .sle-v-surface{padding:0;border:0;background:transparent}
+.sle-grammar-v23 .module-card .sle-v-time-graphic{max-height:none}

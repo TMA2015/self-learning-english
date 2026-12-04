@@ -5,6 +5,7 @@ import {GrammarKnowledgeV23} from '../app/grammar-knowledge-v23';
 import {ReadingKnowledgeV23} from '../app/reading-knowledge-v23';
 import readingSource from '../content/reading-knowledge-v23.json';
 import wave3b from '../content/grammar-knowledge-v23-wave3b-a2.json';
+import wave1 from '../content/grammar-knowledge-v23-wave1.json';
 import type {SeedLesson} from '../domain/academic';
 import {RouteMap} from '../app/curriculum1-route-transfer';
 
@@ -49,6 +50,17 @@ const approvedFlows=[
  {id:'GRA-A2-14',labels:['Condition','Result','If-clause → result clause']},
  {id:'GRA-A2-16',labels:['Noun','Identifying clause','Person or thing → who / which / that + verb']}
 ] as const;
+const reviewedTimelines=[
+ {id:'GRA-A2-08',variants:[{name:'interrupt',labels:['was watering','rang','PAST','NOW']},{name:'overlap',labels:['was knitting','was humming','PAST','NOW']}]},
+ {id:'GRA-B1-01',variants:[{name:'past',labels:['bought','last autumn','PAST','NOW']},{name:'perfect',labels:['Result matters now','PAST','NOW']}]}
+] as const;
+function ReviewedTimelineSpecimens(){
+ return <>{reviewedTimelines.map(({id})=>{
+  const entry=wave1.lessons[id];
+  const lesson={id,module:'grammar',title:entry.title,explanation:{en:entry.baselineExplanation}} as SeedLesson;
+  return <GrammarKnowledgeV23 key={id} lesson={lesson} version={wave1.source_curriculum_version} showVi={false}/>;
+ })}</>;
+}
 function ReviewedGrammarSpecimens(){
  return <>{approvedFlows.map(({id})=>{
   const entry=wave3b.lessons[id];
@@ -69,14 +81,27 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
  // Render the real reviewed grammar consumer on a separate host, then retain
  // the two actual rendered figures for the focused visual size checks.
  const host=document.createElement('div');document.body.appendChild(host);
- const grammarRoot=createRoot(host);grammarRoot.render(<ReviewedGrammarSpecimens/>);
- for(let i=0;i<100&&host.querySelectorAll('.sle-v-flow').length<2;i++)await delay();
+ const grammarRoot=createRoot(host);grammarRoot.render(<><ReviewedGrammarSpecimens/><ReviewedTimelineSpecimens/></>);
+ for(let i=0;i<100&&(host.querySelectorAll('.sle-v-flow').length<2||host.querySelectorAll('.sle-v-timeline').length<4);i++)await delay();
  for(const {id,labels} of approvedFlows){
   const section=host.querySelector('[data-lesson-id="'+id+'"]');
   const figure=section?.querySelector('.sle-visual');
   check(figure&&JSON.stringify([...figure.querySelectorAll('.sle-v-label')].map(e=>e.textContent))===JSON.stringify(labels),'exact reviewed flow '+id);
   shell.appendChild(figure!.cloneNode(true));
  }
+ const grammarScope=document.createElement('section');grammarScope.className='sle-gra02 sle-grammar-v23';
+ for(const {id,variants} of reviewedTimelines){
+  const lesson=host.querySelector('[data-lesson-id="'+id+'"]');
+  const grid=document.createElement('div');grid.className='module-grid';
+  for(const {name,labels} of variants){
+   const timeline=lesson?.querySelector('.sle-v-timeline[data-variant="'+name+'"]');
+   const figure=timeline?.closest('.sle-visual');
+   check(figure&&JSON.stringify([...figure.querySelectorAll('.sle-v-label')].map(e=>e.textContent))===JSON.stringify(labels),'exact reviewed timeline '+name);
+   const card=document.createElement('article');card.className='module-card';card.appendChild(figure!.cloneNode(true));grid.appendChild(card);
+  }
+  grammarScope.appendChild(grid);
+ }
+ shell.appendChild(grammarScope);
  grammarRoot.unmount();host.remove();
  const readingHost=document.createElement('div');document.body.appendChild(readingHost);
  const readingRoot=createRoot(readingHost);readingRoot.render(<ReviewedReadingSpecimens/>);
@@ -89,7 +114,7 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   const card=document.createElement('div');card.className='sle-rea-card';readingScope.appendChild(card);card.appendChild(figure!.cloneNode(true));shell.appendChild(readingScope);
  }
  readingRoot.unmount();readingHost.remove();
- check(shell.querySelectorAll('.sle-visual').length===9,'nine specimens including four real reviewed lesson visuals');
+ check(shell.querySelectorAll('.sle-visual').length===13,'thirteen specimens including eight real reviewed lesson visuals');
  let cases=0;
  for(const viewport of [320,375,768,1024,1440])for(const scale of [1,2]){
   shell.style.width=viewport+'px';document.documentElement.style.fontSize=16*scale+'px';await delay();
@@ -126,6 +151,17 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
    check(children.length===3&&!overlap(rect(children[0]),rect(children[2])),'flow node overlap');
    const a=rect(children[0]),b=rect(children[2]);
    check(b.x>a.x||b.y>a.y,'flow reading order');
+  }
+  const findTimeline=(variant:string)=>shell.querySelector('.sle-v-timeline[data-variant="'+variant+'"]')!;
+  // Check the actual rendered geometry, not an invented numerical timescale.
+  const interrupted=findTimeline('interrupt'),interruptBar=rect(interrupted.querySelector('.sle-v-time-marks rect')!),interruptDot=rect(interrupted.querySelector('.sle-v-time-marks circle')!);
+  check(interruptDot.x+interruptDot.width/2>interruptBar.left&&interruptDot.x+interruptDot.width/2<interruptBar.right,'short event inside background activity');
+  const [barA,barB]=[...findTimeline('overlap').querySelectorAll('.sle-v-time-marks rect')].map(rect);
+  check(barA.left<barB.left&&barA.right>barB.left&&barA.right<barB.right,'two partially overlapping actions');
+  for(const name of ['past','perfect']){
+   const t=findTimeline(name),dot=rect(t.querySelector('.sle-v-time-marks circle')!),nowMark=rect(t.querySelector('.sle-v-time-axis-shapes path:last-child')!);
+   check(dot.right<nowMark.left,'past event before now '+name);
+   if(name==='perfect'){const arc=rect(t.querySelector('.sle-v-time-marks path[stroke]')!);check(arc.left<=dot.right&&Math.abs(arc.right-nowMark.left)<10,'past result connected toward now');}
   }
   cases++;
  }

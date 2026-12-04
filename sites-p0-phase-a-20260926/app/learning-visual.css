@@ -66,3 +66,24 @@
 .sle-visual .sle-v-event-list li{padding:.2rem .25rem;border-bottom:1px solid #dae4ef}
 .sle-visual .sle-v-event-list li:last-child{border-bottom:0}
 .sle-visual .sle-v-timeline-vi{display:block}
+
+/* Timelines keep the exact horizontal relation of the reviewed vector marks. */
+.sle-visual .sle-v-timeline{display:grid;gap:.125rem;min-width:0}
+.sle-visual .sle-v-time-label{display:block;text-align:center;min-width:0}
+.sle-visual .sle-v-time-label[data-align="past"]{width:60%}
+.sle-visual .sle-v-time-label[data-align="interrupt"]{width:83.333%}
+.sle-visual .sle-v-time-graphic{display:block;width:100%;height:auto;max-height:none}
+.sle-visual .sle-v-time-axis-labels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.sle-visual .sle-v-time-axis-labels span:first-child{padding-inline-start:6%}
+.sle-visual .sle-v-time-axis-labels span:last-child{text-align:center;margin-inline-start:17.78%}
+.sle-visual .sle-v-time-graphic [stroke]{vector-effect:non-scaling-stroke;stroke-width:var(--sle-v-stroke)}
+.sle-visual .sle-v-time-axis-shapes path:first-child{stroke:var(--sle-v-line);fill:none}
+.sle-visual .sle-v-time-axis-shapes path:nth-child(2){fill:var(--sle-v-line)}
+.sle-visual .sle-v-time-axis-shapes path:last-child{stroke:var(--sle-v-ink);fill:none}
+.sle-visual .sle-v-time-marks rect[fill="#dceafd"]{stroke:var(--sle-v-primary)}
+.sle-visual .sle-v-time-marks rect[fill="#e6f4f0"]{stroke:#0f766e}
+.sle-visual [data-variant="interrupt"] .sle-v-time-marks path{stroke:#956119;fill:none}
+.sle-visual [data-variant="interrupt"] .sle-v-time-marks circle{fill:#956119}
+.sle-visual [data-variant="past"] .sle-v-time-marks circle{fill:#99601b}
+.sle-visual [data-variant="perfect"] .sle-v-time-marks circle,.sle-visual [data-variant="perfect"] .sle-v-time-marks path:last-child{fill:#0f766e}
+.sle-visual [data-variant="perfect"] .sle-v-time-marks path[stroke]{stroke:#0f766e}
