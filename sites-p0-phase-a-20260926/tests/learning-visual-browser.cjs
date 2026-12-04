@@ -5,8 +5,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..');
 (async()=>{
  const {build}=await import('vite');
+ const {default:react}=await import('@vitejs/plugin-react');
  const out=path.join(root,'.sites-runtime/learning-visual-browser');
- await build({root,configFile:false,logLevel:'error',define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',lib:{entry:path.join(root,'tests/learning-visual-browser-entry.tsx'),formats:['iife'],name:'SleVisualBrowser',fileName:()=> 'bundle.js'}}});
+ await build({root,configFile:false,plugins:[react()],logLevel:'error',define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',lib:{entry:path.join(root,'tests/learning-visual-browser-entry.tsx'),formats:['iife'],name:'SleVisualBrowser',fileName:()=> 'bundle.js'}}});
  const browser=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(x=>{try{return cp.execFileSync('which',[x],{encoding:'utf8'}).trim()}catch{return ''}}).find(Boolean);
  if(!browser)throw Error('Native Chromium unavailable');
  const base=fs.readFileSync(path.join(root,'app/globals.css'),'utf8'),start=base.indexOf(':root {');
@@ -20,6 +21,6 @@ const root=path.resolve(__dirname,'..');
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
   const result=await new Promise((resolve,reject)=>{const child=cp.spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--virtual-time-budget=10000','--dump-dom','--window-size=1600,1000','--user-data-dir='+profile,'http://127.0.0.1:'+server.address().port],{stdio:['ignore','pipe','pipe']});let stdout='',stderr='';const timeout=setTimeout(()=>{child.kill('SIGKILL');reject(Error('Visual pilot timeout'))},30000);child.stdout.on('data',d=>stdout+=String(d));child.stderr.on('data',d=>stderr+=String(d));child.on('error',e=>{clearTimeout(timeout);reject(e)});child.on('close',code=>{clearTimeout(timeout);if(code!==0){reject(Error('Chromium exit '+code+' '+stderr.slice(-600)));return}resolve(stdout.match(/<div id="sle-test-result">([\s\S]*?)<\/div>/)?.[1]??'')})});
   assert.equal(result,'PASS_SLE_LEARNING_VISUAL_10');assert.equal(writes,0);
-  console.log('PASS: real React visual pilot; 26 specimens (including 21 reviewed lesson visuals), five content widths, two root font scales; synthetic data only. Not a full app/device test.');
+  console.log('PASS: real React visual pilot; 26 shared specimens (including 21 reviewed lesson visuals) plus seven retained SVGs, five content widths, two root font scales; synthetic data only. Not a full app/device test.');
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});

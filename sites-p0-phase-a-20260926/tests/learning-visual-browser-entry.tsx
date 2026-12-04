@@ -75,7 +75,7 @@ const adaptiveFixtures=[
 ];
 const allGrammarEntries:Record<string,{title:string;baselineExplanation:string}>={...wave1.lessons,...wave2.lessons,...wave3a.lessons,...wave3b.lessons,...wave4a.lessons,...wave4b.lessons};
 function ReviewedAdaptiveSpecimens(){
- return <>{[...new Set(adaptiveFixtures.map(f=>f.id))].map(id=>{
+ return <>{[...new Set([...adaptiveFixtures.map(f=>f.id),'GRA-A1-05'])].map(id=>{
   const entry=allGrammarEntries[id];
   const lesson={id,module:'grammar',title:entry.title,explanation:{en:entry.baselineExplanation}} as SeedLesson;
   return <GrammarKnowledgeV23 key={id} lesson={lesson} version={wave1.source_curriculum_version} showVi={true}/>;
@@ -128,18 +128,28 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
   }
   grammarScope.appendChild(grid);
  }
+ const clonedAdaptiveFrames=new Set<Element>();
  for(const fixture of adaptiveFixtures){
   const lesson=host.querySelector('[data-lesson-id="'+fixture.id+'"]');
   const adaptive=[...lesson?.querySelectorAll('.sle-v-adaptive')??[]].find(e=>e.getAttribute('aria-label')===fixture.description);
   const figure=adaptive?.closest('.sle-visual');
   check(figure&&adaptive?.getAttribute('data-variant')===fixture.variant&&JSON.stringify([...figure.querySelectorAll('.sle-v-label')].map(e=>e.textContent).sort())===JSON.stringify([...fixture.labels].sort()),'exact reviewed adaptive labels '+fixture.description);
-  const parent=figure!.closest('.diagram,.module-card');
+  const parent=figure!.closest('.diagram,.module-grid');
   check(parent,'existing teaching frame '+fixture.description);
-  const frame=document.createElement(parent!.tagName.toLowerCase());frame.className=parent!.className;
-  frame.appendChild(figure!.cloneNode(true));
-  if(fixture.variant==='spatial-depth'){
-   const grid=document.createElement('div');grid.className='module-grid place-compact';grid.appendChild(frame);grammarScope.appendChild(grid);
-  }else grammarScope.appendChild(frame);
+  if(!clonedAdaptiveFrames.has(parent!)){clonedAdaptiveFrames.add(parent!);grammarScope.appendChild(parent!.cloneNode(true));}
+ }
+ // Retain the actual complete seven-card preposition grid and two-card
+ // there-is/are grid, not artificial one-card desktop widths.
+ const retainedContracts=[["GRA-A1-06","Yellow target in blue reference object"],["GRA-A1-06","Yellow target on blue reference object"],["GRA-A1-06","Yellow target under blue reference object"],["GRA-A1-06","Yellow target next to blue reference object"],["GRA-A1-06","Yellow target between blue reference object"],["GRA-A1-05","One fountain"],["GRA-A1-05","Two benches"]];
+ const countGrid=host.querySelector('[data-lesson-id="GRA-A1-05"] .module-grid:has(svg[aria-label="One fountain"])');
+ check(countGrid,'original count pictograms present');
+ grammarScope.appendChild(countGrid!.cloneNode(true));
+ for(const [id,description] of retainedContracts){
+  const selector='svg[aria-label="'+description+'"]';
+  check(host.querySelector('[data-lesson-id="'+id+'"] '+selector),'retained original diagram '+description);
+  const svg=grammarScope.querySelector(selector);
+  check(svg&&!svg.querySelector('text'),'retained text-free diagram '+description);
+  svg!.setAttribute('data-retained-diagram','true');
  }
  shell.appendChild(grammarScope);
  grammarRoot.unmount();host.remove();
@@ -206,6 +216,14 @@ const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.s
    check(dot.right<nowMark.left,'past event before now '+name);
    if(name==='perfect'){const arc=rect(t.querySelector('.sle-v-time-marks path[stroke]')!);check(arc.left<=dot.right&&Math.abs(arc.right-nowMark.left)<Math.max(2,rect(t).width*.025),'past result connected toward now');}
   }
+  const retained=[...shell.querySelectorAll<SVGSVGElement>('svg[data-retained-diagram]')];
+  check(retained.length===7,'seven unchanged text-free diagrams');
+  for(const s of retained){
+   const b=s.getBBox(),v=s.viewBox.baseVal;
+   check(b.width>0&&b.height>0&&b.x>=v.x-.01&&b.y>=v.y-.01&&b.x+b.width<=v.x+v.width+.01&&b.y+b.height<=v.y+v.height+.01,'retained original vector bounds '+s.getAttribute('aria-label'));
+  }
+  const spatial=[...shell.querySelectorAll('.sle-v-spatial-box')];
+  check(spatial.length===2&&spatial.every((s,i)=>{const box=rect(s.querySelector('rect')!),dot=rect(s.querySelector('circle')!);return i===0?dot.top+dot.height/2<box.top:dot.top+dot.height/2>box.bottom}),'front/behind direction preserved');
   const adaptive=(variant:string)=>shell.querySelector('.sle-v-adaptive[data-variant="'+variant+'"]')!;
   const count=(e:Element,selector:string)=>e.querySelectorAll(selector).length;
   const demo=adaptive('demonstrative');

@@ -130,4 +130,8 @@
  .sle-visual .sle-v-demonstrative-you svg{margin:0}
  .sle-visual .sle-v-memory-tier:first-child{width:80%}
  .sle-visual .sle-v-memory-tier:nth-child(2){width:90%}
+ .sle-visual .sle-v-adaptive[data-variant="referent"] .sle-v-diagram-pair{grid-template-columns:minmax(0,1fr);gap:.4rem}
 }
+.sle-visual .sle-v-adaptive[data-variant="comparison"] rect,.sle-visual .sle-v-adaptive[data-variant="habit-progress"] rect,.sle-visual .sle-v-adaptive[data-variant="progress"] rect,.sle-visual .sle-v-adaptive[data-variant="referent"] circle{stroke:var(--sle-v-line);stroke-width:var(--sle-v-stroke);vector-effect:non-scaling-stroke}
+.sle-visual .sle-v-count-strip circle{stroke:#985b12;stroke-width:var(--sle-v-stroke);vector-effect:non-scaling-stroke}
+.sle-visual .sle-v-adaptive[data-variant="habit-progress"] path:first-child,.sle-visual .sle-v-adaptive[data-variant="progress"] path:first-child{stroke:var(--sle-v-line)}

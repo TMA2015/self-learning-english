@@ -59,26 +59,30 @@ function registerTimeline(block:Block,lesson:string){
 for(const id of ['GRA-A2-08','GRA-B1-01'])for(const section of LESSONS[id]?.sections??[])for(const block of section.blocks??[])registerTimeline(block,id);
 // Reviewed label-heavy diagrams; keep each source immutable and fail back
 // to the original renderer if the approved label/shape contract differs.
-type AdaptiveContract={lesson:string;variant:LearningDiagramKind;description:string;viewBox:string;labels:string[];shapes:string};
+type AdaptiveContract={lesson:string;variant:LearningDiagramKind;description:string;viewBox:string;labels:string[];shapes:string;geometry:string};
 const adaptiveContracts:AdaptiveContract[]=[
- {lesson:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target in front of blue reference object",viewBox:"78 4 140 90",labels:["front","box"],shapes:"rect,path,circle"},
- {lesson:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target behind blue reference object",viewBox:"78 4 140 113",labels:["front","box"],shapes:"rect,path,circle"},
- {lesson:"GRA-A1-12",variant:"memory-tiers",description:"Memory pyramid: AT clock times; ON days and dates; IN months and years, with conventional expressions",viewBox:"0 0 300 230",labels:["AT","clock times","ON","days & dates","IN","months, years, parts of day"],shapes:"polygon,polygon,polygon"},
- {lesson:"GRA-A1-03",variant:"routine",description:"Repeated routine shown as events across Monday, Tuesday, Wednesday and Thursday, not a single event now",viewBox:"0 0 360 100",labels:["Mon","Tue","Wed","Thu","A repeated habit"],shapes:"path,circle,circle,circle,circle"},
- {lesson:"GRA-A1-09",variant:"demonstrative",description:"Near: one shell this, three shells these. Farther: one shell that, three shells those.",viewBox:"0 0 360 148",labels:["You","Near · here","Farther · there","this","that","these","those"],shapes:"rect,circle,rect,rect,circle,circle,circle,circle,circle,circle,circle,circle"},
- {lesson:"GRA-A2-01",variant:"habit-progress",description:"Repeated events on different days contrasted with an action around now",viewBox:"0 0 360 125",labels:["Repeated habit","Now","Activity in progress"],shapes:"path,circle,circle,circle,circle,rect,path"},
- {lesson:"GRA-A2-04",variant:"comparison",description:"Two columns compared and one tallest column in a group of three",viewBox:"0 0 360 126",labels:["Taller of two","Tallest in the group"],shapes:"rect,rect,rect,rect,rect"},
- {lesson:"GRA-A2-07",variant:"progress",description:"An ongoing activity around the present, with now inside the activity",viewBox:"0 0 360 100",labels:["Activity around now","NOW"],shapes:"path,rect,path"},
- {lesson:"GRA-B1-03",variant:"event-reference",description:"Earlier and later past events",viewBox:"0 0 360 100",labels:["Earlier event","Past reference","had + participle","past simple","Now"],shapes:"path,circle,circle,path"},
- {lesson:"GRA-B1-06",variant:"condition",description:"Imagined condition and result",viewBox:"0 0 360 100",labels:["Imagined condition","if + past simple","Imagined result","would + base verb"],shapes:"rect,rect,path"},
- {lesson:"GRA-B1-10",variant:"referent",description:"Defining selects one referent; non-defining adds information to a known referent",viewBox:"0 0 360 112",labels:["Identify which one","Add information","extra detail","defining"],shapes:"circle,circle,circle,circle,path,rect"},
- {lesson:"GRA-B2-01",variant:"modal-time",description:"Earlier event and present state on a timeline",viewBox:"0 0 360 100",labels:["Earlier event","Now","modal + have + V3","modal + base verb"],shapes:"path,circle,circle"},
- {lesson:"GRA-B2-02",variant:"conditional-comparison",description:"Third conditional past to past and mixed conditional past to present",viewBox:"0 0 360 124",labels:["Third","unreal past","past result","Mixed","unreal past","present result"],shapes:"rect,rect,path,rect,rect,path"}
+ {lesson:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target in front of blue reference object",viewBox:"78 4 140 90",labels:["front","box"],shapes:"rect,path,circle",geometry:"rect:x=89;y=36;width=62;height=48;rx=5|path:d=M174 60V16m-6 8 6-8 6 8|circle:cx=120;cy=21;r=12"},
+ {lesson:"GRA-A1-06",variant:"spatial-depth",description:"Yellow target behind blue reference object",viewBox:"78 4 140 113",labels:["front","box"],shapes:"rect,path,circle",geometry:"rect:x=89;y=36;width=62;height=48;rx=5|path:d=M174 60V16m-6 8 6-8 6 8|circle:cx=120;cy=99;r=12"},
+ {lesson:"GRA-A1-12",variant:"memory-tiers",description:"Memory pyramid: AT clock times; ON days and dates; IN months and years, with conventional expressions",viewBox:"0 0 300 230",labels:["AT","clock times","ON","days & dates","IN","months, years, parts of day"],shapes:"polygon,polygon,polygon",geometry:"polygon:points=150,10 90,76 210,76|polygon:points=90,76 43,145 257,145 210,76|polygon:points=43,145 7,216 293,216 257,145"},
+ {lesson:"GRA-A1-03",variant:"routine",description:"Repeated routine shown as events across Monday, Tuesday, Wednesday and Thursday, not a single event now",viewBox:"0 0 360 100",labels:["Mon","Tue","Wed","Thu","A repeated habit"],shapes:"path,circle,circle,circle,circle",geometry:"path:d=M20 50H340|circle:cx=48;cy=50;r=7|circle:cx=136;cy=50;r=7|circle:cx=224;cy=50;r=7|circle:cx=312;cy=50;r=7"},
+ {lesson:"GRA-A1-09",variant:"demonstrative",description:"Near: one shell this, three shells these. Farther: one shell that, three shells those.",viewBox:"0 0 360 148",labels:["You","Near · here","Farther · there","this","that","these","those"],shapes:"rect,circle,rect,rect,circle,circle,circle,circle,circle,circle,circle,circle",geometry:"rect:x=3;y=3;width=354;height=142;rx=10|circle:cx=32;cy=73;r=12|rect:x=65;y=12;width=127;height=124;rx=7|rect:x=205;y=12;width=140;height=124;rx=7|circle:cx=128;cy=47;r=8|circle:cx=275;cy=47;r=8|circle:cx=108;cy=94;r=7|circle:cx=128;cy=94;r=7|circle:cx=148;cy=94;r=7|circle:cx=255;cy=94;r=7|circle:cx=275;cy=94;r=7|circle:cx=295;cy=94;r=7"},
+ {lesson:"GRA-A2-01",variant:"habit-progress",description:"Repeated events on different days contrasted with an action around now",viewBox:"0 0 360 125",labels:["Repeated habit","Now","Activity in progress"],shapes:"path,circle,circle,circle,circle,rect,path",geometry:"path:d=M25 33H335M25 94H335|circle:cx=60;cy=33;r=6|circle:cx=145;cy=33;r=6|circle:cx=230;cy=33;r=6|circle:cx=315;cy=33;r=6|rect:x=145;y=85;width=70;height=18;rx=6|path:d=M180 73V109"},
+ {lesson:"GRA-A2-04",variant:"comparison",description:"Two columns compared and one tallest column in a group of three",viewBox:"0 0 360 126",labels:["Taller of two","Tallest in the group"],shapes:"rect,rect,rect,rect,rect",geometry:"rect:x=32;y=65;width=34;height=30;rx=3|rect:x=86;y=42;width=34;height=53;rx=3|rect:x=205;y=65;width=30;height=30;rx=3|rect:x=250;y=42;width=30;height=53;rx=3|rect:x=295;y=18;width=30;height=77;rx=3"},
+ {lesson:"GRA-A2-07",variant:"progress",description:"An ongoing activity around the present, with now inside the activity",viewBox:"0 0 360 100",labels:["Activity around now","NOW"],shapes:"path,rect,path",geometry:"path:d=M25 55H335|rect:x=95;y=44;width=170;height=22;rx=7|path:d=M180 32V79"},
+ {lesson:"GRA-B1-03",variant:"event-reference",description:"Earlier and later past events",viewBox:"0 0 360 100",labels:["Earlier event","Past reference","had + participle","past simple","Now"],shapes:"path,circle,circle,path",geometry:"path:d=M22 54H338|circle:cx=80;cy=54;r=6|circle:cx=230;cy=54;r=6|path:d=M80 43V30M230 43V30M325 46V62"},
+ {lesson:"GRA-B1-06",variant:"condition",description:"Imagined condition and result",viewBox:"0 0 360 100",labels:["Imagined condition","if + past simple","Imagined result","would + base verb"],shapes:"rect,rect,path",geometry:"rect:x=9;y=22;width=151;height=62;rx=8|rect:x=200;y=22;width=151;height=62;rx=8|path:d=M164 53H195M188 47L195 53L188 59"},
+ {lesson:"GRA-B1-10",variant:"referent",description:"Defining selects one referent; non-defining adds information to a known referent",viewBox:"0 0 360 112",labels:["Identify which one","Add information","extra detail","defining"],shapes:"circle,circle,circle,circle,path,rect",geometry:"circle:cx=49;cy=52;r=13|circle:cx=90;cy=52;r=15|circle:cx=131;cy=52;r=13|circle:cx=270;cy=52;r=15|path:d=M270 68V79|rect:x=221;y=80;width=98;height=24;rx=6"},
+ {lesson:"GRA-B2-01",variant:"modal-time",description:"Earlier event and present state on a timeline",viewBox:"0 0 360 100",labels:["Earlier event","Now","modal + have + V3","modal + base verb"],shapes:"path,circle,circle",geometry:"path:d=M24 49H336|circle:cx=90;cy=49;r=6|circle:cx=270;cy=49;r=6"},
+ {lesson:"GRA-B2-02",variant:"conditional-comparison",description:"Third conditional past to past and mixed conditional past to present",viewBox:"0 0 360 124",labels:["Third","unreal past","past result","Mixed","unreal past","present result"],shapes:"rect,rect,path,rect,rect,path",geometry:"rect:x=12;y=23;width=127;height=28;rx=5|rect:x=207;y=23;width=140;height=28;rx=5|path:d=M143 37H201L193 31M201 37L193 43|rect:x=12;y=81;width=127;height=28;rx=5|rect:x=207;y=81;width=140;height=28;rx=5|path:d=M143 95H201L193 89M201 95L193 101"}
 ];
 const adaptiveByDescription=new Map(adaptiveContracts.map(c=>[c.description,c]));
 const reviewedAdaptiveBlocks=new Map<Block,{contract:AdaptiveContract;labels:string[];vectors:Block[]}>();
 function flattenDiagramNode(block:Block):Block[]{
  return typeof block!=='string'&&block.tag==='g'?(block.children??[]).flatMap(flattenDiagramNode):[block];
+}
+const geometryKeys=['x','y','width','height','cx','cy','r','rx','d','points'];
+function diagramGeometry(nodes:Block[]):string{
+ return nodes.map(n=>typeof n==='string'?'text-node':n.tag+':'+geometryKeys.filter(k=>n.attrs?.[k]!==undefined).map(k=>k+'='+n.attrs![k]).join(';')).join('|');
 }
 function registerAdaptive(block:Block,lesson:string){
  if(typeof block==='string')return;
@@ -89,8 +93,8 @@ function registerAdaptive(block:Block,lesson:string){
   if(nodes.some(n=>typeof n==='string'))return;
   const vectors=nodes.filter(n=>typeof n!=='string'&&n.tag!=='text');
   const labels=nodes.filter(n=>typeof n!=='string'&&n.tag==='text').map(n=>typeof n!=='string'&&n.children?.length===1&&typeof n.children[0]==='string'?n.children[0]:null);
-  if(JSON.stringify(labels)!==JSON.stringify(contract.labels)||vectors.map(n=>typeof n==='string'?'text-node':n.tag).join(',')!==contract.shapes)return;
-  reviewedAdaptiveBlocks.set(block,{contract,labels:contract.labels,vectors});
+  if(JSON.stringify(labels)!==JSON.stringify(contract.labels)||vectors.map(n=>typeof n==='string'?'text-node':n.tag).join(',')!==contract.shapes||diagramGeometry(vectors)!==contract.geometry)return;
+  reviewedAdaptiveBlocks.set(block,{contract,labels:labels.filter((l):l is string=>typeof l==='string'),vectors});
   return;
  }
  for(const child of block.children??[])registerAdaptive(child,lesson);
