@@ -2,6 +2,8 @@
 import {useId,useState} from 'react';
 import {Curriculum1RouteTransfer} from './curriculum1-route-transfer';
 import {curriculum1RouteAudio} from '../domain/curriculum1-knowledge-projection';
+import {focusedGrammarTransfers} from '../domain/curriculum1-focused-transfer';
+import {FocusedTransferPractice} from './curriculum1-focused-transfer';
 
 /**
  * Prospective Curriculum 1.0 delivery slice, not bound to a package yet.
@@ -62,7 +64,10 @@ function TransferPractice({task}:{task:Transfer}){
 }
 
 /** Called by a future exact-version projection, not by the active renderer. */
-export function Curriculum1MaterialTransfer({lessonId,version}:{lessonId:string;version:string}){
+export function Curriculum1MaterialTransfer({lessonId,version,showVi}:{lessonId:string;version:string;showVi:boolean}){
+ const focused=focusedGrammarTransfers.find(t=>t.lessonId===lessonId);
+ if(focused)return <section className="sle-ms-section"><h3>Use it in a new situation</h3><FocusedTransferPractice key={lessonId+'@'+version} task={focused} showVi={showVi}/></section>;
+ if(lessonId==='GRA-A2-06'||lessonId==='GRA-A2-10')return <p className="sle-ms-hint">Independent transfer: continue in {lessonId==='GRA-A2-06'?'GRA-A2-12 (advice)':'GRA-A2-09 (experiences)'}.</p>;
  if(lessonId==='VOC-A1-03')return <Curriculum1RouteTransfer key={lessonId+'@'+version} audio={curriculum1RouteAudio}/>;
  const task=Object.prototype.hasOwnProperty.call(TRANSFERS,lessonId)?TRANSFERS[lessonId]:undefined;
  if(!task)return null;

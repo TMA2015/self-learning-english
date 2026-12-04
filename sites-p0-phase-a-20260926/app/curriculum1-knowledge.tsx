@@ -49,9 +49,9 @@ export function Curriculum1Knowledge({lesson,version,showVi}:{lesson:SeedLesson;
  const base=grammarBase(lesson);
  return <div key={lesson.id+'@'+version} data-curriculum1-knowledge={version}>
   {grammarKnowledgeV23Available(base,overlayVersion)?<GrammarKnowledgeV23 lesson={base} version={overlayVersion} showVi={showVi} afterContext={<GrammarSupplement lesson={lesson} showVi={showVi}/>}/>
-   :vocabularyKnowledgeV23Available(lesson,overlayVersion)?<VocabularyKnowledgeV23 lesson={lesson} version={overlayVersion} showVi={showVi}/>
+   :vocabularyKnowledgeV23Available(lesson,overlayVersion)?<VocabularyKnowledgeV23 lesson={lesson} version={overlayVersion} showVi={showVi} focusedTransfer={lesson.id==='VOC-B2-01'}/>
    :readingKnowledgeV23Available(lesson,overlayVersion)?<ReadingKnowledgeV23 lesson={lesson} version={overlayVersion} showVi={showVi}/>
    :<LessonOverviewNotes lesson={lesson} showVi={showVi}/>}
-  <Curriculum1MaterialTransfer lessonId={lesson.id} version={version}/>
+  <Curriculum1MaterialTransfer lessonId={lesson.id} version={version} showVi={showVi}/>
  </div>;
 }

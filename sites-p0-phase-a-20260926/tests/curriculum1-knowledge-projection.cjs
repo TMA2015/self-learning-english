@@ -30,4 +30,14 @@ assert(!routePlaybackComplete(ranges([[0,4]]),6.048,6.048,false));
 assert(!routePlaybackComplete(ranges([]),6.048,6.048,false));
 assert(!routePlaybackComplete(ranges([[0,8]]),8,6.048,false));
 assert(!routePlaybackComplete(ranges([[0,6.048]]),NaN,6.048,false));
-console.log('PASS: exact package identity gate; synthetic positive and negative cases. No runtime/browser claim.');
+const {focusedGrammarTransfers,focusedB2,focusedB2Task,focusedTransferComplete}=require('../domain/curriculum1-focused-transfer.ts');
+const voc=require('../content/vocabulary-knowledge-v23.json');
+assert.equal(focusedGrammarTransfers.length,2);
+for(const t of [...focusedGrammarTransfers,focusedB2]){
+ assert.equal(t.maxScore,6);assert.equal(t.criteria.length,3);assert.equal(t.proficiencyWeight,0);assert.equal(t.oralProficiencyWeight,0);
+}
+const b2=focusedB2Task(voc.lessons['VOC-B2-01'].transfer);
+assert(b2);assert(b2.prompt.en.startsWith(voc.lessons['VOC-B2-01'].transfer.prompt.en+' '));assert(b2.feedback.startsWith(voc.lessons['VOC-B2-01'].transfer.model.en));assert.equal(b2.fields.length,2);
+assert.equal(focusedB2Task({...voc.lessons['VOC-B2-01'].transfer,criteria:'wrong'}),null);
+assert(focusedTransferComplete(['response'],1));assert(!focusedTransferComplete([' '],1));assert(!focusedTransferComplete(['intro','a','b',''],4));assert(focusedTransferComplete(['intro','a','b','c'],4));assert(!focusedTransferComplete(['a'],4));assert(!focusedTransferComplete([],0));
+console.log('PASS: exact package gate and focused transfer contracts; synthetic cases only. No validated marking/runtime/browser claim.');
