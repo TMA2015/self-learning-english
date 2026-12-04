@@ -27,7 +27,7 @@ export function FocusedTransferPractice({task,showVi,modelVi,originalCriteria}:{
   </div>
   {!editing&&<p role="status">Response retained in this session. Validated marking is not available; not assessed. No score has been assigned.</p>}
   {!editing&&revealed&&<div className="sle-voc-feedback"><strong>Model and repair guidance · self-comparison, not a mark</strong>{task.feedback.split('\\n\\n').map((p,i)=><p key={i}>{p}</p>)}{showVi&&modelVi&&<p lang="vi">{modelVi}</p>}</div>}
-  {submitted.length>1&&<details><summary>Earlier responses ({submitted.length-1})</summary>{submitted.slice(0,-1).map((s,i)=><div key={i}><strong>Response {i+1} · not assessed</strong>{s.fields.map((f,j)=><p key={j}>{task.fields[j]}: {f}</p>)}</div>)}</details>}
+  {submitted.length>(editing?0:1)&&<details><summary>Earlier responses ({submitted.length-(editing?0:1)})</summary>{submitted.slice(0,editing?submitted.length:-1).map((s,i)=><div key={i}><strong>Response {i+1} · not assessed{s.modelViewed?' · model viewed':''}</strong>{s.fields.map((f,j)=><p key={j}>{task.fields[j]}: {f}</p>)}</div>)}</details>}
   <p className="sle-ms-hint">No proficiency or oral score. Responses are retained only while this exercise is open; copy before leaving.</p>
  </article>;
 }
