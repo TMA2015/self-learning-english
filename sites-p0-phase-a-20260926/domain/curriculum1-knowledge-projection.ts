@@ -1,0 +1,18 @@
+import type {SeedLesson} from './academic';
+
+/** Exact package identity, not a general future-version allowlist. Set only
+ * after a unique immutable Curriculum 1.0 package is assembled and verified.
+ * The working source's 1.32.0 version is not a release identity. */
+export type Curriculum1Binding=Readonly<{version:string;digest:string}>;
+export const curriculum1Binding:Curriculum1Binding|null=null;
+
+export function matchesCurriculum1Package(version:string,digest:string,binding:Curriculum1Binding|null=curriculum1Binding):boolean{
+ if(!binding||!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(binding.version))return false;
+ const [major,minor,patch]=binding.version.split('.').map(Number);
+ const future=major>1||(major===1&&(minor>32||(minor===32&&patch>0)));
+ return future&&[major,minor,patch].every(Number.isSafeInteger)&&/^[a-f0-9]{64}$/.test(binding.digest)&&version===binding.version&&digest===binding.digest;
+}
+export type Curriculum1ProjectionLesson=SeedLesson&{curriculum1Projection?:string};
+export function hasCurriculum1Projection(lesson:Curriculum1ProjectionLesson,version:string,binding:Curriculum1Binding|null=curriculum1Binding):boolean{
+ return !!binding&&version===binding.version&&lesson.curriculum1Projection===version&&matchesCurriculum1Package(version,binding.digest,binding);
+}

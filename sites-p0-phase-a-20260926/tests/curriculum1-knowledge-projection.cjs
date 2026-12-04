@@ -1,0 +1,24 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,f);
+const {curriculum1Binding,matchesCurriculum1Package,hasCurriculum1Projection}=require('../domain/curriculum1-knowledge-projection.ts');
+const binding={version:'99.99.99',digest:'a'.repeat(64)},lesson={id:'GRA-A2-01',curriculum1Projection:binding.version};
+assert(!matchesCurriculum1Package(binding.version,binding.digest,null));
+// Verify default binding behavior without requiring a future release to remain dormant.
+assert.equal(matchesCurriculum1Package(binding.version,binding.digest),matchesCurriculum1Package(binding.version,binding.digest,curriculum1Binding));
+assert(matchesCurriculum1Package(binding.version,binding.digest,binding));
+assert(!matchesCurriculum1Package(binding.version,'b'.repeat(64),binding));
+assert(!matchesCurriculum1Package('99.99.98',binding.digest,binding));
+assert(!matchesCurriculum1Package('1.32.0',binding.digest,{...binding,version:'1.32.0'}));
+assert(!matchesCurriculum1Package('1.28.1',binding.digest,{...binding,version:'1.28.1'}));
+assert(!matchesCurriculum1Package('1.25.0',binding.digest,{...binding,version:'1.25.0'}));
+assert(matchesCurriculum1Package('1.32.1',binding.digest,{...binding,version:'1.32.1'}));
+assert(!matchesCurriculum1Package('01.33.0',binding.digest,{...binding,version:'01.33.0'}));
+assert(!matchesCurriculum1Package(binding.version,'short',{...binding,digest:'short'}));
+assert(!hasCurriculum1Projection(lesson,binding.version,null));
+assert.equal(hasCurriculum1Projection(lesson,binding.version),hasCurriculum1Projection(lesson,binding.version,curriculum1Binding));
+assert(hasCurriculum1Projection(lesson,binding.version,binding));
+assert(!hasCurriculum1Projection(lesson,'99.99.98',binding));
+assert(!hasCurriculum1Projection({id:lesson.id},binding.version,binding));
+assert(!hasCurriculum1Projection({...lesson,curriculum1Projection:'1.28.1'},binding.version,binding));
+console.log('PASS: exact package identity gate; synthetic positive and negative cases. No runtime/browser claim.');
