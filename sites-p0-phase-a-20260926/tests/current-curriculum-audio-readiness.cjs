@@ -12,7 +12,9 @@ if(process.argv[2]==='--curriculum1-staging'){
   const workingPath=process.argv[3];
   assert(workingPath&&process.argv.length===4,'Supply the exact working authoring JSON path');
   const digest=(algorithm,bytes)=>crypto.createHash(algorithm).update(bytes).digest('hex');
-  const gitBlob=bytes=>digest('sha1',Buffer.concat([Buffer.from('blob '+bytes.length+'\\0'),bytes]));
+  const gitBlob=bytes=>digest('sha1',Buffer.concat([Buffer.from('blob '+bytes.length+'\0'),bytes]));
+  // Git's object header ends with one NUL byte, not a printable escape.
+  assert.equal(gitBlob(Buffer.alloc(0)),'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391','Git blob hashing self-check');
   const input=JSON.parse(fs.readFileSync(path.join(root,'content/curriculum-working-media-integrated.json'),'utf8'));
   const workingBytes=fs.readFileSync(workingPath);
   assert.equal(gitBlob(workingBytes),input.working_blob,'exact authoring source blob');
