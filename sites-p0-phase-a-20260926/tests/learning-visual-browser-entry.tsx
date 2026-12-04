@@ -1,0 +1,76 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {LearningVisual} from '../app/learning-visual';
+import {RouteMap} from '../app/curriculum1-route-transfer';
+
+// Synthetic specimens only, never added to lesson content or learner data.
+const values=[{label:'Mon',value:40},{label:'Tue',value:64},{label:'Wed',value:50},{label:'Thu',value:82}];
+function Specimens(){
+ return <>
+  <LearningVisual kind="knowledge" caption="Sentence structure · synthetic example">
+   <div className="sle-v-grid">{[['Subject','She'],['Verb','reads'],['Object','books.']].map(([role,word])=><div key={role} className="sle-v-node sle-v-label"><span>{role}</span><strong>{word}</strong></div>)}</div>
+  </LearningVisual>
+  <RouteMap/>
+  <LearningVisual kind="illustration" size="small" caption="Single object · synthetic example">
+   <svg viewBox="0 0 96 96" className="sle-v-pictogram" role="img" aria-label="An open book">
+    <path d="M12 24 Q30 18 48 28 Q66 18 84 24 L84 75 Q66 69 48 79 Q30 69 12 75 Z" fill="var(--sle-v-fill)" className="sle-v-stroke" style={{fill:'var(--sle-v-fill)'}}/>
+    <path d="M48 28 V79" className="sle-v-stroke"/>
+   </svg>
+   <div className="sle-v-label" style={{textAlign:'center'}}>book</div>
+  </LearningVisual>
+  <LearningVisual kind="illustration" size="medium" caption="A small context scene · synthetic example">
+   <svg viewBox="0 0 240 150" className="sle-v-graphic" role="img" aria-label="A cat sits under a table">
+    <path d="M38 48 H202 V61 H38 Z M49 61 V129 H61 V61 M179 61 V129 H191 V61" className="sle-v-stroke" style={{fill:'var(--sle-v-fill)'}}/>
+    <path d="M101 98 Q94 111 102 125 H139 Q148 111 135 98 M136 115 Q163 116 152 99" className="sle-v-stroke" style={{fill:'var(--sle-v-paper)'}}/>
+    <path d="M101 96 V78 L113 86 Q120 83 127 86 L139 78 V96 Q137 111 120 111 Q103 111 101 96Z" className="sle-v-stroke" style={{fill:'var(--sle-v-fill)'}}/>
+    <circle cx="113" cy="95" r="1.8" fill="var(--sle-v-ink)"/><circle cx="127" cy="95" r="1.8" fill="var(--sle-v-ink)"/><path d="M118 101 L120 103 L122 101" className="sle-v-stroke"/>
+   </svg>
+   <div className="sle-v-label" style={{textAlign:'center'}}>The cat is under the table.</div>
+  </LearningVisual>
+  <LearningVisual kind="data" size="wide" caption="Minutes of practice · synthetic data">
+   <div className="sle-v-bars" role="group" aria-label="Minutes of practice, Monday to Thursday">{values.map(row=><div key={row.label} className="sle-v-bar-row"><span className="sle-v-label">{row.label}</span><span className="sle-v-bar-track" aria-hidden="true"><span className="sle-v-bar-fill" style={{width:row.value+'%'}}/></span><span className="sle-v-label">{row.value}</span></div>)}</div>
+  </LearningVisual>
+ </>;
+}
+const shell=document.getElementById('app')!,out=document.getElementById('sle-test-result')!;
+const check=(value:unknown,message:string)=>{if(!value)throw Error(message)};
+const rect=(e:Element)=>e.getBoundingClientRect();
+const delay=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+const overlap=(a:DOMRect,b:DOMRect)=>a.left<b.right-.5&&a.right>b.left+.5&&a.top<b.bottom-.5&&a.bottom>b.top+.5;
+const luminance=(rgb:number[])=>rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+const contrast=(a:string,b:string)=>{const rgb=(s:string)=>s.startsWith('#')?s.slice(1).match(/../g)!.map(x=>parseInt(x,16)):s.match(/\d+/g)!.slice(0,3).map(Number);const x=luminance(rgb(a)),y=luminance(rgb(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+(async()=>{
+ createRoot(shell).render(<Specimens/>);
+ for(let i=0;i<100&&!shell.querySelector('.sle-v-route');i++)await delay();
+ check(shell.querySelectorAll('.sle-visual').length===5,'five representative specimens mounted');
+ let cases=0;
+ for(const viewport of [320,375,768,1024,1440])for(const scale of [1,2]){
+  shell.style.width=viewport+'px';document.documentElement.style.fontSize=16*scale+'px';await delay();
+  const figures=[...shell.querySelectorAll<HTMLElement>('.sle-visual')];
+  check(shell.scrollWidth<=shell.clientWidth+1,'page content overflow '+viewport+'@'+scale);
+  for(const f of figures){
+   const cap=({small:320,medium:480,wide:640} as Record<string,number>)[f.dataset.size!]*scale;
+   check(rect(f).width<=cap+1&&f.scrollWidth<=f.clientWidth+1,'frame size/overflow '+f.dataset.kind);
+   const token=(name:string)=>getComputedStyle(f).getPropertyValue(name).trim();
+   check(contrast(token('--sle-v-ink'),token('--sle-v-paper'))>=4.5&&contrast(token('--sle-v-ink'),token('--sle-v-fill'))>=4.5,'text contrast');
+   check(contrast(token('--sle-v-line'),token('--sle-v-paper'))>=3&&contrast(token('--sle-v-line'),token('--sle-v-fill'))>=3,'graphic stroke contrast');
+   for(const label of f.querySelectorAll<HTMLElement>('.sle-v-label')){
+    check(parseFloat(getComputedStyle(label).fontSize)>=14*scale-.01,'label too small '+label.textContent);
+    check(label.scrollWidth<=label.clientWidth+1&&label.scrollHeight<=label.clientHeight+1,'label clipped '+label.textContent);
+   }
+  }
+  const places=[...shell.querySelectorAll('.sle-v-place')];
+  check(places.length===6&&places.every((a,i)=>places.slice(i+1).every(b=>!overlap(rect(a),rect(b)))),'map overlap');
+  const crossing=rect(shell.querySelector('.sle-v-crossing')!);
+  const cx=crossing.x+crossing.width/2,cy=crossing.y+crossing.height/2;
+  const center=(selector:string)=>{const r=rect(shell.querySelector(selector)!);return [r.x+r.width/2,r.y+r.height/2]};
+  const destinations=['.sle-v-nw','.sle-v-ne','.sle-v-sw','.sle-v-se'].map(center);
+  check(destinations.every(([x,y],i)=>(i%2===0?x<cx:x>cx)&&(i<2?y<cy:y>cy)),'map quadrant contract');
+  const distances=destinations.map(([x,y])=>Math.hypot(x-cx,y-cy));
+  check(Math.max(...distances)-Math.min(...distances)<2,'equal destination distance');
+  const rows=[...shell.querySelectorAll('.sle-v-bar-row')];
+  check(rows.length===4&&rows.every((r,i)=>{const track=rect(r.querySelector('.sle-v-bar-track')!),bar=rect(r.querySelector('.sle-v-bar-fill')!);return track.width>0&&Math.abs(bar.width/track.width-values[i].value/100)<.02}),'data bars match source values');
+  cases++;
+ }
+ out.textContent='PASS_SLE_LEARNING_VISUAL_'+cases;
+})().catch(e=>{out.textContent='FAIL '+(e instanceof Error?e.message:String(e));console.error(e)});
