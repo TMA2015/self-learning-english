@@ -6,6 +6,63 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
+// Explicit preflight of the isolated integration input. Never runs as a
+// substitute for active-release or browser/player QA; never writes public files.
+if(process.argv[2]==='--curriculum1-staging'){
+  const workingPath=process.argv[3];
+  assert(workingPath&&process.argv.length===4,'Supply the exact working authoring JSON path');
+  const digest=(algorithm,bytes)=>crypto.createHash(algorithm).update(bytes).digest('hex');
+  const gitBlob=bytes=>digest('sha1',Buffer.concat([Buffer.from('blob '+bytes.length+'\\0'),bytes]));
+  const input=JSON.parse(fs.readFileSync(path.join(root,'content/curriculum-working-media-integrated.json'),'utf8'));
+  const workingBytes=fs.readFileSync(workingPath);
+  assert.equal(gitBlob(workingBytes),input.working_blob,'exact authoring source blob');
+  assert.equal(input.release_authorized,false);assert.equal(input.import_authorized,false);
+  const working=JSON.parse(workingBytes).curriculum,lessons=working.lessons.filter(l=>l.module==='listening');
+  assert.equal(lessons.length,Object.keys(input.lesson_manifest).length);
+  for(const l of lessons){
+    assert.equal(l.audio_asset.source_text,input.lesson_manifest[l.id]?.source,l.id+' exact script');
+    assert.equal(l.audio_asset.requires_real_playback,true);assert.equal(l.audio_asset.transcript_reveal,'after_submission');
+  }
+  const verifyBytes=fs.readFileSync(path.join(root,'media-staging/curriculum1/VERIFICATION.json'));
+  assert.equal(gitBlob(verifyBytes),input.verification_blob,'exact verification record');
+  const verify=JSON.parse(verifyBytes);
+  const ownerBytes=fs.readFileSync(path.join(root,'..','docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md'));
+  assert.equal(gitBlob(ownerBytes),input.owner_decision_blob,'exact owner permission');
+  const owner=ownerBytes.toString('utf8');
+  assert.equal(input.staged_assets.length,verify.assets.length);assert.equal(input.staged_assets.length,input.rights_additions.length);
+  assert.equal(new Set(input.staged_assets.map(a=>a.id)).size,input.staged_assets.length);
+  assert.equal(new Set(input.staged_assets.map(a=>a.target_path)).size,input.staged_assets.length);
+  const baseline=fs.readFileSync(path.join(root,'content/foundation-audio.json'));
+  assert.equal(gitBlob(baseline),input.baseline_manifest_blob,'active manifest unchanged');
+  const baselineRights=fs.readFileSync(path.join(root,'content/audio-rights-register.json'));
+  assert.equal(gitBlob(baselineRights),input.baseline_rights_blob,'active rights unchanged');
+  let lessonsStaged=0,transfersStaged=0,sidecars=0,bytesTotal=0;
+  for(const a of input.staged_assets){
+    assert.match(a.id,/^(?:LIS-[ABC][12]-[0-9]+|[ABC][12]-U[0-9]+-TRANSFER-[0-9]+)$/);
+    assert.equal(a.file,a.id+'-v1.mp3');assert.equal(a.source_path,'media-staging/curriculum1/'+a.file);assert.equal(a.target_path,'public/foundation-audio/'+a.file);
+    const b=verify.assets.find(x=>x.id===a.id),rights=input.rights_additions.find(x=>x.asset_path===a.target_path);
+    assert(b&&rights,a.id+' receipt/rights missing');
+    assert.equal(b.git_blob_sha1,a.git_blob_sha1);assert.equal(b.bytes,a.bytes);assert.equal(b.sha256,a.sha256);
+    assert.equal(rights.release_clearance,'OWNER_WEBSITE_USE_APPROVED_EXACT_SHA_ONLY');assert.equal(rights.owner_audio_qa,'PASS');
+    assert.equal(rights.sha256,a.sha256);assert.equal(rights.git_blob_sha1,a.git_blob_sha1);assert(owner.includes(a.sha256));
+    const lessonRow=input.lesson_manifest[a.id],transferRow=input.transfer_manifest[a.id];
+    assert(Boolean(lessonRow)!==Boolean(transferRow),a.id+' manifest partition');
+    const row=lessonRow??transferRow;
+    assert.equal(row.sha256,a.sha256);assert.equal(row.duration,b.container_seconds);assert.equal(row.url,'/'+a.target_path.slice('public/'.length));
+    if(transferRow){assert.equal(transferRow.evidence_weight,0);assert.match(transferRow.delivery_status,/^HOLD_/);transfersStaged++;}else lessonsStaged++;
+    assert(!fs.existsSync(path.join(root,a.target_path)),a.id+' staging must not be public');
+    const bytes=fs.readFileSync(path.join(root,a.source_path));
+    assert.equal(bytes.length,a.bytes);assert.equal(gitBlob(bytes),a.git_blob_sha1);assert.equal(digest('sha256',bytes),a.sha256);
+    assert(bytes.subarray(0,3).toString('ascii')==='ID3'||(bytes[0]===0xff&&(bytes[1]&0xe0)===0xe0),a.id+' invalid MP3 header');
+    bytesTotal+=bytes.length;
+    if(b.sidecar_git_blob_sha1){
+      assert.equal(b.sidecar,a.id+'-v1.json');const side=fs.readFileSync(path.join(root,'media-staging/curriculum1',b.sidecar));
+      assert.equal(gitBlob(side),b.sidecar_git_blob_sha1);assert.equal(digest('sha256',side),b.sidecar_sha256);sidecars++;
+    }
+  }
+  console.log(JSON.stringify({result:'STAGING_BYTE_PARITY_PASS_NOT_RELEASE',lessons:lessons.length,lessonsStaged,transfersStaged,sidecars,bytesTotal,decode:'prior receipt only',player:'NOT_TESTED',release:false}));
+  process.exit(0);
+}
 const {source:curriculum,manifest:activeRelease}=require('../scripts/active-release.cjs').verifyActiveRelease();
 const rights=require('../content/audio-rights-register.json');
 const rightsByPath=new Map(rights.entries.map(e=>[e.asset_path,e]));
