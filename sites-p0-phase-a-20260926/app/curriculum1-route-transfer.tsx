@@ -9,14 +9,14 @@ function RouteMap(){
   <path d="M20 140H300M160 15V265" stroke="#f8fafc" strokeWidth="1.5" strokeDasharray="6 5"/>
   <g fill="#e2e8f0" stroke="#64748b">
    <rect x="20" y="98" width="74" height="28" rx="5"/>
-   <rect x="175" y="98" width="115" height="28" rx="5"/>
+   <rect x="174" y="98" width="94" height="28" rx="5"/>
    <rect x="35" y="43" width="106" height="34" rx="5"/>
    <rect x="179" y="43" width="106" height="34" rx="5"/>
    <rect x="35" y="203" width="106" height="34" rx="5"/>
    <rect x="179" y="203" width="106" height="34" rx="5"/>
   </g>
   <g fill="#0f172a" fontSize="11" textAnchor="middle" fontFamily="system-ui,sans-serif">
-   <text x="57" y="116">School</text><text x="232.5" y="116">Corner Shop</text>
+   <text x="57" y="116">School</text><text x="221" y="116">Corner Shop</text>
    <text x="88" y="64">Park</text><text x="232" y="64">Café</text>
    <text x="88" y="224">Sports Hall</text><text x="232" y="224">Library</text>
    <text x="296" y="21" fontWeight="bold">N</text>
@@ -29,7 +29,7 @@ export function Curriculum1RouteTransfer({audio}:{audio:Curriculum1RouteAudio|nu
  const id=useId(),player=useRef<HTMLAudioElement|null>(null),interrupted=useRef(false),started=useRef(false);
  const [playing,setPlaying]=useState(false),[verified,setVerified]=useState(false),[answers,setAnswers]=useState<Record<number,number>>({}),[revealed,setRevealed]=useState(false),[error,setError]=useState('');
  const complete=questions.every((_,i)=>Number.isInteger(answers[i]));
- function invalidate(message:string){interrupted.current=true;setPlaying(false);setVerified(false);setRevealed(false);setError(message);}
+ function invalidate(message:string){interrupted.current=true;started.current=false;player.current?.pause();setPlaying(false);setVerified(false);setRevealed(false);setError(message);}
  async function play(){
   const el=player.current;if(!el||playing||revealed)return;
   setVerified(false);setError('');interrupted.current=false;started.current=false;setPlaying(true);
@@ -37,7 +37,7 @@ export function Curriculum1RouteTransfer({audio}:{audio:Curriculum1RouteAudio|nu
   el.load();started.current=true;
   try{await el.play()}catch{invalidate('Audio unavailable. This activity remains unassessed.')}
  }
- function ended(){const el=player.current;setPlaying(false);if(!el||!audio||!started.current||!routePlaybackComplete(el.played,el.duration,audio.duration,interrupted.current)){invalidate('Play the full recording without skipping, then try again.');return}setVerified(true);setError('');}
+ function ended(){const el=player.current;setPlaying(false);if(!el||!audio||!started.current||!routePlaybackComplete(el.played,el.duration,audio.duration,interrupted.current)){invalidate('Play the full recording without skipping, then try again.');return}started.current=false;setVerified(true);setError('');}
  function reset(){started.current=false;player.current?.pause();setPlaying(false);setVerified(false);setRevealed(false);setAnswers({});setError('');interrupted.current=false;}
  return <section className="sle-ms-panel sle-voc-task" aria-label="Optional listening route practice">
   <h3>Follow spoken directions</h3>

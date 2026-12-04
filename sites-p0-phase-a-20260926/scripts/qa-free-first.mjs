@@ -34,6 +34,7 @@ const coreTests=[
   "content-quality.cjs",
   "current-curriculum-integrity.cjs",
   "current-curriculum-audio-readiness.cjs",
+  "curriculum1-knowledge-projection.cjs",
   "lesson-overview.cjs",
   "version-aware-attempt-ux.cjs",
   "practice-progress-p2a.cjs",
@@ -251,7 +252,7 @@ export const foundationWritingChecks=[
 ];
 const legacyCompatibilityChecks=new Set(["writing-course-v2-a.cjs","writing-course-v2-b.cjs","writing-course-v2-c.cjs","writing-week2-preview-acceptance.cjs"]);
 export function qaTestArgs(name){return legacyCompatibilityChecks.has(name)?["--legacy-compat-only"]:[];}
-const earlyFull=["typescript-syntax.cjs","current-curriculum-integrity.cjs","current-curriculum-audio-readiness.cjs","lesson-overview.cjs","foundation-coaching.cjs","ux-v20-lesson-navigation.cjs","stage3-notebooklm-remediation.cjs","pronunciation-runtime-audio.cjs",...successorPreflight,...foundationWritingChecks,"reading-knowledge-v23-browser.cjs"];
+const earlyFull=["typescript-syntax.cjs","current-curriculum-integrity.cjs","current-curriculum-audio-readiness.cjs","curriculum1-knowledge-projection.cjs","lesson-overview.cjs","foundation-coaching.cjs","ux-v20-lesson-navigation.cjs","stage3-notebooklm-remediation.cjs","pronunciation-runtime-audio.cjs",...successorPreflight,...foundationWritingChecks,"reading-knowledge-v23-browser.cjs"];
 if(earlyFull.some(test=>!full.includes(test)))throw Error("Early test must remain part of full QA");
 const selected=mode==="preflight-v1281"?successorPreflight:mode==="core"?coreTests:[...new Set([...earlyFull,...full])];
 
