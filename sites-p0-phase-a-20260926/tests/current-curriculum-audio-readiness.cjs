@@ -10,6 +10,9 @@ const {source:curriculum,manifest:activeRelease}=require('../scripts/active-rele
 const rights=require('../content/audio-rights-register.json');
 const rightsByPath=new Map(rights.entries.map(e=>[e.asset_path,e]));
 const listeningManifest = require('../content/foundation-audio.json');
+const ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,f);
+const {listeningRecordings,resolveListeningAudio}=require('../domain/foundation-audio.ts');
 const pronunciationManifest = require('../content/pronunciation-audio.json');
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 assert.equal(curriculum.schema_version,activeRelease.version);
@@ -42,7 +45,12 @@ function validateAudio(lesson, entry, family, expectedSource) {
 for (const lesson of listening) {
   assert.equal(lesson.audio_asset?.requires_real_playback, true, `${lesson.id}: playback requirement changed`);
   assert.equal(lesson.audio_asset?.transcript_reveal, 'after_submission', `${lesson.id}: transcript must remain protected`);
-  validateAudio(lesson, listeningManifest[lesson.id], 'Listening', lesson.audio_asset.source_text);
+  const entry=listeningManifest[lesson.id];
+  const recordings=listeningRecordings(lesson.id,entry);
+  assert(recordings.length>0,lesson.id+' invalid or ambiguous recording manifest');
+  // Validate every retained recording, not only the active curriculum script.
+  for(const recording of recordings)validateAudio(lesson,recording,'Listening',recording.source);
+  validateAudio(lesson,resolveListeningAudio(lesson.id,lesson.audio_asset.source_text,entry),'Listening',lesson.audio_asset.source_text);
 }
 for (const lesson of pronunciation) {
   assert.equal(lesson.audio_model?.requires_real_playback, true, `${lesson.id}: playback requirement changed`);
@@ -54,4 +62,10 @@ for (const lesson of pronunciation) {
 // by allowing an unexplained extra entry in this active release gate.
 assert.deepEqual(Object.keys(listeningManifest).sort(),listening.map(l=>l.id).sort());
 assert.deepEqual(Object.keys(pronunciationManifest).sort(),pronunciation.map(l=>l.id).sort());
-console.log(JSON.stringify({result:'PASS',curriculum:curriculum.schema_version,listening:listening.length,pronunciation:pronunciation.length,allRequiredAudioVerified:true}));
+// Pure synthetic revision cases: no new recording or approval is claimed.
+const id='LIS-B1-04',old={source:'old exact script',url:'/foundation-audio/LIS-B1-04-v1.mp3',duration:80.457143},next={source:'revised exact script',url:'/foundation-audio/LIS-B1-04-v2.mp3',duration:82,sha256:'a'.repeat(64)},entry={...old,revisions:[next]};
+const r=resolveListeningAudio,l=listeningRecordings;
+assert.equal(r(id,old.source,old),old);assert.equal(r(id,next.source,old),null);assert.equal(r(id,old.source,entry),entry);assert.equal(r(id,next.source,entry),next);assert.equal(r(id,next.source+' ',entry),null);assert.equal(r(id,undefined,entry),null);assert.equal(r('LIS-B1-05',old.source,entry),null);assert.equal(l(id,entry).length,2);
+for(const revision of [{...next,source:old.source},{...next,url:old.url},{...next,sha256:undefined},{...next,sha256:'wrong'},{...next,duration:0},{...next,url:'https://external.test/x.mp3'},{...next,url:'/foundation-audio/LIS-B1-05-v2.mp3'}]){assert.equal(r(id,old.source,{...old,revisions:[revision]}),null)}
+assert.deepEqual(l(id,{...old,revisions:{}}),[]);assert.equal(r(id,old.source,{...old,duration:NaN}),null);assert.equal(r(id,'',entry),null);
+console.log(JSON.stringify({result:'PASS',curriculum:curriculum.schema_version,listening:listening.length,pronunciation:pronunciation.length,allRequiredAudioVerified:true,revisionSelectionVerified:true}));
