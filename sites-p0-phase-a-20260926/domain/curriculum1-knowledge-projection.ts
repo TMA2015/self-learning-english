@@ -16,3 +16,14 @@ export type Curriculum1ProjectionLesson=SeedLesson&{curriculum1Projection?:strin
 export function hasCurriculum1Projection(lesson:Curriculum1ProjectionLesson,version:string,binding:Curriculum1Binding|null=curriculum1Binding):boolean{
  return !!binding&&version===binding.version&&lesson.curriculum1Projection===version&&matchesCurriculum1Package(version,binding.digest,binding);
 }
+
+
+// Optional route exercise uses the exact reviewed recording only. Do not bind
+// this before the original bytes, rights and package identity are reconciled.
+export type Curriculum1RouteAudio=Readonly<{url:string;duration:number;sha256:string}>;
+export const curriculum1RouteAudio:Curriculum1RouteAudio|null=null;
+export function routePlaybackComplete(played:Pick<TimeRanges,'length'|'start'|'end'>,duration:number,expectedDuration:number,interrupted:boolean):boolean{
+ if(interrupted||!Number.isFinite(duration)||!Number.isFinite(expectedDuration)||expectedDuration<=0||Math.abs(duration-expectedDuration)>.25||played.length!==1)return false;
+ const start=played.start(0),end=played.end(0);
+ return Number.isFinite(start)&&Number.isFinite(end)&&start>=0&&start<=.1&&end>=duration-.15&&end<=duration+.1;
+}

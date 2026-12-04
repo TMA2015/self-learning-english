@@ -1,5 +1,7 @@
 'use client';
 import {useId,useState} from 'react';
+import {Curriculum1RouteTransfer} from './curriculum1-route-transfer';
+import {curriculum1RouteAudio} from '../domain/curriculum1-knowledge-projection';
 
 /**
  * Prospective Curriculum 1.0 delivery slice, not bound to a package yet.
@@ -61,6 +63,7 @@ function TransferPractice({task}:{task:Transfer}){
 
 /** Called by a future exact-version projection, not by the active renderer. */
 export function Curriculum1MaterialTransfer({lessonId,version}:{lessonId:string;version:string}){
+ if(lessonId==='VOC-A1-03')return <Curriculum1RouteTransfer key={lessonId+'@'+version} audio={curriculum1RouteAudio}/>;
  const task=Object.prototype.hasOwnProperty.call(TRANSFERS,lessonId)?TRANSFERS[lessonId]:undefined;
  if(!task)return null;
  return <TransferPractice key={lessonId+'@'+version} task={task}/>;

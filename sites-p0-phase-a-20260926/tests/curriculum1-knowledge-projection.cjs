@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,f);
-const {curriculum1Binding,matchesCurriculum1Package,hasCurriculum1Projection}=require('../domain/curriculum1-knowledge-projection.ts');
+const {curriculum1Binding,matchesCurriculum1Package,hasCurriculum1Projection,routePlaybackComplete}=require('../domain/curriculum1-knowledge-projection.ts');
 const binding={version:'99.99.99',digest:'a'.repeat(64)},lesson={id:'GRA-A2-01',curriculum1Projection:binding.version};
 assert(!matchesCurriculum1Package(binding.version,binding.digest,null));
 // Verify default binding behavior without requiring a future release to remain dormant.
@@ -21,4 +21,13 @@ assert(hasCurriculum1Projection(lesson,binding.version,binding));
 assert(!hasCurriculum1Projection(lesson,'99.99.98',binding));
 assert(!hasCurriculum1Projection({id:lesson.id},binding.version,binding));
 assert(!hasCurriculum1Projection({...lesson,curriculum1Projection:'1.28.1'},binding.version,binding));
+const ranges=(pairs)=>({length:pairs.length,start:i=>pairs[i][0],end:i=>pairs[i][1]});
+assert(routePlaybackComplete(ranges([[0,6.048]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,6.048]]),6.048,6.048,true));
+assert(!routePlaybackComplete(ranges([[0,2],[3,6.048]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[3,6.048]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,4]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,8]]),8,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,6.048]]),NaN,6.048,false));
 console.log('PASS: exact package identity gate; synthetic positive and negative cases. No runtime/browser claim.');
