@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 45b954f2a713c46395f0d1cd529aa56aa3561a23
+          ref: 74b0ef2e992fdb9965d981619c76176caa9be81b
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '45b954f2a713c46395f0d1cd529aa56aa3561a23'
+          test "$(git rev-parse HEAD)" = '74b0ef2e992fdb9965d981619c76176caa9be81b'
           node scripts/verify-actions-policy.cjs
       - name: Verify new exact source projections against candidate and R1
         working-directory: sites-p0-phase-a-20260926
