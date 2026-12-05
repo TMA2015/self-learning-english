@@ -1,14 +1,82 @@
 """Run against tests/curriculum1-staged-player.cjs; ephemeral profile, loopback only."""
 import os
 import sys
+import json
+from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 url = sys.argv[1].rstrip('/')
 assert urlsplit(url).hostname == '127.0.0.1' and urlsplit(url).scheme == 'http'
+def run_held(browser):
+    source = json.loads((Path(__file__).resolve().parents[1] / 'content/curriculum-working-1.0.json').read_text())['curriculum']
+    held = [lesson for lesson in source['lessons'] if any(q['type'] != 'extended_response' and q['evidence_weight'] != 1 for q in lesson['activities'])]
+    assert len(held) == 11 and sum(len(l['activities']) for l in held) == 66
+    for lesson in held:
+        lesson_id = lesson['id']
+        # New isolated profile per lesson; never use or clear a real profile.
+        context = browser.new_context()
+        try:
+            page = context.new_page()
+            page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url + '/') else r.abort())
+            page.goto(url + '/?held=' + lesson_id)
+            page.get_by_text('held QA fixture ' + lesson_id, exact=False).wait_for()
+            page.get_by_role('button', name='Start practice', exact=True).click()
+            expected = {}
+            for index, q in enumerate(lesson['activities']):
+                key = q['answer']['correct_option_id']
+                # Include a real incorrect response in each lesson to test both evidence outcomes.
+                choice = next(o['id'] for o in q['options'] if o['id'] != key) if index == 0 else key
+                expected[q['id']] = (choice, choice == key)
+                page.locator(f'input[type=radio][name="{q["id"]}"][value="{choice}"]').check()
+            page.get_by_role('button', name='Save draft', exact=True).click()
+            page.wait_for_function("async () => (await window.readSyntheticAttempts()).some(a => Object.keys(a.answers).length === 6)")
+            def attempts():
+                return page.evaluate("window.readSyntheticAttempts()")
+            draft = attempts()[0]
+            assert draft['version'] == '99.99.98' and draft['lessonId'] == lesson_id
+            assert draft['status'] == 'started' and not draft['evidence'] and not draft.get('playbackCompleted')
+            assert page.evaluate("id => window.probeHeldGuards(id)", draft['id']) == {'submit': True, 'transcript': True}
+            page.get_by_role('button', name='Submit my work').click()
+            page.get_by_text('Play the full audio for this attempt before submitting.', exact=False).first.wait_for()
+            assert attempts()[0]['status'] == 'started' and not attempts()[0]['evidence']
+            page.reload()
+            page.get_by_role('button', name='Continue saved draft').click()
+            assert page.locator('input[type=radio]:checked').count() == 6
+            assert not page.get_by_role('button', name='Read transcript after submission').count()
+            page.get_by_role('button', name='Play full audio').click()
+            page.get_by_text('Audio completed and verified for this attempt.', exact=False).first.wait_for(timeout=300000)
+            page.get_by_role('button', name='Submit my work').click()
+            page.get_by_role('button', name='Read transcript after submission').click()
+            saved = attempts()[0]
+            assert saved['status'] == 'scored' and saved['playbackCompleted']
+            assert saved['answers'] == {qid: pair[0] for qid, pair in expected.items()}
+            assert {r['id']: r['correct'] for r in saved['results']} == {qid: pair[1] for qid, pair in expected.items()}
+            assert {e['questionId'] for e in saved['evidence']} == set(expected)
+            for e in saved['evidence']:
+                assert e['score'] == int(expected[e['questionId']][1]) and e['max'] == 1
+                assert e['raw']['contentVersion'] == '99.99.98' and e['raw']['playbackCompleted'] is True
+            page.reload()
+            page.get_by_role('button', name='View saved result').wait_for()
+            assert attempts() == [saved]
+            page.get_by_role('button', name='Retake lesson').click()
+            page.wait_for_function("async () => (await window.readSyntheticAttempts()).length === 2")
+            rows = attempts()
+            retake = next(a for a in rows if a['id'] != saved['id'])
+            assert next(a for a in rows if a['id'] == saved['id']) == saved
+            assert retake['status'] == 'started' and not retake['answers'] and not retake['evidence'] and not retake.get('playbackCompleted')
+            assert page.evaluate("id => window.probeHeldGuards(id)", retake['id']) == {'submit': True, 'transcript': True}
+            print('PASS: ' + lesson_id + ' · 6 item results, real playback, evidence, reload, retake guard', flush=True)
+        finally:
+            context.close()
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get('CHROME_BIN') or None,
         args=['--no-sandbox', '--single-process', '--no-zygote', '--autoplay-policy=no-user-gesture-required'])
+    if '--held' in sys.argv[2:]:
+        run_held(browser)
+        browser.close()
+        sys.exit(0)
     page = browser.new_page()
     page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url + '/') else r.abort())
     page.goto(url)
