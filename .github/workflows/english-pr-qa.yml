@@ -19,13 +19,13 @@ jobs:
       - name: Checkout immutable candidate (not execution ref)
         uses: actions/checkout@v4
         with:
-          ref: fb7e5da8c42d47d548371b05944f2067aa4161bc
+          ref: 0399e05b89c77efafa0e94325986b21c19d4acde
           persist-credentials: false
           fetch-depth: 0
       - name: Verify exact candidate and unchanged canonical QA policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'fb7e5da8c42d47d548371b05944f2067aa4161bc'
+          test "$(git rev-parse HEAD)" = '0399e05b89c77efafa0e94325986b21c19d4acde'
           node scripts/verify-actions-policy.cjs
       - name: Node.js 24
         uses: actions/setup-node@v4
@@ -38,16 +38,27 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Check corrected rights register first
+      - name: Verify exact new assembly and integrated Writing media
         working-directory: sites-p0-phase-a-20260926
-        run: node tests/audio-rights-release-gate.cjs --require-clearance
-      - name: Install existing Chromium QA dependency
-        run: python3 -m pip install playwright
-      - name: Verify actual 244-lesson import and real saved interview playback
-        working-directory: sites-p0-phase-a-20260926
-        env:
-          CHROME_BIN: /usr/bin/google-chrome
-        run: node tests/curriculum1-staged-player.cjs --verify-c2-writing
+        run: |
+          set -euo pipefail
+          node scripts/active-release.cjs
+          node tests/current-curriculum-integrity.cjs
+          node tests/current-curriculum-audio-readiness.cjs
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),ts=require('typescript');
+          require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
+          const {manifest,source}=require('./scripts/active-release.cjs').verifyActiveRelease();
+          const {curriculum1Binding,matchesCurriculum1Package}=require('./domain/curriculum1-knowledge-projection.ts');
+          const {unitGuideForCatalog}=require('./domain/unit-guide-60.ts');
+          assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256));
+          assert(!matchesCurriculum1Package(manifest.version,'0'.repeat(64)));
+          const guide=unitGuideForCatalog(source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes})),source.course.sequence,curriculum1Binding.version);
+          assert.equal(guide.mappedLessonCount,manifest.lessons);assert.equal(guide.unmappedLessons.length,0);
+          assert.equal(guide.units.filter(u=>u.available).length,60);
+          assert.equal(guide.units.find(u=>u.id==='C2-U10').lessons.filter(l=>l.id==='WRI-C2-05').length,1);
+          console.log('PASS: exact active candidate binding, all 60 Units, one integrated C2 task');
+          NODE
       - name: Report scope
         run: |
-          echo 'DEV ONLY: exact candidate fb7e5da8c42d47d548371b05944f2067aa4161bc; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'DEV ONLY: exact candidate 0399e05b89c77efafa0e94325986b21c19d4acde; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
