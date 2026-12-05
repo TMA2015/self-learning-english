@@ -146,3 +146,38 @@ export function buildStudioDocument(){
 </script>`;
  return replaceOnce(s,'</body></html>',adapter+'</body></html>');
 }
+
+/** Curriculum Studio shares the attempt draft. No independent project storage,
+ * submission ledger, provider call, or imported project in this mode. */
+export function buildCurriculumStudioDocument(){
+ let s=WRITING_STUDIO_V14_SOURCE;
+ s=replaceOnce(s,"localStorage.setItem(KEY,JSON.stringify(state));say('Saved on this browser','savedState');","if(!window.sleCurriculumChange)throw Error('Not connected');window.sleCurriculumChange(JSON.stringify(state));say('Changes sent to lesson draft','savedState');");
+ s=replaceOnce(s,"localStorage.getItem(KEY)||localStorage.getItem('sle-writing-studio-unified-preview-v1')","null");
+ const adapter=`<script>
+(function(){
+ 'use strict';
+ const settingsCard=$('setupCard');
+ settingsCard.hidden=true;
+ for(const id of ['open','file','save','reviewActions'])$(id).hidden=true;
+ $('file').onchange=null;$('open').onclick=null;
+ const lock=()=>{settingsCard.hidden=true;$('reviewActions').hidden=true;};
+ const originalReview=renderReview;
+ renderReview=function(){originalReview();lock();$('reviewInfo').textContent='Check your draft, then return to the lesson to submit.';$('submit').disabled=false;$('submit').textContent='Return draft to lesson';};
+ $('submit').onclick=()=>{finishInline(true,false);persist();window.sleCurriculumReturn?.();};
+ window.sleCurriculumInit=function(binding,raw){
+  try{
+   const t=templates.find(t=>t.id===binding.level.toLowerCase()+'-free');
+   if(!t)throw Error('Unknown task level');
+   const groups=binding.requirements.map((requirement,i)=>group('Requirement '+(i+1),'free',[{label:'Requirement '+(i+1),q:requirement,instruction:'Make a short note in your own words. Check the original task and its source.',vi:'',hint:'',example:'',phrases:[]}]));
+   let next;
+   if(raw){next=validate(JSON.parse(raw));if(next.task!==binding.task||next.template!==t.id||next.versions.length)throw Error('Planning workspace does not match this task');}
+   else next=createProject({t,task:binding.task,level:binding.level,mode:'custom',target:null},{mode:'custom',genre:'Curriculum writing',summary:'Plan your own response to the assigned task. Use the sources in the lesson; no model answer is provided.',checks:[...CHECKS]},groups.length?groups:[group('Ideas','free',[{...fields.free,instruction:'Make a short note in your own words.'}])]);
+   next.draft=binding.draft;next.versions=[];state=next;
+   setupView();lock();goTab(state.tab);renderToolkit();return true;
+  }catch(e){say(String(e.message||e),'savedState');return false;}
+ };
+ lock();
+})();
+</script>`;
+ return replaceOnce(s,'</body></html>',adapter+'</body></html>');
+}

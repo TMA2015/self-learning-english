@@ -88,7 +88,7 @@ export async function foundationRequest<T=any>(url:string,body?:unknown):Promise
       const b=body as any;
       switch(b.action){
         case 'start':return await service.start(b.lessonId,b.id,b.parentId) as T;
-        case 'draft':return await service.draft(b.id,b.answers,b.audio) as T;
+        case 'draft':return await service.draft(b.id,b.answers,b.audio,b.studioPlan) as T;
         case 'play':return await service.play(b.id,b.token) as T;
         case 'check-format':return await service.checkFormat(b.id) as T;
         case 'submit':return await service.submit(b.id,b.linkedListeningAttemptId) as T;
