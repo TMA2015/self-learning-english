@@ -91,7 +91,7 @@ export async function foundationRequest<T=any>(url:string,body?:unknown):Promise
         case 'draft':return await service.draft(b.id,b.answers,b.audio) as T;
         case 'play':return await service.play(b.id,b.token) as T;
         case 'check-format':return await service.checkFormat(b.id) as T;
-        case 'submit':return await service.submit(b.id) as T;
+        case 'submit':return await service.submit(b.id,b.linkedListeningAttemptId) as T;
         case 'skip':return await service.skipListening(b.id) as T;
         default:throw new AcademicError('Unknown activity action.');
       }

@@ -3,6 +3,10 @@ import {c2WritingSourceContract,c2WritingContractIds} from './writing-formative-
 import {curriculumWritingContract,curriculumWritingContractIds,resolveCurriculumWritingSource} from './writing-formative-curriculum-sources.mjs';
 export const curriculumReviewSupported=id=>c2WritingContractIds().includes(id)||curriculumWritingContractIds().includes(id);
 import {prepareFormativeReview,validateFormativeReview} from './writing-formative-review.mjs';
+import {verifiedLinkedListening} from '../domain/linked-writing-listening.ts';
+import {resolveListeningAudio} from '../domain/foundation-audio.ts';
+import audioManifest from '../content/foundation-audio.json' with {type:'json'};
+import linkedWritingListening from '../content/linked-writing-listening.json' with {type:'json'};
 function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allowLinkedRevision=false){
  const no=reason=>({status:"unavailable",reason,score:null,retryable:true});
  const nonempty=x=>typeof x==="string"&&x.trim().length>0;
@@ -18,12 +22,18 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
  if(pkgs.length!==1)return no("package-version-mismatch");
  const p=pkgs[0],lessonMatches=p.source?.lessons?.filter(l=>l.id===a.lessonId)??[],l=lessonMatches[0],questions=l?.activities?.filter(q=>q.id===request.activityId)??[],q=questions[0];
  if(lessonMatches.length!==1||questions.length!==1||l?.module!=="writing"||l.cefr_target!==(task.level??"C2")||q?.type!=="extended_response"||q.prompt!==task.prompt)return no("task-version-mismatch");
- const c2=task.level===undefined;
+ const c2=task.level===undefined;let linkedAudio=null;
  if(!c2){
   if(!resolveCurriculumWritingSource(p.source,request.activityId))return no("source-version-mismatch");
   // A linked Listening attempt must be explicitly bound to this saved Writing
   // version. Do not infer that association from a recent attempt or text.
-  if(task.audioBinding)return no("linked-media-not-verified");
+  if(task.audioBinding){
+   const binding=linkedWritingListening[task.lessonId];
+   if(!binding||binding.lessonId!==task.audioBinding.lessonId||binding.assetId!==task.audioBinding.assetId)return no("source-version-mismatch");
+   const linked=p.source.lessons.find(l=>l.id===binding.lessonId),recording=resolveListeningAudio(binding.lessonId,linked?.audio_asset?.source_text,audioManifest[binding.lessonId]);
+   if(!recording||!verifiedLinkedListening(attempts,a,a.linkedListeningAttemptId,linked,binding.assetId,recording.duration,a.submittedAt))return no("linked-media-not-verified");
+   linkedAudio=linked.audio_asset.source_text;
+  }
  }else{
  const explanation=l.explanation?.en;
  if(typeof explanation!=="string")return no("missing-source-context");
@@ -63,7 +73,7 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
    if(previous)revision={revisionSubmitted:true,previousDraftId:previous.id,previousText:previous.answers[request.activityId]};
   }
  }
- return {status:"resolved",snapshot:{activityId:request.activityId,draftId:a.id,taskVersion:a.version,sourceVersion:p.digest,rubricVersion:"SLE-WRI-R1",draft:a.answers[request.activityId],task:task.prompt,requirements:[...task.requirements],sources:c2?(task.media?[task.sourceText,task.media.source]:[task.sourceText]):[...task.sources,...(task.wordBank?["Approved Word Bank (phrases only): "+task.wordBank.join("; ")]:[])],...(task.media?{mediaVerifiedForSavedAttempt:true}:{}),ownershipVerified:true,saved:true,consent:true,providerEligible:true,responseLanguage:request.responseLanguage==="vi"?"vi":"en",...revision}};
+ return {status:"resolved",snapshot:{activityId:request.activityId,draftId:a.id,taskVersion:a.version,sourceVersion:p.digest,rubricVersion:"SLE-WRI-R1",draft:a.answers[request.activityId],task:task.prompt,requirements:[...task.requirements],sources:c2?(task.media?[task.sourceText,task.media.source]:[task.sourceText]):[...task.sources,...(linkedAudio?[linkedAudio]:[]),...(task.wordBank?["Approved Word Bank (phrases only): "+task.wordBank.join("; ")]:[])],...(task.media||linkedAudio?{mediaVerifiedForSavedAttempt:true}:{}),...(linkedAudio?{linkedListeningAttemptId:a.linkedListeningAttemptId}:{}),ownershipVerified:true,saved:true,consent:true,providerEligible:true,responseLanguage:request.responseLanguage==="vi"?"vi":"en",...revision}};
 }
 export const resolveC2InitialWriting=(attempts,packages,request,policy)=>resolveC2SavedWriting(attempts,packages,request,policy,c2WritingSourceContract);
 
