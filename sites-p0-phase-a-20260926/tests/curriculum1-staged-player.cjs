@@ -8,7 +8,8 @@ const verifyHeld=process.argv[2]==='--verify-held';
 const verifyPackage=process.argv[2]==='--verify-package';
 const verifyUnit=process.argv[2]==='--verify-unit-transfer';
 const verifyC2=process.argv[2]==='--verify-c2-writing';
-const verify=verifyHeld||verifyPackage||verifyUnit||verifyC2;
+const verifyLinked=process.argv[2]==='--verify-linked-writing';
+const verify=verifyHeld||verifyPackage||verifyUnit||verifyC2||verifyLinked;
 const python=process.env.PYTHON_BIN||(process.platform==='win32'?'python':'python3');
 function run(command,args){
  console.log('QA:',command,...args);
@@ -23,7 +24,7 @@ function preflight(){
  run(python,['-c','import playwright.sync_api']);
  run(process.execPath,['scripts/compose-unit10-v121-candidate.cjs']);
  run(process.execPath,[compiler,'--noEmit','--incremental','false']);
- if(verifyUnit||verifyC2)run(process.execPath,['tests/audio-rights-release-gate.cjs','--require-clearance']);
+ if(verifyUnit||verifyC2||verifyLinked)run(process.execPath,['tests/audio-rights-release-gate.cjs','--require-clearance']);
  else run(process.execPath,['tests/current-curriculum-audio-readiness.cjs','--curriculum1-staging',path.join(root,'content/curriculum-working-1.0.json')]);
 }
 (async()=>{
@@ -34,13 +35,13 @@ function preflight(){
  let server,smoke;
  const cleanup=()=>{if(smoke&&smoke.exitCode===null)smoke.kill();if(server){server.close();server.closeAllConnections();}fs.rmSync(out,{recursive:true,force:true});};
  try{
- await build({root,configFile:false,publicDir:false,logLevel:'error',esbuild:{jsx:'automatic'},define:{'process.env.NODE_ENV':'"production"','process.env.NEXT_PUBLIC_LEARNING_RUNTIME':'"browser"','process.env.NEXT_PUBLIC_BASE_PATH':'""','process.env':'{}'},plugins:[{name:'isolated-audio-manifest',enforce:'pre',resolveId(id){if(id==='../content/foundation-audio.json')return '\0qa-audio'},load(id){if(id==='\0qa-audio')return 'export default '+JSON.stringify(manifest.lesson_manifest)}}],build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(__dirname,'curriculum1-staged-player-entry.mjs'),formats:['iife'],name:'QA',fileName:()=>'player.js'}}});
+ await build({root,configFile:false,publicDir:false,logLevel:'error',esbuild:{jsx:'automatic'},define:{'process.env.NODE_ENV':'"production"','process.env.NEXT_PUBLIC_LEARNING_RUNTIME':'"browser"','process.env.NEXT_PUBLIC_BASE_PATH':'""','process.env':'{}'},plugins:[...(verifyLinked?[{name:'isolated-linked-writing-provider',enforce:'pre',resolveId(id,importer){if(id==='./firebase-ai-browser'&&importer?.endsWith('/infrastructure/browser/client-services.ts')||id==='../infrastructure/browser/firebase-ai-browser'&&importer?.endsWith('/app/english-lesson-tutor.tsx'))return '\0linked-qa-provider'},load(id){if(id==='\0linked-qa-provider')return `export function browserFormativeWritingProvider(){return window.sleQAFormativeProvider} export function browserTutorConfigured(){return false} export function browserTutorService(){throw Error('Unexpected tutor call')} export function readAIFailure(){return null} export function resetAIFailure(){} export async function explainEnglishLessonAI(){throw Error('Unexpected tutor call')}`}}]:[]),{name:'isolated-audio-manifest',enforce:'pre',resolveId(id){if(!verifyLinked&&id==='../content/foundation-audio.json')return '\0qa-audio'},load(id){if(id==='\0qa-audio')return 'export default '+JSON.stringify(manifest.lesson_manifest)}}],build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(__dirname,'curriculum1-staged-player-entry.mjs'),formats:['iife'],name:'QA',fileName:()=>'player.js'}}});
  server=http.createServer((req,res)=>{
  const u=req.url;
  // The held rehearsal selects its lesson using a query string.
- if(u==='/'||u?.startsWith('/?held=')||u?.startsWith('/?package=')||u?.startsWith('/?unit=')||u?.startsWith('/?writing-c2=')){res.setHeader('Content-Type','text/html;charset=utf-8');res.end('<meta charset=utf-8><link rel="stylesheet" href="/style.css"><p id=status>Starting</p><main id=app></main><script src=/player.js></script>');return}
+ if(u==='/'||u?.startsWith('/?held=')||u?.startsWith('/?package=')||u?.startsWith('/?unit=')||u?.startsWith('/?writing-c2=')||u?.startsWith('/?linked-writing=')){res.setHeader('Content-Type','text/html;charset=utf-8');res.end('<meta charset=utf-8><link rel="stylesheet" href="/style.css"><p id=status>Starting</p><main id=app></main><script src=/player.js></script>');return}
  const css=fs.readdirSync(out).find(n=>n.endsWith('.css'));
- const actualPublic=(verifyUnit||verifyC2)&&/^\/foundation-audio\/[A-Z0-9-]+-v[1-9][0-9]*\.mp3$/.test(u??'')?path.join(root,'public',u.slice(1)):null;
+ const actualPublic=(verifyUnit||verifyC2||verifyLinked)&&/^\/foundation-audio\/[A-Z0-9-]+-v[1-9][0-9]*\.mp3$/.test(u??'')?path.join(root,'public',u.slice(1)):null;
  const file=(actualPublic&&fs.existsSync(actualPublic)?actualPublic:files.get(u))??(u==='/player.js'?path.join(out,'player.js'):u==='/style.css'&&css?path.join(out,css):null);
  if(!file){res.writeHead(404).end();return}
  res.setHeader('Content-Type',u.endsWith('.mp3')?'audio/mpeg':u.endsWith('.js')?'application/javascript':'text/css');res.setHeader('Content-Length',fs.statSync(file).size);fs.createReadStream(file).pipe(res);
@@ -51,13 +52,13 @@ function preflight(){
  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{cleanup();process.exit(signal==='SIGINT'?130:143)});
  if(verify){
   await new Promise((resolve,reject)=>{
-   smoke=spawn(python,[path.join(__dirname,'curriculum1-staged-player-smoke.py'),url,verifyC2?'--writing-c2':verifyUnit?'--unit-transfer':verifyPackage?'--package':'--held'],{cwd:root,stdio:'inherit'});
+   smoke=spawn(python,[path.join(__dirname,'curriculum1-staged-player-smoke.py'),url,verifyLinked?'--linked-writing':verifyC2?'--writing-c2':verifyUnit?'--unit-transfer':verifyPackage?'--package':'--held'],{cwd:root,stdio:'inherit'});
    const timer=setTimeout(()=>{smoke.kill();reject(Error('Held player rehearsal exceeded 60 minutes'))},3600000);
    smoke.once('error',e=>{clearTimeout(timer);reject(e)});
    smoke.once('exit',(code,signal)=>{clearTimeout(timer);code===0?resolve():reject(Error('Held player rehearsal failed: '+(signal??code)))});
   });
   cleanup();
-  console.log(verifyC2?'CURRICULUM1_C2_WRITING_QA_PASS: isolated candidate; no release or provider calls.':verifyUnit?'CURRICULUM1_UNIT_TRANSFER_QA_PASS: isolated candidate; no release.':verifyPackage?'CURRICULUM1_PACKAGE_QA_PASS: isolated full candidate only; no release.':'HELD_PLAYER_QA_PASS: isolated fixture only; no release or real score activation.');
+  console.log(verifyLinked?'CURRICULUM1_LINKED_WRITING_QA_PASS: actual browser and recovery; synthetic provider only.':verifyC2?'CURRICULUM1_C2_WRITING_QA_PASS: isolated candidate; no release or provider calls.':verifyUnit?'CURRICULUM1_UNIT_TRANSFER_QA_PASS: isolated candidate; no release.':verifyPackage?'CURRICULUM1_PACKAGE_QA_PASS: isolated full candidate only; no release.':'HELD_PLAYER_QA_PASS: isolated fixture only; no release or real score activation.');
  }
  }catch(e){cleanup();throw e}
 })().catch(e=>{console.error(e);process.exitCode=1});

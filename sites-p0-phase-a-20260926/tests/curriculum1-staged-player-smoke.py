@@ -211,7 +211,90 @@ def run_c2_writing(pw):
     finally:
         browser.close()
 
+def run_linked_writing(pw):
+    browser=launch_browser(pw)
+    try:
+        page=browser.new_page()
+        page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') else r.abort())
+        candidate=json.loads((Path(__file__).resolve().parents[1] / 'content/curriculum-1.34.0-candidate.json').read_text())
+        def open_lesson(lesson_id):
+            page.goto(url+'/?linked-writing='+lesson_id)
+            page.get_by_text('Linked Writing QA '+lesson_id,exact=True).wait_for(timeout=120000)
+        def rows():
+            return page.evaluate('window.readSyntheticAttempts()')
+        def start():
+            page.get_by_role('button',name='Start practice',exact=True).click()
+        def submit_writing(value,linked=None):
+            page.locator('fieldset:not([disabled]) textarea').fill(value)
+            if linked:
+                page.get_by_label('Completed Listening attempt').select_option(linked)
+            page.get_by_role('button',name='Submit my work').click()
+            page.get_by_text('Your submitted writing is saved.',exact=False).wait_for(timeout=30000)
+        def feedback():
+            section=page.get_by_role('region',name='Curriculum Writing Review')
+            section.locator('input[type=checkbox]').check()
+            section.get_by_role('button',name='Get Curriculum feedback').click()
+            section.get_by_text('Text score:',exact=False).wait_for(timeout=30000)
+            return section
+        open_lesson('LIS-A2-07')
+        start()
+        l=next(l for l in candidate['lessons'] if l['id']=='LIS-A2-07')
+        for q in l['activities']:
+            page.locator(f'input[type=radio][name="{q["id"]}"][value="{q["answer"]["correct_option_id"]}"]').check()
+        page.get_by_role('button',name='Play full audio').click()
+        page.get_by_text('Audio completed and verified for this attempt.',exact=False).first.wait_for(timeout=120000)
+        page.get_by_role('button',name='Submit my work').click()
+        page.get_by_role('button',name='Read transcript after submission').wait_for(timeout=30000)
+        listening=next(a for a in rows() if a['lessonId']=='LIS-A2-07')
+        assert listening['status']=='scored' and listening['playbackCompleted']
+        open_lesson('WRI-A2-07')
+        start()
+        submit_writing('Synthetic response without linked evidence.')
+        page.get_by_text('Review requires a completed Listening attempt',exact=False).wait_for(timeout=30000)
+        assert page.evaluate('window.qaRequests.length')==0
+        page.get_by_role('button',name='Start a revision').first.click()
+        submit_writing('Synthetic recommendation with selected listening.',listening['id'])
+        feedback()
+        saved=next(a for a in rows() if a.get('linkedListeningAttemptId')==listening['id'])
+        assert saved['status']=='pending_review' and not saved['evidence']
+        assert page.evaluate('window.qaRequests.length')==1
+        sent=page.evaluate('window.qaRequests[0]')
+        assert l['audio_asset']['source_text'] in sent['sources']
+        page.reload()
+        page.get_by_role('button',name='View saved result').click()
+        page.get_by_text('Text score: 60/100',exact=True).wait_for(timeout=30000)
+        assert page.evaluate('window.qaRequests.length')==0
+        before=rows()
+        assert page.evaluate('window.qaRecovery()')==len(before)
+        assert rows()==before
+        print('PASS: actual Listening playback, Writing selection, saved feedback, reload, Recovery V2 roundtrip',flush=True)
+        for lesson_id in ['WRI-C1-02','WRI-B2-09','WRI-C1-07']:
+            open_lesson(lesson_id)
+            start()
+            lesson=next(l for l in candidate['lessons'] if l['id']==lesson_id)
+            for q in lesson['activities']:
+                if q['type']=='single_choice':
+                    page.locator(f'input[type=radio][name="{q["id"]}"][value="{q["answer"]["correct_option_id"]}"]').check()
+                elif q['type']=='short_answer':
+                    page.locator(f'[data-question-id="{q["id"]}"] textarea').fill(q['answer']['accepted_answers'][0])
+            submit_writing('Synthetic response. Revision note: I clarified the claim.')
+            section=feedback()
+            if lesson_id=='WRI-B2-09':
+                section.get_by_text('Lesson draft:',exact=False).wait_for()
+            if lesson_id=='WRI-C1-07':
+                section.get_by_text('Revision pending',exact=False).wait_for()
+                page.get_by_role('button',name='Start a revision').first.click()
+                submit_writing('Synthetic revised response with before and after note.')
+                section=feedback()
+                section.get_by_role('region',name='Curriculum revision comparison').wait_for()
+            print('PASS: '+lesson_id+' native revision mode',flush=True)
+    finally:
+        browser.close()
+
 with sync_playwright() as pw:
+    if '--linked-writing' in sys.argv[2:]:
+        run_linked_writing(pw)
+        sys.exit(0)
     if '--writing-c2' in sys.argv[2:]:
         run_c2_writing(pw)
         sys.exit(0)

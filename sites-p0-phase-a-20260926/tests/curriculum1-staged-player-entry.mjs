@@ -3,7 +3,9 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {FoundationDemo} from '../app/foundation';
 import {UnitBrowser} from '../app/unit-browser';
-import {localAcademicRuntime} from '../infrastructure/browser/local-runtime';
+import {localAcademicRuntime,LOCAL_OWNER_ID} from '../infrastructure/browser/local-runtime';
+import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
+import {englishLosslessStore} from '../infrastructure/browser/lossless-browser-storage';
 import {Curriculum1RouteTransfer} from '../app/curriculum1-route-transfer';
 import receipt from '../content/curriculum-working-media-integrated.json';
 import working from '../content/curriculum-working-1.0.json';
@@ -25,6 +27,34 @@ async function boot(){
  const held=source.lessons.flatMap(l=>l.activities.filter(q=>q.type!=='extended_response'&&q.evidence_weight!==1).map(q=>q.id));
  const full=await service.preview(source);
  if(full.token||JSON.stringify(full.errors.sort())!==JSON.stringify(held.map(id=>id+': objective explanation/weight required.').sort())||held.length!==66)throw Error('Unexpected full importer result');
+ const linkedMode=new URLSearchParams(location.search).get('linked-writing');
+ if(linkedMode!==null){
+  const l=candidate.lessons.find(x=>x.id===linkedMode);if(!l)throw Error('Unknown linked QA lesson');
+  const preview=await service.preview(candidate);
+  if(preview.errors.length||!preview.token||preview.digest!==activeRelease.canonicalSha256)throw Error('Candidate mismatch');
+  if((await service.catalog()).version!==candidate.schema_version)await service.importPackage(candidate,preview.token,true);
+  window.readSyntheticAttempts=async()=>(await service.catalog()).attempts;
+  window.qaRequests=[];
+  window.sleQAFormativeProvider={available:true,async generate(request){
+   const i=request.input;window.qaRequests.push(i);const band=i.revisionSubmitted?4:3;
+   return {provider:'firebase-ai-logic',model:'synthetic-browser-only',result:{provenance:i.provenance,criteria:i.active.map(k=>({id:k,band,kind:'strength',evidence:k==='V'&&['pair','baseline'].includes(i.revisionMode)?{before:{field:'previousText',quote:i.previousText},after:{field:'draft',quote:i.draft}}:{field:'draft',quote:i.draft},reason:'Synthetic observation',repair:'Synthetic next step'}))}};
+  }};
+  window.qaRecovery=async()=>{
+   const {academic}=await localAcademicRuntime(),before=await academic.attempts(LOCAL_OWNER_ID);
+   const backup=await exportLocalRecoveryV2(),verified=await verifyLocalRecoveryV2(backup.text);
+   if(verified.attempts!==before.length)throw Error('Backup attempt count');
+   const storage=englishLosslessStore(localStorage);
+   for(const row of JSON.parse(backup.text).entries)storage.removeItem(row.key);
+   const check=await previewLocalRecoveryV2(backup.text);if(!check.valid)throw Error('Recovery preview invalid');
+   await restoreLocalRecoveryV2(backup.text,check.token,true);
+   const after=await academic.attempts(LOCAL_OWNER_ID);
+   if(JSON.stringify(before)!==JSON.stringify(after))throw Error('Recovery changed attempts');
+   return after.length;
+  };
+  document.querySelector('#status').textContent='Linked Writing QA '+linkedMode;
+  function LinkedPilot(){const [requested,setRequested]=React.useState(linkedMode);return React.createElement(FoundationDemo,{skill:l.module,requestedLessonId:requested,onRequestedLessonHandled:()=>setRequested(null)});}
+  createRoot(document.querySelector('#app')).render(React.createElement(LinkedPilot));return;
+ }
  const c2Mode=new URLSearchParams(location.search).get('writing-c2');
  if(c2Mode!==null){
   const preview=await service.preview(c2Candidate);
