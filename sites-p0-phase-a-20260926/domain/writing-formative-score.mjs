@@ -63,7 +63,7 @@ const ids={
   "WRI-C2-05": "TFROLV"
 };
 const dimensions="TFROLV";
-const aliases={"C2-U10-TRANSFER-01":"WRI-C2-05"};
+const aliases={"C2-U10-TRANSFER-01":"WRI-C2-05","WRI-C2-05-Q1":"WRI-C2-05"};
 export function rubricFor(activityId){
   const id=Object.hasOwn(aliases,activityId)?aliases[activityId]:activityId;
   if(!Object.hasOwn(ids,id))throw new Error("Unknown formative activity");

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import {c2WritingSourceContract as get,c2WritingContractIds as ids} from '../ai/writing-formative-c2-sources.mjs';
+import {c2WritingSourceContract as get,c2WritingContractIds as allIds} from '../ai/writing-formative-c2-sources.mjs';
 import {resolveC2InitialWriting,resolveC2LinkedWriting as resolveLinked,reviewC2LinkedWriting as reviewLinked,requestC2ReviewForStorage,prepareC2ReviewAppend,readC2ReviewHistory,createC2ReviewSession,createC2FoundationReviewSession} from '../ai/writing-formative-c2-saved.mjs';
+const ids=()=>allIds().filter(id=>!get(id).media);
 function check(assert,get,resolve,ids){
  const clone=x=>JSON.parse(JSON.stringify(x));
  for(const id of ids){
@@ -120,3 +121,20 @@ for(const id of ids()){
  assert.equal((await reopened.request("en",true)).status,"unavailable");assert.equal(calls,callCount);
 }
 console.log("C2 bound review session PASS (simulated repository/provider)");
+
+// Integrated report: actual candidate projection; no review before both saved attempts have verified audio.
+import fs from 'node:fs';
+{
+const integrated=JSON.parse(fs.readFileSync(new URL('../content/curriculum-1.34.0-candidate.json',import.meta.url),'utf8'));
+const activityId='WRI-C2-05-Q1',task=get(activityId),p={id:integrated.package_id,version:integrated.schema_version,digest:'isolated-candidate',source:integrated};
+const policy={providerEligible:true,packageVersion:p.version,packageDigest:p.digest};
+const a={id:'media-fixture-v1',rootId:'media-fixture-v1',lessonId:task.lessonId,packageId:p.id,version:p.version,status:'pending_review',createdAt:1,submittedAt:2,answers:{[activityId]:'Independent response one.'},playbackCompleted:true};
+const b={...a,id:'media-fixture-v2',parentId:a.id,createdAt:3,submittedAt:4,answers:{[activityId]:'Independent revised response.'}};
+const req={activityId,attemptId:b.id,consent:true};
+const run=(rows=[a,b],pkg=p,request=req,pol=policy)=>resolveLinked(rows,[pkg],request,pol);
+assert.equal(run().status,'resolved');assert.equal(run().snapshot.mediaVerifiedForSavedAttempt,true);assert.equal(run().snapshot.sources[1],task.media.source);
+assert.equal(run([{...a,playbackCompleted:false},b]).status,'unavailable');assert.equal(run([a,{...b,playbackCompleted:false}]).reason,'media-not-verified');
+const altered=JSON.parse(JSON.stringify(p));altered.source.lessons.find(l=>l.id===task.lessonId).audio_asset.source_text+=' changed';assert.equal(run([a,b],altered).reason,'media-not-verified');
+assert.equal(run([a,b],p,{...req,consent:false}).status,'unavailable');assert.equal(run([a,b],p,req,{...policy,providerEligible:false}).status,'unavailable');
+console.log('C2 integrated report source and V1/V2 playback boundary PASS (synthetic saved attempts only)');
+}

@@ -107,7 +107,7 @@ export function UnitBrowser({lessons,projectionVersion,attempts,courseOrder,leve
    <p><strong>Suggested next step:</strong> {transfer.nextAction}</p>
    <small>{transfer.boundary}</small>
   </section>}
-  <UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion}/>
+  {selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')?<section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>Open WRI-C2-05 below. It is the same transfer task, with one saved history and no separate Listening score.</p></section>:<UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion}/>}
   <div className="unit-detail-grid">
    <section className="panel unit-lesson-list" aria-label={'Lessons in '+selected.id}>
     <h3>Study in a suggested order</h3>

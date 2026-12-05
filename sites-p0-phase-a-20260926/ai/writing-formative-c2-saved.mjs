@@ -26,6 +26,7 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
  const duplicate=request.activityId+" — "+task.prompt;
  if(section.endsWith(duplicate))section=section.slice(0,-duplicate.length).trim();
  if(section!==task.sourceText)return no("source-version-mismatch");
+ if(task.media&&(l.audio_asset?.source_text!==task.media.source||l.audio_asset?.requires_real_playback!==true||a.playbackCompleted!==true))return no("media-not-verified");
  // Existing attempts have a single response field. Do not infer revision evidence or
  // conflate a retake with a saved V1/V2 pair. Full reassessment needs structured persistence.
  if(!allowLinkedRevision&&(request.revisionSubmitted===true||a.parentId))return no("structured-revision-context-required");
@@ -33,7 +34,7 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
  // Never accept a previous draft, a revision flag, or a task/source from editable request fields.
  let revision={revisionSubmitted:false};
  if(allowLinkedRevision){
-  const valid=row=>row&&nonempty(row.id)&&nonempty(row.rootId)&&row.rootId===a.rootId&&row.lessonId===a.lessonId&&row.packageId===a.packageId&&row.version===a.version&&["pending_review","approved"].includes(row.status)&&Number.isFinite(row.createdAt)&&Number.isFinite(row.submittedAt)&&row.createdAt<=row.submittedAt&&nonempty(row.answers?.[request.activityId]);
+  const valid=row=>row&&nonempty(row.id)&&nonempty(row.rootId)&&row.rootId===a.rootId&&row.lessonId===a.lessonId&&row.packageId===a.packageId&&row.version===a.version&&["pending_review","approved"].includes(row.status)&&Number.isFinite(row.createdAt)&&Number.isFinite(row.submittedAt)&&row.createdAt<=row.submittedAt&&nonempty(row.answers?.[request.activityId])&&(!task.media||row.playbackCompleted===true);
   if(!valid(a))return no("saved-revision-chain-invalid");
   const seen=new Set([a.id]);let child=a,previous=null;
   while(child.parentId!==undefined){
@@ -47,7 +48,7 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
   if(request.revisionSubmitted===true&&!previous)return no("structured-revision-context-required");
   if(previous)revision={revisionSubmitted:true,previousDraftId:previous.id,previousText:previous.answers[request.activityId]};
  }
- return {status:"resolved",snapshot:{activityId:request.activityId,draftId:a.id,taskVersion:a.version,sourceVersion:p.digest,rubricVersion:"SLE-WRI-R1",draft:a.answers[request.activityId],task:task.prompt,requirements:[...task.requirements],sources:[task.sourceText],ownershipVerified:true,saved:true,consent:true,providerEligible:true,responseLanguage:request.responseLanguage==="vi"?"vi":"en",...revision}};
+ return {status:"resolved",snapshot:{activityId:request.activityId,draftId:a.id,taskVersion:a.version,sourceVersion:p.digest,rubricVersion:"SLE-WRI-R1",draft:a.answers[request.activityId],task:task.prompt,requirements:[...task.requirements],sources:task.media?[task.sourceText,task.media.source]:[task.sourceText],...(task.media?{mediaVerifiedForSavedAttempt:true}:{}),ownershipVerified:true,saved:true,consent:true,providerEligible:true,responseLanguage:request.responseLanguage==="vi"?"vi":"en",...revision}};
 }
 export const resolveC2InitialWriting=(attempts,packages,request,policy)=>resolveC2SavedWriting(attempts,packages,request,policy,c2WritingSourceContract);
 

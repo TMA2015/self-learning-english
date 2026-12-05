@@ -74,13 +74,13 @@ function validateShape(raw:unknown):string[]{
    if(q.type==='extended_response'&&(q.answer!==null||q.evidence_weight!==0||!q.rubric_id||!s.rubrics?.[q.rubric_id as keyof Seed['rubrics']]))errors.push(`${q.id}: review rubric required; no automatic score.`);
   }
   if(l.module==='reading'&&!nonempty(l.reading_asset?.body))errors.push(`${l.id}: passage missing.`);
-  if(l.module==='listening'&&(!nonempty(l.audio_asset?.source_text)||l.audio_asset?.transcript_reveal!=='after_submission'||!l.audio_asset?.requires_real_playback))errors.push(`${l.id}: playback/transcript rules required.`);
+  if((l.module==='listening'||l.id==='WRI-C2-05')&&(!nonempty(l.audio_asset?.source_text)||l.audio_asset?.transcript_reveal!=='after_submission'||!l.audio_asset?.requires_real_playback))errors.push(`${l.id}: playback/transcript rules required.`);
  }
  if(seed.lessons.some(original=>!s.lessons.some(l=>l.id===original.id&&l.module===original.module)))errors.push('The base 13 lessons must remain available in this cumulative release.');
  if(new Set(s.lessons.map(l=>l.module)).size!==7)errors.push('Expected seven domains.');
  if(s.course?.sequence?.some(id=>!ids.has(id))||new Set(s.course?.sequence).size!==ids.size)errors.push('Invalid course sequence.');
  if(!nonempty(s.integrated_journey?.id,100)||!strings(s.integrated_journey?.steps)||s.integrated_journey.steps.length!==7||new Set(s.integrated_journey.steps).size!==7||s.integrated_journey.steps.some(id=>!ids.has(id)))errors.push('Expected one seven-step demo path.');
- for(const [id,r] of Object.entries(s.rubrics??{}))if(!strings(r.criteria)||r.scale?.min!==0||r.scale?.max!==4||!nonempty(r.guidance))errors.push(`Invalid rubric ${id}.`);
+ for(const [id,r] of Object.entries(s.rubrics??{}))if(!strings(r.criteria)||r.scale?.min!==0||r.scale?.max!==(id==="RUBRIC-WRITING-C2"?5:4)||!nonempty(r.guidance))errors.push(`Invalid rubric ${id}.`);
  // Reject any nested state/account payload rather than treating it as course metadata.
  const walk=(v:unknown)=>{if(v&&typeof v==='object')for(const [k,x] of Object.entries(v)){if(/^(learner|student_state_data|accounts?|attempts?|evidence|assessment|email|user_id|owner_id|profile|progress|api_key|secret|password)$/i.test(k))errors.push(`Forbidden learner/secret field: ${k}`);walk(x)}};walk(s);
  return [...new Set(errors)];

@@ -12,7 +12,7 @@ import {c2WritingContractIds,c2WritingSourceContract} from '../ai/writing-format
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 // Test-only package derived from the pinned exact prompt and independent
 // source projection. Not a complete authored lesson or an import/release.
-const owner='synthetic-c2-owner',ids=c2WritingContractIds(),version='99.0.0',id='isolated-c2-fixture';
+const owner='synthetic-c2-owner',ids=c2WritingContractIds().filter(id=>!c2WritingSourceContract(id).media),version='99.0.0',id='isolated-c2-fixture';
 const text1='Earlier wording.',text2='Revised wording. I explain the change.';
 const source={package_id:id,schema_version:version,course:{id,title:'Isolated C2 writing review pilot',sequence:ids.map(x=>c2WritingSourceContract(x).lessonId)},integrated_journey:{title:'Synthetic Writing',steps:[c2WritingSourceContract(ids[0]).lessonId]},rubrics:{},lessons:ids.map(activityId=>{
  const t=c2WritingSourceContract(activityId);
