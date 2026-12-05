@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 3d9de02225a652b772f942fe8f5906f94c745a14
+          ref: 4fed52d60340a995aa9a804997415696fa5644a3
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '3d9de02225a652b772f942fe8f5906f94c745a14'
+          test "$(git rev-parse HEAD)" = '4fed52d60340a995aa9a804997415696fa5644a3'
           node scripts/verify-actions-policy.cjs
       - name: Verify affected source, rubric and shared saved review behavior
         working-directory: sites-p0-phase-a-20260926
@@ -51,7 +51,6 @@ jobs:
       - name: Academic service and native browser
         working-directory: sites-p0-phase-a-20260926
         run: |
-          node tests/academic.cjs
-          node tests/curriculum1-staged-player.cjs --verify-linked-writing
+          node tests/curriculum1-staged-player.cjs --verify-curriculum-studio
       - name: Report scope
-        run: echo 'DEV ONLY - linked Writing service and native Chromium; synthetic provider only, no release or deploy.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'DEV ONLY - Curriculum Studio task-bound native Chromium and Recovery V2; synthetic provider only, no release or deploy.' >> "$GITHUB_STEP_SUMMARY"
