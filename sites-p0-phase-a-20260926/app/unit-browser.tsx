@@ -1,6 +1,7 @@
 'use client';
 import {useMemo} from 'react';
 import type {AcademicAttempt} from '../domain/academic';
+import {UnitTransferPractice} from './curriculum1-unit-transfer';
 import {LessonProgressMark} from './lesson-progress-mark';
 import {a2Unit10TransferSummary} from '../domain/a2-u10-transfer-summary';
 import {
@@ -106,6 +107,7 @@ export function UnitBrowser({lessons,projectionVersion,attempts,courseOrder,leve
    <p><strong>Suggested next step:</strong> {transfer.nextAction}</p>
    <small>{transfer.boundary}</small>
   </section>}
+  <UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion}/>
   <div className="unit-detail-grid">
    <section className="panel unit-lesson-list" aria-label={'Lessons in '+selected.id}>
     <h3>Study in a suggested order</h3>
