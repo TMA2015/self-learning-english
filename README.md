@@ -10,7 +10,7 @@ Start with [AGENTS.md](AGENTS.md) and the owner-approved canonical sources on `m
 
 ## Simple working process
 
-1. Prepare source/educational material in one PR; use NotebookLM review when pedagogy, content meaning, answer keys, rubrics or evidence change. Keep permanent review sources and only the current temporary packet.
+1. Follow one explicitly assigned task and one accountable ChatGPT conversation, with one existing GitHub task record. Authoring and integration/release are sequential checks, not parallel operating lanes. Preserve exact source and review evidence; use NotebookLM according to Academic §7 for relevant changes, not for unchanged accepted material.
 2. GitHub Actions automatically runs **one `qa` check** on PRs targeting protected `main`; no Firebase Preview or manual QA button is needed.
 3. After applicable checks PASS, the owner explicitly authorizes a release by squash-merging a reviewed PR into `main` with `[release-english]` in the commit title. The single release workflow reruns QA and deploys **English Firebase LIVE only**, then checks the HTML and MP3s.
 4. Make a brief real-world spot check on the actual website (Reading/Vocabulary, Listening, feedback, saved draft, optional Gemini and mobile). Do not claim untested AI behavior, CEFR levels or offline capability.
