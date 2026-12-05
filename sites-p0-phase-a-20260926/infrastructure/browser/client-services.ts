@@ -1,7 +1,8 @@
 import {AcademicError} from '../../domain/academic';
 import type {LearnerState} from '../../domain/repository';
 import {writingEvidence,type DiagnosticResult,type DiagnosticV2,type Evidence,type WritingRating} from '../../domain/learning-model';
-import {localAcademicRuntime,localCourseRuntime,localLearningRuntime,localPracticeProgress} from './local-runtime';
+import {localAcademicRuntime,localCourseRuntime,localLearningRuntime,localPracticeProgress,LOCAL_OWNER_ID} from './local-runtime';
+import activeRelease from '../../content/active-release.json';
 import type {myCourses,CourseSelection} from '../../domain/course-p1';
 import {finishLocalDiagnostic} from './local-diagnostic';
 import {presentSavedListening} from '../../domain/diagnostic-listening-evidence';
@@ -9,7 +10,7 @@ import {publicPath} from './public-path';
 import {pilotProgressEvidence} from '../../domain/writing-course-v2';
 import {guidedWritingFeedback} from '../../application/guided-writing';
 import {gardenRelevantIdeaResult} from '../../application/writing-practice';
-import {browserTutorConfigured,browserTutorService,readAIFailure,resetAIFailure} from './firebase-ai-browser';
+import {browserTutorConfigured,browserTutorService,browserFormativeWritingProvider,readAIFailure,resetAIFailure} from './firebase-ai-browser';
 import writingCourse from '../../content/writing-course.json';
 import type {TeachingRating,WritingContext} from '../../domain/writing';
 import {CEFR_WRITING_CRITERIA,WRITING_STUDIO_CEFR_RUBRIC_VERSION,validCEFRWritingLevel,type CEFRWritingLevel} from '../../domain/writing-studio-reference';
@@ -71,6 +72,14 @@ export async function saveLearnerState(next:LearnerState):Promise<{ok:true;stora
   return {ok:true,storage:'local-browser',learnerModel:state.learnerModel,learningPlan:state.learningPlan};
 }
 
+export async function openCurriculumWritingReview(attemptId:string,activityId:string){
+ if(!browserLearningEnabled())return null;
+ const {curriculumReviewSupported,createC2FoundationReviewSession}=await import('../../ai/writing-formative-c2-saved.mjs');
+ if(!curriculumReviewSupported(activityId))return null;
+ const {academic}=await localAcademicRuntime();
+ return createC2FoundationReviewSession(academic,LOCAL_OWNER_ID,{attemptId,activityId},()=>activeRelease,browserFormativeWritingProvider(),()=>crypto.randomUUID?.()??'review-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16)).join('-'));
+}
+
 export async function foundationRequest<T=any>(url:string,body?:unknown):Promise<T>{
   if(!browserLearningEnabled())return jsonFetch<T>(url,body);
   const {service,warning}=await localAcademicRuntime();
@@ -79,10 +88,10 @@ export async function foundationRequest<T=any>(url:string,body?:unknown):Promise
       const b=body as any;
       switch(b.action){
         case 'start':return await service.start(b.lessonId,b.id,b.parentId) as T;
-        case 'draft':return await service.draft(b.id,b.answers,b.audio) as T;
+        case 'draft':return await service.draft(b.id,b.answers,b.audio,b.studioPlans) as T;
         case 'play':return await service.play(b.id,b.token) as T;
         case 'check-format':return await service.checkFormat(b.id) as T;
-        case 'submit':return await service.submit(b.id) as T;
+        case 'submit':return await service.submit(b.id,b.linkedListeningAttemptId) as T;
         case 'skip':return await service.skipListening(b.id) as T;
         default:throw new AcademicError('Unknown activity action.');
       }

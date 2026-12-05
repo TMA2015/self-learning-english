@@ -10,5 +10,22 @@ class Store{p=[];a=new Map();e=new Map();states=new Map();async packages(){retur
  const listening=await s.start('LIS-A2-01','test-attempt-listening');await assert.rejects(()=>s.submit(listening.id));await assert.rejects(()=>s.transcript(listening.id));const played=await s.play(listening.id);await assert.rejects(()=>s.play(listening.id,played.token));assert.equal((await s.skipListening(listening.id)).status,'unassessed');assert(!(db.e.get('a')??[]).some(e=>e.skill==='Listening'));
  const writing=await s.start('WRI-A2-01','test-attempt-writing');await s.draft(writing.id,{'WRI-A2-01-Q1':'B','WRI-A2-01-Q2':'B','WRI-A2-01-Q3':'Hello Sam. We can meet on Saturday at ten. Take the bus to the garden. We can water the plants.'});assert.equal((await s.submit(writing.id)).status,'pending_review');assert(!(db.e.get('a')??[]).some(e=>e.skill==='Writing'));const revision=await s.start('WRI-A2-01','test-attempt-revision',writing.id);assert.equal(revision.rootId,writing.id);const rubric=seed.rubrics['RUBRIC-WRITING-A2'];const reviewed=await s.approve(writing.id,'The time and travel details are clear. Add a greeting and check your ending.',Object.fromEntries(rubric.criteria.map(k=>[k,3])),true);assert.equal(reviewed.status,'approved');assert(reviewed.evidence.every(e=>!e.level&&e.mode!=='ai'));
  const speaking=await s.start('SPE-A2-01','test-attempt-speaking');await s.draft(speaking.id,{'SPE-A2-01-Q1':'B','SPE-A2-01-Q2':'I will talk about my school day.'});assert.equal((await s.submit(speaking.id)).status,'pending_review');await assert.rejects(()=>s.approve(speaking.id,'A planning note is not audio.',Object.fromEntries(seed.rubrics['RUBRIC-SPEAKING-A2'].criteria.map(k=>[k,3])),true));assert(!(db.e.get('a')??[]).some(e=>e.skill==='Speaking'));
+ const candidate=require('../content/curriculum-1.34.0-candidate.json'),fresh=new Store(),curr=academicService(fresh,fresh,'owner'),foreign=academicService(fresh,fresh,'other');
+ const check=await curr.preview(candidate);assert.equal(check.errors.length,0);await curr.importPackage(candidate,check.token,true);
+ const listeningLesson=candidate.lessons.find(l=>l.id==='LIS-A2-07'),writingLesson=candidate.lessons.find(l=>l.id==='WRI-A2-07');
+ const la=await curr.start(listeningLesson.id,'test-linked-listening');await curr.draft(la.id,Object.fromEntries(listeningLesson.activities.map(q=>[q.id,q.answer.correct_option_id])));
+ const ticket=await curr.play(la.id);await assert.rejects(()=>curr.play(la.id,ticket.token));
+ // Synthetic clock only for service contract test; actual playback tested in Chromium.
+ const realNow=Date.now;try{Date.now=()=>realNow()+60000;await curr.play(la.id,ticket.token);}finally{Date.now=realNow;}
+ const now=Date.now;let listened;try{Date.now=()=>now()+60000;listened=await curr.submit(la.id);}finally{Date.now=now;}
+ assert.equal(listened.status,'scored');
+ const wa=await curr.start(writingLesson.id,'test-linked-writing');await curr.draft(wa.id,{[writingLesson.activities[0].id]:'Synthetic response.'});
+ await assert.rejects(()=>curr.submit(wa.id,'missing-listening-id'));
+ await assert.rejects(()=>foreign.submit(wa.id,la.id));
+ await assert.rejects(()=>curr.submit(wa.id,la.id)); // Listening submission timestamp is in the future.
+ const clock=Date.now;let ws;try{Date.now=()=>clock()+120000;ws=await curr.submit(wa.id,la.id);}finally{Date.now=clock;}
+ assert.equal(ws.linkedListeningAttemptId,la.id);assert.equal(ws.status,'pending_review');assert.equal(ws.evidence.length,0);
+ assert.deepEqual(await curr.submit(wa.id,'wrong-replacement'),ws);
+ console.log('PASS: linked Writing submission service, owner isolation, invalid/future proof, immutable selection (synthetic clock).');
  console.log(JSON.stringify({lessons:13,domains:7,path:1,secondImport:p.counts,versionConflict:true,updatePreview:true,scoring:true,idempotence:true,retake:true,accountIsolation:true,noPlaybackNoScore:true,transcriptGuard:true,revisionHistory:true,pendingNoWritingSpeakingProficiency:true,liveAI:false}));
 })().catch(e=>{console.error(e);process.exitCode=1});

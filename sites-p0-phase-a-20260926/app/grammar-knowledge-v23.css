@@ -33,7 +33,7 @@
 .sle-grammar-v23 .compact-table tbody tr:last-child td{border-bottom:0}
 .sle-grammar-v23 .review-small{font-size:13px;color:#5f748b}
 .sle-grammar-v23 .grammar-v23-spacer{height:12px}
-.sle-grammar-v23 .place-compact{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(142px,calc((100% - 24px)/4))),1fr));gap:8px}
+.sle-grammar-v23 .place-compact{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.875rem,calc((100% - 24px)/4))),1fr));gap:8px}
 .sle-grammar-v23 .place-compact .module-card{padding:9px 10px;display:flex;flex-direction:column;gap:3px}
 .sle-grammar-v23 .place-compact h4{font-size:14px;line-height:1.35;margin:0;min-height:2.7em}
 .sle-grammar-v23 .place-compact svg{width:100%;height:78px;max-height:78px;margin:0 auto}
@@ -84,3 +84,20 @@
  .sle-grammar-v23 .diagram:not(.pyramid-wrap) svg text{font-size:14px}
  .sle-grammar-v23 .diagram:not(.pyramid-wrap) svg[viewBox^="0 0 520 "] text{font-size:18px}
 }
+
+/* Existing teaching cards already supply a frame; avoid a nested empty frame. */
+.sle-grammar-v23 .module-card .sle-visual:has(.sle-v-timeline){margin:.375rem auto;max-width:360px}
+.sle-grammar-v23 .module-card .sle-visual:has(.sle-v-timeline) .sle-v-surface{padding:0;border:0;background:transparent}
+.sle-grammar-v23 .module-card svg.sle-v-time-graphic{max-height:none;max-width:none}
+
+/* The parent teaching block already has its own frame; keep its density. */
+.sle-grammar-v23 .diagram:has(.sle-v-adaptive){max-width:520px;margin-inline:auto;padding:8px 10px}
+.sle-grammar-v23 .diagram.pyramid-wrap:has(.sle-v-adaptive){max-width:none}
+.sle-grammar-v23 .sle-visual:has(.sle-v-adaptive){margin:.25rem auto;max-width:360px}
+.sle-grammar-v23 .diagram .sle-visual:has(.sle-v-adaptive) .sle-v-surface,.sle-grammar-v23 .module-card .sle-visual:has(.sle-v-adaptive) .sle-v-surface{padding:0;border:0;background:transparent}
+.sle-grammar-v23 .sle-v-adaptive svg.sle-v-diagram-strip{width:100%;height:auto;max-height:none;max-width:none}
+.sle-grammar-v23 .sle-v-adaptive svg.sle-v-spatial-box{max-width:78px;max-height:78px}
+.sle-grammar-v23 .sle-v-adaptive svg.sle-v-spatial-arrow{max-width:20px;max-height:56px}
+.sle-grammar-v23 .sle-v-adaptive svg.sle-v-count-strip{max-width:80px}
+.sle-grammar-v23 .sle-v-adaptive svg.sle-v-you-strip{max-width:28px}
+@container(max-width:12rem){.sle-grammar-v23 .sle-v-adaptive[data-variant="referent"] svg.sle-v-diagram-strip{max-width:180px}}

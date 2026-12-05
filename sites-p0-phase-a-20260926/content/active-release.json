@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.28.1",
-  "sourcePath": "content/curriculum-1.28.1-candidate.json",
-  "reviewedPath": "content/review-packets/curriculum-1.28.1-wording-candidate.json",
-  "reviewReceiptPath": "content/review-packets/SLE_REA_BASELINE_WORDING_PASS_RECEIPT_20261126.md",
-  "reviewReceiptSha256": "52e0840f2a141acc9e1b3953d876cde7f8b8482d523cdf06bf4b4c72a326fbed",
-  "rawSha256": "d95402089159b81af1ef99d5d797f0914fe21a4a498f1ab31053eba0f059e251",
-  "canonicalSha256": "5eaab191b2de845cfac20ac7b3aaaf3a1fde1279fd37813d4f26a407b330ea23",
-  "lessons": 176,
-  "activities": 1224,
-  "bundledAt": "2026-11-26T00:00:00.000Z"
+  "version": "1.34.0",
+  "sourcePath": "content/curriculum-1.34.0-candidate.json",
+  "reviewedPath": "content/review-packets/curriculum-1.34.0-composite-reviewed-source.json",
+  "reviewReceiptPath": "content/review-packets/SLE_CURRICULUM1_COMPOSITE_RECONCILIATION_1.34.0_20261205.md",
+  "reviewReceiptSha256": "967d3d25fbcc8fd7af64d08f08121d653f0e26762fab14b4ce4563adce7f8f09",
+  "rawSha256": "9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725",
+  "canonicalSha256": "090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da",
+  "lessons": 244,
+  "activities": 1542,
+  "bundledAt": "2026-12-05T07:43:49.335Z"
 }

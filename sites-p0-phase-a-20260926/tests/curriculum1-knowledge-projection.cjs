@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,f);
+const {curriculum1Binding,matchesCurriculum1Package,hasCurriculum1Projection,routePlaybackComplete}=require('../domain/curriculum1-knowledge-projection.ts');
+const binding={version:'99.99.99',digest:'a'.repeat(64)},lesson={id:'GRA-A2-01',curriculum1Projection:binding.version};
+assert(!matchesCurriculum1Package(binding.version,binding.digest,null));
+// Verify default binding behavior without requiring a future release to remain dormant.
+assert.equal(matchesCurriculum1Package(binding.version,binding.digest),matchesCurriculum1Package(binding.version,binding.digest,curriculum1Binding));
+assert(matchesCurriculum1Package(binding.version,binding.digest,binding));
+assert(!matchesCurriculum1Package(binding.version,'b'.repeat(64),binding));
+assert(!matchesCurriculum1Package('99.99.98',binding.digest,binding));
+assert(!matchesCurriculum1Package('1.32.0',binding.digest,{...binding,version:'1.32.0'}));
+assert(!matchesCurriculum1Package('1.28.1',binding.digest,{...binding,version:'1.28.1'}));
+assert(!matchesCurriculum1Package('1.25.0',binding.digest,{...binding,version:'1.25.0'}));
+assert(matchesCurriculum1Package('1.32.1',binding.digest,{...binding,version:'1.32.1'}));
+assert(!matchesCurriculum1Package('01.33.0',binding.digest,{...binding,version:'01.33.0'}));
+assert(!matchesCurriculum1Package(binding.version,'short',{...binding,digest:'short'}));
+assert(!hasCurriculum1Projection(lesson,binding.version,null));
+assert.equal(hasCurriculum1Projection(lesson,binding.version),hasCurriculum1Projection(lesson,binding.version,curriculum1Binding));
+assert(hasCurriculum1Projection(lesson,binding.version,binding));
+assert(!hasCurriculum1Projection(lesson,'99.99.98',binding));
+assert(!hasCurriculum1Projection({id:lesson.id},binding.version,binding));
+assert(!hasCurriculum1Projection({...lesson,curriculum1Projection:'1.28.1'},binding.version,binding));
+const ranges=(pairs)=>({length:pairs.length,start:i=>pairs[i][0],end:i=>pairs[i][1]});
+assert(routePlaybackComplete(ranges([[0,6.048]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,6.048]]),6.048,6.048,true));
+assert(!routePlaybackComplete(ranges([[0,2],[3,6.048]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[3,6.048]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,4]]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([]),6.048,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,8]]),8,6.048,false));
+assert(!routePlaybackComplete(ranges([[0,6.048]]),NaN,6.048,false));
+const {focusedGrammarTransfers,focusedB2,focusedB2Task,focusedTransferComplete}=require('../domain/curriculum1-focused-transfer.ts');
+const voc=require('../content/vocabulary-knowledge-v23.json');
+assert.equal(focusedGrammarTransfers.length,2);
+for(const t of [...focusedGrammarTransfers,focusedB2]){
+ assert.equal(t.maxScore,6);assert.equal(t.criteria.length,3);assert.equal(t.proficiencyWeight,0);assert.equal(t.oralProficiencyWeight,0);
+}
+const b2=focusedB2Task(voc.lessons['VOC-B2-01'].transfer);
+assert(b2);assert(b2.prompt.en.startsWith(voc.lessons['VOC-B2-01'].transfer.prompt.en+' '));assert(b2.feedback.startsWith(voc.lessons['VOC-B2-01'].transfer.model.en));assert.equal(b2.fields.length,2);
+assert.equal(focusedB2Task({...voc.lessons['VOC-B2-01'].transfer,criteria:'wrong'}),null);
+assert(focusedTransferComplete(['response'],1));assert(!focusedTransferComplete([' '],1));assert(!focusedTransferComplete(['intro','a','b',''],4));assert(focusedTransferComplete(['intro','a','b','c'],4));assert(!focusedTransferComplete(['a'],4));assert(!focusedTransferComplete([],0));
+console.log('PASS: exact package gate and focused transfer contracts; synthetic cases only. No validated marking/runtime/browser claim.');

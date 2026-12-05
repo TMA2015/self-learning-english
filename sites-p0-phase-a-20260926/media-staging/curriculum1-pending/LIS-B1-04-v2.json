@@ -1,0 +1,132 @@
+{
+  "schema": "g-learning-audio-production-v1",
+  "application_version": "1.3",
+  "lesson_id": "LIS-B1-04",
+  "filename": "LIS-B1-04-v1.mp3",
+  "audio_format": "mp3",
+  "sample_rate": 24000,
+  "duration_seconds": 84.525,
+  "sha256": "5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51",
+  "generator": {
+    "engine": "Kokoro",
+    "package": "0.9.4",
+    "inference": "local",
+    "preset": "Listening B1",
+    "mode": "Dialogue A/B",
+    "voice_a": "bf_emma",
+    "voice_b": "bm_lewis",
+    "voices_by_speaker": {
+      "A": "bf_emma",
+      "B": "bm_lewis"
+    },
+    "speed": 0.95,
+    "pause_seconds": 0.35,
+    "balance_dialogue_loudness": false
+  },
+  "turns": [
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "We need to decide the plan for our next school podcast. I still think we should interview Miz Patel about the community garden. She can explain how students helped design it.",
+      "duration_seconds": 10.5,
+      "applied_gain": 1.0,
+      "start_sample": 0,
+      "end_sample": 252000,
+      "start_seconds": 0.0,
+      "end_seconds": 10.5
+    },
+    {
+      "speaker": "B",
+      "voice": "bm_lewis",
+      "text": "I like the topic, but her first available time is Wednesday after school. She could also meet us briefly on Thursday lunchtime if necessary. Our edited episode is due Friday morning.",
+      "duration_seconds": 13.625,
+      "applied_gain": 1.0,
+      "start_sample": 260400,
+      "end_sample": 587400,
+      "start_seconds": 10.85,
+      "end_seconds": 24.475
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.",
+      "duration_seconds": 5.675,
+      "applied_gain": 1.0,
+      "start_sample": 595800,
+      "end_sample": 732000,
+      "start_seconds": 24.825,
+      "end_seconds": 30.5
+    },
+    {
+      "speaker": "B",
+      "voice": "bm_lewis",
+      "text": "My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.",
+      "duration_seconds": 10.25,
+      "applied_gain": 1.0,
+      "start_sample": 740400,
+      "end_sample": 986400,
+      "start_seconds": 30.85,
+      "end_seconds": 41.1
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.",
+      "duration_seconds": 8.525,
+      "applied_gain": 1.0,
+      "start_sample": 994800,
+      "end_sample": 1199400,
+      "start_seconds": 41.45,
+      "end_seconds": 49.975
+    },
+    {
+      "speaker": "B",
+      "voice": "bm_lewis",
+      "text": "That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.",
+      "duration_seconds": 8.675,
+      "applied_gain": 1.0,
+      "start_sample": 1207800,
+      "end_sample": 1416000,
+      "start_seconds": 50.325,
+      "end_seconds": 59.0
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.",
+      "duration_seconds": 8.15,
+      "applied_gain": 1.0,
+      "start_sample": 1424400,
+      "end_sample": 1620000,
+      "start_seconds": 59.35,
+      "end_seconds": 67.5
+    },
+    {
+      "speaker": "B",
+      "voice": "bm_lewis",
+      "text": "Okay. So we keep Miz Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.",
+      "duration_seconds": 12.55,
+      "applied_gain": 1.0,
+      "start_sample": 1628400,
+      "end_sample": 1929600,
+      "start_seconds": 67.85,
+      "end_seconds": 80.4
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "Good. It’s not our perfect plan, but it gives us a backup.",
+      "duration_seconds": 3.775,
+      "applied_gain": 1.0,
+      "start_sample": 1938000,
+      "end_sample": 2028600,
+      "start_seconds": 80.75,
+      "end_seconds": 84.525
+    }
+  ],
+  "source_text": "A: We need to decide the plan for our next school podcast. I still think we should interview Miz Patel about the community garden. She can explain how students helped design it.\nB: I like the topic, but her first available time is Wednesday after school. She could also meet us briefly on Thursday lunchtime if necessary. Our edited episode is due Friday morning.\nA: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\nB: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\nA: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\nB: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\nA: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\nB: Okay. So we keep Miz Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\nA: Good. It’s not our perfect plan, but it gives us a backup.",
+  "source_text_sha256": "4fced3b98823aff2a9cecea2ca6df78d9ea1b0580747e1e6be18aae16e0f8e37",
+  "turn_timing_basis": "PCM before encoding; verify encoded playback alignment",
+  "created_local": "2026-12-04T16:40:45",
+  "owner_audio_qa": "PENDING"
+}

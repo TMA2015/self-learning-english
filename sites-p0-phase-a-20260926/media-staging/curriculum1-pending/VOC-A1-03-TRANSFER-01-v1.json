@@ -1,0 +1,43 @@
+{
+  "schema": "g-learning-audio-production-v1",
+  "application_version": "1.3",
+  "lesson_id": "VOC-A1-03-TRANSFER-01",
+  "filename": "VOC-A1-03-TRANSFER-01-v1.mp3",
+  "audio_format": "mp3",
+  "sample_rate": 24000,
+  "duration_seconds": 6.0,
+  "sha256": "d2b0559afc5d279bc7cf16f63ad0680de2a3dae4dbe161d83474c24b960b127c",
+  "generator": {
+    "engine": "Kokoro",
+    "package": "0.9.4",
+    "inference": "local",
+    "preset": "Custom",
+    "mode": "Single voice",
+    "voice_a": "bf_emma",
+    "voice_b": "bm_lewis",
+    "voices_by_speaker": {
+      "A": "bf_emma"
+    },
+    "speed": 0.9,
+    "pause_seconds": 0.35,
+    "balance_dialogue_loudness": false
+  },
+  "turns": [
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "Start at the school. Go straight to the shop. Turn left at the shop. The place is on your left.",
+      "duration_seconds": 6.0,
+      "applied_gain": 1.0,
+      "start_sample": 0,
+      "end_sample": 144000,
+      "start_seconds": 0.0,
+      "end_seconds": 6.0
+    }
+  ],
+  "source_text": "Start at the school. Go straight to the shop. Turn left at the shop. The place is on your left.",
+  "source_text_sha256": "60bfd6f7a958352eb0644b746c7c296132c039f66409f838eacd7f2821937058",
+  "turn_timing_basis": "PCM before encoding; verify encoded playback alignment",
+  "created_local": "2026-12-04T16:42:11",
+  "owner_audio_qa": "PENDING"
+}

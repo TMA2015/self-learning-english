@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import {LearningVisual} from './learning-visual';
 import type {SeedLesson} from '../domain/academic';
 import raw from '../content/reading-knowledge-v23.json';
 import './reading-knowledge-v23.css';
@@ -35,12 +36,12 @@ function ModelExtras({lines,showVi}:{lines:string[];showVi:boolean}){
  const cells=(l:string)=>l.split('|').slice(1,-1).map(s=>s.trim());
  const first=lines[0];
  if(first.startsWith('Schematic (not to scale')){
-  return <figure className="sle-rea-card"><figcaption>Schematic · not to scale</figcaption><p>N ↑ · E →</p><div className="sle-rea-map" role="img" aria-label="The fountain is north of the post office. From west to east: station, post office, flower shop.">
-  <span className="sle-rea-map-north">Fountain</span><span className="sle-rea-map-link" aria-hidden="true">│</span><span>Station</span><span>Post office</span><span>Flower shop</span></div></figure>;
+  return <LearningVisual kind="map" caption="Schematic · not to scale"><div className="sle-v-label sle-v-map-direction">N ↑ · E →</div><div className="sle-v-schematic-map" role="img" aria-label="The fountain is north of the post office. From west to east: station, post office, flower shop.">
+  <span className="sle-v-node sle-v-label sle-v-map-north">Fountain</span><span className="sle-v-map-link" aria-hidden="true"/><span className="sle-v-node sle-v-label sle-v-map-west">Station</span><span className="sle-v-node sle-v-label sle-v-map-center">Post office</span><span className="sle-v-node sle-v-label sle-v-map-east">Flower shop</span></div></LearningVisual>;
  }
  if(first.startsWith('Schematic timeline')){
   const timeline=first.split(': ')[1].split('. Do not draw')[0].split(' → ');
-  return <figure className="sle-rea-card"><figcaption>Schematic timeline · not to scale</figcaption><ol className="sle-rea-timeline">{timeline.map(t=><li key={t}>{t}</li>)}</ol>{showVi&&<p lang="vi" className="sle-rea-vi">Sơ đồ thứ tự, không theo tỉ lệ.</p>}</figure>;
+  return <LearningVisual kind="knowledge" caption={<>Schematic timeline · not to scale{showVi&&<span lang="vi" className="sle-v-timeline-vi">Sơ đồ thứ tự, không theo tỉ lệ.</span>}</>}><ol className="sle-v-event-list">{timeline.map(t=><li key={t} className="sle-v-label">{t}</li>)}</ol></LearningVisual>;
  }
  if(!tableLines.length&&first.startsWith('Worked ')&&first.includes('|')){
   const body=first.slice(first.indexOf(': ')+2).split('. VI ')[0].replace(/\.$/,'');

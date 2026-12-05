@@ -1,6 +1,7 @@
 'use client';
 import {useMemo} from 'react';
 import type {AcademicAttempt} from '../domain/academic';
+import {UnitTransferPractice} from './curriculum1-unit-transfer';
 import {LessonProgressMark} from './lesson-progress-mark';
 import {a2Unit10TransferSummary} from '../domain/a2-u10-transfer-summary';
 import {
@@ -12,6 +13,7 @@ import {
 
 type Props={
  lessons:UnitCatalogLesson[];
+ projectionVersion?:string;
  attempts:AcademicAttempt[];
  courseOrder:string[];
  level:UnitLevel;
@@ -26,8 +28,8 @@ type Props={
  * Uses the SAME canonical player, attempts, rubrics and audio as Skill Library.
  * The Unit screen never writes a second learner-progress record.
  */
-export function UnitBrowser({lessons,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson}:Props){
- const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder),[lessons,courseOrder]);
+export function UnitBrowser({lessons,projectionVersion,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson}:Props){
+ const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder,projectionVersion),[lessons,courseOrder,projectionVersion]);
  const selected=guide.units.find(u=>u.id===selectedId)??null;
  const levelUnits=guide.units.filter(u=>u.level===level);
  const activeUnits=guide.units.filter(u=>u.available).length;
@@ -105,6 +107,7 @@ export function UnitBrowser({lessons,attempts,courseOrder,level,selectedId,onLev
    <p><strong>Suggested next step:</strong> {transfer.nextAction}</p>
    <small>{transfer.boundary}</small>
   </section>}
+  {selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')?<section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>Open WRI-C2-05 below. It is the same transfer task, with one saved history and no separate Listening score.</p></section>:<UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion}/>}
   <div className="unit-detail-grid">
    <section className="panel unit-lesson-list" aria-label={'Lessons in '+selected.id}>
     <h3>Study in a suggested order</h3>
