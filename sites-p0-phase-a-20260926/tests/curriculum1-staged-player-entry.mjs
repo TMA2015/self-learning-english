@@ -9,6 +9,10 @@ import receipt from '../content/curriculum-working-media-integrated.json';
 import working from '../content/curriculum-working-1.0.json';
 import seed from '../content/academic-seed-v1.json';
 import candidate from '../content/curriculum-1.33.0-candidate.json';
+import c2Candidate from '../content/curriculum-1.34.0-candidate.json';
+import c2Media from '../content/c2-writing-media.json';
+import {c2WritingSourceContract,c2WritingContractIds} from '../ai/writing-formative-c2-sources.mjs';
+import {resolveC2LinkedWriting} from '../ai/writing-formative-c2-saved.mjs';
 import {curriculum1Binding} from '../domain/curriculum1-knowledge-projection';
 import {unitGuideForCatalog} from '../domain/unit-guide-60';
 async function boot(){
@@ -20,6 +24,40 @@ async function boot(){
  const held=source.lessons.flatMap(l=>l.activities.filter(q=>q.type!=='extended_response'&&q.evidence_weight!==1).map(q=>q.id));
  const full=await service.preview(source);
  if(full.token||JSON.stringify(full.errors.sort())!==JSON.stringify(held.map(id=>id+': objective explanation/weight required.').sort())||held.length!==66)throw Error('Unexpected full importer result');
+ const c2Mode=new URLSearchParams(location.search).get('writing-c2');
+ if(c2Mode!==null){
+  const preview=await service.preview(c2Candidate);
+  if(preview.errors.length||!preview.token)throw Error('C2 full candidate preview: '+preview.errors.join(';'));
+  if((await service.catalog()).version!==c2Candidate.schema_version)await service.importPackage(c2Candidate,preview.token,true);
+  const catalog=await service.catalog(),binding={version:preview.version,digest:preview.digest};
+  if(catalog.version!==c2Candidate.schema_version||catalog.lessons.length!==244||c2Candidate.lessons.reduce((n,l)=>n+l.activities.length,0)!==1542||catalog.curriculum1Projection)throw Error('C2 isolated package identity/count');
+  const guide=unitGuideForCatalog(catalog.lessons,catalog.course.sequence,binding.version,binding);
+  if(guide.mappedLessonCount!==244||guide.unmappedLessons.length||guide.units.filter(u=>u.lessons.length).length!==60)throw Error('C2 mapping');
+  const pkg={id:c2Candidate.package_id,version:binding.version,digest:binding.digest,source:c2Candidate};
+  for(const activityId of c2WritingContractIds()){
+   const task=c2WritingSourceContract(activityId),lesson=c2Candidate.lessons.find(l=>l.id===task.lessonId);
+   const view=await service.lesson(task.lessonId,binding.version);
+   if(!lesson||view.lesson.activities[0].prompt!==task.prompt||'audio_asset' in view.lesson||view.lesson.activities.some(q=>'answer' in q||'feedback' in q))throw Error('C2 delivery '+activityId);
+   const id='synthetic-source-'+activityId;
+   const a={id,rootId:id,lessonId:task.lessonId,packageId:pkg.id,version:pkg.version,status:'pending_review',createdAt:1,submittedAt:2,answers:{[activityId]:'Synthetic projection check.'},...(task.media?{playbackCompleted:true}:{})};
+   const resolved=resolveC2LinkedWriting([a],[pkg],{activityId,attemptId:id,consent:true},{providerEligible:true,packageVersion:pkg.version,packageDigest:pkg.digest});
+   if(resolved.status!=='resolved'||resolved.snapshot.sources[0]!==task.sourceText)throw Error('C2 exact source '+activityId);
+   if(task.media&&(view.audio?.url!==c2Media.url||view.audio.duration!==c2Media.duration||JSON.stringify(view.lesson).includes(c2Media.source.slice(0,80))))throw Error('C2 media or disclosure mismatch');
+  }
+  window.readSyntheticAttempts=async()=>(await service.catalog()).attempts;
+  window.probeC2Guards=async attemptId=>{
+   const reject=async fn=>{try{await fn();return false}catch{return true}};
+   return {submit:await reject(()=>service.submit(attemptId)),transcript:await reject(()=>service.transcript(attemptId))};
+  };
+  window.c2CandidateDigest=preview.digest;
+  document.querySelector('#status').textContent='C2 candidate 244 lessons / 1542 activities; five source bindings and all 60 Units verified; no active projection';
+  function WritingPilot(){
+   const [requested,setRequested]=React.useState('WRI-C2-05');
+   return React.createElement(FoundationDemo,{skill:'writing',requestedLessonId:requested,onRequestedLessonHandled:()=>setRequested(null)});
+  }
+  createRoot(document.querySelector('#app')).render(React.createElement(WritingPilot));
+  return;
+ }
  const unitId=new URLSearchParams(location.search).get('unit');
  if(unitId!==null){
   const preview=await service.preview(candidate);

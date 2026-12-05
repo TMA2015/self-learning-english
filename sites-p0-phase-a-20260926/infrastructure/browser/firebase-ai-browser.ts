@@ -151,9 +151,10 @@ export async function generateWritingStudioAdaptivePlan(value:unknown):Promise<A
 
 /** Same configured transport and request lifecycle as the existing Writing Studio. */
 export function browserFormativeWritingProvider(){
- const config=readFirebasePublicAIConfig();
- if(!config||typeof window==='undefined')return new FirebaseAILogicProvider({available:false,model:'unconfigured',async generateJSON(){return null}});
- return new FirebaseAILogicProvider(sharedStudioTransport(config),safeDiagnostic);
+ // Configuration alone is not evidence of eligible traffic, privacy or actual
+ // rubric calibration. Keep this new task-bound route closed until the approved
+ // provider policy and real synthetic evaluation are verified.
+ return new FirebaseAILogicProvider({available:false,model:'curriculum-review-pending-provider-validation',async generateJSON(){return null}});
 }
 
 export function browserTutorConfigured(){

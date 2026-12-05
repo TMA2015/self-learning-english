@@ -162,7 +162,55 @@ def run_unit_transfer(pw):
     finally:
         browser.close()
 
+def run_c2_writing(pw):
+    browser = launch_browser(pw)
+    try:
+        page = browser.new_page()
+        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url + '/') else r.abort())
+        page.goto(url+'/?writing-c2=1')
+        page.get_by_text('C2 candidate 244 lessons / 1542 activities',exact=False).wait_for(timeout=120000)
+        print('PASS: actual 244-lesson importer and five exact Writing source bindings; digest '+page.evaluate('window.c2CandidateDigest'),flush=True)
+        assert 'The indexing report sounds like a completion milestone' not in page.locator('body').inner_text()
+        page.get_by_role('button',name='Start practice',exact=True).click()
+        page.wait_for_function("() => document.querySelector('audio')?.readyState >= 1")
+        media=page.locator('audio').evaluate("a => ({duration:a.duration,src:a.getAttribute('src')})")
+        assert abs(media['duration']-79.128)<0.25 and media['src'].endswith('C2-U10-TRANSFER-01-v1.mp3')
+        def rows():
+            return page.evaluate('window.readSyntheticAttempts()')
+        for index,text in enumerate(['Synthetic V1 response and attributed notes.','Synthetic V2 revision and attributed notes.']):
+            page.locator('fieldset:not([disabled]) textarea').fill(text)
+            page.get_by_role('button',name='Save draft',exact=True).click()
+            page.wait_for_function("(text) => window.readSyntheticAttempts().then(rows=>rows.some(a=>Object.values(a.answers).includes(text)))",arg=text)
+            draft=next(a for a in rows() if a['status']=='started')
+            assert not draft.get('playbackCompleted') and not draft['evidence']
+            assert page.evaluate("id => window.probeC2Guards(id)",draft['id'])=={'submit':True,'transcript':True}
+            page.get_by_role('button',name='Submit my work').click()
+            page.get_by_text('Play the full audio for this attempt before submitting.',exact=False).first.wait_for()
+            page.get_by_role('button',name='Play full audio').click()
+            page.get_by_text('Audio completed and verified for this attempt.',exact=False).first.wait_for(timeout=180000)
+            page.get_by_role('button',name='Submit my work').click()
+            page.get_by_text('AI review is not available for this task at present.',exact=False).wait_for(timeout=30000)
+            saved=next(a for a in rows() if a['id']==draft['id'])
+            assert saved['status']=='pending_review' and saved['playbackCompleted'] and not saved['evidence']
+            assert not saved.get('formativeReviews')
+            assert 'The indexing report sounds like a completion milestone' not in page.locator('body').inner_text()
+            assert not page.get_by_role('button',name='Read transcript after submission').count()
+            print('PASS: actual interview V'+str(index+1)+' playback, immutable saved text, no automatic score',flush=True)
+            if index==0:
+                page.get_by_role('button',name='Start a revision').first.click()
+        saved=rows()
+        assert len(saved)==2 and saved[1]['parentId']==saved[0]['id']
+        page.reload()
+        page.get_by_role('button',name='View saved result').wait_for(timeout=30000)
+        assert rows()==saved
+        print('PASS: linked V1/V2 reload; provider deliberately unavailable; no learner evidence',flush=True)
+    finally:
+        browser.close()
+
 with sync_playwright() as pw:
+    if '--writing-c2' in sys.argv[2:]:
+        run_c2_writing(pw)
+        sys.exit(0)
     if '--unit-transfer' in sys.argv[2:]:
         run_unit_transfer(pw)
         sys.exit(0)
