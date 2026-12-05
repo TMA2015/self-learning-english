@@ -163,7 +163,8 @@ export function buildCurriculumStudioDocument(){
  const lock=()=>{settingsCard.hidden=true;$('reviewActions').hidden=true;};
  const originalReview=renderReview;
  renderReview=function(){originalReview();lock();$('reviewInfo').textContent='Check your draft, then return to the lesson to submit.';$('submit').disabled=false;$('submit').textContent='Return draft to lesson';};
- $('submit').onclick=()=>{finishInline(true,false);persist();window.sleCurriculumReturn?.();};
+ window.sleCurriculumFlush=()=>{try{finishInline(true,false);window.sleCurriculumChange(JSON.stringify(state));return true;}catch(e){say(String(e.message||e),'savedState');return false;}};
+ $('submit').onclick=()=>{if(window.sleCurriculumFlush())window.sleCurriculumReturn?.();};
  window.sleCurriculumInit=function(binding,raw){
   try{
    const t=templates.find(t=>t.id===binding.level.toLowerCase()+'-free');

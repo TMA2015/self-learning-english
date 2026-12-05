@@ -5,7 +5,7 @@ export type CurriculumStudioPlans=Record<string,string>;
 export function curriculumStudioTask(id:string,prompt:string,level:string){
  const task=curriculumWritingContract(id)??c2WritingSourceContract(id);
  if(!task||task.prompt!==prompt||(task.level??'C2')!==level)return null;
- return {task:prompt,level,requirements:task.requirements.flatMap((x:string)=>x.match(/.{1,480}(?:\s|$)|.{1,480}/gs)?.map(y=>y.trim()).filter(Boolean)??[]).slice(0,40)};
+ return {task:prompt,level,requirements:task.requirements.flatMap((x:string)=>x.match(/[\s\S]{1,480}(?:\s|$)|[\s\S]{1,480}/g)?.map(y=>y.trim()).filter(Boolean)??[]).slice(0,40)};
 }
 export function validateCurriculumStudioPlan(value:unknown,lesson:{module:string;cefr_target:string;activities:{id:string;type:string;prompt:string}[]}):CurriculumStudioPlan|null{
  if(!value||typeof value!=='object'||Array.isArray(value)||lesson.module!=='writing')return null;

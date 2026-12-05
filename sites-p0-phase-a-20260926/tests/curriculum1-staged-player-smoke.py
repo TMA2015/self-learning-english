@@ -344,6 +344,46 @@ def run_curriculum_studio(pw):
         assert page.evaluate('window.qaRecovery()')==1
         assert page.evaluate('window.readSyntheticAttempts()')==saved
         print('PASS: actual Curriculum Studio plan/draft, locked task, one saved attempt, reload, R1 review, no notes in payload, Recovery V2',flush=True)
+        # Actual multi-task lesson: each Studio plan stays tied to its activity.
+        lesson=next(l for l in candidate['lessons'] if l['id']=='WRI-A2-01')
+        extended=[q for q in lesson['activities'] if q['type']=='extended_response']
+        assert len(extended)==2
+        page.goto(url+'/?linked-writing='+lesson['id'])
+        page.get_by_text('Linked Writing QA '+lesson['id'],exact=True).wait_for(timeout=120000)
+        page.get_by_role('button',name='Start practice',exact=True).click()
+        for i,q2 in enumerate(extended):
+            page.get_by_role('button',name='Open Curriculum Writing Studio').nth(i).click()
+            frame=page.frame_locator('iframe[title="Curriculum Writing Studio"]')
+            frame.locator('#activeTask').wait_for()
+            assert frame.locator('#activeTask').inner_text()==q2['prompt']
+            frame.locator('#answer').fill('PLAN '+str(i))
+            frame.locator('[data-tab="write"]').click()
+            frame.locator('#draft').fill('Synthetic response '+str(i))
+            # Oversized text cannot silently leave the Studio through its review action.
+            if i==0:
+                frame.locator('#draft').fill('x'*12001)
+                frame.locator('[data-tab="review"]').click()
+                frame.locator('#submit').click()
+                assert page.locator('iframe[title="Curriculum Writing Studio"]').count()==1
+                page.get_by_text('Draft exceeds 12,000 characters',exact=False).wait_for()
+                frame.locator('[data-tab="write"]').click()
+                frame.locator('#draft').fill('Synthetic response '+str(i))
+            page.get_by_role('button',name='Return to lesson draft').click()
+        page.get_by_role('button',name='Save draft',exact=True).click()
+        page.wait_for_function("ids=>window.readSyntheticAttempts().then(rows=>rows.some(a=>a.lessonId==='WRI-A2-01'&&ids.every(id=>a.studioPlans?.[id])))",arg=[q2['id'] for q2 in extended])
+        multi=next(a for a in page.evaluate('window.readSyntheticAttempts()') if a['lessonId']=='WRI-A2-01')
+        for i,q2 in enumerate(extended):
+            assert multi['answers'][q2['id']]=='Synthetic response '+str(i)
+            assert 'PLAN '+str(i) in multi['studioPlans'][q2['id']]
+        page.reload()
+        page.get_by_role('button',name='Continue saved draft').click()
+        for i,q2 in enumerate(extended):
+            page.get_by_role('button',name='Open Curriculum Writing Studio').nth(i).click()
+            frame=page.frame_locator('iframe[title="Curriculum Writing Studio"]')
+            frame.locator('[data-tab="plan"]').click()
+            assert frame.locator('#answer').input_value()=='PLAN '+str(i)
+            page.get_by_role('button',name='Return to lesson draft').click()
+        print('PASS: actual multi-task plan isolation, oversize guard and draft reload',flush=True)
     finally:
         browser.close()
 
