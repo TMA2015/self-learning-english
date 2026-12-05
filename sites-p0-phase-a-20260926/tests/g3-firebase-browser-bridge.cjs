@@ -25,7 +25,7 @@ assert(bridge.includes("from 'firebase/ai'"));
 assert(bridge.includes('new ReCaptchaEnterpriseProvider(config.appCheckSiteKey)'));
 assert(bridge.includes('new GoogleAIBackend()'));
 assert(bridge.includes('responseMimeType:input.responseMimeType'));
-assert(!/generationConfig:\s*\{[^}]*temperature\s*:/s.test(bridge));
+assert(bridge.includes('...(input.writingFormative?{temperature:input.temperature}:{})'),'Only the dedicated formative request sets a temperature; legacy modes retain the SDK default');
 assert(!bridge.includes('generativelanguage.googleapis.com'));
 assert(!bridge.includes('GEMINI_API_KEY'));
 assert(provider.includes('MAX_INPUT_CHARS'));

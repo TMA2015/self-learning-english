@@ -18,8 +18,14 @@ const root=path.resolve(__dirname,'..');
     resolveId(source,importer){
       if(source==='./writing-ai-review'&&importer?.endsWith('/app/any-topic-writing-review.tsx'))
         return '\0sle-qa-any-topic-ai';
+      if(source==='./writing-studio-workspace'&&importer?.endsWith('/app/any-topic-writing-review.tsx'))
+        return '\0sle-qa-guided-workspace';
     },
     load(id){
+      // The new Guided workspace has its own native React/Chromium regression.
+      // This legacy direct-writing test must not bundle its Firebase dependency.
+      if(id==='\0sle-qa-guided-workspace')
+        return `export function WritingStudioWorkspace(){throw Error('Guided workspace is outside the direct-writing QA scope');}`;
       if(id==='\0sle-qa-any-topic-ai')
         return `import {jsx} from 'react/jsx-runtime';
           export function WritingAIReview({enabled}){

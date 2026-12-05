@@ -6,6 +6,7 @@ import {SafeProviderError,type ProviderDiagnostic} from '../../ai/provider-diagn
 import {getToken,initializeAppCheck,ReCaptchaEnterpriseProvider} from 'firebase/app-check';
 import {getAI,getGenerativeModel,GoogleAIBackend,Schema} from 'firebase/ai';
 import {createTutorService} from '../../ai/service';
+import {normalizeAdaptivePlanInput,buildAdaptivePlanPrompt,serializeAdaptivePlanResponse,type AdaptivePlanResult} from '../../domain/writing-studio-adaptive';
 import {CEFR_WRITING_CRITERIA} from '../../domain/writing-studio-reference';
 import {reviewWeek2SavedPlan,type Week2AIAdvice} from '../../application/writing-week2-ai-feedback';
 import type {AITutor} from '../../ai/contracts';
@@ -113,7 +114,8 @@ class FirebaseBrowserAILogicTransport implements FirebaseAILogicTransport{
           responseMimeType:input.responseMimeType,
           // Structured Writing ratings need more than 1,200 tokens when
           // including six rubric criteria and concise correction hints.
-          maxOutputTokens:input.writingStudioStructured?3200:2400,
+          maxOutputTokens:input.writingStudioAdaptive?8192:input.writingFormative?4096:input.writingStudioStructured?3200:2400,
+           ...(input.writingFormative?{temperature:input.temperature}:{}),
           ...(input.writingStudioStructured?{responseSchema:writingStudioOutputSchema()}:{}) ,
         },
       });
@@ -121,6 +123,37 @@ class FirebaseBrowserAILogicTransport implements FirebaseAILogicTransport{
       try{return JSON.parse(generated.response.text())}catch{throw new SafeProviderError('invalid-response')}
     });
   }
+}
+
+// Adaptive planning and the existing writing tutor share one transport lock.
+let studioTransport:FirebaseBrowserAILogicTransport|null=null;
+function sharedStudioTransport(config:FirebasePublicAIConfig){
+ return studioTransport??=new FirebaseBrowserAILogicTransport(config);
+}
+
+/** Called only on an explicit Studio planning request. No saved notes or drafts. */
+export async function generateWritingStudioAdaptivePlan(value:unknown):Promise<AdaptivePlanResult>{
+ const input=normalizeAdaptivePlanInput(value);
+ if(!input)return {status:'unavailable',reason:'Check the writing task and settings. Direct AI planning supports tasks up to 8,000 characters.'};
+ const config=readFirebasePublicAIConfig();
+ if(!config||typeof window==='undefined')return {status:'unavailable',reason:'Gemini is not configured for this browser.'};
+ const systemInstruction=buildAdaptivePlanPrompt(input);
+ if(systemInstruction.length>16000)return {status:'unavailable',reason:'The task is too long for direct planning. Use a standard or custom plan.'};
+ try{
+  const output=await sharedStudioTransport(config).generateJSON({systemInstruction,userPayload:{schema:'SLE_ADAPTIVE_PLAN_1'},temperature:0.2,responseMimeType:'application/json',writingStudioAdaptive:true});
+  const raw=serializeAdaptivePlanResponse(output,input);
+  return raw?{status:'received',raw}:{status:'unavailable',reason:'Gemini returned an incomplete or mismatched plan. Your project is unchanged.'};
+ }catch(error){
+  const kind=error instanceof SafeProviderError?error.classification:'unavailable';
+  return {status:'unavailable',reason:kind==='request-pending'||kind==='cooldown'?'Another AI request is still pending or has just finished. Try again later.':kind==='client-timeout'?'Gemini did not respond within 90 seconds. The request may still be finishing.':kind==='app-check-permission'?'Firebase App Check could not authorize this AI request.':'Gemini did not return a usable plan. Your project is unchanged.'};
+ }
+}
+
+/** Same configured transport and request lifecycle as the existing Writing Studio. */
+export function browserFormativeWritingProvider(){
+ const config=readFirebasePublicAIConfig();
+ if(!config||typeof window==='undefined')return new FirebaseAILogicProvider({available:false,model:'unconfigured',async generateJSON(){return null}});
+ return new FirebaseAILogicProvider(sharedStudioTransport(config),safeDiagnostic);
 }
 
 export function browserTutorConfigured(){
@@ -139,7 +172,7 @@ export function browserTutorService():AITutor{
     return cachedTutor;
   }
   cachedTutor=createTutorService(
-    new FirebaseAILogicProvider(new FirebaseBrowserAILogicTransport(config),safeDiagnostic),
+    new FirebaseAILogicProvider(sharedStudioTransport(config),safeDiagnostic),
   );
   return cachedTutor;
 }
