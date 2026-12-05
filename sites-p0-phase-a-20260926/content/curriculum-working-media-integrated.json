@@ -42,10 +42,17 @@
       "duration": 58.566531
     },
     "LIS-B1-04": {
-      "source": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but her first available time is Wednesday after school. She could also meet us briefly on Thursday lunchtime if necessary. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
-      "url": "/foundation-audio/LIS-B1-04-v2.mp3",
-      "duration": 84.576,
-      "sha256": "5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51"
+      "source": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but she can only meet us on Wednesday after school. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
+      "url": "/foundation-audio/LIS-B1-04-v1.mp3",
+      "duration": 80.457143,
+      "revisions": [
+        {
+          "source": "Nina: We need to decide the plan for our next school podcast. I still think we should interview Ms Patel about the community garden. She can explain how students helped design it.\n\nOmar: I like the topic, but her first available time is Wednesday after school. She could also meet us briefly on Thursday lunchtime if necessary. Our edited episode is due Friday morning.\n\nNina: That gives us Thursday to edit. It’s tight, but possible if we keep the interview short.\n\nOmar: My bigger worry is the recording room. The drama club has booked it on Wednesday. We could record in the library, but there may be people walking past.\n\nNina: What if we use the small study room at the back? It isn’t completely silent, but we can put a sign on the door and sit close to the microphone.\n\nOmar: That could work. I was going to suggest changing the topic, but I’d rather keep the garden interview if the sound is clear enough.\n\nNina: Let’s prepare five questions instead of eight. Then the interview should take about ten minutes, and we can start editing the same evening.\n\nOmar: Okay. So we keep Ms Patel, use the study room, and make a shorter interview. If the room is too noisy when we arrive, we’ll record her answers on Thursday lunchtime instead.\n\nNina: Good. It’s not our perfect plan, but it gives us a backup.",
+          "url": "/foundation-audio/LIS-B1-04-v2.mp3",
+          "duration": 84.576,
+          "sha256": "5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51"
+        }
+      ]
     },
     "LIS-A1-02": {
       "source": "Teacher: Hello, class. Here is a quick change for Thursday's English club. We usually meet in Room 7, but another class needs that room this week. Please go to Room 14 instead. The club still starts at four o'clock and finishes at five. Bring your English notebook and a pencil. You do not need your course book because I will give you a short reading sheet. Please arrive five minutes early so we can begin on time.",
@@ -249,6 +256,15 @@
       "sha256": "df3513ef0ef64cbc0022c6083bf6625ea5d26816cb2bbf7f2abca08548df44c7",
       "evidence_weight": 0,
       "delivery_status": "HOLD_WRITING_VALIDATION_AND_MEDIA"
+    },
+    "VOC-A1-03-TRANSFER-01": {
+      "lesson_id": "VOC-A1-03",
+      "source": "Start at the school. Go straight to the shop. Turn left at the shop. The place is on your left.",
+      "url": "/foundation-audio/VOC-A1-03-TRANSFER-01-v1.mp3",
+      "duration": 6.048,
+      "sha256": "d2b0559afc5d279bc7cf16f63ad0680de2a3dae4dbe161d83474c24b960b127c",
+      "evidence_weight": 0,
+      "delivery_status": "HOLD_PLAYER_PACKAGE"
     }
   },
   "staged_assets": [
@@ -836,7 +852,7 @@
   "release_authorized": false,
   "import_authorized": false,
   "media01": "NOT_TESTED",
-  "notes": "33 complete lesson mappings, 5 distinct transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 original scoped owner rights attestations plus 2 exact-SHA website-use approvals in pending_assets (pending delivery, not pending owner permission), historical LIS-B2-01 exact voice IDs unknown. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import.",
+  "notes": "33 version-aware lesson mappings (34 recordings including historical LIS-B1-04-v1), 6 distinct held transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 original scoped owner rights attestations plus 2 exact-SHA website-use approvals in pending_assets (pending delivery, not pending owner permission), historical LIS-B2-01 exact voice IDs unknown. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import.",
   "pending_assets": [
     {
       "id": "LIS-B1-04",

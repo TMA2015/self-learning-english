@@ -22,7 +22,12 @@ if(process.argv[2]==='--curriculum1-staging'){
   const working=JSON.parse(workingBytes).curriculum,lessons=working.lessons.filter(l=>l.module==='listening');
   assert.equal(lessons.length,Object.keys(input.lesson_manifest).length);
   for(const l of lessons){
-    assert.equal(l.audio_asset.source_text,input.lesson_manifest[l.id]?.source,l.id+' exact script');
+    const entry=input.lesson_manifest[l.id];
+    assert(entry,l.id+' missing candidate manifest');
+    const recordings=[entry,...(entry.revisions??[])];
+    assert.equal(new Set(recordings.map(row=>row.source)).size,recordings.length,l.id+' duplicate script');
+    assert.equal(new Set(recordings.map(row=>row.url)).size,recordings.length,l.id+' duplicate recording URL');
+    assert.equal(recordings.filter(row=>row.source===l.audio_asset.source_text).length,1,l.id+' exact script');
     assert.equal(l.audio_asset.requires_real_playback,true);assert.equal(l.audio_asset.transcript_reveal,'after_submission');
   }
   const verifyBytes=fs.readFileSync(path.join(root,'media-staging/curriculum1/VERIFICATION.json'));
@@ -97,7 +102,10 @@ if(process.argv[2]==='--curriculum1-staging'){
     assert.equal(digest('sha256',Buffer.from(side.source_text,'utf8')),a.source_text_sha256);
     assert.equal(side.owner_audio_qa,'PENDING','producer receipt must remain original');
     if(isRevision){
-      const old=oldManifest[a.id],row=input.lesson_manifest[a.id];
+      const old=oldManifest[a.id],entry=input.lesson_manifest[a.id];
+      assert.equal(entry.revisions?.length,1);
+      const {revisions,...historical}=entry,row=revisions[0];
+      assert.deepEqual(historical,old,'historical recording must remain byte-equivalent as metadata');
       assert(old&&row);assert.equal(old.url,a.historical_url);
       assert.equal(old.url,'/foundation-audio/LIS-B1-04-v1.mp3');
       assert.notEqual(old.source,a.source);assert.notEqual(old.url,row.url);
@@ -108,13 +116,26 @@ if(process.argv[2]==='--curriculum1-staging'){
       lessonsStaged++;
     }else{
       assert.equal(a.evidence_weight,0);assert.equal(a.source,side.source_text);
-      assert(!input.lesson_manifest[a.id]&&!input.transfer_manifest[a.id],'optional route is not an active manifest row');
+      assert(!input.lesson_manifest[a.id],'optional route is not a Listening lesson');
+      const route=input.transfer_manifest[a.id];
+      assert(route);assert.equal(route.lesson_id,'VOC-A1-03');assert.equal(route.evidence_weight,0);
+      assert.equal(route.delivery_status,'HOLD_PLAYER_PACKAGE');assert.equal(route.source,a.source);
+      assert.equal(route.sha256,a.sha256);assert.equal(route.duration,a.container_seconds);assert.equal(route.url,'/'+a.target_path.slice('public/'.length));
       transfersStaged++;
     }
     bytesTotal+=bytes.length;sidecars++;
   }
   assert.equal(lessonsStaged+transfersStaged,19);
   assert.equal(sidecars,18);
+  assert.equal(Object.keys(input.transfer_manifest).length,6);
+  const lessonRecordings=Object.values(input.lesson_manifest).flatMap(row=>[row,...(row.revisions??[])]);
+  assert.equal(lessonRecordings.length,lessons.length+1,'retain only the approved extra historical revision');
+  assert.equal(new Set([...lessonRecordings,...Object.values(input.transfer_manifest)].map(row=>row.url)).size,lessonRecordings.length+6,'manifest URLs must not collide');
+  for(const [id,old] of Object.entries(oldManifest)){
+    const {revisions,...historical}=input.lesson_manifest[id];
+    assert.deepEqual(historical,old,id+' historical manifest changed');
+    if(id!=='LIS-B1-04')assert.equal(revisions,undefined,id+' unexpected revision');
+  }
   console.log(JSON.stringify({result:'STAGING_BYTE_PARITY_PASS_NOT_RELEASE',lessons:lessons.length,lessonsStaged,transfersStaged,sidecars,bytesTotal,decode:'prior receipt only',player:'NOT_TESTED',release:false}));
   process.exit(0);
 }
