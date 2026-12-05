@@ -361,6 +361,232 @@ const contracts = {
       "includeStart": false
     },
     "revisionMode": "pair"
+  },
+  "WRI-B2-01-Q1": {
+    "lessonId": "WRI-B2-01",
+    "level": "B2",
+    "prompt": "Write a 170–220 word formal email to the fictional Brookfield Youth Library committee. Using Sources A and B below, recommend whether it should test later Thursday opening. Include at least two precise facts, one evidence limitation, one conditional/appropriately qualified statement, and two measurable safeguards for a short trial. You may support or oppose a trial if your reasoning matches the texts. Do not claim guaranteed academic outcomes. Write your own email; no model answer is provided.",
+    "requirements": [
+      "Include at least two precise facts, one evidence limitation, one conditional/appropriately qualified statement, and two measurable safeguards for a short trial.",
+      "Do not claim guaranteed academic outcomes."
+    ],
+    "sources": [
+      "SOURCE A\nThe Brookfield Youth Library is considering a six-week trial of later opening on Thursdays. Its planning team currently knows that 46 of 72 respondents to a voluntary online poll preferred later hours. However, only families already signed up for library news received the link; the team has not measured preferences among students who rarely visit. Two volunteers are available on Thursday evenings, but the library has not tested whether the later shift would affect weekend staffing. A librarian argues that a limited pilot could reveal actual attendance patterns without requiring a permanent decision. The proposal says the library **might** extend Thursday hours if volunteers and safety arrangements are confirmed. It does not promise that the trial will begin next month.\n\nSOURCE B\nIn a separate note, the student advisory group supports testing later Thursday opening but raises a qualification: “A timetable that helps current visitors may still overlook students with long journeys home.” The group recommends recording the number of visitors by time band, collecting anonymous travel-time categories only when people choose to share them, and comparing staffing costs with the same period last term. Its note adds that a trial should keep one afternoon study room available, rather than making every service dependent on late opening. Some members believe later access would help examination preparation; others warn that exam results would not by themselves establish that opening hours caused any improvement. The group asks for a review meeting before any long-term commitment."
+    ],
+    "sourceBoundary": {
+      "start": "CORE-3 — Read the exact paired Source texts before writing:",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-02-Q1": {
+    "lessonId": "WRI-B2-02",
+    "level": "B2",
+    "prompt": "Write a 170–220 word notice for Riverton School’s family newsletter, using both source passages below. Clearly explain the status of the digital timetable project, give two findings from the short trial with correct numbers, identify one access concern, state what the school plans next and explain at least one non-digital feedback option. Use appropriate neutral register and do not invent a rollout date or outcome. Finish with a concise invitation to respond.",
+    "requirements": [
+      "Clearly explain the status of the digital timetable project, give two findings from the short trial with correct numbers, identify one access concern, state what the school plans next and explain at least one non-digital feedback option.",
+      "Use appropriate neutral register and do not invent a rollout date or outcome.",
+      "Finish with a concise invitation to respond."
+    ],
+    "sources": [
+      "SOURCE A\nRiverton School is preparing a message about a proposed digital timetable. The draft for students reads: “Hey everyone! The new timetable app is super cool and will totally fix timetable confusion. Download it immediately!” Yet the committee has only completed a four-day voluntary trial with 24 students. Six students reported that the app was difficult to use on older phones, and three preferred a printed weekly schedule. The committee has not decided whether the app will become the primary timetable service. Its actual recommendation is to extend the trial, keep a printed alternative and gather feedback from students who did not volunteer for the first test. A communications teacher warns that the draft describes possible advantages as guaranteed results.\n\nSOURCE B\nA second draft is addressed to parents and carers: “The school is evaluating an optional digital timetable tool. In a four-day trial, 18 of 24 participating students found it helpful, while some reported access difficulties. No permanent change has been approved. The school will review compatibility with older devices and retain printed schedules during a longer trial. Families may provide feedback using the paper form available in the office, or through a voluntary online survey.” A teacher notes that this version is more suitable for external communication because it separates a limited result from future action, provides an alternative access route and avoids blaming students for not using the app. The note does not claim the online survey will represent every family."
+    ],
+    "sourceBoundary": {
+      "start": "CORE-3 — Read the exact paired Source texts before writing:",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-03-Q1": {
+    "lessonId": "WRI-B2-03",
+    "level": "B2",
+    "prompt": "Write a 180–230 word recommendation memo to the fictional Brookgate local council. Using the two reports below, explain the recorded crossing result and the shop feedback with their correct sample limits. Offer one fair counterargument and a specific plan for an extended pilot that tests both pedestrian safety and business access. You may recommend continuing, modifying or pausing the trial if your reasoning is consistent with the sources. Do not invent accident counts, proof of causation or the views of non-respondents.",
+    "requirements": [
+      "Using the two reports below, explain the recorded crossing result and the shop feedback with their correct sample limits.",
+      "Offer one fair counterargument and a specific plan for an extended pilot that tests both pedestrian safety and business access.",
+      "Do not invent accident counts, proof of causation or the views of non-respondents."
+    ],
+    "sources": [
+      "SOURCE C\nThe Brookgate Safe Routes group trialled a traffic-free lane outside one primary school on four Friday mornings. Volunteers recorded 11 vehicle conflicts at the crossing over four comparison Fridays before the trial and six over four Fridays during the trial. The group describes a conflict as a moment when a volunteer saw a vehicle and pedestrian approach the same crossing space and one changed course abruptly. It argues that the reduction is encouraging, but it has not measured total pedestrian traffic, traffic diversions to nearby roads, or whether the comparison periods had similar weather and school events. It recommends a longer monitored pilot rather than a permanent restriction immediately.\n\nSOURCE D\nA local shop association notes that some deliveries were delayed during the four trial mornings. Its short survey includes replies from nine of the 27 shops contacted; six respondents reported inconvenience, while three noticed no change. The association asks for clearer delivery windows and checks on nearby roads before any extension. It does not claim that the trial increased accidents, and it does not deny that the volunteers recorded fewer conflicts at the crossing. A joint meeting proposes testing fixed delivery slots and collecting both pedestrian counts and vehicle movements on surrounding streets. The two groups disagree about practical priorities but both favour gathering better information before making a permanent decision."
+    ],
+    "sourceBoundary": {
+      "start": "CORE-3 — Read the exact paired Source texts before writing:",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-04-Q1": {
+    "lessonId": "WRI-B2-04",
+    "level": "B2",
+    "prompt": "Write 80–110 words for the student council. Summarise the evidence from both texts, identify one point of difference and state one important thing neither source can prove. Attribute each figure or preference to its source. This task has no exact-match answer, percentage score or automatic B2 judgement.",
+    "requirements": [
+      "Summarise the evidence from both texts, identify one point of difference and state one important thing neither source can prove.",
+      "Attribute each figure or preference to its source."
+    ],
+    "sources": [
+      "Text A — Bicycle parking trial: site count note.  \nFor four weeks, volunteers counted bicycles parked at the school's main entrance at 8:00 a.m. on each Wednesday. The average was 42 bicycles before a trial of additional parking stands and 65 during the trial. Volunteers used the same entrance and counting time, but did not record the weather, the number of students attending, or how the cyclists travelled to the school gate. The note says the counts increased while the trial was running. It does not claim that the stands alone caused the increase or that road accidents became less common.\n\nText B — Parent travel questionnaire: summary.  \nA parent association invited families to answer an optional online questionnaire about journeys to school. Ninety parents responded. Of those respondents, 54 selected “a safer crossing near the gate” as their top improvement, while 23 selected “more bicycle stands”; the others selected different ideas. This was a preference questionnaire, not a count of bicycles or a study of accidents. Families who did not answer might have different views. The association recommended examining crossing safety before making another large spending decision."
+    ],
+    "sourceBoundary": {
+      "start": "Original source evidence:",
+      "end": "Question format:",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-05-Q1": {
+    "lessonId": "WRI-B2-05",
+    "level": "B2",
+    "prompt": "Write 90–120 words for a school newsletter: “Should the library pilot continue?” Combine one finding from each source, explain a limitation of at least one measure, and propose one practical next step. Do not assume every survey respondent used the library. No automatic quality grade.",
+    "requirements": [
+      "Combine one finding from each source, explain a limitation of at least one measure, and propose one practical next step.",
+      "Do not assume every survey respondent used the library."
+    ],
+    "sources": [
+      "Text A — Library service pilot log.  \nFor six weeks, the school library stayed open until 6 p.m. on Tuesdays and Thursdays. Staff recorded an average of 28 visits per extended afternoon, compared with 18 visits during the same weekday time slots in an earlier six-week period. These figures count visits rather than unique students. Staff frequently saw learners revising in small groups. The log does not record how many visitors would have studied elsewhere, whether grades changed, or whether the previous six weeks had the same examination timetable.\n\nText B — Student feedback form.  \nA student committee collected 120 voluntary responses after the pilot. Seventy-three students marked “later hours helped me find study time,” and 31 marked “getting home later can be difficult.” Respondents could select more than one statement, so the groups may overlap. Sixteen selected “no strong view” as one of their responses. Several comments recommended publishing the bus timetable beside the opening times. The form measured reported experience and concerns, not the number of distinct visitors to the library."
+    ],
+    "sourceBoundary": {
+      "start": "Original source evidence:",
+      "end": "CORE-3 — Compose",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-06-Q1": {
+    "lessonId": "WRI-B2-06",
+    "level": "B2",
+    "prompt": "Write a five-line argument outline recommending whether to extend the quiet-room trial. Include (1) your position, (2) one measured observation, (3) one fair staffing counterargument, (4) a direct and feasible response, (5) one unanswered question. You may take either position if the evidence is used fairly. Do not score writing quality automatically.",
+    "requirements": [
+      "Include (1) your position, (2) one measured observation, (3) one fair staffing counterargument, (4) a direct and feasible response, (5) one unanswered question."
+    ],
+    "sources": [
+      "For four weeks, one school trialled opening a supervised quiet study room at lunchtime, with 60 available seats. Daily entry counts ranged from 22 to 40; the counts did not identify repeat visitors. During the same month, recorded hallway noise complaints dropped from six to two, but other timetable changes occurred too. Ten staff members submitted comments; several thought the room was valuable, and some warned that reliable supervision would take time away from other duties. No comparison school or long-term outcomes were measured."
+    ],
+    "sourceBoundary": {
+      "start": "Original source evidence:",
+      "end": "CORE-3 — Compose",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-07-Q1": {
+    "lessonId": "WRI-B2-07",
+    "level": "B2",
+    "prompt": "Write a 110–150-word recommendation to the head teacher on whether to continue testing structured peer feedback. Include (i) the observed 92% versus 86% submission result accurately, (ii) two limitations, (iii) a reasonable counterargument and (iv) the next evidence the school should collect. You may recommend continuing or pausing the experiment if your reasoning is defensible. No automated semantic score.",
+    "requirements": [
+      "Include (i) the observed 92% versus 86% submission result accurately, (ii) two limitations, (iii) a reasonable counterargument and (iv) the next evidence the school should collect."
+    ],
+    "sources": [
+      "Eight classes tried two approaches for four weeks. Four classes offered optional, structured peer comments on first drafts; four continued with teacher comments alone. Classes were not assigned at random. In the peer-comment group, 92% of students submitted a second draft, compared with 86% in the other group. These percentages do not measure draft quality. Teachers reported that some peer comments were specific and useful but others were too general. The peer-comment classes also had slightly different assignment deadlines. The school wants to decide whether to run another pilot, not declare a proven academic improvement."
+    ],
+    "sourceBoundary": {
+      "start": "Original source evidence:",
+      "end": "CORE-3 — Compose",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-08-Q1": {
+    "lessonId": "WRI-B2-08",
+    "level": "B2",
+    "prompt": "Write a 190–250-word report to the Westmere School Council. Include (i) the decision under consideration, (ii) at least one accurate bounded fact from each source, (iii) two limitations or implementation risks, (iv) one fair counterargument, and (v) a conditional recommendation with two measurements for a future trial. You may recommend proceeding, postponing or rejecting the trial if your evidence is fair. Do not add research or results not supplied. Submit your own text, not a checklist.",
+    "requirements": [
+      "Include (i) the decision under consideration, (ii) at least one accurate bounded fact from each source, (iii) two limitations or implementation risks, (iv) one fair counterargument, and (v) a conditional recommendation with two measurements for a future trial.",
+      "Do not add research or results not supplied."
+    ],
+    "sources": [
+      "Source A — Student council survey memorandum. The fictional Westmere School considers opening the covered sports court for supervised after-school activities twice a week. A voluntary online survey received 96 responses; 61 respondents preferred access after classes. The survey link was posted on the sports clubs' shared noticeboard, and year groups were not sampled evenly. Preferences of non-respondents are unknown.\n\nSource B — Facilities coordinator's note. In a three-day trial, the court was used by between 18 and 27 pupils each afternoon. The coordinator estimates that opening twice a week would require a trained supervisor and a final equipment check, but the staffing rota is not approved. One trial day coincided with cancellation of outdoor practice because of rain. The figures do not measure exercise improvement or longer-term attendance."
+    ],
+    "sourceBoundary": {
+      "start": "Source A —",
+      "end": "CORE-3 — Independent",
+      "includeStart": true
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-09-Q1": {
+    "lessonId": "WRI-B2-09",
+    "level": "B2",
+    "prompt": "Write a 180–240-word revised recommendation for a school newsletter, followed by a brief three-point revision log (not counted in the main word range). Keep the evidence accurate, address the staffing counterargument, state what remains unknown and propose a feasible next step. You may retain the conclusion only if appropriately qualified. Do not present your draft as proof of a proficiency level.",
+    "requirements": [
+      "followed by a brief three-point revision log (not counted in the main word range).",
+      "Keep the evidence accurate, address the staffing counterargument, state what remains unknown and propose a feasible next step.",
+      "You may retain the conclusion only if appropriately qualified."
+    ],
+    "sources": [
+      "Source A — Fictional school media club record. Over two weeks, 38 students attended at least one session explaining how to check the origin of a digital poster before sharing it. Twenty of these students completed an optional reflection form. The school did not measure later sharing behaviour or compare the students with a group that received no session.\n\nSource B — Teacher observation. Teachers reported that discussion was lively, but some students struggled to distinguish the poster's original publisher from an account that reposted it. The media club cannot add sessions next term unless an additional teacher volunteers."
+    ],
+    "sourceBoundary": {
+      "start": "Source A —",
+      "end": "Flawed draft to revise",
+      "includeStart": true
+    },
+    "revisionMode": "baselineOnly",
+    "baselineBoundary": {
+      "start": "Flawed draft to revise (deliberately unreliable): “",
+      "end": "”\n",
+      "includeStart": false
+    },
+    "baselineText": "The media club has proved that misinformation will disappear from our school. Everybody learned to verify posters because thirty-eight students came to the sessions. Also, the workshops were fun. On the other hand, the club needs more teachers, but that does not matter because enthusiasm is enough. Therefore the school must make this programme compulsory immediately."
+  },
+  "WRI-B2-10-Q1": {
+    "lessonId": "WRI-B2-10",
+    "level": "B2",
+    "prompt": "Write a 170–230-word neutral meeting brief for the school principal. Include the proposal, at least two distinguishable viewpoints, one sampling limitation, the consent/review safeguard, the exact limited decision, and all three action owners. End with what is not yet approved. Do not claim the form proves school-wide demand. Write coherent prose, not merely a bullet list.",
+    "requirements": [
+      "Include the proposal, at least two distinguishable viewpoints, one sampling limitation, the consent/review safeguard, the exact limited decision, and all three action owners.",
+      "End with what is not yet approved.",
+      "Do not claim the form proves school-wide demand."
+    ],
+    "sources": [
+      "Source A — Notes from a student newspaper meeting. The Rivergate School newspaper may introduce a fortnightly student interview page. Maya supports a pilot because 19 students submitted potential interview topics via a voluntary form shared on the paper's social feed. Evan notes the form reached mainly current readers and suggests asking non-readers what they would find useful. Selin, the safeguarding lead, requires interview consent and a review process for quotations before publication. No policy or interview page has yet been approved.\n\nSource B — Chair's action log. The editorial team agreed only to design one unpublished sample interview page. Maya will draft neutral sample questions; Evan will propose a broader feedback route; Selin will provide an approval checklist. The sample page must not be published or include real student interviews until consent and editorial review arrangements have been confirmed. A decision about a recurring section will follow an audience test."
+    ],
+    "sourceBoundary": {
+      "start": "CORE-3:",
+      "end": "CORE-4:",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-11-Q1": {
+    "lessonId": "WRI-B2-11",
+    "level": "B2",
+    "prompt": "Write 190–250 words to the centre's management committee recommending whether and how to continue digital notices. You may support digital-first, dual-format or a cautious pause, provided the reasoning is fair. Include: an accurate limitation of the 146 scans; one benefit and one access concern; a response to a plausible counterargument; a conditional next step with two distinct measures for a future trial; and a statement of what is not yet known. Do not add invented results or automatically infer user proficiency.",
+    "requirements": [
+      "Include: an accurate limitation of the 146 scans; one benefit and one access concern; a response to a plausible counterargument; a conditional next step with two distinct measures for a future trial; and a statement of what is not yet known.",
+      "Do not add invented results"
+    ],
+    "sources": [
+      "Source A — Municipal notice-board trial. Larchfield Community Centre tried a QR-code notice board for one month. The QR link was scanned 146 times, but the centre did not record unique users, reading completion or attendance at activities. Visitors could still ask staff for a printed timetable. Staff reported that updating a single digital schedule was convenient but correcting an incorrect event time required a second check of printed notices.\n\nSource B — Accessibility consultation note. In a short voluntary consultation, several older visitors and two young people without reliable mobile data said they preferred a clearly displayed paper timetable. Others valued being able to check changes on their phones. These comments are useful but not a representative survey. The centre has not estimated how many staff hours a dual-format system would require or measured whether it improves event participation."
+    ],
+    "sourceBoundary": {
+      "start": "CORE-3:",
+      "end": "CORE-4:",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B2-12-Q1": {
+    "lessonId": "WRI-B2-12",
+    "level": "B2",
+    "prompt": "Write a 180–240-word recommendation to the Millbrook Community Archive committee. Recommend one available four-week pilot (two Saturday hands-on sessions or four weekday drop-in displays), not a combined programme. Explain your choice using accurate details from both sources; identify at least one limitation in the workshop feedback; address a fair objection or trade-off to your choice; include the supervision and non-handling safeguards; and propose at least two relevant measures plus a decision point at the end of the pilot. Use a formal but accessible register and coherent paragraphs. Do not claim the weekday format is proven effective or that all visitors prefer hands-on activities. Word range is planning guidance only.",
+    "requirements": [
+      "Recommend one available four-week pilot (two Saturday hands-on sessions or four weekday drop-in displays), not a combined programme.",
+      "Explain your choice using accurate details from both sources; identify at least one limitation in the workshop feedback; address a fair objection or trade-off to your choice; include the supervision and non-handling safeguards; and propose at least two relevant measures plus a decision point at the end of the pilot.",
+      "Use a formal but accessible register and coherent paragraphs.",
+      "Do not claim the weekday format is proven effective or that all visitors prefer hands-on activities."
+    ],
+    "sources": [
+      "Source A — Millbrook Community Archive workshop note. A Saturday workshop tested a small hands-on display in which visitors could handle reproduction objects and contribute questions to a public noticeboard. The team offered 40 places and recorded 32 attendees. Of the 18 attendees who voluntarily completed a feedback slip, 14 said they would like another hands-on activity. A teacher who observed the session said the handling activities prompted some thoughtful questions from younger visitors. The team did not count which attendees had visited the archive before, and it did not ask people who could not attend why they stayed away. There has been no weekday test.\n\nSource B — Access and staffing memo. The archive has funds for one four-week pilot, not a permanent programme. It could run a hands-on session on Saturdays using two trained volunteers, or run shorter weekday drop-in displays using one volunteer and printed question cards. The existing rota can support two Saturdays in the four-week period or four weekday drop-ins; it cannot support both formats together with current staff. The weekday format has not yet been tested with participants. Two parents have asked whether younger children could attend without handling fragile objects. Any programme must provide clear supervision rules and a non-handling way to take part. The coordinator wants to review staff time, participation and access feedback before recommending a longer programme."
+    ],
+    "sourceBoundary": {
+      "start": "CORE-3: Original assessed source pair (fictional).",
+      "end": "Four-part task model for learner:",
+      "includeStart": false
+    },
+    "revisionMode": "none"
   }
 };
 export function curriculumWritingContractIds(){return Object.keys(contracts);}
@@ -382,5 +608,11 @@ export function resolveCurriculumWritingSource(packageSource,activityId){
   const a=text.indexOf(start),b=text.indexOf(end,a+start.length);
   if(a<0||b<0||text.indexOf(start,a+1)>=0||text.slice(a+(includeStart?0:start.length),b).trim()!==task.sources[0])return null;
  }else if(task.sources.some(s=>!qs[0].prompt.includes(s)))return null;
+ if(task.baselineBoundary){
+  const text=l.explanation?.en,{start,end,includeStart}=task.baselineBoundary;
+  if(typeof text!=='string')return null;
+  const a=text.indexOf(start),b=text.indexOf(end,a+start.length);
+  if(a<0||b<0||text.indexOf(start,a+1)>=0||text.slice(a+(includeStart?0:start.length),b).trim()!==task.baselineText)return null;
+ }
  return task;
 }
