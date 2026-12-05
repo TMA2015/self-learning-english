@@ -32,7 +32,7 @@ const oldParts=versionParts(candidate.schema_version),newParts=versionParts(acti
 const firstDifference=newParts.findIndex((n,i)=>n!==oldParts[i]);
 assert(firstDifference===-1||newParts[firstDifference]>oldParts[firstDifference],'Active release cannot downgrade the last reviewed baseline');
 if(active.version==='1.34.0'){
- const readPinned=(p,blob)=>{const bytes=fs.readFileSync(path.join(root,p));assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex'),blob,p+' exact reviewed composition');return JSON.parse(bytes);};
+ const readPinned=(p,blob)=>{const bytes=fs.readFileSync(path.join(root,p));assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),blob,p+' exact reviewed composition');return JSON.parse(bytes);};
  const working=readPinned('content/curriculum-working-1.0.json','fce3d00c68a13cb63b2992c9e390365fedc286e5').curriculum;
  const predecessor=readPinned('content/curriculum-1.33.0-candidate.json','363c96cc76d3670285aa05a46b58a2085b4345be');
  assert.equal(active.rawSha256,'9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725');
