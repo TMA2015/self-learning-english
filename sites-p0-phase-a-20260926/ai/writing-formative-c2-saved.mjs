@@ -1,5 +1,7 @@
 // Prospective read-only resolver for exact C2 text source packages. No release activation.
-import {c2WritingSourceContract} from './writing-formative-c2-sources.mjs';
+import {c2WritingSourceContract,c2WritingContractIds} from './writing-formative-c2-sources.mjs';
+import {curriculumWritingContract,curriculumWritingContractIds,resolveCurriculumWritingSource} from './writing-formative-curriculum-sources.mjs';
+export const curriculumReviewSupported=id=>c2WritingContractIds().includes(id)||curriculumWritingContractIds().includes(id);
 import {prepareFormativeReview,validateFormativeReview} from './writing-formative-review.mjs';
 function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allowLinkedRevision=false){
  const no=reason=>({status:"unavailable",reason,score:null,retryable:true});
@@ -14,8 +16,15 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
  if(a.lessonId!==task.lessonId||a.version!==policy.packageVersion||!["pending_review","approved"].includes(a.status)||!Number.isFinite(a.submittedAt)||!nonempty(a.answers?.[request.activityId]))return no("saved-attempt-not-eligible");
  const pkgs=packages.filter(p=>p.id===a.packageId&&p.version===a.version&&p.digest===policy.packageDigest);
  if(pkgs.length!==1)return no("package-version-mismatch");
- const p=pkgs[0],l=p.source?.lessons?.find(l=>l.id===a.lessonId),q=l?.activities?.find(q=>q.id===request.activityId);
- if(l?.module!=="writing"||l.cefr_target!=="C2"||q?.type!=="extended_response"||q.prompt!==task.prompt)return no("task-version-mismatch");
+ const p=pkgs[0],lessonMatches=p.source?.lessons?.filter(l=>l.id===a.lessonId)??[],l=lessonMatches[0],questions=l?.activities?.filter(q=>q.id===request.activityId)??[],q=questions[0];
+ if(lessonMatches.length!==1||questions.length!==1||l?.module!=="writing"||l.cefr_target!==(task.level??"C2")||q?.type!=="extended_response"||q.prompt!==task.prompt)return no("task-version-mismatch");
+ const c2=task.level===undefined;
+ if(!c2){
+  if(!resolveCurriculumWritingSource(p.source,request.activityId))return no("source-version-mismatch");
+  // A linked Listening attempt must be explicitly bound to this saved Writing
+  // version. Do not infer that association from a recent attempt or text.
+  if(task.audioBinding)return no("linked-media-not-verified");
+ }else{
  const explanation=l.explanation?.en;
  if(typeof explanation!=="string")return no("missing-source-context");
  const start=explanation.match(/\*\*CORE-3 — Independent (?:writing )?source bundle \(fictional\)\.\*\*/);
@@ -26,6 +35,7 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
  const duplicate=request.activityId+" — "+task.prompt;
  if(section.endsWith(duplicate))section=section.slice(0,-duplicate.length).trim();
  if(section!==task.sourceText)return no("source-version-mismatch");
+ }
  if(task.media&&(l.audio_asset?.source_text!==task.media.source||l.audio_asset?.requires_real_playback!==true||a.playbackCompleted!==true))return no("media-not-verified");
  // Existing attempts have a single response field. Do not infer revision evidence or
  // conflate a retake with a saved V1/V2 pair. Full reassessment needs structured persistence.
@@ -45,17 +55,22 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
    previous??=parent;child=parent;
   }
   if(child.id!==a.rootId)return no("saved-revision-chain-invalid");
-  if(request.revisionSubmitted===true&&!previous)return no("structured-revision-context-required");
-  if(previous)revision={revisionSubmitted:true,previousDraftId:previous.id,previousText:previous.answers[request.activityId]};
+  const mode=c2?"pair":task.revisionMode;
+  if(mode==="baselineOnly")revision={revisionSubmitted:true,previousText:task.baselineText,baselineIsLessonSource:true};
+  else if(mode==="note")revision={revisionSubmitted:true}; // required note is part of the saved combined response; no invented note or V1
+  else if(mode==="pair"){
+   if(request.revisionSubmitted===true&&!previous)return no("structured-revision-context-required");
+   if(previous)revision={revisionSubmitted:true,previousDraftId:previous.id,previousText:previous.answers[request.activityId]};
+  }
  }
- return {status:"resolved",snapshot:{activityId:request.activityId,draftId:a.id,taskVersion:a.version,sourceVersion:p.digest,rubricVersion:"SLE-WRI-R1",draft:a.answers[request.activityId],task:task.prompt,requirements:[...task.requirements],sources:task.media?[task.sourceText,task.media.source]:[task.sourceText],...(task.media?{mediaVerifiedForSavedAttempt:true}:{}),ownershipVerified:true,saved:true,consent:true,providerEligible:true,responseLanguage:request.responseLanguage==="vi"?"vi":"en",...revision}};
+ return {status:"resolved",snapshot:{activityId:request.activityId,draftId:a.id,taskVersion:a.version,sourceVersion:p.digest,rubricVersion:"SLE-WRI-R1",draft:a.answers[request.activityId],task:task.prompt,requirements:[...task.requirements],sources:c2?(task.media?[task.sourceText,task.media.source]:[task.sourceText]):[...task.sources,...(task.wordBank?["Approved Word Bank (phrases only): "+task.wordBank.join("; ")]:[])],...(task.media?{mediaVerifiedForSavedAttempt:true}:{}),ownershipVerified:true,saved:true,consent:true,providerEligible:true,responseLanguage:request.responseLanguage==="vi"?"vi":"en",...revision}};
 }
 export const resolveC2InitialWriting=(attempts,packages,request,policy)=>resolveC2SavedWriting(attempts,packages,request,policy,c2WritingSourceContract);
 
 // Prospective integration only. readOwned must use the existing owner-scoped
 // AcademicRepository, and readPolicy must be trusted release/provider policy.
 // No storage writes here: a later UI/repository consumer owns persistence.
-export const resolveC2LinkedWriting=(attempts,packages,request,policy)=>resolveC2SavedWriting(attempts,packages,request,policy,c2WritingSourceContract,true);
+export const resolveC2LinkedWriting=(attempts,packages,request,policy)=>resolveC2SavedWriting(attempts,packages,request,policy,id=>c2WritingSourceContract(id)??curriculumWritingContract(id),true);
 async function runLinkedReview(readOwned,readPolicy,request,provider,reviewId,clock){
  const no=reason=>({status:"unavailable",reason,score:null,retryable:true});
  try{
@@ -139,8 +154,9 @@ export function createC2ReviewSession(repository,owner,selection,readPolicy,prov
   const a=previous.records.at(-1),b=current.records.at(-1);
   const x=a?.result,y=b?.result;
   const comparable=x&&y&&y.provenance.previousDraftId===x.provenance.draftId&&x.provenance.activityId===y.provenance.activityId&&x.provenance.taskVersion===y.provenance.taskVersion&&x.provenance.sourceVersion===y.provenance.sourceVersion&&x.provenance.rubricVersion===y.provenance.rubricVersion&&x.score.textWeight===y.score.textWeight&&JSON.stringify(x.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]))===JSON.stringify(y.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]));
-  const eligible=!!provider?.available&&resolveC2LinkedWriting(attempts,packages,{attemptId,activityId,consent:true},policy).status==="resolved";
-  return {...current,eligible,comparison:comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage}:null};
+  const readiness=resolveC2LinkedWriting(attempts,packages,{attemptId,activityId,consent:true},policy);
+  const eligible=!!provider?.available&&readiness.status==="resolved";
+  return {...current,eligible,unavailableReason:readiness.status==="resolved"?null:readiness.reason,comparison:comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage}:null};
  }
  async function save(token){
   if(token!==epoch||!pending)return unavailable("no-pending-review");

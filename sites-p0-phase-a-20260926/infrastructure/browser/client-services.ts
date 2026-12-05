@@ -74,9 +74,8 @@ export async function saveLearnerState(next:LearnerState):Promise<{ok:true;stora
 
 export async function openCurriculumWritingReview(attemptId:string,activityId:string){
  if(!browserLearningEnabled())return null;
- const {c2WritingContractIds}=await import('../../ai/writing-formative-c2-sources.mjs');
- if(!c2WritingContractIds().includes(activityId))return null;
- const {createC2FoundationReviewSession}=await import('../../ai/writing-formative-c2-saved.mjs');
+ const {curriculumReviewSupported,createC2FoundationReviewSession}=await import('../../ai/writing-formative-c2-saved.mjs');
+ if(!curriculumReviewSupported(activityId))return null;
  const {academic}=await localAcademicRuntime();
  return createC2FoundationReviewSession(academic,LOCAL_OWNER_ID,{attemptId,activityId},()=>activeRelease,browserFormativeWritingProvider(),()=>crypto.randomUUID?.()??'review-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16)).join('-'));
 }

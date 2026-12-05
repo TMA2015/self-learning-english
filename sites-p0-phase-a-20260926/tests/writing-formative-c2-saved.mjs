@@ -138,3 +138,35 @@ const altered=JSON.parse(JSON.stringify(p));altered.source.lessons.find(l=>l.id=
 assert.equal(run([a,b],p,{...req,consent:false}).status,'unavailable');assert.equal(run([a,b],p,req,{...policy,providerEligible:false}).status,'unavailable');
 console.log('C2 integrated report source and V1/V2 playback boundary PASS (synthetic saved attempts only)');
 }
+
+// Actual candidate, all non-C2 tasks, same owner-bound session and append path.
+import {curriculumWritingContractIds,curriculumWritingContract} from '../ai/writing-formative-curriculum-sources.mjs';
+import {curriculumReviewSupported} from '../ai/writing-formative-c2-saved.mjs';
+import {prepareFormativeReview} from '../ai/writing-formative-review.mjs';
+{
+const source=JSON.parse(fs.readFileSync(new URL('../content/curriculum-1.34.0-candidate.json',import.meta.url),'utf8'));
+const p={id:source.package_id,version:source.schema_version,digest:'isolated-candidate',source};
+const policy={providerEligible:true,packageVersion:p.version,packageDigest:p.digest};
+let passed=0,held=0;
+for(const id of curriculumWritingContractIds()){
+ const task=curriculumWritingContract(id),a={id:'nonc2-saved-first',rootId:'nonc2-saved-first',lessonId:task.lessonId,packageId:p.id,version:p.version,status:'pending_review',createdAt:1,submittedAt:2,answers:{[id]:'Synthetic response. Revision note: I checked the claim.'}},b={...a,id:'nonc2-saved-second',parentId:a.id,createdAt:3,submittedAt:4,answers:{[id]:'Synthetic revised response. Revision note: I clarified the claim.'}};
+ let rows=[a,b],calls=0,fail=false;
+ const req={activityId:id,attemptId:b.id,consent:true,previousText:'injected',revisionNote:'injected'};
+ assert.equal(curriculumReviewSupported(id),true);
+ const resolved=resolveLinked(rows,[p],req,policy);
+ const repo={async attempts(owner){assert.equal(owner,'synthetic-owner');return rows},async packages(){return [p]},appendFormativeReview(owner,attemptId,prepare){assert.equal(owner,'synthetic-owner');if(fail)throw Error('quota');const rec=prepare(rows,[p]);if(!rec)return 'unavailable';assert.equal(rec.result.provenance.draftId,attemptId);rows=rows.map(x=>x.id===attemptId?{...x,formativeReviews:[...(x.formativeReviews??[]),rec]}:x);return 'saved'}};
+ const provider={available:true,async generate(request){calls++;const i=request.input;return {provider:'firebase-ai-logic',model:'synthetic-only',result:{provenance:i.provenance,criteria:i.active.map(k=>({id:k,band:3,kind:'strength',evidence:k==='V'&&['pair','baseline'].includes(i.revisionMode)?{before:{field:'previousText',quote:i.previousText},after:{field:'draft',quote:i.draft}}:{field:'draft',quote:i.draft},reason:'Synthetic fixture',repair:'Check the evidence.'}))}}}};
+ const session=createC2FoundationReviewSession(repo,'synthetic-owner',{attemptId:b.id,activityId:id},()=>({version:p.version,canonicalSha256:p.digest}),provider,()=> 'review-nonc2-0001',()=>100);
+ if(task.audioBinding){assert.equal(resolved.reason,'linked-media-not-verified');assert.equal((await session.load()).eligible,false);assert.equal((await session.request('en',true)).status,'unavailable');assert.equal(calls,0);held++;continue;}
+ assert.equal(resolved.status,'resolved',id);assert.equal(resolved.snapshot.draft,b.answers[id]);assert.equal(resolved.snapshot.revisionNote,undefined);
+ if(task.revisionMode==='baselineOnly'){assert.equal(resolved.snapshot.previousText,task.baselineText);assert.equal(resolved.snapshot.baselineIsLessonSource,true);assert.equal(resolved.snapshot.previousDraftId,undefined);}
+ else if(task.revisionMode==='pair'){assert.equal(resolved.snapshot.previousDraftId,a.id);assert.equal(resolved.snapshot.previousText,a.answers[id]);}
+ else {assert.equal(resolved.snapshot.previousText,undefined);assert.equal(resolved.snapshot.revisionSubmitted,task.revisionMode==='note');}
+ const prepared=prepareFormativeReview(resolved.snapshot);assert.equal(prepared.status,'prepared',id);
+ if(task.wordBank){assert.ok(prepared.request.input.sources[0].includes(task.wordBank[0]));assert.ok(!prepared.request.input.active.includes('F'));}
+ assert.equal((await session.load()).eligible,true);assert.equal((await session.request('en',false)).status,'unavailable');assert.equal(calls,0);
+ fail=true;assert.equal((await session.request('en',true)).status,'save-pending',id);assert.equal(calls,1);fail=false;
+ assert.equal((await session.retrySave()).status,'saved',id);assert.equal(calls,1);const history=await session.load();assert.equal(history.records.length,1);assert.equal(history.records[0].result.score.textScore,60);assert.equal(history.records[0].result.proficiencyWeight,0);passed++;
+}
+assert.equal(passed,49);assert.equal(held,3);console.log('Curriculum non-C2 shared saved review PASS: 49 tasks; 3 linked-media routes fail closed; synthetic provider and repository only');
+}

@@ -19,7 +19,7 @@ import {LessonProgressMark} from './lesson-progress-mark';
 import type {UnitLevel} from '../domain/unit-guide-60';
 import {createNavigationGate,confirmLatestDraft} from '../domain/navigation-gate';
 import {browserLearningEnabled,foundationRequest,openCurriculumWritingReview} from '../infrastructure/browser/client-services';
-import {c2WritingContractIds} from '../ai/writing-formative-c2-sources.mjs';
+import {curriculumReviewSupported} from '../ai/writing-formative-c2-saved.mjs';
 import {routePlaybackComplete} from '../domain/curriculum1-knowledge-projection';
 import {CurriculumWritingReview} from './curriculum-writing-review.jsx';
 import {WritingAIReview} from './writing-ai-review';
@@ -36,7 +36,7 @@ import {ListeningDictationPractice} from './listening-dictation';
 import './foundation-practice-compact.css';
 import {AdaptivePracticeGrid,ShortPracticeResponse,shortPracticeMode} from './adaptive-practice';
 import {dictationPilotEligible} from '../domain/listening-dictation';
-const curriculumFormativeWritingSupported=(id:string)=>c2WritingContractIds().includes(id);
+const curriculumFormativeWritingSupported=(id:string)=>curriculumReviewSupported(id);
 function SavedCurriculumWritingReview({attemptId,activityId,showVi}:{attemptId:string;activityId:string;showVi:boolean}){
  const [session,setSession]=useState<Awaited<ReturnType<typeof openCurriculumWritingReview>>>(null),[ready,setReady]=useState(false);
  useEffect(()=>{let active=true;let opened:Awaited<ReturnType<typeof openCurriculumWritingReview>>=null;
