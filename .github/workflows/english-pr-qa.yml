@@ -56,4 +56,5 @@ jobs:
         working-directory: sites-p0-phase-a-20260926
         run: node tests/curriculum1-staged-player.cjs --verify-held
       - name: Report scope
-        run: echo 'DEV ONLY: exact candidate 330591b615706028b2699c96f3f1cb493aafd5a6; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo 'DEV ONLY: exact candidate 330591b615706028b2699c96f3f1cb493aafd5a6; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
