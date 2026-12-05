@@ -62,6 +62,59 @@ if(process.argv[2]==='--curriculum1-staging'){
       assert.equal(gitBlob(side),b.sidecar_git_blob_sha1);assert.equal(digest('sha256',side),b.sidecar_sha256);sidecars++;
     }
   }
+  // Exact additional Owner approval, 2026-12-05, Issue #112 / 7428355112.
+  // The original 17-record approval and verification evidence stay immutable.
+  const additional={
+    'LIS-B1-04':{file:'LIS-B1-04-v2',sha:'5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51',side:'85cf49b2517811e76bd3e6f755b5b04f27894f66',seconds:84.576},
+    'VOC-A1-03-TRANSFER-01':{file:'VOC-A1-03-TRANSFER-01-v1',sha:'d2b0559afc5d279bc7cf16f63ad0680de2a3dae4dbe161d83474c24b960b127c',side:'5563f9c6f60f382c540c0b915caab179cad41211',seconds:6.048}
+  };
+  assert.equal(input.staged_assets.length,17,'original scoped approval inventory');
+  assert.deepEqual(input.pending_assets.map(a=>a.id).sort(),Object.keys(additional).sort(),'exact additional approval inventory');
+  const all=[...input.staged_assets,...input.pending_assets];
+  for(const key of ['id','source_path','target_path','sha256'])assert.equal(new Set(all.map(a=>a[key])).size,all.length,'duplicate '+key);
+  const oldManifest=JSON.parse(baseline),oldRights=JSON.parse(baselineRights).entries;
+  for(const a of input.pending_assets){
+    const expected=additional[a.id],isRevision=a.id==='LIS-B1-04';
+    assert.equal(a.sha256,expected.sha);assert.equal(a.sidecar_git_blob_sha1,expected.side);
+    assert.equal(a.container_seconds,expected.seconds);
+    assert.equal(a.release_clearance,'OWNER_WEBSITE_USE_APPROVED_EXACT_SHA_ONLY');
+    assert.equal(a.owner_audio_qa,'PASS');assert.equal(a.approved_on,'2026-12-05');
+    assert.equal(a.owner_decision_quote,'Đồng ý sử dụng.');
+    assert.equal(a.rights_decision_ref,'Owner reply in SLE conversation to exact two-file website-use request recorded at https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7427253808');
+    assert.equal(a.academic_packet_blob,'748d8d4f1eb4af623c3d86c4b0d849aa9506d07b');
+    assert.equal(a.delivery_status,'HOLD_PLAYER_PACKAGE');
+    assert.equal(a.source_path,'media-staging/curriculum1-pending/'+expected.file+'.mp3');
+    assert.equal(a.sidecar_path,'media-staging/curriculum1-pending/'+expected.file+'.json');
+    assert.equal(a.target_path,'public/foundation-audio/'+expected.file+'.mp3');
+    assert(!fs.existsSync(path.join(root,a.target_path)),a.id+' must not be public');
+    assert(!oldRights.some(row=>row.asset_path===a.target_path),a.id+' must not be in active rights');
+    const bytes=fs.readFileSync(path.join(root,a.source_path)),sideBytes=fs.readFileSync(path.join(root,a.sidecar_path)),side=JSON.parse(sideBytes);
+    assert.equal(bytes.length,a.bytes);assert.equal(gitBlob(bytes),a.git_blob_sha1);assert.equal(digest('sha256',bytes),a.sha256);
+    assert(bytes.subarray(0,3).toString('ascii')==='ID3'||(bytes[0]===0xff&&(bytes[1]&0xe0)===0xe0),a.id+' invalid MP3 header');
+    assert.equal(gitBlob(sideBytes),a.sidecar_git_blob_sha1);
+    assert.equal(side.sha256,a.sha256);assert.equal(side.duration_seconds,a.decoded_seconds);
+    assert.equal(side.source_text_sha256,a.source_text_sha256);
+    assert.equal(digest('sha256',Buffer.from(side.source_text,'utf8')),a.source_text_sha256);
+    assert.equal(side.owner_audio_qa,'PENDING','producer receipt must remain original');
+    if(isRevision){
+      const old=oldManifest[a.id],row=input.lesson_manifest[a.id];
+      assert(old&&row);assert.equal(old.url,a.historical_url);
+      assert.equal(old.url,'/foundation-audio/LIS-B1-04-v1.mp3');
+      assert.notEqual(old.source,a.source);assert.notEqual(old.url,row.url);
+      assert.equal(oldRights.find(r=>r.asset_path==='public'+old.url)?.sha256,a.historical_sha256);
+      assert.equal(a.historical_sha256,'4f515a56283db80d5342f4b6ce408b65d7a1888db6dad5b39d6c046d1c28511d');
+      assert.equal(row.source,a.source);assert.equal(row.sha256,a.sha256);assert.equal(row.duration,a.container_seconds);assert.equal(row.url,'/'+a.target_path.slice('public/'.length));
+      assert.equal(a.source.replace(/^Nina: /gm,'A: ').replace(/^Omar: /gm,'B: ').replace(/\n\n/g,'\n').replaceAll('Ms Patel','Miz Patel'),side.source_text);
+      lessonsStaged++;
+    }else{
+      assert.equal(a.evidence_weight,0);assert.equal(a.source,side.source_text);
+      assert(!input.lesson_manifest[a.id]&&!input.transfer_manifest[a.id],'optional route is not an active manifest row');
+      transfersStaged++;
+    }
+    bytesTotal+=bytes.length;sidecars++;
+  }
+  assert.equal(lessonsStaged+transfersStaged,19);
+  assert.equal(sidecars,18);
   console.log(JSON.stringify({result:'STAGING_BYTE_PARITY_PASS_NOT_RELEASE',lessons:lessons.length,lessonsStaged,transfersStaged,sidecars,bytesTotal,decode:'prior receipt only',player:'NOT_TESTED',release:false}));
   process.exit(0);
 }
