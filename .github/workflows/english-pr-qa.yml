@@ -11,7 +11,7 @@ concurrency:
   group: sle-curriculum1-package-dev-only
   cancel-in-progress: false
 jobs:
-  curriculum1-active-assembly-dev-only:
+  curriculum1-writing-integration-dev-only:
     if: github.ref == 'refs/heads/qa-only/curriculum1-held-20261205' && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -19,13 +19,13 @@ jobs:
       - name: Checkout immutable candidate (not execution ref)
         uses: actions/checkout@v4
         with:
-          ref: 02af31b8e6ce1d6a97ce342f37781a92db141423
+          ref: 456e468dd6bc82947e858f9e5076e12851d64d90
           persist-credentials: false
           fetch-depth: 0
       - name: Verify exact candidate and unchanged canonical QA policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '02af31b8e6ce1d6a97ce342f37781a92db141423'
+          test "$(git rev-parse HEAD)" = '456e468dd6bc82947e858f9e5076e12851d64d90'
           node scripts/verify-actions-policy.cjs
       - name: Node.js 24
         uses: actions/setup-node@v4
@@ -38,13 +38,19 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Verify newly assembled active aliases, source and manifest consumers
+      - name: Semantic typecheck and affected Writing contracts
         working-directory: sites-p0-phase-a-20260926
         run: |
           set -euo pipefail
-          node scripts/active-release.cjs
-          node tests/current-curriculum-integrity.cjs
-          node tests/current-curriculum-audio-readiness.cjs
+          pnpm qa:typecheck
+          node tests/writing-formative-c2-saved.mjs
+          node tests/writing-formative-review.mjs
+          node tests/github-first-browser-storage.cjs
+          node tests/curriculum1-knowledge-projection.cjs
+          node tests/unit-guide-60.cjs
+      - name: Verify existing native Writing routes on consolidated code
+        working-directory: sites-p0-phase-a-20260926
+        run: node tests/writing-studio-native-browser.cjs
       - name: Report scope
         run: |
-          echo 'DEV ONLY: exact candidate 02af31b8e6ce1d6a97ce342f37781a92db141423; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'DEV ONLY: exact candidate 456e468dd6bc82947e858f9e5076e12851d64d90; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
