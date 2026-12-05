@@ -836,7 +836,7 @@
   "release_authorized": false,
   "import_authorized": false,
   "media01": "NOT_TESTED",
-  "notes": "33 complete lesson mappings, 5 distinct transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 scoped owner rights attestations, historical LIS-B2-01 exact voice IDs unknown. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import.",
+  "notes": "33 complete lesson mappings, 5 distinct transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 original scoped owner rights attestations plus 2 exact-SHA website-use approvals in pending_assets (pending delivery, not pending owner permission), historical LIS-B2-01 exact voice IDs unknown. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import.",
   "pending_assets": [
     {
       "id": "LIS-B1-04",
@@ -854,10 +854,14 @@
       "owner_audio_qa": "PASS",
       "owner_audio_qa_ref": "#112 comment 7407771500",
       "academic_packet_blob": "748d8d4f1eb4af623c3d86c4b0d849aa9506d07b",
-      "release_clearance": "PENDING_EXACT_SHA_OWNER_WEBSITE_USE",
-      "delivery_status": "HOLD_RIGHTS_PLAYER_PACKAGE",
+      "release_clearance": "OWNER_WEBSITE_USE_APPROVED_EXACT_SHA_ONLY",
+      "delivery_status": "HOLD_PLAYER_PACKAGE",
       "historical_url": "/foundation-audio/LIS-B1-04-v1.mp3",
-      "historical_sha256": "4f515a56283db80d5342f4b6ce408b65d7a1888db6dad5b39d6c046d1c28511d"
+      "historical_sha256": "4f515a56283db80d5342f4b6ce408b65d7a1888db6dad5b39d6c046d1c28511d",
+      "approved_on": "2026-12-05",
+      "rights_decision_ref": "Owner reply in SLE conversation to exact two-file website-use request recorded at https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7427253808",
+      "owner_decision_quote": "Đồng ý sử dụng.",
+      "rights_scope": "Use of this exact SHA-256 recording on G Learning educational website only; owner authorization, not independent legal review or release authorization."
     },
     {
       "id": "VOC-A1-03-TRANSFER-01",
@@ -875,9 +879,13 @@
       "owner_audio_qa": "PASS",
       "owner_audio_qa_ref": "#112 comment 7407771500",
       "academic_packet_blob": "748d8d4f1eb4af623c3d86c4b0d849aa9506d07b",
-      "release_clearance": "PENDING_EXACT_SHA_OWNER_WEBSITE_USE",
-      "delivery_status": "HOLD_RIGHTS_PLAYER_PACKAGE",
-      "evidence_weight": 0
+      "release_clearance": "OWNER_WEBSITE_USE_APPROVED_EXACT_SHA_ONLY",
+      "delivery_status": "HOLD_PLAYER_PACKAGE",
+      "evidence_weight": 0,
+      "approved_on": "2026-12-05",
+      "rights_decision_ref": "Owner reply in SLE conversation to exact two-file website-use request recorded at https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7427253808",
+      "owner_decision_quote": "Đồng ý sử dụng.",
+      "rights_scope": "Use of this exact SHA-256 recording on G Learning educational website only; owner authorization, not independent legal review or release authorization."
     }
   ]
 }
