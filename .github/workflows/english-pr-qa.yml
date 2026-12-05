@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: sle-curriculum1-held-dev-only
+  group: sle-curriculum1-package-dev-only
   cancel-in-progress: false
 jobs:
   curriculum1-held-dev-only:
@@ -19,13 +19,13 @@ jobs:
       - name: Checkout immutable candidate (not execution ref)
         uses: actions/checkout@v4
         with:
-          ref: 42af813b1713a09dfc308598bfc12afb2941cc9d
+          ref: dc33681dd03b04fb07188d507e8b9b3f71ad9c43
           persist-credentials: false
           fetch-depth: 0
       - name: Verify exact candidate and unchanged canonical QA policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '42af813b1713a09dfc308598bfc12afb2941cc9d'
+          test "$(git rev-parse HEAD)" = 'dc33681dd03b04fb07188d507e8b9b3f71ad9c43'
           node scripts/verify-actions-policy.cjs
       - name: Node.js 24
         uses: actions/setup-node@v4
@@ -46,9 +46,9 @@ jobs:
           echo "PYTHON_BIN=$RUNNER_TEMP/sle-qa-python/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/sle-qa-python/bin/python" -m playwright install --with-deps chromium
           "$RUNNER_TEMP/sle-qa-python/bin/python" -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); page=b.new_page(); page.set_content('<p>browser ready</p>'); assert page.locator('p').inner_text()=='browser ready'; b.close(); p.stop()"
-      - name: Existing isolated staging and held player rehearsal
+      - name: Exact full package and five remaining delivery checks
         working-directory: sites-p0-phase-a-20260926
-        run: node tests/curriculum1-staged-player.cjs --verify-held
+        run: node tests/curriculum1-staged-player.cjs --verify-package
       - name: Report scope
         run: |
-          echo 'DEV ONLY: exact candidate 42af813b1713a09dfc308598bfc12afb2941cc9d; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'DEV ONLY: exact candidate dc33681dd03b04fb07188d507e8b9b3f71ad9c43; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
