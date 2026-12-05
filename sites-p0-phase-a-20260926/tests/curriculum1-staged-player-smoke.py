@@ -291,7 +291,66 @@ def run_linked_writing(pw):
     finally:
         browser.close()
 
+def run_curriculum_studio(pw):
+    browser=launch_browser(pw)
+    try:
+        page=browser.new_page()
+        page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') else r.abort())
+        candidate=json.loads((Path(__file__).resolve().parents[1] / 'content/curriculum-1.34.0-candidate.json').read_text())
+        lesson=next(l for l in candidate['lessons'] if l['id']=='WRI-C1-02')
+        q=lesson['activities'][0]
+        page.goto(url+'/?linked-writing='+lesson['id'])
+        page.get_by_text('Linked Writing QA '+lesson['id'],exact=True).wait_for(timeout=120000)
+        page.get_by_role('button',name='Start practice',exact=True).click()
+        def open_studio():
+            page.get_by_role('button',name='Open Curriculum Writing Studio').click()
+            frame=page.frame_locator('iframe[title="Curriculum Writing Studio"]')
+            frame.locator('#activeTask').wait_for()
+            assert frame.locator('#activeTask').inner_text()==q['prompt']
+            assert not frame.locator('#setupCard').is_visible()
+            assert not frame.locator('#open').is_visible()
+            return frame
+        frame=open_studio()
+        frame.locator('#answer').fill('PRIVATE PLANNING NOTE')
+        frame.locator('[data-tab="write"]').click()
+        frame.locator('#draft').fill('Synthetic Curriculum Studio response.')
+        page.get_by_role('button',name='Return to lesson draft').click()
+        page.get_by_role('button',name='Save draft',exact=True).click()
+        page.wait_for_function("(id)=>window.readSyntheticAttempts().then(rows=>rows.some(a=>a.studioPlans?.[id]&&a.answers[id]==='Synthetic Curriculum Studio response.'))",arg=q['id'])
+        rows=page.evaluate('window.readSyntheticAttempts()')
+        assert len(rows)==1
+        plan=json.loads(rows[0]['studioPlans'][q['id']])
+        assert plan['draft']=='' and not plan['versions'] and 'PRIVATE PLANNING NOTE' in json.dumps(plan)
+        assert not page.evaluate("localStorage.getItem('g-learning:english:writing-studio:workspace:v1')")
+        page.reload()
+        page.get_by_role('button',name='Continue saved draft').click()
+        frame=open_studio()
+        frame.locator('[data-tab="plan"]').click()
+        assert frame.locator('#answer').input_value()=='PRIVATE PLANNING NOTE'
+        frame.locator('[data-tab="write"]').click()
+        assert frame.locator('#draft').input_value()=='Synthetic Curriculum Studio response.'
+        frame.locator('[data-tab="review"]').click()
+        frame.locator('#submit').click()
+        assert not page.locator('iframe[title="Curriculum Writing Studio"]').count()
+        page.get_by_role('button',name='Submit my work').click()
+        section=page.get_by_role('region',name='Curriculum Writing Review')
+        section.locator('input[type=checkbox]').check()
+        section.get_by_role('button',name='Get Curriculum feedback').click()
+        section.get_by_text('Text score:',exact=False).wait_for(timeout=30000)
+        sent=page.evaluate('window.qaRequests[0]')
+        assert sent['draft']=='Synthetic Curriculum Studio response.' and 'PRIVATE PLANNING NOTE' not in json.dumps(sent)
+        saved=page.evaluate('window.readSyntheticAttempts()')
+        assert len(saved)==1 and saved[0]['status']=='pending_review' and len(saved[0]['formativeReviews'])==1
+        assert page.evaluate('window.qaRecovery()')==1
+        assert page.evaluate('window.readSyntheticAttempts()')==saved
+        print('PASS: actual Curriculum Studio plan/draft, locked task, one saved attempt, reload, R1 review, no notes in payload, Recovery V2',flush=True)
+    finally:
+        browser.close()
+
 with sync_playwright() as pw:
+    if '--curriculum-studio' in sys.argv[2:]:
+        run_curriculum_studio(pw)
+        sys.exit(0)
     if '--linked-writing' in sys.argv[2:]:
         run_linked_writing(pw)
         sys.exit(0)

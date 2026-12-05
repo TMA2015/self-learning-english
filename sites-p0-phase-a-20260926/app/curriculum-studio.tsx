@@ -26,7 +26,7 @@ export function CurriculumStudio({binding,activityId,plan,onChange,onReturn}:{bi
  }
  return <section aria-label="Curriculum Writing Studio">
   <p>Plan, map, organise and write. The assigned task is fixed. Your draft and planning notes belong to this lesson attempt. Return to the lesson to submit and request feedback.</p>
-  <button type="button" className="secondary-button" onClick={onReturn} disabled={!!error}>Return to lesson draft</button>
+  <button type="button" className="secondary-button" onClick={()=>{if(!error||window.confirm('Return to the lesson without the unsaved Studio changes? Previously saved work remains.'))onReturn()}}>Return to lesson draft</button>
   {error&&<p role="alert">{error}</p>}
   <iframe ref={frame} title="Curriculum Writing Studio" srcDoc={source} onLoad={attach} sandbox="allow-scripts allow-same-origin allow-modals" style={{width:'100%',height:'min(82vh,900px)',minHeight:480,border:'1px solid #c7d6e7'}}/>
  </section>

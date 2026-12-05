@@ -1,6 +1,7 @@
 import {curriculumWritingContract} from '../ai/writing-formative-curriculum-sources.mjs';
 import {c2WritingSourceContract} from '../ai/writing-formative-c2-sources.mjs';
 export type CurriculumStudioPlan={activityId:string;project:string};
+export type CurriculumStudioPlans=Record<string,string>;
 export function curriculumStudioTask(id:string,prompt:string,level:string){
  const task=curriculumWritingContract(id)??c2WritingSourceContract(id);
  if(!task||task.prompt!==prompt||(task.level??'C2')!==level)return null;
@@ -17,4 +18,12 @@ export function validateCurriculumStudioPlan(value:unknown,lesson:{module:string
   if(p.format!=='SLE_WRITING_STUDIO_V1'||p.task!==q.prompt||p.template!==lesson.cefr_target.toLowerCase()+'-free'||p.draft!==''||!Array.isArray(p.versions)||p.versions.length!==0||!Array.isArray(p.groups)||!p.groups.length||p.groups.length>500)return null;
   return {activityId:v.activityId,project:v.project};
  }catch{return null}
+}
+
+export function validateCurriculumStudioPlans(value:unknown,lesson:Parameters<typeof validateCurriculumStudioPlan>[1]):CurriculumStudioPlans|null{
+ if(!value||typeof value!=='object'||Array.isArray(value))return null;
+ const entries=Object.entries(value);if(!entries.length||entries.length>4)return null;
+ const plans:CurriculumStudioPlans={};let size=0;
+ for(const [activityId,project] of entries){const plan=validateCurriculumStudioPlan({activityId,project},lesson);if(!plan)return null;size+=plan.project.length;if(size>320000)return null;plans[activityId]=plan.project;}
+ return plans;
 }
