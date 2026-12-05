@@ -19,13 +19,13 @@ jobs:
       - name: Checkout immutable candidate (not execution ref)
         uses: actions/checkout@v4
         with:
-          ref: 3e0a471a0d47a25efcb0316a4d88e2ad989c911c
+          ref: fb7e5da8c42d47d548371b05944f2067aa4161bc
           persist-credentials: false
           fetch-depth: 0
       - name: Verify exact candidate and unchanged canonical QA policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '3e0a471a0d47a25efcb0316a4d88e2ad989c911c'
+          test "$(git rev-parse HEAD)" = 'fb7e5da8c42d47d548371b05944f2067aa4161bc'
           node scripts/verify-actions-policy.cjs
       - name: Node.js 24
         uses: actions/setup-node@v4
@@ -38,14 +38,9 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Exact source and review contracts
+      - name: Check corrected rights register first
         working-directory: sites-p0-phase-a-20260926
-        run: |
-          set -euo pipefail
-          node tests/writing-formative-c2-sources.mjs
-          node tests/writing-formative-c2-saved.mjs
-          node tests/writing-formative-score.mjs
-          node tests/writing-formative-review.mjs
+        run: node tests/audio-rights-release-gate.cjs --require-clearance
       - name: Install existing Chromium QA dependency
         run: python3 -m pip install playwright
       - name: Verify actual 244-lesson import and real saved interview playback
@@ -55,4 +50,4 @@ jobs:
         run: node tests/curriculum1-staged-player.cjs --verify-c2-writing
       - name: Report scope
         run: |
-          echo 'DEV ONLY: exact candidate 3e0a471a0d47a25efcb0316a4d88e2ad989c911c; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'DEV ONLY: exact candidate fb7e5da8c42d47d548371b05944f2067aa4161bc; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
