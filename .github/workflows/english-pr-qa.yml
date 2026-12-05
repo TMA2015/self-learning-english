@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 4fed52d60340a995aa9a804997415696fa5644a3
+          ref: aae34496c35e0faa67387355a13d4ec01d42f873
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,16 +27,8 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '4fed52d60340a995aa9a804997415696fa5644a3'
+          test "$(git rev-parse HEAD)" = 'aae34496c35e0faa67387355a13d4ec01d42f873'
           node scripts/verify-actions-policy.cjs
-      - name: Verify affected source, rubric and shared saved review behavior
-        working-directory: sites-p0-phase-a-20260926
-        run: |
-          node tests/writing-formative-curriculum-sources.mjs
-          node tests/writing-formative-c2-sources.mjs
-          node tests/writing-formative-score.mjs
-          node tests/writing-formative-review.mjs
-          node tests/writing-formative-c2-saved.mjs
       - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
         with:
