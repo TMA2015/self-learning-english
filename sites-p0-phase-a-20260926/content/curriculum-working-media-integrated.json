@@ -432,11 +432,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Kokoro 0.9.4 local inference (original producer sidecar; official models/voices attested by owner)",
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
       "voice_or_processing": "Dialogue A/B; reported producer voice mapping A=bf_emma; B=bf_isabella; speed=0.9486; pause_seconds=0.399; balance_dialogue_loudness=false; 24000 Hz mono MP3",
       "remaining_rights_gate": "technical/media QA pending; not release authorization",
       "producer_sidecar_git_sha": "c34f4022f928b6e239aff1e1d10cd487387b563e",
-      "provenance_evidence": "Original sidecar recovered in ee8a2f2d5627ae32d9ca6ba9dbd721e6f5305ab8; Issue #112 comment 7253689322; exact MP3 SHA and script parity; owner hearing PASS separate from export-time PENDING; local weight digests unavailable."
+      "provenance_evidence": "Original sidecar recovered in ee8a2f2d5627ae32d9ca6ba9dbd721e6f5305ab8; Issue #112 comment 7253689322; exact MP3 SHA and script parity; owner hearing PASS separate from export-time PENDING; local weight digests unavailable.",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-B2-02-v1.mp3",
@@ -447,20 +449,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Single voice",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_lewis",
-        "speed": 0.9522,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Single voice; A=bf_emma; speed=0.9522; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "51df8b965de3037ee7c213749355218161bd5a0b",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 51df8b965de3037ee7c213749355218161bd5a0b; media-staging/curriculum1/VERIFICATION.json asset LIS-B2-02; source-script SHA 430150a2a0c35d16361883a3249ef2f68b53ed738f8eff3a716756d69f854a36; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-B2-03-v1.mp3",
@@ -471,20 +466,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Single voice",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_lewis",
-        "speed": 0.9522,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Single voice; A=bf_emma; speed=0.9522; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "17a6bb62373997c642bee48052000442ad3a76ca",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 17a6bb62373997c642bee48052000442ad3a76ca; media-staging/curriculum1/VERIFICATION.json asset LIS-B2-03; source-script SHA 51651485fcbe04169273af24881c76ed75669112703032d0bdab11580376591e; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-B2-04-v1.mp3",
@@ -495,20 +483,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 0.9522,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=0.9522; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "cf55537a9894f5276a58cad05c541232bd04edfe",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob cf55537a9894f5276a58cad05c541232bd04edfe; media-staging/curriculum1/VERIFICATION.json asset LIS-B2-04; source-script SHA 50b67561cc05c1c0439eb2c09db44bb34866715a59a60f1a57a7a39949b1c947; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/B2-U04-TRANSFER-01-v1.mp3",
@@ -519,20 +500,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 0.9522,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=0.9522; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "4477f04cb46ce3d3fe011624cfa78bf148cce42e",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 4477f04cb46ce3d3fe011624cfa78bf148cce42e; media-staging/curriculum1/VERIFICATION.json asset B2-U04-TRANSFER-01; source-script SHA 55c1090cd3b7cb013830bc934739c352d84eb8575f1e704d35b8cbe0a62452e9; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C1-01-v1.mp3",
@@ -543,20 +517,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Single voice",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 1.0017,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Single voice; A=bf_emma; speed=1.0017; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "de059941dd12b83158f282eb87817ad34483c74d",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob de059941dd12b83158f282eb87817ad34483c74d; media-staging/curriculum1/VERIFICATION.json asset LIS-C1-01; source-script SHA 04300a8b56297349b50cb465882c17473c62537b2a1c7ad7ec048fa6ceb002de; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C1-02-v1.mp3",
@@ -567,20 +534,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 1.0017,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=1.0017; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "0530e0094fdb83570a2cd82f4c4b40614a322231",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 0530e0094fdb83570a2cd82f4c4b40614a322231; media-staging/curriculum1/VERIFICATION.json asset LIS-C1-02; source-script SHA 63842470cf4f9343eeec3e0b0fe041cbce99b6493070b25a9cb79f62751ce905; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C1-03-v1.mp3",
@@ -591,20 +551,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 1.0017,
-        "pause_seconds": 0.3514,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=1.0017; pause_seconds=0.3514; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "626331784b6ec9f9618f11ad4c00c0a80afa8c20",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 626331784b6ec9f9618f11ad4c00c0a80afa8c20; media-staging/curriculum1/VERIFICATION.json asset LIS-C1-03; source-script SHA e18ede5832cc93efce078b799c339e8f9de77aff57725d9fdce896f2803e031e; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/C1-U03-TRANSFER-01-v1.mp3",
@@ -615,20 +568,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 1.0017,
-        "pause_seconds": 0.3514,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=1.0017; pause_seconds=0.3514; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "095b768124a8ee7e7bea4b99fcd97879df074774",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 095b768124a8ee7e7bea4b99fcd97879df074774; media-staging/curriculum1/VERIFICATION.json asset C1-U03-TRANSFER-01; source-script SHA 38a1512734518abd21aa9f04691e4ca4966e9bfb3660c186726c596364a3ab52; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C1-04-v1.mp3",
@@ -639,20 +585,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 1.0017,
-        "pause_seconds": 0.3514,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=1.0017; pause_seconds=0.3514; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "06aac8a1e30e486e27af0ebc625bf7911e9585b4",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 06aac8a1e30e486e27af0ebc625bf7911e9585b4; media-staging/curriculum1/VERIFICATION.json asset LIS-C1-04; source-script SHA e09cf30b771d88a882d41e9b01c4bde449150a31898a362e41f3befedfc776ad; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/C1-U10-TRANSFER-01-v1.mp3",
@@ -663,20 +602,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening A2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "speed": 1.0017,
-        "pause_seconds": 0.3514,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=1.0017; pause_seconds=0.3514; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "98a8b317d1efd44490a78a0722b1d000dca6b4b4",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 98a8b317d1efd44490a78a0722b1d000dca6b4b4; media-staging/curriculum1/VERIFICATION.json asset C1-U10-TRANSFER-01; source-script SHA 85ef21027039272846479de7aa36381e4120de66c9e9eba41f8a6b65598f3db2; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C2-01-v1.mp3",
@@ -687,23 +619,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening C2",
-        "mode": "Single voice",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_george",
-        "voices_by_speaker": {
-          "A": "bf_emma"
-        },
-        "speed": 1,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Single voice; A=bf_emma; speed=1; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "37b2c48faf3c781a22165ebf5e47f70b5475eddd",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 37b2c48faf3c781a22165ebf5e47f70b5475eddd; media-staging/curriculum1/VERIFICATION.json asset LIS-C2-01; source-script SHA 2b7f52de6e4863c672f29cade0584abdbd36bea422325613e6878d3e53dba505; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C2-02-v1.mp3",
@@ -714,25 +636,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening C2",
-        "mode": "Multi-speaker",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "voices_by_speaker": {
-          "Nia": "bf_emma",
-          "Owen": "bm_fable",
-          "Priya": "bf_isabella"
-        },
-        "speed": 1,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": false
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Multi-speaker; Nia=bf_emma; Owen=bm_fable; Priya=bf_isabella; speed=1; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "ffe0e45a6228ca80522a6a77897e32a2ae109f06",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob ffe0e45a6228ca80522a6a77897e32a2ae109f06; media-staging/curriculum1/VERIFICATION.json asset LIS-C2-02; source-script SHA b0115dc064355993d2947c319a43c5fe19123fc6a867c8950d7a929df006b9e1; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C2-03-v1.mp3",
@@ -743,26 +653,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening C2",
-        "mode": "Multi-speaker",
-        "voice_a": "bm_fable",
-        "voice_b": "bf_emma",
-        "voices_by_speaker": {
-          "Moderator": "bm_fable",
-          "Leena": "bf_emma",
-          "Tomas": "bm_lewis",
-          "Ruth": "bf_isabella"
-        },
-        "speed": 1,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": true
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Multi-speaker; Moderator=bm_fable; Leena=bf_emma; Tomas=bm_lewis; Ruth=bf_isabella; speed=1; pause_seconds=0.35; balance_dialogue_loudness=true",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "ee885d4df086fcddc5e16fc0dc46ac874386a9f7",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob ee885d4df086fcddc5e16fc0dc46ac874386a9f7; media-staging/curriculum1/VERIFICATION.json asset LIS-C2-03; source-script SHA 8a7a4686343b9bf080c1c310d21087bf04e824e3a59302faf9167cab40b43dfb; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/C2-U03-TRANSFER-01-v1.mp3",
@@ -773,25 +670,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening C2",
-        "mode": "Multi-speaker",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "voices_by_speaker": {
-          "Eva": "bf_emma",
-          "Farid": "bm_fable",
-          "June": "bf_isabella"
-        },
-        "speed": 1,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": true
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Multi-speaker; Eva=bf_emma; Farid=bm_fable; June=bf_isabella; speed=1; pause_seconds=0.35; balance_dialogue_loudness=true",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "ac400e76503b399432cbeec94d9ed2dd1313f2d8",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob ac400e76503b399432cbeec94d9ed2dd1313f2d8; media-staging/curriculum1/VERIFICATION.json asset C2-U03-TRANSFER-01; source-script SHA f448b3cc7dd15f946ccded7b269036ebd0418c414a169c612b3ca32e0a34f7d0; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/LIS-C2-04-v1.mp3",
@@ -802,25 +687,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening C2",
-        "mode": "Multi-speaker",
-        "voice_a": "bm_fable",
-        "voice_b": "bf_emma",
-        "voices_by_speaker": {
-          "Chair": "bm_fable",
-          "Ecologist": "bf_emma",
-          "Historian": "bm_lewis"
-        },
-        "speed": 1,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": true
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Multi-speaker; Chair=bm_fable; Ecologist=bf_emma; Historian=bm_lewis; speed=1; pause_seconds=0.35; balance_dialogue_loudness=true",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "09fb59d87b4532d6dc0e5853ba4b168d6299c27e",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 09fb59d87b4532d6dc0e5853ba4b168d6299c27e; media-staging/curriculum1/VERIFICATION.json asset LIS-C2-04; source-script SHA 87ddf59967de912eb2a0bd3768906705ac2b330b80ae037e7988f91ea06e8474; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     },
     {
       "asset_path": "public/foundation-audio/C2-U10-TRANSFER-01-v1.mp3",
@@ -831,24 +704,13 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": {
-        "engine": "Kokoro",
-        "package": "0.9.4",
-        "inference": "local",
-        "preset": "Listening C2",
-        "mode": "Dialogue A/B",
-        "voice_a": "bf_emma",
-        "voice_b": "bm_fable",
-        "voices_by_speaker": {
-          "A": "bf_emma",
-          "B": "bm_fable"
-        },
-        "speed": 1,
-        "pause_seconds": 0.35,
-        "balance_dialogue_loudness": true
-      },
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=1; pause_seconds=0.35; balance_dialogue_loudness=true",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "722cf0c48d2bfa2df902c56b05d5ea487479cd88",
+      "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 722cf0c48d2bfa2df902c56b05d5ea487479cd88; media-staging/curriculum1/VERIFICATION.json asset C2-U10-TRANSFER-01; source-script SHA f31a06d123a56458efe64194a825aa684f42de8949f05ebb7065cdf9a85b9837; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
     }
   ],
   "release_authorized": false,
@@ -879,7 +741,12 @@
       "approved_on": "2026-12-05",
       "rights_decision_ref": "Owner reply in SLE conversation to exact two-file website-use request recorded at https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7427253808",
       "owner_decision_quote": "Đồng ý sử dụng.",
-      "rights_scope": "Use of this exact SHA-256 recording on G Learning educational website only; owner authorization, not independent legal review or release authorization."
+      "rights_scope": "Use of this exact SHA-256 recording on G Learning educational website only; owner authorization, not independent legal review or release authorization.",
+      "model_or_engine": "Kokoro 0.9.4 local inference (original producer sidecar); local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_lewis; speed=0.95; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "approved_by": "Project owner (2026-12-05 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 85cf49b2517811e76bd3e6f755b5b04f27894f66; reviewed project script packet 748d8d4f1eb4af623c3d86c4b0d849aa9506d07b; MP3 and source hashes pinned in this receipt; Owner website-use approval #112 comment 7428355112. Original producer hearing field remains PENDING; Owner hearing PASS recorded separately.",
+      "source_originality_basis": "Project-authored reviewed script and exact original producer-sidecar/MP3 binding; scoped Owner website-use approval. Not independent legal or plagiarism determination."
     },
     {
       "id": "VOC-A1-03-TRANSFER-01",
@@ -903,7 +770,12 @@
       "approved_on": "2026-12-05",
       "rights_decision_ref": "Owner reply in SLE conversation to exact two-file website-use request recorded at https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7427253808",
       "owner_decision_quote": "Đồng ý sử dụng.",
-      "rights_scope": "Use of this exact SHA-256 recording on G Learning educational website only; owner authorization, not independent legal review or release authorization."
+      "rights_scope": "Use of this exact SHA-256 recording on G Learning educational website only; owner authorization, not independent legal review or release authorization.",
+      "model_or_engine": "Kokoro 0.9.4 local inference (original producer sidecar); local checkpoint and voicepack hashes not evidenced.",
+      "voice_or_processing": "Single voice; A=bf_emma; speed=0.9; pause_seconds=0.35; balance_dialogue_loudness=false",
+      "approved_by": "Project owner (2026-12-05 explicit exact-SHA website-use decision)",
+      "provenance_evidence": "Exact original producer sidecar Git blob 5563f9c6f60f382c540c0b915caab179cad41211; reviewed project script packet 748d8d4f1eb4af623c3d86c4b0d849aa9506d07b; MP3 and source hashes pinned in this receipt; Owner website-use approval #112 comment 7428355112. Original producer hearing field remains PENDING; Owner hearing PASS recorded separately.",
+      "source_originality_basis": "Project-authored reviewed script and exact original producer-sidecar/MP3 binding; scoped Owner website-use approval. Not independent legal or plagiarism determination."
     }
   ]
 }
