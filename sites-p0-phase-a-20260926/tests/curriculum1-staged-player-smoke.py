@@ -8,6 +8,14 @@ from playwright.sync_api import sync_playwright
 
 url = sys.argv[1].rstrip('/')
 assert urlsplit(url).hostname == '127.0.0.1' and urlsplit(url).scheme == 'http'
+def launch_browser(pw):
+    # Standard multiprocess Chromium on normal development/CI hosts.
+    # Single-process mode is reserved for constrained local sandboxes.
+    args = ['--autoplay-policy=no-user-gesture-required']
+    if os.environ.get('SLE_QA_SINGLE_PROCESS') == '1':
+        args += ['--no-sandbox', '--single-process', '--no-zygote']
+    return pw.chromium.launch(executable_path=os.environ.get('CHROME_BIN') or None, args=args)
+
 def run_held(pw):
     source = json.loads((Path(__file__).resolve().parents[1] / 'content/curriculum-working-1.0.json').read_text())['curriculum']
     held = [lesson for lesson in source['lessons'] if any(q['type'] != 'extended_response' and q['evidence_weight'] != 1 for q in lesson['activities'])]
@@ -15,8 +23,7 @@ def run_held(pw):
     for lesson in held:
         lesson_id = lesson['id']
         # New isolated profile per lesson; never use or clear a real profile.
-        browser = pw.chromium.launch(executable_path=os.environ.get('CHROME_BIN') or None,
-            args=['--no-sandbox', '--single-process', '--no-zygote', '--autoplay-policy=no-user-gesture-required'])
+        browser = launch_browser(pw)
         try:
             page = browser.new_page()
             page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url + '/') else r.abort())
@@ -75,8 +82,7 @@ with sync_playwright() as pw:
     if '--held' in sys.argv[2:]:
         run_held(pw)
         sys.exit(0)
-    browser = pw.chromium.launch(executable_path=os.environ.get('CHROME_BIN') or None,
-        args=['--no-sandbox', '--single-process', '--no-zygote', '--autoplay-policy=no-user-gesture-required'])
+    browser = launch_browser(pw)
     page = browser.new_page()
     page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url + '/') else r.abort())
     page.goto(url)
