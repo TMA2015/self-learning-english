@@ -1,6 +1,4 @@
-# Temporary development execution ref only. NEVER MERGE this branch.
-# The integration candidate is checked out by immutable SHA; this workflow
-# cannot produce a PR release receipt, use deployment secrets, or deploy.
+# Isolated development execution ref only. NEVER MERGE or use as release receipt.
 name: SLE Curriculum1 isolated development execution
 on:
   push:
@@ -11,54 +9,28 @@ concurrency:
   group: sle-curriculum1-package-dev-only
   cancel-in-progress: false
 jobs:
-  curriculum1-c2-writing-dev-only:
+  curriculum1-writing-source-dev-only:
     if: github.ref == 'refs/heads/qa-only/curriculum1-held-20261205' && github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
-      - name: Checkout immutable candidate (not execution ref)
+      - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 0399e05b89c77efafa0e94325986b21c19d4acde
+          ref: 45b954f2a713c46395f0d1cd529aa56aa3561a23
           persist-credentials: false
           fetch-depth: 0
-      - name: Verify exact candidate and unchanged canonical QA policy
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = '0399e05b89c77efafa0e94325986b21c19d4acde'
-          node scripts/verify-actions-policy.cjs
       - name: Node.js 24
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install pinned pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11.25.0
-      - name: Frozen dependencies
-        working-directory: sites-p0-phase-a-20260926
-        run: pnpm install --frozen-lockfile
-      - name: Verify exact new assembly and integrated Writing media
-        working-directory: sites-p0-phase-a-20260926
+      - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          node scripts/active-release.cjs
-          node tests/current-curriculum-integrity.cjs
-          node tests/current-curriculum-audio-readiness.cjs
-          node - <<'NODE'
-          const fs=require('node:fs'),assert=require('node:assert/strict'),ts=require('typescript');
-          require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
-          const {manifest,source}=require('./scripts/active-release.cjs').verifyActiveRelease();
-          const {curriculum1Binding,matchesCurriculum1Package}=require('./domain/curriculum1-knowledge-projection.ts');
-          const {unitGuideForCatalog}=require('./domain/unit-guide-60.ts');
-          assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256));
-          assert(!matchesCurriculum1Package(manifest.version,'0'.repeat(64)));
-          const guide=unitGuideForCatalog(source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes})),source.course.sequence,curriculum1Binding.version);
-          assert.equal(guide.mappedLessonCount,manifest.lessons);assert.equal(guide.unmappedLessons.length,0);
-          assert.equal(guide.units.filter(u=>u.available).length,60);
-          assert.equal(guide.units.find(u=>u.id==='C2-U10').lessons.filter(l=>l.id==='WRI-C2-05').length,1);
-          console.log('PASS: exact active candidate binding, all 60 Units, one integrated C2 task');
-          NODE
+          test "$(git rev-parse HEAD)" = '45b954f2a713c46395f0d1cd529aa56aa3561a23'
+          node scripts/verify-actions-policy.cjs
+      - name: Verify new exact source projections against candidate and R1
+        working-directory: sites-p0-phase-a-20260926
+        run: node tests/writing-formative-curriculum-sources.mjs
       - name: Report scope
-        run: |
-          echo 'DEV ONLY: exact candidate 0399e05b89c77efafa0e94325986b21c19d4acde; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'DEV ONLY - source projection checks; no provider, no runtime activation, no release or deploy.' >> "$GITHUB_STEP_SUMMARY"
