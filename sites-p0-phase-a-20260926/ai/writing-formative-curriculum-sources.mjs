@@ -587,7 +587,316 @@ const contracts = {
       "includeStart": false
     },
     "revisionMode": "none"
+  },
+  "WRI-A1-05-Q1": {
+    "lessonId": "WRI-A1-05",
+    "level": "A1",
+    "prompt": "Write a friendly message of about 30–50 words to Alex inviting them to one Saturday activity. Say which event you choose, when and where it starts, and one thing Alex should bring or does not need to bring. Use fictional names; do not write a real address or phone number.",
+    "requirements": [
+      "Say which event you choose, when and where it starts, and one thing Alex should bring or does not need to bring."
+    ],
+    "sources": [
+      "Our school garden is open this Saturday from 9:00 to 10:30 in the morning. Meet at the small gate near the gym. We will plant flowers and water vegetables. You do not need to bring tools; the club has them. Bring a bottle of water and wear comfortable shoes. New students can join. If it rains, meet in Room 6 and make plant labels instead. Tell Ms Mai by Friday if you plan to come."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-A1-05",
+      "assetId": "TXT-REA-A1-05"
+    },
+    "audioBinding": {
+      "lessonId": "LIS-A1-06",
+      "assetId": "AUD-LIS-A1-06",
+      "requiresSavedPlayback": true
+    }
+  },
+  "WRI-A2-07-Q1": {
+    "lessonId": "WRI-A2-07",
+    "level": "A2",
+    "prompt": "Write Mia a helpful reply of about 65–90 words. Recommend one event and explain two reasons from the written notice and her message. Include where and when to go and one important limitation or condition. Do not promise that a repair will succeed.",
+    "requirements": [
+      "Recommend one event and explain two reasons from the written notice and her message.",
+      "Include where and when to go and one important limitation or condition.",
+      "Do not promise that a repair will succeed."
+    ],
+    "sources": [
+      "Riverside Clean-up — Saturday, 9:00–11:00 a.m. Meet at the footbridge. The team provides rubbish bags and gloves. Please wear closed shoes. If there is heavy rain, the clean-up will be cancelled. Young volunteers can join with a responsible adult.   Repair Café — Sunday, 2:00–4:00 p.m. Bring a small broken household item or bag to the Community Hall. Volunteer helpers can examine simple problems, including some broken zips. They cannot guarantee that every item can be repaired. A donation is welcome but is not required. Please stay with your item while a volunteer examines it.   Seed Swap — Sunday, 10:00–11:00 a.m. Meet at the community garden. Exchange spare seeds or ask for advice about growing plants in small spaces. Entry is free; if you have no seeds, you can still ask questions."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-A2-08",
+      "assetId": "TXT-REA-A2-08"
+    },
+    "audioBinding": {
+      "lessonId": "LIS-A2-07",
+      "assetId": "AUD-LIS-A2-07",
+      "requiresSavedPlayback": true
+    }
+  },
+  "WRI-B1-08-Q1": {
+    "lessonId": "WRI-B1-08",
+    "level": "B1",
+    "prompt": "Write a 130–170 word recommendation for the school council. Choose one eight-week room pilot. Summarise a useful point for each proposal, use at least one relevant fact from the written briefing and one distinct idea or qualification from the spoken comment, explain a limitation of your preferred proposal, and suggest one realistic way to evaluate the pilot. Your recommendation may differ from the speaker's position if it is well supported.",
+    "requirements": [
+      "Choose one eight-week room pilot.",
+      "Summarise a useful point for each proposal, use at least one relevant fact from the written briefing and one distinct idea or qualification from the spoken comment, explain a limitation of your preferred proposal, and suggest one realistic way to evaluate the pilot."
+    ],
+    "sources": [
+      "The school has enough staff funding to run one eight-week after-school room pilot. The council must select one plan and review its value before asking for a permanent space.   Proposal Q: Quiet Study Zone. The library annex could offer 20 desks on Tuesday and Thursday afternoons. A staff member would supervise independent study. This may help students who cannot work quietly at home. However, group presentations and lively collaboration would not be allowed in this room.   Proposal P: Project Studio. An unused classroom could open on three afternoons each week. Movable tables would support group projects and short presentations. However, supervising equipment and managing noise could cost more staff time.   In a recent questionnaire of 100 students, 62 selected an interest in quiet study and 51 selected an interest in group projects. Students could select both interests, so the figures must not be added together as if the two groups were separate. The questionnaire gives useful feedback but does not prove how many students would attend either room regularly."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-B1-07",
+      "assetId": "TXT-REA-B1-07"
+    },
+    "audioBinding": {
+      "lessonId": "LIS-B1-08",
+      "assetId": "AUD-LIS-B1-08",
+      "requiresSavedPlayback": true
+    }
+  },
+  "WRI-A1-06-Q1": {
+    "lessonId": "WRI-A1-06",
+    "level": "A1",
+    "prompt": "Write 25–40 words to a fictional helper at the Sports Day Snack Table. Ask politely for items shown on the menu, state the quantities and thank the helper. Do not use real personal details.",
+    "requirements": [
+      "Ask politely for items shown on the menu, state the quantities and thank the helper."
+    ],
+    "sources": [
+      "Sports Day Snack Table — Saturday\n\na pear — $2\nan egg wrap — $3\ntwo bananas — $4 (price for both bananas together)\na yogurt — $1\n\nAll prices are for the full menu line. Students can choose one line or more. Please ask politely at the table."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-A1-06",
+      "assetId": "TXT-REA-A1-06"
+    }
+  },
+  "WRI-A2-08-Q1": {
+    "lessonId": "WRI-A2-08",
+    "level": "A2",
+    "prompt": "Write 55–80 words to Harbour Market about the club's picnic order. Explain the difference between the cup packs on the receipt and the packs ordered/received; request a clear correction and finish politely. Do not include real personal information.",
+    "requirements": [
+      "Explain the difference between the cup packs on the receipt and the packs ordered/received; request a clear correction and finish politely."
+    ],
+    "sources": [
+      "SOURCE 1 — HARBOUR MARKET: CLUB PICNIC RECEIPT\n\n1 carton of juice — $4 each — $4\n2 bags of rice — $3 each — $6\n3 packs of paper cups — $2 each — $6\nTOTAL PAID: $16\n\nSOURCE 2 — CUSTOMER MESSAGE\n\nHello. I ordered two packs of paper cups, and I received two, but my receipt lists three. We have some rice for the picnic, but we don't have any spare cup packs. We don't need much more juice. Could you check how many cup packs you charged us for, please? I think the total should be lower. Thank you."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-A2-09",
+      "assetId": "TXT-REA-A2-09"
+    }
+  },
+  "WRI-B1-09-Q1": {
+    "lessonId": "WRI-B1-09",
+    "level": "B1",
+    "prompt": "Write 120–160 words to the fictional community library team. Recommend whether and how to offer reminders. Use the two written sources: include the exact September/October observation, one access concern, one reason the change does not prove causation, and a fair next step. Organise a clear Claim → Reason → Evidence → Limitation → Action paragraph. Do not invent research or include real personal information.",
+    "requirements": [
+      "Recommend whether and how to offer reminders.",
+      "Use the two written sources: include the exact September/October observation, one access concern, one reason the change does not prove causation, and a fair next step.",
+      "Organise a clear Claim → Reason → Evidence → Limitation → Action paragraph."
+    ],
+    "sources": [
+      "SOURCE A — Student suggestion\n\nSome students forget their books when they are busy with other homework. A short reminder before the return date could help us plan. I recommend offering optional library reminders, but students should be able to choose email or a paper note. Not everyone has a phone. The library could ask readers which method they prefer.\n\nSOURCE B — Librarian's note\n\nIn September, 40 borrowed books were returned late. In October, after a trial email reminder was introduced, 25 books were returned late. The change looks encouraging. However, the library also extended its opening hours in October, and we did not record which readers opened the emails. These two months alone cannot show that the reminders caused the reduction. We should compare several more weeks, record which options readers choose, and keep a paper alternative."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-B1-08",
+      "assetId": "TXT-REA-B1-08"
+    }
+  },
+  "WRI-A1-07-Q1": {
+    "lessonId": "WRI-A1-07",
+    "level": "A1",
+    "prompt": "Write 35–50 words to a fictional City Museum helper. Ask politely (1) where to return the audio guide and (2) what languages the guide offers. Include one correct instruction from the museum cards and thank the helper. Do not invent the missing answers or use real personal information.",
+    "requirements": [
+      "Ask politely (1) where to return the audio guide and (2) what languages the guide offers.",
+      "Include one correct instruction from the museum cards and thank the helper.",
+      "Do not invent the missing answers"
+    ],
+    "sources": [
+      "SOURCE A — CITY MUSEUM AUDIO GUIDE CARD\n\nPick up a free audio guide at the Welcome Desk in Room 1.\nFirst, choose a tour on the screen. Then press the green Play button.\nKeep the guide inside the museum. Do not use it in the café.\nBring the guide back before 4:00 p.m.\n\nSOURCE B — VISITOR HELP CARD\n\nA helper is at the Welcome Desk in Room 1. Ask the helper about things you cannot find on the guide card, including the exact return place and which languages the guide offers."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-A1-07",
+      "assetId": "TXT-REA-A1-07"
+    }
+  },
+  "WRI-A2-09-Q1": {
+    "lessonId": "WRI-A2-09",
+    "level": "A2",
+    "prompt": "Write 70–95 words to the fictional photo club organiser. Use the chat and update in REA-A2-10. Include one true experience (ever/never), one completed action at a stated past time, one just/already completed task, one not-yet-completed task, and a realistic next action with the supplied deadline. Be clear about who did what; do not invent facts or use real personal information.",
+    "requirements": [
+      "Include one true experience (ever/never), one completed action at a stated past time, one just/already completed task, one not-yet-completed task, and a realistic next action with the supplied deadline.",
+      "Be clear about who did what"
+    ],
+    "sources": [
+      "SOURCE A — PHOTO CLUB CHAT, THURSDAY AFTERNOON\n\nTara: I have never joined an organised club photo walk. I visited Green Park with my cousin last Sunday and took three photos. I've just uploaded those three photos to our shared folder. I haven't written the captions yet.\n\nSam: I've already made the exhibition poster. I made the title card on Monday. I've never tried photographing at night.\n\nSOURCE B — ORGANISER UPDATE, THURSDAY 4:00 P.M.\n\nWe have already checked the poster size. Tara's three photos are in the shared folder, but her captions have not arrived yet. Please send the captions by Friday at 5:00 p.m. The exhibition opens on Saturday."
+    ],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "readingBinding": {
+      "lessonId": "REA-A2-10",
+      "assetId": "TXT-REA-A2-10"
+    }
+  },
+  "WRI-A1-08-Q1": {
+    "lessonId": "WRI-A1-08",
+    "level": "A1",
+    "prompt": "Write 35–50 words to a fictional new student. Use SOURCE A and SOURCE B: say when and where Monday Reading starts; say when and where Wednesday Art Club starts; explain that Art Club is different from Monday Art; and ask one polite question about a finishing time not given in the notices. Do not invent the answer or include real student names or contact details.",
+    "requirements": [
+      "Use SOURCE A and SOURCE B: say when and where Monday Reading starts; say when and where Wednesday Art Club starts; explain that Art Club is different from Monday Art; and ask one polite question about a finishing time not given in the notices.",
+      "Do not invent the answer"
+    ],
+    "sources": [
+      "SOURCE A — School morning timetable\n\nMONDAY\n8:00 a.m. — Maths — Room 2\n9:00 a.m. — Reading — Room 5\n10:15 a.m. — Art — Room 3\n\nWEDNESDAY\n8:00 a.m. — Science — Lab 1\n9:00 a.m. — Music — Room 4\n10:15 a.m. — PE — Playground\n\nAll times on this card are START times.\n\nSOURCE B — After-school club note\n\nArt Club meets on Wednesday at 3:30 p.m. in Room 3. You do not need to bring your own paint. Ask the teacher if you want to know when the club finishes. The club is separate from Monday's Art lesson."
+    ],
+    "sourceBoundary": {
+      "start": "Assessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-A1-09-Q1": {
+    "lessonId": "WRI-A1-09",
+    "level": "A1",
+    "prompt": "Write 35–50 words to a fictional visitor. Starting at the Brook Town bus stop, explain how to reach the park. Name River Street and the library, give the east-then-north route in order, and add one friendly sentence saying that the exact walking time is not shown. Do not invent street names, distances or real personal information.",
+    "requirements": [
+      "Name River Street and the library, give the east-then-north route in order, and add one friendly sentence saying that the exact walking time is not shown.",
+      "Do not invent street names, distances"
+    ],
+    "sources": [
+      "SOURCE A — Brook Town written map key\n\nAlong River Street, from WEST to EAST, these places appear in this order:\nBUS STOP → LIBRARY → BAKERY → CLINIC.\nThe park is immediately NORTH of the library.\nThe café is immediately SOUTH of the bakery.\nThe school is immediately NORTH of the clinic.\nOn this written map, EAST means RIGHT and NORTH means UP. The places on River Street are on the same straight road. No distances or travel times are shown.\n\nSOURCE B — Visitor help note\n\nTo reach the park from the bus stop, travel EAST along River Street until you reach the library. From the library, turn NORTH to the park. To reach the clinic from the bus stop, continue EAST past the library and the bakery. Ask a helper if you need the walking time: the map key does not provide it."
+    ],
+    "sourceBoundary": {
+      "start": "Assessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-A2-10-Q1": {
+    "lessonId": "WRI-A2-10",
+    "level": "A2",
+    "prompt": "Write 70–95 words for a fictional class newsletter about the garden open day. Include Noor’s arrival, the rain starting while Mia was carrying boxes, the move to the hall, the visitors arriving, and the planting activity. Give a clear time order and one accurate while/when sentence. Do not say the event was cancelled, invent a seedling total, or add real names or addresses.",
+    "requirements": [
+      "Include Noor’s arrival, the rain starting while Mia was carrying boxes, the move to the hall, the visitors arriving, and the planting activity.",
+      "Give a clear time order and one accurate while/when sentence.",
+      "Do not say the event was cancelled, invent a seedling total"
+    ],
+    "sources": [
+      "SOURCE A — Noor’s open-day diary\n\nSATURDAY, 8:30 a.m. — I arrived at the community garden. Volunteers were putting up signs.\n9:00 a.m. — Rain started while Mia was carrying boxes to the outdoor tables.\n9:20 a.m. — We moved the tables into the hall.\n10:00 a.m. — The rain stopped, and our visitors arrived.\n11:00 a.m. — We planted seedlings with the visitors.\n12:10 p.m. — We packed away the tools.\n\nSOURCE B — Organiser’s note\n\nWe did NOT cancel the garden open day. After the rain began, we moved the tables indoors before the visitors arrived. The visitors came at 10:00 a.m., and the planting activity took place later. We did not count the number of seedlings planted."
+    ],
+    "sourceBoundary": {
+      "start": "Assessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-A2-11-Q1": {
+    "lessonId": "WRI-A2-11",
+    "level": "A2",
+    "prompt": "Write a 70–95 word reply to fictional Sam recommending an arts workshop. Compare the two options using exact days, prices and one duration fact. Explain why one fits Sam’s schedule and budget. Mention the camera-loan condition and give a practical next step. Do not invent course quality ratings, discounts or personal contact information.",
+    "requirements": [
+      "Compare the two options using exact days, prices and one duration fact.",
+      "Explain why one fits Sam’s schedule and budget.",
+      "Mention the camera-loan condition and give a practical next step."
+    ],
+    "sources": [
+      "SOURCE A — Arts centre workshop notice\n\nWOOD CRAFT: Thursday, 4:00–5:00 p.m.; $6 per session; tools included; ages 11 and above.\nDIGITAL PHOTOGRAPHY: Saturday, 10:00–11:30 a.m.; $4 per session; bring a camera. A camera can be borrowed free if requested at least 48 hours before the session; ages 11 and above.\nThe notice does not rate the quality of either class. The centre does not offer the two classes at any other times.\n\nSOURCE B — Sam’s message\n\nI am 12. I can attend ONLY on Saturday mornings. I can spend no more than $5 per class, and I do not own a camera. I can contact the centre several days before a class if equipment can be borrowed. I would like to try a practical creative activity."
+    ],
+    "sourceBoundary": {
+      "start": "Assessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B1-10-Q1": {
+    "lessonId": "WRI-B1-10",
+    "level": "B1",
+    "prompt": "Write 120–160 words for a fictional exhibition team explaining what happened to the labels. Include Friday preparation, the envelope left at home, Saturday discovery, the phone call and the sister’s delivery, and the opening outcome. Show the order using suitable past forms (including at least one earlier-past relation and one while/when clause). You may mention Alex’s changed habit. Do not invent visitor complaints, rewrite who printed the labels, or include real addresses.",
+    "requirements": [
+      "Include Friday preparation, the envelope left at home, Saturday discovery, the phone call and the sister’s delivery, and the opening outcome.",
+      "Show the order using suitable past forms (including at least one earlier-past relation and one while/when clause).",
+      "Do not invent visitor complaints, rewrite who printed the labels"
+    ],
+    "sources": [
+      "SOURCE A — Alex’s exhibition diary\n\nOn Friday afternoon, I printed the exhibition labels and put them in an envelope. That evening, I checked the guest list, but I left the envelope on the kitchen table.\nOn Saturday, I arrived at the community hall at 8:00 a.m. and discovered the labels were missing. I realised I had left the envelope at home. While I was calling my sister at 8:10, she found it on the kitchen table. She brought the envelope to the hall at 8:45. We put the labels beside the displays before visitors arrived at 9:00.\nWhen I was younger, I used to keep all exhibition materials in one folder. This year I had separated the labels from the other papers.\n\nSOURCE B — Organiser’s short report\n\nThe Saturday exhibition opened on time at 9:00 a.m. The labels were in place before the visitors came in. Alex printed the labels on Friday; his sister delivered the envelope on Saturday morning. The report does not say that Alex’s sister printed the labels or that visitors saw the temporary problem."
+    ],
+    "sourceBoundary": {
+      "start": "Assessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B1-11-Q1": {
+    "lessonId": "WRI-B1-11",
+    "level": "B1",
+    "prompt": "Write 120–160 words to a fictional school council before its Tuesday vote. Recommend which courtyard project should be prioritised for the next-Friday reading sessions, compare the other project fairly, and include the exact budget, prices and timing constraints. Write at least one cautious if-clause, explain why a result cannot yet be guaranteed, and propose a safety/feasibility next step. Do not claim that a vote, installation or caretaker approval has already happened.",
+    "requirements": [
+      "Recommend which courtyard project should be prioritised for the next-Friday reading sessions, compare the other project fairly, and include the exact budget, prices and timing constraints.",
+      "Write at least one cautious if-clause, explain why a result cannot yet be guaranteed, and propose a safety/feasibility next step.",
+      "Do not claim that a vote, installation or caretaker approval has already happened."
+    ],
+    "sources": [
+      "SOURCE A — Student council project options\n\nThe school council has a maximum budget of $120 for ONE courtyard project this term.\nOPTION A — Portable shade sails: $110. School staff estimate installation could take two days AFTER safety approval. They may offer shade near outdoor reading seats, but installation depends on weather and staff availability.\nOPTION B — Small rainwater tank: $115. It might support garden watering in dry weeks. A licensed installer is required and cannot attend until next month. The tank does NOT provide shade.\nOutdoor reading sessions begin next Friday. Some students have requested shade for those sessions. Garden volunteers also say watering is difficult in dry months.\n\nSOURCE B — Chair’s decision note\n\nThe council will vote on Tuesday. No project has been approved yet. Before buying either option, the caretaker must confirm that the proposed site and equipment are safe. If staff approved the shade sails and conditions were suitable, installation might finish in time for Friday, but there is no guarantee. The tank cannot be installed this week and would not solve the immediate shade problem."
+    ],
+    "sourceBoundary": {
+      "start": "Assessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):",
+      "end": "CORE-4 —",
+      "includeStart": false
+    },
+    "revisionMode": "none"
+  },
+  "WRI-B1-12-Q1": {
+    "lessonId": "WRI-B1-12",
+    "level": "B1",
+    "prompt": "Choose three or four phrases from the Word Bank. Write 3–4 original sentences recommending realistic changes for an after-school club that wants to use fewer disposable materials. Include one sentence explaining what information the club should collect before claiming success. This is a self-practice prompt, not an exact-match scored item; neither word count nor model generation establishes writing ability.",
+    "requirements": [
+      "Choose three or four phrases from the Word Bank.",
+      "Write 3–4 original sentences recommending realistic changes for an after-school club that wants to use fewer disposable materials.",
+      "Include one sentence explaining what information the club should collect before claiming success."
+    ],
+    "sources": [],
+    "sourceBoundary": null,
+    "revisionMode": "none",
+    "wordBankBinding": {
+      "lessonId": "VOC-B1-07"
+    },
+    "wordBank": [
+      "reduce waste",
+      "reusable container",
+      "single-use packaging",
+      "sort waste",
+      "repair rather than replace",
+      "save energy",
+      "public transport",
+      "cut down on",
+      "have an impact on",
+      "raise awareness of",
+      "make a difference",
+      "take practical steps",
+      "conserve water",
+      "long-term effect"
+    ]
   }
+};
+// Private source identity only; not returned to caller or exposed as learner transcript.
+const expectedAudioText = {
+  "WRI-A1-05-Q1": "Good morning, everyone. The school music room is open for a short song workshop this Saturday. Please come to Music Room 2 at eleven o'clock. We will practise two easy songs. Bring a pencil. You do not need to bring an instrument because our school has drums and keyboards. The workshop ends at twelve o'clock. To join, write your name on the music list near the office by Friday.",
+  "WRI-A2-07-Q1": "Hi! Can you help me choose something to do this weekend? The zip on my school bag is broken, and I'd rather repair the bag than buy a new one. I can only go out on Sunday afternoon, after two. My aunt can come with me. I'd like to be indoors because the weather might be rainy. I don't mind making a small donation, but I don't want to pay a fixed entry fee. Could you tell me which event would be useful? And please let me know if they can definitely fix the bag.",
+  "WRI-B1-08-Q1": "I think the Quiet Study Zone is the more practical first pilot. Students have told me that a calm place after class would help them prepare for assessments, and the annex already has desks. Still, we must be careful about the questionnaire. It was sent just before exam week, when students might have been thinking more about silent study than they usually do. I also see the value of a Project Studio for teamwork. Because we can fund only one room, I'd begin with the quiet annex and ask students how often they actually use it. After four weeks, we could collect feedback from students who wanted a project room, too. Then the council would have better evidence before choosing any permanent plan."
 };
 export function curriculumWritingContractIds(){return Object.keys(contracts);}
 export function curriculumWritingContract(id){return Object.hasOwn(contracts,id)?structuredClone(contracts[id]):null;}
@@ -607,7 +916,24 @@ export function resolveCurriculumWritingSource(packageSource,activityId){
   if(typeof text!=='string')return null;
   const a=text.indexOf(start),b=text.indexOf(end,a+start.length);
   if(a<0||b<0||text.indexOf(start,a+1)>=0||text.slice(a+(includeStart?0:start.length),b).trim()!==task.sources[0])return null;
+ }else if(task.readingBinding){
+  const {lessonId,assetId}=task.readingBinding, linked=lessons.filter(x=>x?.id===lessonId);
+  if(linked.length!==1||linked[0].module!=='reading'||linked[0].cefr_target!==task.level)return null;
+  const a=linked[0].reading_asset;
+  if(a?.id!==assetId||a.display_to_learner!==true||a.body!==task.sources[0])return null;
  }else if(task.sources.some(s=>!qs[0].prompt.includes(s)))return null;
+ if(task.audioBinding){
+  const {lessonId,assetId}=task.audioBinding,linked=lessons.filter(x=>x?.id===lessonId);
+  if(linked.length!==1||linked[0].module!=='listening'||linked[0].cefr_target!==task.level)return null;
+  const a=linked[0].audio_asset,w=linked[0].reading_asset;
+  if(a?.id!==assetId||a.source_text!==expectedAudioText[activityId]||a.requires_real_playback!==true||a.transcript_reveal!=='after_submission'||w?.id!==task.readingBinding.assetId||w.body!==task.sources[0])return null;
+ }
+ if(task.wordBankBinding){
+  const linked=lessons.filter(x=>x?.id===task.wordBankBinding.lessonId);
+  if(linked.length!==1||linked[0].module!=='vocabulary'||linked[0].cefr_target!==task.level||!Array.isArray(linked[0].examples))return null;
+  const words=linked[0].examples.filter(x=>typeof x==='string'&&!x.startsWith('INDEPENDENT WORKED MODEL')).map(x=>x.split(' · ')[0]);
+  if(JSON.stringify(words)!==JSON.stringify(task.wordBank))return null;
+ }
  if(task.baselineBoundary){
   const text=l.explanation?.en,{start,end,includeStart}=task.baselineBoundary;
   if(typeof text!=='string')return null;
