@@ -69,6 +69,26 @@ const tasks={
       "explain two changes of genre function (not merely formality), one change to preserve uncertainty, and one substantive change to organisation or reasoning.",
       "Quote the actual before/after wording of at least one change."
     ]
+  },
+  "WRI-C2-05-Q1": {
+    "lessonId": "WRI-C2-05",
+    "prompt": "write a 380–500-word report (advisory range, not a score) to the steering group. Attribute both written sources and the recorded contribution, compare selection and representation, distinguish deposit from public-use permission, give a conditional recommendation and state which decision remains unapproved. Include a plausible counter-position and a reasoned response. Preserve uncertainty and allow multiple defensible proposals. Keep V1 before self-review, then revise into V2; attach a 3-entry revision log (original claim, evidence or reader concern, changed claim/structure and why). Include one personally relevant optional extension: choose a new non-sensitive topic, identify two written genres and a rights-cleared spoken source to investigate later, specify one lexical/register target, one evidence-check strategy and one practice/review action. No compulsory disclosures, external account or paid AI; extension planning does not require sourcing material now.",
+    "sourceText": "Written source A, project note: The archive has indexed every recording received during a six-week invitation. Contributors were asked to record an everyday sound and explain its significance; the invitation was circulated through three neighbourhood groups. People could choose whether to contribute. Indexing is complete, but the project has no register of all potential contributors or of sounds that were not submitted. Staff propose a small listening exhibit using a subset of recordings, with selection criteria documented.\nWritten source B, participant letter: Some contributors welcome an exhibit but worry that a selection of familiar sounds could imply that everyone shares the same experience of a place. They propose including contrasting explanations of a sound where contributors have permitted this. Permission to store a recording is not necessarily permission to play it publicly. The letter asks the group to distinguish absence from the exhibit from absence in the neighbourhood. It does not request that all recordings be played.\nNeutral learner audio orientation: hear a fresh interview about selecting and presenting archive material. Take attributed notes. Do not reveal the recording script in hints, learner instructions or AI context before the independent listening stage.",
+    "revisionScope": "full-draft-pair",
+    "requirements": [
+      "Attribute both written sources and the recorded contribution, compare selection and representation, distinguish deposit from public-use permission, give a conditional recommendation and state which decision remains unapproved.",
+      "Include a plausible counter-position and a reasoned response.",
+      "Keep V1 before self-review, then revise into V2; attach a 3-entry revision log (original claim, evidence or reader concern, changed claim/structure and why)."
+    ],
+    "media": {
+      "lessonId": "WRI-C2-05",
+      "activityId": "WRI-C2-05-Q1",
+      "transferId": "C2-U10-TRANSFER-01",
+      "source": "Interviewer: The indexing report sounds like a completion milestone. Does it mean the archive is ready for a public exhibit?\n\nCoordinator: It means we can locate and describe everything we received. It doesn't establish that the material represents the whole neighbourhood, or that every recording may be made public. Some contributors agreed to deposit a file for research but asked to be consulted about public playback. The agreement attached to each file has to be checked individually.\n\nInterviewer: Would a selection of contrasting explanations make the exhibit more representative?\n\nCoordinator: It could make the interpretation less one-dimensional. I would resist calling that representativeness, though. We would be selecting contrasting accounts because they illuminate a question, not drawing a sample from a known population. A single sound can have different associations without either account being a mistake.\n\nInterviewer: What would you recommend now?\n\nCoordinator: Prepare a small selection plan that records why each item is proposed, checks permissions and invites feedback on the interpretation. If a recording cannot be cleared, it stays out of the public exhibit. We could use a short written description only if that use is independently permitted. The steering group has not approved an exhibit, and I would not ask it to approve a claim of comprehensive coverage. I would ask it to consider a bounded proposal that can be amended when contributors raise concerns.",
+      "url": "/foundation-audio/C2-U10-TRANSFER-01-v1.mp3",
+      "duration": 79.128,
+      "sha256": "df3513ef0ef64cbc0022c6083bf6625ea5d26816cb2bbf7f2abca08548df44c7"
+    }
   }
 };
 export function c2WritingSourceContract(id){
