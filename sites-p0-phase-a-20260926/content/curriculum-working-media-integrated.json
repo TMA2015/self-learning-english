@@ -4,7 +4,7 @@
   "baseline_manifest_blob": "26266f2e6cd5049d414d92a05ac2722b06d83c7f",
   "baseline_rights_blob": "4136e0720a24333d0e2f3b575283abe9af63df6d",
   "owner_decision_blob": "92e397dd83a49b379027ad6caa20db9540eb6af8",
-  "verification_blob": "3277fbb4b69aa7226a5b6b0ae54224a42d875916",
+  "verification_blob": "4c56ba3df56d0d29a13838163765c7ac32699943",
   "lesson_manifest": {
     "LIS-A2-01": {
       "source": "Woman: Hello. Is the library workshop still open for registration?\nMan: Yes. It is this Saturday at ten thirty in the morning.\nWoman: Is it the workshop about growing herbs?\nMan: That's right. Please bring a small container, but we will provide the seeds and soil.\nWoman: Great. Is there a fee?\nMan: No, it is free. Please arrive ten minutes early.\nWoman: Thank you. I'll be there at ten twenty.",
@@ -432,9 +432,11 @@
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
-      "model_or_engine": "Owner-produced Kokoro local official model/voices per attestation; local weight digests unknown",
-      "voice_or_processing": "Historical LIS-B2-01 exact individual voice IDs unknown",
-      "remaining_rights_gate": "technical/media QA pending; not release authorization"
+      "model_or_engine": "Kokoro 0.9.4 local inference (original producer sidecar; official models/voices attested by owner)",
+      "voice_or_processing": "Dialogue A/B; reported producer voice mapping A=bf_emma; B=bf_isabella; speed=0.9486; pause_seconds=0.399; balance_dialogue_loudness=false; 24000 Hz mono MP3",
+      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "producer_sidecar_git_sha": "c34f4022f928b6e239aff1e1d10cd487387b563e",
+      "provenance_evidence": "Original sidecar recovered in ee8a2f2d5627ae32d9ca6ba9dbd721e6f5305ab8; Issue #112 comment 7253689322; exact MP3 SHA and script parity; owner hearing PASS separate from export-time PENDING; local weight digests unavailable."
     },
     {
       "asset_path": "public/foundation-audio/LIS-B2-02-v1.mp3",
@@ -852,7 +854,7 @@
   "release_authorized": false,
   "import_authorized": false,
   "media01": "NOT_TESTED",
-  "notes": "33 version-aware lesson mappings (34 recordings including historical LIS-B1-04-v1), 6 distinct held transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 original scoped owner rights attestations plus 2 exact-SHA website-use approvals in pending_assets (pending delivery, not pending owner permission), historical LIS-B2-01 exact voice IDs unknown. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import.",
+  "notes": "33 version-aware lesson mappings (34 recordings including historical LIS-B1-04-v1), 6 distinct held transfer mappings. Keep this file and transcript/sidecar sources outside public. Not imported by active runtime. Stage only exact MP3 bytes in disposable QA build. Preserve existing 44 rights entries; 17 original scoped owner rights attestations plus 2 exact-SHA website-use approvals in pending_assets (pending delivery, not pending owner permission), historical LIS-B2-01 original producer sidecar recovered from ee8a2f2d, with exact voice IDs. Do not treat candidate rights strings as approved legacy register rows or bypass strict rights/provenance checks. 11 new lessons have weight 0 intentionally and are not schema-valid for scored import.",
   "pending_assets": [
     {
       "id": "LIS-B1-04",

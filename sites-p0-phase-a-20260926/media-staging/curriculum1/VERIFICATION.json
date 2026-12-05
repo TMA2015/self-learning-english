@@ -1,5 +1,5 @@
 {
-  "status": "17_MP3_HASH_AND_DECODE_PASS_16_ORIGINAL_SIDECARS",
+  "status": "17_MP3_HASH_AND_DECODE_PASS_17_ORIGINAL_SIDECARS",
   "owner_rights_decision": "92e397dd83a49b379027ad6caa20db9540eb6af8",
   "archives": [
     {
@@ -83,7 +83,7 @@
       "sha256": "a80eed5d52c6e881c4761583c596f6313f14b0f6f15c6fa083a1593ae6eacd58",
       "git_blob_sha1": "e28998a076b179536cc144b43cbc12c37c9014ec",
       "decoded_seconds": 83.929125,
-      "container_seconds": 84.0,
+      "container_seconds": 84,
       "peak_dbfs": -2.44,
       "sidecar": "C1-U10-TRANSFER-01-v1.json",
       "sidecar_sha256": "041035e6640d41b56b0d407547eaea6f3da568f107a5b436b1f076b93de375f3",
@@ -130,7 +130,7 @@
           "Farid": "bm_fable",
           "June": "bf_isabella"
         },
-        "speed": 1.0,
+        "speed": 1,
         "pause_seconds": 0.35,
         "balance_dialogue_loudness": true
       }
@@ -161,7 +161,7 @@
           "A": "bf_emma",
           "B": "bm_fable"
         },
-        "speed": 1.0,
+        "speed": 1,
         "pause_seconds": 0.35,
         "balance_dialogue_loudness": true
       }
@@ -175,7 +175,24 @@
       "decoded_seconds": 119.392,
       "container_seconds": 119.448,
       "peak_dbfs": -3.267,
-      "sidecar": null
+      "sidecar": "LIS-B2-01-v1.json",
+      "sidecar_sha256": "86ce418f14816e0888a5b3bd67444a8d68ced0a9be69f2556fee4b00514ba434",
+      "sidecar_git_blob_sha1": "c34f4022f928b6e239aff1e1d10cd487387b563e",
+      "source_sha256": "d3ff29610866c42649b41abfb4922b796ac6c1c6325366cb710941904a7f201d",
+      "turns": 9,
+      "generator": {
+        "engine": "Kokoro",
+        "package": "0.9.4",
+        "inference": "local",
+        "preset": "Listening A2",
+        "mode": "Dialogue A/B",
+        "voice_a": "bf_emma",
+        "voice_b": "bf_isabella",
+        "speed": 0.9486,
+        "pause_seconds": 0.399,
+        "balance_dialogue_loudness": false
+      },
+      "sidecar_recovery_ref": "ee8a2f2d5627ae32d9ca6ba9dbd721e6f5305ab8; Issue #112 comment 7253689322"
     },
     {
       "id": "LIS-B2-02",
@@ -237,7 +254,7 @@
       "bytes": 808584,
       "sha256": "f8530881abbb6c7c3cb924e924028318d01051f481735a22466fde46aa1c5592",
       "git_blob_sha1": "6bc2d5c37165af465d62e28a0e5b4fcda1fafa13",
-      "decoded_seconds": 113.0,
+      "decoded_seconds": 113,
       "container_seconds": 113.064,
       "peak_dbfs": -3.619,
       "sidecar": "LIS-B2-04-v1.json",
@@ -391,7 +408,7 @@
         "voices_by_speaker": {
           "A": "bf_emma"
         },
-        "speed": 1.0,
+        "speed": 1,
         "pause_seconds": 0.35,
         "balance_dialogue_loudness": false
       }
@@ -423,7 +440,7 @@
           "Owen": "bm_fable",
           "Priya": "bf_isabella"
         },
-        "speed": 1.0,
+        "speed": 1,
         "pause_seconds": 0.35,
         "balance_dialogue_loudness": false
       }
@@ -456,7 +473,7 @@
           "Tomas": "bm_lewis",
           "Ruth": "bf_isabella"
         },
-        "speed": 1.0,
+        "speed": 1,
         "pause_seconds": 0.35,
         "balance_dialogue_loudness": true
       }
@@ -488,15 +505,15 @@
           "Ecologist": "bf_emma",
           "Historian": "bm_lewis"
         },
-        "speed": 1.0,
+        "speed": 1,
         "pause_seconds": 0.35,
         "balance_dialogue_loudness": true
       }
     }
   ],
   "limitations": [
-    "LIS-B2-01 original sidecar not supplied",
     "no new encoded alignment or product/device QA",
     "no deployment authorization"
-  ]
+  ],
+  "prior_verification_blob": "3277fbb4b69aa7226a5b6b0ae54224a42d875916"
 }

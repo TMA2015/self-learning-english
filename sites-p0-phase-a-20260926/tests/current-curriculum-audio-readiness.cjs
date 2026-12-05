@@ -68,7 +68,7 @@ if(process.argv[2]==='--curriculum1-staging'){
     }
   }
   // Exact additional Owner approval, 2026-12-05, Issue #112 / 7428355112.
-  // The original 17-record approval and verification evidence stay immutable.
+  // The original 17-record approval stays immutable; recovered original producer metadata is linked to its exact prior Git evidence.
   const additional={
     'LIS-B1-04':{file:'LIS-B1-04-v2',sha:'5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51',side:'85cf49b2517811e76bd3e6f755b5b04f27894f66',seconds:84.576},
     'VOC-A1-03-TRANSFER-01':{file:'VOC-A1-03-TRANSFER-01-v1',sha:'d2b0559afc5d279bc7cf16f63ad0680de2a3dae4dbe161d83474c24b960b127c',side:'5563f9c6f60f382c540c0b915caab179cad41211',seconds:6.048}
@@ -126,7 +126,7 @@ if(process.argv[2]==='--curriculum1-staging'){
     bytesTotal+=bytes.length;sidecars++;
   }
   assert.equal(lessonsStaged+transfersStaged,19);
-  assert.equal(sidecars,18);
+  assert.equal(sidecars,19);
   assert.equal(Object.keys(input.transfer_manifest).length,6);
   const lessonRecordings=Object.values(input.lesson_manifest).flatMap(row=>[row,...(row.revisions??[])]);
   assert.equal(lessonRecordings.length,lessons.length+1,'retain only the approved extra historical revision');
