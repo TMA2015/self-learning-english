@@ -31,7 +31,26 @@ const versionParts=v=>v.split('.').map(Number);
 const oldParts=versionParts(candidate.schema_version),newParts=versionParts(active.version);
 const firstDifference=newParts.findIndex((n,i)=>n!==oldParts[i]);
 assert(firstDifference===-1||newParts[firstDifference]>oldParts[firstDifference],'Active release cannot downgrade the last reviewed baseline');
-assert.deepEqual(source.lessons.slice(0,candidate.lessons.length),candidate.lessons,'Current accumulation milestone preserves released lessons; reviewed corrections require explicit change-specific gate');
+if(active.version==='1.34.0'){
+ const readPinned=(p,blob)=>{const bytes=fs.readFileSync(path.join(root,p));assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex'),blob,p+' exact reviewed composition');return JSON.parse(bytes);};
+ const working=readPinned('content/curriculum-working-1.0.json','fce3d00c68a13cb63b2992c9e390365fedc286e5').curriculum;
+ const predecessor=readPinned('content/curriculum-1.33.0-candidate.json','363c96cc76d3670285aa05a46b58a2085b4345be');
+ assert.equal(active.rawSha256,'9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725');
+ assert.equal(active.canonicalSha256,'090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da');
+ const back=structuredClone(predecessor);back.schema_version=working.schema_version;back.status=working.status;let weights=0;const heldLessons=new Set();
+ for(const l of working.lessons)for(const q of l.activities)if(q.type!=='extended_response'&&q.evidence_weight===0){
+  assert.equal(l.module,'listening');const item=back.lessons.find(x=>x.id===l.id).activities.find(x=>x.id===q.id);
+  assert.equal(item.evidence_weight,1);item.evidence_weight=0;weights++;heldLessons.add(l.id);
+ }
+ assert.equal(weights,66);assert.equal(heldLessons.size,11);assert.deepEqual(back,working,'Only reviewed 66 Listening weights and assembly metadata differ from reconciled source');
+ const prior=structuredClone(source);
+ assert.deepEqual(prior.lessons.slice(predecessor.lessons.length).map(l=>l.id),['WRI-C2-01','WRI-C2-02','WRI-C2-03','WRI-C2-04','WRI-C2-05']);
+ assert.deepEqual(prior.course.sequence.slice(predecessor.course.sequence.length),prior.lessons.slice(predecessor.lessons.length).map(l=>l.id));
+ prior.lessons=prior.lessons.slice(0,predecessor.lessons.length);prior.course.sequence=prior.course.sequence.slice(0,predecessor.course.sequence.length);
+ const newRubrics=Object.keys(prior.rubrics).filter(id=>!Object.hasOwn(predecessor.rubrics,id));assert.deepEqual(newRubrics,['RUBRIC-WRITING-C2']);delete prior.rubrics[newRubrics[0]];
+ prior.schema_version=predecessor.schema_version;assert.deepEqual(prior,predecessor,'Only five reviewed C2 lessons and their rubric metadata appended');
+ assert.deepEqual(source.lessons.slice(0,candidate.lessons.length).map(l=>l.id),candidate.lessons.map(l=>l.id),'Preserve historical lesson identity/order');
+}else assert.deepEqual(source.lessons.slice(0,candidate.lessons.length),candidate.lessons,'Current accumulation milestone preserves released lessons; reviewed corrections require explicit change-specific gate');
 assert.deepEqual(source.course.sequence.slice(0,candidate.course.sequence.length),candidate.course.sequence,'Current milestone preserves released sequence');
 for(const [id,rubric] of Object.entries(candidate.rubrics))assert.deepEqual(source.rubrics[id],rubric,'Historical rubric modified: '+id);
 const coreRunner=fs.readFileSync(path.join(root,'scripts/qa-free-first.mjs'),'utf8');
