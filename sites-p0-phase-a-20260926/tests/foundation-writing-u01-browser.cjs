@@ -23,6 +23,7 @@ const root=path.resolve(__dirname,'..');
  '    scores:null,level:null,canEstimateLevel:false}};',
  ' }}}',
  'export function browserTutorConfigured(){return true}',
+  'export function browserFormativeWritingProvider(){throw Error("Unexpected Curriculum review in Foundation course-only fixture")}',
  'export function readAIFailure(){return null}',
  'export function resetAIFailure(){}',
  ].join('\n');

@@ -1,0 +1,85 @@
+import React from 'react';
+import {runCurriculumFixture} from './writing-curriculum-fixture.jsx';
+import {createRoot} from 'react-dom/client';
+import {AnyTopicWritingReview} from '../app/any-topic-writing-review';
+import {STUDIO_WORKSPACE_KEY} from '../app/writing-studio-document';
+import {readStudioReviewHistory} from '../app/writing-studio-history';
+
+type QAGlobal=Window&{sleQARequests?:unknown[];sleQAUnavailable?:boolean};
+const qa=window as QAGlobal;
+const result=document.getElementById('sle-test-result')!;
+const phase=new URL(location.href).searchParams.get('phase');
+const assert=(ok:unknown,message:string)=>{if(!ok)throw Error(message)};
+const wait=async<T,>(get:()=>T|undefined|null|false,message:string):Promise<T>=>{
+ for(let i=0;i<350;i++){const value=get();if(value)return value;await new Promise(r=>setTimeout(r,40));}
+ throw Error('Timeout: '+message);
+};
+const button=(doc:Document,label:string)=>Array.from(doc.querySelectorAll('button')).find(b=>!b.disabled&&b.textContent?.trim().includes(label));
+const click=(doc:Document,label:string)=>{const b=button(doc,label);if(!b)throw Error('Missing button '+label);b.click()};
+function selectFeedbackVersion(doc:Document,version:number){
+ const select=doc.getElementById('feedbackVersion');
+ if(!select||select.tagName!=='SELECT'||!('value' in select)||typeof select.value!=='string')throw Error('Missing or invalid submitted-version selector');
+ select.value=String(version);
+ assert(select.value===String(version),'Submitted version '+version+' is not selectable');
+}
+const read=()=>localStorage.getItem(STUDIO_WORKSPACE_KEY);
+const project=()=>JSON.parse(read()||'{}');
+const text1='I like the school reading club. We read stories together.';
+const text2='I like the school reading club because we share stories and discuss new words.';
+async function run(){
+ if(phase==='curriculum-save'||phase==='curriculum-restore'||phase==='foundation-route')return runCurriculumFixture(phase,result);
+ if(phase==='save')localStorage.removeItem(STUDIO_WORKSPACE_KEY);
+ qa.sleQARequests=[];
+ createRoot(document.getElementById('app')!).render(<AnyTopicWritingReview/>);
+ await wait(()=>button(document,'Open Guided Writing Studio'),'guided entry');
+ click(document,'Open Guided Writing Studio');
+ const frame=await wait(()=>document.querySelector<HTMLIFrameElement>('iframe[title="Writing Studio planning and writing workspace"]'),'frame');
+ const doc=await wait(()=>{const d=frame.contentDocument;return d?.getElementById('nativeStudioReview')&&typeof (frame.contentWindow as Window&{sleStudioOpenReview?:unknown})?.sleStudioOpenReview==='function'?d:null},'native bridge');
+ if(phase==='save'){
+  const write=(value:string)=>{
+   const tab=doc.querySelector<HTMLButtonElement>('[data-tab="write"]')!;
+   tab.click();
+   const draft=doc.getElementById('draft') as HTMLTextAreaElement;
+   draft.value=value;
+   draft.dispatchEvent(new Event('input',{bubbles:true}));
+   doc.querySelector<HTMLButtonElement>('[data-tab="review"]')!.click();
+   (doc.getElementById('submit') as HTMLButtonElement).click();
+  };
+  write(text1);
+  await wait(()=>project().versions?.length===1,'V1 save');
+  assert(qa.sleQARequests!.length===0,'No AI request from submit');
+  (doc.getElementById('nativeStudioReview') as HTMLButtonElement).click();
+  await wait(()=>button(document,'Get AI feedback'),'V1 AI entry');
+  click(document,'Get AI feedback');
+  await wait(()=>readStudioReviewHistory(read(),1).length===1,'V1 native review persisted');
+  assert(readStudioReviewHistory(read(),1)[0].feedback.totalScore===18,'V1 score');
+  click(document,'Return to writing');
+  write(text2);
+  await wait(()=>project().versions?.length===2,'V2 save');
+  selectFeedbackVersion(doc,2);
+  (doc.getElementById('nativeStudioReview') as HTMLButtonElement).click();
+  await wait(()=>button(document,'Get AI feedback'),'V2 AI entry');
+  click(document,'Get AI feedback');
+  await wait(()=>readStudioReviewHistory(read(),2).length===1,'V2 native review persisted');
+  assert(readStudioReviewHistory(read(),2)[0].feedback.totalScore===24,'V2 score');
+  await wait(()=>document.querySelector('[aria-label="Formative revision comparison"]')?.textContent?.includes('18/30 → 24/30'),'revision comparison');
+  assert(qa.sleQARequests!.length===2,'Exactly two explicit mock requests');
+  assert(JSON.stringify(qa.sleQARequests).includes(text2),'exact draft reached mock');
+  qa.sleQAUnavailable=true;
+  click(document,'Request updated AI feedback');
+  await wait(()=>document.body.textContent?.includes('Synthetic provider unavailable'),'service failure');
+  assert(readStudioReviewHistory(read(),2).length===1,'Prior saved score retained');
+  result.textContent='PASS_SAVE_REASSESS';
+ }else if(phase==='restore'){
+  assert(project().versions?.length===2,'Restore two submitted versions');
+  assert(readStudioReviewHistory(read(),1)[0]?.feedback.totalScore===18,'Restore V1');
+  assert(readStudioReviewHistory(read(),2)[0]?.feedback.totalScore===24,'Restore V2');
+  doc.querySelector<HTMLButtonElement>('[data-tab="review"]')!.click();
+  selectFeedbackVersion(doc,2);
+  (doc.getElementById('nativeStudioReview') as HTMLButtonElement).click();
+  await wait(()=>document.body.textContent?.includes('Writing score: 24/30'),'restore actual React reviewer');
+  assert(qa.sleQARequests!.length===0,'Restore without provider request');
+  result.textContent='PASS_RESTORE';
+ }else throw Error('Unknown phase');
+}
+run().catch(e=>{result.textContent='FAIL '+String(e)+' '+String((e as Error).stack).slice(0,1200)});

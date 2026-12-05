@@ -49,7 +49,7 @@ assert(browser.includes("resetAIFailure")&&browser.includes("readAIFailure"));
 assert(browser.includes('await getToken(appCheckInstance)'));
 assert(read('infrastructure/ai/firebase-request-lifecycle.ts').includes('timeoutMs=60_000'),'Slow Gemini requests need sixty-second deadline');
 assert(browser.includes("SafeProviderError('app-check-permission')"));
-assert(browser.includes('input.writingStudioStructured?3200:2400')&&browser.includes('responseSchema:writingStudioOutputSchema')&&!/generationConfig:\s*\{[^}]*temperature\s*:/s.test(browser));
+assert(browser.includes('input.writingStudioStructured?3200:2400')&&browser.includes('responseSchema:writingStudioOutputSchema')&&browser.includes('...(input.writingFormative?{temperature:input.temperature}:{})'));
 assert(!home.includes('>Private preview</span>'));
 assert(home.includes('✦ AI Writing · optional'));
 
