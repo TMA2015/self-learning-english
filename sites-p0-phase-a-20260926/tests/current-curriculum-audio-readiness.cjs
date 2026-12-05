@@ -190,6 +190,26 @@ for (const lesson of pronunciation) {
   assert(Array.isArray(lesson.audio_model?.text), `${lesson.id}: invalid ordered model text`);
   validateAudio(lesson, pronunciationManifest[lesson.id], 'Pronunciation', lesson.audio_model.text);
 }
+// Integrated Writing audio is not an extra Listening lesson or score.
+const integrated=curriculum.lessons.filter(l=>l.module==='writing'&&l.audio_asset?.requires_real_playback);
+if(integrated.length){
+ const media=require('../content/c2-writing-media.json');
+ assert.equal(integrated.length,1);
+ const lesson=integrated[0];
+ assert.equal(lesson.id,media.lessonId);assert.equal(lesson.activities[0].id,media.activityId);
+ assert.equal(lesson.activities[0].evidence_weight,0);
+ assert.equal(lesson.audio_asset.source_text,media.source);
+ assert.equal(lesson.audio_asset.transcript_reveal,'after_submission');
+ assert.equal(media.transferId,'C2-U10-TRANSFER-01');
+ assert.equal(media.url,'/foundation-audio/'+media.transferId+'-v1.mp3');
+ assert(Number.isFinite(media.duration)&&media.duration>0);
+ assert.match(media.sha256,/^[a-f0-9]{64}$/);
+ const bytes=fs.readFileSync(path.join(root,'public',media.url.slice(1)));
+ assert(bytes.length>=10000);assert.equal(sha256(bytes),media.sha256);
+ const record=rightsByPath.get('public'+media.url);
+ assert(record&&record.release_clearance==='APPROVED');assert.equal(record.sha256,media.sha256);
+ assert(!lesson.explanation.en.includes(media.source.slice(0,80)),'Recording-only transcript leaked in learner explanation');
+}
 // A released manifest must cover exactly the active lessons. Future staged
 // media can be integrated only with the separately reviewed candidate, not
 // by allowing an unexplained extra entry in this active release gate.
@@ -201,4 +221,4 @@ const r=resolveListeningAudio,l=listeningRecordings;
 assert.equal(r(id,old.source,old),old);assert.equal(r(id,next.source,old),null);assert.equal(r(id,old.source,entry),entry);assert.equal(r(id,next.source,entry),next);assert.equal(r(id,next.source+' ',entry),null);assert.equal(r(id,undefined,entry),null);assert.equal(r('LIS-B1-05',old.source,entry),null);assert.equal(l(id,entry).length,2);
 for(const revision of [{...next,source:old.source},{...next,url:old.url},{...next,sha256:undefined},{...next,sha256:'wrong'},{...next,duration:0},{...next,url:'https://external.test/x.mp3'},{...next,url:'/foundation-audio/LIS-B1-05-v2.mp3'}]){assert.equal(r(id,old.source,{...old,revisions:[revision]}),null)}
 assert.deepEqual(l(id,{...old,revisions:{}}),[]);assert.equal(r(id,old.source,{...old,duration:NaN}),null);assert.equal(r(id,'',entry),null);
-console.log(JSON.stringify({result:'PASS',curriculum:curriculum.schema_version,listening:listening.length,pronunciation:pronunciation.length,allRequiredAudioVerified:true,revisionSelectionVerified:true}));
+console.log(JSON.stringify({result:'PASS',curriculum:curriculum.schema_version,listening:listening.length,pronunciation:pronunciation.length,integratedWriting:integrated.length,allRequiredAudioVerified:true,revisionSelectionVerified:true}));

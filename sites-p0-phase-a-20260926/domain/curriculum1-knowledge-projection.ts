@@ -4,7 +4,7 @@ import type {SeedLesson} from './academic';
  * after a unique immutable Curriculum 1.0 package is assembled and verified.
  * The working source's 1.32.0 version is not a release identity. */
 export type Curriculum1Binding=Readonly<{version:string;digest:string}>;
-export const curriculum1Binding:Curriculum1Binding|null={version:"1.33.0",digest:"b293fa94e3acce3139a11be2e15441339c58663dc2aaa591102087af4d240c74"};
+export const curriculum1Binding:Curriculum1Binding|null={version:"1.34.0",digest:"090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da"};
 
 export function matchesCurriculum1Package(version:string,digest:string,binding:Curriculum1Binding|null=curriculum1Binding):boolean{
  if(!binding||!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(binding.version))return false;
