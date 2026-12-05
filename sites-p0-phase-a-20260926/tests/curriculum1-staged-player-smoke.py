@@ -121,7 +121,51 @@ def run_package(pw):
     finally:
         browser.close()
 
+def run_unit_transfer(pw):
+    browser=launch_browser(pw)
+    try:
+        page=browser.new_page()
+        page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') else r.abort())
+        for unit in ['B2-U04','C1-U03','C1-U10','C2-U03']:
+            page.goto(url+'/?unit='+unit)
+            page.get_by_text('Exact Unit transfer QA '+unit,exact=True).wait_for(timeout=120000)
+            task=page.locator('[data-unit-transfer="'+unit+'-TRANSFER-01"]')
+            task.wait_for()
+            page.wait_for_function("() => document.querySelector('[data-unit-transfer] audio')?.readyState >= 1")
+            media=task.locator('audio').evaluate("a => ({duration:a.duration,src:a.getAttribute('src')})")
+            assert media['duration']>0 and media['src'].endswith(unit+'-TRANSFER-01-v1.mp3')
+            assert task.get_by_role('button',name='Finish response').is_disabled()
+            assert not task.get_by_text('Self-check · not assessed',exact=True).count()
+            if unit=='C1-U10':
+                assert task.get_by_text('35 group and 31 individual bookings',exact=False).count()==1
+            print('PASS: '+unit+' mounted; actual audio metadata and pre-playback guard',flush=True)
+        # One actual representative playback/revision path; do not repeat every recording.
+        task=page.locator('[data-unit-transfer="C2-U03-TRANSFER-01"]')
+        task.get_by_label('Your attributed notes').fill('Synthetic browser fixture only.')
+        task.get_by_role('button',name='Play full audio').click()
+        task.get_by_text('Full audio played.',exact=True).wait_for(timeout=180000)
+        task.get_by_label('Your response',exact=True).fill('Synthetic response to verify interaction, not a model answer.')
+        task.get_by_role('button',name='Finish response').click()
+        task.get_by_text('Self-check · not assessed',exact=True).wait_for()
+        task.get_by_role('button',name='Revise response').click()
+        assert task.get_by_role('button',name='Finish response').is_disabled()
+        task.get_by_role('button',name='Play full audio').click()
+        task.get_by_text('Full audio played.',exact=True).wait_for(timeout=180000)
+        task.get_by_label('Your response',exact=True).fill('Synthetic revised response.')
+        task.get_by_role('button',name='Finish response').click()
+        task.get_by_text('Responses in this session (2)',exact=True).wait_for()
+        assert page.evaluate('window.readSyntheticAttempts()')==[]
+        page.goto(url+'/?unit=C2-U10')
+        page.get_by_role('region',name='Integrated transfer status').wait_for()
+        assert not page.locator('[data-unit-transfer]').count()
+        print('PASS: representative C2-U03 playback, response, replay/revision and no learner evidence; C2-U10 HOLD retained',flush=True)
+    finally:
+        browser.close()
+
 with sync_playwright() as pw:
+    if '--unit-transfer' in sys.argv[2:]:
+        run_unit_transfer(pw)
+        sys.exit(0)
     if '--package' in sys.argv[2:]:
         run_package(pw)
         sys.exit(0)

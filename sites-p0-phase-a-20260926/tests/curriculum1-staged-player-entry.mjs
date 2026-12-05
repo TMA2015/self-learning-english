@@ -2,6 +2,7 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {FoundationDemo} from '../app/foundation';
+import {UnitBrowser} from '../app/unit-browser';
 import {localAcademicRuntime} from '../infrastructure/browser/local-runtime';
 import {Curriculum1RouteTransfer} from '../app/curriculum1-route-transfer';
 import receipt from '../content/curriculum-working-media-integrated.json';
@@ -19,6 +20,24 @@ async function boot(){
  const held=source.lessons.flatMap(l=>l.activities.filter(q=>q.type!=='extended_response'&&q.evidence_weight!==1).map(q=>q.id));
  const full=await service.preview(source);
  if(full.token||JSON.stringify(full.errors.sort())!==JSON.stringify(held.map(id=>id+': objective explanation/weight required.').sort())||held.length!==66)throw Error('Unexpected full importer result');
+ const unitId=new URLSearchParams(location.search).get('unit');
+ if(unitId!==null){
+  const preview=await service.preview(candidate);
+  if(preview.errors.length||!preview.token||preview.digest!==curriculum1Binding?.digest)throw Error('Exact package preview failed');
+  if((await service.catalog()).version!==candidate.schema_version)await service.importPackage(candidate,preview.token,true);
+  const catalog=await service.catalog();
+  if(catalog.curriculum1Projection!==candidate.schema_version)throw Error('Projection not granted');
+  const units=unitGuideForCatalog(catalog.lessons,catalog.course.sequence,catalog.curriculum1Projection);
+  if(!units.units.some(u=>u.id===unitId))throw Error('Unknown Unit');
+  window.readSyntheticAttempts=async()=>(await service.catalog()).attempts;
+  document.querySelector('#status').textContent='Exact Unit transfer QA '+unitId;
+  function UnitPilot(){
+   const [selected,setSelected]=React.useState(unitId),[level,setLevel]=React.useState(unitId.slice(0,2));
+   return React.createElement(UnitBrowser,{lessons:catalog.lessons,projectionVersion:catalog.curriculum1Projection,attempts:catalog.attempts,courseOrder:catalog.course.sequence,level,selectedId:selected,onLevel:setLevel,onSelectUnit:setSelected,disabled:false,onOpenLesson:()=>{}});
+  }
+  createRoot(document.querySelector('#app')).render(React.createElement(UnitPilot));
+  return;
+ }
  const packageLesson=new URLSearchParams(location.search).get('package');
  if(packageLesson!==null){
   const selectedLesson=candidate.lessons.find(l=>l.id===packageLesson);
