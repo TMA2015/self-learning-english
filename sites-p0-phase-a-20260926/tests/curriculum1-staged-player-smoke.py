@@ -85,8 +85,9 @@ def run_package(pw):
         page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') else r.abort())
         def lesson(lesson_id):
             page.goto(url+'/?package='+lesson_id)
-            page.get_by_text('Exact Curriculum 1.0 package 1.33.0',exact=False).wait_for(timeout=120000)
-            panel=page.locator('[data-curriculum1-knowledge="1.33.0"]')
+            version=json.loads((Path(__file__).resolve().parents[1] / 'content/active-release.json').read_text())['version']
+            page.get_by_text('Exact Curriculum 1.0 package '+version,exact=False).wait_for(timeout=120000)
+            panel=page.locator('[data-curriculum1-knowledge="'+version+'"]')
             panel.wait_for(timeout=30000)
             return panel
         for lesson_id,transfer_id,sample in [
@@ -156,9 +157,11 @@ def run_unit_transfer(pw):
         task.get_by_text('Responses in this session (2)',exact=True).wait_for()
         assert page.evaluate('window.readSyntheticAttempts()')==[]
         page.goto(url+'/?unit=C2-U10')
-        page.get_by_role('region',name='Integrated transfer status').wait_for()
+        status=page.get_by_role('region',name='Integrated transfer status')
+        status.get_by_text('Open WRI-C2-05 below.',exact=False).wait_for()
         assert not page.locator('[data-unit-transfer]').count()
-        print('PASS: representative C2-U03 playback, response, replay/revision and no learner evidence; C2-U10 HOLD retained',flush=True)
+        assert page.get_by_text('LESSON 3 · WRI-C2-05',exact=True).count()==1
+        print('PASS: representative C2-U03 playback/revision, zero learner evidence; C2-U10 shares WRI-C2-05',flush=True)
     finally:
         browser.close()
 
@@ -168,7 +171,8 @@ def run_c2_writing(pw):
         page = browser.new_page()
         page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url + '/') else r.abort())
         page.goto(url+'/?writing-c2=1')
-        page.get_by_text('C2 candidate 244 lessons / 1542 activities',exact=False).wait_for(timeout=120000)
+        release=json.loads((Path(__file__).resolve().parents[1] / 'content/active-release.json').read_text())
+        page.get_by_text(f"C2 candidate {release['lessons']} lessons / {release['activities']} activities",exact=False).wait_for(timeout=120000)
         print('PASS: actual 244-lesson importer and five exact Writing source bindings; digest '+page.evaluate('window.c2CandidateDigest'),flush=True)
         assert 'The indexing report sounds like a completion milestone' not in page.locator('body').inner_text()
         page.get_by_role('button',name='Start practice',exact=True).click()

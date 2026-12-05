@@ -42,6 +42,7 @@ if(process.argv[2]==='--curriculum1-staging'){
 }
 const {source,manifest}=require('../scripts/active-release.cjs').verifyActiveRelease();
 const historical=[
+  ["content/curriculum-1.33.0-candidate.json","363c96cc76d3670285aa05a46b58a2085b4345be"],
   [
     "content/batches/f2-bulk12-a1a2b1-12-lessons-v125-draft.json",
     "82cbfb238bf227c180cc9a00462bb32fc98ab24f"

@@ -8,8 +8,9 @@ import {Curriculum1RouteTransfer} from '../app/curriculum1-route-transfer';
 import receipt from '../content/curriculum-working-media-integrated.json';
 import working from '../content/curriculum-working-1.0.json';
 import seed from '../content/academic-seed-v1.json';
-import candidate from '../content/curriculum-1.33.0-candidate.json';
-import c2Candidate from '../content/curriculum-1.34.0-candidate.json';
+import candidate from '../content/active-curriculum.json';
+import activeRelease from '../content/active-release.json';
+const c2Candidate=candidate;
 import c2Media from '../content/c2-writing-media.json';
 import {c2WritingSourceContract,c2WritingContractIds} from '../ai/writing-formative-c2-sources.mjs';
 import {resolveC2LinkedWriting} from '../ai/writing-formative-c2-saved.mjs';
@@ -30,9 +31,9 @@ async function boot(){
   if(preview.errors.length||!preview.token)throw Error('C2 full candidate preview: '+preview.errors.join(';'));
   if((await service.catalog()).version!==c2Candidate.schema_version)await service.importPackage(c2Candidate,preview.token,true);
   const catalog=await service.catalog(),binding={version:preview.version,digest:preview.digest};
-  if(catalog.version!==c2Candidate.schema_version||catalog.lessons.length!==244||c2Candidate.lessons.reduce((n,l)=>n+l.activities.length,0)!==1542||catalog.curriculum1Projection)throw Error('C2 isolated package identity/count');
-  const guide=unitGuideForCatalog(catalog.lessons,catalog.course.sequence,binding.version,binding);
-  if(guide.mappedLessonCount!==244||guide.unmappedLessons.length||guide.units.filter(u=>u.lessons.length).length!==60)throw Error('C2 mapping');
+  if(catalog.version!==c2Candidate.schema_version||catalog.lessons.length!==activeRelease.lessons||c2Candidate.lessons.reduce((n,l)=>n+l.activities.length,0)!==activeRelease.activities||catalog.curriculum1Projection!==c2Candidate.schema_version||binding.digest!==activeRelease.canonicalSha256)throw Error('C2 isolated package identity/count');
+  const guide=unitGuideForCatalog(catalog.lessons,catalog.course.sequence,catalog.curriculum1Projection);
+  if(guide.mappedLessonCount!==activeRelease.lessons||guide.unmappedLessons.length||guide.units.filter(u=>u.lessons.length).length!==60)throw Error('C2 mapping');
   const pkg={id:c2Candidate.package_id,version:binding.version,digest:binding.digest,source:c2Candidate};
   for(const activityId of c2WritingContractIds()){
    const task=c2WritingSourceContract(activityId),lesson=c2Candidate.lessons.find(l=>l.id===task.lessonId);
@@ -50,7 +51,7 @@ async function boot(){
    return {submit:await reject(()=>service.submit(attemptId)),transcript:await reject(()=>service.transcript(attemptId))};
   };
   window.c2CandidateDigest=preview.digest;
-  document.querySelector('#status').textContent='C2 candidate 244 lessons / 1542 activities; five source bindings and all 60 Units verified; no active projection';
+  document.querySelector('#status').textContent='C2 candidate '+activeRelease.lessons+' lessons / '+activeRelease.activities+' activities; five source bindings and all 60 Units verified; exact active candidate projection';
   function WritingPilot(){
    const [requested,setRequested]=React.useState('WRI-C2-05');
    return React.createElement(FoundationDemo,{skill:'writing',requestedLessonId:requested,onRequestedLessonHandled:()=>setRequested(null)});
@@ -84,9 +85,9 @@ async function boot(){
   if(preview.errors.length||!preview.token||preview.digest!==curriculum1Binding?.digest||preview.version!==curriculum1Binding?.version)throw Error('Exact package preview failed: '+preview.errors.slice(0,3).join(';'));
   if((await service.catalog()).version!==candidate.schema_version)await service.importPackage(candidate,preview.token,true);
   const catalog=await service.catalog();
-  if(catalog.version!==candidate.schema_version||catalog.curriculum1Projection!==candidate.schema_version||catalog.lessons.length!==239||candidate.lessons.reduce((n,l)=>n+l.activities.length,0)!==1537)throw Error('Full candidate projection/catalog mismatch');
+  if(catalog.version!==candidate.schema_version||catalog.curriculum1Projection!==candidate.schema_version||catalog.lessons.length!==activeRelease.lessons||candidate.lessons.reduce((n,l)=>n+l.activities.length,0)!==activeRelease.activities)throw Error('Full candidate projection/catalog mismatch');
   const guide=unitGuideForCatalog(catalog.lessons,catalog.course.sequence,catalog.curriculum1Projection);
-  if(guide.mappedLessonCount!==239||guide.unmappedLessons.length||guide.units.length!==60)throw Error('Unit navigation mismatch');
+  if(guide.mappedLessonCount!==activeRelease.lessons||guide.unmappedLessons.length||guide.units.length!==60)throw Error('Unit navigation mismatch');
   // Check all exact media bindings once in this isolated profile, not every playback cycle again.
   if(!sessionStorage.getItem('package-media-verified')){
    for(const lesson of candidate.lessons.filter(l=>l.module==='listening')){
@@ -97,7 +98,7 @@ async function boot(){
    sessionStorage.setItem('package-media-verified','1');
   }
   window.readSyntheticAttempts=async()=>(await service.catalog()).attempts;
-  document.querySelector('#status').textContent='Exact Curriculum 1.0 package '+candidate.schema_version+' · 239 lessons / 1537 activities · 239 mapped · 33 Listening bindings';
+  document.querySelector('#status').textContent='Exact Curriculum 1.0 package '+candidate.schema_version+' · '+activeRelease.lessons+' lessons / '+activeRelease.activities+' activities · '+guide.mappedLessonCount+' mapped · '+candidate.lessons.filter(l=>l.module==='listening').length+' Listening bindings';
   function PackagePilot(){
    const [requested,setRequested]=React.useState(packageLesson);
    return React.createElement(FoundationDemo,{skill:selectedLesson.module,requestedLessonId:requested,onRequestedLessonHandled:()=>setRequested(null)});
