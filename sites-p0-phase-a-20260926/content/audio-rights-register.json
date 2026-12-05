@@ -1001,18 +1001,20 @@
       "asset_path": "public/foundation-audio/C2-U10-TRANSFER-01-v1.mp3",
       "sha256": "df3513ef0ef64cbc0022c6083bf6625ea5d26816cb2bbf7f2abca08548df44c7",
       "git_blob_sha1": "a23618b51bd1096e64f43312a4b20b45d24d335f",
-      "source_originality": "PROJECT_ORIGIN_OWNER_ATTESTED",
-      "release_clearance": "OWNER_WEBSITE_USE_APPROVED_EXACT_SHA_ONLY",
+      "source_originality": "VERIFIED",
+      "release_clearance": "APPROVED",
       "owner_audio_qa": "PASS",
       "approved_on": "2026-11-28",
       "rights_decision_ref": "docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md",
       "model_or_engine": "Owner-produced Kokoro 0.9.4, local inference; official model/voices per scoped Owner attestation; local checkpoint and voicepack hashes not evidenced.",
       "voice_or_processing": "Dialogue A/B; A=bf_emma; B=bm_fable; speed=1; pause_seconds=0.35; balance_dialogue_loudness=true",
-      "remaining_rights_gate": "technical/media QA pending; not release authorization",
+      "remaining_rights_gate": "Exact-SHA website-use clearance only; no production release authority.",
       "producer_sidecar_git_sha": "722cf0c48d2bfa2df902c56b05d5ea487479cd88",
       "approved_by": "Project owner (2026-11-28 explicit exact-SHA website-use decision)",
       "provenance_evidence": "Exact original producer sidecar Git blob 722cf0c48d2bfa2df902c56b05d5ea487479cd88; media-staging/curriculum1/VERIFICATION.json asset C2-U10-TRANSFER-01; source-script SHA f31a06d123a56458efe64194a825aa684f42de8949f05ebb7065cdf9a85b9837; exact MP3 SHA and original owner decision docs/curriculum/SLE_CURRICULUM_1_AUDIO_OWNER_RIGHTS_DECISION_20261128.md.",
-      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination."
+      "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination.",
+      "curriculum1_lesson_or_transfer_id": "C2-U10-TRANSFER-01",
+      "owner_website_use_confirmation": "Scoped exact SHA approval for G Learning educational website only."
     }
   ],
   "owner_originality_attestation": {
