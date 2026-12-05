@@ -12,12 +12,12 @@ jobs:
   curriculum1-writing-source-dev-only:
     if: github.ref == 'refs/heads/qa-only/curriculum1-held-20261205' && github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 04702943ce15b310a79b1f0b5a2e95e822710953
+          ref: 3d9de02225a652b772f942fe8f5906f94c745a14
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '04702943ce15b310a79b1f0b5a2e95e822710953'
+          test "$(git rev-parse HEAD)" = '3d9de02225a652b772f942fe8f5906f94c745a14'
           node scripts/verify-actions-policy.cjs
       - name: Verify affected source, rubric and shared saved review behavior
         working-directory: sites-p0-phase-a-20260926
@@ -37,5 +37,21 @@ jobs:
           node tests/writing-formative-score.mjs
           node tests/writing-formative-review.mjs
           node tests/writing-formative-c2-saved.mjs
+      - name: Install pinned pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Frozen dependencies
+        working-directory: sites-p0-phase-a-20260926
+        run: pnpm install --frozen-lockfile
+      - name: Install isolated Chromium
+        run: |
+          python3 -m pip install --user playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Academic service and native browser
+        working-directory: sites-p0-phase-a-20260926
+        run: |
+          node tests/academic.cjs
+          node tests/curriculum1-staged-player.cjs --verify-linked-writing
       - name: Report scope
-        run: echo 'DEV ONLY - shared saved review behavior with synthetic repository/provider; no real provider, no browser verdict, no release or deploy.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'DEV ONLY - linked Writing service and native Chromium; synthetic provider only, no release or deploy.' >> "$GITHUB_STEP_SUMMARY"
