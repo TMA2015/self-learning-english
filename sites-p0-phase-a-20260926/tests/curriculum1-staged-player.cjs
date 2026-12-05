@@ -4,7 +4,9 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http
 const {spawn,spawnSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const manifest=require('../content/curriculum-working-media-integrated.json');
-const verify=process.argv[2]==='--verify-held';
+const verifyHeld=process.argv[2]==='--verify-held';
+const verifyPackage=process.argv[2]==='--verify-package';
+const verify=verifyHeld||verifyPackage;
 const python=process.env.PYTHON_BIN||(process.platform==='win32'?'python':'python3');
 function run(command,args){
  console.log('QA:',command,...args);
@@ -22,7 +24,7 @@ function preflight(){
  run(process.execPath,['tests/current-curriculum-audio-readiness.cjs','--curriculum1-staging',path.join(root,'content/curriculum-working-1.0.json')]);
 }
 (async()=>{
- if(process.argv.length>(verify?3:2))throw Error('Usage: node tests/curriculum1-staged-player.cjs [--verify-held]');
+ if(process.argv.length>(verify?3:2))throw Error('Usage: node tests/curriculum1-staged-player.cjs [--verify-held|--verify-package]');
  if(verify)preflight();
  const {build}=await import('vite'),out=fs.mkdtempSync(path.join(os.tmpdir(),'sle-c1-player-'));
  const files=new Map([...manifest.staged_assets,...manifest.pending_assets].map(a=>['/'+a.target_path.slice(7),path.join(root,a.source_path)]));
@@ -33,7 +35,7 @@ function preflight(){
  server=http.createServer((req,res)=>{
  const u=req.url;
  // The held rehearsal selects its lesson using a query string.
- if(u==='/'||u?.startsWith('/?held=')){res.setHeader('Content-Type','text/html;charset=utf-8');res.end('<meta charset=utf-8><link rel="stylesheet" href="/style.css"><p id=status>Starting</p><main id=app></main><script src=/player.js></script>');return}
+ if(u==='/'||u?.startsWith('/?held=')||u?.startsWith('/?package=')){res.setHeader('Content-Type','text/html;charset=utf-8');res.end('<meta charset=utf-8><link rel="stylesheet" href="/style.css"><p id=status>Starting</p><main id=app></main><script src=/player.js></script>');return}
  const css=fs.readdirSync(out).find(n=>n.endsWith('.css'));
  const file=files.get(u)??(u==='/player.js'?path.join(out,'player.js'):u==='/style.css'&&css?path.join(out,css):null);
  if(!file){res.writeHead(404).end();return}
@@ -45,13 +47,13 @@ function preflight(){
  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{cleanup();process.exit(signal==='SIGINT'?130:143)});
  if(verify){
   await new Promise((resolve,reject)=>{
-   smoke=spawn(python,[path.join(__dirname,'curriculum1-staged-player-smoke.py'),url,'--held'],{cwd:root,stdio:'inherit'});
+   smoke=spawn(python,[path.join(__dirname,'curriculum1-staged-player-smoke.py'),url,verifyPackage?'--package':'--held'],{cwd:root,stdio:'inherit'});
    const timer=setTimeout(()=>{smoke.kill();reject(Error('Held player rehearsal exceeded 60 minutes'))},3600000);
    smoke.once('error',e=>{clearTimeout(timer);reject(e)});
    smoke.once('exit',(code,signal)=>{clearTimeout(timer);code===0?resolve():reject(Error('Held player rehearsal failed: '+(signal??code)))});
   });
   cleanup();
-  console.log('HELD_PLAYER_QA_PASS: isolated fixture only; no release or real score activation.');
+  console.log(verifyPackage?'CURRICULUM1_PACKAGE_QA_PASS: isolated full candidate only; no release.':'HELD_PLAYER_QA_PASS: isolated fixture only; no release or real score activation.');
  }
  }catch(e){cleanup();throw e}
 })().catch(e=>{console.error(e);process.exitCode=1});

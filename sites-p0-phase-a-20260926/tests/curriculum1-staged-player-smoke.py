@@ -78,7 +78,53 @@ def run_held(pw):
         finally:
             browser.close()
 
+def run_package(pw):
+    browser=launch_browser(pw)
+    try:
+        page=browser.new_page()
+        page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') else r.abort())
+        def lesson(lesson_id):
+            page.goto(url+'/?package='+lesson_id)
+            page.get_by_text('Exact Curriculum 1.0 package 1.33.0',exact=False).wait_for(timeout=120000)
+            panel=page.locator('[data-curriculum1-knowledge="1.33.0"]')
+            panel.wait_for(timeout=30000)
+            return panel
+        for lesson_id,transfer_id,sample in [
+            ('SPE-A1-01','SPE-A1-01-transfer-origin',"I'm Robin. I'm from Australia. Where are you from?"),
+            ('VOC-A1-02','VOC-A1-02-transfer-frequency','How often does Mina swim? She sometimes swims.'),
+            ('GRA-A2-01','GRA-A2-01-transfer-tense','Sam usually practises piano. Sam is drawing. Sam knows the teacher.')
+        ]:
+            panel=lesson(lesson_id)
+            transfer=panel.locator('[data-transfer-id="'+transfer_id+'"]')
+            check=transfer.get_by_role('button',name='Compare with model')
+            assert check.is_disabled()
+            transfer.locator('textarea').fill(sample)
+            check.click()
+            transfer.get_by_text('Self-comparison · no automatic grading',exact=True).wait_for()
+            assert page.evaluate('window.readSyntheticAttempts()')==[]
+            print('PASS: '+lesson_id+' exact version-bound independent practice',flush=True)
+        panel=lesson('GRA-A2-15')
+        panel.get_by_text('Polite desire:',exact=False).first.wait_for()
+        print('PASS: GRA-A2-15 exact version-bound teaching bridge',flush=True)
+        panel=lesson('VOC-A1-03')
+        route=panel.get_by_role('region',name='Optional listening route practice')
+        route.get_by_label('Turn left',exact=True).check()
+        route.get_by_label('Park',exact=True).check()
+        check=route.get_by_role('button',name='Check your answers')
+        assert check.is_disabled()
+        route.get_by_role('button',name='Play full audio').click()
+        route.get_by_text('Full audio played.',exact=True).wait_for(timeout=18000)
+        check.click()
+        route.get_by_text('Question 1: correct. Question 2: correct.',exact=True).wait_for()
+        assert page.evaluate('window.readSyntheticAttempts()')==[]
+        print('PASS: VOC-A1-03 exact version-bound map/audio/feedback; no saved score',flush=True)
+    finally:
+        browser.close()
+
 with sync_playwright() as pw:
+    if '--package' in sys.argv[2:]:
+        run_package(pw)
+        sys.exit(0)
     if '--held' in sys.argv[2:]:
         run_held(pw)
         sys.exit(0)

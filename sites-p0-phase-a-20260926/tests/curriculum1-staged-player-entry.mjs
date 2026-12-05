@@ -7,6 +7,9 @@ import {Curriculum1RouteTransfer} from '../app/curriculum1-route-transfer';
 import receipt from '../content/curriculum-working-media-integrated.json';
 import working from '../content/curriculum-working-1.0.json';
 import seed from '../content/academic-seed-v1.json';
+import candidate from '../content/curriculum-1.33.0-candidate.json';
+import {curriculum1Binding} from '../domain/curriculum1-knowledge-projection';
+import {unitGuideForCatalog} from '../domain/unit-guide-60';
 async function boot(){
  if(location.hostname!=='127.0.0.1')throw Error('Loopback only');
  if(!sessionStorage.getItem('synthetic-c1-session') && localStorage.length)throw Error('Fresh QA profile required');
@@ -16,6 +19,35 @@ async function boot(){
  const held=source.lessons.flatMap(l=>l.activities.filter(q=>q.type!=='extended_response'&&q.evidence_weight!==1).map(q=>q.id));
  const full=await service.preview(source);
  if(full.token||JSON.stringify(full.errors.sort())!==JSON.stringify(held.map(id=>id+': objective explanation/weight required.').sort())||held.length!==66)throw Error('Unexpected full importer result');
+ const packageLesson=new URLSearchParams(location.search).get('package');
+ if(packageLesson!==null){
+  const selectedLesson=candidate.lessons.find(l=>l.id===packageLesson);
+  if(!selectedLesson)throw Error('Unknown package lesson');
+  const preview=await service.preview(candidate);
+  if(preview.errors.length||!preview.token||preview.digest!==curriculum1Binding?.digest||preview.version!==curriculum1Binding?.version)throw Error('Exact package preview failed: '+preview.errors.slice(0,3).join(';'));
+  if((await service.catalog()).version!==candidate.schema_version)await service.importPackage(candidate,preview.token,true);
+  const catalog=await service.catalog();
+  if(catalog.version!==candidate.schema_version||catalog.curriculum1Projection!==candidate.schema_version||catalog.lessons.length!==239||candidate.lessons.reduce((n,l)=>n+l.activities.length,0)!==1537)throw Error('Full candidate projection/catalog mismatch');
+  const guide=unitGuideForCatalog(catalog.lessons,catalog.course.sequence,catalog.curriculum1Projection);
+  if(guide.mappedLessonCount!==239||guide.unmappedLessons.length||guide.units.length!==60)throw Error('Unit navigation mismatch');
+  // Check all exact media bindings once in this isolated profile, not every playback cycle again.
+  if(!sessionStorage.getItem('package-media-verified')){
+   for(const lesson of candidate.lessons.filter(l=>l.module==='listening')){
+    const row=receipt.lesson_manifest[lesson.id],expected=[row,...(row.revisions??[])].find(x=>x.source===lesson.audio_asset.source_text);
+    const actual=await service.lesson(lesson.id,candidate.schema_version);
+    if(!expected||actual.audio?.url!==expected.url||actual.audio.duration!==expected.duration||'audio_asset' in actual.lesson||actual.lesson.activities.some(q=>'answer' in q||'feedback' in q))throw Error('Package media/disclosure mismatch '+lesson.id);
+   }
+   sessionStorage.setItem('package-media-verified','1');
+  }
+  window.readSyntheticAttempts=async()=>(await service.catalog()).attempts;
+  document.querySelector('#status').textContent='Exact Curriculum 1.0 package '+candidate.schema_version+' · 239 lessons / 1537 activities · 239 mapped · 33 Listening bindings';
+  function PackagePilot(){
+   const [requested,setRequested]=React.useState(packageLesson);
+   return React.createElement(FoundationDemo,{skill:selectedLesson.module,requestedLessonId:requested,onRequestedLessonHandled:()=>setRequested(null)});
+  }
+  createRoot(document.querySelector('#app')).render(React.createElement(PackagePilot));
+  return;
+ }
  // Distinct synthetic package: never label this subset as the full candidate.
  const heldLessonIds=source.lessons.filter(l=>l.activities.some(q=>held.includes(q.id))).map(l=>l.id);
  const selected=new URLSearchParams(location.search).get('held');
