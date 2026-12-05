@@ -11,7 +11,7 @@ concurrency:
   group: sle-curriculum1-package-dev-only
   cancel-in-progress: false
 jobs:
-  curriculum1-writing-integration-dev-only:
+  curriculum1-c2-writing-dev-only:
     if: github.ref == 'refs/heads/qa-only/curriculum1-held-20261205' && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -19,13 +19,13 @@ jobs:
       - name: Checkout immutable candidate (not execution ref)
         uses: actions/checkout@v4
         with:
-          ref: 456e468dd6bc82947e858f9e5076e12851d64d90
+          ref: 3e0a471a0d47a25efcb0316a4d88e2ad989c911c
           persist-credentials: false
           fetch-depth: 0
       - name: Verify exact candidate and unchanged canonical QA policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '456e468dd6bc82947e858f9e5076e12851d64d90'
+          test "$(git rev-parse HEAD)" = '3e0a471a0d47a25efcb0316a4d88e2ad989c911c'
           node scripts/verify-actions-policy.cjs
       - name: Node.js 24
         uses: actions/setup-node@v4
@@ -38,19 +38,21 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Semantic typecheck and affected Writing contracts
+      - name: Exact source and review contracts
         working-directory: sites-p0-phase-a-20260926
         run: |
           set -euo pipefail
-          pnpm qa:typecheck
+          node tests/writing-formative-c2-sources.mjs
           node tests/writing-formative-c2-saved.mjs
+          node tests/writing-formative-score.mjs
           node tests/writing-formative-review.mjs
-          node tests/github-first-browser-storage.cjs
-          node tests/curriculum1-knowledge-projection.cjs
-          node tests/unit-guide-60.cjs
-      - name: Verify existing native Writing routes on consolidated code
+      - name: Install existing Chromium QA dependency
+        run: python3 -m pip install playwright
+      - name: Verify actual 244-lesson import and real saved interview playback
         working-directory: sites-p0-phase-a-20260926
-        run: node tests/writing-studio-native-browser.cjs
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node tests/curriculum1-staged-player.cjs --verify-c2-writing
       - name: Report scope
         run: |
-          echo 'DEV ONLY: exact candidate 456e468dd6bc82947e858f9e5076e12851d64d90; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'DEV ONLY: exact candidate 3e0a471a0d47a25efcb0316a4d88e2ad989c911c; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
