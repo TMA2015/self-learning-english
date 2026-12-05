@@ -11,44 +11,29 @@ concurrency:
   group: sle-curriculum1-package-dev-only
   cancel-in-progress: false
 jobs:
-  curriculum1-held-dev-only:
+  curriculum1-media-dev-only:
     if: github.ref == 'refs/heads/qa-only/curriculum1-held-20261205' && github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 10
     steps:
       - name: Checkout immutable candidate (not execution ref)
         uses: actions/checkout@v4
         with:
-          ref: dc33681dd03b04fb07188d507e8b9b3f71ad9c43
+          ref: fb7a8f882ed742fe5bcadbee5a87c8535745ed39
           persist-credentials: false
           fetch-depth: 0
       - name: Verify exact candidate and unchanged canonical QA policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'dc33681dd03b04fb07188d507e8b9b3f71ad9c43'
+          test "$(git rev-parse HEAD)" = 'fb7a8f882ed742fe5bcadbee5a87c8535745ed39'
           node scripts/verify-actions-policy.cjs
       - name: Node.js 24
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install pinned pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11.25.0
-      - name: Frozen dependencies
+      - name: Strict exact asset rights and integrity (changed media only)
         working-directory: sites-p0-phase-a-20260926
-        run: pnpm install --frozen-lockfile
-      - name: Python and Chromium
-        run: |
-          set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/sle-qa-python"
-          "$RUNNER_TEMP/sle-qa-python/bin/python" -m pip install 'playwright==1.56.0'
-          echo "PYTHON_BIN=$RUNNER_TEMP/sle-qa-python/bin/python" >> "$GITHUB_ENV"
-          "$RUNNER_TEMP/sle-qa-python/bin/python" -m playwright install --with-deps chromium
-          "$RUNNER_TEMP/sle-qa-python/bin/python" -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); page=b.new_page(); page.set_content('<p>browser ready</p>'); assert page.locator('p').inner_text()=='browser ready'; b.close(); p.stop()"
-      - name: Exact full package and five remaining delivery checks
-        working-directory: sites-p0-phase-a-20260926
-        run: node tests/curriculum1-staged-player.cjs --verify-package
+        run: node tests/audio-rights-release-gate.cjs --require-clearance
       - name: Report scope
         run: |
-          echo 'DEV ONLY: exact candidate dc33681dd03b04fb07188d507e8b9b3f71ad9c43; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'DEV ONLY: exact candidate fb7a8f882ed742fe5bcadbee5a87c8535745ed39; no release, import to LIVE, merge, or score activation.' >> "$GITHUB_STEP_SUMMARY"
