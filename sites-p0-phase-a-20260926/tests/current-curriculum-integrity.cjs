@@ -230,4 +230,18 @@ for(const l of source.lessons){assert(!lessons.has(l.id));lessons.add(l.id);
  }
 }
 assert.equal(lessons.size,manifest.lessons);assert.equal(items.size,manifest.activities);
+const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
+const {matchesCurriculum1Package}=require('../domain/curriculum1-knowledge-projection.ts');
+if(manifest.version==='1.34.0'){
+ assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256),'Exact package projection must be active');
+ const catalog=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
+ const guide=unitGuideForCatalog(catalog,source.course.sequence,manifest.version);
+ assert.equal(guide.units.length,60);assert.equal(guide.units.filter(u=>u.available).length,60);
+ assert.equal(guide.mappedLessonCount,catalog.length);assert.equal(guide.unmappedLessons.length,0);
+ const mapped=guide.units.flatMap(u=>u.lessons);
+ assert.equal(new Set(mapped.map(l=>l.id)).size,catalog.length);
+ assert(mapped.every(l=>catalog.find(x=>x.id===l.id)===l),'No duplicate learner history');
+ assert.equal(unitGuideForCatalog(catalog,source.course.sequence,manifest.version,null).mappedLessonCount<catalog.length,true,'Unverified package cannot activate extended mapping');
+}
+
 console.log(JSON.stringify({gate:'CURRENT_CURRICULUM_INTEGRITY',result:'PASS',version:manifest.version,lessons:lessons.size,activities:items.size,objective,historicalSources:historical.length}));
