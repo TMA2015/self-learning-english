@@ -18,11 +18,11 @@ function test(name,args=qaTestArgs(name),collect=false){
 run(pnpm,["run","qa:typecheck"]);
 test("stage3-release-activation-gate.cjs");
 test("audio-rights-release-gate.cjs",["--require-clearance"]);
-test("english-tutor-knowledge-only.cjs");
 // Fail closed, but collect independent cheap contract failures in one pass.
 const browserChecks=new Set(["storage-chromium-smoke.cjs","storage-ui-browser.cjs","learning-visual-browser.cjs","foundation-compact-browser.cjs","adaptive-practice-browser.cjs","sle-combined-ui-browser.cjs","writing-studio-native-browser.cjs","p0-writing-review-browser.cjs","foundation-writing-home-browser.cjs"]);
 if([...browserChecks].some(name=>!releaseTests.includes(name)))throw Error("Browser scope not registered");
 const failed=[];
+if(!test("english-tutor-knowledge-only.cjs",[],true))failed.push("english-tutor-knowledge-only.cjs");
 for(const [scope,names] of Object.entries(releaseGroups)){
  console.log("\nRELEASE CONTRACTS: "+scope);
  for(const name of names.filter(n=>!browserChecks.has(n)))if(!test(name,qaTestArgs(name),true))failed.push(name);
