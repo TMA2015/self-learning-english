@@ -63,6 +63,8 @@ const coreTests=[
   "writing-studio-v14-integration.mjs",
   "writing-studio-adaptive.mjs",
   "writing-studio-history.mjs",
+  "writing-ai-on-demand.cjs",
+  "writing-formative-curriculum-sources.mjs",
   "writing-formative-score.mjs",
   "writing-formative-review.mjs",
   "writing-formative-c2-sources.mjs",
@@ -317,8 +319,7 @@ export const releaseGroups={
     "learning-visual-browser.cjs",
     "foundation-compact-browser.cjs",
     "adaptive-practice-browser.cjs",
-    "sle-combined-ui-browser.cjs",
-    "reading-knowledge-v23-browser.cjs"
+    "sle-combined-ui-browser.cjs"
   ],
   "AI privacy, existing modes, saved task-bound Writing and synthetic rubric": [
     "g3-firebase-browser-bridge.cjs",
@@ -350,7 +351,7 @@ export const releaseGroups={
   ]
 };
 export const releaseTests=[...new Set(Object.values(releaseGroups).flat())];
-if(releaseTests.some(name=>!full.includes(name)&&name!=="writing-formative-curriculum-sources.mjs"))
+if(releaseTests.some(name=>!full.includes(name)))
  throw Error("Unknown release contract");
 
 export function runTests(tests,suite=mode){
