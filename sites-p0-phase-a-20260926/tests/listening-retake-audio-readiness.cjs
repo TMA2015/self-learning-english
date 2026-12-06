@@ -20,13 +20,13 @@ const submit=player.slice(player.indexOf('async function submit('),player.indexO
 const playback=player.slice(player.indexOf('async function play()'),player.indexOf('async function startRecording()'));
 assert.ok(start.includes("setAttempt(a);setAnswers({})"),'retake starts a new server attempt and resets answers');
 assert.ok(start.includes('setShowAudioWarning(false)'),'new attempt clears old warning');
-assert.ok(submit.includes("lesson.module==='listening'&&!playbackVerified"),'client explains audio requirement independently');
+assert.ok(submit.includes("(lesson.module==='listening'||lesson.id==='WRI-C2-05')&&!playbackVerified"),'client explains audio requirement independently');
 assert.ok(submit.indexOf('!playbackVerified')<submit.indexOf('await saveDraft()'),'unverified audio does not call scored submit');
 assert.ok(submit.includes('audioSectionRef.current?.scrollIntoView'),'guide learner to audio on iPhone');
 assert.ok(player.includes("listeningAudioHint(playbackVerified,!!audioInfo,playing)"),'action area reports separate audio status');
 assert.ok(player.includes('showAudioWarning&&!playbackVerified'),'audio requirement visible at audio panel');
 assert.ok(player.includes('listeningProgress.unansweredIds.length===0&&playbackVerified'),'only both conditions can say ready');
-assert.ok(player.includes('disabled={busy||recordingNow||playing} onClick={()=>void submit()}'),'button explains missing playback instead of silently disabling');
+assert.ok(player.includes('disabled={busy||recordingNow||playing||!!studioActivity} onClick={()=>void submit()}'),'button explains missing playback instead of silently disabling');
 assert.ok(!player.includes("disabled={busy||recordingNow||playing||lesson.module==='listening'&&!attempt.playbackCompleted}"),'no unexplained disabled state');
 assert.ok(playback.includes('heard.current=0;lastTime.current=0;audio.current.currentTime=0'),'existing real playback starts afresh');
 assert.ok(playback.includes("await api({action:'play',id:attempt.id,token:playToken.current})"),'original server verification remains');
