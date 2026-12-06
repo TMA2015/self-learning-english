@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript'),React=require('react');
 const {renderToStaticMarkup}=require('react-dom/server');
-require.extensions['.tsx']=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,filename);
+require.extensions['.ts']=require.extensions['.tsx']=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,filename);
 const {VocabularyKnowledgeV23,vocabularyKnowledgeV23Available,normalizeVocabularyRecall}=require('../app/vocabulary-knowledge-v23.tsx');
 const data=require('../content/vocabulary-knowledge-v23.json'),base=require('../content/curriculum-1.28.0-candidate.json');
 const expected=base.lessons.filter(x=>x.module==='vocabulary').map(x=>x.id).sort();

@@ -48,6 +48,8 @@ class Store{
  await assert.rejects(()=>reload.lesson(lessonId,'1.28.2'),/version not found/i);
  assert((await reload.preview({...next,status:'conflicting-content'})).errors.length>0,'same version conflict');
  // Separate automatic-upgrade rehearsal from the untouched pre-import snapshot.
+ const {manifest:active,source:activeSource}=require('../scripts/active-release.cjs').verifyActiveRelease();
+ const expectedLesson=activeSource.lessons.find(l=>l.id===lessonId);assert(expectedLesson,'Historical lesson must remain in current bundle');
  const auto=new Store();auto.map=new Map(before);auto.limit=[...before].reduce((n,[k,v])=>n+2*(k.length+v.length),0)+128;
  global.window={localStorage:auto};
  const runtime=require('../infrastructure/browser/local-runtime.ts');
@@ -58,19 +60,24 @@ class Store{
  assert.deepEqual(await blocked.academic.attempts(owner),attempts);
  auto.limit=Infinity;
  const upgraded=await runtime.localAcademicRuntime();
- assert.equal((await upgraded.service.catalog()).version,'1.28.1');
+ assert.equal((await upgraded.service.catalog()).version,active.version);
+ assert.equal((await upgraded.service.catalog()).lessons.length,active.lessons);
+ assert.deepEqual((await upgraded.academic.packages()).find(p=>p.version===active.version).source,activeSource,'Automatic upgrade installs the exact active source');
  assert.equal(upgraded.warning,undefined);assert.deepEqual(auto.writes,[key]);
  for(const [k,v] of before)if(k!==key)assert.equal(auto.getItem(k),v,'Automatic upgrade changed learner key '+k);
  assert.deepEqual(await upgraded.academic.attempts(owner),attempts);
  assert.deepEqual(await upgraded.service.lesson(lessonId,'1.28.0'),oldView);
- assert.deepEqual(await upgraded.service.lesson(lessonId),freshView);
+ const currentView=await upgraded.service.lesson(lessonId);
+ assert.equal(currentView.version,active.version);
+ assert.deepEqual(currentView,await upgraded.service.lesson(lessonId,active.version));
+ assert.deepEqual(currentView.lesson.activities,expectedLesson.activities.map(({answer,feedback,...q})=>q),'Current activities match active source without exposing keys');
  assert.deepEqual(await upgraded.service.submit(scored.id),scored);
  auto.writes=[];
- const again=await runtime.localAcademicRuntime();assert.equal((await again.service.catalog()).version,'1.28.1');assert.deepEqual(auto.writes,[]);
+ const again=await runtime.localAcademicRuntime();assert.equal((await again.service.catalog()).version,active.version);assert.deepEqual(auto.writes,[]);
  const automaticFresh=await again.service.start(lessonId,'automatic-root-1281');
- assert.equal(automaticFresh.version,'1.28.1');assert.equal(automaticFresh.parentId,undefined);
+ assert.equal(automaticFresh.version,active.version);assert.equal(automaticFresh.parentId,undefined);
  const automaticRevision=await again.service.start(lessonId,'automatic-revision-1280',scored.id);
  assert.equal(automaticRevision.version,'1.28.0');
  assert.deepEqual((await again.academic.attempts(owner)).filter(a=>attempts.some(b=>a.id===b.id)),attempts);
- console.log(JSON.stringify({gate:'SLE_V1281_IMPORT_HISTORY_QUOTA',result:'PASS',updates:5,unchanged:171,atomicQuotaFailure:true,oldAttemptsPreserved:true,independentCurrentRoot:true,automaticBundledUpgrade:true,automaticQuotaFallback:true,automaticIdempotence:true,physicalSafari:'NOT_TESTED'}));
+ console.log(JSON.stringify({gate:'SLE_V1281_IMPORT_HISTORY_QUOTA',result:'PASS',updates:5,unchanged:171,atomicQuotaFailure:true,oldAttemptsPreserved:true,independentCurrentRoot:true,automaticBundledUpgrade:true,automaticTarget:active.version,automaticQuotaFallback:true,automaticIdempotence:true,physicalSafari:'NOT_TESTED'}));
 })().catch(e=>{console.error(e);process.exitCode=1});
