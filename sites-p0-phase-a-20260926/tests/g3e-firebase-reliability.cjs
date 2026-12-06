@@ -119,14 +119,17 @@ const valid={summary:'Clear idea',strengths:['Relevant'],improvements:['Add an e
    // Existing tutor/Week 2/knowledge modes retain their exact SDK temperature behavior.
    assert(calls.generationConfigs.every(config=>!Object.hasOwn(config,'temperature')));
    const formative=bridge.browserFormativeWritingProvider();
-   assert.equal(formative.available,true);
+   // Current release deliberately holds actual task-bound formative review
+   // until provider eligibility and real calibration are verified. The
+   // transport request mapping remains tested in g3-firebase-ai-provider-contract.cjs;
+   // saved-review behavior is covered by the isolated synthetic review tests.
+   assert.equal(formative.available,false,'Unvalidated task-bound provider must remain closed');
    assert.equal(calls.ai,4,'Constructing the formative adapter sends nothing');
    const payload={draft:'Synthetic saved text',provenance:{draftId:'fixture-v1'},active:['T','O','L']};
    const scored=await formative.generate({schemaVersion:1,purpose:'writing-formative-review',promptVersion:'SLE-WRI-R1',instructions:'Synthetic formative contract',input:payload,temperature:0});
-   assert.equal(scored?.provider,'firebase-ai-logic');
-   assert.deepEqual(calls.payloads.at(-1),payload);
-   assert.deepEqual(calls.generationConfigs.at(-1),{responseMimeType:'application/json',maxOutputTokens:4096,temperature:0});
-   assert.equal(calls.ai,5);assert.equal(calls.appCheckTokens,5);
+   assert.equal(scored,null,'No unvalidated formative score');
+   assert.equal(calls.ai,4,'Held route must never send the draft');
+   assert.equal(calls.appCheckTokens,4,'Held route must not initiate App Check');
    assert.equal(global.FIREBASE_APPCHECK_DEBUG_TOKEN,undefined);
   }finally{Module._load=original;global.window=priorWindow;global.location=priorLocation}
  });
