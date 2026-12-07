@@ -140,6 +140,7 @@ function TestApp(){
   await until(()=>!!document.querySelector('[data-sle-card="S1"]'),'U05 native placement mount');
   check(!app().querySelector('iframe'),'no embedded document');
   check(!app().querySelector('.sle-interaction-feedback'),'no pre-check key/explanation');
+  check(button('Check the specified model order')?.disabled,'no reveal from empty order');
   const place=async(id:string,zone:string)=>{
    const tile=app().querySelector<HTMLButtonElement>('[data-sle-card="'+id+'"]');
    check(tile,'native card '+id);tile!.click();
@@ -147,7 +148,7 @@ function TestApp(){
    await until(()=>!!dest()&&!dest()!.disabled,'destination enabled');dest()!.click();
    await until(()=>!!app().querySelector('[data-sle-drop="zone"][data-drop-id="'+zone+'"] [data-sle-card="'+id+'"]'),'placed '+id);
   };
-  await place('S1','2');await place('S2','2');await place('S1','1');
+  await place('S1','2');check(button('Check the specified model order')?.disabled,'partial order stays private');await place('S2','2');await place('S1','1');
   await place('S3','3');await place('S4','4');await place('X1','REMOVE');
   click('Check the specified model order');
   await until(()=>!!app().querySelector('.sle-interaction-feedback'),'checked original model');

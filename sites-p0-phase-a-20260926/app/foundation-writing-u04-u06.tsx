@@ -1,5 +1,5 @@
 'use client';
-import {CategorySorting} from './interactive-practice';
+import {ParagraphOrdering} from './paragraph-ordering';
 import {useEffect,useRef,useState} from 'react';
 import {WritingGoal,WritingReasons,WritingHeading,WritingMeta,WritingTask,WritingModel,WritingSteps,WritingNext,WritingText,WritingSelfCheck,WritingReviewAction} from './foundation-writing-ui';
 import {EnglishLessonTutor} from './english-lesson-tutor';
@@ -204,17 +204,8 @@ function U05Panel({step,d,edit,count,reveal,showVi}:{
   <WritingHeading number={1}>Practice A</WritingHeading><WritingTask>{x.cycleA.prompt}</WritingTask>
    <WritingHeading number={2}>Your practice</WritingHeading>
    <div className="fw-practice-card">
-  <p>{x.cycleA.instruction}</p>
-  <CategorySorting cards={x.cycleA.cards} zones={x.cycleA.positions.map(p=>({id:p,text:p==='REMOVE'?'Remove as off-task':'Position '+p}))}
-   value={d.positions} onChange={positions=>edit({...d,positions,orderReveal:false})}
-   showVi={showVi} label="Build the paragraph" fallbackPrefix="u05-card-"/>
-  {d.orderReveal&&<div className="sle-interaction-feedback" aria-live="polite">
-   {x.cycleA.cards.map(card=><p key={card.id} className="muted"><strong>{card.id}.</strong> {card.text}<br/>
-    {d.positions[card.id]===card.key?'Correct for this instructed order. ':'Review the specified order. '}
-    {card.role}: {card.rationale} (Key: {card.key})</p>)}
-  </div>}
-  <button type="button" className="secondary-button"
-   onClick={()=>edit({...d,orderReveal:true})}>Check the specified model order</button>
+  <ParagraphOrdering positions={d.positions} revealed={d.orderReveal} showVi={showVi}
+   onChange={(positions,orderReveal)=>edit({...d,positions,orderReveal})}/>
   <OriginalField name="u05-order-why" label="Explain why your chosen order helps the reader"
    help={x.cycleA.orderWhyPrompt} value={d.orderWhy}
    onChange={v=>edit({...d,orderWhy:v})}/>

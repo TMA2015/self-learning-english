@@ -2,6 +2,9 @@ import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SentenceBuilderPractice,ConnectMatchingPractice} from '../app/interactive-practice';
 import '../app/globals.css';
+import './interactive-practice-demo.css';
+import {ParagraphOrdering} from '../app/paragraph-ordering';
+import u05 from '../content/foundation-writing-u05.json';
 import pilot from './fixtures/interactive-practice-pilot.json';
 
 // Isolated original synthetic interaction examples, not curriculum or assessed content.
@@ -45,13 +48,22 @@ function PilotItem({item,showVi}:{item:typeof pilot.items[number];showVi:boolean
 function PilotDemo(){
  const [showVi,setShowVi]=useState(false);
  const [selected,setSelected]=useState(0);
- const item=pilot.items[selected];
- return <main style={{maxWidth:900,margin:'auto',padding:12}}>
-  <h1>Interactive practice pilot</h1>
-  <p className="muted">Author-draft examples for product evaluation. No learner record, score or AI service.</p>
-  <label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label>
-  <label className="field">Choose practice<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>{pilot.items.map((x,i)=><option key={x.id} value={i}>{x.cefr} · {x.title}</option>)}</select></label>
-  <PilotItem key={item.id} item={item} showVi={showVi}/>
+ const [order,setOrder]=useState({positions:{} as Record<string,string>,revealed:false});
+ return <main className="sle-pilot">
+  <header><p className="muted">SELF-LEARNING ENGLISH · PRACTICE LAB</p>
+   <h1>Interactive practice</h1>
+   <label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label>
+   <label className="field">Choose practice<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>
+    {pilot.items.map((x,i)=><option key={x.id} value={i}>{x.cefr} · {x.title}</option>)}
+    <option value={pilot.items.length}>U05 · Build the paragraph</option>
+   </select></label>
+  </header>
+  {pilot.items.map((item,i)=><div key={item.id} hidden={selected!==i}><PilotItem item={item} showVi={showVi}/></div>)}
+  {selected===pilot.items.length&&<section className="panel">
+   <h2>Foundation Writing · U05</h2><p>{u05.cycleA.prompt}</p>
+   <ParagraphOrdering {...order} onChange={(positions,revealed)=>setOrder({positions,revealed})} showVi={showVi}/>
+  </section>}
+  <p className="muted">Design preview · Four draft examples and U05 practice. No scores, saved learner records or AI.</p>
  </main>;
 }
 const isQa=new URL(location.href).searchParams.get('qa')==='1';
