@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useRef,useState,type RefObject,type MouseEvent as ReactMouseEvent,type PointerEvent as ReactPointerEvent} from 'react';
-import {validTiles,placeTile,returnTile,validPairs,connectPair,disconnectPair} from '../domain/interactive-practice.mjs';
+import {validTiles,placeTile,returnTile,validPairs,connectPair,disconnectPair,validAssignments,assignCard} from '../domain/interactive-practice.mjs';
 import './interactive-practice.css';
 
 type Token={id:string;text:string};
@@ -125,11 +125,12 @@ export function CategorySorting({cards,zones,value,onChange,disabled=false,showV
  const scope=useRef<HTMLDivElement>(null),heading=useId();
  const [selected,setSelected]=useState<string|null>(null),[announcement,setAnnouncement]=useState('');
  const ids=cards.map(c=>c.id),zoneIds=zones.map(z=>z.id),names=new Map(cards.map(c=>[c.id,c.text]));
- const valid=new Set(ids).size===ids.length&&new Set(zoneIds).size===zoneIds.length&&Object.entries(value).every(([id,zone])=>ids.includes(id)&&(zone===''||zoneIds.includes(zone)));
+ const valid=validAssignments(ids,zoneIds,value);
  const active=selected!==null&&ids.includes(selected)?selected:null;
  function place(id:string,zone:string){
-  if(disabled||!valid||!ids.includes(id)||(zone!==''&&!zoneIds.includes(zone)))return;
-  onChange({...value,[id]:zone});setSelected(null);setAnnouncement(id+(zone?' placed in '+(zones.find(z=>z.id===zone)?.text??zone):' returned to card bank')+'.');
+  if(disabled||!valid)return;
+  const next=assignCard(ids,zoneIds,value,id,zone);if(!next)return;
+  onChange(next);setSelected(null);setAnnouncement(id+(zone?' placed in '+(zones.find(z=>z.id===zone)?.text??zone):' returned to card bank')+'.');
  }
  const pointer=usePointerDrop(scope,disabled||!valid,(id,target)=>{if(target.kind==='zone')place(id,target.id);else if(target.kind==='bank')place(id,'')});
  if(!valid)return <p role="alert">This interaction cannot load its saved response.</p>;

@@ -38,3 +38,15 @@ export function disconnectPair(left,right,value,l){
  if(!validPairs(left,right,value)||!left.includes(l))return null;
  return Object.fromEntries(Object.entries(value).filter(([a])=>a!==l));
 }
+
+/** Keep blank and duplicate category/position assignments; never silently rewrite a saved answer.
+ * @param {readonly string[]} cards @param {readonly string[]} zones @param {Record<string,string>} value */
+export function validAssignments(cards,zones,value){
+ if(!uniqueIds(cards)||!uniqueIds(zones)||!value||typeof value!=='object'||Array.isArray(value))return false;
+ return Object.entries(value).every(([id,zone])=>cards.includes(id)&&(zone===''||zones.includes(zone)));
+}
+/** @param {readonly string[]} cards @param {readonly string[]} zones @param {Record<string,string>} value @param {string} id @param {string} zone */
+export function assignCard(cards,zones,value,id,zone){
+ if(!validAssignments(cards,zones,value)||!cards.includes(id)||(zone!==''&&!zones.includes(zone)))return null;
+ return {...value,[id]:zone};
+}
