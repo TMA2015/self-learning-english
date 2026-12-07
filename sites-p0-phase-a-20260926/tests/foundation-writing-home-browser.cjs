@@ -105,7 +105,7 @@ const root=path.join(__dirname,'..');
    return data.result;
   }
   const results=[];
-  if(process.env.SLE_HOME_STUDIO_ONLY==='1'){
+  async function studioCases(){
    for(const width of [390,1280]){
     await load(width);const studioResult=await run('studio');results.push(studioResult);console.log('STUDIO_HOME_CASE '+JSON.stringify(studioResult));
     if(width===1280){
@@ -125,6 +125,9 @@ const root=path.join(__dirname,'..');
     const ss=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     fs.writeFileSync(path.join(out,'writing-studio-'+width+'.png'),Buffer.from(ss.data,'base64'));
    }
+  }
+  if(process.env.SLE_HOME_STUDIO_ONLY==='1'){
+   await studioCases();
    assert.equal(writeRequests,0,'No HTTP learner writes');
    console.log(JSON.stringify({result:'PASS',gate:'WRITING_STUDIO_HOME_TARGETED',cases:results,actualHomeClient:true,liveProviderCalls:0,trueCssViewports:[1280,390]}));
    return;
@@ -143,6 +146,8 @@ const root=path.join(__dirname,'..');
   // Real authoring source + real HomeClient navigation/save/reload for full course.
   await load(1280);results.push(await run('foundationTwelve'));
   await load(320);results.push(await run('foundationRestore'));
+  // Keep the Studio product regression in the existing release browser suite.
+  await studioCases();
   assert.equal(writeRequests,0,'HTTP fixture cannot receive learner writes');
   console.log(JSON.stringify({result:'PASS',gate:'FOUNDATION_WRITING_FULL_HOME_INTEGRATED_BROWSER',cases:results,
    actualHomeClient:true,browserLocalStorage:true,externalRequests:0,httpWrites:0,
