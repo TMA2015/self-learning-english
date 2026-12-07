@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: b25e2d5edb7a9c09f250c2322044c0416cae54a3
+          ref: df08efb2935a5d0a41a23bc9ef0d18deb446ce0d
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'b25e2d5edb7a9c09f250c2322044c0416cae54a3'
+          test "$(git rev-parse HEAD)" = 'df08efb2935a5d0a41a23bc9ef0d18deb446ce0d'
           node scripts/verify-actions-policy.cjs
       - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
@@ -36,12 +36,11 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Verify Curriculum Writing local review and reassessment
+      - name: Verify existing Gemini SDK bridge and approved R1 calibration inputs
         working-directory: sites-p0-phase-a-20260926
         run: |
           set -euo pipefail
           pnpm qa:typecheck
-          QA_AGGREGATE=1 node tests/writing-formative-c2-saved.mjs
-          SLE_STUDIO_CURRICULUM_ONLY=1 QA_AGGREGATE=1 node tests/writing-studio-native-browser.cjs
+          QA_AGGREGATE=1 node tests/g3e-firebase-reliability.cjs
       - name: Report scope
-        run: echo 'DEV ONLY - Curriculum Writing saved-review contract, local task self-review and V1/V2 feedback evidence; synthetic provider only; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'DEV ONLY - R1 calibration input/response evaluator and existing Firebase SDK bridge, all SDK calls mocked; production release gate closed; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
