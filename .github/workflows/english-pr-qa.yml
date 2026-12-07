@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 098a6bd4630f0b98dbb72934b75fce38fd76dd85
+          ref: b25e2d5edb7a9c09f250c2322044c0416cae54a3
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '098a6bd4630f0b98dbb72934b75fce38fd76dd85'
+          test "$(git rev-parse HEAD)" = 'b25e2d5edb7a9c09f250c2322044c0416cae54a3'
           node scripts/verify-actions-policy.cjs
       - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
@@ -36,11 +36,12 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Verify actual SLE Home and Mind Map interactions
+      - name: Verify Curriculum Writing local review and reassessment
         working-directory: sites-p0-phase-a-20260926
         run: |
           set -euo pipefail
           pnpm qa:typecheck
-          SLE_HOME_STUDIO_ONLY=1 QA_AGGREGATE=1 node tests/foundation-writing-home-browser.cjs
+          QA_AGGREGATE=1 node tests/writing-formative-c2-saved.mjs
+          SLE_STUDIO_CURRICULUM_ONLY=1 QA_AGGREGATE=1 node tests/writing-studio-native-browser.cjs
       - name: Report scope
-        run: echo 'DEV ONLY - Writing Studio actual Home, standalone map, import/export/print output, pointer drag and responsive viewport; no provider calls; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'DEV ONLY - Curriculum Writing saved-review contract, local task self-review and V1/V2 feedback evidence; synthetic provider only; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
