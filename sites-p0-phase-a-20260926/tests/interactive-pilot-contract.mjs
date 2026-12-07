@@ -16,6 +16,8 @@ assert.equal(pilot.status,'author-draft');
 assert.equal(pilot.manifest.groups.length,8);
 assert.throws(()=>compileInteractivePilot(source,fixture,baseline,'1.34.0'));
 assert.throws(()=>compileInteractivePilot(source,fixture,'0'.repeat(64),'1.35.0'));
+const altered=JSON.parse(JSON.stringify(fixture));altered.additionalConversions.items.find(x=>x.kind==='gap').after=' go to school.';
+assert.throws(()=>compileInteractivePilot(source,altered,baseline,'1.35.0'));
 const allIds=pilot.manifest.groups.flatMap(g=>g.sourceIds);
 assert.equal(allIds.length,14);
 assert.equal(new Set(allIds).size,14);
@@ -35,6 +37,7 @@ const scope=lessonId=>({packageId:pkg.id,version:pkg.version,lessonId});
 assert.equal(resolveInteractiveGroups(pilot.manifest,pkg.digest,pkg,{...scope('GRA-A1-08'),version:'1.34.0'}),null);
 assert.throws(()=>resolveInteractiveGroups(pilot.manifest,'0'.repeat(64),pkg,scope('GRA-A1-08')));
 assert.throws(()=>resolveInteractiveGroups(pilot.manifest,pkg.digest,pkg,{...scope('GRA-A1-08'),packageId:'wrong'}));
+assert.throws(()=>resolveInteractiveGroups(pilot.manifest,pkg.digest,{...pkg,source},scope('GRA-A1-08')));
 assert.deepEqual(resolveInteractiveGroups(pilot.manifest,pkg.digest,pkg,scope('WRI-A1-01')),[]);
 const specs=[...fixture.mixedPractice.items,...fixture.additionalConversions.items];
 for(const g of pilot.manifest.groups){

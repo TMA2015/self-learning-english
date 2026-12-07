@@ -55,6 +55,7 @@ export function compileInteractivePilot(source,fixture,baseDigest,candidateVersi
    replace(q.id,short(q,spec.prompt+' '+spec.inline.before+'___'+spec.inline.after,accepted,spec.explanation));
   }else if(spec.kind==='gap'){
    require(originals.length===1&&q.type==='single_choice'&&validTokens(spec.options)&&sameSet(ids(spec.options),ids(q.options))&&spec.options.every(o=>textFor(q.options,o.id)===o.text)&&spec.key===q.answer.correct_option_id,'gap key/options drift');
+   require(typeof spec.before==='string'&&typeof spec.after==='string'&&q.prompt.includes(spec.before+'___'+spec.after),'gap context drift');
    Object.assign(g,{options:clone(spec.options),before:spec.before,after:spec.after});
    // Identical original task and options; no change to underlying question.
   }else if(spec.kind==='matching'||spec.kind==='sort'){
@@ -82,11 +83,12 @@ export function compileInteractivePilot(source,fixture,baseDigest,candidateVersi
 }
 
 /** Bind only to a trusted immutable package with the independently approved digest.
+ * The manifest must itself be the trusted reviewed artifact, pinned together with the package.
  * This is a contract helper, not authorization to activate the draft.
  * Legacy attempts return null; a mismatched candidate fails closed. */
 export function resolveInteractiveGroups(manifest,approvedDigest,pkg,attempt){
  if(attempt.version!==manifest.version)return null;
- require(hexDigest(approvedDigest)&&pkg.digest===approvedDigest&&pkg.id===manifest.packageId&&pkg.version===manifest.version&&attempt.packageId===pkg.id,'version/digest mismatch');
+ require(hexDigest(approvedDigest)&&pkg.digest===approvedDigest&&pkg.id===manifest.packageId&&pkg.version===manifest.version&&pkg.source.schema_version===pkg.version&&pkg.source.package_id===pkg.id&&attempt.packageId===pkg.id,'version/digest mismatch');
  const lesson=pkg.source.lessons.find(l=>l.id===attempt.lessonId);
  require(lesson,'lesson unavailable');
  const groups=manifest.groups.filter(g=>g.lessonId===lesson.id);
