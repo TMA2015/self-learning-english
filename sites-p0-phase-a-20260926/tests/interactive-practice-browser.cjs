@@ -20,6 +20,14 @@ const root=path.resolve(__dirname,'..');
   if(url.pathname==='/interaction.css'){res.writeHead(200,{'Content-Type':'text/css'});return res.end(css)}
   res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'});res.end(html);
  });
+ // Optional local developer preview uses the exact same native bundle and original synthetic data.
+ if(process.argv.includes('--demo')){
+  const port=Number(process.env.SLE_INTERACTIVE_DEMO_PORT||4177);
+  if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid local demo port');
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});
+  console.log('Native pilot demo: http://127.0.0.1:'+port+' (local, synthetic, no production writes)');
+  return;
+ }
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-interactive-browser-'));
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

@@ -91,7 +91,7 @@
       "objectiveIndex": 3,
       "title": "Match travel phrases to situations",
       "instruction": "Connect each phrase with the situation it describes. Each situation is used once.",
-      "example": "If a festival begins at nine and you arrive at half past eight, catch the first bus can describe getting on the bus in time.",
+      "example": "If you get to the bus stop before the bus leaves and get on it, you catch a bus.",
       "left": [
         {
           "id": "book",
