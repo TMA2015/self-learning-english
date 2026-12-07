@@ -53,11 +53,12 @@ function Root(){const [showVi,setShowVi]=useState(false);return <main className=
 function PilotDemo(){
  const [showVi,setShowVi]=useState(false),[selected,setSelected]=useState(0);
  const [order,setOrder]=useState({positions:{} as Record<string,string>,revealed:false});
- const item=mixed[selected];
+ // Retain in-session answers when comparing demos; no learner storage.
  return <main className="sle-pilot">
  <header><h1>Practice</h1><label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label>
  <label className="field">Demo lesson<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>{mixed.map((x,i)=><option key={x.lessonId} value={i}>{x.cefr} · {x.title}</option>)}<option value={mixed.length}>Foundation Writing · U05</option></select></label></header>
- {item?<><h2>{item.title}</h2><MixedPractice key={item.lessonId} items={[item]} showVi={showVi}/></>:<section className="panel"><h2>Foundation Writing · U05</h2><p>{u05.cycleA.prompt}</p><ParagraphOrdering {...order} onChange={(positions,revealed)=>setOrder({positions,revealed})} showVi={showVi}/></section>}
+ {mixed.map((item,i)=><div key={item.lessonId} hidden={selected!==i}><h2>{item.title}</h2><MixedPractice items={[item]} showVi={showVi}/></div>)}
+ {selected===mixed.length&&<section className="panel"><h2>Foundation Writing · U05</h2><p>{u05.cycleA.prompt}</p><ParagraphOrdering {...order} onChange={(positions,revealed)=>setOrder({positions,revealed})} showVi={showVi}/></section>}
  <p className="muted">Design preview · Draft conversions. Practice result is illustrative only; no saved learner record or AI.</p>
  </main>
 }
