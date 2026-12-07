@@ -4,7 +4,7 @@ import {validTiles,placeTile,returnTile,validPairs,connectPair,disconnectPair,va
 import './interactive-practice.css';
 
 type Token={id:string;text:string};
-type TileProps={tiles:readonly Token[];value:readonly string[];onChange:(value:string[])=>void;disabled?:boolean;showVi?:boolean};
+type TileProps={tiles:readonly Token[];value:readonly string[];onChange:(value:string[])=>void;disabled?:boolean;showVi?:boolean;inline?:{before:string;after:string}};
 type MatchProps={left:readonly Token[];right:readonly Token[];value:Record<string,string>;onChange:(value:Record<string,string>)=>void;disabled?:boolean;showVi?:boolean};
 type Drag={id:string;pointer:number;x:number;y:number;moved:boolean};
 type Drop={kind:string;id:string};
@@ -39,7 +39,7 @@ function usePointerDrop(scope:RefObject<HTMLDivElement|null>,disabled:boolean,on
   },activate:(event:ReactMouseEvent<HTMLButtonElement>,action:()=>void)=>{if(disabled)return;if(suppressClick.current&&event.detail>0){suppressClick.current=false;return}suppressClick.current=false;action()}};
 }
 
-export function DragDropBuilder({tiles,value,onChange,disabled=false,showVi=false}:TileProps){
+export function DragDropBuilder({tiles,value,onChange,disabled=false,showVi=false,inline}:TileProps){
  const scope=useRef<HTMLDivElement>(null);
  const [selected,setSelected]=useState<string|null>(null),[announcement,setAnnouncement]=useState('');
  const ids=tiles.map(t=>t.id),names=new Map(tiles.map(t=>[t.id,t.text]));
@@ -61,10 +61,15 @@ export function DragDropBuilder({tiles,value,onChange,disabled=false,showVi=fals
  }
  if(!valid)return <p role="alert">This interaction cannot load its saved response.</p>;
  return <div ref={scope} className="sle-interaction sle-compact-builder" role="group" aria-label="Arrange words">
-  <div className="sle-interaction-zone sle-interaction-workspace" data-sle-drop="append">
+  {inline?<div className="foundation-inline-sentence sle-inline-sentence">
+   {inline.before}<span className="sle-inline-phrase" data-sle-drop="append">
+    {value.map(id=>tile(id,true))}
+    <button type="button" className="sle-inline-append" aria-label="Place selected word at end" disabled={disabled||!active} onClick={()=>{if(active)drop(active,{kind:'append',id:''})}}/>
+   </span>{inline.after}
+  </div>:<div className="sle-interaction-zone sle-interaction-workspace" data-sle-drop="append">
    <div className="sle-interaction-tiles">{value.map(id=>tile(id,true))}</div>
    <button type="button" className="sle-drop-target" aria-label="Place selected word at end" disabled={disabled||!active} onClick={()=>{if(active)drop(active,{kind:'append',id:''})}}>{value.length?'':'Drop words here'}</button>
-  </div>
+  </div>}
   <div className="sle-interaction-zone sle-compact-bank" data-sle-drop="bank">
    <div className="sle-interaction-tiles">{ids.filter(id=>!value.includes(id)).map(id=>tile(id,false))}</div>
    <button type="button" className="sle-drop-target" aria-label="Return selected word to choices" disabled={disabled||!active||!value.includes(active)} onClick={()=>{if(active)drop(active,{kind:'bank',id:''})}}/>
@@ -115,10 +120,10 @@ export function ConnectMatching({left,right,value,onChange,disabled=false,showVi
  </div>;
 }
 
-type PlacementProps={cards:readonly Token[];zones:readonly Token[];value:Record<string,string>;onChange:(value:Record<string,string>)=>void;disabled?:boolean;showVi?:boolean;label?:string};
+type PlacementProps={cards:readonly Token[];zones:readonly Token[];value:Record<string,string>;onChange:(value:Record<string,string>)=>void;disabled?:boolean;showVi?:boolean;label?:string;hideCardIds?:boolean};
 /** Controlled native sorter. Keep blank and duplicate assignments just as in the original
  * picker; do not rewrite historical responses. The parent owns keys and feedback. */
-export function CategorySorting({cards,zones,value,onChange,disabled=false,showVi=false,label='Place the cards'}:PlacementProps){
+export function CategorySorting({cards,zones,value,onChange,disabled=false,showVi=false,label='Place the cards',hideCardIds=false}:PlacementProps){
  const scope=useRef<HTMLDivElement>(null);
  const [selected,setSelected]=useState<string|null>(null),[announcement,setAnnouncement]=useState('');
  const ids=cards.map(c=>c.id),zoneIds=zones.map(z=>z.id),names=new Map(cards.map(c=>[c.id,c.text]));
@@ -127,12 +132,12 @@ export function CategorySorting({cards,zones,value,onChange,disabled=false,showV
  function place(id:string,zone:string){
   if(disabled||!valid)return;
   const next=assignCard(ids,zoneIds,value,id,zone);if(!next)return;
-  onChange(next);setSelected(null);setAnnouncement(id+(zone?' placed in '+(zones.find(z=>z.id===zone)?.text??zone):' returned to card bank')+'.');
+  onChange(next);setSelected(null);setAnnouncement((hideCardIds?names.get(id):id)+(zone?' placed in '+(zones.find(z=>z.id===zone)?.text??zone):' returned to card bank')+'.');
  }
  const pointer=usePointerDrop(scope,disabled||!valid,(id,target)=>{if(target.kind==='zone')place(id,target.id);else if(target.kind==='bank')place(id,'')});
  if(!valid)return <p role="alert">This interaction cannot load its saved response.</p>;
  function tile(id:string){return <button type="button" key={id} className="sle-interaction-tile" data-sle-card={id} disabled={disabled} aria-pressed={active===id}
-  onKeyDown={e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();place(id,'')}}} onPointerDown={e=>pointer.start(e,id)} onClick={e=>pointer.activate(e,()=>setSelected(active===id?null:id))}><strong>{id}.</strong> {names.get(id)}</button>}
+  onKeyDown={e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();place(id,'')}}} onPointerDown={e=>pointer.start(e,id)} onClick={e=>pointer.activate(e,()=>setSelected(active===id?null:id))}>{!hideCardIds&&<strong>{id}. </strong>}{names.get(id)}</button>}
  return <div ref={scope} className="sle-interaction sle-placement" role="group" aria-label={label}>
   {showVi&&<p lang="vi" className="vi-help">Kéo thả hoặc chọn thẻ rồi chọn vị trí.</p>}
   <div className="sle-placement-zones">{zones.map(zone=><div className="sle-interaction-zone sle-placement-zone" key={zone.id} data-sle-drop="zone" data-drop-id={zone.id}>
@@ -152,14 +157,14 @@ type SequencePracticeProps=TileProps&{accepted:readonly (readonly string[])[];ex
 type MatchingPracticeProps=MatchProps&{answer:Record<string,string>;explanations:Record<string,string>;revealed?:boolean};
 
 /** The parent owns common submission and evidence. Renderers never submit or store. */
-export function SentenceBuilderPractice({tiles,value,onChange,accepted,explanation,disabled=false,showVi=false,revealed=false}:SequencePracticeProps){
+export function SentenceBuilderPractice({tiles,value,onChange,accepted,explanation,disabled=false,showVi=false,revealed=false,inline}:SequencePracticeProps){
  const names=new Map(tiles.map(t=>[t.id,t.text]));
  const result=checkTileSequence(tiles.map(t=>t.id),value,accepted);
  if(result==='invalid'||typeof explanation!=='string'||!explanation.trim())return <p role="alert">This question is unavailable.</p>;
  return <div className="sle-interaction" aria-label="Sentence builder practice">
-  <DragDropBuilder tiles={tiles} value={value} onChange={onChange} disabled={disabled||revealed} showVi={showVi}/>
+  <DragDropBuilder tiles={tiles} value={value} onChange={onChange} disabled={disabled||revealed} showVi={showVi} inline={inline}/>
   {revealed&&result!=='incomplete'&&<div className="sle-interaction-feedback" aria-live="polite">
-   <p><strong>{result==='correct'?'Correct for this task.':'Review the word order.'}</strong></p><p>{explanation}</p>
+   <p><strong>{result==='correct'?'Correct.':'Review the word order.'}</strong></p><p>{explanation}</p>
    {result==='review'&&<p>One accepted order: {accepted[0].map(id=>names.get(id)).join(' ')}</p>}
   </div>}
  </div>;
@@ -174,5 +179,56 @@ export function ConnectMatchingPractice({left,right,value,onChange,answer,explan
    <p><strong>{result.correct} of {left.length} pairs correct.</strong></p>
    <ul>{result.entries.map(e=><li key={e.id}><strong>{lNames.get(e.id)}: {e.state==='correct'?'Correct.':'Review this pair.'}</strong>{' '}{explanations[e.id]}{e.state!=='correct'&&<> Correct match: {rNames.get(answer[e.id])}.</>}</li>)}</ul>
   </div>}
+ </div>;
+}
+
+
+/** Single inline blank, with explicitly supplied choices. No inferred answer key.
+ * All responses are owned by the existing parent; no submit, grading or storage here. */
+export function GapFilling({before,after,options,value,onChange,disabled=false,showVi=false}:{
+ before:string;after:string;options:readonly Token[];value:string;onChange:(value:string)=>void;disabled?:boolean;showVi?:boolean
+}){
+ const scope=useRef<HTMLDivElement>(null);
+ const ids=options.map(o=>o.id),chosen=options.find(o=>o.id===value);
+ const valid=validTiles(ids,value?[value]:[]);
+ const pointer=usePointerDrop(scope,disabled||!valid,(id,target)=>{
+  if(target.kind==='gap'&&ids.includes(id))onChange(id);
+  else if(target.kind==='choices'&&id===value)onChange('');
+ });
+ if(!valid)return <p role="alert">This question is unavailable.</p>;
+ return <div ref={scope} className="sle-interaction" role="group" aria-label="Fill in the blank">
+  <div className="foundation-inline-sentence sle-inline-sentence">{before}<button type="button" className="sle-gap-slot"
+   disabled={disabled} data-sle-drop="gap" aria-label={chosen?'Remove '+chosen.text:'Answer blank'}
+   onPointerDown={e=>{if(chosen)pointer.start(e,chosen.id)}} onClick={e=>pointer.activate(e,()=>{if(chosen)onChange('')})}>{chosen?.text??''}</button>{after}</div>
+  <div className="sle-interaction-tiles sle-gap-choices" data-sle-drop="choices">{options.filter(o=>o.id!==value).map(o=><button key={o.id} type="button" className="sle-interaction-tile" disabled={disabled} onPointerDown={e=>pointer.start(e,o.id)} onClick={e=>pointer.activate(e,()=>onChange(o.id))}>{o.text}</button>)}</div>
+  {showVi&&<p lang="vi" className="vi-help">Kéo hoặc chạm vào thẻ để điền chỗ trống.</p>}
+  {pointer.ghost&&<span className="sle-interaction-ghost" aria-hidden="true" style={{left:pointer.ghost.x,top:pointer.ghost.y}}>{options.find(o=>o.id===pointer.ghost?.id)?.text}</span>}
+ </div>;
+}
+
+export type ErrorRepairResponse={id:string;repair:string};
+/** Select one token then type a repair. No fuzzy comparison or automatic grading of open writing. */
+export function ErrorDetective({words,value,onChange,disabled=false,showVi=false}:{
+ words:readonly Token[];value:ErrorRepairResponse;onChange:(value:ErrorRepairResponse)=>void;disabled?:boolean;showVi?:boolean
+}){
+ const valid=validTiles(words.map(w=>w.id),value.id?[value.id]:[]);
+ if(!valid||typeof value.repair!=='string')return <p role="alert">This question is unavailable.</p>;
+ return <div className="sle-interaction">
+  <div className="sle-word-line" role="group" aria-label="Select the word to correct">{words.map(w=><button key={w.id} type="button" className="sle-text-token" disabled={disabled} aria-pressed={value.id===w.id}
+   onClick={()=>onChange(value.id===w.id?{id:'',repair:''}:{id:w.id,repair:''})}>{w.text}</button>)}</div>
+  {value.id&&<label className="sle-repair-label">Correction: <input type="text" value={value.repair} disabled={disabled} onChange={e=>onChange({...value,repair:e.target.value})} autoComplete="off" spellCheck={false}/></label>}
+  {showVi&&<p lang="vi" className="vi-help">Chọn từ sai và gõ từ đúng.</p>}
+ </div>;
+}
+
+/** Ordered verbatim sentence spans from the existing reading asset; never reorder,
+ * edit or fabricate the passage. Parent binds the selection to the source version. */
+export function EvidenceSelection({sentences,value,onChange,disabled=false,showVi=false}:{
+ sentences:readonly Token[];value:string;onChange:(value:string)=>void;disabled?:boolean;showVi?:boolean
+}){
+ if(!validTiles(sentences.map(s=>s.id),value?[value]:[]))return <p role="alert">This question is unavailable.</p>;
+ return <div className="sle-interaction">
+  <div className="sle-reading-choice" role="group" aria-label="Select a sentence from the passage">{sentences.map(s=><button key={s.id} type="button" className="sle-evidence-sentence" disabled={disabled} aria-pressed={value===s.id} onClick={()=>onChange(value===s.id?'':s.id)}>{s.text}</button>)}</div>
+  {showVi&&<p lang="vi" className="vi-help">Chọn câu trong đoạn văn làm bằng chứng.</p>}
  </div>;
 }

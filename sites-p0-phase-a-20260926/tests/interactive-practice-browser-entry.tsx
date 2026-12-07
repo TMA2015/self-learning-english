@@ -1,8 +1,10 @@
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {SentenceBuilderPractice,ConnectMatchingPractice} from '../app/interactive-practice';
+import {SentenceBuilderPractice,ConnectMatchingPractice,CategorySorting} from '../app/interactive-practice';
 import {checkTileSequence,checkMatching} from '../domain/interactive-practice.mjs';
+import {AdaptivePracticeGrid} from '../app/adaptive-practice';
 import '../app/globals.css';
+import '../app/foundation-practice-compact.css';
 import './interactive-practice-demo.css';
 import {ParagraphOrdering} from '../app/paragraph-ordering';
 import u05 from '../content/foundation-writing-u05.json';
@@ -15,7 +17,7 @@ const right=[{id:'r2',text:'give something back'},{id:'r3',text:'select one opti
 type Tile={id:string;text:string};
 type Ordinary={id:string;prompt:string;options:Tile[];key:string;explanation:string};
 type Common={lessonId:string;title:string;cefr:string;prompt:string;ordinary:Ordinary[]};
-type Conversion=(Common&{kind:'sequence';tiles:Tile[];accepted:string[][];explanation:string})|(Common&{kind:'matching';left:Tile[];right:Tile[];answer:Record<string,string>;explanations:Record<string,string>});
+type Conversion=(Common&{kind:'sequence';tiles:Tile[];accepted:string[][];explanation:string;inline?:{before:string;after:string}})|(Common&{kind:'matching';left:Tile[];right:Tile[];answer:Record<string,string>;explanations:Record<string,string>});
 const mixed=pilot.mixedPractice.items as unknown as Conversion[];
 const qaItem:Conversion={kind:'sequence',lessonId:'QA',title:'Mixed practice QA',cefr:'',prompt:'Arrange every word.',tiles,accepted:[['t1','t2','t3','t4']],explanation:'Place the subject before the verb, then use at noon.',ordinary:[{id:'qa-mcq',prompt:'Which word asks about time?',options:[{id:'A',text:'Where'},{id:'B',text:'When'}],key:'B',explanation:'When asks about time.'}]};
 const qaMatch:Conversion={kind:'matching',lessonId:'QA',title:'Match the pairs',cefr:'',prompt:'Match the words and meanings.',left,right,answer:{l1:'r1',l2:'r2',l3:'r3'},explanations:{l1:'Borrow means take temporarily.',l2:'Return means give back.',l3:'Choose means select.'},ordinary:[]};
@@ -32,15 +34,15 @@ function MixedPractice({items,showVi,qa=false}:{items:Conversion[];showVi:boolea
  const total=items.reduce((n,item)=>n+(item.kind==='sequence'?1:item.left.length),0)+ordinary.length;
  function reset(){setSequences({});setPairs({});setChoices({});setSubmitted(false);setAttempt(n=>n+1)}
  function choice(q:Ordinary,n:number){return <fieldset className="sle-mixed-question" key={q.id}><legend>{n}. {q.prompt}</legend>
-  {q.options.map(o=><label key={o.id} className="sle-mixed-choice"><input type="radio" name={q.id} value={o.id} checked={choices[q.id]===o.id} disabled={submitted} onChange={()=>setChoices(old=>({...old,[q.id]:o.id}))}/>{o.text}</label>)}
+  <AdaptivePracticeGrid className="foundation-option-grid">{q.options.map(o=><label key={o.id} className="foundation-option"><input type="radio" name={q.id} value={o.id} checked={choices[q.id]===o.id} disabled={submitted} onChange={()=>setChoices(old=>({...old,[q.id]:o.id}))}/><span className="foundation-option-text">{o.text}</span></label>)}</AdaptivePracticeGrid>
   {submitted&&<div className="sle-interaction-feedback"><strong>{choices[q.id]===q.key?'Correct.':'Review this answer.'}</strong><p>{q.explanation}</p></div>}
  </fieldset>}
- return <section className="panel sle-mixed" aria-label="Mixed practice">
+ return <section className="panel sle-mixed foundation-focus" aria-label="Mixed practice">
  {items.map((item,i)=><React.Fragment key={i}>
   {item.ordinary[0]&&choice(item.ordinary[0],1)}
   <section className="sle-mixed-question" aria-label={'Interactive question '+i}>
    <p className="sle-mixed-prompt"><strong>{qa?i+1:2}. {item.prompt}</strong></p>
-   {item.kind==='sequence'?<SentenceBuilderPractice key={attempt} tiles={item.tiles} value={sequences[i]??[]} onChange={v=>setSequences(old=>({...old,[i]:v}))} accepted={item.accepted} explanation={item.explanation} showVi={showVi} revealed={submitted}/>:
+   {item.kind==='sequence'?<SentenceBuilderPractice key={attempt} tiles={item.tiles} value={sequences[i]??[]} onChange={v=>setSequences(old=>({...old,[i]:v}))} accepted={item.accepted} explanation={item.explanation} inline={item.inline} showVi={showVi} revealed={submitted}/>:
     <ConnectMatchingPractice key={attempt} left={item.left} right={item.right} value={pairs[i]??{}} onChange={v=>setPairs(old=>({...old,[i]:v}))} answer={item.answer} explanations={item.explanations} showVi={showVi} revealed={submitted}/>}
    {qa&&<output data-testid={item.kind==='sequence'?'sentence-value':'pair-value'}>{JSON.stringify(item.kind==='sequence'?sequences[i]??[]:pairs[i]??{})}</output>}
   </section>
@@ -50,6 +52,19 @@ function MixedPractice({items,showVi,qa=false}:{items:Conversion[];showVi:boolea
  </section>;
 }
 function Root(){const [showVi,setShowVi]=useState(false);return <main className="sle-pilot"><label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label><MixedPractice items={[qaItem,qaMatch]} showVi={showVi} qa/></main>}
+function ArgumentRolesDemo({showVi}:{showVi:boolean}){
+ const x=pilot.argumentRoles;
+ const [positions,setPositions]=useState<Record<string,string>>({});
+ const [revealed,setRevealed]=useState(false);
+ const complete=x.cards.every(c=>x.zones.some(z=>z.id===positions[c.id]));
+ return <section className="panel sle-mixed">
+  <p>{x.task}</p><p><strong>{x.prompt}</strong></p>
+  <CategorySorting cards={x.cards} zones={x.zones} value={positions} onChange={next=>{setPositions(next);setRevealed(false)}} disabled={revealed} showVi={showVi} hideCardIds/>
+  {revealed&&<div className="sle-interaction-feedback">{x.cards.map(c=><p key={c.id}><strong>{positions[c.id]===x.key[c.id as keyof typeof x.key]?'Correct.':'Review this answer.'}</strong> {c.text} — {x.rationales[c.id as keyof typeof x.rationales]}</p>)}<p>{x.boundary}</p></div>}
+  {revealed?<button type="button" className="secondary-button" onClick={()=>{setPositions({});setRevealed(false)}}>Try again</button>:<button type="button" className="secondary-button" disabled={!complete} onClick={()=>{if(complete)setRevealed(true)}}>Check roles</button>}
+  {revealed&&<p>{x.transfer}</p>}
+ </section>;
+}
 function PilotDemo(){
  const [showVi,setShowVi]=useState(false),[selected,setSelected]=useState(0);
  const [order,setOrder]=useState({positions:{} as Record<string,string>,revealed:false});
@@ -109,7 +124,7 @@ async function run(){
  ensure(btn(scope,'Submit answers')?.disabled,'ordinary question also required');
  await click(()=>by('input[name="qa-mcq"][value="B"]'));
  await click(()=>btn(scope,'Submit answers'));
- ensure(by(sentence+' .sle-interaction-feedback')?.textContent?.includes('Correct for this task.'),'sentence result');
+ ensure(by(sentence+' .sle-interaction-feedback')?.textContent?.includes('Correct.'),'sentence result');
  ensure(by(match+' .sle-interaction-feedback')?.textContent?.includes('1 of 3 pairs correct.'),'match result');
  ensure(by(scope)?.textContent?.includes('Practice result: 3/5'),'common result');
  await click(()=>btn(scope,'Try again'));ensure(value('sentence-value')==='[]'&&value('pair-value')==='{}','whole practice reset');

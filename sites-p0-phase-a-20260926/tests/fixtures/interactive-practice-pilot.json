@@ -204,7 +204,7 @@
         "sourceIds": [
           "GRA-A1-08-Q4"
         ],
-        "prompt": "Where ___ after school? Arrange the tiles to complete the missing phrase.",
+        "prompt": "Arrange the tiles to complete the sentence.",
         "tiles": [
           {
             "id": "verb",
@@ -282,7 +282,11 @@
             "key": "B",
             "explanation": "Why asks for a reason and because introduces one."
           }
-        ]
+        ],
+        "inline": {
+          "before": "Where ",
+          "after": " after school?"
+        }
       },
       {
         "kind": "sequence",
@@ -290,7 +294,7 @@
         "sourceIds": [
           "GRA-B1-12-Q4"
         ],
-        "prompt": "Could you tell me ___? Arrange the tiles to complete the indirect question.",
+        "prompt": "Arrange the tiles to complete the sentence.",
         "tiles": [
           {
             "id": "verb",
@@ -368,7 +372,11 @@
             "key": "A",
             "explanation": "A negative present-simple statement with don't takes the positive tag do you."
           }
-        ]
+        ],
+        "inline": {
+          "before": "Could you tell me ",
+          "after": "?"
+        }
       },
       {
         "kind": "matching",
@@ -589,5 +597,65 @@
         ]
       }
     ]
+  },
+  "argumentRoles": {
+    "status": "author-draft",
+    "placement": "Foundation Writing U03/U05 candidate only; not active content or a new Writing Studio tool",
+    "relatedSourceIds": [
+      "FW-U03-A",
+      "FW-U05-A"
+    ],
+    "prompt": "Match each sentence to its main role in this model paragraph.",
+    "task": "Suggest a shaded outdoor study space and explain why it would help.",
+    "zones": [
+      {
+        "id": "point",
+        "text": "Point"
+      },
+      {
+        "id": "explanation",
+        "text": "Explanation"
+      },
+      {
+        "id": "example",
+        "text": "Example"
+      },
+      {
+        "id": "link",
+        "text": "Link"
+      }
+    ],
+    "cards": [
+      {
+        "id": "c",
+        "text": "For example, a small group could read together under a canopy on a sunny day."
+      },
+      {
+        "id": "a",
+        "text": "A shaded outdoor study space could give students another useful place to learn."
+      },
+      {
+        "id": "d",
+        "text": "For these reasons, a shaded space could make outdoor study more practical."
+      },
+      {
+        "id": "b",
+        "text": "Shade would make it easier to concentrate in bright, hot weather."
+      }
+    ],
+    "key": {
+      "a": "point",
+      "b": "explanation",
+      "c": "example",
+      "d": "link"
+    },
+    "rationales": {
+      "a": "Introduces the proposal and central benefit.",
+      "b": "Explains a practical reason for the proposal.",
+      "c": "Illustrates the reason with a concrete situation.",
+      "d": "Connects the supporting ideas back to the main point."
+    },
+    "boundary": "Checks the direct role in this instructed example only; other coherent paragraph structures may work. The independent writing task remains open and is not graded by card placement.",
+    "transfer": "Write a short paragraph proposing a different improvement to a study area. Explain a reason and include a relevant example; connect your support to your main point in a natural way."
   }
 }
