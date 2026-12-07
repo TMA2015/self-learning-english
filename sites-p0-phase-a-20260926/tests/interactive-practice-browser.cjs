@@ -1,0 +1,39 @@
+'use strict';
+// Reuse the repository's Vite + native Chromium browser-QA pattern.
+// Isolated synthetic fixture, no app account, network calls, or release.
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+(async()=>{
+ const {build}=await import('vite');
+ const out=path.join(root,'.sites-runtime/interactive-practice-browser');
+ fs.rmSync(out,{recursive:true,force:true});
+ await build({root,configFile:false,logLevel:'error',define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,'tests/interactive-practice-browser-entry.tsx'),formats:['iife'],name:'SleInteractiveBrowser',fileName:()=> 'bundle.js',cssFileName:'interaction'}}});
+ const bundle=fs.readFileSync(path.join(out,'bundle.js'),'utf8');
+ const css=fs.readFileSync(path.join(out,'interaction.css'),'utf8');
+ assert(bundle.includes('Check connections')&&bundle.includes('Check sentence'));
+ const bin=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(n=>{try{return cp.execFileSync('which',[n],{encoding:'utf8'}).trim()}catch{return ''}}).find(Boolean);
+ if(!bin)throw Error('Native Chromium missing');
+ const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/interaction.css"></head><body><div id="app"></div><div id="sle-test-result">STARTED</div><script src="/bundle.js"></script></body></html>';
+ const server=http.createServer((req,res)=>{
+  const url=new URL(req.url,'http://127.0.0.1');
+  if(url.pathname==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(bundle)}
+  if(url.pathname==='/interaction.css'){res.writeHead(200,{'Content-Type':'text/css'});return res.end(css)}
+  res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'});res.end(html);
+ });
+ const profile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-interactive-browser-'));
+ try{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const host='http://127.0.0.1:'+server.address().port+'/?qa=1';
+  for(const width of [375,1280]){
+   const dom=await new Promise((resolve,reject)=>{
+    const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--window-size='+width+',900','--virtual-time-budget=30000','--dump-dom','--user-data-dir='+profile,host],{stdio:['ignore','pipe','pipe']});
+    let stdout='',stderr='',expired=false;const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},45000);
+    child.stdout.on('data',d=>stdout+=String(d));child.stderr.on('data',d=>stderr+=String(d));child.on('error',reject);
+    child.on('close',code=>{clearTimeout(timer);if(expired||code!==0)return reject(Error('Chromium failed '+code+' '+stderr.slice(-500)));resolve(stdout)});
+   });
+   const result=dom.match(/<div id="sle-test-result">([\s\S]*?)<\/div>/)?.[1];
+   assert.equal(result,'PASS_INTERACTIVE_BROWSER','width '+width+' '+result);
+   console.log('PASS_INTERACTIVE_BROWSER width='+width+' (synthetic pointer/click, no physical touch claim)');
+  }
+ }finally{server.close();fs.rmSync(profile,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1});
