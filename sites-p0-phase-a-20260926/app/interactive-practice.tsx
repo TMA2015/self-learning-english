@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useId,useRef,useState,type PointerEvent as ReactPointerEvent} from 'react';
+import {useEffect,useId,useRef,useState,type RefObject,type PointerEvent as ReactPointerEvent} from 'react';
 import {validTiles,placeTile,returnTile,validPairs,connectPair,disconnectPair} from '../domain/interactive-practice.mjs';
 import './interactive-practice.css';
 
@@ -10,7 +10,7 @@ type Drag={id:string;pointer:number;x:number;y:number;moved:boolean};
 type Drop={kind:string;id:string};
 
 /** Pointer drag and ordinary button activation coexist. Scope hit-testing to this instance. */
-function usePointerDrop(scope:React.RefObject<HTMLDivElement|null>,disabled:boolean,onDrop:(id:string,target:Drop)=>void){
+function usePointerDrop(scope:RefObject<HTMLDivElement|null>,disabled:boolean,onDrop:(id:string,target:Drop)=>void){
  const drag=useRef<Drag|null>(null),suppressClick=useRef(false),latest=useRef(onDrop);
  const [ghost,setGhost]=useState<{id:string;x:number;y:number}|null>(null);
  useEffect(()=>{latest.current=onDrop},[onDrop]);
