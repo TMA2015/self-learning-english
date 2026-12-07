@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 2af8453b2a45b9110fccdde55618a4f25f22ad4a
+          ref: 098a6bd4630f0b98dbb72934b75fce38fd76dd85
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '2af8453b2a45b9110fccdde55618a4f25f22ad4a'
+          test "$(git rev-parse HEAD)" = '098a6bd4630f0b98dbb72934b75fce38fd76dd85'
           node scripts/verify-actions-policy.cjs
       - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
@@ -41,7 +41,6 @@ jobs:
         run: |
           set -euo pipefail
           pnpm qa:typecheck
-          SLE_QA_BASE=f25325f40cdd4bdb0d1fd9bc0de5ea74dfa1c139 GITHUB_SHA=2af8453b2a45b9110fccdde55618a4f25f22ad4a node ../scripts/classify-release.cjs
           SLE_HOME_STUDIO_ONLY=1 QA_AGGREGATE=1 node tests/foundation-writing-home-browser.cjs
       - name: Report scope
         run: echo 'DEV ONLY - Writing Studio actual Home, standalone map, import/export/print output, pointer drag and responsive viewport; no provider calls; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
