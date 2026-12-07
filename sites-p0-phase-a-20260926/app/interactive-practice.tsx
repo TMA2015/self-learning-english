@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useRef,useState,type RefObject,type MouseEvent as ReactMouseEvent,type PointerEvent as ReactPointerEvent} from 'react';
-import {validTiles,placeTile,returnTile,validPairs,connectPair,disconnectPair,validAssignments,assignCard} from '../domain/interactive-practice.mjs';
+import {validTiles,placeTile,returnTile,validPairs,connectPair,disconnectPair,validAssignments,assignCard,checkTileSequence,checkMatching} from '../domain/interactive-practice.mjs';
 import './interactive-practice.css';
 
 type Token={id:string;text:string};
@@ -54,7 +54,7 @@ export function DragDropBuilder({tiles,value,onChange,disabled=false,showVi=fals
  function tile(id:string,inWorkspace:boolean){
   return <button key={id} type="button" className="sle-interaction-tile" disabled={disabled} aria-pressed={active===id}
    aria-label={names.get(id)+(inWorkspace?', in sentence':', in word bank')}
-   data-sle-drop={inWorkspace?'tile':undefined} data-drop-id={inWorkspace?id:undefined}
+   data-sle-token={id} data-sle-drop={inWorkspace?'tile':undefined} data-drop-id={inWorkspace?id:undefined}
    onPointerDown={e=>pointer.start(e,id)}
    onClick={e=>pointer.activate(e,()=>{if(inWorkspace&&active&&active!==id)drop(active,{kind:'tile',id});else if(!inWorkspace&&active===id)drop(id,{kind:'append',id:''});else setSelected(active===id?null:id)})}>{names.get(id)}</button>;
  }
@@ -109,8 +109,8 @@ export function ConnectMatching({left,right,value,onChange,disabled=false,showVi
   {showVi&&<p lang="vi" className="vi-help">Kéo từ bên trái sang bên phải hoặc chọn lần lượt hai mục. Chọn lại để đổi cặp.</p>}
   <div className="sle-interaction-match" ref={canvas}>
    <svg aria-hidden="true" className="sle-interaction-lines">{paths.map(p=><path key={p.id} d={p.d}/>)}</svg>
-   <div className="sle-interaction-column">{left.map(t=><button type="button" key={t.id} ref={node=>{if(node)nodes.current.set('L:'+t.id,node);else nodes.current.delete('L:'+t.id)}} className="sle-interaction-tile" disabled={disabled} aria-pressed={active===t.id} aria-label={t.text+(Object.hasOwn(value,t.id)?', connected to '+rNames.get(value[t.id]):', not connected')} onPointerDown={e=>pointer.start(e,t.id)} onClick={e=>pointer.activate(e,()=>setSelected(active===t.id?null:t.id))}>{t.text}</button>)}</div>
-   <div className="sle-interaction-column">{right.map(t=><button type="button" key={t.id} ref={node=>{if(node)nodes.current.set('R:'+t.id,node);else nodes.current.delete('R:'+t.id)}} className="sle-interaction-tile" data-sle-drop="right" data-drop-id={t.id} disabled={disabled} aria-label={t.text+(Object.values(value).includes(t.id)?', connected':', not connected')} onClick={e=>pointer.activate(e,()=>{if(active)connect(active,t.id)})}>{t.text}</button>)}</div>
+   <div className="sle-interaction-column">{left.map(t=><button type="button" key={t.id} ref={node=>{if(node)nodes.current.set('L:'+t.id,node);else nodes.current.delete('L:'+t.id)}} className="sle-interaction-tile" data-sle-left={t.id} disabled={disabled} aria-pressed={active===t.id} aria-label={t.text+(Object.hasOwn(value,t.id)?', connected to '+rNames.get(value[t.id]):', not connected')} onPointerDown={e=>pointer.start(e,t.id)} onClick={e=>pointer.activate(e,()=>setSelected(active===t.id?null:t.id))}>{t.text}</button>)}</div>
+   <div className="sle-interaction-column">{right.map(t=><button type="button" key={t.id} ref={node=>{if(node)nodes.current.set('R:'+t.id,node);else nodes.current.delete('R:'+t.id)}} className="sle-interaction-tile" data-sle-right={t.id} data-sle-drop="right" data-drop-id={t.id} disabled={disabled} aria-label={t.text+(Object.values(value).includes(t.id)?', connected':', not connected')} onClick={e=>pointer.activate(e,()=>{if(active)connect(active,t.id)})}>{t.text}</button>)}</div>
   </div>
   <div className="sle-interaction-actions"><button type="button" className="secondary-button" disabled={disabled||!active||!Object.hasOwn(value,active)} onClick={()=>{if(!active)return;const next=disconnectPair(lIds,rIds,value,active);if(next){onChange(next);setSelected(null);setAnnouncement('Connection removed.')}}}>Remove selected connection</button><button type="button" className="secondary-button" disabled={disabled||!Object.keys(value).length} onClick={()=>{onChange({});setSelected(null);setAnnouncement('Connections cleared.')}}>Reset</button></div>
   <p className="sle-interaction-status" aria-live="polite">{announcement}</p>
@@ -154,4 +154,50 @@ export function CategorySorting({cards,zones,value,onChange,disabled=false,showV
   <p className="sle-interaction-status" aria-live="polite">{announcement}</p>
   {pointer.ghost&&<span aria-hidden="true" className="sle-interaction-ghost" style={{left:pointer.ghost.x,top:pointer.ghost.y}}>{names.get(pointer.ghost.id)}</span>}
  </div>;
+}
+
+type SequencePracticeProps=TileProps&{accepted:readonly (readonly string[])[];explanation:string};
+type MatchingPracticeProps=MatchProps&{answer:Record<string,string>;explanations:Record<string,string>};
+
+/** Feedback for guided, closed practice only. The caller supplies reviewed keys and
+ * reasons. The presentational builders remain independent of scoring/persistence. */
+export function SentenceBuilderPractice({tiles,value,onChange,accepted,explanation,disabled=false,showVi=false}:SequencePracticeProps){
+ const [checked,setChecked]=useState<string|null>(null);
+ const ids=tiles.map(t=>t.id),names=new Map(tiles.map(t=>[t.id,t.text]));
+ const signature=JSON.stringify([tiles,value,accepted,explanation]);
+ const result=checkTileSequence(ids,value,accepted);
+ useEffect(()=>setChecked(null),[signature]);
+ const valid=result!=='invalid'&&typeof explanation==='string'&&!!explanation.trim();
+ if(!valid)return <p role="alert">This practice is not available because its answer information is incomplete.</p>;
+ const reveal=checked===signature&&result!=='incomplete';
+ return <section className="sle-interaction" aria-label="Sentence builder practice">
+  <DragDropBuilder tiles={tiles} value={value} onChange={next=>{setChecked(null);onChange(next)}} disabled={disabled} showVi={showVi}/>
+  <button type="button" className="secondary-button" disabled={disabled||result==='incomplete'} onClick={()=>setChecked(signature)}>Check sentence</button>
+  {result==='incomplete'&&<p className="muted">Use every supplied tile before checking.</p>}
+  {reveal&&<div className="sle-interaction-feedback" aria-live="polite">
+   <p><strong>{result==='correct'?'Correct for this task.':'Review the word order.'}</strong></p>
+   <p>{explanation}</p>
+   {result==='review'&&<><p>One accepted order: {accepted[0].map(id=>names.get(id)).join(' ')}</p><p>Try rearranging the tiles, then check again.</p></>}
+  </div>}
+ </section>;
+}
+
+export function ConnectMatchingPractice({left,right,value,onChange,answer,explanations,disabled=false,showVi=false}:MatchingPracticeProps){
+ const [checked,setChecked]=useState<string|null>(null);
+ const lIds=left.map(t=>t.id),rIds=right.map(t=>t.id),lNames=new Map(left.map(t=>[t.id,t.text])),rNames=new Map(right.map(t=>[t.id,t.text]));
+ const signature=JSON.stringify([left,right,lIds.map(id=>value[id]??null),answer,explanations]);
+ const result=checkMatching(lIds,rIds,value,answer);
+ useEffect(()=>setChecked(null),[signature]);
+ const valid=result!==null&&lIds.every(id=>Object.hasOwn(explanations,id)&&typeof explanations[id]==='string'&&!!explanations[id].trim());
+ if(!valid||!result)return <p role="alert">This practice is not available because its answer information is incomplete.</p>;
+ return <section className="sle-interaction" aria-label="Matching practice">
+  <ConnectMatching left={left} right={right} value={value} onChange={next=>{setChecked(null);onChange(next)}} disabled={disabled} showVi={showVi}/>
+  <button type="button" className="secondary-button" disabled={disabled||!result.complete} onClick={()=>setChecked(signature)}>Check connections</button>
+  {!result.complete&&<p className="muted">Connect every item on the left before checking.</p>}
+  {checked===signature&&result.complete&&<div className="sle-interaction-feedback" aria-live="polite">
+   <p><strong>{result.correct} of {left.length} pairs correct.</strong></p>
+   <ul>{result.entries.map(e=><li key={e.id}><strong>{lNames.get(e.id)}: {e.state==='correct'?'Correct.':'Review this pair.'}</strong>{' '}{explanations[e.id]}{e.state!=='correct'&&<> Correct match: {rNames.get(answer[e.id])}.</>}</li>)}</ul>
+   {result.correct<left.length&&<p>Change the connections and check again.</p>}
+  </div>}
+ </section>;
 }

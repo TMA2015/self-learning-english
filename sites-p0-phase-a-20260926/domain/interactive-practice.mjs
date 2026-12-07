@@ -1,4 +1,4 @@
-// Deterministic interaction operations. No scoring, storage, AI or lesson-specific content.
+// Deterministic interaction operations and controlled practice checks. No persisted scores, storage, AI or lesson-specific content.
 /** @param {readonly string[]} ids */
 export function uniqueIds(ids){
  return Array.isArray(ids)&&ids.every(x=>typeof x==='string'&&x.length>0)&&new Set(ids).size===ids.length;
@@ -49,4 +49,21 @@ export function validAssignments(cards,zones,value){
 export function assignCard(cards,zones,value,id,zone){
  if(!validAssignments(cards,zones,value)||!cards.includes(id)||(zone!==''&&!zones.includes(zone)))return null;
  return {...value,[id]:zone};
+}
+
+/** Closed sentence task: every supplied tile is used once. Accept only explicitly
+ * reviewed full sequences, including alternate orders where appropriate.
+ * @param {readonly string[]} ids @param {readonly string[]} value @param {readonly (readonly string[])[]} accepted */
+export function checkTileSequence(ids,value,accepted){
+ if(!ids.length||!validTiles(ids,value)||!Array.isArray(accepted)||!accepted.length||!accepted.every(a=>validTiles(ids,a)&&a.length===ids.length))return 'invalid';
+ if(value.length!==ids.length)return 'incomplete';
+ return accepted.some(a=>a.every((id,i)=>id===value[i]))?'correct':'review';
+}
+/** Closed one-to-one matching task: a single independently reviewed, complete key.
+ * No fuzzy matching, no inference of productive vocabulary ability.
+ * @param {readonly string[]} left @param {readonly string[]} right @param {Record<string,string>} value @param {Record<string,string>} key */
+export function checkMatching(left,right,value,key){
+ if(!left.length||!validPairs(left,right,value)||!validPairs(left,right,key)||Object.keys(key).length!==left.length)return null;
+ const entries=left.map(id=>({id,state:!Object.hasOwn(value,id)?'incomplete':value[id]===key[id]?'correct':'review'}));
+ return {complete:entries.every(e=>e.state!=='incomplete'),correct:entries.filter(e=>e.state==='correct').length,entries};
 }
