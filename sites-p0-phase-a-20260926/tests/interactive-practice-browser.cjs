@@ -10,7 +10,7 @@ const root=path.resolve(__dirname,'..');
  await build({root,configFile:false,publicDir:false,logLevel:'error',define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,'tests/interactive-practice-browser-entry.tsx'),formats:['iife'],name:'SleInteractiveBrowser',fileName:()=> 'bundle.js',cssFileName:'interaction'}}});
  const bundle=fs.readFileSync(path.join(out,'bundle.js'),'utf8');
  const css=fs.readFileSync(path.join(out,'interaction.css'),'utf8');
- assert(bundle.includes('Check connections')&&bundle.includes('Check sentence'));
+ assert(bundle.includes('Submit answers')&&bundle.includes('Practice result:'));
  if(process.argv.includes('--offline-demo')){
   const page='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SLE · Interactive practice</title><style>'+css+'</style><body><div id="app"></div><script>'+bundle.replaceAll('</script>','<\\/script>')+'</script></body></html>';
   fs.writeFileSync(path.join(out,'SLE-Interactive.html'),page);

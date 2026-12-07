@@ -144,7 +144,7 @@ function TestApp(){
   const place=async(id:string,zone:string)=>{
    const tile=app().querySelector<HTMLButtonElement>('[data-sle-card="'+id+'"]');
    check(tile,'native card '+id);tile!.click();
-   const dest=()=>app().querySelector<HTMLButtonElement>('[data-sle-drop="zone"][data-drop-id="'+zone+'"] button.secondary-button');
+   const dest=()=>app().querySelector<HTMLButtonElement>('[data-sle-drop="zone"][data-drop-id="'+zone+'"] button.sle-zone-label');
    await until(()=>!!dest()&&!dest()!.disabled,'destination enabled');dest()!.click();
    await until(()=>!!app().querySelector('[data-sle-drop="zone"][data-drop-id="'+zone+'"] [data-sle-card="'+id+'"]'),'placed '+id);
   };

@@ -193,5 +193,401 @@
       "transfer": "Write two sentences about a committee discussing a new library policy: distinguish a concern from a confirmed problem, and avoid implying a decision has been made.",
       "objective": "Recognise natural formal collocations for evaluating a proposal; distinguish a concern from evidence of failure; select appropriate word families in a new context."
     }
-  ]
+  ],
+  "mixedPractice": {
+    "status": "author-draft-conversion",
+    "note": "Existing question IDs referenced, not replaced. Ordering provides scaffolding; matching groups distinct source questions. Academic delta review and versioned response/evidence mapping required; demo counts each pair as a display-only source unit, not production score policy.",
+    "items": [
+      {
+        "kind": "sequence",
+        "lessonId": "GRA-A1-08",
+        "sourceIds": [
+          "GRA-A1-08-Q4"
+        ],
+        "prompt": "Where ___ after school? Arrange the tiles to complete the missing phrase.",
+        "tiles": [
+          {
+            "id": "verb",
+            "text": "study"
+          },
+          {
+            "id": "subject",
+            "text": "your sister"
+          },
+          {
+            "id": "aux",
+            "text": "does"
+          }
+        ],
+        "accepted": [
+          [
+            "aux",
+            "subject",
+            "verb"
+          ]
+        ],
+        "explanation": "With a singular subject, use does + subject + base verb study.",
+        "ordinaryIds": [
+          "GRA-A1-08-Q1",
+          "GRA-A1-08-Q5"
+        ],
+        "title": "Question words and basic question order",
+        "cefr": "A1",
+        "ordinary": [
+          {
+            "id": "GRA-A1-08-Q1",
+            "prompt": "A student asks about the LOCATION of the art club. Choose the right question word. ___ is the club meeting?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Who"
+              },
+              {
+                "id": "B",
+                "text": "Where"
+              },
+              {
+                "id": "C",
+                "text": "When"
+              },
+              {
+                "id": "D",
+                "text": "Why"
+              }
+            ],
+            "key": "B",
+            "explanation": "Where asks for a place; when asks for a time."
+          },
+          {
+            "id": "GRA-A1-08-Q5",
+            "prompt": "Your friend says, “I am happy because I passed the quiz.” Which question asks for the REASON?",
+            "options": [
+              {
+                "id": "A",
+                "text": "When are you happy?"
+              },
+              {
+                "id": "B",
+                "text": "Why are you happy?"
+              },
+              {
+                "id": "C",
+                "text": "Where are you happy?"
+              },
+              {
+                "id": "D",
+                "text": "Who are you happy?"
+              }
+            ],
+            "key": "B",
+            "explanation": "Why asks for a reason and because introduces one."
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "lessonId": "GRA-B1-12",
+        "sourceIds": [
+          "GRA-B1-12-Q4"
+        ],
+        "prompt": "Could you tell me ___? Arrange the tiles to complete the indirect question.",
+        "tiles": [
+          {
+            "id": "verb",
+            "text": "is"
+          },
+          {
+            "id": "subject",
+            "text": "the station"
+          },
+          {
+            "id": "wh",
+            "text": "where"
+          }
+        ],
+        "accepted": [
+          [
+            "wh",
+            "subject",
+            "verb"
+          ]
+        ],
+        "explanation": "The indirect clause uses statement order: where the station is.",
+        "ordinaryIds": [
+          "GRA-B1-12-Q6",
+          "GRA-B1-12-Q7"
+        ],
+        "title": "Indirect questions and question tags",
+        "cefr": "B1",
+        "ordinary": [
+          {
+            "id": "GRA-B1-12-Q6",
+            "prompt": "She is your cousin, ___?",
+            "options": [
+              {
+                "id": "A",
+                "text": "isn't she"
+              },
+              {
+                "id": "B",
+                "text": "is she"
+              },
+              {
+                "id": "C",
+                "text": "doesn't she"
+              },
+              {
+                "id": "D",
+                "text": "wasn't she"
+              }
+            ],
+            "key": "A",
+            "explanation": "A positive statement with is takes the negative matching tag isn't she."
+          },
+          {
+            "id": "GRA-B1-12-Q7",
+            "prompt": "You don't live near here, ___?",
+            "options": [
+              {
+                "id": "A",
+                "text": "do you"
+              },
+              {
+                "id": "B",
+                "text": "don't you"
+              },
+              {
+                "id": "C",
+                "text": "are you"
+              },
+              {
+                "id": "D",
+                "text": "did you"
+              }
+            ],
+            "key": "A",
+            "explanation": "A negative present-simple statement with don't takes the positive tag do you."
+          }
+        ]
+      },
+      {
+        "kind": "matching",
+        "lessonId": "VOC-A2-02",
+        "sourceIds": [
+          "VOC-A2-02-Q1",
+          "VOC-A2-02-Q2",
+          "VOC-A2-02-Q3"
+        ],
+        "prompt": "Match each travel phrase with its situation.",
+        "left": [
+          {
+            "id": "book",
+            "text": "book a ticket"
+          },
+          {
+            "id": "miss",
+            "text": "miss a bus"
+          },
+          {
+            "id": "pack",
+            "text": "pack a bag"
+          }
+        ],
+        "right": [
+          {
+            "id": "late",
+            "text": "Arrive after the bus has departed."
+          },
+          {
+            "id": "reserve",
+            "text": "Reserve a seat for a journey in advance."
+          },
+          {
+            "id": "clothes",
+            "text": "Put the things you need for a trip into a bag."
+          }
+        ],
+        "answer": {
+          "book": "reserve",
+          "miss": "late",
+          "pack": "clothes"
+        },
+        "explanations": {
+          "book": "Book a ticket means reserve it, not just inspect it.",
+          "miss": "Miss a bus means fail to get on it in time.",
+          "pack": "Pack a bag means put needed items inside it."
+        },
+        "pairSourceIds": {
+          "book": "VOC-A2-02-Q1",
+          "pack": "VOC-A2-02-Q2",
+          "miss": "VOC-A2-02-Q3"
+        },
+        "ordinaryIds": [
+          "VOC-A2-02-Q4",
+          "VOC-A2-02-Q8"
+        ],
+        "title": "Travel and event collocations in context",
+        "cefr": "A2",
+        "ordinary": [
+          {
+            "id": "VOC-A2-02-Q4",
+            "prompt": "Which phrase gives the natural arrival expression for a station?",
+            "options": [
+              {
+                "id": "A",
+                "text": "arrive to the station"
+              },
+              {
+                "id": "B",
+                "text": "arrive at the station"
+              },
+              {
+                "id": "C",
+                "text": "arrive on the station"
+              },
+              {
+                "id": "D",
+                "text": "arrive the station"
+              }
+            ],
+            "key": "B",
+            "explanation": "Arrive at is the normal expression for a specific point such as a station."
+          },
+          {
+            "id": "VOC-A2-02-Q8",
+            "prompt": "The organiser calls off the trip because the road is closed. The trip will not take place, and no later date is planned. Which action fits?",
+            "options": [
+              {
+                "id": "A",
+                "text": "cancel the trip"
+              },
+              {
+                "id": "B",
+                "text": "postpone the trip"
+              },
+              {
+                "id": "C",
+                "text": "book the trip"
+              },
+              {
+                "id": "D",
+                "text": "join the trip"
+              }
+            ],
+            "key": "A",
+            "explanation": "Cancel the trip means it will not take place. Postpone moves it to a later time; here no replacement date is planned."
+          }
+        ]
+      },
+      {
+        "kind": "matching",
+        "lessonId": "VOC-B2-02",
+        "sourceIds": [
+          "VOC-B2-02-Q1",
+          "VOC-B2-02-Q2",
+          "VOC-B2-02-Q3"
+        ],
+        "prompt": "Match each formal expression with the action it describes.",
+        "left": [
+          {
+            "id": "concern",
+            "text": "raise a concern"
+          },
+          {
+            "id": "distinction",
+            "text": "draw a distinction"
+          },
+          {
+            "id": "options",
+            "text": "consider options"
+          }
+        ],
+        "right": [
+          {
+            "id": "compare",
+            "text": "Examine possible approaches before choosing one."
+          },
+          {
+            "id": "worry",
+            "text": "Bring a potential problem to the group's attention."
+          },
+          {
+            "id": "separate",
+            "text": "Explain the difference between two concepts that should not be treated as identical."
+          }
+        ],
+        "answer": {
+          "concern": "worry",
+          "distinction": "separate",
+          "options": "compare"
+        },
+        "explanations": {
+          "concern": "Raise a concern is a conventional formal collocation. It reports a worry; it does not establish that a proposal has failed.",
+          "distinction": "Draw a distinction means identify a meaningful difference. It is useful for separating observations from interpretations.",
+          "options": "Consider options describes examining alternatives while a decision is still open. It does not claim approval or implementation."
+        },
+        "pairSourceIds": {
+          "concern": "VOC-B2-02-Q1",
+          "distinction": "VOC-B2-02-Q2",
+          "options": "VOC-B2-02-Q3"
+        },
+        "ordinaryIds": [
+          "VOC-B2-02-Q4",
+          "VOC-B2-02-Q5"
+        ],
+        "title": "Collocations for balanced proposals and decisions",
+        "cefr": "B2",
+        "ordinary": [
+          {
+            "id": "VOC-B2-02-Q4",
+            "prompt": "Choose the best completion: “The report should ___ the limitations of the six-week observation period.”",
+            "options": [
+              {
+                "id": "A",
+                "text": "admit in"
+              },
+              {
+                "id": "B",
+                "text": "recognise on"
+              },
+              {
+                "id": "C",
+                "text": "take account for"
+              },
+              {
+                "id": "D",
+                "text": "acknowledge"
+              }
+            ],
+            "key": "D",
+            "explanation": "Acknowledge limitations means explicitly recognise boundaries in the evidence. Misconception: Building an unidiomatic phrase from a similar verb. Next step: Learn acknowledge + limitations as one useful reporting chunk."
+          },
+          {
+            "id": "VOC-B2-02-Q5",
+            "prompt": "In “We need a more systematic ___ of the complaints,” which word form fits?",
+            "options": [
+              {
+                "id": "A",
+                "text": "assess"
+              },
+              {
+                "id": "B",
+                "text": "assessment"
+              },
+              {
+                "id": "C",
+                "text": "assessed"
+              },
+              {
+                "id": "D",
+                "text": "assessingly"
+              }
+            ],
+            "key": "B",
+            "explanation": "The determiner a and adjective systematic call for a noun, assessment. Misconception: Selecting a related word without checking sentence grammar. Next step: Identify the word class demanded by the words around the gap."
+          }
+        ]
+      }
+    ]
+  }
 }

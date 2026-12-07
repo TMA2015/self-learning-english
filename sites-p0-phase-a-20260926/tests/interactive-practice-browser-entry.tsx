@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SentenceBuilderPractice,ConnectMatchingPractice} from '../app/interactive-practice';
+import {checkTileSequence,checkMatching} from '../domain/interactive-practice.mjs';
 import '../app/globals.css';
 import './interactive-practice-demo.css';
 import {ParagraphOrdering} from '../app/paragraph-ordering';
@@ -11,60 +12,54 @@ import pilot from './fixtures/interactive-practice-pilot.json';
 const tiles=[{id:'t3',text:'at'},{id:'t1',text:'We'},{id:'t4',text:'noon.'},{id:'t2',text:'meet'}];
 const left=[{id:'l1',text:'borrow'},{id:'l2',text:'return'},{id:'l3',text:'choose'}];
 const right=[{id:'r2',text:'give something back'},{id:'r3',text:'select one option'},{id:'r1',text:'take something for a short time'}];
-function Root(){
- const [sentence,setSentence]=useState<string[]>([]);
- const [pairs,setPairs]=useState<Record<string,string>>({});
- const [showVi,setShowVi]=useState(false);
- return <main style={{maxWidth:900,margin:'auto',padding:12}}>
-  <h1>Interactive practice prototype</h1><p className="muted">Synthetic practice only. No score or stored learner record.</p>
-  <label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label>
-  <section className="panel"><SentenceBuilderPractice tiles={tiles} value={sentence} onChange={setSentence}
-   accepted={[['t1','t2','t3','t4']]} explanation="Place the subject before the verb, then use at noon to say when the meeting takes place." showVi={showVi}/>
-   <output data-testid="sentence-value">{JSON.stringify(sentence)}</output></section>
-  <section className="panel"><ConnectMatchingPractice left={left} right={right} value={pairs} onChange={setPairs}
-   answer={{l1:'r1',l2:'r2',l3:'r3'}} explanations={{l1:'Borrow means take something temporarily and expect to give it back.',l2:'Return means give something back.',l3:'Choose means select from available options.'}} showVi={showVi}/>
-   <output data-testid="pair-value">{JSON.stringify(pairs)}</output></section>
- </main>;
-}
-// Non-assessed product demonstration only. Keep the deterministic QA fixture above unchanged.
-function PilotItem({item,showVi}:{item:typeof pilot.items[number];showVi:boolean}){
- const [sequence,setSequence]=useState<string[]>([]);
- const [pairs,setPairs]=useState<Record<string,string>>({});
- const [transfer,setTransfer]=useState('');
- return <section className="panel">
-  <p className="muted">{item.cefr} · {item.lessonId} · Guided practice</p>
-  <h2>{item.title}</h2><p>{item.instruction}</p>
-  <details><summary>Worked example</summary><p>{item.example}</p></details>
-  {item.kind==='sequence'&&item.tiles&&item.accepted&&item.explanation?
-   <SentenceBuilderPractice tiles={item.tiles} value={sequence} onChange={setSequence} accepted={item.accepted} explanation={item.explanation} showVi={showVi}/>:
-   item.kind==='matching'&&item.left&&item.right&&item.answer&&item.explanations?
-   <ConnectMatchingPractice left={item.left} right={item.right} value={pairs} onChange={setPairs} answer={Object.fromEntries(Object.entries(item.answer).filter((entry):entry is [string,string]=>typeof entry[1]==='string'))} explanations={Object.fromEntries(Object.entries(item.explanations).filter((entry):entry is [string,string]=>typeof entry[1]==='string'))} showVi={showVi}/>:
-   <p role="alert">Unsupported pilot item.</p>}
-  <details><summary>Try it in a new situation</summary><p>{item.transfer}</p>
-   <label className="field">Your own response (self-practice; not automatically assessed)<textarea rows={3} value={transfer} onChange={e=>setTransfer(e.target.value)}/></label>
-  </details>
+type Tile={id:string;text:string};
+type Ordinary={id:string;prompt:string;options:Tile[];key:string;explanation:string};
+type Common={lessonId:string;title:string;cefr:string;prompt:string;ordinary:Ordinary[]};
+type Conversion=(Common&{kind:'sequence';tiles:Tile[];accepted:string[][];explanation:string})|(Common&{kind:'matching';left:Tile[];right:Tile[];answer:Record<string,string>;explanations:Record<string,string>});
+const mixed=pilot.mixedPractice.items as unknown as Conversion[];
+const qaItem:Conversion={kind:'sequence',lessonId:'QA',title:'Mixed practice QA',cefr:'',prompt:'Arrange every word.',tiles,accepted:[['t1','t2','t3','t4']],explanation:'Place the subject before the verb, then use at noon.',ordinary:[]};
+const qaMatch:Conversion={kind:'matching',lessonId:'QA',title:'Match the pairs',cefr:'',prompt:'Match the words and meanings.',left,right,answer:{l1:'r1',l2:'r2',l3:'r3'},explanations:{l1:'Borrow means take temporarily.',l2:'Return means give back.',l3:'Choose means select.'},ordinary:[]};
+function MixedPractice({items,showVi,qa=false}:{items:Conversion[];showVi:boolean;qa?:boolean}){
+ const [sequences,setSequences]=useState<Record<number,string[]>>({});
+ const [pairs,setPairs]=useState<Record<number,Record<string,string>>>({});
+ const [choices,setChoices]=useState<Record<string,string>>({});
+ const [submitted,setSubmitted]=useState(false);
+ const [attempt,setAttempt]=useState(0);
+ const results=items.map((item,i)=>item.kind==='sequence'?checkTileSequence(item.tiles.map(t=>t.id),sequences[i]??[],item.accepted):checkMatching(item.left.map(t=>t.id),item.right.map(t=>t.id),pairs[i]??{},item.answer));
+ const ordinary=items.flatMap(item=>item.ordinary);
+ const complete=results.every(r=>typeof r==='string'?r==='correct'||r==='review':!!r?.complete)&&ordinary.every(q=>q.options.some(o=>o.id===choices[q.id]));
+ const correct=results.reduce((n,r)=>n+(typeof r==='string'?(r==='correct'?1:0):r?.correct??0),0)+ordinary.filter(q=>choices[q.id]===q.key).length;
+ const total=items.reduce((n,item)=>n+(item.kind==='sequence'?1:item.left.length),0)+ordinary.length;
+ function reset(){setSequences({});setPairs({});setChoices({});setSubmitted(false);setAttempt(n=>n+1)}
+ function choice(q:Ordinary,n:number){return <fieldset className="sle-mixed-question" key={q.id}><legend>{n}. {q.prompt}</legend>
+  {q.options.map(o=><label key={o.id} className="sle-mixed-choice"><input type="radio" name={q.id} value={o.id} checked={choices[q.id]===o.id} disabled={submitted} onChange={()=>setChoices(old=>({...old,[q.id]:o.id}))}/>{o.text}</label>)}
+  {submitted&&<div className="sle-interaction-feedback"><strong>{choices[q.id]===q.key?'Correct.':'Review this answer.'}</strong><p>{q.explanation}</p></div>}
+ </fieldset>}
+ return <section className="panel sle-mixed" aria-label="Mixed practice">
+ {items.map((item,i)=><React.Fragment key={i}>
+  {item.ordinary[0]&&choice(item.ordinary[0],1)}
+  <section className="sle-mixed-question" aria-label={'Interactive question '+i}>
+   <p className="sle-mixed-prompt"><strong>{qa?i+1:2}. {item.prompt}</strong></p>
+   {item.kind==='sequence'?<SentenceBuilderPractice key={attempt} tiles={item.tiles} value={sequences[i]??[]} onChange={v=>setSequences(old=>({...old,[i]:v}))} accepted={item.accepted} explanation={item.explanation} showVi={showVi} revealed={submitted}/>:
+    <ConnectMatchingPractice key={attempt} left={item.left} right={item.right} value={pairs[i]??{}} onChange={v=>setPairs(old=>({...old,[i]:v}))} answer={item.answer} explanations={item.explanations} showVi={showVi} revealed={submitted}/>}
+   {qa&&<output data-testid={item.kind==='sequence'?'sentence-value':'pair-value'}>{JSON.stringify(item.kind==='sequence'?sequences[i]??[]:pairs[i]??{})}</output>}
+  </section>
+  {item.ordinary[1]&&choice(item.ordinary[1],3)}
+ </React.Fragment>)}
+ <div className="sle-mixed-actions">{submitted?<><strong role="status">Practice result: {correct}/{total}</strong><button type="button" className="secondary-button" onClick={reset}>Try again</button></>:<button type="button" className="primary-button" disabled={!complete} onClick={()=>{if(complete)setSubmitted(true)}}>Submit answers</button>}</div>
  </section>;
 }
+function Root(){const [showVi,setShowVi]=useState(false);return <main className="sle-pilot"><label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label><MixedPractice items={[qaItem,qaMatch]} showVi={showVi} qa/></main>}
 function PilotDemo(){
- const [showVi,setShowVi]=useState(false);
- const [selected,setSelected]=useState(0);
+ const [showVi,setShowVi]=useState(false),[selected,setSelected]=useState(0);
  const [order,setOrder]=useState({positions:{} as Record<string,string>,revealed:false});
+ const item=mixed[selected];
  return <main className="sle-pilot">
-  <header><p className="muted">SELF-LEARNING ENGLISH · PRACTICE LAB</p>
-   <h1>Interactive practice</h1>
-   <label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label>
-   <label className="field">Choose practice<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>
-    {pilot.items.map((x,i)=><option key={x.id} value={i}>{x.cefr} · {x.title}</option>)}
-    <option value={pilot.items.length}>U05 · Build the paragraph</option>
-   </select></label>
-  </header>
-  {pilot.items.map((item,i)=><div key={item.id} hidden={selected!==i}><PilotItem item={item} showVi={showVi}/></div>)}
-  {selected===pilot.items.length&&<section className="panel">
-   <h2>Foundation Writing · U05</h2><p>{u05.cycleA.prompt}</p>
-   <ParagraphOrdering {...order} onChange={(positions,revealed)=>setOrder({positions,revealed})} showVi={showVi}/>
-  </section>}
-  <p className="muted">Design preview · Four draft examples and U05 practice. No scores, saved learner records or AI.</p>
- </main>;
+ <header><h1>Practice</h1><label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label>
+ <label className="field">Demo lesson<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>{mixed.map((x,i)=><option key={x.lessonId} value={i}>{x.cefr} · {x.title}</option>)}<option value={mixed.length}>Foundation Writing · U05</option></select></label></header>
+ {item?<><h2>{item.title}</h2><MixedPractice key={item.lessonId} items={[item]} showVi={showVi}/></>:<section className="panel"><h2>Foundation Writing · U05</h2><p>{u05.cycleA.prompt}</p><ParagraphOrdering {...order} onChange={(positions,revealed)=>setOrder({positions,revealed})} showVi={showVi}/></section>}
+ <p className="muted">Design preview · Draft conversions. Practice result is illustrative only; no saved learner record or AI.</p>
+ </main>
 }
 const isQa=new URL(location.href).searchParams.get('qa')==='1';
 createRoot(document.getElementById('app')!).render(isQa?<Root/>:<PilotDemo/>);
@@ -79,49 +74,43 @@ const btn=(region:string,label:string)=>Array.from(document.querySelectorAll<HTM
 const click=async (find:()=>HTMLElement|undefined|null)=>{await wait(()=>!!find(),'target exists');const el=find()!;ensure(!(el as HTMLButtonElement).disabled,'enabled button');el.click();await new Promise(resolve=>setTimeout(resolve,30))};
 const value=(key:string)=>by('[data-testid="'+key+'"]')?.textContent;
 async function run(){
- const sentence='[aria-label="Sentence builder practice"]',match='[aria-label="Matching practice"]';
+ const sentence='[aria-label="Sentence builder practice"]',match='[aria-label="Matching practice"]',scope='[aria-label="Mixed practice"]';
  await wait(()=>!!by(sentence)&&!!by(match),'native practice mounted');
- ensure(!document.querySelector('iframe'),'no embedded document');
- ensure(btn(sentence,'Check sentence')?.disabled&&btn(match,'Check connections')?.disabled,'incomplete check blocked');
- ensure(!by('.sle-interaction-feedback'),'no pre-check answers');
- await click(()=>by('input[type=checkbox]'));
- ensure(document.querySelectorAll('.sle-interaction [lang=vi]').length===2,'global VI toggle reaches both');
- await click(()=>by('input[type=checkbox]'));
- ensure(!by('.sle-interaction [lang=vi]'),'VI hidden again');
- // Browser pointer-event simulation at measured real DOM coordinates, not a physical device test.
+ ensure(!by('iframe'),'no embedded document');
+ ensure(btn(scope,'Submit answers')?.disabled,'incomplete common submit blocked');
+ ensure(!by('.sle-interaction-feedback'),'no pre-submit answers');
+ ensure(!btn(sentence,'Check sentence')&&!btn(match,'Check connections'),'no item submit');
+ ensure(!btn(sentence,'Return selected word')&&!btn(sentence,'Place selected at end'),'no old control bars');
+ await click(()=>by('input[type=checkbox]'));ensure(document.querySelectorAll('.sle-interaction [lang=vi]').length===2,'global VI');
+ await click(()=>by('input[type=checkbox]'));ensure(!by('.sle-interaction [lang=vi]'),'VI hidden');
  const source=by('[data-sle-token="t2"]')!,dest=by(sentence+' [data-sle-drop="append"]')!;
  dest.scrollIntoView({block:'center'});await new Promise(resolve=>setTimeout(resolve,50));
- const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect();
- const x=a.x+a.width/2,y=a.y+a.height/2,tx=b.x+5,ty=b.y+5;
+ const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect(),x=a.x+a.width/2,y=a.y+a.height/2,tx=b.x+5,ty=b.y+5;
+ ensure(b.top<a.top,'workspace above bank');
  ensure(document.elementFromPoint(tx,ty)?.closest('[data-sle-drop="append"]'),'workspace hit target');
  source.dispatchEvent(new PointerEvent('pointerdown',{pointerId:11,pointerType:'mouse',isPrimary:true,button:0,buttons:1,clientX:x,clientY:y,bubbles:true,cancelable:true}));
  window.dispatchEvent(new PointerEvent('pointermove',{pointerId:11,pointerType:'mouse',isPrimary:true,button:0,buttons:1,clientX:tx,clientY:ty,bubbles:true,cancelable:true}));
  window.dispatchEvent(new PointerEvent('pointerup',{pointerId:11,pointerType:'mouse',isPrimary:true,button:0,clientX:tx,clientY:ty,bubbles:true,cancelable:true}));
  await wait(()=>value('sentence-value')==='["t2"]','pointer placement');
- async function append(id:string){await click(()=>by('[data-sle-token="'+id+'"]'));await click(()=>btn(sentence,'Place selected at end'))}
- for(const id of ['t1','t3','t4'])await append(id);
- await click(()=>btn(sentence,'Check sentence'));
- ensure(by(sentence+' .sle-interaction-feedback')?.textContent?.includes('Review the word order.'),'wrong order feedback');
+ for(const id of ['t1','t3','t4'])await click(()=>by('[data-sle-token="'+id+'"]'));
  await click(()=>by('[data-sle-token="t1"]'));await click(()=>by('[data-sle-token="t2"]'));
  await wait(()=>value('sentence-value')==='["t1","t2","t3","t4"]','reorder');
- ensure(!by(sentence+' .sle-interaction-feedback'),'stale feedback cleared');
- await click(()=>btn(sentence,'Check sentence'));
- ensure(by(sentence+' .sle-interaction-feedback')?.textContent?.includes('Correct for this task.'),'correct order feedback');
- await click(()=>by('[data-sle-token="t4"]'));await click(()=>btn(sentence,'Return selected word'));
- ensure(btn(sentence,'Check sentence')?.disabled,'return blocks incomplete check');
- await click(()=>btn(sentence,'Reset'));ensure(value('sentence-value')==='[]','sentence reset');
+ await click(()=>by('[data-sle-token="t4"]'));await click(()=>by(sentence+' [aria-label="Return selected word to choices"]'));
+ ensure(value('sentence-value')==='["t1","t2","t3"]','direct return');
+ await click(()=>by('[data-sle-token="t4"]'));
  async function pair(l:string,r:string){await click(()=>by('[data-sle-left="'+l+'"]'));await click(()=>by('[data-sle-right="'+r+'"]'))}
  await pair('l1','r2');await pair('l2','r1');await pair('l3','r3');
- await wait(()=>document.querySelectorAll(match+' svg path').length===3,'three connections drawn');
- await click(()=>btn(match,'Check connections'));
- ensure(by(match+' .sle-interaction-feedback')?.textContent?.includes('1 of 3 pairs correct.'),'wrong pair feedback');
- await pair('l1','r1');ensure(!by(match+' .sle-interaction-feedback'),'old pair feedback cleared');
- ensure(btn(match,'Check connections')?.disabled,'reassignment frees prior endpoint');
- await pair('l2','r2');await click(()=>btn(match,'Check connections'));
- ensure(by(match+' .sle-interaction-feedback')?.textContent?.includes('3 of 3 pairs correct.'),'correct pair feedback');
- await click(()=>by('[data-sle-left="l3"]'));await click(()=>btn(match,'Remove selected connection'));
- await wait(()=>document.querySelectorAll(match+' svg path').length===2,'connection removal');
- await click(()=>btn(match,'Reset'));await wait(()=>document.querySelectorAll(match+' svg path').length===0,'matching reset');
+ await wait(()=>document.querySelectorAll(match+' svg path').length===3,'three lines');
+ await pair('l1','r1');ensure(btn(scope,'Submit answers')?.disabled,'reassign frees endpoint');
+ await pair('l2','r2');await pair('l3','r3');await wait(()=>document.querySelectorAll(match+' svg path').length===2,'same pair removes');
+ await pair('l3','r2');await pair('l2','r3');
+ ensure(!by('.sle-interaction-feedback'),'still no feedback before submit');
+ await click(()=>btn(scope,'Submit answers'));
+ ensure(by(sentence+' .sle-interaction-feedback')?.textContent?.includes('Correct for this task.'),'sentence result');
+ ensure(by(match+' .sle-interaction-feedback')?.textContent?.includes('1 of 3 pairs correct.'),'match result');
+ ensure(by(scope)?.textContent?.includes('Practice result: 2/4'),'common result');
+ await click(()=>btn(scope,'Try again'));ensure(value('sentence-value')==='[]'&&value('pair-value')==='{}','whole practice reset');
+ ensure(!by('.sle-interaction-feedback')&&btn(scope,'Submit answers')?.disabled,'retry cleared');
  ensure(document.documentElement.scrollWidth<=window.innerWidth+1,'no horizontal overflow');
 }
 if(new URL(location.href).searchParams.get('qa')==='1'){
