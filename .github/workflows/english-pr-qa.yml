@@ -1,149 +1,48 @@
-name: SLE PR QA
-
+# Isolated development execution ref only. NEVER MERGE or use as release receipt.
+name: SLE Curriculum1 isolated development execution
 on:
-  pull_request:
-    branches: [main]
-
+  push:
+    branches: [qa-only/curriculum1-held-20261205]
 permissions:
   contents: read
-
 concurrency:
-  group: sle-pr-qa-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
+  group: sle-curriculum1-package-dev-only
+  cancel-in-progress: false
 jobs:
-  qa:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
+  curriculum1-writing-source-dev-only:
+    if: github.ref == 'refs/heads/qa-only/curriculum1-held-20261205' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - name: Checkout PR merge without stored credentials
+      - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
+          ref: 86d7ce9005cbdd111338c3001a83b2d04ee57ba2
           persist-credentials: false
           fetch-depth: 0
-
       - name: Node.js 24
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-
-      - name: Verify approved workflow and trigger policy
-        run: node scripts/verify-actions-policy.cjs
-
-      - name: Classify actual PR merge diff
-        id: scope
-        env:
-          SLE_QA_BASE: ${{ github.event.pull_request.base.sha }}
-        run: node scripts/classify-release.cjs
-
-      - name: Detect full application tree
-        id: app
-        shell: bash
+      - name: Verify exact checkout and canonical policy
         run: |
-          if [[ -f sites-p0-phase-a-20260926/package.json && -f sites-p0-phase-a-20260926/pnpm-lock.yaml ]]; then
-            echo 'present=true' >> "$GITHUB_OUTPUT"
-          elif [[ -d sites-p0-phase-a-20260926 ]]; then
-            echo '::error::Application directory exists but package.json or pnpm-lock.yaml is missing'
-            exit 1
-          else
-            echo 'present=false' >> "$GITHUB_OUTPUT"
-            echo 'BASELINE_ONLY: policy QA passed; no full app checkout in this PR'
-          fi
-
-      - name: Install pnpm for full application QA
-        if: ${{ steps.app.outputs.present == 'true' }}
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '86d7ce9005cbdd111338c3001a83b2d04ee57ba2'
+          node scripts/verify-actions-policy.cjs
+      - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 11.25.0
-
-      - name: Frozen dependency install
-        if: ${{ steps.app.outputs.present == 'true' }}
+      - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-
-      - name: Early semantic TypeScript preflight before FFmpeg
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
+      - name: Verify visual browser and actual static artifact
         working-directory: sites-p0-phase-a-20260926
-        run: pnpm run qa:typecheck
-
-      - name: Setup pinned FFmpeg and FFprobe binaries
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
-        continue-on-error: true
-        uses: FedericoCarboni/setup-ffmpeg@37062fbf7149fc5578d6c57e08aed62458b375d6
-        with:
-          ffmpeg-version: release
-          linking-type: static
-
-      - name: Ensure FFmpeg and FFprobe for audio validation
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
         run: |
-          set -euo pipefail
-          # Reuse tools on GitHub runners; avoid a potentially stalled apt mirror.
-          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
-            for attempt in 1 2; do
-              if sudo timeout --signal=TERM --kill-after=10s 100s \
-                   apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update -qq && \
-                 sudo timeout --signal=TERM --kill-after=10s 100s \
-                   apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 \
-                   install -y --no-install-recommends ffmpeg; then
-                break
-              fi
-              if [[ "$attempt" == 1 ]]; then
-                # Official Ubuntu packages, alternate mirror. Do not bypass the
-                # mandatory FFmpeg/FFprobe existence and playback validation.
-                echo '::warning::FFmpeg installation incomplete from Azure mirror; retry official Ubuntu archive'
-                for source in /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
-                  if [[ -f "$source" ]]; then
-                    sudo sed -i 's@azure.archive.ubuntu.com@archive.ubuntu.com@g' "$source"
-                  fi
-                done
-              else
-                echo '::error::FFmpeg unavailable for mandatory audio QA after bounded mirror fallback'
-                exit 1
-              fi
-              sleep 3
-            done
-          fi
-          ffmpeg -hide_banner -version >/dev/null
-          ffprobe -hide_banner -version >/dev/null
-          echo 'FFmpeg/FFprobe present: audio validation remains mandatory'
-
-      - name: Full application release QA and static build (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
-        working-directory: sites-p0-phase-a-20260926
-        run: pnpm qa:release
-
-      - name: Scoped application QA and static build (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && (steps.scope.outputs.tier == '1' || steps.scope.outputs.tier == '2') }}
-        working-directory: sites-p0-phase-a-20260926
-        env:
-          SLE_QA_TIER: ${{ steps.scope.outputs.tier }}
-          SLE_QA_SKILLS: ${{ steps.scope.outputs.skills }}
-        run: node scripts/qa-scoped.mjs
-
-      # Validate both reduced lanes only when their own policy/runner changes.
-      - name: Verify Level 1 runner on governance changes (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.policy_change == 'true' }}
-        working-directory: sites-p0-phase-a-20260926
-        env:
-          SLE_QA_TIER: '1'
-          SLE_QA_SKILLS: vocabulary
-        run: node scripts/qa-scoped.mjs
-
-      - name: Verify Level 2 runner on governance changes (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.policy_change == 'true' }}
-        working-directory: sites-p0-phase-a-20260926
-        env:
-          SLE_QA_TIER: '2'
-          SLE_QA_SKILLS: grammar
-        run: node scripts/qa-scoped.mjs
-
-      - name: Record scope accurately
-        if: ${{ success() }}
-        run: |
-          if [[ '${{ steps.app.outputs.present }}' == 'true' ]]; then
-            [[ '${{ steps.scope.outputs.tier }}' =~ ^[123]$ ]]
-            echo 'Selected Level ${{ steps.scope.outputs.tier }} application QA passed on PR merge candidate. No Firebase deployment or live AI test.' >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo 'Repository policy QA passed. No application source on this PR; full QA not run.' >> "$GITHUB_STEP_SUMMARY"
-          fi
+          status=0
+          if QA_AGGREGATE=1 node tests/learning-visual-browser.cjs; then echo "DEV PASS visual"; else echo "DEV FAIL visual"; status=1; fi
+          export STATIC_EXPORT=1 NEXT_PUBLIC_LEARNING_RUNTIME=browser NEXT_PUBLIC_BASE_PATH=""
+          if pnpm run build && node tests/firebase-hosting-static.cjs; then echo "DEV PASS build and artifact"; else echo "DEV FAIL build or artifact"; status=1; fi
+          exit "$status"
+      - name: Report scope
+        run: echo 'DEV ONLY - final visual verdict and actual build/artifact; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
