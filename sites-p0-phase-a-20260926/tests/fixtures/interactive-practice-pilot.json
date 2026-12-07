@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "status": "author-draft",
+  "scope": "Original guided practice prototypes; not active curriculum, no persisted score or CEFR evidence.",
+  "curriculumVersion": "1.34.0",
+  "curriculumCanonicalSha256": "090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da",
+  "items": [
+    {
+      "id": "ILE-PILOT-GRA-A1-08-01",
+      "kind": "sequence",
+      "lessonId": "GRA-A1-08",
+      "cefr": "A1",
+      "objectiveIndex": 1,
+      "title": "Ask where a club meets",
+      "instruction": "You need to find the meeting place of the chess club. Arrange every tile into a question.",
+      "example": "For a different club: Where does the music group practise? Put does after where and use the base form practise.",
+      "tiles": [
+        {
+          "id": "v",
+          "text": "meet?"
+        },
+        {
+          "id": "s",
+          "text": "the chess club"
+        },
+        {
+          "id": "q",
+          "text": "Where"
+        },
+        {
+          "id": "aux",
+          "text": "does"
+        }
+      ],
+      "accepted": [
+        [
+          "q",
+          "aux",
+          "s",
+          "v"
+        ]
+      ],
+      "explanation": "Where asks for a place. The subject the chess club is singular, so use does before it, then the base verb meet (not meets).",
+      "transfer": "Ask where your school bus stops. Write the question in your own words.",
+      "objective": "Ask simple present questions with do/does plus the base verb."
+    },
+    {
+      "id": "ILE-PILOT-GRA-B1-12-01",
+      "kind": "sequence",
+      "lessonId": "GRA-B1-12",
+      "cefr": "B1",
+      "objectiveIndex": 0,
+      "title": "Ask an indirect question politely",
+      "instruction": "You are visiting a community centre. Ask a staff member where the art supplies are stored. Use all tiles.",
+      "example": "Direct: Where is the entrance? Indirect: Could you tell me where the entrance is? The embedded clause has statement word order.",
+      "tiles": [
+        {
+          "id": "verb",
+          "text": "are kept?"
+        },
+        {
+          "id": "wh",
+          "text": "where"
+        },
+        {
+          "id": "sub",
+          "text": "the art supplies"
+        },
+        {
+          "id": "opening",
+          "text": "Could you tell me"
+        }
+      ],
+      "accepted": [
+        [
+          "opening",
+          "wh",
+          "sub",
+          "verb"
+        ]
+      ],
+      "explanation": "Could you tell me is the question opener. After where, use statement order: the art supplies are kept, not are the art supplies kept. The question mark belongs at the end of the whole request.",
+      "transfer": "Politely ask a visitor centre employee what time a guided tour begins. Use an indirect-question opener.",
+      "objective": "Use statement word order after an indirect-question opener."
+    },
+    {
+      "id": "ILE-PILOT-VOC-A2-02-01",
+      "kind": "matching",
+      "lessonId": "VOC-A2-02",
+      "cefr": "A2",
+      "objectiveIndex": 3,
+      "title": "Match travel phrases to situations",
+      "instruction": "Connect each phrase with the situation it describes. Each situation is used once.",
+      "example": "If a festival begins at nine and you arrive at half past eight, catch the first bus can describe getting on the bus in time.",
+      "left": [
+        {
+          "id": "book",
+          "text": "book a ticket"
+        },
+        {
+          "id": "miss",
+          "text": "miss a bus"
+        },
+        {
+          "id": "pack",
+          "text": "pack a bag"
+        },
+        {
+          "id": "photos",
+          "text": "take photos"
+        }
+      ],
+      "right": [
+        {
+          "id": "camera",
+          "text": "Use your camera to record the view."
+        },
+        {
+          "id": "late",
+          "text": "Arrive after the bus has departed."
+        },
+        {
+          "id": "reserve",
+          "text": "Reserve a seat for a journey in advance."
+        },
+        {
+          "id": "clothes",
+          "text": "Put the things you need for a trip into a bag."
+        }
+      ],
+      "answer": {
+        "book": "reserve",
+        "miss": "late",
+        "pack": "clothes",
+        "photos": "camera"
+      },
+      "explanations": {
+        "book": "Book a ticket means reserve it, not just inspect it.",
+        "miss": "Miss a bus means fail to get on it in time.",
+        "pack": "Pack a bag means put needed items inside it.",
+        "photos": "Take photos is the natural verb–noun combination for making photographs."
+      },
+      "transfer": "Describe two things you will do before or during a day trip, using two different phrases.",
+      "objective": "Select a collocation from the meaning of the whole situation."
+    },
+    {
+      "id": "ILE-PILOT-VOC-B2-02-01",
+      "kind": "matching",
+      "lessonId": "VOC-B2-02",
+      "cefr": "B2",
+      "objectiveIndex": 0,
+      "title": "Choose precise proposal language",
+      "instruction": "Match each formal expression to the action described. Pay attention to what has and has not been established.",
+      "example": "If the team has proposed a change but has not approved it, make a recommendation describes suggesting a course of action, not confirming a decision.",
+      "left": [
+        {
+          "id": "concern",
+          "text": "raise a concern"
+        },
+        {
+          "id": "distinction",
+          "text": "draw a distinction"
+        },
+        {
+          "id": "options",
+          "text": "consider options"
+        }
+      ],
+      "right": [
+        {
+          "id": "compare",
+          "text": "Examine possible approaches before choosing one."
+        },
+        {
+          "id": "worry",
+          "text": "Bring a potential problem to the group's attention."
+        },
+        {
+          "id": "separate",
+          "text": "Explain the difference between two concepts that should not be treated as identical."
+        }
+      ],
+      "answer": {
+        "concern": "worry",
+        "distinction": "separate",
+        "options": "compare"
+      },
+      "explanations": {
+        "concern": "Raise a concern is a conventional formal collocation. It reports a worry; it does not establish that a proposal has failed.",
+        "distinction": "Draw a distinction means identify a meaningful difference. It is useful for separating observations from interpretations.",
+        "options": "Consider options describes examining alternatives while a decision is still open. It does not claim approval or implementation."
+      },
+      "transfer": "Write two sentences about a committee discussing a new library policy: distinguish a concern from a confirmed problem, and avoid implying a decision has been made.",
+      "objective": "Recognise natural formal collocations for evaluating a proposal; distinguish a concern from evidence of failure; select appropriate word families in a new context."
+    }
+  ]
+}
