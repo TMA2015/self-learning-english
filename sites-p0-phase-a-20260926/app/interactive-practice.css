@@ -1,0 +1,19 @@
+/* Native SLE components; all styles scoped, use existing global tokens and controls. */
+.sle-interaction {display:grid;gap:12px;min-width:0;color:var(--foreground,#182b45)}
+.sle-interaction h3,.sle-interaction p {margin:0}
+.sle-interaction-zone {border:1px solid var(--border,#dae4ef);background:var(--card,#fff);border-radius:11px;padding:12px;min-width:0;display:grid;gap:10px}
+.sle-interaction-workspace {border-style:dashed;background:var(--secondary,#eaf1fb);min-height:105px}
+.sle-interaction-tiles {display:flex;flex-wrap:wrap;gap:8px;min-height:40px;align-items:center}
+.sle-interaction-tile {font:inherit;font-weight:600;line-height:1.35;min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;padding:8px 12px;color:var(--foreground,#182b45);background:var(--card,#fff);border:1px solid var(--input,#cbd9e9);border-radius:9px;cursor:grab;touch-action:none;user-select:none}
+.sle-interaction-tile[aria-pressed=true] {border-color:var(--primary,#255cb5);box-shadow:0 0 0 2px var(--ring,#5484cb);background:var(--secondary,#eaf1fb)}
+.sle-interaction-tile:focus-visible,.sle-interaction button:focus-visible {outline:2px solid var(--ring,#5484cb);outline-offset:3px}
+.sle-interaction button:disabled {cursor:default;opacity:.6}
+.sle-interaction-match {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(34px,8vw,95px);align-items:start;padding:4px 0}
+.sle-interaction-column {display:grid;gap:10px;min-width:0;z-index:1}
+.sle-interaction-column .sle-interaction-tile {width:100%;text-align:left}
+.sle-interaction-lines {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sle-interaction-lines path {fill:none;stroke:var(--primary,#255cb5);stroke-width:2.5;stroke-linecap:round}
+.sle-interaction-actions {display:flex;flex-wrap:wrap;gap:8px}
+.sle-interaction .secondary-button {justify-self:start;min-height:40px;white-space:normal;max-width:100%}
+.sle-interaction-status {min-height:1.4em;font-size:.9rem;color:var(--muted-foreground,#64758d)}
+.sle-interaction-ghost {position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:1000;max-width:190px;overflow-wrap:anywhere;padding:8px 12px;background:var(--card,#fff);color:var(--foreground,#182b45);border:2px solid var(--primary,#255cb5);border-radius:9px;box-shadow:0 4px 14px #182b4526}
