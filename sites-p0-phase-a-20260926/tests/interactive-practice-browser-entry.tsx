@@ -17,7 +17,7 @@ type Ordinary={id:string;prompt:string;options:Tile[];key:string;explanation:str
 type Common={lessonId:string;title:string;cefr:string;prompt:string;ordinary:Ordinary[]};
 type Conversion=(Common&{kind:'sequence';tiles:Tile[];accepted:string[][];explanation:string})|(Common&{kind:'matching';left:Tile[];right:Tile[];answer:Record<string,string>;explanations:Record<string,string>});
 const mixed=pilot.mixedPractice.items as unknown as Conversion[];
-const qaItem:Conversion={kind:'sequence',lessonId:'QA',title:'Mixed practice QA',cefr:'',prompt:'Arrange every word.',tiles,accepted:[['t1','t2','t3','t4']],explanation:'Place the subject before the verb, then use at noon.',ordinary:[]};
+const qaItem:Conversion={kind:'sequence',lessonId:'QA',title:'Mixed practice QA',cefr:'',prompt:'Arrange every word.',tiles,accepted:[['t1','t2','t3','t4']],explanation:'Place the subject before the verb, then use at noon.',ordinary:[{id:'qa-mcq',prompt:'Which word asks about time?',options:[{id:'A',text:'Where'},{id:'B',text:'When'}],key:'B',explanation:'When asks about time.'}]};
 const qaMatch:Conversion={kind:'matching',lessonId:'QA',title:'Match the pairs',cefr:'',prompt:'Match the words and meanings.',left,right,answer:{l1:'r1',l2:'r2',l3:'r3'},explanations:{l1:'Borrow means take temporarily.',l2:'Return means give back.',l3:'Choose means select.'},ordinary:[]};
 function MixedPractice({items,showVi,qa=false}:{items:Conversion[];showVi:boolean;qa?:boolean}){
  const [sequences,setSequences]=useState<Record<number,string[]>>({});
@@ -105,12 +105,14 @@ async function run(){
  await pair('l2','r2');await pair('l3','r3');await wait(()=>document.querySelectorAll(match+' svg path').length===2,'same pair removes');
  await pair('l3','r2');await pair('l2','r3');
  ensure(!by('.sle-interaction-feedback'),'still no feedback before submit');
+ ensure(btn(scope,'Submit answers')?.disabled,'ordinary question also required');
+ await click(()=>by('input[name="qa-mcq"][value="B"]'));
  await click(()=>btn(scope,'Submit answers'));
  ensure(by(sentence+' .sle-interaction-feedback')?.textContent?.includes('Correct for this task.'),'sentence result');
  ensure(by(match+' .sle-interaction-feedback')?.textContent?.includes('1 of 3 pairs correct.'),'match result');
- ensure(by(scope)?.textContent?.includes('Practice result: 2/4'),'common result');
+ ensure(by(scope)?.textContent?.includes('Practice result: 3/5'),'common result');
  await click(()=>btn(scope,'Try again'));ensure(value('sentence-value')==='[]'&&value('pair-value')==='{}','whole practice reset');
- ensure(!by('.sle-interaction-feedback')&&btn(scope,'Submit answers')?.disabled,'retry cleared');
+ ensure(!by('.sle-interaction-feedback')&&btn(scope,'Submit answers')?.disabled&&!(by('input[name="qa-mcq"][value="B"]') as HTMLInputElement).checked,'retry cleared');
  ensure(document.documentElement.scrollWidth<=window.innerWidth+1,'no horizontal overflow');
 }
 if(new URL(location.href).searchParams.get('qa')==='1'){
