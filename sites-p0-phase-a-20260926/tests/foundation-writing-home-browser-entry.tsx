@@ -388,16 +388,27 @@ const studio=async()=>{
  await pause(150);
  return {phase:'studio',viewport:innerWidth,threeEntries:true,realHomeClient:true,globalVietnamese:true,blankMap:true,txtWordRoundTrip:true,jsonRoundTrip:true,printOutput:true,undoRedo:true,sharedPlan:true,overflow:document.documentElement.scrollWidth-innerWidth};
 };
-const studioPointerTarget=()=>{
- const node=[...studioRoot()!.querySelectorAll<HTMLElement>('[data-id].node')].find(el=>el.getAttribute('aria-label')==='Choose a book');
+const pointerTrace:unknown[]=[];
+const studioPointerTarget=async()=>{
+ const root=studioRoot()!,node=[...root.querySelectorAll<HTMLElement>('[data-id].node')].find(el=>el.getAttribute('aria-label')==='Choose a book');
  if(!node)throw Error('Pointer target missing');
+ // The real app applies html{scroll-behavior:smooth}; do not capture a
+ // coordinate in the middle of an animated scroll.
+ studioEl('mapViewport').scrollIntoView({block:'center',behavior:'instant'});
+ await pause(100);
  const id=node.dataset.id!,r=node.getBoundingClientRect(),f=studioFields().find((x:any)=>x.id===id);
- return {id,x:r.left+r.width/2,y:r.top+r.height/2,before:f.mapPos};
+ const x=r.left+r.width/2,y=r.top+r.height/2,hit=root.elementFromPoint(x,y);
+ studioCheck(hit?.closest('.node')===node&&!hit.closest('button,textarea'),'Map hit-test mismatch '+JSON.stringify({x,y,hit:hit?.outerHTML.slice(0,180),viewport:[innerWidth,innerHeight],scrollY}));
+ pointerTrace.length=0;
+ for(const kind of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
+  root.addEventListener(kind,event=>{const ev=event as PointerEvent;if(pointerTrace.length<20)pointerTrace.push({kind,id:ev.pointerId,x:ev.clientX,y:ev.clientY,target:(ev.target as Element)?.closest('.node')?.getAttribute('aria-label'),tag:(ev.target as Element)?.tagName,buttons:ev.buttons})},{capture:true});
+ }
+ return {id,x,y,before:f.mapPos,hit:hit?.tagName};
 };
 const studioPointerVerify=(target:any)=>{
  const f=studioFields().find((x:any)=>x.id===target.id);
- studioCheck(f?.mapPos&&Math.abs(f.mapPos.x-target.before.x)>5,'Real pointer drag did not persist geometry');
- return {pointerDrag:true,geometrySaved:true};
+ studioCheck(f?.mapPos&&Math.abs(f.mapPos.x-target.before.x)>5,'Real pointer drag did not persist geometry '+JSON.stringify({target,after:f?.mapPos,trace:pointerTrace,mapStatus:studioEl('mmStatus').textContent}));
+ return {pointerDrag:true,geometrySaved:true,before:target.before,after:f.mapPos,trace:pointerTrace};
 };
 
 (window as any).__SLE_FOUNDATION_HOME_QA={full,restore,responsive,skillOverview,foundationTwelve,foundationRestore,studio,studioPointerTarget,studioPointerVerify};

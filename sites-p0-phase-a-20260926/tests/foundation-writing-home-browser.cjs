@@ -106,11 +106,13 @@ const root=path.join(__dirname,'..');
   }
   const results=[];
   if(process.env.SLE_HOME_STUDIO_ONLY==='1'){
-   for(const width of [1280,390]){
-    await load(width);results.push(await run('studio'));
+   for(const width of [390,1280]){
+    await load(width);const studioResult=await run('studio');results.push(studioResult);console.log('STUDIO_HOME_CASE '+JSON.stringify(studioResult));
     if(width===1280){
      await command('Emulation.setTouchEmulationEnabled',{enabled:false});
-     const target=(await command('Runtime.evaluate',{expression:'window.__SLE_FOUNDATION_HOME_QA.studioPointerTarget()',returnByValue:true})).result.value;
+     const hit=await command('Runtime.evaluate',{expression:'window.__SLE_FOUNDATION_HOME_QA.studioPointerTarget()',awaitPromise:true,returnByValue:true});
+     if(hit.exceptionDetails)throw Error('Map hit test failed '+JSON.stringify(hit.exceptionDetails));
+     const target=hit.result.value;
      assert(target?.before&&Number.isFinite(target.x)&&Number.isFinite(target.y),'Map pointer target unavailable');
      await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y});
      await command('Input.dispatchMouseEvent',{type:'mousePressed',x:target.x,y:target.y,button:'left',buttons:1,clickCount:1});
