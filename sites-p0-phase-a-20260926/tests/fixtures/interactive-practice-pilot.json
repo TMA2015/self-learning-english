@@ -195,8 +195,8 @@
     }
   ],
   "mixedPractice": {
-    "status": "author-draft-conversion",
-    "note": "Existing question IDs referenced, not replaced. Ordering provides scaffolding; matching groups distinct source questions. Academic delta review and versioned response/evidence mapping required; demo counts each pair as a display-only source unit, not production score policy.",
+    "status": "reviewer-r1-reconciled-draft",
+    "note": "R1 reviewer-required reconciliation: sequence and matching are guided, evidence weight 0. Original source questions remain separate; never project guided responses into academic attempts. Do not expose guided answers before overlapping independent tasks.",
     "items": [
       {
         "kind": "sequence",
@@ -286,7 +286,8 @@
         "inline": {
           "before": "Where ",
           "after": " after school?"
-        }
+        },
+        "evidence_weight": 0
       },
       {
         "kind": "sequence",
@@ -302,7 +303,7 @@
           },
           {
             "id": "subject",
-            "text": "the station"
+            "text": "the museum"
           },
           {
             "id": "wh",
@@ -316,7 +317,7 @@
             "verb"
           ]
         ],
-        "explanation": "The indirect clause uses statement order: where the station is.",
+        "explanation": "After the indirect-question opener, use where + subject + verb: where the museum is, not where is the museum.",
         "ordinaryIds": [
           "GRA-B1-12-Q6",
           "GRA-B1-12-Q7"
@@ -376,7 +377,8 @@
         "inline": {
           "before": "Could you tell me ",
           "after": "?"
-        }
+        },
+        "evidence_weight": 0
       },
       {
         "kind": "matching",
@@ -485,7 +487,8 @@
             "key": "A",
             "explanation": "Cancel the trip means it will not take place. Postpone moves it to a later time; here no replacement date is planned."
           }
-        ]
+        ],
+        "evidence_weight": 0
       },
       {
         "kind": "matching",
@@ -594,12 +597,13 @@
             "key": "B",
             "explanation": "The determiner a and adjective systematic call for a noun, assessment. Misconception: Selecting a related word without checking sentence grammar. Next step: Identify the word class demanded by the words around the gap."
           }
-        ]
+        ],
+        "evidence_weight": 0
       }
     ]
   },
   "argumentRoles": {
-    "status": "author-draft",
+    "status": "reviewer-r1-guided-pass",
     "placement": "Foundation Writing U03/U05 candidate only; not active content or a new Writing Studio tool",
     "relatedSourceIds": [
       "FW-U03-A",
@@ -656,10 +660,11 @@
       "d": "Connects the supporting ideas back to the main point."
     },
     "boundary": "Checks the direct role in this instructed example only; other coherent paragraph structures may work. The independent writing task remains open and is not graded by card placement.",
-    "transfer": "Write a short paragraph proposing a different improvement to a study area. Explain a reason and include a relevant example; connect your support to your main point in a natural way."
+    "transfer": "Write a short paragraph proposing a different improvement to a study area. Explain a reason and include a relevant example; connect your support to your main point in a natural way.",
+    "evidence_weight": 0
   },
   "additionalConversions": {
-    "status": "author-draft-conversion",
+    "status": "reviewer-r1-reconciled-draft",
     "items": [
       {
         "kind": "gap",
@@ -717,7 +722,8 @@
             "key": "A",
             "explanation": "Advice questions use Should + subject + base verb."
           }
-        ]
+        ],
+        "evidence_weight": 1
       },
       {
         "kind": "error",
@@ -757,7 +763,8 @@
         ],
         "explanation": "Should takes the base verb. Practise is the British spelling; practice is the American verb spelling.",
         "correct": "You should practise every day.",
-        "ordinary": []
+        "ordinary": [],
+        "evidence_weight": 1
       },
       {
         "kind": "evidence",
@@ -768,7 +775,7 @@
           "REA-B1-01-Q2"
         ],
         "readingAssetId": "TXT-PRACTICE-B1",
-        "prompt": "Select the sentence that explains how longer sessions can be useful.",
+        "prompt": "Select the sentence that explains the specific situation in which longer sessions can be valuable.",
         "sentences": [
           {
             "id": "s1",
@@ -842,6 +849,10 @@
             "key": "B",
             "explanation": "The writer emphasises what learners do and how regularly they practise."
           }
+        ],
+        "evidence_weight": 1,
+        "skill_tags": [
+          "reading.detail"
         ]
       },
       {
@@ -858,15 +869,15 @@
         "cards": [
           {
             "id": "a",
-            "text": "Tuesday"
+            "text": "Wednesday"
           },
           {
             "id": "b",
-            "text": "August"
+            "text": "October"
           },
           {
             "id": "c",
-            "text": "7:30"
+            "text": "6:45"
           }
         ],
         "zones": [
@@ -893,7 +904,7 @@
           "b": "GRA-A1-12-Q3",
           "c": "GRA-A1-12-Q1"
         },
-        "explanation": "Use at with a precise clock time, on with a day, and in with a month.",
+        "explanation": "Use at with a precise clock time, on with a day of the week, and in with a month name such as October.",
         "ordinary": [
           {
             "id": "GRA-A1-12-Q5",
@@ -919,7 +930,13 @@
             "key": "A",
             "explanation": "The fixed expression is at night."
           }
-        ]
+        ],
+        "evidence_weight": 0,
+        "explanations": {
+          "a": "Use on with a day of the week.",
+          "b": "Use in with a month name such as October.",
+          "c": "Use at with a precise clock time."
+        }
       }
     ]
   }

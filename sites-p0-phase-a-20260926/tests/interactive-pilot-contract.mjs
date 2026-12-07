@@ -13,14 +13,19 @@ const old=JSON.stringify(source),pilot=compileInteractivePilot(source,fixture,ba
 assert.equal(JSON.stringify(source),old);
 assert.equal(pilot.source.schema_version,'1.35.0');
 assert.equal(pilot.status,'author-draft');
-assert.equal(pilot.manifest.groups.length,8);
+assert.equal(pilot.manifest.format,2);
+assert.equal(pilot.manifest.groups.length,3);
+assert.equal(pilot.manifest.guidedGroups.length,5);
 assert.throws(()=>compileInteractivePilot(source,fixture,baseline,'1.34.0'));
 assert.throws(()=>compileInteractivePilot(source,fixture,'0'.repeat(64),'1.35.0'));
 const altered=JSON.parse(JSON.stringify(fixture));altered.additionalConversions.items.find(x=>x.kind==='gap').after=' go to school.';
 assert.throws(()=>compileInteractivePilot(source,altered,baseline,'1.35.0'));
 const allIds=pilot.manifest.groups.flatMap(g=>g.sourceIds);
-assert.equal(allIds.length,14);
-assert.equal(new Set(allIds).size,14);
+assert.equal(allIds.length,3);
+assert.equal(new Set(allIds).size,3);
+const guidedIds=pilot.manifest.guidedGroups.flatMap(g=>g.relatedSourceIds);
+assert.equal(guidedIds.length,11);
+assert.equal(new Set([...allIds,...guidedIds]).size,14);
 const oldQuestions=new Map(source.lessons.flatMap(l=>l.activities).map(q=>[q.id,q]));
 const newQuestions=new Map(pilot.source.lessons.flatMap(l=>l.activities).map(q=>[q.id,q]));
 assert.equal(newQuestions.size,oldQuestions.size);
@@ -29,9 +34,11 @@ let changed=0;
 for(const [id,q] of oldQuestions){
  const next=newQuestions.get(id);
  if(!allIds.includes(id))assert.deepEqual(next,q);
- else{assert.deepEqual(next.skill_tags,q.skill_tags);assert.equal(next.evidence_weight,q.evidence_weight);if(JSON.stringify(q)!==JSON.stringify(next))changed++}
+ else{assert.deepEqual(next.skill_tags,id==='REA-B1-01-Q2'?['reading.detail']:q.skill_tags);assert.equal(next.evidence_weight,q.evidence_weight);if(JSON.stringify(q)!==JSON.stringify(next))changed++}
 }
-assert.equal(changed,13);
+assert.equal(changed,2);
+for(const id of guidedIds)assert.deepEqual(newQuestions.get(id),oldQuestions.get(id));
+assert.equal(newQuestions.get('REA-B1-01-Q2').prompt,'Select the sentence that explains the specific situation in which longer sessions can be valuable.');
 const pkg={id:source.package_id,version:pilot.source.schema_version,digest:digest(pilot.source),source:pilot.source};
 const scope=lessonId=>({packageId:pkg.id,version:pkg.version,lessonId});
 assert.equal(resolveInteractiveGroups(pilot.manifest,pkg.digest,pkg,{...scope('GRA-A1-08'),version:'1.34.0'}),null);
@@ -42,10 +49,7 @@ assert.deepEqual(resolveInteractiveGroups(pilot.manifest,pkg.digest,pkg,scope('W
 const specs=[...fixture.mixedPractice.items,...fixture.additionalConversions.items];
 for(const g of pilot.manifest.groups){
  const s=specs.find(x=>x.sourceIds[0]===g.sourceIds[0]);
- const [good,wrong,partial]=g.kind==='sequence'?[s.accepted[0],[...s.accepted[0]].reverse(),[s.accepted[0][0]]]:
- g.kind==='matching'?[s.answer,Object.fromEntries(Object.entries(s.answer).map(([id],i,a)=>[id,a[(i+1)%a.length][1]])),{}]:
- g.kind==='sort'?[s.key,Object.fromEntries(Object.keys(s.key).map(id=>[id,'at'])),{[s.cards[0].id]:s.key[s.cards[0].id]}]:
- g.kind==='error'?[{id:s.key,repair:s.accepted[0]},{id:s.key,repair:'practises'},{id:s.key,repair:''}]:
+ const [good,wrong,partial]=g.kind==='error'?[{id:s.key,repair:s.accepted[0]},{id:s.key,repair:'practises'},{id:s.key,repair:''}]:
  g.kind==='gap'?[s.key,s.options.find(x=>x.id!==s.key).id,'']:[s.key,s.sentences.find(x=>x.id!==s.key).id,''];
  for(const v of [good,wrong,partial])assert.deepEqual(decodeInteractiveResponse(g,encodeInteractiveResponse(g,v)),v);
  const saved={unrelated:'unchanged',...encodeInteractiveResponse(g,good)},before=JSON.stringify(saved);
@@ -67,8 +71,23 @@ for(const g of pilot.manifest.groups){
 }
 const error=pilot.manifest.groups.find(g=>g.kind==='error');
 assert.equal(projectInteractiveAnswers([error],encodeInteractiveResponse(error,{id:'w2',repair:'practice'}))[error.sourceIds[0]],'practises -> practice');
-const match=pilot.manifest.groups.find(g=>g.kind==='matching');
-assert.throws(()=>encodeInteractiveResponse(match,Object.fromEntries(match.items.map(t=>[t.id,match.options[0].id]))));
-const seq=pilot.manifest.groups.find(g=>g.kind==='sequence');
-assert.throws(()=>encodeInteractiveResponse(seq,[seq.tiles[0].id,seq.tiles[0].id]));
-console.log('PASS_INTERACTIVE_PILOT_CONTRACT: eight groups, fourteen source IDs; draft projection only');
+for(const g of pilot.manifest.guidedGroups){
+ assert.equal(g.evidence_weight,0);
+ assert.equal(g.placement,'post-submit-or-separate-guided');
+ assert.equal(Object.hasOwn(g,'sourceIds'),false);
+ assert.equal(Object.hasOwn(g,'sourceByItem'),false);
+ assert.throws(()=>encodeInteractiveResponse(g,{}));
+ assert.throws(()=>decodeInteractiveResponse(g,{}));
+ assert.throws(()=>projectInteractiveAnswers([g],{}));
+}
+const museum=pilot.manifest.guidedGroups.find(g=>g.lessonId==='GRA-B1-12');
+assert.equal(museum.accepted[0].map(id=>museum.tiles.find(x=>x.id===id).text).join(' '),'where the museum is');
+const sort=pilot.manifest.guidedGroups.find(g=>g.kind==='sort');
+assert.deepEqual(sort.items.map(x=>x.text),['Wednesday','October','6:45']);
+assert.deepEqual(sort.key,{a:'on',b:'in',c:'at'});
+assert.equal(sort.explanations.b,'Use in with a month name such as October.');
+assert.equal(fixture.argumentRoles.evidence_weight,0);
+assert.deepEqual(resolveInteractiveGroups(pilot.manifest,pkg.digest,pkg,scope('VOC-A2-02')),[]);
+const unsafe=JSON.parse(JSON.stringify(fixture));unsafe.mixedPractice.items[0].evidence_weight=1;
+assert.throws(()=>compileInteractivePilot(source,unsafe,baseline,'1.35.0'));
+console.log('PASS_INTERACTIVE_PILOT_CONTRACT: three independent groups, five separate guided groups; draft only');

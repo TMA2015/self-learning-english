@@ -16,7 +16,7 @@ const left=[{id:'l1',text:'borrow'},{id:'l2',text:'return'},{id:'l3',text:'choos
 const right=[{id:'r2',text:'give something back'},{id:'r3',text:'select one option'},{id:'r1',text:'take something for a short time'}];
 type Tile={id:string;text:string};
 type Ordinary={id:string;prompt:string;options:Tile[];key:string;explanation:string};
-type Common={lessonId:string;title:string;cefr:string;prompt:string;ordinary:Ordinary[]};
+type Common={evidence_weight?:number;lessonId:string;title:string;cefr:string;prompt:string;ordinary:Ordinary[]};
 type Conversion=(Common&{kind:'sequence';tiles:Tile[];accepted:string[][];explanation:string;inline?:{before:string;after:string}})|(Common&{kind:'matching';left:Tile[];right:Tile[];answer:Record<string,string>;explanations:Record<string,string>});
 type ExtraConversion=(Common&{kind:'gap';before:string;after:string;options:Tile[];key:string;explanation:string})|(Common&{kind:'error';words:Tile[];key:string;accepted:string[];explanation:string;correct:string})|(Common&{kind:'evidence';sentences:Tile[];key:string;explanation:string})|(Common&{kind:'sort';cards:Tile[];zones:Tile[];key:Record<string,string>;explanation:string});
 type DemoItem=Conversion|ExtraConversion;
@@ -55,7 +55,7 @@ function MixedPractice({items,showVi,qa=false}:{items:DemoItem[];showVi:boolean;
  {items.map((item,i)=><React.Fragment key={i}>
   {item.ordinary[0]&&choice(item.ordinary[0],1+items.slice(0,i).reduce((n,x)=>n+1+x.ordinary.length,0))}
   <section className="sle-mixed-question" aria-label={'Interactive question '+i}>
-   <p className="sle-mixed-prompt"><strong>{1+Number(!!item.ordinary[0])+items.slice(0,i).reduce((n,x)=>n+1+x.ordinary.length,0)}. {item.prompt}</strong></p>
+   <p className="sle-mixed-prompt"><strong>{1+Number(!!item.ordinary[0])+items.slice(0,i).reduce((n,x)=>n+1+x.ordinary.length,0)}. {item.prompt}</strong>{item.evidence_weight===0&&<span className="muted"> · Guided practice</span>}</p>
    {item.kind==='sequence'?<SentenceBuilderPractice key={attempt} tiles={item.tiles} value={sequences[i]??[]} onChange={v=>setSequences(old=>({...old,[i]:v}))} accepted={item.accepted} explanation={item.explanation} inline={item.inline} showVi={showVi} revealed={submitted}/>:
     item.kind==='matching'?<ConnectMatchingPractice key={attempt} left={item.left} right={item.right} value={pairs[i]??{}} onChange={v=>setPairs(old=>({...old,[i]:v}))} answer={item.answer} explanations={item.explanations} showVi={showVi} revealed={submitted}/>:
     item.kind==='gap'?<GapFilling key={attempt} before={item.before} after={item.after} options={item.options} value={singles[i]??''} onChange={v=>setSingles(old=>({...old,[i]:v}))} disabled={submitted} showVi={showVi}/>:
@@ -78,7 +78,7 @@ function ArgumentRolesDemo({showVi}:{showVi:boolean}){
  const [revealed,setRevealed]=useState(false);
  const complete=x.cards.every(c=>x.zones.some(z=>z.id===positions[c.id]));
  return <section className="panel sle-mixed">
-  <p>{x.task}</p><p><strong>{x.prompt}</strong></p>
+  <p className="muted">Guided practice · Not a proficiency score</p><p>{x.task}</p><p><strong>{x.prompt}</strong></p>
   <CategorySorting cards={x.cards} zones={x.zones} value={positions} onChange={next=>{setPositions(next);setRevealed(false)}} disabled={revealed} showVi={showVi} hideCardIds/>
   {revealed&&<div className="sle-interaction-feedback">{x.cards.map(c=><p key={c.id}><strong>{positions[c.id]===x.key[c.id as keyof typeof x.key]?'Correct.':'Review this answer.'}</strong> {c.text} — {x.rationales[c.id as keyof typeof x.rationales]}</p>)}<p>{x.boundary}</p></div>}
   {revealed?<button type="button" className="secondary-button" onClick={()=>{setPositions({});setRevealed(false)}}>Try again</button>:<button type="button" className="secondary-button" disabled={!complete} onClick={()=>{if(complete)setRevealed(true)}}>Check roles</button>}
@@ -95,7 +95,7 @@ function PilotDemo(){
  {lessons.map((lesson,i)=><div key={lesson.id} hidden={selected!==i}><h2>{lesson.title}</h2><MixedPractice items={lesson.items} showVi={showVi}/></div>)}
  {selected===lessons.length&&<section className="panel"><h2>Foundation Writing · U05</h2><p>{u05.cycleA.prompt}</p><ParagraphOrdering {...order} onChange={(positions,revealed)=>setOrder({positions,revealed})} showVi={showVi}/></section>}
  <div hidden={selected!==lessons.length+1}><ArgumentRolesDemo showVi={showVi}/></div>
- <p className="muted">Design preview · Draft conversions. Practice result is illustrative only; no saved learner record or AI.</p>
+ <p className="muted">Design preview · Draft conversions. Practice result is illustrative only. Guided tasks are not independent evidence; no saved learner record or AI.</p>
  </main>
 }
 const isQa=new URL(location.href).searchParams.get('qa')==='1';
