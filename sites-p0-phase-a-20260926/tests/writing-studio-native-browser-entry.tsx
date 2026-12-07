@@ -42,7 +42,7 @@ async function run(){
  assert(map.getElementById('mapViewport')?.getBoundingClientRect().height,'Mind map visible on direct entry');
  if(phase==='save'){
   const note=map.getElementById('topicEdit') as HTMLInputElement;
-  note.value='School reading club';note.dispatchEvent(new Event('input',{bubbles:true}));
+  note.value='School reading club';note.dispatchEvent(new Event('change',{bubbles:true}));
   await wait(()=>project().studio?.topic==='School reading club','Map topic saved');
  }
  reactRoot.render(<WritingStudio showVi/>);
