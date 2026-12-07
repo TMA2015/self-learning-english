@@ -1,5 +1,5 @@
 'use strict';
-// Real React + same-origin srcDoc + actual localStorage. Only AI boundaries
+// Real React + native Studio DOM + actual localStorage. Only AI boundaries
 // are replaced, so this cannot access Gemini, App Check or learner data.
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const http=require('node:http'),cp=require('node:child_process');
@@ -42,9 +42,9 @@ const root=path.resolve(__dirname,'..');
   if(req.url==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(bundle);return;}
   res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"});res.end(html);
  });
- async function open(url,profileDir=profile){
+ async function open(url,profileDir=profile,viewport='1440,900'){
   return new Promise((resolve,reject)=>{
-   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--virtual-time-budget=90000','--dump-dom','--user-data-dir='+profileDir,url],{stdio:['ignore','pipe','pipe']});
+   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--window-size='+viewport,'--virtual-time-budget=90000','--dump-dom','--user-data-dir='+profileDir,url],{stdio:['ignore','pipe','pipe']});
    let stdout='',stderr='',expired=false;
    const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},55000);
    child.stdout.on('data',d=>stdout+=String(d));child.stderr.on('data',d=>stderr+=String(d));child.on('error',reject);
@@ -59,12 +59,14 @@ const root=path.resolve(__dirname,'..');
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
   const url='http://127.0.0.1:'+server.address().port;
   assert.equal(await open(url+'/?phase=save'),'PASS_SAVE_REASSESS');
-  assert.equal(await open(url+'/?phase=restore'),'PASS_RESTORE');
+  assert.equal(await open(url+'/?phase=restore',profile,'390,844'),'PASS_RESTORE');
+  if(process.env.SLE_STUDIO_STANDALONE_ONLY!=='1'){
   assert.equal(await open(url+'/?phase=curriculum-save',curriculumProfile),'PASS_CURRICULUM_SAVE');
   assert.equal(await open(url+'/?phase=curriculum-restore',curriculumProfile),'PASS_CURRICULUM_RESTORE');
   assert.equal(await open(url+'/?phase=foundation-route',foundationProfile),'PASS_FOUNDATION_CURRICULUM');
   console.log(JSON.stringify({result:'PASS',gate:'Foundation actual Curriculum saved-result route',actualFoundation:true,actualClientServices:true,actualRepository:true,syntheticReleaseAndProvider:true,liveProviderCalls:0}));
   console.log(JSON.stringify({result:'PASS',gate:'Curriculum Writing synthetic browser pilot',actualRepository:true,recoveryV2:true,saveRetryNoProvider:true,scope:'all four exact task/source projections; save, revise and recover each',liveProviderCalls:0}));
+  }
   console.log(JSON.stringify({result:'PASS',gate:'Writing-Studio-native-React-Chromium',realLocalStorage:true,reload:true,savedV1V2:true,reassessment:true,providerFailurePreservesScore:true,syntheticProvider:true,liveProviderCalls:0}));
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true});fs.rmSync(curriculumProfile,{recursive:true,force:true});fs.rmSync(foundationProfile,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

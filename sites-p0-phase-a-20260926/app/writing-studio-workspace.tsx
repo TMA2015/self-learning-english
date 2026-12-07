@@ -19,6 +19,7 @@ export function WritingStudioWorkspace({showVi,mode='guided'}:{showVi:boolean;mo
  const host=useRef<HTMLDivElement>(null);
  const engine=useRef<StudioEngine|null>(null);
  const bridge=useRef<StudioWindow|null>(null);
+ const currentMode=useRef(mode);currentMode.current=mode;
  const language=useRef(showVi);language.current=showVi;
  const reviewPanel=useRef<HTMLElement>(null);
  const [epoch,setEpoch]=useState(0);
@@ -54,7 +55,7 @@ export function WritingStudioWorkspace({showVi,mode='guided'}:{showVi:boolean;mo
    }
    setNotice('');setSelected(exact);
   };
-  try{engine.current=mountStudioEngine(host.current,win,STUDIO_WORKSPACE_KEY,mode);win.sleStudioRefreshHistory?.();}catch{setNotice('Could not open the writing workspace. Your saved project remains on this browser.');}
+  try{engine.current=mountStudioEngine(host.current,win,STUDIO_WORKSPACE_KEY,currentMode.current);win.sleStudioRefreshHistory?.();}catch{setNotice('Could not open the writing workspace. Your saved project remains on this browser.');}
   return()=>{bridge.current=null;engine.current?.dispose();engine.current=null;};
  },[epoch]);
  useEffect(()=>{engine.current?.setMode(mode);setSelected(null);},[mode]);
@@ -81,7 +82,7 @@ export function WritingStudioWorkspace({showVi,mode='guided'}:{showVi:boolean;mo
    for(const k of keys)localStorage.removeItem(k);
    engine.current?.dispose();engine.current=null;
    localStorage.removeItem(STUDIO_WORKSPACE_KEY);
-   setSelected(null);setNotice('Guided workspace cleared.');setEpoch(v=>v+1);
+   setSelected(null);setNotice('Writing project cleared.');setEpoch(v=>v+1);
   }catch{setNotice('Could not clear all browser data. Use browser site-data settings if needed.');}
  }
 

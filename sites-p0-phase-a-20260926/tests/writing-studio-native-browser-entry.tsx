@@ -30,7 +30,7 @@ async function run(){
  if(phase==='curriculum-save'||phase==='curriculum-restore'||phase==='foundation-route')return runCurriculumFixture(phase,result);
  if(phase==='save')localStorage.removeItem(STUDIO_WORKSPACE_KEY);
  qa.sleQARequests=[];
- createRoot(document.getElementById('app')!).render(<WritingStudio/>);
+ const reactRoot=createRoot(document.getElementById('app')!);reactRoot.render(<WritingStudio/>);
  await wait(()=>button(document,'Open Mind Map'),'independent map entry');
  assert(!!button(document,'Open AI Writing Assessment'),'independent assessment entry');
  click(document,'Open Mind Map');
@@ -39,9 +39,20 @@ async function run(){
  assert(!document.querySelector('iframe'),'No embedded document');
  assert(!map.querySelector('header,main')&&!map.textContent?.includes('Unified V1.4 preview'),'No prototype chrome');
  assert(!map.getElementById('vi')?.getBoundingClientRect().width,'No duplicate language control');
+ assert(map.getElementById('mapViewport')?.getBoundingClientRect().height,'Mind map visible on direct entry');
+ if(phase==='save'){
+  const note=map.getElementById('topicEdit') as HTMLInputElement;
+  note.value='School reading club';note.dispatchEvent(new Event('input',{bubbles:true}));
+  await wait(()=>project().studio?.topic==='School reading club','Map topic saved');
+ }
+ reactRoot.render(<WritingStudio showVi/>);
+ await wait(()=>project().vi===true,'Global Vietnamese support propagates');
+ reactRoot.render(<WritingStudio showVi={false}/>);
+ await wait(()=>project().vi===false,'Global Vietnamese support turns off');
  click(document,'Guided Writing');
  const doc=await wait(()=>{const d=host.shadowRoot;return d?.getElementById('nativeStudioReview')&&!d.getElementById('guidedWorkspace')?.hidden?d:null},'guided entry');
  if(phase==='save'){
+  assert(project().studio?.topic==='School reading club','Map topic survives switching to Guided Writing');
   const write=(value:string)=>{
    const tab=doc.querySelector<HTMLButtonElement>('[data-tab="write"]')!;
    tab.click();
