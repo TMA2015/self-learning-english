@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 26da120c38d308180a00402697f6da0c65d666bc
+          ref: 8a97ea972755debc377d1ef171fabb25c7f3cf61
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '26da120c38d308180a00402697f6da0c65d666bc'
+          test "$(git rev-parse HEAD)" = '8a97ea972755debc377d1ef171fabb25c7f3cf61'
           node scripts/verify-actions-policy.cjs
       - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
@@ -36,10 +36,14 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Verify multi-activity Writing history
+      - name: Verify standalone Writing Studio native integration
         working-directory: sites-p0-phase-a-20260926
         run: |
           set -euo pipefail
-          QA_AGGREGATE=1 node tests/writing-formative-c2-saved.mjs
+          pnpm qa:typecheck
+          QA_AGGREGATE=1 node tests/any-topic-writing-review-shell.cjs
+          QA_AGGREGATE=1 node tests/writing-studio-v14-integration.mjs
+          QA_AGGREGATE=1 node tests/writing-studio-history.mjs
+          SLE_STUDIO_STANDALONE_ONLY=1 QA_AGGREGATE=1 node tests/writing-studio-native-browser.cjs
       - name: Report scope
-        run: echo 'DEV ONLY - multi-activity saved-review history contract; synthetic provider only, no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'DEV ONLY - Writing Studio standalone native workspace, desktop/mobile viewport, exact saved-review and historical compatibility; synthetic provider only; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
