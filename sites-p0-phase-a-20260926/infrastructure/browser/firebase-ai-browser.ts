@@ -149,12 +149,16 @@ export async function generateWritingStudioAdaptivePlan(value:unknown):Promise<A
  }
 }
 
-/** Same configured transport and request lifecycle as the existing Writing Studio. */
+// This exact route has not yet passed actual-provider calibration and traffic eligibility.
+// Release authorization is source-controlled, not a query parameter, environment
+// switch, UI preference, or consent substitute.
+const FORMATIVE_REVIEW_RELEASE_AUTHORIZED = false;
+/** Reuse the configured Gemini transport, App Check and shared Studio request lock. */
 export function browserFormativeWritingProvider(){
- // Configuration alone is not evidence of eligible traffic, privacy or actual
- // rubric calibration. Keep this new task-bound route closed until the approved
- // provider policy and real synthetic evaluation are verified.
- return new FirebaseAILogicProvider({available:false,model:'curriculum-review-pending-provider-validation',async generateJSON(){return null}});
+ const config=readFirebasePublicAIConfig();
+ if(!FORMATIVE_REVIEW_RELEASE_AUTHORIZED||!config||typeof window==='undefined')
+  return new FirebaseAILogicProvider({available:false,model:'curriculum-review-pending-provider-validation',async generateJSON(){return null}});
+ return new FirebaseAILogicProvider(sharedStudioTransport(config),safeDiagnostic);
 }
 
 export function browserTutorConfigured(){

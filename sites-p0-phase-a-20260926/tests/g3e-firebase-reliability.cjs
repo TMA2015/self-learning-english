@@ -64,6 +64,7 @@ const valid={summary:'Clear idea',strengths:['Relevant'],improvements:['Add an e
  await test('browser bridge uses English App, protected SDK, selected model without Remote Config or model change',async()=>{
   const Module=require('node:module'),original=Module._load;
   const calls={init:[],appCheck:[],models:[],generationConfigs:[],prompts:[],payloads:[],remote:0,ai:0};
+  let failAttestation=false,formativeFailure=null;
   const week2Advice={strength:'The idea fits the task.',suggestions:['Explain why the activity helps.'],nextAction:'Add a specific reason.'};
   const app={name:'self-learning-english-ai'};
   const remote={settings:{},defaultConfig:{}};
@@ -71,8 +72,14 @@ const valid={summary:'Clear idea',strengths:['Relevant'],improvements:['Add an e
   global.window={};global.location={hostname:'g-learning-english.web.app'};
   const mocks={
    'firebase/app':{getApps:()=>[],initializeApp:(config,name)=>{calls.init.push({config,name});return app}},
-   'firebase/app-check':{ReCaptchaEnterpriseProvider:class {constructor(key){this.key=key}},initializeAppCheck:(a,config)=>{assert.equal(a,app);calls.appCheck.push(config);return {valid:true}},getToken:async check=>{assert(check.valid);calls.appCheckTokens=(calls.appCheckTokens||0)+1;return {token:'fake-firebase-app-check-token'}}},
-   'firebase/ai':{GoogleAIBackend:class {},getAI:a=>{assert.equal(a,app);return {}},getGenerativeModel:(ai,config)=>{calls.models.push(config.model);calls.generationConfigs.push(config.generationConfig);calls.prompts.push(config.systemInstruction);return {generateContent:async(raw)=>{calls.ai++;calls.payloads.push(JSON.parse(raw));return {response:{text:()=>config.generationConfig?.responseMimeType==='application/json'?JSON.stringify(config.systemInstruction?.includes('saved short planning notes')?week2Advice:valid):'A precise example of register and nuance.'}}}}}},
+   'firebase/app-check':{ReCaptchaEnterpriseProvider:class {constructor(key){this.key=key}},initializeAppCheck:(a,config)=>{assert.equal(a,app);calls.appCheck.push(config);return {valid:true}},getToken:async check=>{assert(check.valid);calls.appCheckTokens=(calls.appCheckTokens||0)+1;if(failAttestation)throw Error('mock attestation denied');return {token:'fake-firebase-app-check-token'}}},
+   'firebase/ai':{GoogleAIBackend:class {},getAI:a=>{assert.equal(a,app);return {}},getGenerativeModel:(ai,config)=>{calls.models.push(config.model);calls.generationConfigs.push(config.generationConfig);calls.prompts.push(config.systemInstruction);return {generateContent:async(raw)=>{calls.ai++;const payload=JSON.parse(raw);calls.payloads.push(payload);
+    if(payload.provenance?.rubricVersion==='SLE-WRI-R1'){
+     const result={provenance:payload.provenance,criteria:payload.active.map(id=>({id,band:0,kind:'improvement',evidence:id==='V'&&payload.revisionMode==='pair'?{before:{field:'previousText',quote:payload.previousText.slice(0,25)},after:{field:'draft',quote:payload.draft.slice(0,25)}}:{field:'draft',quote:payload.draft.slice(0,25)},reason:'Synthetic SDK plumbing only.',repair:'Synthetic next action.'}))};
+     if(formativeFailure==='quote')result.criteria[0].evidence.quote='invented quote';
+     return {response:{text:()=>formativeFailure==='json'?'invalid JSON':JSON.stringify(result)}};
+    }
+    return {response:{text:()=>config.generationConfig?.responseMimeType==='application/json'?JSON.stringify(config.systemInstruction?.includes('saved short planning notes')?week2Advice:valid):'A precise example of register and nuance.'}}}}}},
    'firebase/remote-config':{isSupported:async()=>true,getRemoteConfig:a=>{assert.equal(a,app);return remote},fetchAndActivate:async()=>{calls.remote++},getString:()=> 'gemini-3.5-flash-lite'},
   };
   Module._load=function(name,...args){return mocks[name]??original.call(this,name,...args)};
@@ -131,6 +138,41 @@ const valid={summary:'Clear idea',strengths:['Relevant'],improvements:['Add an e
    assert.equal(calls.ai,4,'Held route must never send the draft');
    assert.equal(calls.appCheckTokens,4,'Held route must not initiate App Check');
    assert.equal(global.FIREBASE_APPCHECK_DEBUG_TOKEN,undefined);
+   // Execute the dormant integration branch only in the compiled isolated test
+   // copy with all Firebase SDK modules mocked. Production source stays closed.
+   const compiled=path.join(out,'infrastructure/browser/firebase-ai-browser.js');
+   const bytes=fs.readFileSync(compiled,'utf8'),marker='const FORMATIVE_REVIEW_RELEASE_AUTHORIZED = false;';
+   assert.equal(bytes.split(marker).length,2,'Exact closed gate in compiled artifact');
+   const copy=path.join(path.dirname(compiled),'firebase-ai-browser-calibration-fixture.js');
+   fs.writeFileSync(copy,bytes.replace(marker,'const FORMATIVE_REVIEW_RELEASE_AUTHORIZED = true;'));
+   const originalNow=Date.now;let time=originalNow();
+   try{
+    const candidate=require(copy);
+    const {prepareCalibrationCases,evaluateCalibrationResponse}=await import('./writing-formative-calibration.mjs');
+    const fixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/writing-formative-calibration.json'),'utf8'));
+    const source=JSON.parse(fs.readFileSync(path.join(root,'content/curriculum-1.34.0-candidate.json'),'utf8'));
+    const entries=prepareCalibrationCases(fixture,source),provider=candidate.browserFormativeWritingProvider();
+    assert.equal(provider.available,true);assert.equal(calls.ai,4,'No automatic request');
+    Date.now=()=>time;
+    for(const entry of entries.values()){
+     time+=2000;
+     const n=calls.ai,attest=calls.appCheckTokens,request=entry.prepared.request;
+     const observed=await provider.generate(request);
+     assert.equal(calls.ai,n+1);assert.equal(calls.appCheckTokens,attest+1);
+     assert.equal(observed.model,'gemini-3.5-flash-lite');
+     assert.deepEqual(calls.payloads.at(-1),request.input);
+     assert.equal(calls.prompts.at(-1),request.instructions);
+     assert.deepEqual(calls.generationConfigs.at(-1),{responseMimeType:'application/json',maxOutputTokens:4096,temperature:0});
+     assert.equal(evaluateCalibrationResponse(entry,observed).status,'BANDS_OUTSIDE_REFERENCE','Deliberately poor fake bands must not be treated as calibration PASS');
+    }
+    const entry=entries.get('a1-complete'),request=entry.prepared.request,n=calls.ai;
+    time+=2000;failAttestation=true;assert.equal(await provider.generate(request),null);assert.equal(calls.ai,n,'Attestation failure blocks SDK send');failAttestation=false;
+    time+=2000;formativeFailure='json';assert.equal(await provider.generate(request),null);
+    time+=2000;formativeFailure='quote';assert.equal(evaluateCalibrationResponse(entry,await provider.generate(request)).status,'REJECTED');
+    formativeFailure=null;
+    assert.equal(bridge.browserFormativeWritingProvider().available,false,'Real compiled module remains closed');
+    console.log(JSON.stringify({gate:'FORMATIVE_R1_EXISTING_SDK_BRIDGE',result:'PASS',approvedInputs:entries.size,liveProviderCalls:0,quality:'NOT_TESTED',releaseGate:'CLOSED'}));
+   }finally{Date.now=originalNow;fs.rmSync(copy,{force:true})}
   }finally{Module._load=original;global.window=priorWindow;global.location=priorLocation}
  });
  await test('save-before-AI, unchanged App Check guard, unchanged model configuration',async()=>{
