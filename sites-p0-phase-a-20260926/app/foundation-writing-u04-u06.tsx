@@ -1,4 +1,5 @@
 'use client';
+import {CategorySorting} from './interactive-practice';
 import {useEffect,useRef,useState} from 'react';
 import {WritingGoal,WritingReasons,WritingHeading,WritingMeta,WritingTask,WritingModel,WritingSteps,WritingNext,WritingText,WritingSelfCheck,WritingReviewAction} from './foundation-writing-ui';
 import {EnglishLessonTutor} from './english-lesson-tutor';
@@ -180,8 +181,8 @@ function U04Panel({step,d,edit,count,reveal}:{
   </section>;
  return null;
 }
-function U05Panel({step,d,edit,count,reveal}:{
- step:Step;d:U05Draft;edit:(v:U05Draft)=>void;count:number;reveal:(n:number)=>void;
+function U05Panel({step,d,edit,count,reveal,showVi}:{
+ step:Step;d:U05Draft;edit:(v:U05Draft)=>void;count:number;reveal:(n:number)=>void;showVi:boolean;
 }){
  const x=WAVE2_UNITS['FW-U05'];
  if(step==='learn')return <section aria-label="U05 micro-lessons">
@@ -204,17 +205,14 @@ function U05Panel({step,d,edit,count,reveal}:{
    <WritingHeading number={2}>Your practice</WritingHeading>
    <div className="fw-practice-card">
   <p>{x.cycleA.instruction}</p>
-  {x.cycleA.cards.map(card=><div className="field fw-classify-row" key={card.id}>
-   <label htmlFor={'u05-card-'+card.id}><strong>{card.id} · {card.text}</strong></label>
-   <select id={'u05-card-'+card.id} value={d.positions[card.id]??''}
-    onChange={e=>edit({...d,positions:{...d.positions,[card.id]:e.target.value},orderReveal:false})}>
-    <option value="">Choose position / remove</option>
-    {x.cycleA.positions.map(p=><option key={p} value={p}>{p==='REMOVE'?'Remove as off-task':'Position '+p}</option>)}
-   </select>
-   {d.orderReveal&&<p role="status" className="muted">
+  <CategorySorting cards={x.cycleA.cards} zones={x.cycleA.positions.map(p=>({id:p,text:p==='REMOVE'?'Remove as off-task':'Position '+p}))}
+   value={d.positions} onChange={positions=>edit({...d,positions,orderReveal:false})}
+   showVi={showVi} label="Build the paragraph" fallbackPrefix="u05-card-"/>
+  {d.orderReveal&&<div className="sle-interaction-feedback" aria-live="polite">
+   {x.cycleA.cards.map(card=><p key={card.id} className="muted"><strong>{card.id}.</strong> {card.text}<br/>
     {d.positions[card.id]===card.key?'Correct for this instructed order. ':'Review the specified order. '}
-    {card.role}: {card.rationale} (Key: {card.key})</p>}
-  </div>)}
+    {card.role}: {card.rationale} (Key: {card.key})</p>)}
+  </div>}
   <button type="button" className="secondary-button"
    onClick={()=>edit({...d,orderReveal:true})}>Check the specified model order</button>
   <OriginalField name="u05-order-why" label="Explain why your chosen order helps the reader"
@@ -409,7 +407,7 @@ export function FoundationWritingWave2({unitId,work,onEdit,onSave,onExit,showVi=
    {saved?'Saved version '+saved.version+'. Edits need a fresh save for AI review.':
     'Your edited draft is not the last saved version. Save before requesting optional AI review.'}</p>
   {unitId==='FW-U04'&&<U04Panel step={step} d={work.draft as U04Draft} edit={edit} count={count} reveal={setCount}/>}
-  {unitId==='FW-U05'&&<U05Panel step={step} d={work.draft as U05Draft} edit={edit} count={count} reveal={setCount}/>}
+  {unitId==='FW-U05'&&<U05Panel step={step} d={work.draft as U05Draft} edit={edit} count={count} reveal={setCount} showVi={showVi}/>}
   {unitId==='FW-U06'&&<U06Panel step={step} d={work.draft as U06Draft} edit={edit} count={count} reveal={setCount}/>}
   {step==='extra'&&<section aria-label={unitId+' extra objective practice'}>
    <WritingHeading number={1}>Knowledge Check</WritingHeading>
