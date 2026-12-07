@@ -2,6 +2,7 @@ import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SentenceBuilderPractice,ConnectMatchingPractice} from '../app/interactive-practice';
 import '../app/globals.css';
+import pilot from './fixtures/interactive-practice-pilot.json';
 
 // Isolated original synthetic interaction examples, not curriculum or assessed content.
 const tiles=[{id:'t3',text:'at'},{id:'t1',text:'We'},{id:'t4',text:'noon.'},{id:'t2',text:'meet'}];
@@ -22,7 +23,39 @@ function Root(){
    <output data-testid="pair-value">{JSON.stringify(pairs)}</output></section>
  </main>;
 }
-createRoot(document.getElementById('app')!).render(<Root/>);
+// Non-assessed product demonstration only. Keep the deterministic QA fixture above unchanged.
+function PilotItem({item,showVi}:{item:typeof pilot.items[number];showVi:boolean}){
+ const [sequence,setSequence]=useState<string[]>([]);
+ const [pairs,setPairs]=useState<Record<string,string>>({});
+ const [transfer,setTransfer]=useState('');
+ return <section className="panel">
+  <p className="muted">{item.cefr} · {item.lessonId} · Guided practice</p>
+  <h2>{item.title}</h2><p>{item.instruction}</p>
+  <details><summary>Worked example</summary><p>{item.example}</p></details>
+  {item.kind==='sequence'&&item.tiles&&item.accepted&&item.explanation?
+   <SentenceBuilderPractice tiles={item.tiles} value={sequence} onChange={setSequence} accepted={item.accepted} explanation={item.explanation} showVi={showVi}/>:
+   item.kind==='matching'&&item.left&&item.right&&item.answer&&item.explanations?
+   <ConnectMatchingPractice left={item.left} right={item.right} value={pairs} onChange={setPairs} answer={Object.fromEntries(Object.entries(item.answer).filter((entry):entry is [string,string]=>typeof entry[1]==='string'))} explanations={Object.fromEntries(Object.entries(item.explanations).filter((entry):entry is [string,string]=>typeof entry[1]==='string'))} showVi={showVi}/>:
+   <p role="alert">Unsupported pilot item.</p>}
+  <details><summary>Try it in a new situation</summary><p>{item.transfer}</p>
+   <label className="field">Your own response (self-practice; not automatically assessed)<textarea rows={3} value={transfer} onChange={e=>setTransfer(e.target.value)}/></label>
+  </details>
+ </section>;
+}
+function PilotDemo(){
+ const [showVi,setShowVi]=useState(false);
+ const [selected,setSelected]=useState(0);
+ const item=pilot.items[selected];
+ return <main style={{maxWidth:900,margin:'auto',padding:12}}>
+  <h1>Interactive practice pilot</h1>
+  <p className="muted">Author-draft examples for product evaluation. No learner record, score or AI service.</p>
+  <label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label>
+  <label className="field">Choose practice<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>{pilot.items.map((x,i)=><option key={x.id} value={i}>{x.cefr} · {x.title}</option>)}</select></label>
+  <PilotItem key={item.id} item={item} showVi={showVi}/>
+ </main>;
+}
+const isQa=new URL(location.href).searchParams.get('qa')==='1';
+createRoot(document.getElementById('app')!).render(isQa?<Root/>:<PilotDemo/>);
 
 const wait=async (check:()=>boolean,label:string)=>{
  for(let i=0;i<160;i++){if(check())return;await new Promise(resolve=>setTimeout(resolve,20))}
