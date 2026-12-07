@@ -163,10 +163,21 @@ export function createC2ReviewSession(repository,owner,selection,readPolicy,prov
   const previous=parentId?readC2ReviewHistory(attempts,packages,policy,parentId,activityId):{records:[],invalid:0};
   const a=previous.records.at(-1),b=current.records.at(-1);
   const x=a?.result,y=b?.result;
-  const comparable=x&&y&&y.provenance.previousDraftId===x.provenance.draftId&&x.provenance.activityId===y.provenance.activityId&&x.provenance.taskVersion===y.provenance.taskVersion&&x.provenance.sourceVersion===y.provenance.sourceVersion&&x.provenance.rubricVersion===y.provenance.rubricVersion&&x.score.textWeight===y.score.textWeight&&JSON.stringify(x.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]))===JSON.stringify(y.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,c.weight]));
+  // Both histories have already revalidated their original owned saved
+  // attempts, entire ancestry, task/source, evidence and numeric scores.
+  // Non-pair rubrics intentionally do not send a previous draft to the AI.
+  // Compare their text criteria using the persisted parent link, not a V
+  // criterion or provider-supplied ancestry. Retakes have no parent link.
+  const textCriteria=result=>result.score.criteria.filter(c=>c.id!=="V");
+  const comparable=x&&y&&parentId===x.provenance.draftId&&attemptId===y.provenance.draftId&&
+   (y.provenance.revisionMode!=="pair"||y.provenance.previousDraftId===parentId)&&
+   x.provenance.activityId===y.provenance.activityId&&x.provenance.taskVersion===y.provenance.taskVersion&&x.provenance.sourceVersion===y.provenance.sourceVersion&&x.provenance.rubricVersion===y.provenance.rubricVersion&&x.score.level===y.score.level&&x.score.textWeight===y.score.textWeight&&
+   JSON.stringify(textCriteria(x).map(c=>[c.id,c.weight]))===JSON.stringify(textCriteria(y).map(c=>[c.id,c.weight]));
   const readiness=resolveC2LinkedWriting(attempts,packages,{attemptId,activityId,consent:true},policy);
   const eligible=!!provider?.available&&readiness.status==="resolved";
-  return {...current,eligible,unavailableReason:readiness.status==="resolved"?null:readiness.reason,comparison:comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage}:null};
+  const comparison=comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage,
+   criteria:textCriteria(x).map((c,i)=>({id:c.id,before:c.band,after:textCriteria(y)[i].band,previousAction:x.feedback.find(f=>f.id===c.id).repair}))}:null;
+  return {...current,eligible,unavailableReason:readiness.status==="resolved"?null:readiness.reason,comparison};
  }
  async function save(token){
   if(token!==epoch||!pending)return unavailable("no-pending-review");

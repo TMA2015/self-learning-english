@@ -96,7 +96,7 @@ for(const id of ids()){
  assert.equal((await second.request("en",true)).status,"unavailable");assert.equal(calls,2);
  fail=false;assert.equal((await second.retrySave()).status,"saved");assert.equal(calls,2);
  const reopened=session(b.id);const history=await reopened.load();
- assert.equal(history.records.length,1);assert.deepEqual(history.comparison,{before:60,after:80,caution:false});
+ assert.equal(history.records.length,1);assert.deepEqual({...history.comparison,criteria:undefined},{before:60,after:80,caution:false,criteria:undefined});assert.deepEqual(history.comparison.criteria.map(c=>[c.id,c.before,c.after]),history.records[0].result.score.criteria.filter(c=>c.id!=="V").map(c=>[c.id,3,4]));assert.ok(history.comparison.criteria.every(c=>c.previousAction==="Check your change."));
  // Invalidate while provider response is in flight; neither save nor display stale data.
  let release;
  const slow={available:true,async generate(request){const i=request.input;await new Promise(resolve=>{release=resolve});return provider.generate(request)}};
@@ -175,7 +175,15 @@ for(const id of curriculumWritingContractIds()){
  if(task.wordBank){assert.ok(prepared.request.input.sources[0].includes(task.wordBank[0]));assert.ok(!prepared.request.input.active.includes('F'));}
  assert.equal((await session.load()).eligible,true);assert.equal((await session.request('en',false)).status,'unavailable');assert.equal(calls,0);
  fail=true;assert.equal((await session.request('en',true)).status,'save-pending',id);assert.equal(calls,1);fail=false;
- assert.equal((await session.retrySave()).status,'saved',id);assert.equal(calls,1);const history=await session.load();assert.equal(history.records.length,1);assert.equal(history.records[0].result.score.textScore,60);assert.equal(history.records[0].result.proficiencyWeight,0);passed++;
+ assert.equal((await session.retrySave()).status,'saved',id);assert.equal(calls,1);const history=await session.load();assert.equal(history.records.length,1);assert.equal(history.records[0].result.score.textScore,60);assert.equal(history.records[0].result.proficiencyWeight,0);
+ if(['WRI-A1-02-Q5','WRI-C1-02-Q1','WRI-B2-09-Q1'].includes(id)){
+  const prior=createC2FoundationReviewSession(repo,'synthetic-owner',{attemptId:a.id,activityId:id},()=>({version:p.version,canonicalSha256:p.digest}),provider,()=> 'review-nonc2-v1-0001',()=>99);
+  assert.equal((await prior.request('vi',true)).status,'saved');
+  const comparison=(await session.load()).comparison;assert.ok(comparison,id+' valid parent with no provider-supplied pair');
+  assert.equal(comparison.before,60);assert.equal(comparison.after,60);assert.equal(comparison.caution,true);assert.ok(comparison.criteria.every(c=>c.id!=='V'&&c.before===3&&c.after===3&&c.previousAction==='Check the evidence.'));
+  const original=rows;rows=rows.map(row=>row.id===b.id?{...row,parentId:undefined,rootId:row.id}:row);assert.equal((await session.load()).comparison,null,'independent retake cannot compare');rows=original;
+  provider.available=false;assert.ok((await session.load()).comparison,'saved comparison remains available offline');provider.available=true;
+ }passed++;
 }
 assert.equal(passed,52);assert.equal(mediaPassed,3);console.log('Curriculum non-C2 shared saved review PASS: 52 tasks; 3 exact linked Listening proofs; synthetic provider and repository only');
 }

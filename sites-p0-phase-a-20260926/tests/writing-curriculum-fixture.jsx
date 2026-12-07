@@ -78,6 +78,13 @@ export async function runCurriculumFixture(phase,result){
   await write(text2);assert(requests===1,'no automatic review on actual Foundation revision');
   await click('Get Curriculum feedback');
   await wait(()=>document.querySelector('[aria-label="Curriculum revision comparison"]')?.textContent.includes('60/100 → 80/100'),'actual Foundation V2 comparison');
+  const comparison=document.querySelector('[aria-label="Curriculum revision comparison"]');
+  assert(comparison.querySelector('details summary').textContent==='Compare individual criteria and previous feedback','criteria disclosure present');
+  comparison.querySelector('summary').click();
+  assert(comparison.querySelector('details').open&&comparison.textContent.includes('Task, genre and audience — 3/5 → 4/5')&&comparison.textContent.includes('Previous suggested action: Synthetic next action'),'grounded comparison by criterion');
+  const review=document.querySelector('[aria-label="Curriculum Writing Review"]');
+  assert(review.textContent.includes('Strength: Synthetic criterion observation')&&review.textContent.includes('Next step: Synthetic next action'),'validated kind visible');
+
   const rows=await repo.attempts(LOCAL_OWNER_ID),first=rows.find(a=>!a.parentId),second=rows.find(a=>a.parentId===first?.id);
   assert(rows.length===2&&first?.answers[activityId]===text1&&second?.answers[activityId]===text2,'actual saved immutable pair');
   assert(rows.every(a=>a.formativeReviews?.length===1&&a.evidence.length===0)&&requests===2,'actual review persistence and evidence isolation');
