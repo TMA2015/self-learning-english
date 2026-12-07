@@ -68,10 +68,10 @@ export function decodePilotRepair(g:IndependentInteraction,raw:string):{id:strin
 /** Previously exposed/repeated pilot items and known taught-example overlaps still
  * receive ordinary marks and repair feedback, but no new proficiency evidence.
  * Other questions and legacy packages retain their current contract. */
-export function pilotEvidenceAllowed(pilot:NonNullable<Awaited<ReturnType<typeof resolvePilotLesson>>>,attempt:AcademicAttempt,q:SeedActivity,history:AcademicAttempt[]){
- if(knownOverlap.has(q.id))return false;
+export function pilotEvidenceDisposition(pilot:NonNullable<Awaited<ReturnType<typeof resolvePilotLesson>>>,attempt:AcademicAttempt,q:SeedActivity,history:AcademicAttempt[]){
+ if(knownOverlap.has(q.id))return 'model-overlap' as const;
  const related=pilot.independent.some(g=>g.sourceIds.includes(q.id))||pilot.guided.some(g=>g.relatedSourceIds.includes(q.id));
- if(!related)return true;
- return !history.some(a=>a.id!==attempt.id&&a.lessonId===attempt.lessonId&&a.packageId===attempt.packageId&&
-  (a.version===attempt.version||a.version===pilot.baseVersion)&&a.status!=='started'&&a.results?.some(row=>row.id===q.id));
+ if(!related)return undefined;
+ return history.some(a=>a.id!==attempt.id&&a.lessonId===attempt.lessonId&&a.packageId===attempt.packageId&&
+  (a.version===attempt.version||a.version===pilot.baseVersion)&&a.status!=='started'&&a.results?.some(row=>row.id===q.id))?'repeat-practice' as const:undefined;
 }

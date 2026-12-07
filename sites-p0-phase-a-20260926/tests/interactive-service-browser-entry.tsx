@@ -1,0 +1,133 @@
+import React,{useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {academicService,sourceDigest} from '../application/academic-service';
+import {validateSeed,type Seed,type AcademicAttempt} from '../domain/academic';
+import {orderedOptions,validateOptionOrder} from '../domain/option-order';
+import {compileInteractivePilot} from '../domain/interactive-pilot-contract.mjs';
+import {encodePilotValue,type InteractiveManifest,type InteractivePilotBinding,type IndependentInteraction} from '../domain/interactive-pilot-runtime';
+import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository,type BrowserKeyValueStorage} from '../infrastructure/storage/browser-local-repositories';
+import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
+import source from '../content/curriculum-1.34.0-candidate.json';
+import fixture from './fixtures/interactive-practice-pilot.json';
+import '../app/globals.css';
+import '../app/foundation-practice-compact.css';
+
+const check=(condition:unknown,message:string)=>{if(!condition)throw Error(message)};
+async function rejects(action:()=>Promise<unknown>,message:string){let rejected=false;try{await action()}catch{rejected=true}check(rejected,message)}
+const pause=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(predicate:()=>boolean,message:string){for(let i=0;i<200;i++){if(predicate())return;await pause(20)}throw Error(message)}
+async function run(){
+ const store=new Map<string,string>();
+ const storage:BrowserKeyValueStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>{store.set(k,v)},removeItem:k=>{store.delete(k)}};
+ const owner='interactive-qa-owner';
+ const repo=new BrowserLocalAcademicRepository(storage,'interactive-qa');
+ const learning=new BrowserLocalLearningRepository(storage,'interactive-qa');
+ const base=source as unknown as Seed,baseDigest=await sourceDigest(base);
+ check(baseDigest===fixture.curriculumCanonicalSha256,'baseline digest');
+ const compiled=compileInteractivePilot(base,fixture,baseDigest,'1.35.0');
+ const candidate=compiled.source as Seed,manifest=compiled.manifest as unknown as InteractiveManifest;
+ check(validateSeed(candidate).length===0,'candidate schema: '+validateSeed(candidate).slice(0,4).join('; '));
+ const ids=[...new Set([...manifest.groups,...manifest.guidedGroups].map(g=>g.lessonId))];
+ const lessonDigests:Record<string,string>={};
+ for(const id of ids)lessonDigests[id]=await sourceDigest(candidate.lessons.find(l=>l.id===id));
+ const binding:InteractivePilotBinding={manifest,packageDigest:await sourceDigest(candidate),manifestDigest:await sourceDigest(manifest),lessonDigests};
+ const legacy=academicService(repo,learning,owner);
+ const importSource=async(svc:ReturnType<typeof academicService>,seed:Seed)=>{
+  const preview=await svc.preview(seed);check(!preview.errors.length,'preview: '+preview.errors.join('; '));await svc.importPackage(seed,preview.token,true);
+ };
+ await importSource(legacy,base);
+ const old=await legacy.start('GRA-A1-08','pilot-old-0001');
+ const fullAnswers=(seed:Seed,id:string)=>Object.fromEntries(seed.lessons.find(l=>l.id===id)!.activities.map(q=>[q.id,q.answer?.correct_option_id??q.answer?.accepted_answers?.[0]??'']));
+ await legacy.draft(old.id,fullAnswers(base,old.lessonId));
+ const service=academicService(repo,learning,owner,binding);
+ await importSource(service,candidate);
+ const oldView=await service.lesson(old.lessonId,old.version);
+ check(!('interactivePractice' in oldView.lesson),'historical view unchanged');
+ const oldResult=await service.submit(old.id);check(oldResult.version===base.schema_version&&oldResult.results?.every(x=>x.correct===true),'historical submit uses original source');
+ const immutableOld=JSON.stringify(oldResult);
+ const noConfig=await legacy.lesson('GRA-A2-12',candidate.schema_version);
+ check(!('interactivePractice' in noConfig.lesson),'default composition dormant');
+ const wrong=academicService(repo,learning,owner,{...binding,manifestDigest:'0'.repeat(64)});
+ await rejects(()=>wrong.lesson('GRA-A2-12',candidate.schema_version),'wrong manifest digest accepted');
+ await rejects(()=>wrong.start('GRA-A2-12','pilot-wrong-0001'),'wrong binding allowed start');
+ const wrongLesson=academicService(repo,learning,owner,{...binding,lessonDigests:{...lessonDigests,'GRA-A2-12':'0'.repeat(64)}});
+ await rejects(()=>wrongLesson.lesson('GRA-A2-12',candidate.schema_version),'wrong lesson digest accepted');
+ const byLesson=(id:string)=>manifest.groups.filter(g=>g.lessonId===id);
+ const resultRows:AcademicAttempt[]=[];
+ for(const [index,id] of ids.entries()){
+  const a=await service.start(id,'pilot-attempt-'+index.toString().padStart(4,'0'));
+  const lesson=candidate.lessons.find(l=>l.id===id)!;
+  validateOptionOrder(lesson.activities,a);
+  const view=await service.lesson(id,a.version);
+  const publicGroups=view.lesson.interactivePractice??[];
+  check(publicGroups.length===byLesson(id).length,'public group mapping '+id);
+  check(view.lesson.activities.every(q=>!('answer'in q)&&!('feedback'in q)),'answer leakage in lesson');
+  check(publicGroups.every(g=>!('key'in g)&&!('accepted'in g)&&!('explanation'in g)),'answer leakage in group');
+  check(!('guidedGroups'in view.lesson),'guided keys in lesson');
+  await rejects(()=>service.guidedPractice(a.id),'guided key before submit');
+  let answers=fullAnswers(candidate,id);
+  for(const g of byLesson(id)){
+   if(g.kind==='error'){
+    answers[g.sourceIds[0]]=encodePilotValue(g,{id:'w2',repair:''});
+    await service.draft(a.id,answers);
+    const partial=(await repo.attempts(owner)).find(x=>x.id===a.id)!;
+    check(partial.answers[g.sourceIds[0]]===answers[g.sourceIds[0]],'partial raw state preserved');
+    await rejects(()=>service.checkFormat(a.id),'partial repair accepted by format check');
+    await rejects(()=>service.submit(a.id),'partial repair submitted');
+    const corrupt={...answers,[g.sourceIds[0]]:'{"id":"unknown","repair":"practice"}'};
+    await rejects(()=>service.draft(a.id,corrupt),'invalid token draft accepted');
+    check(JSON.stringify((await repo.attempts(owner)).find(x=>x.id===a.id)!.answers)===JSON.stringify(partial.answers),'invalid draft overwrote valid draft');
+    answers[g.sourceIds[0]]=encodePilotValue(g,{id:'w2',repair:'practice'});
+   }else if(g.kind==='evidence')answers[g.sourceIds[0]]=encodePilotValue(g,'s5');
+   else{
+    const q=lesson.activities.find(x=>x.id===g.sourceIds[0])!;
+    const options=orderedOptions(q,a)!;
+    check(options.map(o=>o.id).join(',')===a.optionOrder?.questions[q.id].join(','),'gap order is attempt-bound');
+   }
+  }
+  const guided=manifest.guidedGroups.find(g=>g.lessonId===id);
+  if(guided)await rejects(()=>service.draft(a.id,{...answers,[guided.id]:'invented'}),'guided ID admitted into academic attempt');
+  await service.draft(a.id,answers);
+  // Recreate service and repository objects to read the same persisted memory-backed store.
+  const reloaded=academicService(new BrowserLocalAcademicRepository(storage,'interactive-qa'),learning,owner,binding);
+  const saved=(await reloaded.catalog()).attempts.find(x=>x.id===a.id)!;
+  check(JSON.stringify(saved.answers)===JSON.stringify(answers),'saved raw response changed');
+  check(JSON.stringify(saved.optionOrder)===JSON.stringify(a.optionOrder),'option order changed');
+  check((await reloaded.checkFormat(a.id)).ids.length===0,'complete response falsely rejected');
+  const result=await reloaded.submit(a.id);
+  resultRows.push(result);
+  check(result.status==='scored'&&result.results?.every(x=>x.correct===true),'correct score '+id);
+  check(JSON.stringify(result.answers)===JSON.stringify(answers),'submission overwrote raw response');
+  check(JSON.stringify(await reloaded.submit(a.id))===JSON.stringify(result),'duplicate submit changed result');
+  const after=await reloaded.guidedPractice(a.id);
+  check(after.groups.length===Number(!!guided)&&after.groups.every(g=>g.evidence_weight===0),'guided post-submit scope');
+  const repeat=await reloaded.start(id,'pilot-repeat-'+index.toString().padStart(4,'0'),a.id);
+  await reloaded.draft(repeat.id,answers);
+  const retake=await reloaded.submit(repeat.id);
+  const related=[...byLesson(id).flatMap(g=>g.sourceIds),...(guided?.relatedSourceIds??[])];
+  check(!retake.evidence.some(e=>related.includes(e.questionId??'')),'repeat evidence leaked');
+  check(retake.results?.every(x=>x.correct===true),'repeat practice score lost');
+ }
+ const reading=resultRows.find(a=>a.lessonId==='REA-B1-01')!;
+ check(reading.evidence.some(e=>e.questionId==='REA-B1-01-Q2'&&e.tag==='detail'),'reading retag not used');
+ for(const id of ['GRA-B1-12-Q4','GRA-A1-12-Q1','GRA-A1-12-Q2','GRA-A1-12-Q3']){
+  const row=resultRows.find(a=>a.results?.some(q=>q.id===id))!;
+  check(!row.evidence.some(e=>e.questionId===id)&&row.results?.find(q=>q.id===id)?.evidenceDisposition==='model-overlap','taught example evidence leaked');
+ }
+ check(JSON.stringify((await repo.attempts(owner)).find(x=>x.id===old.id))===immutableOld,'old attempt changed');
+ // Native component smoke using the real keyless service descriptor; no full Foundation route claim.
+ const view=await service.lesson('GRA-A2-12',candidate.schema_version);
+ const error=view.lesson.interactivePractice!.find(g=>g.kind==='error') as IndependentInteraction;
+ let current='';
+ function Harness(){const [raw,setRaw]=useState('');return <NativeInteractiveQuestion group={error} raw={raw} onChange={v=>{current=v;setRaw(v)}} disabled={false} showVi={true}/>}
+ createRoot(document.getElementById('app')!).render(<Harness/>);
+ await until(()=>!!Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='practises'),'native error repair did not mount');
+ Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='practises')!.click();
+ await until(()=>current.includes('w2')&&!!document.querySelector('input'),'native selection did not serialize');
+ const input=document.querySelector('input')!;
+ Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(input,'practice');
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ await until(()=>current.includes('practice'),'native correction did not serialize');
+ check(current===encodePilotValue(error,{id:'w2',repair:'practice'}),'native response contract');
+}
+run().then(()=>{document.getElementById('sle-test-result')!.textContent='PASS_INTERACTIVE_SERVICE'}).catch(e=>{document.getElementById('sle-test-result')!.textContent='FAIL_INTERACTIVE_SERVICE '+String(e)});

@@ -5,12 +5,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('nod
 const root=path.resolve(__dirname,'..');
 (async()=>{
  const {build}=await import('vite');
- const out=path.join(root,'.sites-runtime/interactive-practice-browser');
+ const serviceMode=process.argv.includes('--service');
+ if(serviceMode&&(process.argv.includes('--offline-demo')||process.argv.includes('--demo')))throw Error('Service QA is isolated; no demo export.');
+ const out=path.join(root,serviceMode?'.sites-runtime/interactive-service-browser':'.sites-runtime/interactive-practice-browser');
  fs.rmSync(out,{recursive:true,force:true});
- await build({root,configFile:false,publicDir:false,logLevel:'error',define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,'tests/interactive-practice-browser-entry.tsx'),formats:['iife'],name:'SleInteractiveBrowser',fileName:()=> 'bundle.js',cssFileName:'interaction'}}});
+ await build({root,configFile:false,publicDir:false,logLevel:'error',define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,serviceMode?'tests/interactive-service-browser-entry.tsx':'tests/interactive-practice-browser-entry.tsx'),formats:['iife'],name:'SleInteractiveBrowser',fileName:()=> 'bundle.js',cssFileName:'interaction'}}});
  const bundle=fs.readFileSync(path.join(out,'bundle.js'),'utf8');
  const css=fs.readFileSync(path.join(out,'interaction.css'),'utf8');
- assert(bundle.includes('Submit answers')&&bundle.includes('Practice result:'));
+ assert(serviceMode?bundle.includes('PASS_INTERACTIVE_SERVICE'):bundle.includes('Submit answers')&&bundle.includes('Practice result:'));
  if(process.argv.includes('--offline-demo')){
   const page='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SLE · Interactive practice</title><style>'+css+'</style><body><div id="app"></div><script>'+bundle.replaceAll('</script>','<\\/script>')+'</script></body></html>';
   fs.writeFileSync(path.join(out,'SLE-Interactive.html'),page);
@@ -37,7 +39,7 @@ const root=path.resolve(__dirname,'..');
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const host='http://127.0.0.1:'+server.address().port+'/?qa=1';
-  for(const width of [375,1280]){
+  for(const width of serviceMode?[375]:[375,1280]){
    const dom=await new Promise((resolve,reject)=>{
     const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--window-size='+width+',900','--virtual-time-budget=30000','--dump-dom','--user-data-dir='+profile,host],{stdio:['ignore','pipe','pipe']});
     let stdout='',stderr='',expired=false;const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},45000);
@@ -45,8 +47,8 @@ const root=path.resolve(__dirname,'..');
     child.on('close',code=>{clearTimeout(timer);if(expired||code!==0)return reject(Error('Chromium failed '+code+' '+stderr.slice(-500)));resolve(stdout)});
    });
    const result=dom.match(/<div id="sle-test-result">([\s\S]*?)<\/div>/)?.[1];
-   assert.equal(result,'PASS_INTERACTIVE_BROWSER','width '+width+' '+result);
-   console.log('PASS_INTERACTIVE_BROWSER width='+width+' (synthetic pointer/click, no physical touch claim)');
+   assert.equal(result,serviceMode?'PASS_INTERACTIVE_SERVICE':'PASS_INTERACTIVE_BROWSER','width '+width+' '+result);
+   console.log((serviceMode?'PASS_INTERACTIVE_SERVICE':'PASS_INTERACTIVE_BROWSER')+' width='+width+' (isolated fixture, no physical touch claim)');
   }
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});
