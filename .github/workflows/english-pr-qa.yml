@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: a8bf8aa5d23dfff55a29b4c5ce70376885a4e389
+          ref: 2af8453b2a45b9110fccdde55618a4f25f22ad4a
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'a8bf8aa5d23dfff55a29b4c5ce70376885a4e389'
+          test "$(git rev-parse HEAD)" = '2af8453b2a45b9110fccdde55618a4f25f22ad4a'
           node scripts/verify-actions-policy.cjs
       - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
@@ -36,11 +36,12 @@ jobs:
       - name: Frozen dependencies
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
-      - name: Verify standalone Writing Studio native integration
+      - name: Verify actual SLE Home and Mind Map interactions
         working-directory: sites-p0-phase-a-20260926
         run: |
           set -euo pipefail
           pnpm qa:typecheck
-          SLE_STUDIO_STANDALONE_ONLY=1 QA_AGGREGATE=1 node tests/writing-studio-native-browser.cjs
+          SLE_QA_BASE=f25325f40cdd4bdb0d1fd9bc0de5ea74dfa1c139 GITHUB_SHA=2af8453b2a45b9110fccdde55618a4f25f22ad4a node ../scripts/classify-release.cjs
+          SLE_HOME_STUDIO_ONLY=1 QA_AGGREGATE=1 node tests/foundation-writing-home-browser.cjs
       - name: Report scope
-        run: echo 'DEV ONLY - Writing Studio standalone native workspace, desktop/mobile viewport, exact saved-review and historical compatibility; synthetic provider only; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'DEV ONLY - Writing Studio actual Home, standalone map, import/export/print output, pointer drag and responsive viewport; no provider calls; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
