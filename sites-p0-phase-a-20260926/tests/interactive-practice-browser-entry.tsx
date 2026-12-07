@@ -7,6 +7,7 @@ import '../app/globals.css';
 import '../app/foundation-practice-compact.css';
 import './interactive-practice-demo.css';
 import {ParagraphOrdering} from '../app/paragraph-ordering';
+import {ArgumentRolesPractice} from '../app/argument-roles-practice';
 import u05 from '../content/foundation-writing-u05.json';
 import pilot from './fixtures/interactive-practice-pilot.json';
 
@@ -72,19 +73,6 @@ function MixedPractice({items,showVi,qa=false}:{items:DemoItem[];showVi:boolean;
  </section>;
 }
 function Root(){const [showVi,setShowVi]=useState(false);return <main className="sle-pilot"><label><input type="checkbox" checked={showVi} onChange={e=>setShowVi(e.target.checked)}/> Vietnamese Support</label><MixedPractice items={[qaItem,qaMatch]} showVi={showVi} qa/></main>}
-function ArgumentRolesDemo({showVi}:{showVi:boolean}){
- const x=pilot.argumentRoles;
- const [positions,setPositions]=useState<Record<string,string>>({});
- const [revealed,setRevealed]=useState(false);
- const complete=x.cards.every(c=>x.zones.some(z=>z.id===positions[c.id]));
- return <section className="panel sle-mixed">
-  <p className="muted">Guided practice · Not a proficiency score</p><p>{x.task}</p><p><strong>{x.prompt}</strong></p>
-  <CategorySorting cards={x.cards} zones={x.zones} value={positions} onChange={next=>{setPositions(next);setRevealed(false)}} disabled={revealed} showVi={showVi} hideCardIds/>
-  {revealed&&<div className="sle-interaction-feedback">{x.cards.map(c=><p key={c.id}><strong>{positions[c.id]===x.key[c.id as keyof typeof x.key]?'Correct.':'Review this answer.'}</strong> {c.text} — {x.rationales[c.id as keyof typeof x.rationales]}</p>)}<p>{x.boundary}</p></div>}
-  {revealed?<button type="button" className="secondary-button" onClick={()=>{setPositions({});setRevealed(false)}}>Try again</button>:<button type="button" className="secondary-button" disabled={!complete} onClick={()=>{if(complete)setRevealed(true)}}>Check roles</button>}
-  {revealed&&<p>{x.transfer}</p>}
- </section>;
-}
 function PilotDemo(){
  const [showVi,setShowVi]=useState(false),[selected,setSelected]=useState(0);
  const [order,setOrder]=useState({positions:{} as Record<string,string>,revealed:false});
@@ -94,7 +82,7 @@ function PilotDemo(){
  <label className="field">Demo lesson<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>{lessons.map((x,i)=><option key={x.id} value={i}>{x.title}</option>)}<option value={lessons.length}>Foundation Writing · U05</option><option value={lessons.length+1}>Foundation Writing · Argument roles (PEEL draft)</option></select></label></header>
  {lessons.map((lesson,i)=><div key={lesson.id} hidden={selected!==i}><h2>{lesson.title}</h2><MixedPractice items={lesson.items} showVi={showVi}/></div>)}
  {selected===lessons.length&&<section className="panel"><h2>Foundation Writing · U05</h2><p>{u05.cycleA.prompt}</p><ParagraphOrdering {...order} onChange={(positions,revealed)=>setOrder({positions,revealed})} showVi={showVi}/></section>}
- <div hidden={selected!==lessons.length+1}><ArgumentRolesDemo showVi={showVi}/></div>
+ <div hidden={selected!==lessons.length+1}><ArgumentRolesPractice showVi={showVi}/></div>
  <p className="muted">Design preview · Draft conversions. Practice result is illustrative only. Guided tasks are not independent evidence; no saved learner record or AI.</p>
  </main>
 }
