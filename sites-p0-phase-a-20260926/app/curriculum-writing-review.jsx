@@ -1,6 +1,9 @@
 'use client';
 import React,{useEffect,useRef,useState} from 'react';
 const names={T:'Task, genre and audience',F:'Source fidelity',R:'Reasoning and development',O:'Organisation',L:'Language',V:'Revision reasoning'};
+// Feedback classification comes from the already validated R1 record; do not infer a new error from a band.
+const feedbackKinds={strength:'Strength',error:'Error to correct',improvement:'Possible improvement',missing:'Missing required point'};
+const feedbackActions={strength:'Next step',error:'How to correct it',improvement:'How to improve',missing:'How to complete the requirement'};
 const explanation={unavailable:'AI review is unavailable. Your submitted work and earlier feedback remain saved.','review-not-authorized':'AI review is not enabled for this saved task.','saved-context-changed':'The saved version or review conditions changed. Open the submitted version again.','storage-unavailable':'Feedback was received but could not be saved. Retry saving without requesting AI again.'};
 /** Shared result view; the caller must bind a trusted, version-specific session.
  * No direct provider, editable task, draft, policy or localStorage access here.
@@ -44,7 +47,7 @@ export function CurriculumWritingReview({session,showVi=false}){
    <h3>Text score: {score.textScore}/100</h3>
    <p>{score.finalScore===null?'Revision pending — no final task score yet.':'Final task score: '+score.finalScore+'/100'}</p>
    <p className="muted">Target {score.level} · {result.model} · {new Date(record.reviewedAt).toLocaleString()} · {record.responseLanguage==='vi'?'Vietnamese feedback':'English feedback'}</p>
-   {score.criteria.map(c=>{const f=result.feedback.find(x=>x.id===c.id);return <div className="criterion-feedback" key={c.id}><h4>{names[c.id]} — {c.band===null?'Pending':c.band+'/5'}{c.rawPoints!==null?' · '+c.rawPoints+'/'+c.weight+' weighted points':''}</h4>{f&&<><p>{f.reason}</p>{f.evidence.requirement?<p><strong>Required point:</strong> {f.evidence.requirement}</p>:f.evidence.before?<><p><strong>{result.provenance.revisionMode==="baseline"?"Lesson draft:":"Before:"}</strong> “{f.evidence.before.quote}”</p><p><strong>After:</strong> “{f.evidence.after.quote}”</p></>:<p><strong>From your writing:</strong> “{f.evidence.quote}”</p>}<p><strong>How to improve:</strong> {f.repair}</p></>}</div>})}
+   {score.criteria.map(c=>{const f=result.feedback.find(x=>x.id===c.id);return <div className="criterion-feedback" key={c.id}><h4>{names[c.id]} — {c.band===null?'Pending':c.band+'/5'}{c.rawPoints!==null?' · '+c.rawPoints+'/'+c.weight+' weighted points':''}</h4>{f&&<><p><strong>{feedbackKinds[f.kind]??'Feedback'}:</strong> {f.reason}</p>{f.evidence.requirement?<p><strong>Required point:</strong> {f.evidence.requirement}</p>:f.evidence.before?<><p><strong>{result.provenance.revisionMode==="baseline"?"Lesson draft:":"Before:"}</strong> “{f.evidence.before.quote}”</p><p><strong>After:</strong> “{f.evidence.after.quote}”</p></>:<p><strong>{f.evidence.field==='revisionNote'?'From your revision note:':'From your writing:'}</strong> “{f.evidence.quote}”</p>}<p><strong>{feedbackActions[f.kind]??'Next step'}:</strong> {f.repair}</p></>}</div>})}
    {score.notApplicable.length>0&&<p className="muted">Not applicable: {score.notApplicable.map(k=>names[k]).join(', ')}.</p>}
    {latest&&history.comparison&&<section aria-label="Curriculum revision comparison"><h4>Compare matched text scores</h4><p>{history.comparison.before}/100 → {history.comparison.after}/100</p><p>{history.comparison.caution?'Model or feedback language differs; compare cautiously. ':''}Revision points are separate. This is task feedback, not a proficiency gain.</p></section>}
   </div>}
