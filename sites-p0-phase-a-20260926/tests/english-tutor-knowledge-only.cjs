@@ -7,8 +7,13 @@ assert(!home.includes('view==="diagnostic"&&<EnglishLessonTutor'));
 assert(!tutor.includes('window.getSelection()'),'Only explicit lesson notes are transmitted, not hidden learner answers');
 assert(tutor.includes('focus:safeFocus'),'Tutor uses bounded explicit knowledge context');
 assert(home.includes('blockScreen==="learn"')&&home.includes('laterScreen==="learn"'),'Only Writing lesson Learn screens show the tutor');
-assert(read('app/foundation.tsx').includes("screen==='overview'&&<EnglishLessonTutor"),'All foundation skills expose tutor on notes only');
-assert(!read('app/foundation.tsx').includes("screen==='practice'&&<EnglishLessonTutor"),'No tutor while submitting an active Foundation assessment');
+// The integrated C2 report uses recording-only source material. Do not
+// expose it through the generic notes tutor; retain the notes-only guard
+// for other lessons and ensure no second unguarded tutor instance exists.
+const foundation=read('app/foundation.tsx');
+assert.equal((foundation.match(/<EnglishLessonTutor\b/g)||[]).length,1);
+assert(foundation.includes("screen==='overview'&&lesson.id!=='WRI-C2-05'&&<EnglishLessonTutor"),'Notes-only tutor must exclude integrated C2 recording report');
+assert(!foundation.includes("screen==='practice'&&<EnglishLessonTutor"),'No tutor while submitting an active Foundation assessment');
 assert(tutor.includes('setQuestion(e.target.value.slice(0,300))'));
 assert(tutor.includes('Your question is sent only when you ask'));
 assert(tutor.includes("result.status==='answered'"));

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript'),React=require('react');
 const {renderToStaticMarkup}=require('react-dom/server');
 require.extensions['.tsx']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,f);
-const {LessonOverviewNotes}=require('../app/lesson-overview-notes.tsx');
+const {LessonOverviewNotes,learnerLessonText}=require('../app/lesson-overview-notes.tsx');
 const {verifyActiveRelease}=require('../scripts/active-release.cjs');
 const {source}=verifyActiveRelease(),skills=['listening','writing','speaking','pronunciation'];
 const lessons=source.lessons.filter(l=>skills.includes(l.module));
@@ -13,10 +13,27 @@ for(const lesson of lessons)for(const showVi of [false,true]){
  assert(!/adult review|adult reviews|adult feedback|người lớn đánh giá|người lớn nhận xét|Real MP3 required before import/i.test(html),lesson.id+' learner copy');
  assert(!html.includes('correct_option_id')&&!html.includes('accepted_answers'),lesson.id+' no key exposure');
  assert.equal(html.includes('lang="vi"'),showVi,lesson.id+' bilingual heading');
- if(lesson.id==='WRI-A2-03')assert(html.includes('Art Club')&&html.includes('Before you submit')&&html.includes('<table>'));
- if(lesson.id==='LIS-A1-02')assert(html.includes('First listen')&&html.includes('Second listen'));
- if(lesson.id==='PRO-A2-03')assert(html.includes('sle-overview-ipa')&&html.includes('worked late'));
+ // Current revised source uses source-driven example cards instead of the old
+ // fixed demos. Test the content actually supplied, not historic wording.
+ if(source.schema_version==='1.34.0'&&['WRI-A2-03','LIS-A1-02','PRO-A2-03'].includes(lesson.id)){
+  for(const example of lesson.examples){
+   const ix=example.indexOf(' · '),labeled=ix>0&&ix<35;
+   const text=learnerLessonText(labeled?example.slice(ix+3):example);
+   assert(html.includes(renderToStaticMarkup(React.createElement('p',null,text))),lesson.id+' current example rendered from source');
+  }
+  if(lesson.id==='WRI-A2-03')assert(!html.includes('Audience and options'),'No stale fixed example substituted');
+  if(lesson.id==='LIS-A1-02')assert(html.includes('First listen')&&html.includes('Second listen'));
+ }
  renders++;
+}
+// Historical fixed demos are valid only for their unchanged source fixture.
+const historical=require('../content/curriculum-1.28.1-candidate.json');
+for(const id of ['WRI-A2-03','LIS-A1-02','PRO-A2-03'])for(const showVi of [false,true]){
+ const lesson=historical.lessons.find(l=>l.id===id);assert(lesson);
+ const html=renderToStaticMarkup(React.createElement(LessonOverviewNotes,{lesson,showVi}));
+ if(id==='WRI-A2-03')assert(html.includes('Art Club')&&html.includes('Before you submit')&&html.includes('<table>'));
+ if(id==='LIS-A1-02')assert(html.includes('First listen')&&html.includes('Second listen'));
+ if(id==='PRO-A2-03')assert(html.includes('sle-overview-ipa')&&html.includes('worked late'));
 }
 const f=fs.readFileSync('app/foundation.tsx','utf8');
 assert(f.indexOf('className="foundation-player-nav"')<f.indexOf('className="sle-lesson-header"'));

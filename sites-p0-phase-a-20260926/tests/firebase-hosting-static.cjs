@@ -47,26 +47,21 @@ for(const [taskId,m] of Object.entries(diagnosticManifest)){
  assert(bytes.equals(fs.readFileSync(sourceFile)),taskId+': diagnostic MP3 changed during build');
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),m.sha256,taskId+': diagnostic audio SHA-256 mismatch');
 }
-// The Stage 3 baseline remains immutable and available for saved attempts,
-// but the built browser must activate the latest reviewed cumulative package.
-const baseline=require('../content/curriculum-1.18.0-candidate.json');
-const stage3=require('../content/curriculum-1.18.1-candidate.json');
-const archived1200=require('../content/curriculum-1.20.0-candidate.json');
+// Check the actual current release; protected historical bytes are checked by
+// current-curriculum-integrity and the upgrade gates, not by forcing new
+// reviewed lesson objects or rubric additions to equal old releases.
 const {manifest:release,source:active}=require('../scripts/active-release.cjs').verifyActiveRelease();
-assert.equal(archived1200.lessons.length,123);
-assert.deepEqual(active.lessons.slice(0,123),archived1200.lessons,'All 123 prior lessons unchanged');
-assert.equal(baseline.schema_version,'1.18.0');
-assert.equal(stage3.schema_version,'1.18.1');
-assert.equal(stage3.lessons.length,109);
 assert.equal(active.schema_version,release.version);
 assert.equal(active.lessons.length,release.lessons);
 assert.equal(active.lessons.flatMap(l=>l.activities).length,release.activities);
-const source1240=require('../content/curriculum-1.24.0-candidate.json');
-assert.deepEqual(active.lessons.slice(0,142),source1240.lessons,'All 142 previously released lessons must remain immutable');
-assert.deepEqual(active.course.sequence.slice(0,142),source1240.course.sequence,'Historical course order must not move');
-const source1270=require('../content/curriculum-1.27.0-candidate.json');
-for(const [id,rubric] of Object.entries(source1240.rubrics))assert.deepEqual(active.rubrics[id],rubric,'Historical rubric changed: '+id);
-assert.deepEqual(active.rubrics,source1270.rubrics,'Staging must retain the complete reviewed rubric set, including B2 Writing');
+const rights=require('../content/audio-rights-register.json');
+for(const entry of rights.entries){
+ assert(entry.asset_path.startsWith('public/'),'Invalid audio path');
+ const relative=entry.asset_path.slice('public/'.length);
+ const bytes=fs.readFileSync(path.join(out,relative));
+ assert(bytes.equals(fs.readFileSync(path.join(root,entry.asset_path))),relative+' built bytes differ from source');
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),entry.sha256,relative+' built audio differs from rights SHA');
+}
 const runtimeSource=fs.readFileSync(path.join(root,'infrastructure','browser','local-runtime.ts'),'utf8');
 assert(runtimeSource.includes("import activeCurriculum from '../../content/active-curriculum.json'"),
   'Static browser runtime must bundle the reviewed active curriculum');
@@ -100,27 +95,16 @@ function walk(dir){
   });
 }
 const textAssets=walk(out).filter(file=>/\.(?:html|js|css|json|txt|xml|svg)$/i.test(file));
-// A source import alone is insufficient: the built static JS must contain
-// Stage 3 lesson material after optimization, so a stale baseline build fails.
+// Check the emitted artifact, not just its source import. The active
+// runtime package digest and all active lesson/activity IDs must be emitted.
 const builtJS=walk(out).filter(file=>/\.js$/i.test(file));
 assert(builtJS.length>0,'No static JavaScript emitted by Firebase build');
-const hasStage3Text=builtJS.some(file=>{
-  const text=fs.readFileSync(file,'utf8');
-  return text.includes('guitar group')&&text.includes('science room is along the hall');
-});
-assert(hasStage3Text,'Firebase built JavaScript is missing Stage 3 worked demonstrations');
-assert(builtJS.some(file=>{const t=fs.readFileSync(file,'utf8');return t.includes('City Museum')&&t.includes('Photo Club');}),
- 'Firebase built JavaScript must include reviewed F2 A1-U08/A2-U07 Reading');
-assert(builtJS.some(file=>{const t=fs.readFileSync(file,'utf8');return t.includes('Library Reminders')&&t.includes('40 borrowed books were returned late');}),
- 'Firebase built JavaScript must include reviewed B1-U02 Reading content');
-assert(builtJS.some(file=>{const t=fs.readFileSync(file,'utf8');return t.includes('Sports Day Snack Table')&&t.includes('Harbour Market');}),
- 'Firebase built JS must contain new reviewed F2 A1/A2 Reading lessons');
-assert(builtJS.some(file=>{const t=fs.readFileSync(file,'utf8');return t.includes('Brook Town')&&t.includes('New School Timetable');}),
- 'Firebase built JS must contain reviewed A1-U03/A1-U06 v1.25.0 reading');
-assert(builtJS.some(file=>{const t=fs.readFileSync(file,'utf8');return t.includes('Garden Open Day')&&t.includes('Arts Workshop');}),
- 'Firebase built JS must contain reviewed A2-U02/A2-U04 v1.25.0 reading');
-assert(builtJS.some(file=>{const t=fs.readFileSync(file,'utf8');return t.includes('Exhibition Morning')&&t.includes('Courtyard Project');}),
- 'Firebase built JS must contain reviewed B1-U01/B1-U05 v1.25.0 reading');
+const js=builtJS.map(file=>fs.readFileSync(file,'utf8')).join('\n');
+assert(js.includes(release.canonicalSha256),'Built JS missing active package identity');
+for(const l of active.lessons){
+ assert(js.includes(l.id),l.id+' missing from built JS');
+ for(const q of l.activities)assert(js.includes(q.id),q.id+' missing from built JS');
+}
 const allowedPublicFirebaseWebApiKeys=new Set([
   'AIzaSyAnCa-t04dmwFHLARYN77o866tomq4RUBg',
 ]);
@@ -140,7 +124,7 @@ console.log(JSON.stringify({
   output:'dist/client',
   hosting:'g-learning-english',
   curriculum:active.schema_version,
-  staticAudioFiles:44,
+  staticAudioFiles:rights.entries.length,
   criticalBrowserWritingServerFree:true,
   secretShapeScan:true,
   publicFirebaseWebApiKeyAllowlisted:true,

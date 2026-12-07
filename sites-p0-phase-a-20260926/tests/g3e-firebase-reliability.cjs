@@ -63,7 +63,7 @@ const valid={summary:'Clear idea',strengths:['Relevant'],improvements:['Add an e
  });
  await test('browser bridge uses English App, protected SDK, selected model without Remote Config or model change',async()=>{
   const Module=require('node:module'),original=Module._load;
-  const calls={init:[],appCheck:[],models:[],prompts:[],payloads:[],remote:0,ai:0};
+  const calls={init:[],appCheck:[],models:[],generationConfigs:[],prompts:[],payloads:[],remote:0,ai:0};
   const week2Advice={strength:'The idea fits the task.',suggestions:['Explain why the activity helps.'],nextAction:'Add a specific reason.'};
   const app={name:'self-learning-english-ai'};
   const remote={settings:{},defaultConfig:{}};
@@ -72,7 +72,7 @@ const valid={summary:'Clear idea',strengths:['Relevant'],improvements:['Add an e
   const mocks={
    'firebase/app':{getApps:()=>[],initializeApp:(config,name)=>{calls.init.push({config,name});return app}},
    'firebase/app-check':{ReCaptchaEnterpriseProvider:class {constructor(key){this.key=key}},initializeAppCheck:(a,config)=>{assert.equal(a,app);calls.appCheck.push(config);return {valid:true}},getToken:async check=>{assert(check.valid);calls.appCheckTokens=(calls.appCheckTokens||0)+1;return {token:'fake-firebase-app-check-token'}}},
-   'firebase/ai':{GoogleAIBackend:class {},getAI:a=>{assert.equal(a,app);return {}},getGenerativeModel:(ai,config)=>{calls.models.push(config.model);calls.prompts.push(config.systemInstruction);return {generateContent:async(raw)=>{calls.ai++;calls.payloads.push(JSON.parse(raw));return {response:{text:()=>config.generationConfig?.responseMimeType==='application/json'?JSON.stringify(config.systemInstruction?.includes('saved short planning notes')?week2Advice:valid):'A precise example of register and nuance.'}}}}}},
+   'firebase/ai':{GoogleAIBackend:class {},getAI:a=>{assert.equal(a,app);return {}},getGenerativeModel:(ai,config)=>{calls.models.push(config.model);calls.generationConfigs.push(config.generationConfig);calls.prompts.push(config.systemInstruction);return {generateContent:async(raw)=>{calls.ai++;calls.payloads.push(JSON.parse(raw));return {response:{text:()=>config.generationConfig?.responseMimeType==='application/json'?JSON.stringify(config.systemInstruction?.includes('saved short planning notes')?week2Advice:valid):'A precise example of register and nuance.'}}}}}},
    'firebase/remote-config':{isSupported:async()=>true,getRemoteConfig:a=>{assert.equal(a,app);return remote},fetchAndActivate:async()=>{calls.remote++},getString:()=> 'gemini-3.5-flash-lite'},
   };
   Module._load=function(name,...args){return mocks[name]??original.call(this,name,...args)};
@@ -116,6 +116,20 @@ const valid={summary:'Clear idea',strengths:['Relevant'],improvements:['Add an e
    assert.equal(Object.hasOwn(calls.payloads.at(-1),'targetCEFR'),false,
     'Invalid level must not become an invented teaching target');
    assert.equal(calls.appCheckTokens,4);
+   // Existing tutor/Week 2/knowledge modes retain their exact SDK temperature behavior.
+   assert(calls.generationConfigs.every(config=>!Object.hasOwn(config,'temperature')));
+   const formative=bridge.browserFormativeWritingProvider();
+   // Current release deliberately holds actual task-bound formative review
+   // until provider eligibility and real calibration are verified. The
+   // transport request mapping remains tested in g3-firebase-ai-provider-contract.cjs;
+   // saved-review behavior is covered by the isolated synthetic review tests.
+   assert.equal(formative.available,false,'Unvalidated task-bound provider must remain closed');
+   assert.equal(calls.ai,4,'Constructing the formative adapter sends nothing');
+   const payload={draft:'Synthetic saved text',provenance:{draftId:'fixture-v1'},active:['T','O','L']};
+   const scored=await formative.generate({schemaVersion:1,purpose:'writing-formative-review',promptVersion:'SLE-WRI-R1',instructions:'Synthetic formative contract',input:payload,temperature:0});
+   assert.equal(scored,null,'No unvalidated formative score');
+   assert.equal(calls.ai,4,'Held route must never send the draft');
+   assert.equal(calls.appCheckTokens,4,'Held route must not initiate App Check');
    assert.equal(global.FIREBASE_APPCHECK_DEBUG_TOKEN,undefined);
   }finally{Module._load=original;global.window=priorWindow;global.location=priorLocation}
  });

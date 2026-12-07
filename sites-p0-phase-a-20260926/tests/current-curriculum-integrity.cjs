@@ -1,8 +1,48 @@
 'use strict';
 // Current curriculum schema and objective answer identity. Historical source files are immutable evidence, not current lesson-count rules.
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),ts=require('typescript');
+// Explicit authoring preflight: no import, no map of held listening items,
+// and no change to the current-release test below.
+if(process.argv[2]==='--curriculum1-staging'){
+ const path=require('node:path'),root=path.resolve(__dirname,'..');
+ const working=fs.readFileSync(path.join(root,'content/curriculum-working-1.0.json'));
+ const receipt=JSON.parse(fs.readFileSync(path.join(root,'content/curriculum-working-media-integrated.json'),'utf8'));
+ assert.equal(crypto.createHash('sha1').update('blob '+working.length+'\0').update(working).digest('hex'),receipt.working_blob,'exact authoring input');
+ const wrapper=JSON.parse(working),source=wrapper.curriculum;
+ assert.equal(wrapper.status,'AUTHORING_ONLY_NOT_IMPORTABLE_NOT_RELEASED');
+ assert.equal(receipt.import_authorized,false);assert.equal(receipt.release_authorized,false);
+ require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
+ const {validateSeed,mapSeed,tagMap}=require('../domain/academic.ts');
+ const {validateContent}=require('../domain/content-model.ts');
+ const held=source.lessons.flatMap(l=>l.activities.filter(q=>q.type!=='extended_response'&&q.evidence_weight!==1).map(q=>({lesson:l,id:q.id,weight:q.evidence_weight})));
+ assert(held.length>0,'This preflight is for the held authoring snapshot only');
+ for(const h of held){assert.equal(h.lesson.module,'listening');assert.equal(h.weight,0);}
+ const expected=held.map(h=>h.id+': objective explanation/weight required.').sort();
+ const actual=validateSeed(source).sort();
+ assert.deepEqual(actual,expected,'Unreconciled importer errors beyond the known listening hold');
+ // Exercise the actual map/consumer using approved source Grammar lessons in
+ // an isolated, non-imported synthetic fixture. No rewriting of held weights.
+ const expectedTags={'grammar.discourse_reference':'discourse-reference','grammar.information_structure':'information-structure','grammar.concession':'concession'};
+ for(const [k,v] of Object.entries(expectedTags))assert.equal(tagMap[k],v);
+ const grammar=source.lessons.filter(l=>l.activities.some(q=>q.skill_tags.some(t=>Object.hasOwn(expectedTags,t))));
+ assert(grammar.length>0);
+ const seed=require('../content/academic-seed-v1.json');
+ const fixture={...seed,lessons:[...seed.lessons,...grammar],course:{...seed.course,sequence:[...seed.course.sequence,...grammar.map(l=>l.id)]}};
+ assert.deepEqual(validateSeed(fixture),[]);
+ const bundle=mapSeed(fixture);
+ assert.deepEqual(validateContent(bundle),[]);
+ let advanced=0;
+ for(const l of grammar)for(const q of l.activities)if(q.skill_tags.some(t=>Object.hasOwn(expectedTags,t))){
+  const exercise=bundle.exercises.find(e=>e.id===q.id);
+  assert(exercise);assert.deepEqual(exercise.subskillTags,q.skill_tags.map(t=>tagMap[t]));assert.equal(exercise.evidence.tag,tagMap[q.skill_tags[0]]);advanced++;
+ }
+ assert(!require('../content/skills.json').Grammar.some(t=>Object.values(expectedTags).includes(t)),'Do not widen diagnostic coverage implicitly');
+ console.log(JSON.stringify({gate:'CURRICULUM1_AUTHORING_PREFLIGHT',result:'KNOWN_HOLD_ONLY_NOT_IMPORTABLE',lessons:source.lessons.length,activities:source.lessons.reduce((n,l)=>n+l.activities.length,0),advancedGrammar:advanced,heldListening:held.length,importable:false}));
+ process.exit(0);
+}
 const {source,manifest}=require('../scripts/active-release.cjs').verifyActiveRelease();
 const historical=[
+  ["content/curriculum-1.33.0-candidate.json","363c96cc76d3670285aa05a46b58a2085b4345be"],
   [
     "content/batches/f2-bulk12-a1a2b1-12-lessons-v125-draft.json",
     "82cbfb238bf227c180cc9a00462bb32fc98ab24f"
@@ -190,4 +230,18 @@ for(const l of source.lessons){assert(!lessons.has(l.id));lessons.add(l.id);
  }
 }
 assert.equal(lessons.size,manifest.lessons);assert.equal(items.size,manifest.activities);
+const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
+const {matchesCurriculum1Package}=require('../domain/curriculum1-knowledge-projection.ts');
+if(manifest.version==='1.34.0'){
+ assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256),'Exact package projection must be active');
+ const catalog=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
+ const guide=unitGuideForCatalog(catalog,source.course.sequence,manifest.version);
+ assert.equal(guide.units.length,60);assert.equal(guide.units.filter(u=>u.available).length,60);
+ assert.equal(guide.mappedLessonCount,catalog.length);assert.equal(guide.unmappedLessons.length,0);
+ const mapped=guide.units.flatMap(u=>u.lessons);
+ assert.equal(new Set(mapped.map(l=>l.id)).size,catalog.length);
+ assert(mapped.every(l=>catalog.find(x=>x.id===l.id)===l),'No duplicate learner history');
+ assert.equal(unitGuideForCatalog(catalog,source.course.sequence,manifest.version,null).mappedLessonCount<catalog.length,true,'Unverified package cannot activate extended mapping');
+}
+
 console.log(JSON.stringify({gate:'CURRENT_CURRICULUM_INTEGRITY',result:'PASS',version:manifest.version,lessons:lessons.size,activities:items.size,objective,historicalSources:historical.length}));

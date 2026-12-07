@@ -33,7 +33,21 @@ const root=path.resolve(__dirname,'..');
   .find(Boolean);
  if(!bin)throw Error('Native Chromium not found; UI integration is not verified.');
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'sle-storage-ui-qa-'));
- const server=http.createServer((_req,res)=>{
+ // A downloaded file lives outside the application's storage quota. Preserve
+ // its exact bytes across disposable Chromium processes in the local harness.
+ let backup=null;
+ const server=http.createServer((req,res)=>{
+  if(req.url==='/__qa_backup'){
+   if(req.method==='POST'){
+    const chunks=[];let size=0;
+    req.on('data',chunk=>{size+=chunk.length;if(size>25_000_000){req.destroy();return;}chunks.push(chunk);});
+    req.on('end',()=>{if(size>25_000_000)return;backup=Buffer.concat(chunks);res.writeHead(204).end();});
+    return;
+   }
+   if(req.method==='GET'&&backup){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(backup);return;}
+   res.writeHead(404).end();return;
+  }
+  if(req.method!=='GET'){res.writeHead(405).end();return;}
   res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'});
   res.end(html);
  });

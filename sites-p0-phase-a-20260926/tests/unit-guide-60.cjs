@@ -74,6 +74,29 @@ assert.equal(subset.mappedLessonCount+subset.unmappedLessons.length,5,
  'Only imported available lessons may appear in the Unit guide');
 assert.throws(()=>unitGuideForCatalog([lessons[0],lessons[0]]),
  /duplicate Lesson ID/);
+// Curriculum 1.0 authoring snapshot remains non-importable. This is a
+// synthetic catalog probe of the exact reviewed map, not an active package.
+const workingFile=path.join(root,'content/curriculum-working-1.0.json');
+if(fs.existsSync(workingFile)){
+ const source=JSON.parse(fs.readFileSync(workingFile,'utf8')).curriculum;
+ const available=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
+ const binding={version:'99.99.99',digest:'a'.repeat(64)};
+ const unbound=unitGuideForCatalog(available,source.course.sequence,undefined,binding);
+ const wrong=unitGuideForCatalog(available,source.course.sequence,'99.99.98',binding);
+ assert.equal(unbound.mappedLessonCount,174);
+ assert.deepEqual(wrong,unbound);
+ const projected=unitGuideForCatalog(available,source.course.sequence,binding.version,binding);
+ assert.equal(projected.mappedLessonCount,available.length);assert.equal(projected.unmappedLessons.length,0);
+ assert.equal(projected.units.filter(u=>u.available).length,59);
+ assert.equal(projected.units.find(u=>u.id==='C2-U08').lessonCount,0);
+ const all=projected.units.flatMap(u=>u.lessons);
+ assert.equal(new Set(all.map(l=>l.id)).size,available.length);
+ assert(all.every(l=>available.find(a=>a.id===l.id)===l));
+ assert.equal(primaryUnitForLessonId('REA-C1-01',binding.version,binding),'C1-U02');
+ assert.equal(primaryUnitForLessonId('VOC-C2-01',binding.version,binding),'C2-U01');
+ assert.equal(primaryUnitForLessonId('REA-C1-01',binding.version,null),undefined);
+ assert.equal(unitGuideForCatalog(available.slice(0,5),source.course.sequence,binding.version,binding).mappedLessonCount,5);
+}
 const home=fs.readFileSync(path.join(root,'app/home-client.tsx'),'utf8');
 const foundation=fs.readFileSync(path.join(root,'app/foundation.tsx'),'utf8');
 const unitUi=fs.readFileSync(path.join(root,'app/unit-browser.tsx'),'utf8');

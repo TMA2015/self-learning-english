@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {WritingAIReview} from './writing-ai-review';
+import {WritingStudioWorkspace} from './writing-studio-workspace';
 import {CEFR_WRITING_LEVELS,normalizeWritingStudioReference,type WritingStudioReference,type CEFRWritingLevel} from '../domain/writing-studio-reference';
 
 /**
@@ -25,6 +26,7 @@ export function clearAnyTopicBrowserData(storage:Pick<Storage,'length'|'key'|'re
 type Draft={topic:string;writing:string;updatedAt:number;reference?:WritingStudioReference};
 type Snapshot=Draft;
 export function AnyTopicWritingReview({showVi=false}:{showVi?:boolean}){
+  const [workspaceOpen,setWorkspaceOpen]=useState(false);
   const [topic,setTopic]=useState('');
   const [writing,setWriting]=useState('');
   const [reference,setReference]=useState<WritingStudioReference>({kind:'general'});
@@ -94,9 +96,11 @@ export function AnyTopicWritingReview({showVi=false}:{showVi?:boolean}){
   const currentReview=reviewed?.topic===topic&&reviewed?.writing===writing?reviewed:null;
   const draftSaved=!!currentReview&&savedSignature===JSON.stringify([topic,writing]);
   const aiEligible=ready&&draftSaved&&writing.trim().length>=8&&writing.length<=7000;
+  if(workspaceOpen)return <WritingStudioWorkspace showVi={showVi} onReturn={()=>setWorkspaceOpen(false)}/>;
   return <section className="panel any-topic-writing-review" aria-label="Independent Writing Review">
     <div className="page-heading"><div>
       <h1>Writing Studio · Any Topic</h1>
+      <button type="button" className="secondary-button" onClick={()=>setWorkspaceOpen(true)}>Open Guided Writing Studio · Mind Map &amp; Notebook</button>
       <p>Write about a topic of your choice, save a draft locally, and ask AI Tutor for personal Writing feedback when you choose. This workspace is separate from Foundation Writing and the independent Writing skill catalog; this feedback does not change assessment records.</p>
     </div></div>
     <p className="notice"><strong>Your choice:</strong> Save and revise locally without AI. After saving, you may explicitly ask Gemini to review this draft through AI Tutor. Feedback includes a project-defined writing practice score (six criteria, 0–5 each), never an official exam score or certified CEFR result.</p>

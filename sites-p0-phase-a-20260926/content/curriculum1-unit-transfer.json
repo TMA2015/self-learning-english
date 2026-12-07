@@ -1,0 +1,78 @@
+{
+  "version": "1.33.0",
+  "tasks": [
+    {
+      "id": "B2-U04-TRANSFER-01",
+      "unit": "B2-U04",
+      "reviewedSourceBlob": "c5f0b8fef41a3b4ec1a2fadd8220e2b9d041dae0",
+      "audio": {
+        "url": "/foundation-audio/B2-U04-TRANSFER-01-v1.mp3",
+        "duration": 97.176,
+        "sha256": "262b34276f1426f7309a0266158bab9aec8ce4d4a732548b07377bff03db605b"
+      },
+      "prompt": "Listen to a new committee discussion. Note the issue, two distinct supporting or limiting details, each speaker's initial and final position, and what was actually decided. Then write a short neutral summary in your own words. You may replay; do not read the transcript before submitting. ",
+      "orientation": "",
+      "written": [],
+      "feedback": "Did I distinguish the reported observation from the unexplained reason for leaving? Did I preserve Mei's initial whole-classroom idea and later two-option proposal? Did I preserve Arun's concern and conditional acceptance of exploring options? Did I report the agreement to prepare a proposal rather than an approved layout? Are at least two details linked to their speakers and limits? If uncertain, replay the relevant segment and amend the notes. This is qualitative self-review, not auto-scored.",
+      "revision": false,
+      "evidence_weight": 0
+    },
+    {
+      "id": "C1-U03-TRANSFER-01",
+      "unit": "C1-U03",
+      "reviewedSourceBlob": "8de1d7f9c1cc1b7c398cf8365d53e8fc6bde0025",
+      "audio": {
+        "url": "/foundation-audio/C1-U03-TRANSFER-01-v1.mp3",
+        "duration": 125.856,
+        "sha256": "1c0440e3c12bd8ef64f29d63468daf58887076b4f023a3ec2371244f3a511128"
+      },
+      "prompt": "Listen to a conversation about an oral-history exhibition. Write a 120–160-word neutral briefing that captures the initial disagreement, each speaker's criterion, one change in position, the evidence limitation and the proposed next step. Use your own words; preserve uncertainty. The word range is guidance, not a quality score. ",
+      "orientation": "",
+      "written": [],
+      "feedback": "Did I capture Mira's accessibility/navigation aim and Leon's interpretive-context concern? Did I distinguish faster movement from measured understanding? Did I preserve the proposed comparison, permission condition, and lack of commitment to an exhibition structure? Did I avoid claiming questions eliminate framing? Replay and revise the corresponding note if not. No auto-score, no claimed spoken/written proficiency.",
+      "revision": false,
+      "evidence_weight": 0
+    },
+    {
+      "id": "C1-U10-TRANSFER-01",
+      "unit": "C1-U10",
+      "reviewedSourceBlob": "518721efbbdf4d87f7e32f0bc553c1fde3aa5a4c",
+      "audio": {
+        "url": "/foundation-audio/C1-U10-TRANSFER-01-v1.mp3",
+        "duration": 84,
+        "sha256": "a80eed5d52c6e881c4761583c596f6313f14b0f6f15c6fa083a1593ae6eacd58"
+      },
+      "prompt": "Write a 250–340-word briefing to the club committee using the two written sources and your own notes from the interview. Distinguish the corrected register from the unchanged total, attribute at least one important point from the recorded source, reconcile what each source can and cannot show, represent both priorities fairly, and propose a feasible conditional next action. Include a short revision log with one source correction and one change to the reasoning or structure.",
+      "orientation": "Listen to a fresh interview with the event coordinator and evaluation volunteer about how the club should interpret its trial and what to investigate next. Make short attributed notes.",
+      "written": [
+        {
+          "title": "source A — Community science club event register (fictional)",
+          "text": "The club recorded 66 completed activity bookings during a three-week trial of a demonstration room. The first bulletin described 39 bookings as group bookings and 27 as individual bookings. The register records bookings, not unique visitors or understanding of the demonstrations."
+        },
+        {
+          "title": "source B — Register correction and operational note (fictional)",
+          "text": "Four bookings initially recorded as group bookings were individual bookings. The revised counts are 35 group and 31 individual bookings; the total remains 66. The club can retain its current demonstration schedule. A proposed additional question session would require a volunteer and suitable room, neither confirmed. No additional session or permanent expansion has been approved."
+        }
+      ],
+      "feedback": "Self-check that the interview contribution is attributed and not replaced by an assumption; no invented approval, proficiency, educational outcome or certainty. Note one point you would want to verify by replay or further evidence. No numeric or automatic semantic grading; evidence_weight 0. A trusted reviewer can discuss the briefing and actual source use.",
+      "revision": true,
+      "evidence_weight": 0
+    },
+    {
+      "id": "C2-U03-TRANSFER-01",
+      "unit": "C2-U03",
+      "reviewedSourceBlob": "9594a7e4f0f87c51ce92c40d4fc189cd4a1e033e",
+      "audio": {
+        "url": "/foundation-audio/C2-U03-TRANSFER-01-v1.mp3",
+        "duration": 103.344,
+        "sha256": "e2447d2915e8a2838d95e0804da13afa85228b070cb7f5f8e50503614df8ef84"
+      },
+      "prompt": "Write a 180–260-word neutral synthesis of the three positions and their distinct meanings of consistency/safe follow-up. Attribute at least one supporting reason to each speaker, explain how Eva and Farid narrow or clarify their proposals, distinguish the shared design enquiry from actual implementation approval, and identify one uncertainty that remains. Revise one sentence after checking your notes against an aligned replay available at the appropriate stage.",
+      "orientation": "listen to a discussion about a proposed change to a community translation service. Track the speakers' criteria, a repaired misunderstanding and the final action. Use your own attributed notes.",
+      "written": [],
+      "feedback": "Self-check accurate attribution, nuance, no invented consent or private motives, no false consensus. No model answer, no automatic semantic grade, no C2 rubric or CEFR award. Weight 0.",
+      "revision": true,
+      "evidence_weight": 0
+    }
+  ]
+}

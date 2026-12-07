@@ -1,0 +1,90 @@
+{
+  "schema": "g-learning-audio-production-v1",
+  "application_version": "1.2",
+  "lesson_id": "LIS-B2-01-v1",
+  "filename": "LIS-B2-01-v1-v1.mp3",
+  "audio_format": "mp3",
+  "sample_rate": 24000,
+  "duration_seconds": 119.392,
+  "sha256": "995521c99ec8715758cd295a4de04a1788b8772a9e73d703cc72dd977b415056",
+  "generator": {
+    "engine": "Kokoro",
+    "package": "0.9.4",
+    "inference": "local",
+    "preset": "Listening A2",
+    "mode": "Dialogue A/B",
+    "voice_a": "bf_emma",
+    "voice_b": "bf_isabella",
+    "speed": 0.9486,
+    "pause_seconds": 0.399,
+    "balance_dialogue_loudness": false
+  },
+  "turns": [
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "The Fern Bridge archive has been asked to take a small display to three neighbourhood halls. We have enough transport funding for two visits this term. Before choosing venues, we need to decide what a useful first trial would look like, not promise every hall a visit.",
+      "duration_seconds": 15.625,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "B",
+      "voice": "bf_isabella",
+      "text": "The North Hall offered us Saturday mornings and expects a fairly large audience because its craft group meets then. The East Hall suggested a Tuesday afternoon. It is much smaller, but the manager says some people there rarely travel to the main archive. If the point is to reach people who do not already visit us, a large crowd is not the only thing to consider.",
+      "duration_seconds": 21.325,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "Can the volunteers manage that combination with our existing display?",
+      "duration_seconds": 4.825,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "B",
+      "voice": "bf_isabella",
+      "text": "I can provide a team on one Saturday and one Tuesday, but the boxes need to be lighter. Our previous display used glass cases, and moving those safely would take more people than we have. I'd support both halls if we use printed copies on lightweight panels rather than original objects.",
+      "duration_seconds": 17.15,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "That makes sense. We also need a sensible way of evaluating the visits. The managers could tell us attendance, but those numbers alone wouldn't reveal whether we reached new visitors. Could we ask one optional, anonymous question about whether someone has visited the archive before?",
+      "duration_seconds": 16.775,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "B",
+      "voice": "bf_isabella",
+      "text": "Yes, provided we make it clear that people can enjoy the display without answering. We should not compare raw attendance and call the larger event more successful. The venues have different opening hours and capacities.",
+      "duration_seconds": 13.15,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "Let's also confirm that both venues can accommodate the lightweight panels before we book transport.",
+      "duration_seconds": 5.95,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "B",
+      "voice": "bf_isabella",
+      "text": "Yes. That gives us a realistic plan to take back to the venue managers.",
+      "duration_seconds": 4.9,
+      "applied_gain": 1.0
+    },
+    {
+      "speaker": "A",
+      "voice": "bf_emma",
+      "text": "Agreed. We will prepare a two-venue trial plan for North and East, check panel safety and venue agreement, then book only if those checks pass. We'll review attendance, voluntary first-visit feedback and the team's workload afterwards. We haven't made a permanent tour commitment.",
+      "duration_seconds": 16.5,
+      "applied_gain": 1.0
+    }
+  ],
+  "source_text": "A: The Fern Bridge archive has been asked to take a small display to three neighbourhood halls. We have enough transport funding for two visits this term. Before choosing venues, we need to decide what a useful first trial would look like, not promise every hall a visit.\nB: The North Hall offered us Saturday mornings and expects a fairly large audience because its craft group meets then. The East Hall suggested a Tuesday afternoon. It is much smaller, but the manager says some people there rarely travel to the main archive. If the point is to reach people who do not already visit us, a large crowd is not the only thing to consider.\nA: Can the volunteers manage that combination with our existing display?\nB: I can provide a team on one Saturday and one Tuesday, but the boxes need to be lighter. Our previous display used glass cases, and moving those safely would take more people than we have. I'd support both halls if we use printed copies on lightweight panels rather than original objects.\nA: That makes sense. We also need a sensible way of evaluating the visits. The managers could tell us attendance, but those numbers alone wouldn't reveal whether we reached new visitors. Could we ask one optional, anonymous question about whether someone has visited the archive before?\nB: Yes, provided we make it clear that people can enjoy the display without answering. We should not compare raw attendance and call the larger event more successful. The venues have different opening hours and capacities.\nA: Let's also confirm that both venues can accommodate the lightweight panels before we book transport.\nB: Yes. That gives us a realistic plan to take back to the venue managers.\nA: Agreed. We will prepare a two-venue trial plan for North and East, check panel safety and venue agreement, then book only if those checks pass. We'll review attendance, voluntary first-visit feedback and the team's workload afterwards. We haven't made a permanent tour commitment.",
+  "created_local": "2026-11-22T19:58:27",
+  "owner_audio_qa": "PENDING"
+}

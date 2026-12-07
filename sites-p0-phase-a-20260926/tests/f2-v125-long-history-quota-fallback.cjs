@@ -45,7 +45,15 @@ class Storage{
  assert.equal(next.schema_version,'1.25.0');
  assert.deepEqual(next.lessons.slice(0,142),old[2].lessons);
  assert.equal(active.schema_version,release.version);
- assert.deepEqual(active.lessons.slice(0,142),old[2].lessons);
+ // The exact v1.25 append invariant above protects the historical source.
+ // Curriculum 1.34.0 is a reviewed revision, not an append-only release.
+ // Its exact composition is checked by stage3-release-activation-gate.cjs.
+ // Here protect historical identity/order and stored versioned bytes.
+ if(release.version==='1.34.0'){
+  assert.equal(release.rawSha256,'9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725');
+  assert.deepEqual(active.lessons.slice(0,142).map(l=>l.id),old[2].lessons.map(l=>l.id));
+  assert.deepEqual(active.course.sequence.slice(0,old[2].course.sequence.length),old[2].course.sequence);
+ }else assert.deepEqual(active.lessons.slice(0,142),old[2].lessons);
  const store=new Storage(),repo=new BrowserLocalAcademicRepository(store);
  for(let i=0;i<old.length;i++){
   const p=old[i];
@@ -72,7 +80,8 @@ class Storage{
  store.setItem(stateKey,JSON.stringify({writing:'Historical draft must remain intact',
   reviews:[{id:'synthetic-review',note:'Do not alter'}],completed:[1,2,3]}));
  const before=new Map(store.map),beforeBytes=size(before);
- const attempts=await repo.attempts(owner),state=store.getItem(stateKey);
+ const attempts=await repo.attempts(owner),state=store.getItem(stateKey),historicalPackages=await repo.packages();
+ for(const p of old)assert.deepEqual(historicalPackages.find(x=>x.version===p.schema_version).source,p,'Historical source before upgrade');
  assert.equal(attempts.length,73);
  assert.equal(attempts.filter(a=>a.status==='scored').length,52);
  assert.equal(attempts.filter(a=>a.status==='started').length,21);
@@ -88,6 +97,7 @@ class Storage{
  assert.deepEqual(store.writes,[],'Quota failure performed a successful write');
  assert.equal(store.deletions,0);
  assert.deepEqual(await repo.attempts(owner),attempts,'No scored/draft evidence changes');
+ assert.deepEqual(await repo.packages(),historicalPackages,'Failed upgrade must preserve every historical package');
  assert.equal(store.getItem(stateKey),state,'Writing/reviews/state must remain unchanged');
  for(const p of old)assert.equal((await blocked.service.lesson('GRA-A1-01',p.schema_version)).version,p.schema_version);
  const retention=await repo.previewRetention(); // read-only; never call compactRetention
@@ -109,6 +119,9 @@ class Storage{
    assert.deepEqual([...store.map],[...before],'5MiB failure must be atomic');
    assert.deepEqual(store.writes,[]);
   }
+  const stored=await repo.packages();
+  for(const p of historicalPackages)assert.deepEqual(stored.find(x=>x.version===p.version),p,'Historical source/bundle must remain unchanged');
+  if(v===active.schema_version)assert.deepEqual(stored.find(x=>x.version===v).source,active,'Installed source must equal exact active release');
   afterFiveMiBBytes=size(store.map);
   assert.deepEqual(await repo.attempts(owner),attempts);
   assert.equal(store.getItem(stateKey),state);

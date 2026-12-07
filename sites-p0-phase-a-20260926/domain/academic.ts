@@ -5,7 +5,8 @@ export type SeedActivity={id:string;type:string;prompt:string;options?:{id:strin
 export type SeedLesson=Omit<(typeof seed)['lessons'][number],'activities'>&{activities:SeedActivity[]};
 export type Seed=Omit<typeof seed,'lessons'>&{lessons:SeedLesson[]};
 export type AcademicPackage={id:string;version:string;digest:string;source:Seed;bundle:ContentBundle;at:number};
-export type AcademicAttempt={id:string;packageId:string;version:string;lessonId:string;parentId?:string;rootId:string;status:'started'|'scored'|'pending_review'|'approved'|'unassessed';answers:Record<string,string>;optionOrder?:import('./option-order').OptionOrder;audio?:{type:string;data:string};createdAt:number;submittedAt?:number;playStartedAt?:number;playToken?:string;playbackCompleted?:boolean;results?:{id:string;correct:boolean|null;outcome?:'format-only';explanation:string;answer?:string;tags:string[]}[];evidence:Evidence[];review?:{feedback:string;scores:Record<string,number>;reviewedAt:number;source:'adult-review'}};
+export type FormativeReviewRecord={id:string;reviewedAt:number;responseLanguage:'en'|'vi';result:unknown};
+export type AcademicAttempt={id:string;packageId:string;version:string;lessonId:string;parentId?:string;rootId:string;status:'started'|'scored'|'pending_review'|'approved'|'unassessed';answers:Record<string,string>;optionOrder?:import('./option-order').OptionOrder;audio?:{type:string;data:string};createdAt:number;submittedAt?:number;playStartedAt?:number;playToken?:string;playbackCompleted?:boolean;linkedListeningAttemptId?:string;studioPlans?:import('./curriculum-studio-plan').CurriculumStudioPlans;results?:{id:string;correct:boolean|null;outcome?:'format-only';explanation:string;answer?:string;tags:string[]}[];evidence:Evidence[];formativeReviews?:FormativeReviewRecord[];review?:{feedback:string;scores:Record<string,number>;reviewedAt:number;source:'adult-review'}};
 export interface AcademicRepository{
  packages():Promise<AcademicPackage[]>; addPackage(value:AcademicPackage):Promise<void>;
  attempts(owner:string):Promise<AcademicAttempt[]>; start(owner:string,value:AcademicAttempt):Promise<void>;
@@ -24,6 +25,9 @@ export const tagMap:Record<string,string>={
  'grammar.present_perfect_continuous':'tense-and-aspect','grammar.past_perfect':'tense-and-aspect','grammar.narrative_order':'tense-and-aspect','grammar.used_to':'tense-and-aspect','grammar.would_past_habit':'tense-and-aspect','grammar.modal_deduction':'modal-deduction',
  'grammar.second_conditional':'second-conditional','grammar.wish_present':'wish-present','grammar.passive_voice':'passive-voice','grammar.reported_speech':'reported-speech','grammar.reported_questions':'reported-questions',
  'grammar.non_defining_relative_clauses':'non-defining-relative-clauses','grammar.gerund_infinitive':'gerund-infinitive','grammar.indirect_questions':'indirect-questions','grammar.question_tags':'question-tags',
+ // Curriculum 1.0 reviewed C1/C2 Grammar source categories. Preserve the
+ // distinctions as Foundation lesson tags; do not alter the diagnostic catalog.
+ 'grammar.discourse_reference':'discourse-reference','grammar.information_structure':'information-structure','grammar.concession':'concession',
  'vocabulary.collocations':'collocation','vocabulary.meaning_in_context':'meaning-in-context','vocabulary.word_formation':'word-formation',
  'reading.gist':'gist','reading.detail':'detail','reading.inference':'inference','reading.author_purpose':'inference','reading.vocabulary_in_context':'vocabulary-in-context',
  'listening.gist':'gist','listening.detail':'detail','listening.inference':'speaker-intention','listening.speaker_intention':'speaker-intention',
@@ -70,13 +74,13 @@ function validateShape(raw:unknown):string[]{
    if(q.type==='extended_response'&&(q.answer!==null||q.evidence_weight!==0||!q.rubric_id||!s.rubrics?.[q.rubric_id as keyof Seed['rubrics']]))errors.push(`${q.id}: review rubric required; no automatic score.`);
   }
   if(l.module==='reading'&&!nonempty(l.reading_asset?.body))errors.push(`${l.id}: passage missing.`);
-  if(l.module==='listening'&&(!nonempty(l.audio_asset?.source_text)||l.audio_asset?.transcript_reveal!=='after_submission'||!l.audio_asset?.requires_real_playback))errors.push(`${l.id}: playback/transcript rules required.`);
+  if((l.module==='listening'||l.id==='WRI-C2-05')&&(!nonempty(l.audio_asset?.source_text)||l.audio_asset?.transcript_reveal!=='after_submission'||!l.audio_asset?.requires_real_playback))errors.push(`${l.id}: playback/transcript rules required.`);
  }
  if(seed.lessons.some(original=>!s.lessons.some(l=>l.id===original.id&&l.module===original.module)))errors.push('The base 13 lessons must remain available in this cumulative release.');
  if(new Set(s.lessons.map(l=>l.module)).size!==7)errors.push('Expected seven domains.');
  if(s.course?.sequence?.some(id=>!ids.has(id))||new Set(s.course?.sequence).size!==ids.size)errors.push('Invalid course sequence.');
  if(!nonempty(s.integrated_journey?.id,100)||!strings(s.integrated_journey?.steps)||s.integrated_journey.steps.length!==7||new Set(s.integrated_journey.steps).size!==7||s.integrated_journey.steps.some(id=>!ids.has(id)))errors.push('Expected one seven-step demo path.');
- for(const [id,r] of Object.entries(s.rubrics??{}))if(!strings(r.criteria)||r.scale?.min!==0||r.scale?.max!==4||!nonempty(r.guidance))errors.push(`Invalid rubric ${id}.`);
+ for(const [id,r] of Object.entries(s.rubrics??{}))if(!strings(r.criteria)||r.scale?.min!==0||r.scale?.max!==(id==="RUBRIC-WRITING-C2"?5:4)||!nonempty(r.guidance))errors.push(`Invalid rubric ${id}.`);
  // Reject any nested state/account payload rather than treating it as course metadata.
  const walk=(v:unknown)=>{if(v&&typeof v==='object')for(const [k,x] of Object.entries(v)){if(/^(learner|student_state_data|accounts?|attempts?|evidence|assessment|email|user_id|owner_id|profile|progress|api_key|secret|password)$/i.test(k))errors.push(`Forbidden learner/secret field: ${k}`);walk(x)}};walk(s);
  return [...new Set(errors)];

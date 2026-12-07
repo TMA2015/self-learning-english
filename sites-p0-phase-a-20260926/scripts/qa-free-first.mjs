@@ -34,6 +34,7 @@ const coreTests=[
   "content-quality.cjs",
   "current-curriculum-integrity.cjs",
   "current-curriculum-audio-readiness.cjs",
+  "curriculum1-knowledge-projection.cjs",
   "lesson-overview.cjs",
   "version-aware-attempt-ux.cjs",
   "practice-progress-p2a.cjs",
@@ -59,6 +60,15 @@ const coreTests=[
   "any-topic-writing-review-shell.cjs",
   "any-topic-writing-academic-r1.cjs",
   "writing-studio-cefr-target.cjs",
+  "writing-studio-v14-integration.mjs",
+  "writing-studio-adaptive.mjs",
+  "writing-studio-history.mjs",
+  "writing-ai-on-demand.cjs",
+  "writing-formative-curriculum-sources.mjs",
+  "writing-formative-score.mjs",
+  "writing-formative-review.mjs",
+  "writing-formative-c2-sources.mjs",
+  "writing-formative-c2-saved.mjs",
   "foundation-writing-u01-v1.cjs",
   "foundation-writing-u02-u03-v1.cjs",
   "foundation-writing-u04-u06-v1.cjs",
@@ -83,7 +93,9 @@ const coreTests=[
 ];
 
 const fullRegressionTests=[
+  "learning-visual-browser.cjs",
   "p0-writing-review-browser.cjs",
+  "writing-studio-native-browser.cjs",
   "foundation-writing-u01-browser.cjs",
   "foundation-writing-radio-layout-browser.cjs",
   "foundation-writing-u02-u03-browser.cjs",
@@ -251,12 +263,97 @@ export const foundationWritingChecks=[
 ];
 const legacyCompatibilityChecks=new Set(["writing-course-v2-a.cjs","writing-course-v2-b.cjs","writing-course-v2-c.cjs","writing-week2-preview-acceptance.cjs"]);
 export function qaTestArgs(name){return legacyCompatibilityChecks.has(name)?["--legacy-compat-only"]:[];}
-const earlyFull=["typescript-syntax.cjs","current-curriculum-integrity.cjs","current-curriculum-audio-readiness.cjs","lesson-overview.cjs","foundation-coaching.cjs","ux-v20-lesson-navigation.cjs","stage3-notebooklm-remediation.cjs","pronunciation-runtime-audio.cjs",...successorPreflight,...foundationWritingChecks,"reading-knowledge-v23-browser.cjs"];
+const earlyFull=["typescript-syntax.cjs","current-curriculum-integrity.cjs","current-curriculum-audio-readiness.cjs","curriculum1-knowledge-projection.cjs","lesson-overview.cjs","foundation-coaching.cjs","ux-v20-lesson-navigation.cjs","stage3-notebooklm-remediation.cjs","pronunciation-runtime-audio.cjs",...successorPreflight,...foundationWritingChecks,"reading-knowledge-v23-browser.cjs"];
 if(earlyFull.some(test=>!full.includes(test)))throw Error("Early test must remain part of full QA");
 const selected=mode==="preflight-v1281"?successorPreflight:mode==="core"?coreTests:[...new Set([...earlyFull,...full])];
 
 export const fullTests=[...new Set([...earlyFull,...full])];
 export {successorPreflight};
+
+// Release registry: current integrated product and protected behavior only.
+// The broader inventory below/above remains available via qa:full for explicit
+// development or pinned historical diagnosis, never automatically for release.
+// Prior per-batch academic/authoring checks are superseded at release by exact
+// reviewed composition + immutable historical hashes + current whole-package
+// schema/key mapping. Draft media metadata is NOT an activation condition.
+// Historical importer variants are represented by current bundled upgrades,
+// quota failure, frozen attempts and recovery; legacy route presentation by
+// shared render/interaction and current Studio/Unit consumers. Retained older
+// providers/skills must still protect data, scoring, privacy and navigation.
+export const releaseGroups={
+  "Current package identity, source/key mapping, media and Units": [
+    "current-curriculum-integrity.cjs",
+    "current-curriculum-audio-readiness.cjs",
+    "curriculum1-knowledge-projection.cjs",
+    "academic.cjs",
+    "pronunciation-runtime-audio.cjs",
+    "listening-option-order-stage3.cjs",
+    "listening-retake-audio-readiness.cjs",
+    "listening-submit-feedback.cjs"
+  ],
+  "Historical attempts and recovery (real runtime/current alias, no source re-review)": [
+    "stage3-import-preview.cjs",
+    "browser-curriculum-upgrade.cjs",
+    "automatic-curriculum-v120.cjs",
+    "curriculum-v1281-import-history-quota.cjs",
+    "f2-v125-long-history-quota-fallback.cjs",
+    "github-first-browser-storage.cjs",
+    "stage3-browser-storage-compact.cjs",
+    "stage3-quota-readonly-fallback.cjs",
+    "storage-retention-v2.cjs",
+    "local-recovery-v2.cjs",
+    "ipad-recovery-lossless-quota.cjs",
+    "restore-v2-auto-retention-quota.cjs",
+    "storage-chromium-smoke.cjs",
+    "storage-ui-browser.cjs",
+    "version-aware-attempt-ux.cjs"
+  ],
+  "Shared player, notes, visual and save/navigation consumers": [
+    "curriculum-v1281-knowledge-compat.cjs",
+    "lesson-overview.cjs",
+    "foundation-coaching.cjs",
+    "ux-v20-lesson-navigation.cjs",
+    "v20-route-draft-safety.cjs",
+    "stage3-notebooklm-remediation.cjs",
+    "skill-overview-cleanup.cjs",
+    "learning-visual-browser.cjs",
+    "foundation-compact-browser.cjs",
+    "adaptive-practice-browser.cjs",
+    "sle-combined-ui-browser.cjs"
+  ],
+  "AI privacy, existing modes, saved task-bound Writing and synthetic rubric": [
+    "g3-firebase-browser-bridge.cjs",
+    "g3-firebase-ai-provider-contract.cjs",
+    "g3e-firebase-reliability.cjs",
+    "writing-ai-on-demand.cjs",
+    "issue114-provider-policy-gate.cjs",
+    "issue114-server-provider-policy-gate.cjs",
+    "ai-tutor-stale-request-stage3.cjs",
+    "writing-formative-score.mjs",
+    "writing-formative-review.mjs",
+    "writing-formative-c2-sources.mjs",
+    "writing-formative-curriculum-sources.mjs",
+    "writing-formative-c2-saved.mjs",
+    "writing-studio-v14-integration.mjs",
+    "writing-studio-adaptive.mjs",
+    "writing-studio-history.mjs",
+    "any-topic-writing-review-shell.cjs",
+    "writing-studio-native-browser.cjs",
+    "p0-writing-review-browser.cjs"
+  ],
+  "Existing Foundation Writing entry and shared review contracts": [
+    "foundation-writing-wave4-ai-contract.cjs",
+    "foundation-writing-course-navigation.cjs",
+    "foundation-writing-home-browser.cjs"
+  ],
+  "Release policy": [
+    "sle-release-safety.cjs"
+  ]
+};
+export const releaseTests=[...new Set(Object.values(releaseGroups).flat())];
+if(releaseTests.some(name=>!full.includes(name)))
+ throw Error("Unknown release contract");
+
 export function runTests(tests,suite=mode){
 for(const test of tests){
   const relative=path.join("tests",test);

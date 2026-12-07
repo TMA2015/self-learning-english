@@ -2,6 +2,8 @@
 import {useEffect,useState} from 'react';
 import type {SeedLesson} from '../domain/academic';
 import raw from '../content/vocabulary-knowledge-v23.json';
+import {focusedB2Task} from '../domain/curriculum1-focused-transfer';
+import {FocusedTransferPractice} from './curriculum1-focused-transfer';
 
 type Pair={en:string;vi:string};
 type Card={id:string;term:string;kind?:string;meaningEn:string;meaningVi:string;exampleEn:string;exampleVi?:string;speech:string[]};
@@ -41,8 +43,9 @@ function QuickTask({task,showVi}:{task:Quick;showVi:boolean}){
  {option&&<div className="sle-voc-feedback" role="status"><strong>{option.id===task.key?'Correct choice':'Review this choice'}</strong><p>{option.feedbackEn}</p>{showVi&&<p lang="vi">{option.feedbackVi}</p>}</div>}
  {choice&&<button type="button" className="secondary-button" onClick={()=>setChoice(null)}>Try again</button>}</fieldset>;
 }
-function VocabularyBody({lesson,showVi}:{lesson:SeedLesson;showVi:boolean}){
+function VocabularyBody({lesson,showVi,focusedTransfer=false}:{lesson:SeedLesson;showVi:boolean;focusedTransfer?:boolean}){
  const d=lessons[lesson.id];
+ const focused=focusedTransfer&&lesson.id==='VOC-B2-01'?focusedB2Task(d.transfer):null;
  const [speechMessage,setSpeechMessage]=useState(''),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false),[draft,setDraft]=useState(''),[showModel,setShowModel]=useState(false);
  useEffect(()=>()=>{if(typeof window!=='undefined'&&'speechSynthesis' in window)window.speechSynthesis.cancel()},[]);
  function speak(text:string){
@@ -65,11 +68,11 @@ function VocabularyBody({lesson,showVi}:{lesson:SeedLesson;showVi:boolean}){
  <div className="sle-ms-controls"><button type="button" onClick={()=>move(-1)}>Previous</button>{speaker(card,0)}{flipped&&speaker(card,1)}<button type="button" onClick={()=>move(1)}>Next</button></div></div></section>
  <section className="sle-ms-section"><Header n={4} en="Active recall" vi="Tự nhớ không nhìn đáp án" showVi={showVi}/>{d.recalls.map(t=><RecallTask key={t.id} task={t} showVi={showVi} worked={d.worked}/>)}</section>
  <section className="sle-ms-section"><Header n={5} en="Quick self-check" vi="Tự kiểm tra nhanh" showVi={showVi}/>{d.quickChecks.map(t=><QuickTask key={t.id} task={t} showVi={showVi}/>)}</section>
- <section className="sle-ms-section"><Header n={6} en="Use it in a new situation" vi="Vận dụng vào ngữ cảnh mới" showVi={showVi}/><article className="sle-ms-panel"><Text value={d.transfer.prompt} showVi={showVi}/><label htmlFor="sle-voc-transfer">Your response · optional</label><textarea id="sle-voc-transfer" rows={4} value={draft} onChange={e=>{setDraft(e.target.value);setShowModel(false)}}/><strong>Self-check criteria</strong><p className="sle-voc-copy">{d.transfer.criteria}</p><button type="button" className="secondary-button" onClick={()=>setShowModel(x=>!x)} aria-expanded={showModel}>{showModel?'Hide model':'Show model'}</button>{showModel&&<Text value={d.transfer.model} showVi={showVi}/>}</article></section>
+ <section className="sle-ms-section"><Header n={6} en="Use it in a new situation" vi="Vận dụng vào ngữ cảnh mới" showVi={showVi}/>{focused?<FocusedTransferPractice task={focused} showVi={showVi} modelVi={d.transfer.model.vi} originalCriteria={d.transfer.criteria}/>:focusedTransfer&&lesson.id==='VOC-B2-01'?<p role="status">This transfer is unavailable because its reviewed source does not match. No score has been assigned.</p>:<article className="sle-ms-panel"><Text value={d.transfer.prompt} showVi={showVi}/><label htmlFor="sle-voc-transfer">Your response · optional</label><textarea id="sle-voc-transfer" rows={4} value={draft} onChange={e=>{setDraft(e.target.value);setShowModel(false)}}/><strong>Self-check criteria</strong><p className="sle-voc-copy">{d.transfer.criteria}</p><button type="button" className="secondary-button" onClick={()=>setShowModel(x=>!x)} aria-expanded={showModel}>{showModel?'Hide model':'Show model'}</button>{showModel&&<Text value={d.transfer.model} showVi={showVi}/>}</article>}</section>
  <p className="sle-ms-hint">Optional self-practice only · no score, no submission, no saved learner record. Speech uses the browser’s available voice.</p>
  </section>;
 }
-export function VocabularyKnowledgeV23({lesson,version,showVi}:{lesson:SeedLesson;version:string;showVi:boolean}){
+export function VocabularyKnowledgeV23({lesson,version,showVi,focusedTransfer=false}:{lesson:SeedLesson;version:string;showVi:boolean;focusedTransfer?:boolean}){
  if(!vocabularyKnowledgeV23Available(lesson,version))return null;
- return <VocabularyBody key={lesson.id+'@'+version} lesson={lesson} showVi={showVi}/>;
+ return <VocabularyBody key={lesson.id+'@'+version} lesson={lesson} showVi={showVi} focusedTransfer={focusedTransfer}/>;
 }
