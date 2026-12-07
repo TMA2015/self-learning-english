@@ -82,6 +82,7 @@ export async function runCurriculumFixture(phase,result){
   assert(comparison.querySelector('details summary').textContent==='Compare individual criteria and previous feedback','criteria disclosure present');
   comparison.querySelector('summary').click();
   assert(comparison.querySelector('details').open&&comparison.textContent.includes('Task, genre and audience — 3/5 → 4/5')&&comparison.textContent.includes('Previous suggested action: Synthetic next action'),'grounded comparison by criterion');
+  assert(comparison.textContent.includes('Previous review — Strength')&&comparison.textContent.includes('Current review — Strength')&&comparison.textContent.includes(text1)&&comparison.textContent.includes(text2),'exact previous and current feedback evidence');
   const review=document.querySelector('[aria-label="Curriculum Writing Review"]');
   assert(review.textContent.includes('Strength: Synthetic criterion observation')&&review.textContent.includes('Next step: Synthetic next action'),'validated kind visible');
 
@@ -99,6 +100,7 @@ export async function runCurriculumFixture(phase,result){
    root.render(<Fixture key={activityId} activityId={activityId}/>);
    await wait(()=>document.querySelector('main')?.dataset.activityId===activityId&&document.querySelector('textarea'),'writing '+lesson);
    type(text1);await click('Submit original');await consent();
+   const selfCheck=await wait(()=>[...document.querySelectorAll('section[aria-label="Curriculum Writing Review"] summary')].find(el=>el.textContent==='Check your own writing'),'local self-review');selfCheck.click();assert(selfCheck.parentElement.textContent.includes(c2WritingSourceContract(activityId).requirements[0])&&selfCheck.parentElement.textContent.includes('not a score'),'exact task guidance without invented score');
    assert(requests===before,'no automatic AI on submission');
    await click('Get Curriculum feedback');
    await wait(()=>document.body.textContent.includes('Text score: 60/100'),'V1 score '+lesson);

@@ -35,14 +35,13 @@ assert.match(view,/<h2>AI Tutor · Writing Review<\/h2>/,'Saved Writing gets lea
 assert.doesNotMatch(view,/Self-revision checklist|Open self-review checklist|Task response:<\/strong>|Organization:<\/strong>/,
  'Do not reintroduce a generic checklist masquerading as individualized assessment');
 assert.match(view,/if\(save\(\)\)setReviewed/,'Only successful save may open AI Tutor');
-assert.match(home,/import \{AnyTopicWritingReview\}/);
-assert.match(home,/view==="writing-any-topic"&&<AnyTopicWritingReview showVi=\{!!state.vietnameseSupport\}\/>/);
+assert.match(home,/import \{WritingStudio\}/);
+assert.match(home,/<WritingStudio showVi=\{!!state.vietnameseSupport\}\/>/);
 assert.match(view,/reviewMode="any-topic" reference=\{reference\} responseLanguage=\{showVi \? 'vi' : 'en'\}/);
 
 assert.match(home,/writingIntro=\{view==="writing"\?[^\n]*onClick=\{\(\)=>void navigate\("writing-any-topic"\)\}>Writing Studio/,
  'Writing skill overview must link directly to independent Gemini Writing');
-assert.match(home,/view==="tutor"&&<TutorOverview onWriting=\{\(\)=>navigate\("writing-any-topic"\)\}/,
- 'AI Tutor Writing-feedback entry must not redirect to 12-week Week 1');
+assert.match(home,/key:"tutor",label:"Writing Studio"/,'Main navigation uses Writing Studio');
 assert.match(platform,/<h2>Writing Studio<\/h2>/,'AI Tutor card uses the Writing Studio name');
 assert.match(platform,/Open Writing Studio/,'AI Tutor CTA opens the existing independent Writing Studio');
 assert.match(platform,/After saving, you can optionally ask Gemini/,'Explicit save-first optional provider promise retained');

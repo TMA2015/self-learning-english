@@ -7,10 +7,10 @@ import {verifiedLinkedListening} from '../domain/linked-writing-listening.ts';
 import {resolveListeningAudio} from '../domain/foundation-audio.ts';
 import audioManifest from '../content/foundation-audio.json' with {type:'json'};
 import linkedWritingListening from '../content/linked-writing-listening.json' with {type:'json'};
-function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allowLinkedRevision=false){
+function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allowLinkedRevision=false,localReadOnly=false){
  const no=reason=>({status:"unavailable",reason,score:null,retryable:true});
  const nonempty=x=>typeof x==="string"&&x.trim().length>0;
- if(policy?.providerEligible!==true||request?.consent!==true)return no("review-not-authorized");
+ if(!localReadOnly&&(policy?.providerEligible!==true||request?.consent!==true))return no("review-not-authorized");
  if(!nonempty(policy.packageVersion)||!nonempty(policy.packageDigest)||!nonempty(request.attemptId))return no("missing-approved-package");
  const task=getContract(request.activityId);
  if(!task)return no("unsupported-task");
@@ -73,6 +73,8 @@ function resolveC2SavedWriting(attempts,packages,request,policy,getContract,allo
    if(previous)revision={revisionSubmitted:true,previousDraftId:previous.id,previousText:previous.answers[request.activityId]};
   }
  }
+ // Local review exposes only approved task requirements, never provider input or hidden sources.
+ if(localReadOnly)return {status:'local-review',requirements:[...task.requirements],target:task.level??'C2'};
  return {status:"resolved",snapshot:{activityId:request.activityId,draftId:a.id,taskVersion:a.version,sourceVersion:p.digest,rubricVersion:"SLE-WRI-R1",draft:a.answers[request.activityId],task:task.prompt,requirements:[...task.requirements],sources:c2?(task.media?[task.sourceText,task.media.source]:[task.sourceText]):[...task.sources,...(linkedAudio?[linkedAudio]:[]),...(task.wordBank?["Approved Word Bank (phrases only): "+task.wordBank.join("; ")]:[])],...(task.media||linkedAudio?{mediaVerifiedForSavedAttempt:true}:{}),...(linkedAudio?{linkedListeningAttemptId:a.linkedListeningAttemptId}:{}),ownershipVerified:true,saved:true,consent:true,providerEligible:true,responseLanguage:request.responseLanguage==="vi"?"vi":"en",...revision}};
 }
 export const resolveC2InitialWriting=(attempts,packages,request,policy)=>resolveC2SavedWriting(attempts,packages,request,policy,c2WritingSourceContract);
@@ -187,9 +189,11 @@ export function createC2ReviewSession(repository,owner,selection,readPolicy,prov
    JSON.stringify(textCriteria(x).map(c=>[c.id,c.weight]))===JSON.stringify(textCriteria(y).map(c=>[c.id,c.weight]));
   const readiness=resolveC2LinkedWriting(attempts,packages,{attemptId,activityId,consent:true},policy);
   const eligible=!!provider?.available&&readiness.status==="resolved";
+  const local=resolveC2SavedWriting(attempts,packages,{attemptId,activityId},policy,id=>c2WritingSourceContract(id)??curriculumWritingContract(id),true,true);
+  const selfReview=local.status==='local-review'?{requirements:local.requirements,target:local.target}:null;
   const comparison=comparable?{before:x.score.textScore,after:y.score.textScore,caution:x.model!==y.model||a.responseLanguage!==b.responseLanguage,
-   criteria:textCriteria(x).map((c,i)=>({id:c.id,before:c.band,after:textCriteria(y)[i].band,previousAction:x.feedback.find(f=>f.id===c.id).repair}))}:null;
-  return {...current,eligible,unavailableReason:readiness.status==="resolved"?null:readiness.reason,comparison};
+   criteria:textCriteria(x).map((c,i)=>{const previous=x.feedback.find(f=>f.id===c.id),current=y.feedback.find(f=>f.id===c.id);return {id:c.id,before:c.band,after:textCriteria(y)[i].band,previousAction:previous.repair,previousFeedback:{kind:previous.kind,reason:previous.reason,evidence:previous.evidence},currentFeedback:{kind:current.kind,reason:current.reason,evidence:current.evidence,repair:current.repair}}})}:null;
+  return {...current,eligible,unavailableReason:readiness.status==="resolved"?null:readiness.reason,comparison,selfReview};
  }
  async function save(token){
   if(token!==epoch||!pending)return unavailable("no-pending-review");

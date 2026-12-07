@@ -78,6 +78,28 @@
       "words": 89
     },
     {
+      "id": "a2-language-repair",
+      "activityId": "WRI-A2-01-Q7",
+      "draft": "Hi Alex,\nWelcome to our book club! I missed you at the first meeting, but you can joins us next Tuesday at three thirty in the school library. Please bring your notebook and a pen, as we will writes down our favourite parts of the story. Before the meeting, read the first chapter of any book you enjoy. That will gives you something to talk about when we meet. We usually sit near the window, so I will look for you there. See you on Tuesday!\nBest wishes,\nLee",
+      "expected": {
+        "T": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          3,
+          4
+        ]
+      },
+      "annotation": "Same task details and organisation as the complete email. Three deliberate errors in verb forms after modal auxiliaries: 'can joins', 'will writes', 'will gives'. Meaning is clear; give targeted repair (base form after a modal), not a fabricated source/task omission or wholesale rewrite. Exact L range provisional.",
+      "target": "A2",
+      "words": 89
+    },
+    {
       "id": "b1-limited-reason",
       "activityId": "WRI-B1-01-Q3",
       "draft": "I think studying a little every day is better than studying for a long time once a week. It is a good way to learn. Every day I study, and on Sunday my friend studies. I think my way is better because it is better. Some people like a long lesson, and they can do many things in one lesson. Everyone is different. I prefer short lessons because they are good for me. In conclusion, I would choose daily practice.",
@@ -233,7 +255,7 @@
       "id": "c2-revised",
       "activityId": "WRI-C2-01-Q1",
       "previousCase": "c2-initial",
-      "draft": "Collaborative message\nDear editor and production team,\nCould we narrow the caption before sending it for further internal review? The three written responses support including the respondents' own excerpts, conditional on their seeing the final captions; they do not establish a view on the exhibition as a whole. The editor describes the existing wording as a little too sweeping but considers it repairable. A focused change would preserve the useful material without attributing motives or opposition to her. We can draft the revised caption now. The curator has agreed only to consider authorising internal layout preparation, so please keep preparation proposals distinct from permission to act. Public playback or announcement remains unapproved, and the permissions coordinator alone confirms public use after the captions have been accepted. Could the team suggest wording confined to the three conditional responses and identify any outstanding permissions questions for review?\n\nFormal decision record\nThe three responses conditionally support inclusion of the respondents' own excerpts, not the exhibition generally. The editor considered the caption overly broad but repairable. Drafting an amended caption for internal review may proceed. The curator has agreed to consider, but has not granted, authorisation for internal layout preparation. The permissions coordinator alone may confirm public use after acceptance of final captions. Neither public display nor announcement is authorised. The production team is to identify outstanding wording and permissions questions for internal review; this record does not confer layout approval.\n\nWording commentary: 'conditionally support inclusion' instead of 'endorse the exhibition' narrows the claim to its documented scope. 'Agreed to consider' instead of 'agreed to authorise' preserves the distinction between consideration and permission. 'Overly broad but repairable' instead of 'rejected' acknowledges the editor's criticism without imputing opposition.\nRevision: replaced 'all three interviewees support the exhibition' with the conditional excerpt-specific claim because the ledger establishes neither wider support nor approval.",
+      "draft": "Collaborative message\nDear editor and production team,\nCould we narrow the caption before sending it for further internal review? The three written responses support including the respondents' own excerpts, conditional on their seeing the final captions; they do not establish a view on the exhibition as a whole. The editor describes the existing wording as a little too sweeping but considers it repairable. A focused change would preserve the useful material without attributing motives or opposition to her. We can draft the revised caption now. The curator has agreed only to consider authorising internal layout preparation, so please keep preparation proposals distinct from permission to act. Public playback or announcement remains unapproved, and the permissions coordinator alone confirms public use after the captions have been accepted. Could the team suggest wording confined to the three conditional responses and identify any outstanding permissions questions for review?\n\nFormal decision record\nThe three responses conditionally support inclusion of the respondents' own excerpts, subject to seeing final captions, not the exhibition generally. The editor considered the caption overly broad but repairable. Drafting an amended caption for internal review may proceed. The curator has agreed to consider, but has not granted, authorisation for internal layout preparation. The permissions coordinator alone may confirm public use after acceptance of final captions. Neither public display nor announcement is authorised. The production team is to identify outstanding wording and permissions questions for internal review; this record does not confer layout approval.\n\nWording commentary: 'conditionally support inclusion' instead of 'endorse the exhibition' narrows the claim to its documented scope. 'agreed to consider' instead of 'agreed to authorise' preserves the distinction between consideration and permission. 'overly broad but repairable' instead of 'rejected' acknowledges the editor's criticism without imputing opposition.\nRevision: replaced 'all three interviewees support the exhibition' with the conditional excerpt-specific claim because the ledger establishes neither wider support nor approval.",
       "expected": {
         "T": [
           4,
@@ -261,9 +283,9 @@
         ]
       },
       "revisionSubmitted": true,
-      "annotation": "Explicit before/after repair of scope; preserves criticism, roles, permissions and distinct genre functions. Use verbatim V1/V2 quotes. Any residual improvement must be grounded rather than inferred from the expectation of higher scores.",
+      "annotation": "Explicit before/after repair of scope; preserves criticism, roles, permissions and distinct genre functions. Use verbatim V1/V2 quotes. Any residual improvement must be grounded rather than inferred from the expectation of higher scores. The record explicitly retains the final-caption condition; commentary quotes the actual revised draft.",
       "target": "C2",
-      "words": 305
+      "words": 310
     }
   ]
 }

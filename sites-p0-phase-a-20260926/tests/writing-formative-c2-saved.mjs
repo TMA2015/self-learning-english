@@ -173,7 +173,7 @@ for(const id of curriculumWritingContractIds()){
  else {assert.equal(resolved.snapshot.previousText,undefined);assert.equal(resolved.snapshot.revisionSubmitted,task.revisionMode==='note');}
  const prepared=prepareFormativeReview(resolved.snapshot);assert.equal(prepared.status,'prepared',id);
  if(task.wordBank){assert.ok(prepared.request.input.sources[0].includes(task.wordBank[0]));assert.ok(!prepared.request.input.active.includes('F'));}
- assert.equal((await session.load()).eligible,true);assert.equal((await session.request('en',false)).status,'unavailable');assert.equal(calls,0);
+ const local=await session.load();assert.equal(local.eligible,true);assert.deepEqual(local.selfReview,{requirements:task.requirements,target:task.level});assert.equal((await session.request('en',false)).status,'unavailable');assert.equal(calls,0);
  fail=true;assert.equal((await session.request('en',true)).status,'save-pending',id);assert.equal(calls,1);fail=false;
  assert.equal((await session.retrySave()).status,'saved',id);assert.equal(calls,1);const history=await session.load();assert.equal(history.records.length,1);assert.equal(history.records[0].result.score.textScore,60);assert.equal(history.records[0].result.proficiencyWeight,0);
  if(['WRI-A1-02-Q5','WRI-C1-02-Q1','WRI-B2-09-Q1'].includes(id)){
@@ -182,7 +182,8 @@ for(const id of curriculumWritingContractIds()){
   const comparison=(await session.load()).comparison;assert.ok(comparison,id+' valid parent with no provider-supplied pair');
   assert.equal(comparison.before,60);assert.equal(comparison.after,60);assert.equal(comparison.caution,true);assert.ok(comparison.criteria.every(c=>c.id!=='V'&&c.before===3&&c.after===3&&c.previousAction==='Check the evidence.'));
   const original=rows;rows=rows.map(row=>row.id===b.id?{...row,parentId:undefined,rootId:row.id}:row);assert.equal((await session.load()).comparison,null,'independent retake cannot compare');rows=original;
-  provider.available=false;assert.ok((await session.load()).comparison,'saved comparison remains available offline');provider.available=true;
+  for(const c of comparison.criteria){assert.equal(c.previousFeedback.evidence.quote,a.answers[id]);assert.equal(c.currentFeedback.evidence.quote,b.answers[id]);assert.equal(c.currentFeedback.repair,'Check the evidence.');}
+  provider.available=false;const offline=await session.load();assert.ok(offline.comparison,'saved comparison remains available offline');assert.deepEqual(offline.selfReview,{requirements:task.requirements,target:task.level});assert.equal(offline.eligible,false);const beforeCalls=calls;assert.equal((await session.request('en',true)).status,'unavailable');assert.equal(calls,beforeCalls);provider.available=true;
  }passed++;
 }
 assert.equal(passed,52);assert.equal(mediaPassed,3);console.log('Curriculum non-C2 shared saved review PASS: 52 tasks; 3 exact linked Listening proofs; synthetic provider and repository only');
