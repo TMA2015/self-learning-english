@@ -6,7 +6,8 @@ import {BrowserLocalAcademicRepository} from '../infrastructure/storage/browser-
 import {sourceDigest} from '../application/academic-service';
 import {englishLosslessStore} from '../infrastructure/browser/lossless-browser-storage';
 import {mapSeed,type Seed} from '../domain/academic';
-import curriculum from '../content/curriculum-1.18.1-candidate.json';
+import curriculum from '../content/curriculum-1.18.0-candidate.json';
+import activeRelease from '../content/active-release.json';
 
 const PREFIX='g-learning:english:v1';
 const mode=new URL(location.href).searchParams.get('phase');
@@ -68,18 +69,20 @@ const pkg=async(version:string)=>{
      packageId:(curriculum as Seed).package_id,version:'1.18.0',lessonId,
      status:'started' as const,answers:{},createdAt:Date.now(),evidence:[]};
    await repo.start(owner,attempt);
-   await repo.addPackage(await pkg('1.18.1'));
+   await localAcademicRuntime();
+   assert((await repo.packages()).some(p=>p.version===activeRelease.version),'Current bundled curriculum must fit this two-version fixture');
   }else if(mode==='recovery'){
    const response=await fetch('/__qa_backup',{cache:'no-store'});
    assert(response.ok,'Downloaded recovery file was not available after real Chrome restart');
    recoveryFile=await response.text();
    assert(recoveryFile,'Downloaded recovery file is empty');
    localStorage.clear(); // LOCALHOST ONLY + unique Chrome QA temporary profile
-   await repo.addPackage(await pkg('1.18.1'));
+   await localAcademicRuntime();
+   assert((await repo.packages()).some(p=>p.version===activeRelease.version),'Current bundled curriculum must fit this two-version fixture');
 
   }else if(mode==='no-savings'){
    localStorage.clear(); // LOCALHOST-only disposable profile
-   // Bootstrap the *actual* current v1.25.0 bundle; a legacy package would
+   // Bootstrap the actual current bundle; a legacy package would
    // correctly be eligible for cleanup and would not model the user screenshot.
    await localAcademicRuntime();
   }else throw Error('Unknown UI phase');
@@ -131,7 +134,7 @@ const pkg=async(version:string)=>{
    await wait(()=>status().includes('Curriculum storage compacted safely'),'compact UI finished');
    const doc=JSON.parse(englishLosslessStore(localStorage).getItem(key)!);
    assert(doc.schema===2&&doc.records.length===2,'legacy archive plus current complete');
-   assert(doc.records.filter((v:any)=>!v.archive).length===1,'one current full source');
+   assert(doc.records.filter((v:any)=>!v.archive).length===1&&doc.records.some((v:any)=>!v.archive&&v.version===activeRelease.version),'one current full source');
    assert((await repo.attempts(owner)).length===1,'learner attempt intact');
    report('PASS_BACKUP_PANEL',{before,after:englishLosslessStore(localStorage).getItem(key)!.length,
      attempts:1,savedFile:true,buttonGate:true});
