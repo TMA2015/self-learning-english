@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const home=read('app/home-client.tsx');
 const foundation=read('app/foundation.tsx');
-const platform=read('app/platform.tsx');
+const studio=read('app/writing-studio.tsx');
 const anyTopic=read('app/any-topic-writing-review.tsx');
 const css=read('app/globals.css');
 const nav=home.slice(home.indexOf('const navGroups='),home.indexOf('] as const;')+11);
@@ -58,13 +58,16 @@ assert(home.includes('onClick={()=>void navigate("writing-course")}>Foundation W
 assert(home.includes('>Writing Studio</button>')&&home.includes('onClick={()=>void navigate("writing-any-topic")}>Writing Studio</button>'));
 assert(css.includes('.foundation-writing-action{'),'Compact action layout must remain mobile-readable');
 assert(home.includes('view==="writing-course"&&'),'The Foundation Writing course overview remains reachable from Writing and My Courses');
-assert(home.includes('view==="writing-any-topic"&&<AnyTopicWritingReview'),
- 'Independent writing draft/review remains reachable');
-assert(home.includes('view==="tutor"&&<TutorOverview onWriting={()=>navigate("writing-any-topic")}/>'),
- 'AI Tutor Writing feedback entry must never send users to Week 1');
-assert(platform.includes('Open Writing Studio'),'Keep explicit Writing Studio CTA on AI Tutor page');
-assert(!platform.split('export function TutorOverview')[1].includes('Try Writing practice'),
- 'Remove incorrect Week 1 CTA from AI feedback landing');
+assert(nav.includes('key:"tutor",label:"Writing Studio"')&&!nav.includes('label:"AI Tutor"'),
+ 'The existing main-navigation route presents Writing Studio, not the retired AI Tutor landing');
+assert(home.includes('(view==="writing-any-topic"||view==="tutor")&&<WritingStudio showVi={!!state.vietnameseSupport}/>'),
+ 'Both Writing skill CTA and main navigation open the shared Studio hub with global language support');
+assert(!home.includes('<TutorOverview')&&!home.includes('<AnyTopicWritingReview'),
+ 'Do not route around the new Studio hub or resurrect the intermediary landing');
+for(const [id,label] of [['assessment','AI Writing Assessment'],['guided','Guided Writing'],['map','Mind Map']])
+ assert(studio.includes("id:'"+id+"',label:'"+label+"'"),'Independent Studio entry missing: '+label);
+assert(studio.includes("onClick={()=>setMode(choice.id)}")&&studio.includes("mode==='assessment'?<AnyTopicWritingReview showVi={showVi}/>:<WritingStudioWorkspace showVi={showVi} mode={mode}/>"),
+ 'Direct entry reaches real assessment or Guided Writing / Mind Map workspace, with shared language support');
 assert(anyTopic.includes('reviewMode="any-topic"')&&anyTopic.includes('kind="draft" enabled={aiEligible}'),
  'AI review must remain optional and require saved draft');
 assert(anyTopic.includes('localStorage.setItem(DRAFT_KEY'),
@@ -78,7 +81,7 @@ assert.equal(active.lessons.length,release.lessons);
 assert.equal(counts.size,7);
 for(const skill of ['grammar','reading','writing','listening','speaking','vocabulary','pronunciation'])
  assert(counts.get(skill)>0,'Active curriculum missing '+skill);
-for(const [file,kind] of [['app/home-client.tsx',ts.ScriptKind.TSX],['app/foundation.tsx',ts.ScriptKind.TSX],['app/platform.tsx',ts.ScriptKind.TSX]]){
+for(const [file,kind] of [['app/home-client.tsx',ts.ScriptKind.TSX],['app/foundation.tsx',ts.ScriptKind.TSX],['app/platform.tsx',ts.ScriptKind.TSX],['app/writing-studio.tsx',ts.ScriptKind.TSX]]){
  const ast=ts.createSourceFile(file,read(file),ts.ScriptTarget.Latest,true,kind);
  assert.equal(ast.parseDiagnostics.length,0,file+' must parse as TSX');
 }

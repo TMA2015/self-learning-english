@@ -176,20 +176,20 @@ const skillOverview=async()=>{
  if(!direct||text(direct)!=='Writing Studio')
   throw Error('Writing independent feedback entry missing');
  direct.click();
+ await wait(()=>text(document.querySelector('.page-heading h1'))==='Writing Studio','Writing skill opens Studio hub');
+ await click('Open AI Writing Assessment','main button');
  await wait(()=>!!document.querySelector('textarea[name="student-written-content"]'),'Writing Any Topic opened');
- await nav('AI Tutor');
- await wait(()=>text(document.querySelector('.page-heading h1'))==='AI Tutor','AI Tutor overview');
- const tutorButton=[...document.querySelectorAll<HTMLButtonElement>('.platform-intro button')]
-  .find(button=>text(button)==='Open Writing Studio');
- if(!tutorButton)throw Error('AI Tutor independent Writing feedback CTA missing');
- tutorButton.click();
- await wait(()=>!!document.querySelector('textarea[name="student-written-content"]'),'AI Tutor links to Any Topic');
+ await nav('Writing Studio');
+ await wait(()=>text(document.querySelector('.page-heading h1'))==='Writing Studio','Writing Studio main navigation');
+ if(!button('Open AI Writing Assessment','main button'))await click('Writing Studio home','main button');
+ await click('Open AI Writing Assessment','main button');
+ await wait(()=>!!document.querySelector('textarea[name="student-written-content"]'),'Writing Studio links to Any Topic');
  await nav('My Courses');
  await wait(()=>!!document.querySelector('section[aria-label="Foundation Writing course"]'),
   'Foundation Writing replaces old My Courses course');
  return {phase:'skillOverview',viewport:innerWidth,skillCounts:expected,
   sevenTabsAboveTitle:true,browseUnitsPreserved:true,
-  writingAnyTopic:true,tutorAnyTopic:true,foundationWritingCourse:true,
+  writingAnyTopic:true,studioAnyTopic:true,foundationWritingCourse:true,
   mobileMenuCovered:isMobile,overflow:document.documentElement.scrollWidth-innerWidth};
 };
 
@@ -302,4 +302,113 @@ const foundationRestore=async()=>{
   savedVersionsRetained:true,originalV1ReadOnly:true,viewport:innerWidth,overflow};
 };
 
-(window as any).__SLE_FOUNDATION_HOME_QA={full,restore,responsive,skillOverview,foundationTwelve,foundationRestore};
+
+/** Targeted integration of the three Studio tools in the actual HomeClient.
+ * Real DOM, storage and component code; no provider call or learner records. */
+const STUDIO_KEY='g-learning:english:writing-studio:workspace:v1';
+const studioRoot=()=>document.querySelector<HTMLElement>('[data-writing-studio-native]')?.shadowRoot;
+const studioSaved=()=>JSON.parse(localStorage.getItem(STUDIO_KEY)||'null');
+const studioEl=<T extends HTMLElement=HTMLElement>(id:string)=>{const el=studioRoot()?.getElementById(id);if(!el)throw Error('Missing Studio element '+id);return el as T};
+const studioClick=(id:string)=>studioEl<HTMLButtonElement>(id).click();
+const studioInput=(id:string,value:string,kind='input')=>{const e=studioEl<HTMLInputElement>(id);e.value=value;e.dispatchEvent(new Event(kind,{bubbles:true}))};
+const studioVisible=(el:Element|null|undefined)=>!!el?.getBoundingClientRect().width&&!!el?.getBoundingClientRect().height;
+const studioFields=()=>studioSaved().groups.flatMap((g:any)=>g.fields);
+const studioCheck=(condition:unknown,reason:string)=>{if(!condition)throw Error(reason)};
+const studio=async()=>{
+ await wait(()=>text(document.querySelector('.save-status')).includes('Saved on this device'),'local runtime');
+ await navTo('Writing Studio');
+ await wait(()=>!!button('Open Mind Map','main button'),'Writing Studio hub');
+ studioCheck(!button('AI Tutor','nav[aria-label="Main navigation"] button'),'Obsolete AI Tutor menu remains');
+ for(const label of ['Open AI Writing Assessment','Open Guided Writing','Open Mind Map'])studioCheck(button(label,'main button'),'Missing '+label);
+ studioCheck(document.querySelectorAll('.topbar').length===1,'Duplicate top-level header');
+ await click('Open AI Writing Assessment','main button');
+ await wait(()=>!!document.querySelector('textarea[name="student-written-content"]'),'Any Topic tool');
+ await click('Writing Studio home','main button');
+ await click('Open Guided Writing','main button');
+ await wait(()=>!!studioRoot()?.getElementById('guidedWorkspace'),'Guided tool');
+ studioCheck(studioVisible(studioEl('guidedWorkspace')),'Guided workspace not visible');
+ studioCheck(!document.querySelector('main iframe')&&!studioRoot()!.querySelector('header,main'),'Prototype embedded document');
+ studioCheck(!studioRoot()!.textContent?.includes('Unified V1.4 preview'),'Prototype title remains');
+ const support=document.querySelector<HTMLInputElement>('.support-toggle input')!;
+ if(!support.checked)support.click();
+ await wait(()=>studioSaved()?.vi===true,'Shared Vietnamese Support on');
+ studioCheck(!studioVisible(studioEl('vi')),'Duplicate language control');
+ support.click();
+ await wait(()=>studioSaved()?.vi===false,'Shared Vietnamese Support off');
+ await click('Mind Map','nav[aria-label="Writing Studio tools"] button');
+ await wait(()=>studioVisible(studioEl('mindWorkspace')),'Independent Mind Map canvas');
+ studioCheck(!studioVisible(studioEl('setupCard'))&&!studioVisible(studioEl('taskAnalysis')),'Independent map shows Guided Writing settings');
+ studioCheck(!studioVisible(studioRoot()!.querySelector('[aria-label="Writing stages"]')),'Independent map shows writing stages');
+ const originalConfirm=window.confirm;window.confirm=()=>true;
+ try{
+  studioInput('newMapTopic','School reading club');studioClick('newMap');
+  const d=studioEl<HTMLDialogElement>('newDialog');if(d.open)studioClick('discardNew');
+  await wait(()=>studioSaved()?.studio.topic==='School reading club','Blank map topic');
+  studioCheck(studioFields().every((f:any)=>!f.note),'New map has inherited old notes');
+  // Import through production file input; no HTML is executed.
+  const file=new DataTransfer();file.items.add(new File(['School reading club\n  Choose a book\n    Discuss characters\n  Share reviews'],'outline.txt',{type:'text/plain'}));
+  const input=studioEl<HTMLInputElement>('outlineDocFile');input.files=file.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+  await wait(()=>studioFields().some((f:any)=>f.note==='Discuss characters'),'TXT outline import');
+  const fields=studioFields(),parent=fields.find((f:any)=>f.note==='Choose a book'),child=fields.find((f:any)=>f.note==='Discuss characters');
+  studioCheck(child.parentId===parent.id,'Imported child hierarchy');
+  studioClick('mapUndo');await wait(()=>!studioFields().some((f:any)=>f.note==='Discuss characters'),'Undo import');
+  studioClick('mapRedo');await wait(()=>studioFields().some((f:any)=>f.note==='Discuss characters'),'Redo import');
+  // Capture actual Blob output at download boundary, then open exported Word via real import handler.
+  const exports:{name:string;blob:Blob}[]=[];const urls=new Map<string,Blob>();
+  const origURL=URL.createObjectURL,origClick=HTMLAnchorElement.prototype.click,origPrint=window.print;
+  URL.createObjectURL=(blob:Blob|MediaSource)=>{const u=origURL.call(URL,blob);if(blob instanceof Blob)urls.set(u,blob);return u};
+  HTMLAnchorElement.prototype.click=function(){const blob=urls.get(this.href);if(blob&&this.download)exports.push({name:this.download,blob});else origClick.call(this)};
+  let printed=false;window.print=()=>{const sheet=document.getElementById('sle-studio-print-output');printed=!!sheet?.querySelector('svg')&&!!sheet.textContent?.includes('School reading club')};
+  try{
+   studioClick('mapTXT');studioClick('mapWord');studioClick('save');studioClick('mapPrint');
+   const txt=exports.find(x=>x.name.endsWith('.txt')),word=exports.find(x=>x.name.endsWith('.docx')),json=exports.find(x=>x.name.endsWith('.json'));
+   studioCheck(txt&&word&&json,'TXT, Word or project export missing');
+   studioCheck((await txt!.blob.text()).includes('Discuss characters'),'Exported TXT lost idea');
+   studioCheck(JSON.parse(await json!.blob.text()).studio.topic==='School reading club','Project export incorrect');
+   studioCheck(printed&&!document.getElementById('sle-studio-print-output'),'Print map output or cleanup failed');
+   const docs=new DataTransfer();docs.items.add(new File([word!.blob],'outline.docx',{type:word!.blob.type}));
+   studioEl('status').textContent='';
+   input.files=docs.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+   await wait(()=>studioFields().some((f:any)=>f.note==='Discuss characters')&&text(studioEl('status')).includes('Outline imported'),'Word outline reimport');
+   const p2=studioFields().find((f:any)=>f.note==='Choose a book'),c2=studioFields().find((f:any)=>f.note==='Discuss characters');
+   studioCheck(c2.parentId===p2.id,'Word import hierarchy');
+   const jfiles=new DataTransfer();jfiles.items.add(new File([json!.blob],'project.json',{type:'application/json'}));
+   const open=studioEl<HTMLInputElement>('file');open.files=jfiles.files;open.dispatchEvent(new Event('change',{bubbles:true}));
+   await wait(()=>text(studioEl('status')).includes('Project opened'),'Project JSON reimport');
+  }finally{URL.createObjectURL=origURL;HTMLAnchorElement.prototype.click=origClick;window.print=origPrint}
+ }finally{window.confirm=originalConfirm}
+ studioCheck(document.documentElement.scrollWidth<=innerWidth+3,'Studio page overflow '+(document.documentElement.scrollWidth-innerWidth)+'px');
+ await click('Guided Writing','nav[aria-label="Writing Studio tools"] button');
+ await wait(()=>studioVisible(studioEl('guidedWorkspace')),'Guided Writing after map');
+ studioCheck(studioFields().some((f:any)=>f.note==='Discuss characters'),'Map ideas lost in Guided Writing');
+ await click('Mind Map','nav[aria-label="Writing Studio tools"] button');
+ await wait(()=>studioVisible(studioEl('mindWorkspace')),'Map ready for pointer check');
+ studioClick('mapFit');
+ studioEl('mapViewport').scrollIntoView({block:'center'});
+ await pause(150);
+ return {phase:'studio',viewport:innerWidth,threeEntries:true,realHomeClient:true,globalVietnamese:true,blankMap:true,txtWordRoundTrip:true,jsonRoundTrip:true,printOutput:true,undoRedo:true,sharedPlan:true,overflow:document.documentElement.scrollWidth-innerWidth};
+};
+const pointerTrace:unknown[]=[];
+const studioPointerTarget=async()=>{
+ const root=studioRoot()!,node=[...root.querySelectorAll<HTMLElement>('[data-id].node')].find(el=>el.getAttribute('aria-label')==='Choose a book');
+ if(!node)throw Error('Pointer target missing');
+ // The real app applies html{scroll-behavior:smooth}; do not capture a
+ // coordinate in the middle of an animated scroll.
+ studioEl('mapViewport').scrollIntoView({block:'center',behavior:'instant'});
+ await pause(100);
+ const id=node.dataset.id!,r=node.getBoundingClientRect(),f=studioFields().find((x:any)=>x.id===id);
+ const x=r.left+r.width/2,y=r.top+r.height/2,hit=root.elementFromPoint(x,y);
+ studioCheck(hit?.closest('.node')===node&&!hit.closest('button,textarea'),'Map hit-test mismatch '+JSON.stringify({x,y,hit:hit?.outerHTML.slice(0,180),viewport:[innerWidth,innerHeight],scrollY}));
+ pointerTrace.length=0;
+ for(const kind of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
+  root.addEventListener(kind,event=>{const ev=event as PointerEvent;if(pointerTrace.length<20)pointerTrace.push({kind,id:ev.pointerId,x:ev.clientX,y:ev.clientY,target:(ev.target as Element)?.closest('.node')?.getAttribute('aria-label'),tag:(ev.target as Element)?.tagName,buttons:ev.buttons})},{capture:true});
+ }
+ return {id,x,y,before:f.mapPos,hit:hit?.tagName};
+};
+const studioPointerVerify=(target:any)=>{
+ const f=studioFields().find((x:any)=>x.id===target.id);
+ studioCheck(f?.mapPos&&Math.abs(f.mapPos.x-target.before.x)>5,'Real pointer drag did not persist geometry '+JSON.stringify({target,after:f?.mapPos,trace:pointerTrace,mapStatus:studioEl('mmStatus').textContent}));
+ return {pointerDrag:true,geometrySaved:true,before:target.before,after:f.mapPos,trace:pointerTrace};
+};
+
+(window as any).__SLE_FOUNDATION_HOME_QA={full,restore,responsive,skillOverview,foundationTwelve,foundationRestore,studio,studioPointerTarget,studioPointerVerify};
