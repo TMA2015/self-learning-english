@@ -105,6 +105,27 @@ const root=path.join(__dirname,'..');
    return data.result;
   }
   const results=[];
+  if(process.env.SLE_HOME_STUDIO_ONLY==='1'){
+   for(const width of [1280,390]){
+    await load(width);results.push(await run('studio'));
+    if(width===1280){
+     const target=(await command('Runtime.evaluate',{expression:'window.__SLE_FOUNDATION_HOME_QA.studioPointerTarget()',returnByValue:true})).result.value;
+     assert(target?.before&&Number.isFinite(target.x)&&Number.isFinite(target.y),'Map pointer target unavailable');
+     await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y});
+     await command('Input.dispatchMouseEvent',{type:'mousePressed',x:target.x,y:target.y,button:'left',buttons:1,clickCount:1});
+     await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x+25,y:target.y+8,button:'left',buttons:1});
+     await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x+50,y:target.y+16,button:'left',buttons:1});
+     await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:target.x+50,y:target.y+16,button:'left',buttons:0,clickCount:1});
+     const proof=await command('Runtime.evaluate',{expression:'window.__SLE_FOUNDATION_HOME_QA.studioPointerVerify('+JSON.stringify(target)+')',returnByValue:true});
+     assert(!proof.exceptionDetails&&proof.result.value?.pointerDrag,'CDP pointer drag failed '+JSON.stringify(proof.exceptionDetails||proof.result));results.push(proof.result.value);
+    }
+    const ss=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(out,'writing-studio-'+width+'.png'),Buffer.from(ss.data,'base64'));
+   }
+   assert.equal(writeRequests,0,'No HTTP learner writes');
+   console.log(JSON.stringify({result:'PASS',gate:'WRITING_STUDIO_HOME_TARGETED',cases:results,actualHomeClient:true,liveProviderCalls:0,trueCssViewports:[1280,390]}));
+   return;
+  }
   await load(1280);results.push(await run('full'));
   await load(1280);results.push(await run('restore'));
   // PR #168 integrated skill-nav/Any Topic QA at true mobile and desktop viewports.
