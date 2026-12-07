@@ -11,7 +11,7 @@ export function ParagraphOrdering({positions,revealed,onChange,showVi=false}:{
   <p>{x.cycleA.instruction}</p>
   <CategorySorting cards={x.cycleA.cards} zones={x.cycleA.positions.map(p=>({id:p,text:p==='REMOVE'?'Remove as off-task':'Position '+p}))}
    value={positions} onChange={next=>onChange(next,false)}
-   showVi={showVi} label="Build the paragraph" fallbackPrefix="u05-card-"/>
+   showVi={showVi} label="Build the paragraph"/>
   {revealed&&complete&&<div className="sle-interaction-feedback" aria-live="polite">
    {x.cycleA.cards.map(card=><p key={card.id} className="muted"><strong>{card.id}.</strong> {card.text}<br/>
     {positions[card.id]===card.key?'Correct for this instructed order. ':'Review the specified order. '}
