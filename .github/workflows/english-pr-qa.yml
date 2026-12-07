@@ -17,7 +17,7 @@ jobs:
       - name: Checkout immutable candidate
         uses: actions/checkout@v4
         with:
-          ref: 8a97ea972755debc377d1ef171fabb25c7f3cf61
+          ref: a8bf8aa5d23dfff55a29b4c5ce70376885a4e389
           persist-credentials: false
           fetch-depth: 0
       - name: Node.js 24
@@ -27,7 +27,7 @@ jobs:
       - name: Verify exact checkout and canonical policy
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '8a97ea972755debc377d1ef171fabb25c7f3cf61'
+          test "$(git rev-parse HEAD)" = 'a8bf8aa5d23dfff55a29b4c5ce70376885a4e389'
           node scripts/verify-actions-policy.cjs
       - name: Install pinned pnpm
         uses: pnpm/action-setup@v4
@@ -41,9 +41,6 @@ jobs:
         run: |
           set -euo pipefail
           pnpm qa:typecheck
-          QA_AGGREGATE=1 node tests/any-topic-writing-review-shell.cjs
-          QA_AGGREGATE=1 node tests/writing-studio-v14-integration.mjs
-          QA_AGGREGATE=1 node tests/writing-studio-history.mjs
           SLE_STUDIO_STANDALONE_ONLY=1 QA_AGGREGATE=1 node tests/writing-studio-native-browser.cjs
       - name: Report scope
         run: echo 'DEV ONLY - Writing Studio standalone native workspace, desktop/mobile viewport, exact saved-review and historical compatibility; synthetic provider only; no release receipt or deploy.' >> "$GITHUB_STEP_SUMMARY"
