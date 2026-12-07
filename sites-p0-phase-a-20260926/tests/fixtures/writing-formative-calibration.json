@@ -1,6 +1,6 @@
 {
   "schema": "SLE-WRI-R1-CALIBRATION-DRAFT-1",
-  "status": "AUTHOR_PREPARED_NOT_INDEPENDENTLY_REVIEWED",
+  "status": "ACADEMIC_PASS",
   "curriculumVersion": "1.34.0",
   "canonicalSha256": "090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da",
   "rubricVersion": "SLE-WRI-R1",
@@ -287,5 +287,18 @@
       "target": "C2",
       "words": 310
     }
-  ]
+  ],
+  "independentReview": {
+    "packet": "SLE-WRI-R1-CALIBRATION-DRAFT-1",
+    "date": "2026-12-07",
+    "reviewer": "NotebookLM verdict supplied by Owner",
+    "packetSha256": "2c993ef4740ffdce65edd85e0566b0773de94dee963749a1cff94286fee759ad",
+    "reviewedFixtureBlob": "8204fb1ce1d1f7a22ab7014bf3254333b1a1e240",
+    "casesPassed": 10,
+    "questionsPassed": 5,
+    "mandatoryCorrections": 0,
+    "optionalEnhancements": 0,
+    "providerQA": "NOT_TESTED",
+    "release": "OUT_OF_SCOPE"
+  }
 }
