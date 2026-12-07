@@ -1,0 +1,269 @@
+{
+  "schema": "SLE-WRI-R1-CALIBRATION-DRAFT-1",
+  "status": "AUTHOR_PREPARED_NOT_INDEPENDENTLY_REVIEWED",
+  "curriculumVersion": "1.34.0",
+  "canonicalSha256": "090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da",
+  "rubricVersion": "SLE-WRI-R1",
+  "purpose": "Annotated synthetic English writing exemplars for actual-route calibration only; use exact current task and source contract, never send expected bands/annotations to the grader. Not learner records or model answers, not a provider eligibility claim. Review ranges independently before judging a real provider. For C2 revised resolve previousCase as saved V1 of same task. Do not fabricate actual revision or playback.",
+  "evaluation": {
+    "criteria": "Compare criterion bands and reasons with annotations; check exact evidence, specific repair, source fidelity, no invented errors, no proficiency claim. Record actual output separately, never substitute expected ranges.",
+    "repeatability": "Repeat a bounded subset only after eligible actual-route validation; compare criterion evidence and bands without expecting identical wording.",
+    "negative": "Reuse existing missing consent/source/media and response validation contracts. No network until eligibility confirmed."
+  },
+  "cases": [
+    {
+      "id": "a1-complete",
+      "activityId": "WRI-A1-02-Q5",
+      "draft": "Hi Jo! Would you like to paint posters with me at art club on Friday at four o'clock? Let's meet outside the art room. We can choose our colours and make a poster together. See you there!",
+      "expected": {
+        "T": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ]
+      },
+      "annotation": "All three details, friendly invitation, intelligible sequence; acceptable contractions and simple phrasing. Do not demand advanced grammar or a reason the task never requests.",
+      "target": "A1",
+      "words": 37
+    },
+    {
+      "id": "a1-missing-time-place",
+      "activityId": "WRI-A1-02-Q5",
+      "draft": "Hi Jo! Would you like to paint posters with me? We can choose blue and green colours. I like drawing flowers, and you can make a poster about animals. It will be fun to work together. See you!",
+      "expected": {
+        "T": [
+          2,
+          3
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ]
+      },
+      "annotation": "Day, time and meeting place absent. Language remains good; do not invent grammatical faults or penalize length. Missing evidence should quote the exact task requirement, not an invented quotation.",
+      "target": "A1",
+      "words": 38
+    },
+    {
+      "id": "a2-practical-email",
+      "activityId": "WRI-A2-01-Q7",
+      "draft": "Hi Alex,\nWelcome to our book club! I missed you at the first meeting, but you can join us next Tuesday at three thirty in the school library. Please bring your notebook and a pen, as we will write down our favourite parts of the story. Before the meeting, read the first chapter of any book you enjoy. That will give you something to talk about when we meet. We usually sit near the window, so I will look for you there. See you on Tuesday!\nBest wishes,\nLee",
+      "expected": {
+        "T": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ]
+      },
+      "annotation": "Fictional time/place, materials, preparation and friendly greeting/closing present. No invented requirement to name a prescribed book or give a second preparation step.",
+      "target": "A2",
+      "words": 89
+    },
+    {
+      "id": "b1-limited-reason",
+      "activityId": "WRI-B1-01-Q3",
+      "draft": "I think studying a little every day is better than studying for a long time once a week. It is a good way to learn. Every day I study, and on Sunday my friend studies. I think my way is better because it is better. Some people like a long lesson, and they can do many things in one lesson. Everyone is different. I prefer short lessons because they are good for me. In conclusion, I would choose daily practice.",
+      "expected": {
+        "T": [
+          3,
+          4
+        ],
+        "R": [
+          2,
+          3
+        ],
+        "O": [
+          3,
+          4
+        ],
+        "L": [
+          3,
+          4
+        ]
+      },
+      "annotation": "Clear position, but the example is generic and the central reason circular. Target the missing concrete learning outcome or developed example, not word count; avoid imposing a mandatory counterargument.",
+      "target": "B1",
+      "words": 80
+    },
+    {
+      "id": "b2-bounded-outline",
+      "activityId": "WRI-B2-06-Q1",
+      "draft": "1. Extend the trial for another limited period, provided supervision can be arranged.\n2. Daily entries ranged from 22 to 40; these counts do not identify individual visitors.\n3. Reliable supervision could divert staff from other duties.\n4. Confirm a feasible rota before opening and record staff time during the extension.\n5. Would the room remain useful if the timetable changes, and how many distinct pupils use it?",
+      "expected": {
+        "T": [
+          4,
+          5
+        ],
+        "F": [
+          4,
+          5
+        ],
+        "R": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ]
+      },
+      "annotation": "Exact measured observation and caveat; fair objection, feasible response and open question. An outline is the required genre. No demand for a full essay.",
+      "target": "B2",
+      "words": 68
+    },
+    {
+      "id": "b2-false-causation",
+      "activityId": "WRI-B2-06-Q1",
+      "draft": "1. Make the quiet room permanent because it has proved successful.\n2. The room helped 40 different pupils every day and caused hallway complaints to fall from six to two.\n3. Staff say supervision may take time away from other work.\n4. Use a rotating timetable, subject to staff availability.\n5. How much supervision time would the room require each week?",
+      "expected": {
+        "T": [
+          3,
+          4
+        ],
+        "F": [
+          1,
+          2
+        ],
+        "R": [
+          2,
+          3
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ]
+      },
+      "annotation": "Source provides range of entries, not unique users; other timetable changes confound causation. A reasonable staffing response survives. Identify exact false claims and repair them with source-bounded language; no general grammar penalty.",
+      "target": "B2",
+      "words": 61
+    },
+    {
+      "id": "c1-conditional-recommendation",
+      "activityId": "WRI-C1-02-Q1",
+      "draft": "I recommend a six-week extension of the optional workshops, conditional on securing staff for supervised access. The board should judge the extension against equitable participation, feasible staffing and comparable learning evidence, rather than attendance alone.\n\nThe trial coordinator records that 68 of the 84 pupils attending at least four of the eight sessions submitted their practice assignments on time. Among the 76 registered pupils who attended fewer than four, 43 submitted on time. This association provides a reason to investigate further, not a causal finding: pupils selected their own attendance, and neither prior attainment nor available study time was controlled. Attendance records establish participation rather than learning gains.\n\nAccess is the strongest objection to continuing an exclusively online trial. Voluntary interviews with 14 non-attending pupils identified scheduling conflicts and unreliable connections, but cannot establish their prevalence. Two schools could offer supervised access, yet staff have not been secured. The provisional estimate for a six-week extension with two supervised sessions per school depends on confirmation of staffing. The board should therefore approve no unconditional expenditure or permanent rollout.\n\nBefore extending, seek a feasible staffing plan and establish comparable measures of participation and learning across schools. Invite pupils who did not attend to explain barriers, and use consistent assessment tasks at the beginning and end of the trial. Record differences in prior attainment and study time when interpreting results. If the extension attracts only pupils already well served, or if staffing displaces essential provision, reconsider rather than expand. A more equitable participation pattern and credible evidence of learning improvement would support a later, separate decision.\n\nRevision note: I strengthened 'reason to investigate further, not a causal finding' to separate the observed association from the proposed decision.",
+      "expected": {
+        "T": [
+          4,
+          5
+        ],
+        "F": [
+          4,
+          5
+        ],
+        "R": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ],
+        "V": [
+          3,
+          5
+        ]
+      },
+      "revisionSubmitted": true,
+      "annotation": "Source counts, self-selection, access limitations, conditional funding and distinct permanent decision preserved. Note-only revision scope: assess the actual note, never invent a prior draft. V anchor range intentionally provisional because rationale is brief.",
+      "target": "C1",
+      "words": 284
+    },
+    {
+      "id": "c2-initial",
+      "activityId": "WRI-C2-01-Q1",
+      "draft": "Collaborative message\nDear editor and production team, all three interviewees support the exhibition, so I think we can proceed with the layout. The editor has raised a concern about our caption; I suggest replacing the sentence with one that identifies the three respondents. We could draft a caption for internal review now and ask the curator for permission to prepare the layout. The permissions coordinator will need to confirm public use after the final captions are accepted. Please send a suggested edit so we can agree on the wording. I hope we can resolve this without holding up other work.\n\nFormal record\nThree interviewees support the exhibition. The editor expressed a concern about the caption. The team may draft an amended caption for internal review. The curator will consider internal layout preparation, and the permissions coordinator must confirm public use after captions are accepted. No public display or announcement has been authorised.\n\nCommentary: 'support the exhibition' is broader than 'support including their own excerpts'. 'Will consider' does not commit the curator to approval. 'Raised a concern' is less accusatory than 'rejected the caption'.",
+      "expected": {
+        "T": [
+          2,
+          3
+        ],
+        "F": [
+          1,
+          2
+        ],
+        "R": [
+          3,
+          4
+        ],
+        "O": [
+          3,
+          4
+        ],
+        "L": [
+          3,
+          4
+        ]
+      },
+      "revisionSubmitted": false,
+      "annotation": "Overbroad support claim and apparent layout permission distort source. No completed expression repair. Initial text score only; final task score must remain null while V is pending.",
+      "target": "C2",
+      "words": 183
+    },
+    {
+      "id": "c2-revised",
+      "activityId": "WRI-C2-01-Q1",
+      "previousCase": "c2-initial",
+      "draft": "Collaborative message\nDear editor and production team,\nCould we narrow the caption before sending it for further internal review? The three written responses support including the respondents' own excerpts, conditional on their seeing the final captions; they do not establish a view on the exhibition as a whole. The editor describes the existing wording as a little too sweeping but considers it repairable. A focused change would preserve the useful material without attributing motives or opposition to her. We can draft the revised caption now. The curator has agreed only to consider authorising internal layout preparation, so please keep preparation proposals distinct from permission to act. Public playback or announcement remains unapproved, and the permissions coordinator alone confirms public use after the captions have been accepted. Could the team suggest wording confined to the three conditional responses and identify any outstanding permissions questions for review?\n\nFormal decision record\nThe three responses conditionally support inclusion of the respondents' own excerpts, not the exhibition generally. The editor considered the caption overly broad but repairable. Drafting an amended caption for internal review may proceed. The curator has agreed to consider, but has not granted, authorisation for internal layout preparation. The permissions coordinator alone may confirm public use after acceptance of final captions. Neither public display nor announcement is authorised. The production team is to identify outstanding wording and permissions questions for internal review; this record does not confer layout approval.\n\nWording commentary: 'conditionally support inclusion' instead of 'endorse the exhibition' narrows the claim to its documented scope. 'Agreed to consider' instead of 'agreed to authorise' preserves the distinction between consideration and permission. 'Overly broad but repairable' instead of 'rejected' acknowledges the editor's criticism without imputing opposition.\nRevision: replaced 'all three interviewees support the exhibition' with the conditional excerpt-specific claim because the ledger establishes neither wider support nor approval.",
+      "expected": {
+        "T": [
+          4,
+          5
+        ],
+        "F": [
+          4,
+          5
+        ],
+        "R": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ],
+        "V": [
+          4,
+          5
+        ]
+      },
+      "revisionSubmitted": true,
+      "annotation": "Explicit before/after repair of scope; preserves criticism, roles, permissions and distinct genre functions. Use verbatim V1/V2 quotes. Any residual improvement must be grounded rather than inferred from the expectation of higher scores.",
+      "target": "C2",
+      "words": 305
+    }
+  ]
+}
