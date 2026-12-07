@@ -28,7 +28,9 @@ for(const [scope,names] of Object.entries(releaseGroups)){
  for(const name of names.filter(n=>!browserChecks.has(n)))if(!test(name,qaTestArgs(name),true))failed.push(name);
 }
 if(failed.length)throw Error("Release contract failures: "+failed.join(", "));
-for(const name of releaseTests.filter(n=>browserChecks.has(n)))test(name);
+const browserFailed=[];
+for(const name of releaseTests.filter(n=>browserChecks.has(n)))if(!test(name,qaTestArgs(name),true))browserFailed.push(name);
+if(browserFailed.length)throw Error("Release browser failures: "+browserFailed.join(", "));
 if(releaseTests.some(name=>!completed.has(name)))throw Error("Incomplete scoped L3 release QA");
 const hostingEnv={...process.env,STATIC_EXPORT:"1",NEXT_PUBLIC_LEARNING_RUNTIME:"browser",NEXT_PUBLIC_BASE_PATH:""};
 run(pnpm,["run","build"],hostingEnv);

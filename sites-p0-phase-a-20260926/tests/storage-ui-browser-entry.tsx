@@ -50,7 +50,8 @@ const pkg=async(version:string)=>{
 };
 (async()=>{
  const key=PREFIX+':academic:packages';
- const savedFileKey='__sle-v2-ui-disposable-backup';
+ // Harness-only file transfer, never another copy in learner localStorage.
+ let recoveryFile:string|null=null;
  const owner='local-family';
  const lessonId=(curriculum as Seed).lessons[0].id;
  let downloadBlob:Blob|null=null;
@@ -69,11 +70,13 @@ const pkg=async(version:string)=>{
    await repo.start(owner,attempt);
    await repo.addPackage(await pkg('1.18.1'));
   }else if(mode==='recovery'){
-   const file=localStorage.getItem(savedFileKey);
-   assert(file,'Downloaded recovery file was not available after real Chrome restart');
+   const response=await fetch('/__qa_backup',{cache:'no-store'});
+   assert(response.ok,'Downloaded recovery file was not available after real Chrome restart');
+   recoveryFile=await response.text();
+   assert(recoveryFile,'Downloaded recovery file is empty');
    localStorage.clear(); // LOCALHOST ONLY + unique Chrome QA temporary profile
    await repo.addPackage(await pkg('1.18.1'));
-   localStorage.setItem(savedFileKey,file!);
+
   }else if(mode==='no-savings'){
    localStorage.clear(); // LOCALHOST-only disposable profile
    // Bootstrap the *actual* current v1.25.0 bundle; a legacy package would
@@ -114,7 +117,8 @@ const pkg=async(version:string)=>{
    assert(verifyClick,'Visible step-2 button must open its real file input');
    assert(downloadBlob,'Download actually generated browser Blob');
    const content=await downloadBlob!.text();
-   localStorage.setItem(savedFileKey,content);
+   const stored=await fetch('/__qa_backup',{method:'POST',body:content,headers:{'Content-Type':'application/json'}});
+   assert(stored.status===204,'Harness must retain the exact downloaded file outside browser storage');
    const rawFile=JSON.parse(content);
    assert(rawFile.schemaVersion===2&&rawFile.entries.length>0,'complete V2 file format');
    await upload('sle-v2-verify-file',content,'test-downloaded-recovery-v2.json');
@@ -137,7 +141,7 @@ const pkg=async(version:string)=>{
    chooser.addEventListener('click',()=>{restoreClick=true},{once:true});
    await action('Choose recovery JSON file');
    assert(restoreClick,'Restore button must trigger its real native file input');
-   const content=localStorage.getItem(savedFileKey)!;
+   const content=recoveryFile!;
    await upload('sle-v2-recovery-file',content,'test-downloaded-recovery-v2.json');
    await wait(()=>!!findButton('Confirm recovery into this empty profile'),'restore preview');
    assert(!findButton('Confirm recovery into this empty profile')?.disabled,'restore action available on empty learner profile');
