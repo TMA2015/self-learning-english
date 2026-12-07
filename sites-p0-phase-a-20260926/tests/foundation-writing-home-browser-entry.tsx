@@ -367,8 +367,9 @@ const studio=async()=>{
    studioCheck(JSON.parse(await json!.blob.text()).studio.topic==='School reading club','Project export incorrect');
    studioCheck(printed&&!document.getElementById('sle-studio-print-output'),'Print map output or cleanup failed');
    const docs=new DataTransfer();docs.items.add(new File([word!.blob],'outline.docx',{type:word!.blob.type}));
+   studioEl('status').textContent='';
    input.files=docs.files;input.dispatchEvent(new Event('change',{bubbles:true}));
-   await wait(()=>studioFields().some((f:any)=>f.note==='Discuss characters')&&text(studioEl('mmStatus')).includes('Outline imported'),'Word outline reimport');
+   await wait(()=>studioFields().some((f:any)=>f.note==='Discuss characters')&&text(studioEl('status')).includes('Outline imported'),'Word outline reimport');
    const p2=studioFields().find((f:any)=>f.note==='Choose a book'),c2=studioFields().find((f:any)=>f.note==='Discuss characters');
    studioCheck(c2.parentId===p2.id,'Word import hierarchy');
    const jfiles=new DataTransfer();jfiles.items.add(new File([json!.blob],'project.json',{type:'application/json'}));

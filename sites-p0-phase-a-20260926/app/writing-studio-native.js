@@ -408,7 +408,8 @@ $('level').onchange=()=>{const previous=templates.find(t=>t.id===$('genre').valu
  if(state.tab==='review')renderReview();
 })();
 
- function setMode(next){const previous=host.dataset.mode;if(previous!==next)requestSerial++;host.dataset.mode=next;if(next==='map'){goTab('plan');setView('map');$('startView').value='map'}else if(previous==='map'&&state.tab==='plan')setView('guided');}
+ let enteredMode=null;
+ function setMode(next){const previous=enteredMode;enteredMode=next;if(previous!==next)requestSerial++;host.dataset.mode=next;if(next==='map'){goTab('plan');setView('map');$('startView').value='map'}else if(previous!==next&&state.tab==='plan')setView('guided');}
  // In standalone map mode, starting/opening a project always returns to its map.
  const originalGoTab=goTab;
  goTab=function(tab){if(host.dataset.mode==='map'){studioInit(state).view='map';tab='plan'}originalGoTab(tab)};

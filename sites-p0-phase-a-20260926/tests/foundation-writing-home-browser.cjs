@@ -109,6 +109,7 @@ const root=path.join(__dirname,'..');
    for(const width of [1280,390]){
     await load(width);results.push(await run('studio'));
     if(width===1280){
+     await command('Emulation.setTouchEmulationEnabled',{enabled:false});
      const target=(await command('Runtime.evaluate',{expression:'window.__SLE_FOUNDATION_HOME_QA.studioPointerTarget()',returnByValue:true})).result.value;
      assert(target?.before&&Number.isFinite(target.x)&&Number.isFinite(target.y),'Map pointer target unavailable');
      await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y});
