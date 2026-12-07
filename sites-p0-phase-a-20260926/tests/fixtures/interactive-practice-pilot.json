@@ -657,5 +657,270 @@
     },
     "boundary": "Checks the direct role in this instructed example only; other coherent paragraph structures may work. The independent writing task remains open and is not graded by card placement.",
     "transfer": "Write a short paragraph proposing a different improvement to a study area. Explain a reason and include a relevant example; connect your support to your main point in a natural way."
+  },
+  "additionalConversions": {
+    "status": "author-draft-conversion",
+    "items": [
+      {
+        "kind": "gap",
+        "lessonId": "GRA-A2-12",
+        "cefr": "A2",
+        "title": "Advice with should and shouldn't",
+        "sourceIds": [
+          "GRA-A2-12-Q2"
+        ],
+        "prompt": "Complete the advice.",
+        "before": "You ",
+        "after": " stay up until 2 a.m. before an exam.",
+        "options": [
+          {
+            "id": "B",
+            "text": "should to not"
+          },
+          {
+            "id": "D",
+            "text": "shouldn't to"
+          },
+          {
+            "id": "A",
+            "text": "shouldn't"
+          },
+          {
+            "id": "C",
+            "text": "don't should"
+          }
+        ],
+        "key": "A",
+        "explanation": "Negative advice uses shouldn't + base verb.",
+        "ordinary": [
+          {
+            "id": "GRA-A2-12-Q3",
+            "prompt": "Which question is correct?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Should I tell the teacher?"
+              },
+              {
+                "id": "B",
+                "text": "Do should I tell the teacher?"
+              },
+              {
+                "id": "C",
+                "text": "Should I to tell the teacher?"
+              },
+              {
+                "id": "D",
+                "text": "I should tell the teacher?"
+              }
+            ],
+            "key": "A",
+            "explanation": "Advice questions use Should + subject + base verb."
+          }
+        ]
+      },
+      {
+        "kind": "error",
+        "lessonId": "GRA-A2-12",
+        "cefr": "A2",
+        "title": "Advice with should and shouldn't",
+        "sourceIds": [
+          "GRA-A2-12-Q4"
+        ],
+        "prompt": "Select the incorrect word and correct it.",
+        "words": [
+          {
+            "id": "w0",
+            "text": "You"
+          },
+          {
+            "id": "w1",
+            "text": "should"
+          },
+          {
+            "id": "w2",
+            "text": "practises"
+          },
+          {
+            "id": "w3",
+            "text": "every"
+          },
+          {
+            "id": "w4",
+            "text": "day."
+          }
+        ],
+        "key": "w2",
+        "accepted": [
+          "practise",
+          "practice"
+        ],
+        "explanation": "Should takes the base verb. Practise is the British spelling; practice is the American verb spelling.",
+        "correct": "You should practise every day.",
+        "ordinary": []
+      },
+      {
+        "kind": "evidence",
+        "lessonId": "REA-B1-01",
+        "cefr": "B1",
+        "title": "What makes practice effective?",
+        "sourceIds": [
+          "REA-B1-01-Q2"
+        ],
+        "readingAssetId": "TXT-PRACTICE-B1",
+        "prompt": "Select the sentence that explains how longer sessions can be useful.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "People sometimes assume that learning a new skill requires long, uninterrupted periods of study."
+          },
+          {
+            "id": "s2",
+            "text": "In practice, shorter sessions can be useful when they are regular and purposeful."
+          },
+          {
+            "id": "s3",
+            "text": "A learner who practises for fifteen minutes every day may remember more than someone who works for two hours once a week, especially if the shorter sessions include a quick review of earlier material."
+          },
+          {
+            "id": "s4",
+            "text": "This does not mean long sessions are always ineffective."
+          },
+          {
+            "id": "s5",
+            "text": "They can be valuable for complex projects that demand sustained attention."
+          },
+          {
+            "id": "s6",
+            "text": "The important question is not simply how long a session lasts, but what the learner does during it."
+          },
+          {
+            "id": "s7",
+            "text": "For example, rereading notes can feel productive without revealing what has been forgotten."
+          },
+          {
+            "id": "s8",
+            "text": "Trying to explain an idea from memory, checking the explanation and correcting errors gives clearer evidence of understanding."
+          },
+          {
+            "id": "s9",
+            "text": "Rest also matters."
+          },
+          {
+            "id": "s10",
+            "text": "When learners notice that attention is falling, a short break may be more useful than forcing themselves to continue."
+          },
+          {
+            "id": "s11",
+            "text": "A sustainable study plan therefore combines focused practice, regular review and time to recover."
+          }
+        ],
+        "key": "s5",
+        "explanation": "This sentence qualifies the main argument: long sessions can help with complex projects that require sustained attention.",
+        "ordinary": [
+          {
+            "id": "REA-B1-01-Q1",
+            "prompt": "Which statement best represents the writer’s main argument?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Long sessions never work."
+              },
+              {
+                "id": "B",
+                "text": "Purposeful and regular practice matters more than length alone."
+              },
+              {
+                "id": "C",
+                "text": "All learners should study for exactly fifteen minutes."
+              },
+              {
+                "id": "D",
+                "text": "Review should happen only once a week."
+              }
+            ],
+            "key": "B",
+            "explanation": "The writer emphasises what learners do and how regularly they practise."
+          }
+        ]
+      },
+      {
+        "kind": "sort",
+        "lessonId": "GRA-A1-12",
+        "cefr": "A1",
+        "title": "Prepositions of time: at, on and in",
+        "sourceIds": [
+          "GRA-A1-12-Q1",
+          "GRA-A1-12-Q2",
+          "GRA-A1-12-Q3"
+        ],
+        "prompt": "Place each time expression under the correct preposition.",
+        "cards": [
+          {
+            "id": "a",
+            "text": "Tuesday"
+          },
+          {
+            "id": "b",
+            "text": "August"
+          },
+          {
+            "id": "c",
+            "text": "7:30"
+          }
+        ],
+        "zones": [
+          {
+            "id": "at",
+            "text": "at"
+          },
+          {
+            "id": "on",
+            "text": "on"
+          },
+          {
+            "id": "in",
+            "text": "in"
+          }
+        ],
+        "key": {
+          "a": "on",
+          "b": "in",
+          "c": "at"
+        },
+        "sourceByCard": {
+          "a": "GRA-A1-12-Q2",
+          "b": "GRA-A1-12-Q3",
+          "c": "GRA-A1-12-Q1"
+        },
+        "explanation": "Use at with a precise clock time, on with a day, and in with a month.",
+        "ordinary": [
+          {
+            "id": "GRA-A1-12-Q5",
+            "prompt": "Complete: I usually go to bed early ___ night.",
+            "options": [
+              {
+                "id": "A",
+                "text": "at"
+              },
+              {
+                "id": "B",
+                "text": "on"
+              },
+              {
+                "id": "C",
+                "text": "in"
+              },
+              {
+                "id": "D",
+                "text": "for"
+              }
+            ],
+            "key": "A",
+            "explanation": "The fixed expression is at night."
+          }
+        ]
+      }
+    ]
   }
 }
