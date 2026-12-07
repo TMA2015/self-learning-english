@@ -55,7 +55,7 @@ export function WritingStudioWorkspace({showVi,mode='guided'}:{showVi:boolean;mo
    }
    setNotice('');setSelected(exact);
   };
-  try{engine.current=mountStudioEngine(host.current,win,STUDIO_WORKSPACE_KEY,currentMode.current);win.sleStudioRefreshHistory?.();}catch{setNotice('Could not open the writing workspace. Your saved project remains on this browser.');}
+  try{engine.current=mountStudioEngine(host.current,win,STUDIO_WORKSPACE_KEY,currentMode.current);win.sleStudioRefreshHistory?.();}catch(error){console.error('Writing Studio initialization failed',error);setNotice('Could not open the writing workspace. Your saved project remains on this browser.');}
   return()=>{bridge.current=null;engine.current?.dispose();engine.current=null;};
  },[epoch]);
  useEffect(()=>{engine.current?.setMode(mode);setSelected(null);},[mode]);

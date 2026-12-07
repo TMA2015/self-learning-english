@@ -35,7 +35,7 @@ async function run(){
  assert(!!button(document,'Open AI Writing Assessment'),'independent assessment entry');
  click(document,'Open Mind Map');
  const host=await wait(()=>document.querySelector<HTMLElement>('[data-writing-studio-native]'),'native workspace');
- const map=await wait(()=>host.shadowRoot?.getElementById('mindWorkspace')?.hidden===false&&host.shadowRoot,'independent map');
+ const map=await wait(()=>{if(document.body.textContent?.includes('Could not open the writing workspace'))throw Error('Native engine initialization failed; see browser diagnostic');return host.shadowRoot?.getElementById('mindWorkspace')?.hidden===false&&host.shadowRoot},'independent map');
  assert(!document.querySelector('iframe'),'No embedded document');
  assert(!map.querySelector('header,main')&&!map.textContent?.includes('Unified V1.4 preview'),'No prototype chrome');
  assert(!map.getElementById('vi')?.getBoundingClientRect().width,'No duplicate language control');
