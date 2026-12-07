@@ -1,0 +1,77 @@
+import {AcademicError,type AcademicPackage,type AcademicAttempt,type SeedActivity} from './academic';
+import {resolveInteractiveGroups,decodeInteractiveResponse,encodeInteractiveResponse,projectInteractiveAnswers} from './interactive-pilot-contract.mjs';
+type Token={id:string;text:string};
+type IndependentBase={id:string;lessonId:string;sourceIds:[string];prompt:string;evidence_weight:1};
+export type IndependentInteraction=IndependentBase&(
+ {kind:'gap';before:string;after:string;options:Token[]}|
+ {kind:'error';words:Token[]}|
+ {kind:'evidence';sentences:Token[];readingAssetId:string}
+);
+type GuidedBase={id:string;lessonId:string;relatedSourceIds:string[];prompt:string;evidence_weight:0;placement:'post-submit-or-separate-guided'};
+export type GuidedInteraction=GuidedBase&(
+ {kind:'sequence';tiles:Token[];inline:{before:string;after:string};accepted:string[][];explanation:string}|
+ {kind:'matching'|'sort';items:Token[];options:Token[];key:Record<string,string>;explanations:Record<string,string>}
+);
+export type InteractiveManifest={format:2;packageId:string;baseVersion:string;baseDigest:string;version:string;groups:IndependentInteraction[];guidedGroups:GuidedInteraction[]};
+export type InteractivePilotBinding={manifest:InteractiveManifest;packageDigest:string;manifestDigest:string;lessonDigests:Record<string,string>};
+type Digest=(value:unknown)=>Promise<string>;
+const bad=()=>new AcademicError('Interactive practice content is unavailable for this version. Your saved work is preserved.',409);
+const responseError=()=>new AcademicError('Complete each interactive response using the supplied controls. Your draft is preserved.');
+const unique=(ids:string[])=>ids.length===new Set(ids).size;
+const knownOverlap=new Set(['GRA-B1-12-Q4','GRA-A1-12-Q1','GRA-A1-12-Q2','GRA-A1-12-Q3']);
+
+/** Only a trusted developer/release composition may pass this binding, never a request
+ * field. No binding is configured in either shipped runtime. Per-lesson digest permits
+ * an immutable retained lesson to be read after approved package compaction. */
+export async function resolvePilotLesson(binding:InteractivePilotBinding|undefined,pkg:AcademicPackage,lessonId:string,digest:Digest){
+ if(!binding||pkg.version!==binding.manifest.version)return null;
+ const m=binding.manifest;
+ try{
+  if(m.format!==2||pkg.digest!==binding.packageDigest||pkg.id!==m.packageId||
+   pkg.source.schema_version!==pkg.version||pkg.source.package_id!==pkg.id||
+   await digest(m)!==binding.manifestDigest)throw bad();
+  const lesson=pkg.source.lessons.find(l=>l.id===lessonId);
+  if(!lesson)throw bad();
+  const independent=resolveInteractiveGroups(m,binding.packageDigest,pkg,{version:pkg.version,packageId:pkg.id,lessonId}) as unknown as IndependentInteraction[];
+  const guided=m.guidedGroups.filter(g=>g.lessonId===lessonId);
+  if(!independent.length&&!guided.length)return null;
+  if(!binding.lessonDigests[lessonId]||await digest(lesson)!==binding.lessonDigests[lessonId])throw bad();
+  const all=[...independent.flatMap(g=>g.sourceIds),...guided.flatMap(g=>g.relatedSourceIds)];
+  if(!unique(all)||all.some(id=>!lesson.activities.some(q=>q.id===id&&q.evidence_weight===1))||
+    independent.some(g=>g.sourceIds.length!==1||g.evidence_weight!==1)||
+    guided.some(g=>g.evidence_weight!==0||g.placement!=='post-submit-or-separate-guided'))throw bad();
+  return {independent,guided,baseVersion:m.baseVersion};
+ }catch{throw bad()}
+}
+export function publicInteractions(groups:IndependentInteraction[]):IndependentInteraction[]{
+ // Construct an explicit allowlist. No keys, explanation, or guided item payload.
+ return groups.map(g=>{
+  const base={id:g.id,lessonId:g.lessonId,sourceIds:[g.sourceIds[0]] as [string],prompt:g.prompt,evidence_weight:1 as const};
+  if(g.kind==='gap')return {...base,kind:g.kind,before:g.before,after:g.after,options:g.options.map(({id,text})=>({id,text}))};
+  if(g.kind==='error')return {...base,kind:g.kind,words:g.words.map(({id,text})=>({id,text}))};
+  return {...base,kind:g.kind,sentences:g.sentences.map(({id,text})=>({id,text})),readingAssetId:g.readingAssetId};
+ });
+}
+export function validatePilotDraft(groups:IndependentInteraction[],answers:Record<string,string>){
+ try{for(const g of groups)decodeInteractiveResponse(g,answers)}catch{throw responseError()}
+}
+export function projectedPilotAnswers(groups:IndependentInteraction[],answers:Record<string,string>):Record<string,string>{
+ try{return projectInteractiveAnswers(groups,answers)}catch{throw responseError()}
+}
+export function encodePilotValue(g:IndependentInteraction,value:string|{id:string;repair:string}):string{
+ return encodeInteractiveResponse(g,value)[g.sourceIds[0]];
+}
+export function decodePilotRepair(g:IndependentInteraction,raw:string):{id:string;repair:string}{
+ if(g.kind!=='error')throw responseError();
+ return decodeInteractiveResponse(g,{[g.sourceIds[0]]:raw}) as {id:string;repair:string};
+}
+/** Previously exposed/repeated pilot items and known taught-example overlaps still
+ * receive ordinary marks and repair feedback, but no new proficiency evidence.
+ * Other questions and legacy packages retain their current contract. */
+export function pilotEvidenceAllowed(pilot:NonNullable<Awaited<ReturnType<typeof resolvePilotLesson>>>,attempt:AcademicAttempt,q:SeedActivity,history:AcademicAttempt[]){
+ if(knownOverlap.has(q.id))return false;
+ const related=pilot.independent.some(g=>g.sourceIds.includes(q.id))||pilot.guided.some(g=>g.relatedSourceIds.includes(q.id));
+ if(!related)return true;
+ return !history.some(a=>a.id!==attempt.id&&a.lessonId===attempt.lessonId&&a.packageId===attempt.packageId&&
+  (a.version===attempt.version||a.version===pilot.baseVersion)&&a.status!=='started'&&a.results?.some(row=>row.id===q.id));
+}
