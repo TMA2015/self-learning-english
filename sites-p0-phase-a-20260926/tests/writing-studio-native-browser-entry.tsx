@@ -1,7 +1,7 @@
 import React from 'react';
 import {runCurriculumFixture} from './writing-curriculum-fixture.jsx';
 import {createRoot} from 'react-dom/client';
-import {AnyTopicWritingReview} from '../app/any-topic-writing-review';
+import {WritingStudio} from '../app/writing-studio';
 import {STUDIO_WORKSPACE_KEY} from '../app/writing-studio-document';
 import {readStudioReviewHistory} from '../app/writing-studio-history';
 
@@ -14,9 +14,9 @@ const wait=async<T,>(get:()=>T|undefined|null|false,message:string):Promise<T>=>
  for(let i=0;i<350;i++){const value=get();if(value)return value;await new Promise(r=>setTimeout(r,40));}
  throw Error('Timeout: '+message);
 };
-const button=(doc:Document,label:string)=>Array.from(doc.querySelectorAll('button')).find(b=>!b.disabled&&b.textContent?.trim().includes(label));
-const click=(doc:Document,label:string)=>{const b=button(doc,label);if(!b)throw Error('Missing button '+label);b.click()};
-function selectFeedbackVersion(doc:Document,version:number){
+const button=(doc:Document|ShadowRoot,label:string)=>Array.from(doc.querySelectorAll('button')).find(b=>!b.disabled&&b.textContent?.trim().includes(label));
+const click=(doc:Document|ShadowRoot,label:string)=>{const b=button(doc,label);if(!b)throw Error('Missing button '+label);b.click()};
+function selectFeedbackVersion(doc:Document|ShadowRoot,version:number){
  const select=doc.getElementById('feedbackVersion');
  if(!select||select.tagName!=='SELECT'||!('value' in select)||typeof select.value!=='string')throw Error('Missing or invalid submitted-version selector');
  select.value=String(version);
@@ -30,11 +30,17 @@ async function run(){
  if(phase==='curriculum-save'||phase==='curriculum-restore'||phase==='foundation-route')return runCurriculumFixture(phase,result);
  if(phase==='save')localStorage.removeItem(STUDIO_WORKSPACE_KEY);
  qa.sleQARequests=[];
- createRoot(document.getElementById('app')!).render(<AnyTopicWritingReview/>);
- await wait(()=>button(document,'Open Guided Writing Studio'),'guided entry');
- click(document,'Open Guided Writing Studio');
- const frame=await wait(()=>document.querySelector<HTMLIFrameElement>('iframe[title="Writing Studio planning and writing workspace"]'),'frame');
- const doc=await wait(()=>{const d=frame.contentDocument;return d?.getElementById('nativeStudioReview')&&typeof (frame.contentWindow as Window&{sleStudioOpenReview?:unknown})?.sleStudioOpenReview==='function'?d:null},'native bridge');
+ createRoot(document.getElementById('app')!).render(<WritingStudio/>);
+ await wait(()=>button(document,'Open Mind Map'),'independent map entry');
+ assert(!!button(document,'Open AI Writing Assessment'),'independent assessment entry');
+ click(document,'Open Mind Map');
+ const host=await wait(()=>document.querySelector<HTMLElement>('[data-writing-studio-native]'),'native workspace');
+ const map=await wait(()=>host.shadowRoot?.getElementById('mindWorkspace')?.hidden===false&&host.shadowRoot,'independent map');
+ assert(!document.querySelector('iframe'),'No embedded document');
+ assert(!map.querySelector('header,main')&&!map.textContent?.includes('Unified V1.4 preview'),'No prototype chrome');
+ assert(!map.getElementById('vi')?.getBoundingClientRect().width,'No duplicate language control');
+ click(document,'Guided Writing');
+ const doc=await wait(()=>{const d=host.shadowRoot;return d?.getElementById('nativeStudioReview')&&!d.getElementById('guidedWorkspace')?.hidden?d:null},'guided entry');
  if(phase==='save'){
   const write=(value:string)=>{
    const tab=doc.querySelector<HTMLButtonElement>('[data-tab="write"]')!;
