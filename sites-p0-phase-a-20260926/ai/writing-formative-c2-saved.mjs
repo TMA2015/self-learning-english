@@ -139,10 +139,22 @@ export function readC2ReviewHistory(attempts,packages,approvedPackage,attemptId,
   if(stored===undefined)return {records:[],invalid:0};
   if(!Array.isArray(stored))return {records:[],invalid:1};
   const records=[];let invalid=0;const seen=new Set();
+  // An attempt may contain two independently reviewed Writing activities.
+  // Validate sibling reviews against their own saved response; do not label a
+  // valid review of another question as corrupt or show it in this history.
+  const resolve=(id,recordLanguage)=>resolveC2LinkedWriting(attempts,packages,{attemptId,activityId:id,consent:true,responseLanguage:recordLanguage},{packageVersion:approvedPackage?.packageVersion,packageDigest:approvedPackage?.packageDigest,providerEligible:true});
   for(const record of stored){
-   const current=resolveC2LinkedWriting(attempts,packages,{attemptId,activityId,consent:true,responseLanguage:record?.responseLanguage},{packageVersion:approvedPackage?.packageVersion,packageDigest:approvedPackage?.packageDigest,providerEligible:true});
-   if(current.status!=="resolved"||seen.has(record?.id)||!validateSavedRecord(current.snapshot,record)){invalid++;continue;}
-   seen.add(record.id);records.push(JSON.parse(JSON.stringify(record)));
+   if(seen.has(record?.id)){invalid++;continue;}
+   const current=resolve(activityId,record?.responseLanguage);
+   if(current.status==="resolved"&&validateSavedRecord(current.snapshot,record)){
+    seen.add(record.id);records.push(JSON.parse(JSON.stringify(record)));continue;
+   }
+   const sibling=record?.result?.provenance?.activityId;
+   if(sibling!==activityId&&curriculumReviewSupported(sibling)&&Object.hasOwn(matches[0].answers??{},sibling)){
+    const other=resolve(sibling,record?.responseLanguage);
+    if(other.status==="resolved"&&validateSavedRecord(other.snapshot,record)){seen.add(record.id);continue;}
+   }
+   invalid++;
   }
   return {records,invalid};
  }catch{return {records:[],invalid:1}}

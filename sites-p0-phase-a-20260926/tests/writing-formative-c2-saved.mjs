@@ -187,3 +187,26 @@ for(const id of curriculumWritingContractIds()){
 }
 assert.equal(passed,52);assert.equal(mediaPassed,3);console.log('Curriculum non-C2 shared saved review PASS: 52 tasks; 3 exact linked Listening proofs; synthetic provider and repository only');
 }
+
+// Multi-response lesson: reviews belong to an activity, not just an attempt.
+{
+ const source=JSON.parse(fs.readFileSync(new URL('../content/curriculum-1.34.0-candidate.json',import.meta.url),'utf8'));
+ const p={id:source.package_id,version:source.schema_version,digest:'isolated-candidate',source};
+ const ids=['WRI-A2-01-Q3','WRI-A2-01-Q7'];
+ const a={id:'multi-writing-0001',rootId:'multi-writing-0001',lessonId:'WRI-A2-01',packageId:p.id,version:p.version,status:'pending_review',createdAt:1,submittedAt:2,answers:{[ids[0]]:'Visit the garden on Saturday.',[ids[1]]:'Bring a notebook on Tuesday.'}};
+ const policy={providerEligible:true,packageVersion:p.version,packageDigest:p.digest};
+ let rows=[a];
+ const provider={available:true,async generate(request){const i=request.input;return {provider:'firebase-ai-logic',model:'synthetic-only',result:{provenance:i.provenance,criteria:i.active.map(id=>({id,band:3,kind:'strength',evidence:{field:'draft',quote:i.draft},reason:'Synthetic observation.',repair:'Review the requirement.'}))}}}};
+ const records=[];
+ for(const [n,activityId] of ids.entries()){
+  const result=await requestC2ReviewForStorage(async()=>({attempts:rows,packages:[p]}),async()=>policy,{attemptId:a.id,activityId,consent:true},provider,'multi-review-000'+n,()=>100+n);
+  assert.equal(result.status,'ready-to-save');const record=prepareC2ReviewAppend(rows,[p],policy,result.pending);assert.ok(record);records.push(record);
+ }
+ rows=[{...a,formativeReviews:records}];
+ for(const [n,activityId] of ids.entries()){
+  const history=readC2ReviewHistory(rows,[p],policy,a.id,activityId);assert.equal(history.invalid,0);assert.deepEqual(history.records,[records[n]]);
+  const altered=structuredClone(records);altered[1-n].result.feedback[0].evidence.quote='Invented sentence.';
+  const damaged=readC2ReviewHistory([{...a,formativeReviews:altered}],[p],policy,a.id,activityId);assert.equal(damaged.invalid,1);assert.deepEqual(damaged.records,[records[n]]);
+ }
+ console.log('Multi-response Writing history isolates valid sibling reviews and flags damaged records');
+}
