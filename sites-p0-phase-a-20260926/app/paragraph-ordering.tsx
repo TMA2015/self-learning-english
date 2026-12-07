@@ -17,7 +17,7 @@ export function ParagraphOrdering({positions,revealed,onChange,showVi=false}:{
    showVi={showVi} label="Build the paragraph" hideCardIds={!revealed}/>
   {revealed&&complete&&<div className="sle-interaction-feedback" aria-live="polite">
    {x.cycleA.cards.map(card=><p key={card.id} className="muted"><strong>{card.id}.</strong> {card.text}<br/>
-    {positions[card.id]===card.key?'Correct for this instructed order. ':'Review the specified order. '}
+    {positions[card.id]===card.key?'Correct. ':'Review the specified order. '}
     {card.role}: {card.rationale} (Key: {card.key})</p>)}
   </div>}
   <button type="button" className="secondary-button"
