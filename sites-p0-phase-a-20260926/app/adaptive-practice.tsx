@@ -86,10 +86,10 @@ const FORMAT='Answer format: enter only the missing word or phrase, not the whol
 export function ShortPracticeResponse({mode,prompt,id,value,onChange}:{mode:Exclude<ShortPracticeMode,{kind:'textarea'}>;prompt:string;id:string;value:string;onChange:(value:string)=>void}){
  const hint=id+'-format';
  const input=<input className={mode.kind==='inline'?'foundation-inline-blank'+(mode.wide?' is-phrase':''):'foundation-short-input'} type="text"
-  name={id} aria-label={prompt} aria-describedby={hint} value={value}
+  name={id} aria-label={prompt} aria-describedby={mode.kind==='input'?hint:undefined} value={value}
   autoComplete="off" autoCapitalize="none" spellCheck={false} onChange={e=>onChange(e.target.value)}/>;
  return <>
   {mode.kind==='inline'?<div className="foundation-inline-sentence">{mode.before}{input}{mode.after}</div>:input}
-  <p id={hint} className="foundation-short-format">{FORMAT}</p>
+  {mode.kind==='input'&&<p id={hint} className="foundation-short-format">{FORMAT}</p>}
  </>;
 }

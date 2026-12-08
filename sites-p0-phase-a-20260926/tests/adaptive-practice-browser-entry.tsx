@@ -39,6 +39,10 @@ const wait=async(f:()=>boolean,label:string)=>{for(let i=0;i<200;i++){if(f())ret
  const phraseInput=shell.querySelector<HTMLInputElement>('input[name="phrase"]')!;
  check(gap.value==='We','restored draft value');
  check(!gap.hasAttribute('placeholder'),'blank has no placeholder');
+ for(const input of [gap,phraseInput]){
+  check(!input.closest('fieldset')!.querySelector('.foundation-short-format'),'no redundant inline format hint');
+  check(!input.hasAttribute('aria-describedby'),'no dangling inline description reference');
+ }
  check(Math.abs(gap.getBoundingClientRect().height-44)<1,'gap height');
  check(Math.abs(gap.getBoundingClientRect().width-100)<1,'gap width');
  check(phraseInput.getBoundingClientRect().width>gap.getBoundingClientRect().width,'phrase wider');
