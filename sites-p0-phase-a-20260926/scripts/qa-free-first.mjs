@@ -222,8 +222,8 @@ const archivedChecks={
   "c1c2-draft-source.cjs": "Historical pre-review packet; curriculum-1200-release.cjs retained.",
   "c1c2-authored-content-schema.cjs": "Historical pre-review dry-run; curriculum-1200-release.cjs and active schema/option-order gate retained.",
   "f2-bulk12-v125-intake-contract.cjs": "Historical authoring intake tool, not current release behavior; f2-bulk12-v125-machine-schema.cjs retained.",
-  "writing-week2-r1-export.cjs": "Manual legacy preview exporter, not a release gate; Legacy persistence and provider safety remain; current Foundation Writing home and renderer tests replace retired presentation.",
-  "listening-audio-manifest-coverage.cjs": "Historical subset-only duplicate; current-curriculum-audio-readiness.cjs now covers all active Listening and Pronunciation."
+  "writing-week2-r1-export.cjs": "Manual legacy preview exporter, not a release gate; Legacy persistence and provider safety remain; current Foundation Writing home and renderer tests replace retired presentation."
+
 };
 
 // Fast-fail on changed successor contracts before expensive browser regression.
