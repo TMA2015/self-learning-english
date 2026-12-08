@@ -39,11 +39,12 @@ async function historicalPlayerRoute(){
   await academic.start(LOCAL_OWNER_ID,saved);
  }
  const runtime=await localAcademicRuntime();
- const catalog=await runtime.service.catalog() as unknown as Catalog;
+ const runtimeCatalog=await runtime.service.catalog();
+ const catalog=runtimeCatalog as unknown as Catalog;
  // Check the independently reviewed active release, not an obsolete literal or the catalog itself.
  const activeVersion=activeRelease.version;
  check(catalog.version===activeVersion,'current browser curriculum: expected '+activeVersion+', got '+catalog.version);
- const currentPackage=(await runtime.academic.packages()).find(p=>p.id===catalog.packageId&&p.version===activeVersion);
+ const currentPackage=(await runtime.academic.packages()).find(p=>p.id===runtimeCatalog.packageId&&p.version===activeVersion);
  check(currentPackage?.digest===activeRelease.canonicalSha256,'current browser package digest');
  const before=JSON.stringify(await runtime.academic.attempts(LOCAL_OWNER_ID));
  const packagesBefore=JSON.stringify((await runtime.academic.packages()).map(p=>({id:p.id,version:p.version,digest:p.digest})));
