@@ -187,20 +187,31 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===candidate.schema_version&&live.curriculum1Projection===live.version,'active bundle');
+ check(live.version===next.schema_version&&live.curriculum1Projection===live.version,'active bundle');
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
   check(start.version===live.version,'browser attempt version');
   await rejects(()=>foundationRequest('/api/foundation?guided='+id),'early guided response');
-  await request({action:'draft',id,answers:row.answers});
+  const browserAnswers=row.lessonId==='GRA-A2-12'?{...row.answers,'GRA-A2-12-Q5':'should take'}:row.answers;
+  await request({action:'draft',id,answers:browserAnswers});
   const restored=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
-  check(JSON.stringify(restored.answers)===JSON.stringify(row.answers),'browser restore');
+  check(JSON.stringify(restored.answers)===JSON.stringify(browserAnswers),'browser restore');
   if(row.lessonId==='GRA-A2-12'||row.lessonId==='GRA-A1-08')continue;
   const scored=await request({action:'submit',id});
   check(JSON.stringify(scored.results?.map((r:{correct?:boolean})=>r.correct))===JSON.stringify(row.results?.map(r=>r.correct))&&scored.status==='scored','browser submit');
   const guided=await foundationRequest('/api/foundation?guided='+id);
-  check(guided.groups.length===manifest.guidedGroups.filter(g=>g.lessonId===row.lessonId).length,'browser guided');
+  check(guided.groups.length===interactiveReleases[1].manifest.guidedGroups.filter(g=>g.lessonId===row.lessonId).length,'browser guided');
+ }
+ for(const lessonId of ['GRA-A1-04','VOC-A2-03']){
+  const id='browser-136-'+lessonId;
+  const started=await request({action:'start',lessonId,id});
+  check(started.version==='1.36.0','new guided browser version');
+  await rejects(()=>foundationRequest('/api/foundation?guided='+id),'new guided answers before submission');
+  await request({action:'draft',id,answers:fullAnswers(next,lessonId)});
+  const scored=await request({action:'submit',id});
+  const guided=await foundationRequest('/api/foundation?guided='+id);
+  check(scored.results?.every((r:{correct?:boolean})=>r.correct)&&guided.groups.length===1&&guided.groups[0].evidence_weight===0&&!!guided.groups[0].transfer,'new guided browser route');
  }
  const mount=document.createElement('div');document.body.appendChild(mount);
  function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill="grammar" requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}

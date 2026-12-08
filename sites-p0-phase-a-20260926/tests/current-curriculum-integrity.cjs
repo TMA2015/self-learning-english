@@ -232,7 +232,7 @@ for(const l of source.lessons){assert(!lessons.has(l.id));lessons.add(l.id);
 assert.equal(lessons.size,manifest.lessons);assert.equal(items.size,manifest.activities);
 const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
 const {matchesCurriculum1Package}=require('../domain/curriculum1-knowledge-projection.ts');
-if(['1.34.0','1.35.0'].includes(manifest.version)){
+if(['1.34.0','1.35.0','1.36.0'].includes(manifest.version)){
  assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256),'Exact package projection must be active');
  const catalog=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
  const guide=unitGuideForCatalog(catalog,source.course.sequence,manifest.version);

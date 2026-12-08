@@ -46,6 +46,13 @@ if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
  assert.equal(result.source.lessons.length,244);
  assert.equal(result.source.lessons.flatMap(l=>l.activities).length,1542);
  const outputs=[['content/curriculum-1.36.0-candidate.json',JSON.stringify(result.source)+'\n'],['content/interactive-1.36.0.json',JSON.stringify({manifest:result.manifest,packageDigest,manifestDigest,lessonDigests},null,2)+'\n']];
- for(const [path,escaped] of outputs){const url=new URL('../'+path,import.meta.url),value=escaped;if(existsSync(url))assert.equal(read(url,'utf8'),value,path);else if(process.argv.includes('--write'))write(url,value,{flag:'wx'});}
- console.log({packageDigest,manifestDigest,changed,independent:result.manifest.groups.length,guided:result.manifest.guidedGroups.length,activation:'NOT_ACTIVATED'});
+ for(const [path,escaped] of outputs){const url=new URL('../'+path,import.meta.url),value=escaped;if(existsSync(url))assert.equal(read(url,'utf8'),value,path);else if(process.argv.includes('--write'))write(url,value,{flag:'wx'});else throw Error('Missing generated artifact: '+path);}
+ assert.equal(packageDigest,'ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92');
+ assert.equal(manifestDigest,'a56c60af70578330096b726a6cf671c008822fe9d492fe79a2532746ced4f25f');
+ const active=load('content/active-release.json');
+ if(active.version===result.source.schema_version){
+  assert.equal(active.canonicalSha256,packageDigest);
+  assert.equal(read(new URL('../content/active-curriculum.json',import.meta.url),'utf8'),JSON.stringify(result.source)+'\n');
+ }
+ console.log({packageDigest,manifestDigest,changed,independent:result.manifest.groups.length,guided:result.manifest.guidedGroups.length,activeVersion:active.version});
 }

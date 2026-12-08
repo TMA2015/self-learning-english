@@ -64,9 +64,15 @@ const scored={id:'saved-real-attempt',packageId:old.package_id,version:old.schem
  await assert.rejects(recovery.verifyLocalRecoveryV2(seal()),/checksum mismatch/);
  pkg.archive='referenced-lessons';
  pkg.source={...rc,lessons:[changed]};
- pack.records.push({...asPackage({...rc,schema_version:'1.36.0'}),version:'1.36.0'});
+ const rc136=require('../content/curriculum-1.36.0-candidate.json');
+ const pkg136={...asPackage(rc136),digest:require('../content/interactive-1.36.0.json').packageDigest};
+ pack.records.push(pkg136);
  await assert.rejects(recovery.verifyLocalRecoveryV2(seal()),/archived interactive lesson/);
  pkg.source.lessons=[rc.lessons[0]];
+ await recovery.verifyLocalRecoveryV2(seal());
+ pkg136.source={...rc136,lessons:[changed,...rc136.lessons.slice(1)]};
+ await assert.rejects(recovery.verifyLocalRecoveryV2(seal()),/checksum mismatch/);
+ pkg136.source=rc136;
  await recovery.verifyLocalRecoveryV2(seal());
  assert.deepEqual(source.items,initial);
 
