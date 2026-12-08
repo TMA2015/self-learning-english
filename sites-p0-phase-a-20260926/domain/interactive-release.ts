@@ -1,30 +1,37 @@
 import release from '../content/interactive-1.35.0.json';
-import type {InteractivePilotBinding} from './interactive-pilot-runtime';
+import nextRelease from '../content/interactive-1.36.0.json';
+import type {InteractivePilotBinding,InteractiveBindingInput} from './interactive-pilot-runtime';
 import type {StoredAcademicPackage} from './storage-retention';
 
 export const interactiveRelease=release as unknown as InteractivePilotBinding;
-const version='1.35.0';
-const packageHash='67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9';
-const manifestHash='10dd4dabb9f62c744b180db554be9750757fb26c964a67407672cb7528b71061';
+export const interactiveReleases:readonly InteractivePilotBinding[]=[interactiveRelease,nextRelease as unknown as InteractivePilotBinding];
+const identities=[
+ {version:'1.35.0',packageHash:'67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9',manifestHash:'10dd4dabb9f62c744b180db554be9750757fb26c964a67407672cb7528b71061'},
+ {version:'1.36.0',packageHash:'ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92',manifestHash:'a56c60af70578330096b726a6cf671c008822fe9d492fe79a2532746ced4f25f'}
+] as const;
 type Digest=(value:unknown)=>Promise<string>;
-export async function requireBinding(v:string,hash:string,b:InteractivePilotBinding|undefined,digest:Digest){
- if(v!==version&&hash!==packageHash)return;
- if(v!==version||hash!==packageHash||!b||b.packageDigest!==packageHash||
-    b.manifest.version!==version||b.manifestDigest!==manifestHash||await digest(b.manifest)!==manifestHash)
+export async function requireBinding(v:string,hash:string,input:InteractiveBindingInput|undefined,digest:Digest):Promise<InteractivePilotBinding|undefined>{
+ const expected=identities.find(x=>v===x.version||hash===x.packageHash);
+ if(!expected)return undefined;
+ const candidates=input===undefined?[]:Array.isArray(input)?input:[input];
+ const b=candidates.find(x=>x.manifest.version===v);
+ if(v!==expected.version||hash!==expected.packageHash||!b||b.packageDigest!==expected.packageHash||
+    b.manifest.version!==v||b.manifestDigest!==expected.manifestHash||await digest(b.manifest)!==expected.manifestHash)
   throw Error('Interactive curriculum identity mismatch. Saved work was not changed.');
+ return b;
 }
 export async function verifyInteractiveRecord(p:StoredAcademicPackage,digest:Digest){
- if(p.version!==version&&p.source.schema_version!==version&&p.digest!==packageHash)return;
- await requireBinding(p.version,p.digest,interactiveRelease,digest);
- if(p.version!==version||p.id!==interactiveRelease.manifest.packageId||p.source.package_id!==p.id||p.source.schema_version!==version)
+ if(!identities.some(x=>p.version===x.version||p.source.schema_version===x.version||p.digest===x.packageHash))return;
+ const b=await requireBinding(p.version,p.digest,interactiveReleases,digest);
+ if(!b||p.id!==b.manifest.packageId||p.source.package_id!==p.id||p.source.schema_version!==p.version)
   throw Error('Invalid interactive curriculum identity.');
  if(!p.archive){
-  if(await digest(p.source)!==packageHash)throw Error('Interactive curriculum checksum mismatch.');
+  if(await digest(p.source)!==b.packageDigest)throw Error('Interactive curriculum checksum mismatch.');
   return;
  }
  const seen=new Set<string>();
  for(const lesson of p.source.lessons){
-  if(seen.has(lesson.id)||await digest(lesson)!==interactiveRelease.lessonDigests[lesson.id])throw Error('Invalid archived interactive lesson.');
+  if(seen.has(lesson.id)||await digest(lesson)!==b.lessonDigests[lesson.id])throw Error('Invalid archived interactive lesson.');
   seen.add(lesson.id);
  }
 }

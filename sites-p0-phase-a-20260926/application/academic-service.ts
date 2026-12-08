@@ -13,12 +13,12 @@ import c2WritingMedia from '../content/c2-writing-media.json';
 import {validateCurriculumStudioPlans} from '../domain/curriculum-studio-plan';
 import linkedWritingListening from '../content/linked-writing-listening.json';
 import {verifiedLinkedListening} from '../domain/linked-writing-listening';
-import {resolvePilotLesson,publicInteractions,validatePilotDraft,projectedPilotAnswers,pilotEvidenceDisposition,type InteractivePilotBinding} from '../domain/interactive-pilot-runtime';
+import {resolvePilotLesson,publicInteractions,validatePilotDraft,projectedPilotAnswers,pilotEvidenceDisposition,type InteractiveBindingInput} from '../domain/interactive-pilot-runtime';
 export const canonicalJSON=(v:any):any=>Array.isArray(v)?v.map(canonicalJSON):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonicalJSON(v[k])])):v;
 export async function sourceDigest(s:unknown){return hash(canonicalJSON(s))}
-export function academicService(repo:AcademicRepository,learning:LearningRepository,owner:string,pilotBinding?:InteractivePilotBinding){
+export function academicService(repo:AcademicRepository,learning:LearningRepository,owner:string,pilotBinding?:InteractiveBindingInput){
  // Only trusted runtime composition may supply an interactive binding.
- const binding=pilotBinding?JSON.parse(JSON.stringify(pilotBinding)) as InteractivePilotBinding:undefined;
+ const binding=pilotBinding?JSON.parse(JSON.stringify(pilotBinding)) as InteractiveBindingInput:undefined;
  const pilotFor=(p:AcademicPackage,id:string)=>resolvePilotLesson(binding,p,id,sourceDigest);
  const store=learningService(learning,{ownerId:owner,learnerId:'primary'});
  const packages=()=>repo.packages();
