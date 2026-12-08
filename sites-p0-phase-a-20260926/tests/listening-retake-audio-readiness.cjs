@@ -14,7 +14,6 @@ assert.equal(listeningAudioHint(false,true,true),'Audio is playing. Listen until
 assert.equal(listeningAudioHint(true,true,false),'Full audio verified for this attempt.');
 assert.match(listeningAudioHint(false,false,false),/Audio unavailable/);
 const player=fs.readFileSync(path.join(root,'app/foundation.tsx'),'utf8');
-const server=fs.readFileSync(path.join(root,'application/academic-service.ts'),'utf8');
 const start=player.slice(player.indexOf('async function newAttempt('),player.indexOf('const editable='));
 const submit=player.slice(player.indexOf('async function submit('),player.indexOf('async function play()'));
 const playback=player.slice(player.indexOf('async function play()'),player.indexOf('async function startRecording()'));
@@ -30,10 +29,5 @@ assert.ok(player.includes('disabled={busy||recordingNow||playing||!!studioActivi
 assert.ok(!player.includes("disabled={busy||recordingNow||playing||lesson.module==='listening'&&!attempt.playbackCompleted}"),'no unexplained disabled state');
 assert.ok(playback.includes('heard.current=0;lastTime.current=0;audio.current.currentTime=0'),'existing real playback starts afresh');
 assert.ok(playback.includes("await api({action:'play',id:attempt.id,token:playToken.current})"),'original server verification remains');
-assert.ok(server.includes("if(l.module==='listening'&&!a.playbackCompleted)throw new AcademicError("),'server still refuses unverified submission');
-assert.ok(server.includes("Date.now()-a.playStartedAt<view.audio.duration*900"),'server still enforces playback duration');
-const submitService=server.slice(server.indexOf('async function submit('),server.indexOf('async function skipListening('));
-assert.ok(submitService.includes("answers=pilot?projectedPilotAnswers(pilot.independent,a.answers):a.answers"),'raw answers retained when no interaction is bound');
-assert.ok(submitService.includes("if(l.activities.some(q=>q.type!=='extended_response'?!answers[q.id]?.trim():!answers[q.id]?.trim()&&!a.audio))throw new AcademicError('Answer each question;"),'server rejects missing/blank objective answers after projection');
-assert.ok(submitService.indexOf("Answer each question;")<submitService.indexOf('repo.finish(owner,next)'),'validation precedes persistence');
-console.log('PASS: answers and per-attempt audio are separate, actionable guidance, original playback and server safeguards retained.');
+// Authoritative playback/token and retake persistence behavior is covered by academic.cjs.
+console.log('PASS: Listening audio hint behavior and client wiring assertions (not browser or service QA).');

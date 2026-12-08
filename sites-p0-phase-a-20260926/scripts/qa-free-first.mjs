@@ -1,5 +1,6 @@
 import {spawnSync} from "node:child_process";
 import path from "node:path";
+import fs from "node:fs";
 import {pathToFileURL} from "node:url";
 
 const mode=process.argv.includes("--preflight-v1281")?"preflight-v1281":process.argv.includes("--core")?"core":"full";
@@ -375,4 +376,39 @@ console.log(JSON.stringify({
 }));
 
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)runTests(selected);
+// Explicit development tools share the existing registry. They never emit a release receipt.
+const standaloneGates=["stage3-release-activation-gate.cjs","audio-rights-release-gate.cjs","english-tutor-knowledge-only.cjs","firebase-hosting-static.cjs"];
+export function qaInventory(){
+  const walk=dir=>fs.readdirSync(path.join(root,"tests",dir),{withFileTypes:true}).flatMap(e=>{
+    const relative=path.join(dir,e.name);
+    return e.isDirectory()?walk(relative):[relative.split(path.sep).join("/")];
+  });
+  const groups={release:[],developmentOrHistorical:[],retired:[],unregistered:[],support:[]};
+  const active=new Set([...releaseTests,...standaloneGates]);
+  const other=new Set(fullTests);
+  for(const file of walk("").sort()){
+    if(active.has(file))groups.release.push(file);
+    else if(Object.hasOwn(archivedChecks,file))groups.retired.push(file);
+    else if(other.has(file))groups.developmentOrHistorical.push(file);
+    else if(/\.(cjs|mjs|py)$/.test(file)&&!file.includes("/"))groups.unregistered.push(file);
+    else groups.support.push(file);
+  }
+  const all=new Set(Object.values(groups).flat());
+  for(const file of [...active,...other,...Object.keys(archivedChecks)])if(!all.has(file))throw Error("Missing registered QA file: "+file);
+  return {scope:"inventory only; membership is not a coverage or retirement verdict",total:all.size,counts:Object.fromEntries(Object.entries(groups).map(([key,files])=>[key,files.length])),groups};
+}
+export function selectDevelopmentTests(names){
+  if(!names.length)throw Error("Specify at least one registered test; no implicit full run");
+  const allowed=new Set([...fullTests,...releaseTests]);
+  if(names.some(name=>!allowed.has(name)))throw Error("Unknown or retired test; inspect qa:inventory");
+  return [...new Set(names)];
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+  const args=process.argv.slice(2);
+  if(args[0]==="--inventory"){
+    if(args.length!==1)throw Error("--inventory does not run tests");
+    console.log(JSON.stringify(qaInventory(),null,2));
+  }else if(args[0]==="--tests"){
+    runTests(selectDevelopmentTests(args.slice(1)),"development-explicit");
+  }else runTests(selected);
+}
