@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const tier=process.env.SLE_QA_TIER,skills=(process.env.SLE_QA_SKILLS||'').split(',');
 assert(['1','2'].includes(tier),'Explicit scoped tier required');
 import registry from './qa-scope-registry.cjs';
-const {groups}=registry;
+const {groups,scopedCommon,scopedLevel2}=registry;
 assert(skills.length&&skills.every(s=>Object.hasOwn(groups,s)),'Unknown scope; full QA required');
 const pnpm=process.platform==='win32'?'pnpm.cmd':'pnpm';
 function run(cmd,args,env=process.env){
@@ -14,8 +14,8 @@ function run(cmd,args,env=process.env){
 }
 // Semantic type-check before any expensive QA invocation.
 run(pnpm,['run','qa:typecheck']);
-const tests=['sle-release-safety.cjs','stage3-release-activation-gate.cjs','stage3-multiversion-storage-gate.cjs','nov-2026-content-preflight.cjs',...skills.flatMap(s=>groups[s].tests)];
-if(tier==='2')tests.push('version-aware-attempt-ux.cjs','foundation-results-ux.cjs','foundation-compact-practice.cjs','foundation-compact-browser.cjs','storage-retention-v2.cjs','sle-combined-ui-browser.cjs');
+const tests=[...scopedCommon,...skills.flatMap(s=>groups[s].tests)];
+if(tier==='2')tests.push(...scopedLevel2);
 for(const test of [...new Set(tests)])run(process.execPath,['tests/'+test]);
 run(process.execPath,['tests/audio-rights-release-gate.cjs','--require-clearance']);
 const env={...process.env,STATIC_EXPORT:'1',NEXT_PUBLIC_LEARNING_RUNTIME:'browser',NEXT_PUBLIC_BASE_PATH:''};

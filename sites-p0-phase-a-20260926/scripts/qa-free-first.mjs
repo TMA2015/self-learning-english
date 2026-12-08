@@ -1,6 +1,7 @@
 import {spawnSync} from "node:child_process";
 import path from "node:path";
 import fs from "node:fs";
+import scopedRegistry from "./qa-scope-registry.cjs";
 import {pathToFileURL} from "node:url";
 
 const mode=process.argv.includes("--preflight-v1281")?"preflight-v1281":process.argv.includes("--core")?"core":"full";
@@ -383,19 +384,21 @@ export function qaInventory(){
     const relative=path.join(dir,e.name);
     return e.isDirectory()?walk(relative):[relative.split(path.sep).join("/")];
   });
-  const groups={release:[],developmentOrHistorical:[],retired:[],unregistered:[],support:[]};
+  const groups={releaseL3:[],scopedReleaseOnly:[],developmentOrHistorical:[],retired:[],notDirectlyRegistered:[],support:[]};
   const active=new Set([...releaseTests,...standaloneGates]);
+  const scoped=new Set([...scopedRegistry.scopedCommon,...scopedRegistry.scopedLevel2,...Object.values(scopedRegistry.groups).flatMap(g=>g.tests)]);
   const other=new Set(fullTests);
   for(const file of walk("").sort()){
-    if(active.has(file))groups.release.push(file);
+    if(active.has(file))groups.releaseL3.push(file);
+    else if(scoped.has(file))groups.scopedReleaseOnly.push(file);
     else if(Object.hasOwn(archivedChecks,file))groups.retired.push(file);
     else if(other.has(file))groups.developmentOrHistorical.push(file);
-    else if(/\.(cjs|mjs|py)$/.test(file)&&!file.includes("/"))groups.unregistered.push(file);
+    else if(/\.(cjs|mjs|py)$/.test(file)&&!file.includes("/"))groups.notDirectlyRegistered.push(file);
     else groups.support.push(file);
   }
   const all=new Set(Object.values(groups).flat());
-  for(const file of [...active,...other,...Object.keys(archivedChecks)])if(!all.has(file))throw Error("Missing registered QA file: "+file);
-  return {scope:"inventory only; membership is not a coverage or retirement verdict",total:all.size,counts:Object.fromEntries(Object.entries(groups).map(([key,files])=>[key,files.length])),groups};
+  for(const file of [...active,...scoped,...other,...Object.keys(archivedChecks)])if(!all.has(file))throw Error("Missing registered QA file: "+file);
+  return {scope:"direct runner membership only; indirect calls/manual fixtures are not inferred; not a coverage or retirement verdict",total:all.size,counts:Object.fromEntries(Object.entries(groups).map(([key,files])=>[key,files.length])),groups};
 }
 export function selectDevelopmentTests(names){
   if(!names.length)throw Error("Specify at least one registered test; no implicit full run");
@@ -410,5 +413,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
     console.log(JSON.stringify(qaInventory(),null,2));
   }else if(args[0]==="--tests"){
     runTests(selectDevelopmentTests(args.slice(1)),"development-explicit");
-  }else runTests(selected);
+  }else if(args.length===0||args.length===1&&["--core","--full","--preflight-v1281"].includes(args[0]))runTests(selected);
+  else throw Error("Unknown QA arguments; use --inventory, --tests <name...>, --core or --full");
 }
