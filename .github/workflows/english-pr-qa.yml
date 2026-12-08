@@ -28,6 +28,7 @@ jobs:
           node-version: '24'
 
       - name: Verify approved workflow and trigger policy
+        id: policy
         run: node scripts/verify-actions-policy.cjs
 
       - name: Classify actual PR merge diff
@@ -46,28 +47,28 @@ jobs:
             echo '::error::Application directory exists but package.json or pnpm-lock.yaml is missing'
             exit 1
           else
-            echo 'present=false' >> "$GITHUB_OUTPUT"
-            echo 'BASELINE_ONLY: policy QA passed; no full app checkout in this PR'
+            echo '::error::Expected complete application tree; refuse incomplete candidate'
+            exit 1
           fi
 
       - name: Install pnpm for full application QA
-        if: ${{ steps.app.outputs.present == 'true' }}
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' }}
         uses: pnpm/action-setup@v4
         with:
           version: 11.25.0
 
       - name: Frozen dependency install
-        if: ${{ steps.app.outputs.present == 'true' }}
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' }}
         working-directory: sites-p0-phase-a-20260926
         run: pnpm install --frozen-lockfile
 
       - name: Early semantic TypeScript preflight before FFmpeg
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.tier == '3' }}
         working-directory: sites-p0-phase-a-20260926
         run: pnpm run qa:typecheck
 
       - name: Setup pinned FFmpeg and FFprobe binaries
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.tier == '3' }}
         continue-on-error: true
         uses: FedericoCarboni/setup-ffmpeg@37062fbf7149fc5578d6c57e08aed62458b375d6
         with:
@@ -75,7 +76,7 @@ jobs:
           linking-type: static
 
       - name: Ensure FFmpeg and FFprobe for audio validation
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.tier == '3' }}
         run: |
           set -euo pipefail
           # Reuse tools on GitHub runners; avoid a potentially stalled apt mirror.
@@ -109,12 +110,14 @@ jobs:
           echo 'FFmpeg/FFprobe present: audio validation remains mandatory'
 
       - name: Full application release QA and static build (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}
+        id: full_qa
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.tier == '3' }}
         working-directory: sites-p0-phase-a-20260926
         run: pnpm qa:release
 
       - name: Scoped application QA and static build (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && (steps.scope.outputs.tier == '1' || steps.scope.outputs.tier == '2') }}
+        id: scoped_qa
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && (steps.scope.outputs.tier == '1' || steps.scope.outputs.tier == '2') }}
         working-directory: sites-p0-phase-a-20260926
         env:
           SLE_QA_TIER: ${{ steps.scope.outputs.tier }}
@@ -123,7 +126,8 @@ jobs:
 
       # Validate both reduced lanes only when their own policy/runner changes.
       - name: Verify Level 1 runner on governance changes (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.policy_change == 'true' }}
+        id: verify_l1
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.policy_change == 'true' }}
         working-directory: sites-p0-phase-a-20260926
         env:
           SLE_QA_TIER: '1'
@@ -131,7 +135,8 @@ jobs:
         run: node scripts/qa-scoped.mjs
 
       - name: Verify Level 2 runner on governance changes (NO DEPLOY)
-        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.policy_change == 'true' }}
+        id: verify_l2
+        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.policy_change == 'true' }}
         working-directory: sites-p0-phase-a-20260926
         env:
           SLE_QA_TIER: '2'
@@ -140,10 +145,14 @@ jobs:
 
       - name: Record scope accurately
         if: ${{ success() }}
-        run: |
-          if [[ '${{ steps.app.outputs.present }}' == 'true' ]]; then
-            [[ '${{ steps.scope.outputs.tier }}' =~ ^[123]$ ]]
-            echo 'Selected Level ${{ steps.scope.outputs.tier }} application QA passed on PR merge candidate. No Firebase deployment or live AI test.' >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo 'Repository policy QA passed. No application source on this PR; full QA not run.' >> "$GITHUB_STEP_SUMMARY"
-          fi
+        env:
+          SLE_QA_BASE: ${{ github.event.pull_request.base.sha }}
+          SLE_QA_MODE: ${{ steps.scope.outputs.mode }}
+          SLE_QA_TIER: ${{ steps.scope.outputs.tier }}
+          SLE_QA_POLICY_CHANGE: ${{ steps.scope.outputs.policy_change }}
+          SLE_QA_POLICY_RESULT: ${{ steps.policy.outcome }}
+          SLE_QA_FULL_RESULT: ${{ steps.full_qa.outcome }}
+          SLE_QA_SCOPED_RESULT: ${{ steps.scoped_qa.outcome }}
+          SLE_QA_L1_RESULT: ${{ steps.verify_l1.outcome }}
+          SLE_QA_L2_RESULT: ${{ steps.verify_l2.outcome }}
+        run: node scripts/verify-actions-policy.cjs --verify-pr-result

@@ -65,7 +65,68 @@ function verifyEarlyTypecheck(src,expected,mediaName){
  const check=steps.indexOf(matches[0]);
  assert(install>=0&&check>install&&media>check,'Typecheck must follow frozen install and precede FFmpeg');
 }
-verifyEarlyTypecheck(pr,"      - name: Early semantic TypeScript preflight before FFmpeg\n        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.tier == '3' }}\n        working-directory: sites-p0-phase-a-20260926\n        run: pnpm run qa:typecheck",'Setup pinned FFmpeg and FFprobe binaries');
+verifyEarlyTypecheck(pr,"      - name: Early semantic TypeScript preflight before FFmpeg\n        if: ${{ steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.tier == '3' }}\n        working-directory: sites-p0-phase-a-20260926\n        run: pnpm run qa:typecheck",'Setup pinned FFmpeg and FFprobe binaries');
 verifyEarlyTypecheck(live,"      - name: Early semantic TypeScript preflight before FFmpeg\n        run: pnpm run qa:typecheck",'Ensure FFmpeg and FFprobe with bounded installation');
 
+ // Exact execution conditions are release-control contracts.
+ const prSteps=pr.split(/\n(?=      - name: )/);
+ for(const [name,id,condition,command] of [["Verify approved workflow and trigger policy","policy",null,"node scripts/verify-actions-policy.cjs"],["Install pnpm for full application QA",null,"steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only'",null],["Frozen dependency install",null,"steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only'","pnpm install --frozen-lockfile"],["Full application release QA and static build (NO DEPLOY)","full_qa","steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.tier == '3'","pnpm qa:release"],["Scoped application QA and static build (NO DEPLOY)","scoped_qa","steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && (steps.scope.outputs.tier == '1' || steps.scope.outputs.tier == '2')","node scripts/qa-scoped.mjs"],["Verify Level 1 runner on governance changes (NO DEPLOY)","verify_l1","steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.policy_change == 'true'","node scripts/qa-scoped.mjs"],["Verify Level 2 runner on governance changes (NO DEPLOY)","verify_l2","steps.app.outputs.present == 'true' && steps.scope.outputs.mode != 'policy-only' && steps.scope.outputs.policy_change == 'true'","node scripts/qa-scoped.mjs"],["Record scope accurately",null,"success()","node scripts/verify-actions-policy.cjs --verify-pr-result"]]){
+  const matches=prSteps.filter(s=>s.startsWith('      - name: '+name+'\n'));
+  assert.equal(matches.length,1,'Missing/duplicate step '+name);
+  const s=matches[0];
+  if(id)assert(s.includes('\n        id: '+id+'\n'),'Missing step id '+id);
+  if(condition)assert(s.includes('\n        if: ${{ '+condition+' }}\n'),'Wrong gate condition '+name);
+  if(command)assert(s.includes('\n        run: '+command),'Wrong gate command '+name);
+  assert(!/continue-on-error:\s*true/.test(s),'Gate may not ignore errors '+name);
+ }
+ const policyPaths=['AGENTS.md','README.md','governance/SLE_MASTER_PLAN.md','governance/SLE_ACADEMIC_STANDARD.md','governance/SLE_TECHNICAL_STANDARD.md','scripts/classify-release.cjs','scripts/verify-actions-policy.cjs','.github/workflows/english-pr-qa.yml'];
+ function verifyReceipt(e,changes,appUnchanged){
+  assert.equal(e.SLE_QA_POLICY_RESULT,'success','Policy verification did not run');
+  assert(['true','false'].includes(e.SLE_QA_POLICY_CHANGE),'Missing policy flag');
+  if(e.SLE_QA_MODE==='policy-only'){
+   assert.equal(e.GITHUB_EVENT_NAME,'pull_request');
+   assert(changes.length>0&&changes.every(c=>c.status==='M'&&policyPaths.includes(c.path))&&appUnchanged,'Policy-only diff not proven');
+   assert.equal(e.SLE_QA_TIER,'1');
+   for(const k of ['FULL','SCOPED','L1','L2'])assert.equal(e['SLE_QA_'+k+'_RESULT'],'skipped','Unexpected app gate outcome: '+k);
+   return 'Policy QA PASS; exact application tree unchanged. Application QA NOT_APPLICABLE; no deployment.';
+  }
+  assert.equal(e.SLE_QA_MODE,'application','Missing/unknown QA mode');
+  assert(['1','2','3'].includes(e.SLE_QA_TIER),'Missing/unknown QA tier');
+  assert.equal(e.SLE_QA_TIER==='3'?e.SLE_QA_FULL_RESULT:e.SLE_QA_SCOPED_RESULT,'success','Selected application QA did not pass');
+  if(e.SLE_QA_POLICY_CHANGE==='true')for(const k of ['L1','L2'])assert.equal(e['SLE_QA_'+k+'_RESULT'],'success','Required runner verification did not pass');
+  return 'Selected Level '+e.SLE_QA_TIER+' application QA PASS on PR merge candidate. No deployment or live AI test.';
+ }
+ function receiptSelfTest(){
+  const policy={GITHUB_EVENT_NAME:'pull_request',SLE_QA_MODE:'policy-only',SLE_QA_TIER:'1',SLE_QA_POLICY_CHANGE:'true',SLE_QA_POLICY_RESULT:'success',SLE_QA_FULL_RESULT:'skipped',SLE_QA_SCOPED_RESULT:'skipped',SLE_QA_L1_RESULT:'skipped',SLE_QA_L2_RESULT:'skipped'};
+  const docs=[{status:'M',path:'governance/SLE_TECHNICAL_STANDARD.md'}];
+  assert.match(verifyReceipt(policy,docs,true),/NOT_APPLICABLE/);
+  for(const changes of [[],[...docs,{status:'M',path:'sites-p0-phase-a-20260926/app/foundation.tsx'}],[{status:'D',path:docs[0].path}],[{status:'M',path:'.github/workflows/english-manual-release-qa.yml'}]])assert.throws(()=>verifyReceipt(policy,changes,true));
+  assert.throws(()=>verifyReceipt(policy,docs,false));
+  assert.throws(()=>verifyReceipt({...policy,GITHUB_EVENT_NAME:'push'},docs,true));
+  assert.throws(()=>verifyReceipt({...policy,SLE_QA_POLICY_RESULT:'skipped'},docs,true));
+  assert.throws(()=>verifyReceipt({...policy,SLE_QA_MODE:'unknown'},docs,true));
+  const full={...policy,SLE_QA_MODE:'application',SLE_QA_TIER:'3',SLE_QA_FULL_RESULT:'success',SLE_QA_L1_RESULT:'success',SLE_QA_L2_RESULT:'success'};
+  assert.match(verifyReceipt(full,[],false),/Level 3/);
+  assert.throws(()=>verifyReceipt({...full,SLE_QA_FULL_RESULT:'skipped'},[],false));
+  assert.throws(()=>verifyReceipt({...full,SLE_QA_L2_RESULT:'failure'},[],false));
+  const scoped={...policy,SLE_QA_MODE:'application',SLE_QA_TIER:'2',SLE_QA_POLICY_CHANGE:'false',SLE_QA_SCOPED_RESULT:'success'};
+  assert.match(verifyReceipt(scoped,[],false),/Level 2/);
+  assert.throws(()=>verifyReceipt({...scoped,SLE_QA_SCOPED_RESULT:'skipped'},[],false));
+  console.log('QA_RECEIPT_SELF_TEST_PASS');
+ }
+ receiptSelfTest();
+ if(process.argv.includes('--verify-pr-result')){
+  const e=process.env,base=e.SLE_QA_BASE,head=e.GITHUB_SHA;
+  assert(/^[0-9a-f]{40}$/.test(base||'')&&/^[0-9a-f]{40}$/.test(head||'')&&base!==head,'Unverified PR identity');
+  const git=(...args)=>require('node:child_process').execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024});
+  assert.equal(git('rev-parse','HEAD').trim(),head);
+  git('merge-base','--is-ancestor',base,head);
+  const parts=git('diff','--name-status','--no-renames','-z',base,head).split('\0');
+  assert.equal(parts.pop(),'');assert.equal(parts.length%2,0);
+  const changes=[];for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
+  const prefix='sites-p0-phase-a-20260926';
+  const unchanged=e.SLE_QA_MODE==='policy-only'&&git('rev-parse',base+':'+prefix).trim()===git('rev-parse',head+':'+prefix).trim();
+  const summary=verifyReceipt(e,changes,unchanged);
+  console.log(summary);if(e.GITHUB_STEP_SUMMARY)fs.appendFileSync(e.GITHUB_STEP_SUMMARY,summary+'\n');
+ }
 console.log('CI_POLICY_PASS: single PR QA + owner-authorized main LIVE release, no Preview');
