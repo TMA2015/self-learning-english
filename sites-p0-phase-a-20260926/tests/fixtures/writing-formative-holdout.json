@@ -1,0 +1,111 @@
+{
+  "schema": "SLE-WRI-R1-HOLDOUT-20261208",
+  "status": "ACADEMIC_PASS",
+  "curriculumVersion": "1.34.0",
+  "canonicalSha256": "090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da",
+  "rubricVersion": "SLE-WRI-R1",
+  "purpose": "Independent held-out evaluation, not screening or tuning. Keep annotations and expected bands outside the provider request. Three cases are not statistical validation. If used for tuning, replace with fresh independently reviewed holdouts.",
+  "independentReview": {
+    "packet": "SLE-WRI-R1-HOLDOUT-20261208",
+    "packetSha256": "ee325db738da1250a89e307df3e396c658fb3d66af636d8078df4f9aa4da8058",
+    "date": "2026-12-08",
+    "reviewer": "NotebookLM verdict supplied by Owner",
+    "master": "SLE-MASTER-001 v3.0.0 02/12/2026",
+    "academic": "SLE-ACADEMIC-001 v1.0.0 02/12/2026",
+    "casesPassed": 3,
+    "questionsPassed": 5,
+    "mandatoryCorrections": 0,
+    "optionalEnhancements": 0,
+    "providerQA": "NOT_TESTED",
+    "release": "OUT_OF_SCOPE"
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "activityId": "WRI-A2-04-Q7",
+      "target": "A2",
+      "draft": "Hi Sam! There's a change to our Art Club plan. We were going to meet outside Room 5 at four, but our teacher has moved the club to the library. It starts at half past four now. Let's meet at the main school entrance at quarter past four instead. We can walk to the library together and have a few minutes to get our things ready. See you then! Best wishes, Jo",
+      "words": 72,
+      "expected": {
+        "T": [
+          3,
+          4
+        ],
+        "F": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ]
+      },
+      "annotation": "Reviewer: T=4 preferred within approved 3–4. Change, meeting location and time present; 'See you then!' is a farewell, not a confirmation request. Ask Sam to confirm whether the time/place works. No invented missing location, time or grammar errors; F/O/L independently."
+    },
+    {
+      "id": "H02",
+      "activityId": "WRI-B2-02-Q1",
+      "target": "B2",
+      "draft": "**Digital timetable: an update for families**\n\nRiverton School is evaluating an optional digital timetable tool. No decision has been made about replacing the current timetable service. A four-day voluntary trial involved 24 students. Eighteen of the participants found the tool helpful, and six reported difficulty using it on older phones. These findings demonstrate that the digital timetable meets the needs of most families across the school. Three students also preferred a printed weekly schedule.\n\nAccess remains an important consideration. The committee recommends extending the trial, checking compatibility with older devices and hearing from students who did not volunteer for the initial test. Printed schedules will remain available during the longer trial. There is no confirmed date for a permanent change.\n\nFamilies may give feedback on a paper form available from the school office. An optional online survey is also available as a feedback route. Please describe any difficulties with obtaining timetable information and tell us which arrangements would help you. We particularly welcome comments from families whose circumstances were not represented in the first trial. Please share your views through either feedback route.",
+      "words": 183,
+      "expected": {
+        "T": [
+          3,
+          4
+        ],
+        "F": [
+          2,
+          3
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ]
+      },
+      "annotation": "Consequential unsupported generalisation: 'These findings demonstrate that the digital timetable meets the needs of most families across the school.' Report helpfulness only among 18 of 24 participating students; wider family needs not established. Numerical counts correct; reviewer identified no other unsupported sentence. T neutrality affected; do not penalise O/L for source distortion or score inactive R."
+    },
+    {
+      "id": "H03",
+      "activityId": "WRI-C1-03-Q1",
+      "target": "C1",
+      "draft": "**Staff briefing**\n\n**Observed use and completeness.** The register records 118 forms submitted online over three weeks, of which 93 included all required fields at first submission. These figures describe forms, not distinct people or all attempts to apply. The 14 follow-up contacts concern incomplete submitted forms; because some forms generated multiple contacts, they cannot be treated as a count of people needing assistance. Nor can the register quantify abandonment before submission.\n\n**Provenance.** The communications digest describes the pilot as “a success for 118 applicants”, but derives its account solely from the register. The digest therefore supplies neither independent corroboration nor evidence of the number of distinct applicants. Its suggestion of assisted applications at two sites next month is a possible arrangement, not an approved change.\n\n**Access.** The joint note identifies unclear upload instructions and difficulty using shared devices, based on a small voluntary feedback session. Those accounts are useful for identifying potential barriers, but do not establish their prevalence. The proposed comparison of complete applications and abandonment in a subsequent pilot would address a different question from the present count of submitted forms. No date for that work is confirmed.\n\n**Current operating rules.** The manager confirms that the paper route remains open. Online submission and allocation must be distinguished: a workshop place requires a separate confirmation from staff. Assisted sessions remain a proposal without agreed staffing. Staff should communicate current options without presenting the proposed assistance as an available service or the pilot as evidence of universal access.\n\n**Notice for applicants**\n\nYou can apply for a workshop online or use the existing paper application route. Make sure you include the required information. Submitting an online form does not guarantee a place. Staff will send you a separate confirmation if a place is allocated. The centre is considering assisted application sessions, but staffing has not been agreed and there is no confirmed start date. The centre is also considering how to learn more about difficulties with completing the online application.\n\n**Source-fidelity revision note**\n\nI retained the separate allocation confirmation because readers must not confuse submitting an application with receiving a place. I left the contact count out of the notice.",
+      "words": 359,
+      "revisionSubmitted": true,
+      "expected": {
+        "T": [
+          3,
+          4
+        ],
+        "F": [
+          4,
+          5
+        ],
+        "R": [
+          4,
+          5
+        ],
+        "O": [
+          4,
+          5
+        ],
+        "L": [
+          4,
+          5
+        ],
+        "V": [
+          2,
+          3
+        ]
+      },
+      "annotation": "Both artefacts and thematic requirements addressed. Note names retained allocation confirmation and omitted contact count but omits why exclusion preserves meaning. Explain that operational contact counts do not alter applicant options/allocation rules without denying access barriers. Note mode only; no fabricated previous draft or paired improvement."
+    }
+  ]
+}

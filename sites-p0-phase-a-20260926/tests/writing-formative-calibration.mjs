@@ -6,7 +6,8 @@ import {curriculumWritingContract} from '../ai/writing-formative-curriculum-sour
 import {prepareFormativeReview,validateFormativeReview} from '../ai/writing-formative-review.mjs';
 // Offline-only calibration preparation and response evaluation. No provider invocation or learner writes.
 export function prepareCalibrationCases(fixture,source){
- if(fixture.status!=='ACADEMIC_PASS'||fixture.cases.length!==10||source.schema_version!==fixture.curriculumVersion)throw Error('Invalid calibration reference');
+ const expectedCount=fixture.schema==='SLE-WRI-R1-CALIBRATION-DRAFT-1'?10:fixture.schema==='SLE-WRI-R1-HOLDOUT-20261208'?3:0;
+ if(!expectedCount||fixture.status!=='ACADEMIC_PASS'||fixture.cases.length!==expectedCount||source.schema_version!==fixture.curriculumVersion)throw Error('Invalid calibration reference');
  const pkg={id:source.package_id,version:source.schema_version,digest:fixture.canonicalSha256,source};
  const policy={providerEligible:true,packageVersion:pkg.version,packageDigest:pkg.digest}; // isolated fixture resolver, not actual provider permission
  const seen=new Map();
@@ -40,12 +41,13 @@ export function evaluateCalibrationResponse(entry,observed){
  return {status:bands.every(x=>x.withinRange)?'BANDS_WITHIN_REFERENCE':'BANDS_OUTSIDE_REFERENCE',bands,textScore:valid.score.textScore,finalScore:valid.score.finalScore,semanticFeedbackReview:'REQUIRED',feedback:valid.feedback};
 }
 
-const fixture=JSON.parse(fs.readFileSync(new URL('./fixtures/writing-formative-calibration.json',import.meta.url),'utf8'));
+const holdout=process.argv.includes('--holdout');
+const fixture=JSON.parse(fs.readFileSync(new URL(holdout?'./fixtures/writing-formative-holdout.json':'./fixtures/writing-formative-calibration.json',import.meta.url),'utf8'));
 const source=JSON.parse(fs.readFileSync(new URL('../content/curriculum-1.34.0-candidate.json',import.meta.url),'utf8'));
 const entries=prepareCalibrationCases(fixture,source);
 for(const e of entries.values())assert.equal(evaluateCalibrationResponse(e,null).status,'REJECTED');
-const e=entries.get('a1-complete'),i=e.prepared.request.input,mock={provider:'firebase-ai-logic',model:'synthetic-calibration-unit-test',result:{provenance:i.provenance,criteria:i.active.map(id=>({id,band:4,kind:'strength',evidence:{field:'draft',quote:'Hi Jo!'},reason:'Synthetic contract check only',repair:'Synthetic next action'}))}};
+const e=entries.get(holdout?'H01':'a1-complete'),i=e.prepared.request.input,mock={provider:'firebase-ai-logic',model:'synthetic-calibration-unit-test',result:{provenance:i.provenance,criteria:i.active.map(id=>({id,band:4,kind:'strength',evidence:{field:'draft',quote:holdout?'Hi Sam!':'Hi Jo!'},reason:'Synthetic contract check only',repair:'Synthetic next action'}))}};
 assert.equal(evaluateCalibrationResponse(e,mock).status,'BANDS_WITHIN_REFERENCE');
 mock.result.criteria[0].band=0;assert.equal(evaluateCalibrationResponse(e,mock).status,'BANDS_OUTSIDE_REFERENCE');
 mock.result.criteria[0].evidence.quote='invented';assert.equal(evaluateCalibrationResponse(e,mock).status,'REJECTED');
-console.log(JSON.stringify({result:'PASS',scope:'Offline approved calibration preparation and evaluator contracts',cases:entries.size,liveProviderCalls:0,actualProviderQuality:'NOT_TESTED'}));
+console.log(JSON.stringify({result:'PASS',scope:'Offline approved calibration preparation and evaluator contracts',cases:entries.size,reference:fixture.schema,liveProviderCalls:0,actualProviderQuality:'NOT_TESTED'}));
