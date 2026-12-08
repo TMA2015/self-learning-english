@@ -13,7 +13,7 @@ type Digest=(value:unknown)=>Promise<string>;
 export async function requireBinding(v:string,hash:string,input:InteractiveBindingInput|undefined,digest:Digest):Promise<InteractivePilotBinding|undefined>{
  const expected=identities.find(x=>v===x.version||hash===x.packageHash);
  if(!expected)return undefined;
- const candidates=input===undefined?[]:Array.isArray(input)?input:[input];
+ const candidates:readonly InteractivePilotBinding[]=input===undefined?[]:Array.isArray(input)?input:[input as InteractivePilotBinding];
  const b=candidates.find(x=>x.manifest.version===v);
  if(v!==expected.version||hash!==expected.packageHash||!b||b.packageDigest!==expected.packageHash||
     b.manifest.version!==v||b.manifestDigest!==expected.manifestHash||await digest(b.manifest)!==expected.manifestHash)

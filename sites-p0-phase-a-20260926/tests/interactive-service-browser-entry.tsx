@@ -13,6 +13,8 @@ import {encodePilotValue,type InteractiveManifest,type InteractivePilotBinding,t
 import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository,type BrowserKeyValueStorage} from '../infrastructure/storage/browser-local-repositories';
 import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
 import source from '../content/curriculum-1.34.0-candidate.json';
+import nextSource from '../content/curriculum-1.36.0-candidate.json';
+import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
 import '../app/foundation-practice-compact.css';
@@ -137,6 +139,48 @@ async function run(){
   check(!row.evidence.some(e=>e.questionId===id)&&row.results?.find(q=>q.id===id)?.evidenceDisposition==='model-overlap','taught example evidence leaked');
  }
  check(JSON.stringify((await repo.attempts(owner)).find(x=>x.id===old.id))===immutableOld,'old attempt changed');
+ // Batch 02: import the isolated successor without modifying the bundled 1.35.0 baseline.
+ const next=nextSource as unknown as Seed;
+ const compatible=academicService(repo,learning,owner,interactiveReleases);
+ const beforeUpgrade=JSON.stringify(await repo.attempts(owner));
+ const adviceOld=await compatible.start('GRA-A2-12','pilot-136-old-draft');
+ const adviceAnswers=fullAnswers(candidate,adviceOld.lessonId);
+ const repair=byLesson(adviceOld.lessonId).find(g=>g.kind==='error')!;
+ adviceAnswers[repair.sourceIds[0]]=encodePilotValue(repair,{id:'w2',repair:'practice'});
+ await compatible.draft(adviceOld.id,adviceAnswers);
+ const draftBefore=JSON.stringify((await repo.attempts(owner)).find(a=>a.id===adviceOld.id));
+ await rejects(()=>service.preview(next),'1.36 import without its binding');
+ check(validateSeed(next).length===0,'Batch 02 schema');
+ await importSource(compatible,next);
+ check((await compatible.catalog()).curriculum1Projection==='1.36.0','Batch 02 projection');
+ check(JSON.stringify(guide(await compatible.catalog()))===JSON.stringify(guide(catalog)),'Batch 02 Unit mapping drift');
+ check(JSON.stringify((await repo.attempts(owner)).find(a=>a.id===adviceOld.id))===draftBefore,'upgrade changed old draft');
+ const oldAdviceResult=await compatible.submit(adviceOld.id);
+ check(oldAdviceResult.version==='1.35.0'&&oldAdviceResult.results?.every(q=>q.correct===true),'old advice answer contract');
+ const newAdvice=await compatible.start('GRA-A2-12','pilot-136-new-advice');
+ const newAnswers=fullAnswers(next,newAdvice.lessonId);
+ newAnswers[repair.sourceIds[0]]=encodePilotValue(repair,{id:'w2',repair:'practice'});
+ check(newAnswers['GRA-A2-12-Q5']==='should take','new advice key');
+ await compatible.draft(newAdvice.id,newAnswers);
+ const newAdviceResult=await compatible.submit(newAdvice.id);
+ check(newAdviceResult.version==='1.36.0'&&newAdviceResult.results?.every(q=>q.correct===true),'new advice answer contract');
+ check(!newAdviceResult.evidence.some(e=>byLesson('GRA-A2-12').some(g=>g.sourceIds.includes(e.questionId??''))),'cross-version repeat evidence leaked');
+ for(const id of ['GRA-A1-04','VOC-A2-03']){
+  const oldView=await compatible.lesson(id,'1.35.0');
+  check(!oldView.lesson.hasGuidedPractice,'new guided content leaked into old version');
+  const fresh=await compatible.start(id,'pilot-136-'+id);
+  const freshView=await compatible.lesson(id,'1.36.0');
+  check(freshView.lesson.hasGuidedPractice&&!('guidedGroups' in freshView.lesson),'Batch 02 public route');
+  await rejects(()=>compatible.guidedPractice(fresh.id),'Batch 02 pre-submit reveal');
+  const answers=fullAnswers(next,id);
+  await compatible.draft(fresh.id,answers);
+  const result=await compatible.submit(fresh.id);
+  const groups=(await compatible.guidedPractice(fresh.id)).groups;
+  check(result.results?.length===next.lessons.find(l=>l.id===id)!.activities.length&&groups.length===1&&groups[0].evidence_weight===0&&!!groups[0].transfer,'guided group or denominator drift');
+ }
+ const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
+ const final=await repo.attempts(owner);
+ check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
  // Real browser runtime on the runner's temporary loopback origin only.
  check(location.hostname==='127.0.0.1'&&localStorage.length===0,'clean isolated profile required');
  const originalFetch=window.fetch;
