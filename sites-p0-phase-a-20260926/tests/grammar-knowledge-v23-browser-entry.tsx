@@ -1,3 +1,4 @@
+import activeRelease from '../content/active-release.json';
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {StructuredGrammarNotes,structuredGrammarAvailable} from '../app/structured-grammar';
@@ -44,8 +45,13 @@ async function playerRoute(){
   await academic.start(LOCAL_OWNER_ID,saved);
  }
  const runtime=await localAcademicRuntime();
- const catalog=await runtime.service.catalog() as unknown as Catalog;
- check(catalog.version==='1.28.1','current browser curriculum');
+ const runtimeCatalog=await runtime.service.catalog();
+ const catalog=runtimeCatalog as unknown as Catalog;
+ // Check the independently reviewed active release, not an obsolete literal or the catalog itself.
+ const activeVersion=activeRelease.version;
+ check(catalog.version===activeVersion,'current browser curriculum: expected '+activeVersion+', got '+catalog.version);
+ const currentPackage=(await runtime.academic.packages()).find(p=>p.id===runtimeCatalog.packageId&&p.version===activeVersion);
+ check(currentPackage?.digest===activeRelease.canonicalSha256,'current browser package digest');
  const before=JSON.stringify(await runtime.academic.attempts(LOCAL_OWNER_ID));
  const packagesBefore=JSON.stringify((await runtime.academic.packages()).map(p=>({id:p.id,version:p.version,digest:p.digest})));
  let requests=0;
@@ -57,7 +63,7 @@ async function playerRoute(){
  check(overlay()?.getAttribute('data-lesson-id')===id,'correct lesson');
  const find=(label:string)=>[...shell.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.trim().startsWith(label));
  if(old){
-  check((await runtime.service.lesson(id,'1.18.1')).version==='1.18.1'&&(await runtime.service.lesson(id,'1.28.1')).version==='1.28.1','both immutable historical and current source available');
+  check((await runtime.service.lesson(id,'1.18.1')).version==='1.18.1'&&(await runtime.service.lesson(id,activeVersion)).version===activeVersion,'both immutable historical and current source available');
   check(!find('View archived notes')&&!find('View current lesson notes')&&!shell.textContent?.includes('This saved attempt uses content'),'no version-management clutter');
   find(draft?'Continue saved draft':'View saved result')!.click();await wait(()=>!!shell.querySelector('input[name="'+archive!.activities[0].id+'"]'),'historical practice');
   check(shell.querySelector<HTMLInputElement>('input[name="'+archive!.activities[0].id+'"][value="B"]')?.checked,'historical selected answer');

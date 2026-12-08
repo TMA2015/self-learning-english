@@ -15,7 +15,10 @@
     "qa:core": "node scripts/qa-free-first.mjs --core",
     "qa:full": "node scripts/qa-free-first.mjs --full",
     "qa:typecheck": "node scripts/compose-unit10-v121-candidate.cjs && tsc --noEmit --incremental false",
-    "qa:release": "node scripts/qa-release.mjs"
+    "qa:release": "node scripts/qa-release.mjs",
+    "qa:inventory": "node scripts/qa-free-first.mjs --inventory",
+    "qa:dev": "node scripts/qa-free-first.mjs --tests",
+    "qa:plan": "node scripts/qa-free-first.mjs --plan-diff"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

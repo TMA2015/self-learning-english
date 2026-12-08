@@ -17,7 +17,6 @@ assert.deepEqual(complete.unansweredIds,[]);
 assert.equal(listeningSubmitHint(complete),'3/3 answered · All questions answered.');
 const player=fs.readFileSync(path.join(root,'app/foundation.tsx'),'utf8');
 const css=fs.readFileSync(path.join(root,'app/globals.css'),'utf8');
-const service=fs.readFileSync(path.join(root,'application/academic-service.ts'),'utf8');
 const action=player.slice(player.indexOf('async function submit('),player.indexOf('async function play()'));
 assert.ok(action.includes("lesson.module==='listening'&&listeningProgress?.unansweredIds.length"),'client preflight scoped to Listening');
 assert.ok(action.indexOf('unansweredIds.length')<action.indexOf('await saveDraft()'),'incomplete submit blocked before any submission call');
@@ -29,11 +28,7 @@ assert.ok(player.includes('foundation-listening-completion')&&player.includes('l
 assert.ok(player.includes('foundation-question-warning')&&player.includes('foundation-submit-warning'),'inline missing-question warning');
 assert.ok(player.includes('role="alert"')&&player.includes('aria-live="polite"'),'screen-reader announcements');
 assert.ok(css.includes('.foundation-question.is-unanswered')&&css.includes('@media(max-width:600px)'),'mobile highlighted question');
-const submitService=service.slice(service.indexOf('async function submit('),service.indexOf('async function skipListening('));
-assert.ok(submitService.includes("answers=pilot?projectedPilotAnswers(pilot.independent,a.answers):a.answers"),'raw answers retained when no interaction is bound');
-assert.ok(submitService.includes("if(l.activities.some(q=>q.type!=='extended_response'?!answers[q.id]?.trim():!answers[q.id]?.trim()&&!a.audio))throw new AcademicError('Answer each question;"),'server rejects missing/blank objective answers after projection');
-assert.ok(submitService.indexOf("Answer each question;")<submitService.indexOf('repo.finish(owner,next)'),'validation precedes persistence');
-assert.ok(service.includes("if(l.module==='listening'&&!a.playbackCompleted)"),'audio completion guard unchanged');
 assert.ok(player.includes("setDraftFeedback({kind:'saved',at:Date.now()})"),'server-confirmed draft status preserved');
 assert.ok(player.includes('await refresh();onEvidence?.()'),'normal successful score and refresh preserved');
-console.log('PASS: blank and whitespace answers, inline Listening warning, mobile first-unanswered focus, unchanged server/audio/draft safeguards.');
+// Authoritative submit, playback and persistence behavior is covered by academic.cjs.
+console.log('PASS: Listening completeness/hint behavior and client wiring assertions (not browser or service QA).');
