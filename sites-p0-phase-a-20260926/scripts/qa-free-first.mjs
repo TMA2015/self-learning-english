@@ -1,4 +1,4 @@
-import {spawnSync} from "node:child_process";
+import {spawnSync,execFileSync} from "node:child_process";
 import path from "node:path";
 import fs from "node:fs";
 import scopedRegistry from "./qa-scope-registry.cjs";
@@ -358,9 +358,11 @@ if(releaseTests.some(name=>!full.includes(name)))
 
 export function runTests(tests,suite=mode){
 for(const test of tests){
-  const relative=path.join("tests",test);
-  console.log("\n=== "+suite.toUpperCase()+" QA: "+relative+" ===");
-  const result=spawnSync(process.execPath,[relative,...qaTestArgs(test)],{
+  const explicit=suite==="development-explicit"&&Object.hasOwn(scopedRegistry.developmentChecks,test)?scopedRegistry.developmentChecks[test]:null;
+  const relative=path.join("tests",explicit?.file??test);
+  const flags=explicit?.args??qaTestArgs(test);
+  console.log("\n=== "+suite.toUpperCase()+" QA: "+[relative,...flags].join(" ")+" ===");
+  const result=spawnSync(process.execPath,[relative,...flags],{
     cwd:root,
     stdio:"inherit",
     env:{...process.env,QA_AGGREGATE:"1"},
@@ -384,35 +386,82 @@ export function qaInventory(){
     const relative=path.join(dir,e.name);
     return e.isDirectory()?walk(relative):[relative.split(path.sep).join("/")];
   });
-  const groups={releaseL3:[],scopedReleaseOnly:[],developmentOrHistorical:[],retired:[],notDirectlyRegistered:[],support:[]};
+  const groups={releaseL3:[],scopedReleaseOnly:[],developmentOnly:[],developmentOrHistorical:[],retired:[],notDirectlyRegistered:[],support:[]};
   const active=new Set([...releaseTests,...standaloneGates]);
   const scoped=new Set([...scopedRegistry.scopedCommon,...scopedRegistry.scopedLevel2,...Object.values(scopedRegistry.groups).flatMap(g=>g.tests)]);
   const other=new Set(fullTests);
+  const dev=new Set(Object.values(scopedRegistry.developmentChecks).map(x=>x.file));
   for(const file of walk("").sort()){
     if(active.has(file))groups.releaseL3.push(file);
     else if(scoped.has(file))groups.scopedReleaseOnly.push(file);
     else if(Object.hasOwn(archivedChecks,file))groups.retired.push(file);
+    else if(dev.has(file))groups.developmentOnly.push(file);
     else if(other.has(file))groups.developmentOrHistorical.push(file);
     else if(/\.(cjs|mjs|py)$/.test(file)&&!file.includes("/"))groups.notDirectlyRegistered.push(file);
     else groups.support.push(file);
   }
   const all=new Set(Object.values(groups).flat());
-  for(const file of [...active,...scoped,...other,...Object.keys(archivedChecks)])if(!all.has(file))throw Error("Missing registered QA file: "+file);
+  for(const file of [...active,...scoped,...dev,...other,...Object.keys(archivedChecks)])if(!all.has(file))throw Error("Missing registered QA file: "+file);
   return {scope:"direct runner membership only; indirect calls/manual fixtures are not inferred; not a coverage or retirement verdict",total:all.size,counts:Object.fromEntries(Object.entries(groups).map(([key,files])=>[key,files.length])),groups};
 }
 export function selectDevelopmentTests(names){
   if(!names.length)throw Error("Specify at least one registered test; no implicit full run");
-  const allowed=new Set([...fullTests,...releaseTests]);
+  const allowed=new Set([...fullTests,...releaseTests,...Object.keys(scopedRegistry.developmentChecks)]);
   if(names.some(name=>!allowed.has(name)))throw Error("Unknown or retired test; inspect qa:inventory");
   return [...new Set(names)];
+}
+// Planner only: no application execution, no release receipt, no fallback
+// full run. A HOLD still reports known affected tests for development.
+export function planDevelopment(changes){
+  const prefix="sites-p0-phase-a-20260926/";
+  const domains=new Set(),tests=new Set(),review=[];
+  const registry={
+    ...Object.fromEntries(Object.entries(scopedRegistry.groups).map(([name,g])=>["knowledge-"+name,{paths:[g.css,g.component,...g.content],tests:g.tests,reviewRequired:true}])),
+    ...scopedRegistry.developmentGroups
+  };
+  for(const change of changes){
+    const file=change.path.startsWith(prefix)?change.path.slice(prefix.length):null;
+    if(change.status!=="M"||!file){review.push(change);continue;}
+    const matches=Object.entries(registry).filter(([,g])=>g.paths.includes(file));
+    if(!matches.length){review.push(change);continue;}
+    for(const [name,g] of matches){
+      domains.add(name);
+      for(const test of g.tests)tests.add(test);
+    }
+    if(matches.some(([,g])=>g.reviewRequired))review.push(change);
+  }
+  const names=tests.size?selectDevelopmentTests([...tests]):[];
+  return {stage:"development-plan",status:!changes.length?"NO_CHANGES":review.length?"HOLD_REVIEW":"PROPOSED",domains:[...domains].sort(),changedPaths:changes,reviewRequired:review,tests:names,
+    commands:names.length?[["pnpm","qa:typecheck"],["pnpm","qa:dev",...names]]:[],releaseReceipt:false,
+    note:"Suggested affected checks only. Review consumer/dependency delta before execution; unknown, added, deleted, renamed or shared/protected paths require review. No release tier or PASS assigned."};
+}
+function committedDiff(base){
+  if(!/^[0-9a-f]{40}$/.test(base??""))throw Error("Supply exact 40-character base commit SHA");
+  const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:16*1024*1024});
+  const repo=git("rev-parse","--show-toplevel").trim();
+  const fromRoot=(...args)=>execFileSync("git",["-C",repo,...args],{encoding:"utf8",maxBuffer:16*1024*1024});
+  if(fromRoot("status","--porcelain=v1","--untracked-files=all").trim())throw Error("Commit or remove working-tree changes before planning exact diff");
+  const head=fromRoot("rev-parse","HEAD").trim();
+  if(fromRoot("rev-parse","--verify",base+"^{commit}").trim()!==base)throw Error("Base must be an exact commit");
+  fromRoot("merge-base","--is-ancestor",base,head);
+  const raw=fromRoot("diff","--name-status","--no-renames","-z",base,head,"--");
+  const parts=raw?raw.split("\0").slice(0,-1):[];
+  if(parts.length%2)throw Error("Unrecognized diff format");
+  const changes=[];
+  for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
+  return {base,head,...planDevelopment(changes)};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
   const args=process.argv.slice(2);
   if(args[0]==="--inventory"){
     if(args.length!==1)throw Error("--inventory does not run tests");
     console.log(JSON.stringify(qaInventory(),null,2));
+  }else if(args[0]==="--plan-diff"){
+    if(args.length!==2)throw Error("Usage: pnpm qa:plan <base-commit-sha>");
+    const plan=committedDiff(args[1]);console.log(JSON.stringify(plan,null,2));
+    if(plan.status==="HOLD_REVIEW")process.exitCode=2;
   }else if(args[0]==="--tests"){
     runTests(selectDevelopmentTests(args.slice(1)),"development-explicit");
   }else if(args.length===0||args.length===1&&["--core","--full","--preflight-v1281"].includes(args[0]))runTests(selected);
-  else throw Error("Unknown QA arguments; use --inventory, --tests <name...>, --core or --full");
+  else throw Error("Unknown QA arguments; use --inventory, --plan-diff <base>, --tests <name...>, --core or --full");
 }
