@@ -1,0 +1,172 @@
+{
+  "packet": "SLE-ILE-257-B02-20261208-R2",
+  "academicVerdict": "PASS",
+  "r1PacketSha256": "aa7b377674583e761a88020830d5c1ae4b98ba29f5dd793100258b2d249a0585",
+  "r2PacketSha256": "82fcb28bdae7e9b00966812967e6f9bad0796632c94d761ca1d7daee98aa4a53",
+  "baseVersion": "1.35.0",
+  "baseDigest": "67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9",
+  "version": "1.36.0",
+  "corrections": [
+    {
+      "id": "GRA-A2-12-Q5",
+      "oldPrompt": "Write only the missing phrase: You ___ more water on hot days. Use should + drink.",
+      "oldAnswers": [
+        "should drink"
+      ],
+      "prompt": "Your friend feels tired after studying for hours. Complete the advice with should or shouldn't and the verb in brackets: You ___ a short break. (take)",
+      "accepted_answers": [
+        "should take"
+      ],
+      "explanation_en": "Should take gives clear positive advice with the base verb take."
+    },
+    {
+      "id": "GRA-A2-12-Q6",
+      "oldPrompt": "Write only the missing phrase: You ___ that heavy bag alone. Use shouldn't + carry.",
+      "oldAnswers": [
+        "shouldn't carry",
+        "shouldn’t carry",
+        "should not carry"
+      ],
+      "prompt": "Your friend has hurt their wrist. Complete the advice with should or shouldn't and the verb in brackets: You ___ that heavy bag by yourself. (carry)",
+      "accepted_answers": [
+        "shouldn't carry",
+        "shouldn’t carry",
+        "should not carry"
+      ],
+      "explanation_en": "Negative advice accepts shouldn't/shouldn’t carry and the full form should not carry."
+    }
+  ],
+  "guidedGroups": [
+    {
+      "id": "GRA-A1-04-GUIDED-ARTICLES-01",
+      "lessonId": "GRA-A1-04",
+      "kind": "sort",
+      "prompt": "Put each phrase under a or an.",
+      "evidence_weight": 0,
+      "placement": "post-submit-or-separate-guided",
+      "relatedSourceIds": [
+        "GRA-A1-04-Q1",
+        "GRA-A1-04-Q3",
+        "GRA-A1-04-Q7"
+      ],
+      "items": [
+        {
+          "id": "c1",
+          "text": "old bag"
+        },
+        {
+          "id": "c2",
+          "text": "bike"
+        },
+        {
+          "id": "c3",
+          "text": "egg"
+        },
+        {
+          "id": "c4",
+          "text": "useful map"
+        },
+        {
+          "id": "c5",
+          "text": "apple"
+        },
+        {
+          "id": "c6",
+          "text": "yellow hat"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "an",
+          "text": "an"
+        }
+      ],
+      "key": {
+        "c1": "an",
+        "c2": "a",
+        "c3": "an",
+        "c4": "a",
+        "c5": "an",
+        "c6": "a"
+      },
+      "explanations": {
+        "c1": "Old begins with a vowel sound.",
+        "c2": "Bike begins with a consonant sound.",
+        "c3": "Egg begins with a vowel sound.",
+        "c4": "Useful starts with a /j/ sound, like yes, so use a.",
+        "c5": "Apple begins with a vowel sound.",
+        "c6": "Yellow begins with a /j/ sound, a consonant sound."
+      },
+      "summary": "Choose a or an by the sound that comes next, not just the first written letter.",
+      "transfer": "Say one new phrase using a and one using an."
+    },
+    {
+      "id": "VOC-A2-03-GUIDED-SHOPPING-01",
+      "lessonId": "VOC-A2-03",
+      "kind": "matching",
+      "prompt": "Match each shopping phrase to the situation where it fits.",
+      "evidence_weight": 0,
+      "placement": "post-submit-or-separate-guided",
+      "relatedSourceIds": [
+        "VOC-A2-03-Q2",
+        "VOC-A2-03-Q3",
+        "VOC-A2-03-Q6",
+        "VOC-A2-03-Q10",
+        "VOC-A2-03-Q11"
+      ],
+      "items": [
+        {
+          "id": "p1",
+          "text": "ask for a refund"
+        },
+        {
+          "id": "p2",
+          "text": "keep the receipt"
+        },
+        {
+          "id": "p3",
+          "text": "try on a jacket"
+        },
+        {
+          "id": "p4",
+          "text": "exchange a shirt"
+        }
+      ],
+      "options": [
+        {
+          "id": "s1",
+          "text": "You want to see whether a jacket fits before buying it."
+        },
+        {
+          "id": "s2",
+          "text": "You want to swap a shirt for another size, and the shop allows it."
+        },
+        {
+          "id": "s3",
+          "text": "You want to have proof that you paid."
+        },
+        {
+          "id": "s4",
+          "text": "A broken item is eligible for money back under the shop's rules."
+        }
+      ],
+      "key": {
+        "p1": "s4",
+        "p2": "s3",
+        "p3": "s1",
+        "p4": "s2"
+      },
+      "explanations": {
+        "p1": "A refund is money returned to you.",
+        "p2": "A receipt is a record of the purchase.",
+        "p3": "Try on means put on clothing to see whether it fits.",
+        "p4": "Exchange means swap an item for another one; the shop's policy may apply."
+      },
+      "transfer": "Choose one situation and say a polite request in your own words."
+    }
+  ]
+}
