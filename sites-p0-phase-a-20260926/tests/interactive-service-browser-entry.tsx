@@ -1,3 +1,6 @@
+import {FoundationDemo} from '../app/foundation';
+import {matchesCurriculum1Package,hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
+import {unitGuideForCatalog} from '../domain/unit-guide-60';
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {academicService,sourceDigest} from '../application/academic-service';
@@ -36,11 +39,28 @@ async function run(){
   const preview=await svc.preview(seed);check(!preview.errors.length,'preview: '+preview.errors.join('; '));await svc.importPackage(seed,preview.token,true);
  };
  await importSource(legacy,base);
+ const baseCatalog=await legacy.catalog();
  const old=await legacy.start('GRA-A1-08','pilot-old-0001');
  const fullAnswers=(seed:Seed,id:string)=>Object.fromEntries(seed.lessons.find(l=>l.id===id)!.activities.map(q=>[q.id,q.answer?.correct_option_id??q.answer?.accepted_answers?.[0]??'']));
  await legacy.draft(old.id,fullAnswers(base,old.lessonId));
  const service=academicService(repo,learning,owner,binding);
  await importSource(service,candidate);
+ const catalog=await service.catalog();
+ check(baseCatalog.curriculum1Projection==='1.34.0'&&catalog.curriculum1Projection==='1.35.0','catalog version binding');
+ check(!matchesCurriculum1Package('1.35.0',baseDigest)&&!matchesCurriculum1Package('1.34.0',binding.packageDigest)&&!matchesCurriculum1Package('1.36.0',binding.packageDigest),'cross-bound digest');
+ const guide=(c:typeof catalog)=>unitGuideForCatalog(c.lessons!,c.course?.sequence,c.curriculum1Projection);
+ check(JSON.stringify(guide(baseCatalog))===JSON.stringify(guide(catalog)),'unit navigation drift');
+ for(const seed of [base,candidate]){
+  const writing=(await service.lesson('WRI-A1-01',seed.schema_version)).lesson;
+  check(hasCurriculum1Projection({...seed.lessons.find(l=>l.id===writing.id)!,curriculum1Projection:writing.curriculum1Projection},seed.schema_version),'Writing projection');
+  check(JSON.stringify(seed.lessons.filter(l=>l.module==='writing'))===JSON.stringify(base.lessons.filter(l=>l.module==='writing')),'review source drift');
+ }
+ const task=candidate.lessons.find(l=>l.id==='WRI-A1-01')!.activities.find(q=>q.type==='extended_response')!;
+ const plan=JSON.stringify({format:'SLE_WRITING_STUDIO_V1',task:task.prompt,template:'a1-free',draft:'',versions:[],groups:[{title:'Ideas',notes:['Synthetic']}]});
+ const writingAttempt=await service.start('WRI-A1-01','pilot-writing-0001');
+ await service.draft(writingAttempt.id,{},undefined,{[task.id]:plan});
+ await rejects(()=>service.draft(writingAttempt.id,{},undefined,{[task.id]:plan.replace('a1-free','b1-free')}),'mismatched plan accepted');
+ check((await repo.attempts(owner)).find(a=>a.id===writingAttempt.id)?.studioPlans?.[task.id]===plan,'plan not preserved');
  const oldView=await service.lesson(old.lessonId,old.version);
  check(!('interactivePractice' in oldView.lesson),'historical view unchanged');
  const oldResult=await service.submit(old.id);check(oldResult.version===base.schema_version&&oldResult.results?.every(x=>x.correct===true),'historical submit uses original source');
@@ -115,7 +135,31 @@ async function run(){
   check(!row.evidence.some(e=>e.questionId===id)&&row.results?.find(q=>q.id===id)?.evidenceDisposition==='model-overlap','taught example evidence leaked');
  }
  check(JSON.stringify((await repo.attempts(owner)).find(x=>x.id===old.id))===immutableOld,'old attempt changed');
- // Native component smoke using the real keyless service descriptor; no full Foundation route claim.
+ // Mount the real Foundation player with isolated in-process HTTP transport.
+ const route=academicService(repo,learning,'route-owner',binding);
+ const originalFetch=window.fetch;
+ window.fetch=async(url,init)=>{
+  const u=new URL(String(url),location.href),params=u.searchParams;
+  if(u.origin!==location.origin||u.pathname!=='/api/foundation')throw Error('Unexpected external request');
+  const body=JSON.parse(String(init?.body??'{}'));
+  if(body.action&&!['start','draft'].includes(body.action))throw Error('Unexpected action');
+  return Response.json(body.action==='start'?await route.start(body.lessonId,body.id):
+   body.action==='draft'?await route.draft(body.id,body.answers):
+   params.has('lesson')?await route.lesson(params.get('lesson')!,params.get('version')??undefined):await route.catalog());
+ };
+ const mount=document.createElement('div');document.body.appendChild(mount);
+ const root=createRoot(mount);
+ function Route(){const [id,setId]=useState('GRA-A2-12');return <FoundationDemo skill="grammar" requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
+ const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text);
+ try{
+  root.render(<Route/>);
+  await until(()=>!!button('Start practice'),'Foundation overview');
+  button('Start practice')!.click();
+  await until(()=>!!button('practises'),'Foundation native player');
+  button('practises')!.click();
+  await until(()=>!!mount.querySelector('.sle-repair-label input'),'Foundation repair field');
+ }finally{root.unmount();mount.remove();window.fetch=originalFetch}
+ // Native component serialization.
  const view=await service.lesson('GRA-A2-12',candidate.schema_version);
  const error=view.lesson.interactivePractice!.find(g=>g.kind==='error') as IndependentInteraction;
  let current='';

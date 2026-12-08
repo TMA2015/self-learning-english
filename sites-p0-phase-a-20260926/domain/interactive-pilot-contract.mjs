@@ -4,6 +4,7 @@
 import {uniqueIds,validPairs,checkTileSequence} from './interactive-practice.mjs';
 const clone=v=>JSON.parse(JSON.stringify(v));
 const normalization=['trim','casefold','collapse_spaces','strip_terminal_punctuation'];
+/** @returns {never} */
 const fail=message=>{throw new Error('Interactive pilot: '+message)};
 const require=(ok,message)=>{if(!ok)fail(message)};
 const record=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -98,6 +99,7 @@ const parse=value=>{try{return JSON.parse(value)}catch{return null}};
 /** Serialize real controlled state into existing string-valued per-question fields.
  * Unanswered values are empty; partial sequence/repair state is saved losslessly.
  * No answer is inferred from a key, and unrelated fields remain owned by the parent. */
+/** @returns {Record<string,string>} */
 export function encodeInteractiveResponse(g,value){
  require(g.evidence_weight===1&&Array.isArray(g.sourceIds)&&['gap','error','evidence'].includes(g.kind),'guided or unsupported academic response');
  const one=g.sourceIds[0];
@@ -109,7 +111,7 @@ export function encodeInteractiveResponse(g,value){
   require(record(value)&&Object.keys(value).length===2&&typeof value.id==='string'&&typeof value.repair==='string'&&value.repair.length<=1000&&(!value.id?!value.repair:ids(g.words).includes(value.id)),'invalid repair response');
   return {[one]:value.id?JSON.stringify({id:value.id,repair:value.repair}):''};
  }
- fail('unsupported response');
+ return fail('unsupported response');
 }
 export function decodeInteractiveResponse(g,answers){
  require(g.evidence_weight===1&&Array.isArray(g.sourceIds)&&['gap','error','evidence'].includes(g.kind),'guided or unsupported saved response');
