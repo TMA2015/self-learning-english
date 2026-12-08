@@ -15,7 +15,7 @@ for(const lesson of lessons)for(const showVi of [false,true]){
  assert.equal(html.includes('lang="vi"'),showVi,lesson.id+' bilingual heading');
  // Current revised source uses source-driven example cards instead of the old
  // fixed demos. Test the content actually supplied, not historic wording.
- if(source.schema_version==='1.34.0'&&['WRI-A2-03','LIS-A1-02','PRO-A2-03'].includes(lesson.id)){
+ if(['1.34.0','1.35.0'].includes(source.schema_version)&&['WRI-A2-03','LIS-A1-02','PRO-A2-03'].includes(lesson.id)){
   for(const example of lesson.examples){
    const ix=example.indexOf(' · '),labeled=ix>0&&ix<35;
    const text=learnerLessonText(labeled?example.slice(ix+3):example);

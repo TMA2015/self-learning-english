@@ -13,4 +13,10 @@ const html=renderToStaticMarkup(React.createElement(ShortPracticeResponse,{mode,
 assert(html.includes('foundation-inline-blank'));assert(html.includes('value="We"'));assert(!html.includes('placeholder='));
 assert(html.includes('Complete: Nam and I are friends. '));assert(html.includes(' walk to school together.'));
 assert(!html.includes('accepted_answers'));
+assert(!html.includes('Answer format:'),'Inline blank does not need a duplicate format instruction');
+assert(!html.includes('aria-describedby='),'Inline input must not reference an absent hint');
+const standalonePrompt='Write the possessive adjective for we.';
+const standalone=renderToStaticMarkup(React.createElement(ShortPracticeResponse,{mode:shortPracticeMode(standalonePrompt,'our'),prompt:standalonePrompt,id:'Q4',value:'our',onChange(){}}));
+assert(standalone.includes('Answer format:'),'Separate input retains format instruction');
+assert(standalone.includes('aria-describedby="Q4-format"')&&standalone.includes('id="Q4-format"'),'Separate input has a valid accessible description');
 console.log(JSON.stringify({result:'PASS',gate:'SLE_ADAPTIVE_PRACTICE_V31_UNIT',columnCases:10,gapCases:8,originalValuePreserved:true,answerKeyIndependent:true}));

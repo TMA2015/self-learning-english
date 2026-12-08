@@ -1,11 +1,11 @@
 'use client';
 import {useId,useRef,useState} from 'react';
-import {curriculum1Binding,routePlaybackComplete} from '../domain/curriculum1-knowledge-projection';
+import {curriculum1BindingFor,routePlaybackComplete} from '../domain/curriculum1-knowledge-projection';
 import approved from '../content/curriculum1-unit-transfer.json';
 
 type Task=(typeof approved.tasks)[number];
 export function UnitTransferPractice({unitId,projectionVersion}:{unitId:string;projectionVersion?:string}){
- if(!curriculum1Binding||projectionVersion!==curriculum1Binding.version)return null;
+ if(!curriculum1BindingFor(projectionVersion))return null;
  const task=approved.tasks.find(t=>t.unit===unitId);
  if(unitId==='C2-U10')return <section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>The reviewed report and separate interview are not available for practice yet. Writing delivery and validated review are pending. No score.</p></section>;
  return task?<Transfer key={task.id+'@'+projectionVersion} task={task}/>:null;

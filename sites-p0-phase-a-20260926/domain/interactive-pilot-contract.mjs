@@ -1,0 +1,88 @@
+// Draft-only adapter for the interactive pilot. No import, release, storage or grading side effects.
+// Existing AcademicAttempt.answers remains Record<string,string>. A new content version is mandatory
+// when the task/answer representation changes. The existing grader will receive projected strings.
+import {uniqueIds,validPairs,checkTileSequence} from './interactive-practice.mjs';
+const clone=v=>JSON.parse(JSON.stringify(v));
+const normalization=['trim','casefold','collapse_spaces','strip_terminal_punctuation'];
+/** @returns {never} */
+const fail=message=>{throw new Error('Interactive pilot: '+message)};
+const require=(ok,message)=>{if(!ok)fail(message)};
+const record=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const ids=tokens=>tokens.map(t=>t.id);
+const validTokens=tokens=>Array.isArray(tokens)&&tokens.length>0&&tokens.every(t=>record(t)&&typeof t.id==='string'&&typeof t.text==='string'&&!!t.text.trim())&&uniqueIds(ids(tokens));
+const sameSet=(a,b)=>a.length===b.length&&uniqueIds(a)&&uniqueIds(b)&&a.every(id=>b.includes(id));
+const hexDigest=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+const version=v=>typeof v==='string'&&/^\d+\.\d+\.\d+$/.test(v);
+const newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]>y[i];return false};
+const textFor=(tokens,id)=>tokens.find(t=>t.id===id)?.text;
+const phrase=(tiles,order)=>order.map(id=>textFor(tiles,id)).join(' ');
+const short=(q,prompt,accepted,explanation)=>{
+ const {options,...rest}=q;
+ require(Array.isArray(accepted)&&accepted.length>0&&accepted.every(s=>typeof s==='string'&&s.trim()),'invalid derived short answer '+q.id);
+ return {...rest,type:'short_answer',prompt,answer:{accepted_answers:accepted,normalization:[...normalization]},feedback:{explanation_en:explanation}};
+};
+
+/** Compile a review candidate, not a released package. baseDigest is the canonical digest
+ * computed by the existing package service (not a client claim). New version is explicit.
+ * Independent groups map to source question IDs; guided practice has no academic score slot.
+ */
+export function compileInteractivePilot(source,fixture,baseDigest,candidateVersion){
+ require(source.schema_version===fixture.curriculumVersion&&hexDigest(baseDigest)&&baseDigest===fixture.curriculumCanonicalSha256,'wrong baseline');
+ require(version(candidateVersion)&&newer(candidateVersion,source.schema_version),'new content version required');
+ const candidate=clone(source);candidate.schema_version=candidateVersion;
+ const groups=[],guidedGroups=[],seen=new Set();
+ for(const spec of [...fixture.mixedPractice.items,...fixture.additionalConversions.items]){
+  const lesson=candidate.lessons.find(l=>l.id===spec.lessonId);
+  require(lesson&&['grammar','vocabulary','reading'].includes(lesson.module)&&lesson.cefr_target===spec.cefr,'unsupported lesson '+spec.lessonId);
+  require(Array.isArray(spec.sourceIds)&&spec.sourceIds.length&&uniqueIds(spec.sourceIds),'bad source IDs');
+  const originals=spec.sourceIds.map(id=>lesson.activities.find(q=>q.id===id));
+  require(originals.every(q=>q&&q.type!=='extended_response'&&q.evidence_weight===1&&!seen.has(q.id)),'unknown/duplicate/non-objective source');
+  spec.sourceIds.forEach(id=>seen.add(id));
+  const guided=['sequence','matching','sort'].includes(spec.kind);
+  require(spec.evidence_weight===(guided?0:1),'R1 evidence disposition mismatch');
+  const g={id:spec.sourceIds[0]+'-interactive',lessonId:lesson.id,kind:spec.kind,sourceIds:[...spec.sourceIds],prompt:spec.prompt,evidence_weight:spec.evidence_weight};
+  const replace=(id,next)=>{const at=lesson.activities.findIndex(q=>q.id===id);require(at>=0,'missing source');lesson.activities[at]=next};
+  const q=originals[0];
+  if(spec.kind==='sequence'){
+   require(originals.length===1&&q.type==='short_answer'&&validTokens(spec.tiles)&&checkTileSequence(ids(spec.tiles),[],spec.accepted)==='incomplete','bad sequence');
+   const accepted=spec.accepted.map(order=>phrase(spec.tiles,order));
+   require(accepted.every(a=>a.trim()),'invalid guided sequence');
+   require(spec.inline&&typeof spec.inline.before==='string'&&typeof spec.inline.after==='string','inline context required');
+   Object.assign(g,{tiles:clone(spec.tiles),inline:clone(spec.inline)});
+   Object.assign(g,{accepted:clone(spec.accepted),explanation:spec.explanation});
+  }else if(spec.kind==='gap'){
+   require(originals.length===1&&q.type==='single_choice'&&validTokens(spec.options)&&sameSet(ids(spec.options),ids(q.options))&&spec.options.every(o=>textFor(q.options,o.id)===o.text)&&spec.key===q.answer.correct_option_id,'gap key/options drift');
+   require(typeof spec.before==='string'&&typeof spec.after==='string'&&q.prompt.includes(spec.before+'___'+spec.after),'gap context drift');
+   Object.assign(g,{options:clone(spec.options),before:spec.before,after:spec.after});
+   // Identical original task and options; no change to underlying question.
+  }else if(spec.kind==='matching'||spec.kind==='sort'){
+   const matching=spec.kind==='matching',items=matching?spec.left:spec.cards,options=matching?spec.right:spec.zones;
+   const mapping=matching?spec.pairSourceIds:spec.sourceByCard,key=matching?spec.answer:spec.key;
+   require(validTokens(items)&&validTokens(options)&&record(mapping)&&record(key)&&sameSet(Object.keys(mapping),ids(items))&&sameSet(Object.values(mapping),spec.sourceIds)&&sameSet(Object.keys(key),ids(items))&&items.every(t=>ids(options).includes(key[t.id])),'bad grouped mapping');
+   if(matching)require(validPairs(ids(items),ids(options),key),'invalid one-to-one key');
+   Object.assign(g,{items:clone(items),options:clone(options),sourceByItem:clone(mapping)});
+   Object.assign(g,{key:clone(key),explanations:clone(spec.explanations)});
+  }else if(spec.kind==='error'){
+   require(originals.length===1&&validTokens(spec.words)&&ids(spec.words).includes(spec.key)&&Array.isArray(spec.accepted)&&spec.accepted.length,'bad repair');
+   Object.assign(g,{words:clone(spec.words)});
+   replace(q.id,short(q,spec.prompt+' '+spec.words.map(w=>w.text).join(' '),spec.accepted.map(r=>textFor(spec.words,spec.key)+' -> '+r),spec.explanation));
+  }else if(spec.kind==='evidence'){
+   require(originals.length===1&&lesson.module==='reading'&&validTokens(spec.sentences)&&ids(spec.sentences).includes(spec.key)&&lesson.reading_asset?.id===spec.readingAssetId&&spec.sentences.map(s=>s.text).join(' ')===lesson.reading_asset.body,'reading asset mismatch');
+   Object.assign(g,{sentences:clone(spec.sentences),readingAssetId:spec.readingAssetId});
+   require(sameSet(spec.skill_tags??[],['reading.detail']),'R1 reading tag required');
+   replace(q.id,{...short(q,spec.prompt,[textFor(spec.sentences,spec.key)],spec.explanation),skill_tags:['reading.detail']});
+  }else fail('unsupported renderer');
+  if(guided){
+   // No AcademicAttempt slot; preserve original questions and isolate guided keys.
+   const {sourceIds,sourceByItem,...practice}=g;
+   guidedGroups.push({...practice,relatedSourceIds:sourceIds,placement:'post-submit-or-separate-guided'});
+  }else groups.push(g);
+ }
+ return {status:'author-draft',source:candidate,manifest:{format:2,packageId:source.package_id,baseVersion:source.schema_version,baseDigest,version:candidateVersion,groups,guidedGroups}};
+}
+
+/** Bind only to a trusted immutable package with the independently approved digest.
+ * The manifest must itself be the trusted reviewed artifact, pinned together with the package.
+ * This is a contract helper, not authorization to activate the draft.
+ * Legacy attempts return null; a mismatched candidate fails closed. */
+export {resolveInteractiveGroups,encodeInteractiveResponse,decodeInteractiveResponse,projectInteractiveAnswers} from './interactive-response.ts';

@@ -376,7 +376,7 @@ export default function Home(){
    (state.foundationWritingV1&&state.foundationWritingV1.schemaVersion!==1?
     <section className="panel" role="alert"><h2>Unknown Foundation Writing data version</h2>
      <p>Preserve your learner backup. No data was overwritten.</p></section>:
-    <FoundationWritingWave2
+    <FoundationWritingWave2 argumentRolesPilot={view==="foundation-writing-u05"}
      unitId={view==="foundation-writing-u04"?"FW-U04":view==="foundation-writing-u05"?"FW-U05":"FW-U06"}
      work={wave2Work(state.foundationWritingV1,view==="foundation-writing-u04"?"FW-U04":view==="foundation-writing-u05"?"FW-U05":"FW-U06")}
      onEdit={draft=>editFoundationWave2(view==="foundation-writing-u04"?"FW-U04":view==="foundation-writing-u05"?"FW-U05":"FW-U06",draft)}

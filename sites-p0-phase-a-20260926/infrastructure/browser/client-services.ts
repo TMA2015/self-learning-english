@@ -98,6 +98,7 @@ export async function foundationRequest<T=any>(url:string,body?:unknown):Promise
     }
     const parsed=new URL(url,window.location.origin);
     if(parsed.searchParams.has('transcript'))return await service.transcript(parsed.searchParams.get('transcript')!) as T;
+    if(parsed.searchParams.has('guided'))return await service.guidedPractice(parsed.searchParams.get('guided')!) as T;
     if(parsed.searchParams.has('lesson')){
       const view=await service.lesson(parsed.searchParams.get('lesson')!,parsed.searchParams.get('version')??undefined);
       return {...view,audio:view.audio?{...view.audio,url:publicPath(view.audio.url)}:null,pronunciationAudio:view.pronunciationAudio?{...view.pronunciationAudio,url:publicPath(view.pronunciationAudio.url)}:null} as T;

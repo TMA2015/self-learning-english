@@ -1,6 +1,6 @@
 import authoredUnits from '../content/sle-unit-catalog-v1.json';
 import primaryAssignments from '../content/sle-unit-navigation-map-v1.json';
-import {curriculum1Binding,matchesCurriculum1Package,type Curriculum1Binding} from './curriculum1-knowledge-projection';
+import {curriculum1BindingFor,matchesCurriculum1Package,type Curriculum1Binding} from './curriculum1-knowledge-projection';
 
 /**
  * Unit navigation is a read-only index over the CURRENT course catalog.
@@ -36,18 +36,18 @@ export const UNIT_DEFINITIONS=authoredUnits.units;
 // The catalog service grants the marker only after checking the exact package
 // digest. Keep the two previously unmapped historical pilot IDs unmapped for
 // older packages, and never display lessons absent from the available catalog.
-function assignmentsForProjection(projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1Binding):Record<string,string>{
+function assignmentsForProjection(projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)):Record<string,string>{
  return binding&&projectionVersion===binding.version&&matchesCurriculum1Package(projectionVersion,binding.digest,binding)
   ?{...assignments,...primaryAssignments.confirmed_curriculum1}:assignments;
 }
-export function primaryUnitForLessonId(lessonId:string,projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1Binding):string|undefined{
+export function primaryUnitForLessonId(lessonId:string,projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)):string|undefined{
  return assignmentsForProjection(projectionVersion,binding)[lessonId];
 }
 export function unitGuideForCatalog(
  lessons:readonly UnitCatalogLesson[],
  courseOrder:readonly string[]=[],
  projectionVersion?:string,
- binding:Curriculum1Binding|null=curriculum1Binding
+ binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)
 ):UnitGuide{
  const currentAssignments=assignmentsForProjection(projectionVersion,binding);
  const unique=new Map<string,UnitCatalogLesson>();

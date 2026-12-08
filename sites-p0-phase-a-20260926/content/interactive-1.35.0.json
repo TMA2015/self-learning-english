@@ -1,0 +1,607 @@
+{
+  "manifest": {
+    "format": 2,
+    "packageId": "ai-english-tutor-academic-seed-2026-09-v1",
+    "baseVersion": "1.34.0",
+    "baseDigest": "090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da",
+    "version": "1.35.0",
+    "groups": [
+      {
+        "id": "GRA-A2-12-Q2-interactive",
+        "lessonId": "GRA-A2-12",
+        "kind": "gap",
+        "sourceIds": [
+          "GRA-A2-12-Q2"
+        ],
+        "prompt": "Complete the advice.",
+        "evidence_weight": 1,
+        "options": [
+          {
+            "id": "B",
+            "text": "should to not"
+          },
+          {
+            "id": "D",
+            "text": "shouldn't to"
+          },
+          {
+            "id": "A",
+            "text": "shouldn't"
+          },
+          {
+            "id": "C",
+            "text": "don't should"
+          }
+        ],
+        "before": "You ",
+        "after": " stay up until 2 a.m. before an exam."
+      },
+      {
+        "id": "GRA-A2-12-Q4-interactive",
+        "lessonId": "GRA-A2-12",
+        "kind": "error",
+        "sourceIds": [
+          "GRA-A2-12-Q4"
+        ],
+        "prompt": "Select the incorrect word and correct it.",
+        "evidence_weight": 1,
+        "words": [
+          {
+            "id": "w0",
+            "text": "You"
+          },
+          {
+            "id": "w1",
+            "text": "should"
+          },
+          {
+            "id": "w2",
+            "text": "practises"
+          },
+          {
+            "id": "w3",
+            "text": "every"
+          },
+          {
+            "id": "w4",
+            "text": "day."
+          }
+        ]
+      },
+      {
+        "id": "REA-B1-01-Q2-interactive",
+        "lessonId": "REA-B1-01",
+        "kind": "evidence",
+        "sourceIds": [
+          "REA-B1-01-Q2"
+        ],
+        "prompt": "Select the sentence that explains the specific situation in which longer sessions can be valuable.",
+        "evidence_weight": 1,
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "People sometimes assume that learning a new skill requires long, uninterrupted periods of study."
+          },
+          {
+            "id": "s2",
+            "text": "In practice, shorter sessions can be useful when they are regular and purposeful."
+          },
+          {
+            "id": "s3",
+            "text": "A learner who practises for fifteen minutes every day may remember more than someone who works for two hours once a week, especially if the shorter sessions include a quick review of earlier material."
+          },
+          {
+            "id": "s4",
+            "text": "This does not mean long sessions are always ineffective."
+          },
+          {
+            "id": "s5",
+            "text": "They can be valuable for complex projects that demand sustained attention."
+          },
+          {
+            "id": "s6",
+            "text": "The important question is not simply how long a session lasts, but what the learner does during it."
+          },
+          {
+            "id": "s7",
+            "text": "For example, rereading notes can feel productive without revealing what has been forgotten."
+          },
+          {
+            "id": "s8",
+            "text": "Trying to explain an idea from memory, checking the explanation and correcting errors gives clearer evidence of understanding."
+          },
+          {
+            "id": "s9",
+            "text": "Rest also matters."
+          },
+          {
+            "id": "s10",
+            "text": "When learners notice that attention is falling, a short break may be more useful than forcing themselves to continue."
+          },
+          {
+            "id": "s11",
+            "text": "A sustainable study plan therefore combines focused practice, regular review and time to recover."
+          }
+        ],
+        "readingAssetId": "TXT-PRACTICE-B1"
+      }
+    ],
+    "guidedGroups": [
+      {
+        "id": "GRA-A1-08-Q4-interactive",
+        "lessonId": "GRA-A1-08",
+        "kind": "sequence",
+        "prompt": "Arrange the tiles to complete the sentence.",
+        "evidence_weight": 0,
+        "tiles": [
+          {
+            "id": "verb",
+            "text": "study"
+          },
+          {
+            "id": "subject",
+            "text": "your sister"
+          },
+          {
+            "id": "aux",
+            "text": "does"
+          }
+        ],
+        "inline": {
+          "before": "Where ",
+          "after": " after school?"
+        },
+        "accepted": [
+          [
+            "aux",
+            "subject",
+            "verb"
+          ]
+        ],
+        "explanation": "With a singular subject, use does + subject + base verb study.",
+        "relatedSourceIds": [
+          "GRA-A1-08-Q4"
+        ],
+        "placement": "post-submit-or-separate-guided"
+      },
+      {
+        "id": "GRA-B1-12-Q4-interactive",
+        "lessonId": "GRA-B1-12",
+        "kind": "sequence",
+        "prompt": "Arrange the tiles to complete the sentence.",
+        "evidence_weight": 0,
+        "tiles": [
+          {
+            "id": "verb",
+            "text": "is"
+          },
+          {
+            "id": "subject",
+            "text": "the museum"
+          },
+          {
+            "id": "wh",
+            "text": "where"
+          }
+        ],
+        "inline": {
+          "before": "Could you tell me ",
+          "after": "?"
+        },
+        "accepted": [
+          [
+            "wh",
+            "subject",
+            "verb"
+          ]
+        ],
+        "explanation": "After the indirect-question opener, use where + subject + verb: where the museum is, not where is the museum.",
+        "relatedSourceIds": [
+          "GRA-B1-12-Q4"
+        ],
+        "placement": "post-submit-or-separate-guided"
+      },
+      {
+        "id": "VOC-A2-02-Q1-interactive",
+        "lessonId": "VOC-A2-02",
+        "kind": "matching",
+        "prompt": "Match each travel phrase with its situation.",
+        "evidence_weight": 0,
+        "items": [
+          {
+            "id": "book",
+            "text": "book a ticket"
+          },
+          {
+            "id": "miss",
+            "text": "miss a bus"
+          },
+          {
+            "id": "pack",
+            "text": "pack a bag"
+          }
+        ],
+        "options": [
+          {
+            "id": "late",
+            "text": "Arrive after the bus has departed."
+          },
+          {
+            "id": "reserve",
+            "text": "Reserve a seat for a journey in advance."
+          },
+          {
+            "id": "clothes",
+            "text": "Put the things you need for a trip into a bag."
+          }
+        ],
+        "key": {
+          "book": "reserve",
+          "miss": "late",
+          "pack": "clothes"
+        },
+        "explanations": {
+          "book": "Book a ticket means reserve it, not just inspect it.",
+          "miss": "Miss a bus means fail to get on it in time.",
+          "pack": "Pack a bag means put needed items inside it."
+        },
+        "relatedSourceIds": [
+          "VOC-A2-02-Q1",
+          "VOC-A2-02-Q2",
+          "VOC-A2-02-Q3"
+        ],
+        "placement": "post-submit-or-separate-guided"
+      },
+      {
+        "id": "VOC-B2-02-Q1-interactive",
+        "lessonId": "VOC-B2-02",
+        "kind": "matching",
+        "prompt": "Match each formal expression with the action it describes.",
+        "evidence_weight": 0,
+        "items": [
+          {
+            "id": "concern",
+            "text": "raise a concern"
+          },
+          {
+            "id": "distinction",
+            "text": "draw a distinction"
+          },
+          {
+            "id": "options",
+            "text": "consider options"
+          }
+        ],
+        "options": [
+          {
+            "id": "compare",
+            "text": "Examine possible approaches before choosing one."
+          },
+          {
+            "id": "worry",
+            "text": "Bring a potential problem to the group's attention."
+          },
+          {
+            "id": "separate",
+            "text": "Explain the difference between two concepts that should not be treated as identical."
+          }
+        ],
+        "key": {
+          "concern": "worry",
+          "distinction": "separate",
+          "options": "compare"
+        },
+        "explanations": {
+          "concern": "Raise a concern is a conventional formal collocation. It reports a worry; it does not establish that a proposal has failed.",
+          "distinction": "Draw a distinction means identify a meaningful difference. It is useful for separating observations from interpretations.",
+          "options": "Consider options describes examining alternatives while a decision is still open. It does not claim approval or implementation."
+        },
+        "relatedSourceIds": [
+          "VOC-B2-02-Q1",
+          "VOC-B2-02-Q2",
+          "VOC-B2-02-Q3"
+        ],
+        "placement": "post-submit-or-separate-guided"
+      },
+      {
+        "id": "GRA-A1-12-Q1-interactive",
+        "lessonId": "GRA-A1-12",
+        "kind": "sort",
+        "prompt": "Place each time expression under the correct preposition.",
+        "evidence_weight": 0,
+        "items": [
+          {
+            "id": "a",
+            "text": "Wednesday"
+          },
+          {
+            "id": "b",
+            "text": "October"
+          },
+          {
+            "id": "c",
+            "text": "6:45"
+          }
+        ],
+        "options": [
+          {
+            "id": "at",
+            "text": "at"
+          },
+          {
+            "id": "on",
+            "text": "on"
+          },
+          {
+            "id": "in",
+            "text": "in"
+          }
+        ],
+        "key": {
+          "a": "on",
+          "b": "in",
+          "c": "at"
+        },
+        "explanations": {
+          "a": "Use on with a day of the week.",
+          "b": "Use in with a month name such as October.",
+          "c": "Use at with a precise clock time."
+        },
+        "relatedSourceIds": [
+          "GRA-A1-12-Q1",
+          "GRA-A1-12-Q2",
+          "GRA-A1-12-Q3"
+        ],
+        "placement": "post-submit-or-separate-guided"
+      }
+    ]
+  },
+  "manifestDigest": "10dd4dabb9f62c744b180db554be9750757fb26c964a67407672cb7528b71061",
+  "packageDigest": "67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9",
+  "lessonDigests": {
+    "GRA-A1-01": "994627f5432babd9988f4bcfa114ab5d0dcdb6db62a3a4695c244c422a71cb75",
+    "GRA-A1-02": "6dd467809cc0f4df3e2e8e673af7d3d9417b0797aa711e4a0defd9df189f3a23",
+    "GRA-A1-03": "2e9ef0455f46be790b5ed4c58ab4c9c9a6f88b022107f71386dfd6ad436b2183",
+    "VOC-A1-01": "387a7d87d67e23d99b9ad9fe988baa762cff8900045c6e95d3a72889d9736694",
+    "VOC-A1-02": "fdd5eb4b4939e7b87817785691ebe8d638058cfd0db5bec6288a711b30641809",
+    "REA-A1-01": "e1a049a850c189152995d112066b8a06707df7b3ed93d9392857bef33aee0e8a",
+    "REA-A2-02": "47c409b440156227b36d255fe87abcae244d051e2d32df5399180cbb58639268",
+    "WRI-A1-01": "78356789acebae4a4141bab866b81410fb86f95c6e85fca059c2fee6e6a330f5",
+    "GRA-A2-01": "1225ff73debcc4a3529755073383251a90fce48857ba89ce58ca3fbb59e68523",
+    "GRA-B1-01": "01f85f0d0546075ee43d231d0e94a7e3774bb3de4597a4f1229f297fd5468da6",
+    "VOC-A2-01": "9b3fda437dc061ad976ec86a0ad120791a4c08a7c9f7849064f789f504a01761",
+    "VOC-B1-01": "c7145ea76fc6ce8c12f143bd976e1345de8a9b8fe2661d38165e90f43cfac16f",
+    "REA-A2-01": "f8a30a3117df582263ca2e60ab677d37e59625ea211595b2aa8caeeaf519fa0f",
+    "REA-B1-01": "b0bea5d5cee2d1cc8864d7256599b08d63424e74d5979b832da47da737298d6a",
+    "LIS-A2-01": "cade6061af59273c5edcb766bf7c10c53e9358ddad255beb99a1db1123ae87df",
+    "LIS-B1-01": "81b3c1935d8ea415cfebb8f63a644d9e3461bca750513bd5cf4edc0f1f3c7e95",
+    "WRI-A2-01": "fb38274f97f19800f91f8877be1aad05b4a64594fc00d02bf7aa1738989d81ea",
+    "WRI-B1-01": "47b5a25e0767e6aa29de1d2c151f47225a905740301e07ec0705157f033d034d",
+    "SPE-A2-01": "401a7121f9a3f14900da612b5c75f6f3340f5c5f47c74a4140a2fcdc812d8fa3",
+    "SPE-B1-01": "e6cccbed4748c120f092f7c8a0e5055d38b0642e6fc017a1b449f5c8f8ddf78a",
+    "PRO-A2-01": "32d81a815b4b76bf94b1a180acf566fa6fa0ed199a553cb3bb9ec823795cf58c",
+    "GRA-A1-04": "320ddc33e1595de7682747b605d4cbdbe600d76829a2dfa028dc9fddadd5888b",
+    "GRA-A1-05": "b7018edb93589e8c843e70adbcddd7351d886d5d1b61a719b7f49070dc2553e0",
+    "GRA-A1-06": "86b80748d29a4ba727bed5ddde9e67cae59f41776611e65c4b204b27a3d55c44",
+    "VOC-A1-03": "3a81a7f7f227a4b120597d6765adafe6c3a11d55737725f7cdab925b4ee4b6ec",
+    "REA-A1-02": "bd7a333d7790e059d348c99a2a97e7c28d6b469a97f533c1709b0f6e2a56d2fa",
+    "REA-A2-03": "26d730cce285ad9ce3269c4a95afb68c793a8482a70dd2bb0e0c58d803848dd2",
+    "WRI-A1-02": "f2c51212840cf819b2d4b8ef3e229009840dda8acd2c167b3095a1863730d97f",
+    "WRI-A2-02": "438ad150872ecb8f68ef950a3cbfe97df23c7714e0310f3d943ee2e2ae08add9",
+    "GRA-A1-07": "1f410603dc2bb8f9343f59cd06d96b220d995b07d3ace197aeb7af5734fedcf9",
+    "GRA-A2-02": "aac30069c7e74369edc9c53f98312342c4bfcf946168ef24661c60420031df71",
+    "GRA-A2-03": "1cc7e65d0c4e8bf81d3c4b4c625397b0376569e8b6c1bc13eb7f8180c3179339",
+    "GRA-A2-04": "af591a1a987e3f32b68e088489881c4767ad1c9cce3a9b0a31166c0ae672e9fa",
+    "VOC-A2-02": "082e7e6e49dadde84787b1571e10f839af0a5d3628c10d59ad70df4e05d48fae",
+    "REA-A1-03": "e93399a1803e0b40c5eb24cfa0321c4b5afb558cdb609ff82dd7876f0d61b970",
+    "WRI-A1-03": "458d98cf38589dfeabf995d46966d862abcae88d3d6d7513308a197304c4b4d4",
+    "GRA-A1-08": "c0d235eda2a5baad8476a8df4e115c2be0fad5c16601a37a46135b93fc229af6",
+    "GRA-A2-05": "88e0a396ba7f7f0eacd5616c1de59ba441b2e5690b282ff7351bc9449c45e085",
+    "GRA-A2-06": "04c50da1e2fbfd6ceaebea51f51e43e56933d9fd9bba1ea7b9f759c199910fbf",
+    "VOC-A1-04": "ff1727aab920253d0becc5c591bda0895698a78f04ea68b0b881a8534736d8bc",
+    "VOC-A2-03": "4c63bd7b29c20e0f0da793ce44c6f5e280e7654a0de1d5daa2023bf8b5d17de1",
+    "REA-A1-04": "0203a349689c8784d37fe6a6f24be6a75bfe12a5eda0642628afe47e9cc0cd8a",
+    "REA-A2-04": "f61dfdd1d073fb79b0bbb626599cb754e8ce202b0da36095f8a17b5316626445",
+    "WRI-A1-04": "7a6e040858469c3f6564d6b34d6d7348d7d6567a9e73da4840b2ec82d8ec9b87",
+    "WRI-A2-03": "8714ce655c797996b6455ca064a20ab05e789c3c245ed7ce690811ac0c541c08",
+    "GRA-A1-09": "7876ba2f845e8e55fed48bacc34d909395f1a48c1ceff4292f627a16292ec44b",
+    "GRA-A1-10": "3f617ec62a35f712ef3a698309400bc978aed29b29e33bcd57f638e756b688a6",
+    "GRA-A1-11": "1e03f80e3ca1725a547a5e62279c7ee1baa0b1e155e0ad6c39ded555605891e2",
+    "GRA-A1-12": "3ccca43c9b98900c829d14811499a6d1550559f79a1585e20bee882b49d21614",
+    "GRA-A2-07": "3ead7db4193ac08c028f09f9fa7e321b0549fca322c6034030b3bac15a816d22",
+    "GRA-A2-08": "d6952bb95c4e41bbb22dc179bd7ce46d341e93a8a201d66fea7e6c2f691c654e",
+    "GRA-A2-09": "9393f0a60e62325cdaaf6a16ec0dd474302069c42aa8967f7881a53b63409d75",
+    "GRA-A2-10": "2d671065de1271f43b713c08bb8ef02ac337ac50104db7cedef475ab74c5b057",
+    "GRA-A2-11": "544222603d1d300b0f1bc1395cd25ba69501d1ed74ddbcc3c2832e03589730dc",
+    "GRA-A2-12": "55c0c1ff66e6b0035ac87dea08476a304f8e7ccc1f0ed28ab5d3d763d3ff7743",
+    "GRA-A2-13": "5db11b19a65d0e772cd6cf9260ae99fb269a5c8c94f7550156ce05844cb8ae25",
+    "GRA-A2-14": "3ffde33c49ba91cf7c059be7fa290840998b83961c22618a18d31da929ec9d28",
+    "GRA-A2-15": "d73d1e5079eb345484d18a3a48c6d80706f28a8befddd16a6c481047779690c4",
+    "GRA-A2-16": "251d8a3359456a360982ff58e5ceb897b22b2303baceaf05302c8e68c1c42b80",
+    "GRA-B1-02": "51382adcbba5ce5520dcd6b89ea3dad540f3d759d89bea6285f7cd8e356e87e4",
+    "GRA-B1-03": "f5e045d3d9fc65e0ce794ef6679c25e4893ad107af431dc68b69e23edeea294e",
+    "GRA-B1-04": "a3696a02b85f621326306e3ca7e74acc774fa84a1b59ec58b897f93e198b7305",
+    "GRA-B1-05": "8df5e63ae301b4a4ab4e2d0ea1bdd0d38a7a53035c8c2561caea1ee7691cf0da",
+    "GRA-B1-06": "e46fdb3a046a7e14d77fee1e3ea472d74ddcad5ae8537a972ea72d2b9816b99a",
+    "GRA-B1-07": "b8e4554c3a6d8634a490daaf4035e2aca8c1792839b79d5c05ff03182ecce5b1",
+    "GRA-B1-08": "937a819ce044117ea072c725419f00ac5b9c3084df507873e896fe9b5c8e61df",
+    "GRA-B1-09": "367a4eca1e96d72bef6b9d3fad16dca93eb1357c993e79c8a209562aa32eeaed",
+    "GRA-B1-10": "a2c1e2190133b9f4c8e7aa01b35716c45c837312ff3f6738b1a6573aabd2e72e",
+    "GRA-B1-11": "35bdb768033c3fcfdc1093506b08c816c90165e97d6d830c7c2ceb0381a9657b",
+    "GRA-B1-12": "1c3727ebee5f57d76b37ec5ddc77cae57986563ed3da026248328a188ba9f9d5",
+    "VOC-B1-02": "069153c7014f0837779f440b13905efcdaba2618345f854d26a2ef7a273ae923",
+    "VOC-B1-03": "78c460c42afb1faccf4a775c8fe722d5ca1dde4bd5bf1b97085331ccbf407326",
+    "REA-B1-02": "e1cf40a8b4da867634ffa7ba9cad1e502b66f94bb49a685210e6bae5d94710d5",
+    "REA-B1-03": "804fca15b15913e9c8fc9e4f47f00c9eaf53d1039013205c148d6e844124c696",
+    "LIS-A1-01": "473882e10877de825fb28d660b8d6c6d4bc4ab68d56e0f3a7aed29207d01cd52",
+    "LIS-A2-02": "6b611f9d5da2bab7ff9e24dc59d434060e4d55e3f7df083e629f6640482e05e1",
+    "LIS-B1-02": "15404fc5b68386ef1aa76e864b1ee4fb42e1c548b618c2652d5cd83d1f573321",
+    "WRI-B1-02": "364a56a9360907b59b6828a801e09ba87d28f1b4f77a60f5b40365c9c518a7ef",
+    "VOC-A2-04": "887339a1fdf8fed7fd72712c27d8df64796190037af638cd011f92c8fd2cf7a6",
+    "VOC-B1-04": "da1353987c301c96c2c1b667d697301933f549dbdca3d2f7e7799097d9857c84",
+    "REA-A2-05": "7ae2cbef229841b4d148f8e6acd23a08c5f8923ba4f56f064a622142af9ad17a",
+    "REA-B1-04": "441de46eb5a696bd9dc7a5b54ce0aa98ad044a7dfa92ac227c9268299467a4e7",
+    "WRI-A2-04": "ded1e9af9d56e114a5996fc4eb5343b77e88ddcea6c451d32f3d56749e6013a9",
+    "WRI-B1-03": "7dda01744ddba63be92630bc507db3fbaedc8b5c65bd42e3c9ea9781aab9cd5b",
+    "LIS-A1-02": "0d0b0f37d2adfeb226d77dea2a97ed83f6d7948cd32b2126abe32ff99c116bd7",
+    "LIS-B1-03": "338577e45db5384ac74254cd648647bcc0ef7d9f81f40657b3237d922d0f2588",
+    "SPE-A2-02": "aebf22b75d4882dc68c9d6edd82811417031a8573a07c2654e2a0f04561ee5f1",
+    "SPE-B1-02": "3c26e785f081af61a27a5dc56aabd922086a0291278558643aa5ef1ee2e03538",
+    "PRO-A2-02": "0252de2de088c97e30c1977d480a118f9dff7bedd16532d5c4f3d29d97e935b9",
+    "PRO-B1-01": "1032c88efeba711ac7a9eee934e13aa4c823ff86cc3eaee99c6f59330e72c9fb",
+    "SPE-A1-01": "2b37cbb9c813656b53bc061fc376a8222e1471333e5228c712d4ee83806f2b31",
+    "SPE-B1-03": "0debbc5ec1c29baf709a7640ad53ca8cf3038e2be7ab725ee84bcf266f0dd74a",
+    "PRO-A2-03": "49ce45f061f6707286fbc1f66eb043354a8da5610671431fdb7b7ba49a2340c2",
+    "PRO-B1-02": "ca62ba937a3dc276d9f15c988e2f0dda9441c9939fba2798a74b626ac74c4326",
+    "VOC-A2-05": "b98018b8ffbc7ac6d3d9017255c1d207a6a33fcbfcddd9185b88ff13753e12c5",
+    "VOC-B1-05": "6cce50d6bf61af65dc5f3a2c79e000f9653744ad85cd30191075504c4a1cd3d2",
+    "REA-A2-06": "ea99af370bc35a07f46d74284439f9a078739845f57032ed89022142d30c55ac",
+    "REA-B1-05": "d7e4efd9f46f62e4d6e6f8fc96e7b2a3458c6c86002ba6b0640512ec35fc59f0",
+    "LIS-A2-03": "9cdf02e3a5e969b540925407b057e87c4b0d923fc8ddd6590232b10f118c167a",
+    "LIS-B1-04": "d63348b95d4786bc9dd75fe14cd37990209a4801b2a5f3a3619ab4dd535cc0c8",
+    "LIS-A1-03": "d8b457e7318f8b36c0f481c4c1336b7a4ebcfc8183511df7a3378ff091375b74",
+    "LIS-A1-04": "2246b5c741ec370568433b01b0d1fa91aa398a592146450e2a90267a85e71a3e",
+    "LIS-A1-05": "f3c5e901bd14b589c8c6c8aff8e591d91fc3de15a4dda7f989c0eebe6272b040",
+    "LIS-A2-04": "45da3b25181620c17b75d8baf2f1f598c4e8da4ceba1f677ebc99b922013f1e8",
+    "LIS-A2-05": "da17c9dccaf9777ac86daf85c7332bacc8b29aacf0de99a30a822a3efbcb4317",
+    "LIS-A2-06": "41155e7d950433ebcb5eb1369bd880e2dc8cf62c2dd3ae4842231a274e498909",
+    "LIS-B1-05": "2c48b3b9929eda9f75337c200f3ec15863dee3bb81bcc4d7a1d95e686f725e98",
+    "LIS-B1-06": "675ef888c37804b67d52a3959edf0d9b8702299f26848914ee7fae8beaf425b4",
+    "LIS-B1-07": "77472daf97895a15909d53ee4f99023100995da1d8bd57fe59a5471f03fe6a67",
+    "WRI-A2-05": "7781c6958257c4dff98f10074dad60dc9b548d0a4a091956485dd33cb4e72a30",
+    "WRI-A2-06": "46044a12f837539db2fc31ee4e9ae5737261ef903b2deea17e5f21d6788d4866",
+    "WRI-B1-04": "d41343b3240f2c9131440fca705cb1fbd6895d1046e40bd7b7546fea5e1d58de",
+    "WRI-B1-05": "4513ce4064c0591c3ec397e3dc2d7035e6c13e44eaed238b7a3afd89dd0dfc9f",
+    "WRI-B1-06": "72765a0707950ad7205913ba1f4387ae81327614bff19d422b3065f9142379fe",
+    "WRI-B1-07": "73d9c3ddf586d4e1d75ded3148190b117ffb611116e65461d8724419b7e05be7",
+    "VOC-A2-06": "d2a896484bf156d7be221f941e1c23854e0b4b778ab2e31fdcd9cd778d0c449b",
+    "VOC-B1-06": "81763aac9c288e6719f8df8e0451476f76bdcc8f5631b4ecdcb9963776d0dd2e",
+    "VOC-B2-01": "a38f228f575a224e8e6f135527b0d0582e50302c17559d358268d89c101fbe5d",
+    "REA-A2-07": "da572f9157fa6d9076dfe77b6fc9e0966f45f743d92f8fa5325a529a79a80049",
+    "REA-B1-06": "600d5147b8eda34d50cf3d02a8ad1c7b056195bc74b9628e957d91a7530f56c2",
+    "REA-B2-01": "2c548143d0134c7f6e51190768b102900dc2b051f33380787b4a09459525fd97",
+    "REA-C1-01": "6a5f1b1065227bf1c7dfd75b4e3dd871a0ed66830c67f806e6d30e10646a94e7",
+    "VOC-C2-01": "3973d1dc84c36f22d359e401110eb46ea0d34f630ba14320a7bd1965e5bd3a92",
+    "REA-A1-05": "d99135ee67aed8e50ac99763798e2d19138221b56c044e3d87e0fb32556c6818",
+    "LIS-A1-06": "4e1fe9b666665f54c424e878c072d3cc8034e20af2f8693e57725bd624c311ea",
+    "WRI-A1-05": "985dc5cd4e018b65fa76e0e5bdbc9cc7778ab3ae362ba13c41ca0732ab880f51",
+    "REA-A2-08": "c75a66168fcd7dd7a3a2414b85c6cc25d9ec90d0a29d8368fc101f7673669276",
+    "LIS-A2-07": "ca799ea251b646c212a1a8f973368563ba99568d0637a8a780c71ab3347aa7fa",
+    "WRI-A2-07": "d410adff61322e2533b537e163456827134760cd8c328912f2fe4dafcedf663c",
+    "REA-B1-07": "1d70eaa530c49ff83c06d266f0559e73a9fc6b194c7db42fe6cf6e60e0c63171",
+    "LIS-B1-08": "9192c2e3a51dd56bdbdc9b36b25caa327c2726fffe83159666580386dc1d26f7",
+    "WRI-B1-08": "94065e26213a097624edec535a8c650b003ba91d03b60cb80b2fc777c764d440",
+    "REA-A1-06": "8273179342f90601fcb5f108bdd8cb2aa8cb49049808512ec79a1cf5bb17f108",
+    "WRI-A1-06": "a2c0e4469aaee5997c752c9990de0e501ed1332e40143ed46510aa8e517d11d4",
+    "REA-A2-09": "3582f0d6d84aa649bd5db1869355052ae007ee68df9a16e1203ea5a85df8fc9d",
+    "WRI-A2-08": "3a62947ebc5678404aebc023e4e54b2e955e9549193a0880d7e23c1bf9582892",
+    "REA-B1-08": "5781d05b8d0969cfb81b08b28f5feadd2a29faa6bedc83932b43e16612d763a4",
+    "WRI-B1-09": "1c1efd48f543b1afeda1ad86150a08eab69517621de44d5faab7c45e8f2c8239",
+    "REA-A1-07": "2fac87978d3741e8bf7b9b5ead0115b9031a60df0e0ffb1711102af2cf84f80d",
+    "WRI-A1-07": "0f21175333488b511ec64d3d1d8f3f7d1e0a322a444f9ba0a8aa9d5429c24bf9",
+    "REA-A2-10": "b6621e311da80c8c1455d3f6e94621ec029500cd3be4c58e73b4f171406659b5",
+    "WRI-A2-09": "64cb0e65c91280fe976bf95caa687893a9a79d6a30ec5578b84bc41d11cfb4f7",
+    "REA-A1-08": "6632cfc98cea340e65d4efd248988889ba036cf1e9ac5ad00636427eba7b3679",
+    "WRI-A1-08": "fb03f78bda16361287dbe3eb3807c592858ce1d1a1f0d466149e507f17b87486",
+    "REA-A1-09": "2adc9e64e235aba2a24b1d5cbcd2c32756bbe41732b6bdee6cbfe69d404f0a0d",
+    "WRI-A1-09": "8b508c6d088b35943d701b55daa1a8e1203e1b7c82344b23776a6cf824e95eb7",
+    "REA-A2-11": "d47357b6b7d2450744a8f47efeaa626ea9be02eeb7c29568f62fb3d7194f3eb1",
+    "WRI-A2-10": "e1f454888ba9b32f78f1acba5555182dc78eb5e5530b603a969a92d52bfd6e41",
+    "REA-A2-12": "693e06bb26745e10282622f9afceca6c4c7e208f9196855d7ff92544a00145d7",
+    "WRI-A2-11": "20c2bed2d48e4680a48e3dfd503b767cd3db2930ffe93393861001557471e35a",
+    "REA-B1-09": "2558ebfd93987475c7f21a2b923485141f33365f3762344fd56cd21d06218cb4",
+    "WRI-B1-10": "e4520fff103d5140ec708f8c8e8748e9256f7bf38786edee3d52a7628859ae8c",
+    "REA-B1-10": "1cf98b184c728cfbd471c672d0d3c47784f469c3595b4603a8602969dfe0340d",
+    "WRI-B1-11": "6161d9878487f51fe6d6787e32e2f6f09fd810ed917bae3f67fd8eaf6f77f340",
+    "GRA-B2-01": "9c6a17317d1259bb9bb453ccea565a1eaa52822e5e19a31dd684fc6ae2171d86",
+    "GRA-B2-02": "83c2a3ae922157e69a66c7441f084fd761fc9a58eeddf23c3c995504bec891dc",
+    "REA-B2-02": "1218980813ae15fb8c5460e2ab4e4993172d9274a9f5c3fcba72ddc4789a3eb7",
+    "WRI-B2-01": "1483905f92782121720b78cb7bc42358acb5089fcfaef46beb42d7d06079acfc",
+    "VOC-B2-02": "4037423c752bec8e4c6c8a7369e90f692eb8a3a655409b2a1da544d41de78f4c",
+    "VOC-B2-03": "fcad1de962deb3e8d11190e34dbd510cb7c8c66c3e67e3042762d83eab47d204",
+    "REA-B2-03": "24fab01dc215648607af9b73b176bcfc26179c5753636f53e9abac1d728cfa9a",
+    "WRI-B2-02": "b06497d4d012bc85ca8de91b5cad3b37fe66f1b9434b66d748fed490d9e56dcc",
+    "REA-B2-04": "20150f2d418b677af45279ff0f66633b1c3b8d6acd3a2440514c3b7e7954f418",
+    "REA-B2-05": "b1ce58e055dddf90d5a2e5d62518e8ad2a06bf25fbc83494c35d31d2bd166c91",
+    "VOC-B2-04": "ab9e6afb99690159df5a6f7bc3f160d9f4b2d870e74d79f8d57db4c638788312",
+    "WRI-B2-03": "5a5aaa5bb8551fcf54d6a6e1b8c9e0f1cac5f942ccafc1f6ed26f9ef609770be",
+    "REA-B2-06": "9308e4fe0722ddd4029fc1383f3439bc8370808a752de9b65a990b98c5afaff5",
+    "WRI-B2-04": "b66fc0ed24e7c31a6f8a89b676bd80a1469194d1771f10b3dff974156ed9c8ee",
+    "REA-B2-07": "daf72aa68c6e1eed37c158df805b137c4bcab95213481825ea7bdfb715cbd91a",
+    "WRI-B2-05": "6fc31c0538f3c4ea1610dc38169cf37192cc069fac428cfed2d1d5b34247eadf",
+    "REA-B2-08": "9e1ebcc44b5baccb0482d358f3c560c3fc83d1878aba9d7b057df7ce73f7cb5e",
+    "WRI-B2-06": "b93b1c2f8a3ea9fff3ce9eda25bc8fb78aeebd8f5c505180342b3f5dcd9e1dce",
+    "REA-B2-09": "20d0342a80a36a1dcee033d37cffd7bcb53b7ac7a6901420692ae92d52cc92a3",
+    "WRI-B2-07": "a4dab837f85f51642b0bcc03a0ad05dec274a53b2bace1b233def319abae6976",
+    "VOC-B1-07": "7bdd07a07b50c3844a91274ceaea039669be6e14d12d8806cb6c2ced61dd9905",
+    "WRI-B1-12": "5625f491a51dd776fe2a84768d1c8a5b4a55206a90d22bf329e014aa3b30db31",
+    "REA-B2-10": "85e25627fe1f6ef85d780105c962f4d8ae1cc13e05a7784879ebcbcc82208c9d",
+    "WRI-B2-08": "118714040fa328d96ceace9c4f3d1a81dc57f46cd906eea1d4dae4c4189fdc91",
+    "WRI-B2-09": "dd90831931272d1a8d13dcc7ffb51da76196f0e3167b592556ee7f7f7f492275",
+    "REA-C1-02": "fe31c2944daaacec834fc8dbe8168986564206cc425075ae37cb9909c2ba1d67",
+    "GRA-C1-01": "97595ed225f852eec60c4bcd668509cee46497c77855687f9ec82eebedbecaaa",
+    "WRI-C1-01": "cb96e2174416370b498f2951cf37af2cd288ad60c10046b88fdb6b58b5cbd044",
+    "REA-C1-03": "7de60cf4ca1813edb2652094eba1d2e6bb3585539567e3207404bd39e52cb2f2",
+    "REA-C1-04": "be20aafd2d5e1dce6531c0671ee0cc36182055c2f72f79c840215acaa9f16a6f",
+    "REA-B2-11": "94f53d85f692897aa11a12248ab48ba89c455d096c035d20700ab4669761be40",
+    "REA-B2-12": "6b10cd1be2a26efce9d2219838a0b170029c9656f6fdc741abc62ab89cadda2c",
+    "WRI-B2-10": "037a294e96e282cf9d8f5714365fbbbbda5e9a6ac70527a127b5aa19cc902a38",
+    "REA-B2-13": "84649a5207531713b9b14af7854568954045f4253541b4ad92ebff45d838ae2c",
+    "REA-B2-14": "4bb33df225686325762e3b55b00c1cdc0fe9044841e7672b8896e9b266fb2f74",
+    "WRI-B2-11": "3a7b50a573a3195de5127332a7f8988ebb5d2b0de71cd8c6a2479108644cc429",
+    "REA-B2-15": "d3bad297d23f27e817e7f3fa1408efe8e62cdb756f1641353f2ab996e173b81b",
+    "LIS-B2-01": "4c1594611d53ddf289311509f6e96705b704db628400d2f1c6adb58f77f69436",
+    "WRI-B2-12": "43e03910dfde58ef5e34b6d43020216d38ca086b8378cde004437f5a9a649e58",
+    "VOC-C1-01": "b6930a7aefdd2cc99048d7c01fc8a7f9798220c5c93464c913ac27dca6067d4b",
+    "VOC-C1-02": "481e680b4c2f564b8c4781b674c8a665f509cbc22df0981dd8ed5900ee0eb179",
+    "VOC-C1-03": "76de470aa973d52ffbfbef6c963b01fd0272c357359d43c42ff04440a42fe010",
+    "GRA-B2-03": "8f7288aa1c517ff3c7c74e76147f067e0c98b48f16ed9e0a12c42379a29848eb",
+    "GRA-B2-04": "eb53665340f0b44a1e1228cd27a1c586fa15cdd1a80a235013fb62c5ab4dcffa",
+    "GRA-C1-02": "741cd22da707176aa36761d7dd691b1d1fff21777d169310f04a0fcee3a050a2",
+    "GRA-C1-03": "a2a8e3a6841147db0a53180dec7055c1ea78a1f8816909855f54422c8c3d0f0e",
+    "GRA-C1-04": "95c3ed65b6d29e167446f48e3ec29e22acc70247d4057a86ff29f07f8068d539",
+    "REA-C1-05": "9482f1bca328daa0302bb67917a951137ab543abb383f64663f961b0c09267c5",
+    "REA-C1-06": "62e5082105bb15d34debc76d1626ff4caa90737cf6e4c0c934b70a2bddb1d425",
+    "WRI-C1-02": "b0eaa396be0a4b6ea4dca9485b70e8196e2f6c60e555b843555c38be140844c6",
+    "REA-C1-07": "5792475cde0d41e0e07bc697510887cfddc6c76d31aff73b2b228a567feebbb2",
+    "REA-C1-08": "557bd8861d18be12825fce5bbbb12df461fcce140bcedae2570388e93fe64fca",
+    "WRI-C1-03": "3eb61844a25d699acf57125a8742c9216679a9b42b77c815753db2a58d516b9a",
+    "REA-C1-09": "63f5b58217306355349df1b727af6e1faef6f121720eded718cb841740a976e1",
+    "WRI-C1-04": "d4c8845704f6240c752a8a6a16abeb3d3bb8f3ce540ea511cc8b346daca7ccea",
+    "WRI-C1-05": "08518fb1260edcc21e00e65b45cfd18bed44f53dd8e67626bd69979a7ff81e4f",
+    "REA-C1-10": "41236f4d5e2d846ae7facae69300f0ec9a3388754b0b0dae38cfb21603fd4853",
+    "REA-C1-11": "f6c991f729a34cd1b0a1962a7e30bce7fb87d0f6fe902bd7c7179dadec5f8ed7",
+    "WRI-C1-06": "036b1e2b51f7a253c6343d5d9b7f0147062c13a380cd564db19adc0516f63574",
+    "REA-C1-12": "6e2f9b1ce94317712d753e8a7b3dd8d53e689aa418fa04c3de3996c6b87faab7",
+    "WRI-C1-07": "8a97b7b4f745a81b146a2370d9f0f70a1b88f5835a04f0cbe6d7e7fe04cea9cc",
+    "VOC-C2-02": "cf0b552caf5ff3bcab828d4d5b8b2ee77800e349e1f03c51c4179d10b76eb75e",
+    "REA-C2-01": "75e9e6b830ffb5eff2e077307cbdae740f21641c53d1cc7406e9ec54ce469ae5",
+    "REA-C2-02": "b19e5af4661f60c34107235b02a2e5274dfec6d19306fb0cb5a04f7b120980d2",
+    "REA-C2-03": "714a669f43dd515296acfadf755eddfde14d010e49a08c0fad1a60f731dd7ac3",
+    "GRA-C2-01": "2bdf3a85cd356915c39b944d6b1c7febbba4def56c14b555e73757baceaf28a6",
+    "GRA-C2-02": "8cac3396dc0f46ea84fa7b9f53e378d3c41d3a22c6dbed679c304b3b04f52448",
+    "REA-C2-04": "3508194cac9578d0e214e3b248c17da287c09f85ae9aaf0d57a54af372b86bc9",
+    "REA-C2-05": "a091151272a42200484a7887b1bfb8b9f9980aef85c9a1ac30ebec6ed8576b20",
+    "REA-C2-06": "077c92c41b84f186928afab901ee50365fc4aab70c859b1fc12a5f4f452f5347",
+    "REA-C2-07": "aec4a322d22395ddefb84601758d475f01691ce80cacd25bae91837df8398f63",
+    "REA-C2-08": "45dfe53c39117c8b3959cb244a5714c9b7bfb3ce38bd1d396edfb18f0e1939fa",
+    "REA-C2-09": "1790967f260114328f985e84db6ef8dc61b1c0b97c235bc9f71a291729f28322",
+    "REA-C2-10": "3f67a57a010db52b839c9a271e2dac66e6dc645f319f9f4df34b43c81729a0fa",
+    "LIS-B2-02": "920a8a878aed10bcce24eb2f62f5d91095319ef42a84c186d4c31afdf574fdfc",
+    "LIS-B2-03": "82e4e099b04796444a8315cbd335261a170a02d3220f29926a143d2200c263c1",
+    "LIS-B2-04": "66d0143246aea430609691fc3846fcc4e07a33043a33ce6319914a1ed19f2de9",
+    "LIS-C1-01": "86dce907cc2ee4673202e07779b1cf50c77d8d484662dc620f6f010229c03c69",
+    "LIS-C1-02": "26bf756f8a0f65eabbc96dfdc6ad253f202b372ceeed70e11f08645eef663402",
+    "LIS-C1-03": "fc19f9c64090e4c64320ac6b66538e4e774fefb235b9ba57f9f2445a8e030110",
+    "LIS-C1-04": "904e1d338741a32e9c775468c7fc48ef3c87bb5edcb859e5f9a698bddaca13f2",
+    "LIS-C2-01": "ab95243085da87a643813281dea1b6ca5069628c801f9c709c6304f40d76f544",
+    "LIS-C2-02": "13ee4bf06a31a83530ad1a1335887dc22fd509acf892ff6c54200d6ab63d811d",
+    "LIS-C2-03": "a688320c8446b0a6138bc06d2714838eb3ae0274f535ede7dbd22ab8cdc6dd18",
+    "LIS-C2-04": "ab45b398e51ca33bf14d68521e0b35944001fee02d144fc02d43cd67e63e0c3d",
+    "WRI-C2-01": "0de34367db3dceec102b6c1a5f1e88f8c4f96677864edfca1c4a4f10e0b1848a",
+    "WRI-C2-02": "e75be79f444fb0307becee65f6c256204a9f2ff4628c312f94faad2afdef492c",
+    "WRI-C2-03": "671050ae8d80f7154276b2903bdcbcf4419df39bf58923115ffda35173759c86",
+    "WRI-C2-04": "266597555b80c447bd66cdc6b34eb5cd75f8857fd3280574bb95d0c92f8cf89b",
+    "WRI-C2-05": "cd2294b5a973f0d17ca4e84492b8cfbb6f329850292a0f0fa020337777de2b47"
+  }
+}

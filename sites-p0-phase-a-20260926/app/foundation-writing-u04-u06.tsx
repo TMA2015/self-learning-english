@@ -1,4 +1,6 @@
 'use client';
+import {ParagraphOrdering} from './paragraph-ordering';
+import {ArgumentRolesPractice} from './argument-roles-practice';
 import {useEffect,useRef,useState} from 'react';
 import {WritingGoal,WritingReasons,WritingHeading,WritingMeta,WritingTask,WritingModel,WritingSteps,WritingNext,WritingText,WritingSelfCheck,WritingReviewAction} from './foundation-writing-ui';
 import {EnglishLessonTutor} from './english-lesson-tutor';
@@ -180,8 +182,8 @@ function U04Panel({step,d,edit,count,reveal}:{
   </section>;
  return null;
 }
-function U05Panel({step,d,edit,count,reveal}:{
- step:Step;d:U05Draft;edit:(v:U05Draft)=>void;count:number;reveal:(n:number)=>void;
+function U05Panel({step,d,edit,count,reveal,showVi,argumentRolesPilot}:{
+ step:Step;d:U05Draft;edit:(v:U05Draft)=>void;count:number;reveal:(n:number)=>void;showVi:boolean;argumentRolesPilot:boolean;
 }){
  const x=WAVE2_UNITS['FW-U05'];
  if(step==='learn')return <section aria-label="U05 micro-lessons">
@@ -194,6 +196,7 @@ function U05Panel({step,d,edit,count,reveal}:{
    <li key={i}><strong>{v.label}:</strong> {v.text}</li>)}</ol>}
   {count===x.teaching.demo.steps.length&&<blockquote>{x.teaching.demo.paragraph}</blockquote>}
   <WritingHeading number={4}>Apply what you learned</WritingHeading><h3 className="fw-teaching-subtitle">Micro-lesson 2 · Inspect sentence functions</h3><p>{x.teaching.lesson2}</p>
+  {argumentRolesPilot&&<details><summary>Optional practice · Paragraph roles</summary><ArgumentRolesPractice showVi={showVi}/></details>}
   <details><summary>Optional A1 bridge</summary><p>{x.teaching.a1}</p></details>
   <details><summary>Optional B1 stretch</summary><p>{x.teaching.b1}</p></details>
   <EnglishLessonTutor lesson="Foundation Writing · U05 Paragraph Unity"
@@ -203,20 +206,8 @@ function U05Panel({step,d,edit,count,reveal}:{
   <WritingHeading number={1}>Practice A</WritingHeading><WritingTask>{x.cycleA.prompt}</WritingTask>
    <WritingHeading number={2}>Your practice</WritingHeading>
    <div className="fw-practice-card">
-  <p>{x.cycleA.instruction}</p>
-  {x.cycleA.cards.map(card=><div className="field fw-classify-row" key={card.id}>
-   <label htmlFor={'u05-card-'+card.id}><strong>{card.id} · {card.text}</strong></label>
-   <select id={'u05-card-'+card.id} value={d.positions[card.id]??''}
-    onChange={e=>edit({...d,positions:{...d.positions,[card.id]:e.target.value},orderReveal:false})}>
-    <option value="">Choose position / remove</option>
-    {x.cycleA.positions.map(p=><option key={p} value={p}>{p==='REMOVE'?'Remove as off-task':'Position '+p}</option>)}
-   </select>
-   {d.orderReveal&&<p role="status" className="muted">
-    {d.positions[card.id]===card.key?'Correct for this instructed order. ':'Review the specified order. '}
-    {card.role}: {card.rationale} (Key: {card.key})</p>}
-  </div>)}
-  <button type="button" className="secondary-button"
-   onClick={()=>edit({...d,orderReveal:true})}>Check the specified model order</button>
+  <ParagraphOrdering positions={d.positions} revealed={d.orderReveal} showVi={showVi}
+   onChange={(positions,orderReveal)=>edit({...d,positions,orderReveal})}/>
   <OriginalField name="u05-order-why" label="Explain why your chosen order helps the reader"
    help={x.cycleA.orderWhyPrompt} value={d.orderWhy}
    onChange={v=>edit({...d,orderWhy:v})}/>
@@ -344,9 +335,9 @@ function U06Panel({step,d,edit,count,reveal}:{
   </section>;
  return null;
 }
-export function FoundationWritingWave2({unitId,work,onEdit,onSave,onExit,showVi=false}:{
+export function FoundationWritingWave2({unitId,work,onEdit,onSave,onExit,showVi=false,argumentRolesPilot=false}:{
  unitId:Wave2Id;work:Wave2Work;onEdit:(next:Wave2Draft)=>void;
- onSave:()=>Promise<boolean>;onExit:()=>void;showVi?:boolean;
+ onSave:()=>Promise<boolean>;onExit:()=>void;showVi?:boolean;argumentRolesPilot?:boolean;
 }){
  const source=WAVE2_UNITS[unitId];
  const [step,setStep]=useState<Step>('learn'),[count,setCount]=useState(0);
@@ -409,7 +400,7 @@ export function FoundationWritingWave2({unitId,work,onEdit,onSave,onExit,showVi=
    {saved?'Saved version '+saved.version+'. Edits need a fresh save for AI review.':
     'Your edited draft is not the last saved version. Save before requesting optional AI review.'}</p>
   {unitId==='FW-U04'&&<U04Panel step={step} d={work.draft as U04Draft} edit={edit} count={count} reveal={setCount}/>}
-  {unitId==='FW-U05'&&<U05Panel step={step} d={work.draft as U05Draft} edit={edit} count={count} reveal={setCount}/>}
+  {unitId==='FW-U05'&&<U05Panel step={step} d={work.draft as U05Draft} edit={edit} count={count} reveal={setCount} showVi={showVi} argumentRolesPilot={argumentRolesPilot}/>}
   {unitId==='FW-U06'&&<U06Panel step={step} d={work.draft as U06Draft} edit={edit} count={count} reveal={setCount}/>}
   {step==='extra'&&<section aria-label={unitId+' extra objective practice'}>
    <WritingHeading number={1}>Knowledge Check</WritingHeading>

@@ -77,7 +77,7 @@ function TestApp(){
  if(error)return <div data-qa-load-error>{error}</div>;
  if(!state)return <div data-qa-loading>Loading</div>;
  return <FoundationWritingWave2 unitId={unit} work={wave2Work(foundation,unit)}
-  onEdit={onEdit} onSave={onSave}
+  onEdit={onEdit} onSave={onSave} argumentRolesPilot={unit==='FW-U05'}
   onExit={()=>{(window as any).__exited=true}}/>;
 }
 (async()=>{
@@ -136,6 +136,51 @@ function TestApp(){
  }else if(phase==='05save'){
   const prior=(await loadLearnerState()).state??{};
   check(prior.foundationWritingV1?.units?.['FW-U04']?.versions?.length===2,'U04 must already exist');
+  const summary=app().querySelector<HTMLDetailsElement>('details:has(> [aria-label="Guided paragraph roles"])');
+  check(summary&&!summary.open,'optional guided roles initially closed');
+  summary!.querySelector('summary')!.click();
+  const roles=app().querySelector<HTMLElement>('[aria-label="Guided paragraph roles"]')!;
+  const roleButton=(label:string)=>Array.from(roles.querySelectorAll<HTMLButtonElement>('button')).find(b=>b.textContent?.trim()===label);
+  check(roleButton('Check roles')?.disabled,'no partial guided check');
+  check(!roles.querySelector('.sle-interaction-feedback'),'no guided key before check');
+  const putRole=async(id:string,zone:string)=>{
+   const tile=roles.querySelector<HTMLButtonElement>('[data-sle-card="'+id+'"]');check(tile,'guided card '+id);tile!.click();
+   const dest=()=>roles.querySelector<HTMLButtonElement>('[data-sle-drop="zone"][data-drop-id="'+zone+'"] button.sle-zone-label');
+   await until(()=>!!dest()&&!dest()!.disabled,'guided destination enabled');dest()!.click();
+   await until(()=>!!roles.querySelector('[data-sle-drop="zone"][data-drop-id="'+zone+'"] [data-sle-card="'+id+'"]'),'guided role placed');
+  };
+  await putRole('a','point');check(roleButton('Check roles')?.disabled,'partial remains unscored');
+  await putRole('b','explanation');await putRole('c','link');await putRole('d','example');
+  roleButton('Check roles')!.click();
+  await until(()=>!!roles.querySelector('.sle-interaction-feedback'),'guided feedback');
+  check(roles.querySelector('.sle-interaction-feedback')?.textContent?.includes('Review this answer.'),'wrong role feedback');
+  check(roles.textContent?.includes('independent writing task remains open'),'guided boundary');
+  roleButton('Try again')!.click();
+  await until(()=>!roles.querySelector('.sle-interaction-feedback'),'guided retry cleared');
+  await putRole('a','point');await putRole('b','explanation');await putRole('c','example');await putRole('d','link');
+  roleButton('Check roles')!.click();
+  await until(()=>!!roles.querySelector('.sle-interaction-feedback'),'guided correct feedback');
+  check(!roles.querySelector('.sle-interaction-feedback')?.textContent?.includes('Review this answer.'),'all correct');
+  check(JSON.stringify((await loadLearnerState()).state??{})===JSON.stringify(prior),'guided model changed learner records');
+  check((window as any).__aiCalls===0,'guided model sent AI');
+  click('Practice A');
+  await until(()=>!!document.querySelector('[data-sle-card="S1"]'),'U05 native placement mount');
+  check(!app().querySelector('iframe'),'no embedded document');
+  check(!app().querySelector('.sle-interaction-feedback'),'no pre-check key/explanation');
+  check(button('Check the specified model order')?.disabled,'no reveal from empty order');
+  const place=async(id:string,zone:string)=>{
+   const tile=app().querySelector<HTMLButtonElement>('[data-sle-card="'+id+'"]');
+   check(tile,'native card '+id);tile!.click();
+   const dest=()=>app().querySelector<HTMLButtonElement>('[data-sle-drop="zone"][data-drop-id="'+zone+'"] button.sle-zone-label');
+   await until(()=>!!dest()&&!dest()!.disabled,'destination enabled');dest()!.click();
+   await until(()=>!!app().querySelector('[data-sle-drop="zone"][data-drop-id="'+zone+'"] [data-sle-card="'+id+'"]'),'placed '+id);
+  };
+  await place('S1','2');check(button('Check the specified model order')?.disabled,'partial order stays private');await place('S2','2');await place('S1','1');
+  await place('S3','3');await place('S4','4');await place('X1','REMOVE');
+  click('Check the specified model order');
+  await until(()=>!!app().querySelector('.sle-interaction-feedback'),'checked original model');
+  check(app().querySelector('.sle-interaction-feedback')?.textContent?.includes('Opening main point'),'reviewed rationale visible');
+  check((window as any).__aiCalls===0,'native ordering sends no AI request');
   click('Practice B');
   await until(()=>!!document.querySelector('[name="u05-plan-point"]'),'U05 Practice B');
   await write('u05-plan-point','Recommend a school tool-lending corner.');
@@ -159,9 +204,15 @@ function TestApp(){
   const saved=(await loadLearnerState()).state??{};
   check(saved.foundationWritingV1?.units?.['FW-U04']?.versions?.length===2,'U04 retained');
   check(saved.foundationWritingV1?.units?.['FW-U05']?.versions?.length===1,'U05 one version');
-  report('PASS_FW_U05_SAVE',{paragraphSaved:true,exactQuote:true,unitIsolation:true});
+  const positions=saved.foundationWritingV1?.units?.['FW-U05']?.draft?.positions;
+  check(positions?.S1==='1'&&positions?.S2==='2'&&positions?.S3==='3'&&positions?.S4==='4'&&positions?.X1==='REMOVE','native positions persisted unchanged');
+  report('PASS_FW_U05_SAVE',{paragraphSaved:true,exactQuote:true,unitIsolation:true,nativePlacement:true});
  }else if(phase==='05restore'){
   await until(()=>app().textContent?.includes('Saved version 1')===true,'U05 restored');
+  click('Practice A');
+  await until(()=>!!app().querySelector('[data-sle-drop="zone"][data-drop-id="1"] [data-sle-card="S1"]'),'native saved placement restored');
+  check(!!app().querySelector('[data-sle-drop="zone"][data-drop-id="REMOVE"] [data-sle-card="X1"]'),'removed card restored');
+  check(!!app().querySelector('.sle-interaction-feedback'),'saved check state restored');
   click('Practice B');
   await until(()=>!!document.querySelector('[name="u05-paragraph"]'),'U05 restore tab');
   check((document.querySelector('[name="u05-paragraph"]') as HTMLTextAreaElement).value.startsWith('A school tool-lending'),'U05 paragraph restored');

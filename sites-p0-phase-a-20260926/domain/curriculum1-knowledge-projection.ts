@@ -6,14 +6,19 @@ import type {SeedLesson} from './academic';
 export type Curriculum1Binding=Readonly<{version:string;digest:string}>;
 export const curriculum1Binding:Curriculum1Binding|null={version:"1.34.0",digest:"090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da"};
 
-export function matchesCurriculum1Package(version:string,digest:string,binding:Curriculum1Binding|null=curriculum1Binding):boolean{
+// Compatibility only: allow the exact compiled pilot, never select or install it.
+const pilotBinding:Curriculum1Binding={version:'1.35.0',digest:'67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9'};
+export function curriculum1BindingFor(version?:string):Curriculum1Binding|null{
+ return version===pilotBinding.version?pilotBinding:version===curriculum1Binding?.version?curriculum1Binding:null;
+}
+export function matchesCurriculum1Package(version:string,digest:string,binding:Curriculum1Binding|null=curriculum1BindingFor(version)):boolean{
  if(!binding||!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(binding.version))return false;
  const [major,minor,patch]=binding.version.split('.').map(Number);
  const future=major>1||(major===1&&(minor>32||(minor===32&&patch>0)));
  return future&&[major,minor,patch].every(Number.isSafeInteger)&&/^[a-f0-9]{64}$/.test(binding.digest)&&version===binding.version&&digest===binding.digest;
 }
 export type Curriculum1ProjectionLesson=SeedLesson&{curriculum1Projection?:string};
-export function hasCurriculum1Projection(lesson:Curriculum1ProjectionLesson,version:string,binding:Curriculum1Binding|null=curriculum1Binding):boolean{
+export function hasCurriculum1Projection(lesson:Curriculum1ProjectionLesson,version:string,binding:Curriculum1Binding|null=curriculum1BindingFor(version)):boolean{
  return !!binding&&version===binding.version&&lesson.curriculum1Projection===version&&matchesCurriculum1Package(version,binding.digest,binding);
 }
 

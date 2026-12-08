@@ -26,6 +26,36 @@ class Store{p=[];a=new Map();e=new Map();states=new Map();async packages(){retur
  const clock=Date.now;let ws;try{Date.now=()=>clock()+120000;ws=await curr.submit(wa.id,la.id);}finally{Date.now=clock;}
  assert.equal(ws.linkedListeningAttemptId,la.id);assert.equal(ws.status,'pending_review');assert.equal(ws.evidence.length,0);
  assert.deepEqual(await curr.submit(wa.id,'wrong-replacement'),ws);
+ // Current exact release package, real academic service, isolated store and synthetic clock.
+ const active=require('../content/active-curriculum.json'),bound=require('../content/interactive-1.35.0.json');
+ const latestStore=new Store(),latest=academicService(latestStore,latestStore,'current-owner',bound);
+ const preview=await latest.preview(active);assert.deepEqual(preview.errors,[]);await latest.importPackage(active,preview.token,true);
+ const l=active.lessons.find(l=>l.id==='LIS-A2-07');
+ const completeAnswers=Object.fromEntries(l.activities.map(q=>[q.id,q.answer.correct_option_id??q.answer.accepted_answers[0]]));
+ const firstId=l.activities[0].id,attempt=await latest.start(l.id,'current-listening-guard');
+ await latest.draft(attempt.id,completeAnswers);
+ await assert.rejects(()=>latest.submit(attempt.id),/Finish genuine audio playback/);
+ assert.equal((await latest.catalog()).attempts.find(a=>a.id===attempt.id).status,'started');
+ assert.equal((await latestStore.readEvidence({ownerId:'current-owner'})).length,0);
+ const token=await latest.play(attempt.id);
+ const originalClock=Date.now;try{Date.now=()=>originalClock()+60000;await latest.play(attempt.id,token.token);}finally{Date.now=originalClock;}
+ for(const partial of [Object.fromEntries(Object.entries(completeAnswers).filter(([id])=>id!==firstId)),{...completeAnswers,[firstId]:'  '}]){
+  await latest.draft(attempt.id,partial);
+  const before=structuredClone((await latestStore.attempts('current-owner')).find(a=>a.id===attempt.id));
+  await assert.rejects(()=>latest.submit(attempt.id),/Answer each question/);
+  assert.deepEqual((await latestStore.attempts('current-owner')).find(a=>a.id===attempt.id),before);
+  assert.equal((await latestStore.readEvidence({ownerId:'current-owner'})).length,0);
+ }
+ await latest.draft(attempt.id,completeAnswers);
+ const scored=await latest.submit(attempt.id);
+ assert.equal(scored.status,'scored');assert(scored.results.every(r=>r.correct===true));assert(scored.evidence.length>0);
+ const beforeEvidence=await latestStore.readEvidence({ownerId:'current-owner'});
+ const retry=await latest.start(l.id,'current-listening-retake',attempt.id);
+ await latest.draft(retry.id,completeAnswers);
+ await assert.rejects(()=>latest.submit(retry.id),/Finish genuine audio playback/);
+ assert.deepEqual(await latestStore.readEvidence({ownerId:'current-owner'}),beforeEvidence);
+ assert.deepEqual((await latestStore.attempts('current-owner')).find(a=>a.id===attempt.id),scored);
+ console.log('PASS: active Listening service rejects unplayed, missing and whitespace responses; retake resets audio, prior score and evidence preserved (synthetic clock).');
  console.log('PASS: linked Writing submission service, owner isolation, invalid/future proof, immutable selection (synthetic clock).');
  console.log(JSON.stringify({lessons:13,domains:7,path:1,secondImport:p.counts,versionConflict:true,updatePreview:true,scoring:true,idempotence:true,retake:true,accountIsolation:true,noPlaybackNoScore:true,transcriptGuard:true,revisionHistory:true,pendingNoWritingSpeakingProficiency:true,liveAI:false}));
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -49,8 +49,8 @@ class Storage{
  // Curriculum 1.34.0 is a reviewed revision, not an append-only release.
  // Its exact composition is checked by stage3-release-activation-gate.cjs.
  // Here protect historical identity/order and stored versioned bytes.
- if(release.version==='1.34.0'){
-  assert.equal(release.rawSha256,'9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725');
+ if(['1.34.0','1.35.0'].includes(release.version)){
+  assert.equal(release.rawSha256,release.version==='1.35.0'?'5469875210bc0d9d72398681c891d73af3168a68af3665a9405b46e64d541139':'9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725');
   assert.deepEqual(active.lessons.slice(0,142).map(l=>l.id),old[2].lessons.map(l=>l.id));
   assert.deepEqual(active.course.sequence.slice(0,old[2].course.sequence.length),old[2].course.sequence);
  }else assert.deepEqual(active.lessons.slice(0,142),old[2].lessons);

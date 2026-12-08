@@ -1,0 +1,883 @@
+{
+  "version": 1,
+  "status": "author-draft",
+  "scope": "Original guided practice prototypes; not active curriculum, no persisted score or CEFR evidence.",
+  "curriculumVersion": "1.34.0",
+  "curriculumCanonicalSha256": "090cde9147b61d477ec47ee0a702cbd5745ea78197784180da3af09e6c5162da",
+  "items": [
+    {
+      "id": "ILE-PILOT-GRA-A1-08-01",
+      "kind": "sequence",
+      "lessonId": "GRA-A1-08",
+      "cefr": "A1",
+      "objectiveIndex": 1,
+      "title": "Ask where a club meets",
+      "instruction": "You need to find the meeting place of the chess club. Arrange every tile into a question.",
+      "example": "For a different club: Where does the music group practise? Put does after where and use the base form practise.",
+      "tiles": [
+        {
+          "id": "v",
+          "text": "meet?"
+        },
+        {
+          "id": "s",
+          "text": "the chess club"
+        },
+        {
+          "id": "q",
+          "text": "Where"
+        },
+        {
+          "id": "aux",
+          "text": "does"
+        }
+      ],
+      "accepted": [
+        [
+          "q",
+          "aux",
+          "s",
+          "v"
+        ]
+      ],
+      "explanation": "Where asks for a place. The subject the chess club is singular, so use does before it, then the base verb meet (not meets).",
+      "transfer": "Ask where your school bus stops. Write the question in your own words.",
+      "objective": "Ask simple present questions with do/does plus the base verb."
+    },
+    {
+      "id": "ILE-PILOT-GRA-B1-12-01",
+      "kind": "sequence",
+      "lessonId": "GRA-B1-12",
+      "cefr": "B1",
+      "objectiveIndex": 0,
+      "title": "Ask an indirect question politely",
+      "instruction": "You are visiting a community centre. Ask a staff member where the art supplies are stored. Use all tiles.",
+      "example": "Direct: Where is the entrance? Indirect: Could you tell me where the entrance is? The embedded clause has statement word order.",
+      "tiles": [
+        {
+          "id": "verb",
+          "text": "are kept?"
+        },
+        {
+          "id": "wh",
+          "text": "where"
+        },
+        {
+          "id": "sub",
+          "text": "the art supplies"
+        },
+        {
+          "id": "opening",
+          "text": "Could you tell me"
+        }
+      ],
+      "accepted": [
+        [
+          "opening",
+          "wh",
+          "sub",
+          "verb"
+        ]
+      ],
+      "explanation": "Could you tell me is the question opener. After where, use statement order: the art supplies are kept, not are the art supplies kept. The question mark belongs at the end of the whole request.",
+      "transfer": "Politely ask a visitor centre employee what time a guided tour begins. Use an indirect-question opener.",
+      "objective": "Use statement word order after an indirect-question opener."
+    },
+    {
+      "id": "ILE-PILOT-VOC-A2-02-01",
+      "kind": "matching",
+      "lessonId": "VOC-A2-02",
+      "cefr": "A2",
+      "objectiveIndex": 3,
+      "title": "Match travel phrases to situations",
+      "instruction": "Connect each phrase with the situation it describes. Each situation is used once.",
+      "example": "If you get to the bus stop before the bus leaves and get on it, you catch a bus.",
+      "left": [
+        {
+          "id": "book",
+          "text": "book a ticket"
+        },
+        {
+          "id": "miss",
+          "text": "miss a bus"
+        },
+        {
+          "id": "pack",
+          "text": "pack a bag"
+        },
+        {
+          "id": "photos",
+          "text": "take photos"
+        }
+      ],
+      "right": [
+        {
+          "id": "camera",
+          "text": "Use your camera to record the view."
+        },
+        {
+          "id": "late",
+          "text": "Arrive after the bus has departed."
+        },
+        {
+          "id": "reserve",
+          "text": "Reserve a seat for a journey in advance."
+        },
+        {
+          "id": "clothes",
+          "text": "Put the things you need for a trip into a bag."
+        }
+      ],
+      "answer": {
+        "book": "reserve",
+        "miss": "late",
+        "pack": "clothes",
+        "photos": "camera"
+      },
+      "explanations": {
+        "book": "Book a ticket means reserve it, not just inspect it.",
+        "miss": "Miss a bus means fail to get on it in time.",
+        "pack": "Pack a bag means put needed items inside it.",
+        "photos": "Take photos is the natural verb–noun combination for making photographs."
+      },
+      "transfer": "Describe two things you will do before or during a day trip, using two different phrases.",
+      "objective": "Select a collocation from the meaning of the whole situation."
+    },
+    {
+      "id": "ILE-PILOT-VOC-B2-02-01",
+      "kind": "matching",
+      "lessonId": "VOC-B2-02",
+      "cefr": "B2",
+      "objectiveIndex": 0,
+      "title": "Choose precise proposal language",
+      "instruction": "Match each formal expression to the action described. Pay attention to what has and has not been established.",
+      "example": "If the team has proposed a change but has not approved it, make a recommendation describes suggesting a course of action, not confirming a decision.",
+      "left": [
+        {
+          "id": "concern",
+          "text": "raise a concern"
+        },
+        {
+          "id": "distinction",
+          "text": "draw a distinction"
+        },
+        {
+          "id": "options",
+          "text": "consider options"
+        }
+      ],
+      "right": [
+        {
+          "id": "compare",
+          "text": "Examine possible approaches before choosing one."
+        },
+        {
+          "id": "worry",
+          "text": "Bring a potential problem to the group's attention."
+        },
+        {
+          "id": "separate",
+          "text": "Explain the difference between two concepts that should not be treated as identical."
+        }
+      ],
+      "answer": {
+        "concern": "worry",
+        "distinction": "separate",
+        "options": "compare"
+      },
+      "explanations": {
+        "concern": "Raise a concern is a conventional formal collocation. It reports a worry; it does not establish that a proposal has failed.",
+        "distinction": "Draw a distinction means identify a meaningful difference. It is useful for separating observations from interpretations.",
+        "options": "Consider options describes examining alternatives while a decision is still open. It does not claim approval or implementation."
+      },
+      "transfer": "Write two sentences about a committee discussing a new library policy: distinguish a concern from a confirmed problem, and avoid implying a decision has been made.",
+      "objective": "Recognise natural formal collocations for evaluating a proposal; distinguish a concern from evidence of failure; select appropriate word families in a new context."
+    }
+  ],
+  "mixedPractice": {
+    "status": "reviewer-r1-reconciled-draft",
+    "note": "R1 reviewer-required reconciliation: sequence and matching are guided, evidence weight 0. Original source questions remain separate; never project guided responses into academic attempts. Do not expose guided answers before overlapping independent tasks.",
+    "items": [
+      {
+        "kind": "sequence",
+        "lessonId": "GRA-A1-08",
+        "sourceIds": [
+          "GRA-A1-08-Q4"
+        ],
+        "prompt": "Arrange the tiles to complete the sentence.",
+        "tiles": [
+          {
+            "id": "verb",
+            "text": "study"
+          },
+          {
+            "id": "subject",
+            "text": "your sister"
+          },
+          {
+            "id": "aux",
+            "text": "does"
+          }
+        ],
+        "accepted": [
+          [
+            "aux",
+            "subject",
+            "verb"
+          ]
+        ],
+        "explanation": "With a singular subject, use does + subject + base verb study.",
+        "ordinaryIds": [
+          "GRA-A1-08-Q1",
+          "GRA-A1-08-Q5"
+        ],
+        "title": "Question words and basic question order",
+        "cefr": "A1",
+        "ordinary": [
+          {
+            "id": "GRA-A1-08-Q1",
+            "prompt": "A student asks about the LOCATION of the art club. Choose the right question word. ___ is the club meeting?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Who"
+              },
+              {
+                "id": "B",
+                "text": "Where"
+              },
+              {
+                "id": "C",
+                "text": "When"
+              },
+              {
+                "id": "D",
+                "text": "Why"
+              }
+            ],
+            "key": "B",
+            "explanation": "Where asks for a place; when asks for a time."
+          },
+          {
+            "id": "GRA-A1-08-Q5",
+            "prompt": "Your friend says, “I am happy because I passed the quiz.” Which question asks for the REASON?",
+            "options": [
+              {
+                "id": "A",
+                "text": "When are you happy?"
+              },
+              {
+                "id": "B",
+                "text": "Why are you happy?"
+              },
+              {
+                "id": "C",
+                "text": "Where are you happy?"
+              },
+              {
+                "id": "D",
+                "text": "Who are you happy?"
+              }
+            ],
+            "key": "B",
+            "explanation": "Why asks for a reason and because introduces one."
+          }
+        ],
+        "inline": {
+          "before": "Where ",
+          "after": " after school?"
+        },
+        "evidence_weight": 0
+      },
+      {
+        "kind": "sequence",
+        "lessonId": "GRA-B1-12",
+        "sourceIds": [
+          "GRA-B1-12-Q4"
+        ],
+        "prompt": "Arrange the tiles to complete the sentence.",
+        "tiles": [
+          {
+            "id": "verb",
+            "text": "is"
+          },
+          {
+            "id": "subject",
+            "text": "the museum"
+          },
+          {
+            "id": "wh",
+            "text": "where"
+          }
+        ],
+        "accepted": [
+          [
+            "wh",
+            "subject",
+            "verb"
+          ]
+        ],
+        "explanation": "After the indirect-question opener, use where + subject + verb: where the museum is, not where is the museum.",
+        "ordinaryIds": [
+          "GRA-B1-12-Q6",
+          "GRA-B1-12-Q7"
+        ],
+        "title": "Indirect questions and question tags",
+        "cefr": "B1",
+        "ordinary": [
+          {
+            "id": "GRA-B1-12-Q6",
+            "prompt": "She is your cousin, ___?",
+            "options": [
+              {
+                "id": "A",
+                "text": "isn't she"
+              },
+              {
+                "id": "B",
+                "text": "is she"
+              },
+              {
+                "id": "C",
+                "text": "doesn't she"
+              },
+              {
+                "id": "D",
+                "text": "wasn't she"
+              }
+            ],
+            "key": "A",
+            "explanation": "A positive statement with is takes the negative matching tag isn't she."
+          },
+          {
+            "id": "GRA-B1-12-Q7",
+            "prompt": "You don't live near here, ___?",
+            "options": [
+              {
+                "id": "A",
+                "text": "do you"
+              },
+              {
+                "id": "B",
+                "text": "don't you"
+              },
+              {
+                "id": "C",
+                "text": "are you"
+              },
+              {
+                "id": "D",
+                "text": "did you"
+              }
+            ],
+            "key": "A",
+            "explanation": "A negative present-simple statement with don't takes the positive tag do you."
+          }
+        ],
+        "inline": {
+          "before": "Could you tell me ",
+          "after": "?"
+        },
+        "evidence_weight": 0
+      },
+      {
+        "kind": "matching",
+        "lessonId": "VOC-A2-02",
+        "sourceIds": [
+          "VOC-A2-02-Q1",
+          "VOC-A2-02-Q2",
+          "VOC-A2-02-Q3"
+        ],
+        "prompt": "Match each travel phrase with its situation.",
+        "left": [
+          {
+            "id": "book",
+            "text": "book a ticket"
+          },
+          {
+            "id": "miss",
+            "text": "miss a bus"
+          },
+          {
+            "id": "pack",
+            "text": "pack a bag"
+          }
+        ],
+        "right": [
+          {
+            "id": "late",
+            "text": "Arrive after the bus has departed."
+          },
+          {
+            "id": "reserve",
+            "text": "Reserve a seat for a journey in advance."
+          },
+          {
+            "id": "clothes",
+            "text": "Put the things you need for a trip into a bag."
+          }
+        ],
+        "answer": {
+          "book": "reserve",
+          "miss": "late",
+          "pack": "clothes"
+        },
+        "explanations": {
+          "book": "Book a ticket means reserve it, not just inspect it.",
+          "miss": "Miss a bus means fail to get on it in time.",
+          "pack": "Pack a bag means put needed items inside it."
+        },
+        "pairSourceIds": {
+          "book": "VOC-A2-02-Q1",
+          "pack": "VOC-A2-02-Q2",
+          "miss": "VOC-A2-02-Q3"
+        },
+        "ordinaryIds": [
+          "VOC-A2-02-Q4",
+          "VOC-A2-02-Q8"
+        ],
+        "title": "Travel and event collocations in context",
+        "cefr": "A2",
+        "ordinary": [
+          {
+            "id": "VOC-A2-02-Q4",
+            "prompt": "Which phrase gives the natural arrival expression for a station?",
+            "options": [
+              {
+                "id": "A",
+                "text": "arrive to the station"
+              },
+              {
+                "id": "B",
+                "text": "arrive at the station"
+              },
+              {
+                "id": "C",
+                "text": "arrive on the station"
+              },
+              {
+                "id": "D",
+                "text": "arrive the station"
+              }
+            ],
+            "key": "B",
+            "explanation": "Arrive at is the normal expression for a specific point such as a station."
+          },
+          {
+            "id": "VOC-A2-02-Q8",
+            "prompt": "The organiser calls off the trip because the road is closed. The trip will not take place, and no later date is planned. Which action fits?",
+            "options": [
+              {
+                "id": "A",
+                "text": "cancel the trip"
+              },
+              {
+                "id": "B",
+                "text": "postpone the trip"
+              },
+              {
+                "id": "C",
+                "text": "book the trip"
+              },
+              {
+                "id": "D",
+                "text": "join the trip"
+              }
+            ],
+            "key": "A",
+            "explanation": "Cancel the trip means it will not take place. Postpone moves it to a later time; here no replacement date is planned."
+          }
+        ],
+        "evidence_weight": 0
+      },
+      {
+        "kind": "matching",
+        "lessonId": "VOC-B2-02",
+        "sourceIds": [
+          "VOC-B2-02-Q1",
+          "VOC-B2-02-Q2",
+          "VOC-B2-02-Q3"
+        ],
+        "prompt": "Match each formal expression with the action it describes.",
+        "left": [
+          {
+            "id": "concern",
+            "text": "raise a concern"
+          },
+          {
+            "id": "distinction",
+            "text": "draw a distinction"
+          },
+          {
+            "id": "options",
+            "text": "consider options"
+          }
+        ],
+        "right": [
+          {
+            "id": "compare",
+            "text": "Examine possible approaches before choosing one."
+          },
+          {
+            "id": "worry",
+            "text": "Bring a potential problem to the group's attention."
+          },
+          {
+            "id": "separate",
+            "text": "Explain the difference between two concepts that should not be treated as identical."
+          }
+        ],
+        "answer": {
+          "concern": "worry",
+          "distinction": "separate",
+          "options": "compare"
+        },
+        "explanations": {
+          "concern": "Raise a concern is a conventional formal collocation. It reports a worry; it does not establish that a proposal has failed.",
+          "distinction": "Draw a distinction means identify a meaningful difference. It is useful for separating observations from interpretations.",
+          "options": "Consider options describes examining alternatives while a decision is still open. It does not claim approval or implementation."
+        },
+        "pairSourceIds": {
+          "concern": "VOC-B2-02-Q1",
+          "distinction": "VOC-B2-02-Q2",
+          "options": "VOC-B2-02-Q3"
+        },
+        "ordinaryIds": [
+          "VOC-B2-02-Q4",
+          "VOC-B2-02-Q5"
+        ],
+        "title": "Collocations for balanced proposals and decisions",
+        "cefr": "B2",
+        "ordinary": [
+          {
+            "id": "VOC-B2-02-Q4",
+            "prompt": "Choose the best completion: “The report should ___ the limitations of the six-week observation period.”",
+            "options": [
+              {
+                "id": "A",
+                "text": "admit in"
+              },
+              {
+                "id": "B",
+                "text": "recognise on"
+              },
+              {
+                "id": "C",
+                "text": "take account for"
+              },
+              {
+                "id": "D",
+                "text": "acknowledge"
+              }
+            ],
+            "key": "D",
+            "explanation": "Acknowledge limitations means explicitly recognise boundaries in the evidence. Misconception: Building an unidiomatic phrase from a similar verb. Next step: Learn acknowledge + limitations as one useful reporting chunk."
+          },
+          {
+            "id": "VOC-B2-02-Q5",
+            "prompt": "In “We need a more systematic ___ of the complaints,” which word form fits?",
+            "options": [
+              {
+                "id": "A",
+                "text": "assess"
+              },
+              {
+                "id": "B",
+                "text": "assessment"
+              },
+              {
+                "id": "C",
+                "text": "assessed"
+              },
+              {
+                "id": "D",
+                "text": "assessingly"
+              }
+            ],
+            "key": "B",
+            "explanation": "The determiner a and adjective systematic call for a noun, assessment. Misconception: Selecting a related word without checking sentence grammar. Next step: Identify the word class demanded by the words around the gap."
+          }
+        ],
+        "evidence_weight": 0
+      }
+    ]
+  },
+  "additionalConversions": {
+    "status": "reviewer-r1-reconciled-draft",
+    "items": [
+      {
+        "kind": "gap",
+        "lessonId": "GRA-A2-12",
+        "cefr": "A2",
+        "title": "Advice with should and shouldn't",
+        "sourceIds": [
+          "GRA-A2-12-Q2"
+        ],
+        "prompt": "Complete the advice.",
+        "before": "You ",
+        "after": " stay up until 2 a.m. before an exam.",
+        "options": [
+          {
+            "id": "B",
+            "text": "should to not"
+          },
+          {
+            "id": "D",
+            "text": "shouldn't to"
+          },
+          {
+            "id": "A",
+            "text": "shouldn't"
+          },
+          {
+            "id": "C",
+            "text": "don't should"
+          }
+        ],
+        "key": "A",
+        "explanation": "Negative advice uses shouldn't + base verb.",
+        "ordinary": [
+          {
+            "id": "GRA-A2-12-Q3",
+            "prompt": "Which question is correct?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Should I tell the teacher?"
+              },
+              {
+                "id": "B",
+                "text": "Do should I tell the teacher?"
+              },
+              {
+                "id": "C",
+                "text": "Should I to tell the teacher?"
+              },
+              {
+                "id": "D",
+                "text": "I should tell the teacher?"
+              }
+            ],
+            "key": "A",
+            "explanation": "Advice questions use Should + subject + base verb."
+          }
+        ],
+        "evidence_weight": 1
+      },
+      {
+        "kind": "error",
+        "lessonId": "GRA-A2-12",
+        "cefr": "A2",
+        "title": "Advice with should and shouldn't",
+        "sourceIds": [
+          "GRA-A2-12-Q4"
+        ],
+        "prompt": "Select the incorrect word and correct it.",
+        "words": [
+          {
+            "id": "w0",
+            "text": "You"
+          },
+          {
+            "id": "w1",
+            "text": "should"
+          },
+          {
+            "id": "w2",
+            "text": "practises"
+          },
+          {
+            "id": "w3",
+            "text": "every"
+          },
+          {
+            "id": "w4",
+            "text": "day."
+          }
+        ],
+        "key": "w2",
+        "accepted": [
+          "practise",
+          "practice"
+        ],
+        "explanation": "Should takes the base verb. Practise is the British spelling; practice is the American verb spelling.",
+        "correct": "You should practise every day.",
+        "ordinary": [],
+        "evidence_weight": 1
+      },
+      {
+        "kind": "evidence",
+        "lessonId": "REA-B1-01",
+        "cefr": "B1",
+        "title": "What makes practice effective?",
+        "sourceIds": [
+          "REA-B1-01-Q2"
+        ],
+        "readingAssetId": "TXT-PRACTICE-B1",
+        "prompt": "Select the sentence that explains the specific situation in which longer sessions can be valuable.",
+        "sentences": [
+          {
+            "id": "s1",
+            "text": "People sometimes assume that learning a new skill requires long, uninterrupted periods of study."
+          },
+          {
+            "id": "s2",
+            "text": "In practice, shorter sessions can be useful when they are regular and purposeful."
+          },
+          {
+            "id": "s3",
+            "text": "A learner who practises for fifteen minutes every day may remember more than someone who works for two hours once a week, especially if the shorter sessions include a quick review of earlier material."
+          },
+          {
+            "id": "s4",
+            "text": "This does not mean long sessions are always ineffective."
+          },
+          {
+            "id": "s5",
+            "text": "They can be valuable for complex projects that demand sustained attention."
+          },
+          {
+            "id": "s6",
+            "text": "The important question is not simply how long a session lasts, but what the learner does during it."
+          },
+          {
+            "id": "s7",
+            "text": "For example, rereading notes can feel productive without revealing what has been forgotten."
+          },
+          {
+            "id": "s8",
+            "text": "Trying to explain an idea from memory, checking the explanation and correcting errors gives clearer evidence of understanding."
+          },
+          {
+            "id": "s9",
+            "text": "Rest also matters."
+          },
+          {
+            "id": "s10",
+            "text": "When learners notice that attention is falling, a short break may be more useful than forcing themselves to continue."
+          },
+          {
+            "id": "s11",
+            "text": "A sustainable study plan therefore combines focused practice, regular review and time to recover."
+          }
+        ],
+        "key": "s5",
+        "explanation": "This sentence qualifies the main argument: long sessions can help with complex projects that require sustained attention.",
+        "ordinary": [
+          {
+            "id": "REA-B1-01-Q1",
+            "prompt": "Which statement best represents the writer’s main argument?",
+            "options": [
+              {
+                "id": "A",
+                "text": "Long sessions never work."
+              },
+              {
+                "id": "B",
+                "text": "Purposeful and regular practice matters more than length alone."
+              },
+              {
+                "id": "C",
+                "text": "All learners should study for exactly fifteen minutes."
+              },
+              {
+                "id": "D",
+                "text": "Review should happen only once a week."
+              }
+            ],
+            "key": "B",
+            "explanation": "The writer emphasises what learners do and how regularly they practise."
+          }
+        ],
+        "evidence_weight": 1,
+        "skill_tags": [
+          "reading.detail"
+        ]
+      },
+      {
+        "kind": "sort",
+        "lessonId": "GRA-A1-12",
+        "cefr": "A1",
+        "title": "Prepositions of time: at, on and in",
+        "sourceIds": [
+          "GRA-A1-12-Q1",
+          "GRA-A1-12-Q2",
+          "GRA-A1-12-Q3"
+        ],
+        "prompt": "Place each time expression under the correct preposition.",
+        "cards": [
+          {
+            "id": "a",
+            "text": "Wednesday"
+          },
+          {
+            "id": "b",
+            "text": "October"
+          },
+          {
+            "id": "c",
+            "text": "6:45"
+          }
+        ],
+        "zones": [
+          {
+            "id": "at",
+            "text": "at"
+          },
+          {
+            "id": "on",
+            "text": "on"
+          },
+          {
+            "id": "in",
+            "text": "in"
+          }
+        ],
+        "key": {
+          "a": "on",
+          "b": "in",
+          "c": "at"
+        },
+        "sourceByCard": {
+          "a": "GRA-A1-12-Q2",
+          "b": "GRA-A1-12-Q3",
+          "c": "GRA-A1-12-Q1"
+        },
+        "explanation": "Use at with a precise clock time, on with a day of the week, and in with a month name such as October.",
+        "ordinary": [
+          {
+            "id": "GRA-A1-12-Q5",
+            "prompt": "Complete: I usually go to bed early ___ night.",
+            "options": [
+              {
+                "id": "A",
+                "text": "at"
+              },
+              {
+                "id": "B",
+                "text": "on"
+              },
+              {
+                "id": "C",
+                "text": "in"
+              },
+              {
+                "id": "D",
+                "text": "for"
+              }
+            ],
+            "key": "A",
+            "explanation": "The fixed expression is at night."
+          }
+        ],
+        "evidence_weight": 0,
+        "explanations": {
+          "a": "Use on with a day of the week.",
+          "b": "Use in with a month name such as October.",
+          "c": "Use at with a precise clock time."
+        }
+      }
+    ]
+  },
+  "argumentRolesSource": "content/interactive-pilot-argument-roles.json"
+}
