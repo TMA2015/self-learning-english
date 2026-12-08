@@ -213,14 +213,7 @@ const fullRegressionTests=[
 const archivedChecks={
   "writing-week2-course-simplified.cjs": "Retired 12-week teaching/UI copy; current Foundation Writing source/navigation/renderer tests replace presentation coverage. Legacy no-egress, saved-only AI and reflection/model gates remain in Week 2 compatibility and provider tests.",
   "writing-week2-r1-browser.cjs": "Superseded Week 2 content-width presentation; current real Foundation Writing Home and radio/browser tests cover active responsive UI.",
-  "grammar-b1-wave2a-draft.cjs": "Historical packet regeneration; reviewed curriculum-170-grammar-b1-wave2a.cjs retained.",
-  "grammar-b1-wave2b-draft.cjs": "Historical packet regeneration; reviewed curriculum-180-grammar-b1-wave2b.cjs retained.",
-  "grammar-b1-wave2c-draft.cjs": "Historical packet regeneration; reviewed curriculum-190-grammar-b1-wave2c.cjs retained.",
-  "listening-writing-density-wave2-draft.cjs": "Historical packet regeneration; reviewed curriculum-1110-listening-writing-density-wave2.cjs retained.",
-  "vocab-reading-b1-density-wave1-draft.cjs": "Historical packet regeneration; reviewed curriculum-1100-vocab-reading-b1-density-wave1.cjs retained.",
   "content-density-wave6-draft.cjs": "Pre-review reconstruction; curriculum-1150-density-wave6.cjs and content-density-wave6-audio.cjs retained.",
-  "c1c2-draft-source.cjs": "Historical pre-review packet; curriculum-1200-release.cjs retained.",
-  "c1c2-authored-content-schema.cjs": "Historical pre-review dry-run; curriculum-1200-release.cjs and active schema/option-order gate retained.",
   "f2-bulk12-v125-intake-contract.cjs": "Historical authoring intake tool, not current release behavior; f2-bulk12-v125-machine-schema.cjs retained.",
   "writing-week2-r1-export.cjs": "Manual legacy preview exporter, not a release gate; Legacy persistence and provider safety remain; current Foundation Writing home and renderer tests replace retired presentation."
 
@@ -462,6 +455,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
     if(plan.status==="HOLD_REVIEW")process.exitCode=2;
   }else if(args[0]==="--tests"){
     runTests(selectDevelopmentTests(args.slice(1)),"development-explicit");
-  }else if(args.length===0||args.length===1&&["--core","--full","--preflight-v1281"].includes(args[0]))runTests(selected);
+  }else if(args.length===1&&["--core","--full","--preflight-v1281"].includes(args[0]))runTests(selected);
   else throw Error("Unknown QA arguments; use --inventory, --plan-diff <base>, --tests <name...>, --core or --full");
 }
