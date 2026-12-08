@@ -1,3 +1,5 @@
+import {foundationRequest} from '../infrastructure/browser/client-services';
+import {exportLocalRecoveryV2,verifyLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 import {FoundationDemo} from '../app/foundation';
 import {matchesCurriculum1Package,hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
 import {unitGuideForCatalog} from '../domain/unit-guide-60';
@@ -65,8 +67,8 @@ async function run(){
  check(!('interactivePractice' in oldView.lesson),'historical view unchanged');
  const oldResult=await service.submit(old.id);check(oldResult.version===base.schema_version&&oldResult.results?.every(x=>x.correct===true),'historical submit uses original source');
  const immutableOld=JSON.stringify(oldResult);
- const noConfig=await legacy.lesson('GRA-A2-12',candidate.schema_version);
- check(!('interactivePractice' in noConfig.lesson),'default composition dormant');
+ await rejects(()=>legacy.lesson('GRA-A2-12',candidate.schema_version),'unbound interactive view');
+ await rejects(()=>legacy.preview(candidate),'unbound import');
  const wrong=academicService(repo,learning,owner,{...binding,manifestDigest:'0'.repeat(64)});
  await rejects(()=>wrong.lesson('GRA-A2-12',candidate.schema_version),'wrong manifest digest accepted');
  await rejects(()=>wrong.start('GRA-A2-12','pilot-wrong-0001'),'wrong binding allowed start');
@@ -135,30 +137,51 @@ async function run(){
   check(!row.evidence.some(e=>e.questionId===id)&&row.results?.find(q=>q.id===id)?.evidenceDisposition==='model-overlap','taught example evidence leaked');
  }
  check(JSON.stringify((await repo.attempts(owner)).find(x=>x.id===old.id))===immutableOld,'old attempt changed');
- // Mount the real Foundation player with isolated in-process HTTP transport.
- const route=academicService(repo,learning,'route-owner',binding);
+ // Real browser runtime on the runner's temporary loopback origin only.
+ check(location.hostname==='127.0.0.1'&&localStorage.length===0,'clean isolated profile required');
  const originalFetch=window.fetch;
- window.fetch=async(url,init)=>{
-  const u=new URL(String(url),location.href),params=u.searchParams;
-  if(u.origin!==location.origin||u.pathname!=='/api/foundation')throw Error('Unexpected external request');
-  const body=JSON.parse(String(init?.body??'{}'));
-  if(body.action&&!['start','draft'].includes(body.action))throw Error('Unexpected action');
-  return Response.json(body.action==='start'?await route.start(body.lessonId,body.id):
-   body.action==='draft'?await route.draft(body.id,body.answers):
-   params.has('lesson')?await route.lesson(params.get('lesson')!,params.get('version')??undefined):await route.catalog());
- };
+ window.fetch=async()=>{throw Error('No network in pilot QA')};
+ const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
+ const live=await request();
+ check(live.version===candidate.schema_version&&live.curriculum1Projection===live.version,'active bundle');
+ for(const row of resultRows){
+  const id='browser-'+row.id;
+  const start=await request({action:'start',lessonId:row.lessonId,id});
+  check(start.version===live.version,'browser attempt version');
+  await rejects(()=>foundationRequest('/api/foundation?guided='+id),'early guided response');
+  await request({action:'draft',id,answers:row.answers});
+  const restored=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
+  check(JSON.stringify(restored.answers)===JSON.stringify(row.answers),'browser restore');
+  if(row.lessonId==='GRA-A2-12'||row.lessonId==='GRA-A1-08')continue;
+  const scored=await request({action:'submit',id});
+  check(JSON.stringify(scored.results?.map((r:{correct?:boolean})=>r.correct))===JSON.stringify(row.results?.map(r=>r.correct))&&scored.status==='scored','browser submit');
+  const guided=await foundationRequest('/api/foundation?guided='+id);
+  check(guided.groups.length===manifest.guidedGroups.filter(g=>g.lessonId===row.lessonId).length,'browser guided');
+ }
  const mount=document.createElement('div');document.body.appendChild(mount);
- const root=createRoot(mount);
- function Route(){const [id,setId]=useState('GRA-A2-12');return <FoundationDemo skill="grammar" requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
- const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text);
- try{
-  root.render(<Route/>);
-  await until(()=>!!button('Start practice'),'Foundation overview');
-  button('Start practice')!.click();
-  await until(()=>!!button('practises'),'Foundation native player');
-  button('practises')!.click();
-  await until(()=>!!mount.querySelector('.sle-repair-label input'),'Foundation repair field');
- }finally{root.unmount();mount.remove();window.fetch=originalFetch}
+ function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill="grammar" requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
+ const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text&&!b.disabled);
+ async function click(text:string){
+  await until(()=>!!button(text),'Foundation: '+text+' '+mount.innerText.slice(-160));button(text)!.click();
+ }
+ for(const lesson of ['GRA-A2-12','GRA-A1-08']){
+  const root=createRoot(mount);
+  root.render(<Route lesson={lesson}/>);
+  await click('Continue saved draft');
+  if(lesson==='GRA-A2-12')await until(()=>mount.querySelector<HTMLInputElement>('.sle-repair-label input')?.value==='practice','restore native repair');
+  check(!button('Open guided practice'),'early guided button');
+  await click('Submit my work');
+  if(lesson==='GRA-A1-08'){
+   await click('Open guided practice');
+   await until(()=>!!mount.querySelector('[data-sle-token]'),'guided sequence');
+  }
+  await click('Retake lesson');
+  await until(()=>!!button('Submit my work'),'retake');
+  root.unmount();
+ }
+ const backup=await exportLocalRecoveryV2();
+ await verifyLocalRecoveryV2(backup.text);
+ mount.remove();window.fetch=originalFetch;
  // Native component serialization.
  const view=await service.lesson('GRA-A2-12',candidate.schema_version);
  const error=view.lesson.interactivePractice!.find(g=>g.kind==='error') as IndependentInteraction;

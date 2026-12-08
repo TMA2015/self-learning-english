@@ -1,3 +1,4 @@
+import {interactiveRelease,requireBinding,verifyInteractiveRecord} from '../../domain/interactive-release';
 import activeCurriculum from '../../content/active-curriculum.json';
 import activeRelease from '../../content/active-release.json';
 import {englishNativeBrowserStore} from './lossless-browser-storage';
@@ -60,6 +61,8 @@ async function ensureCurriculum(){
   const newer=available.some(row=>compareVersions(row.version,source.schema_version)>0);
   const current=available.find(row=>row.version===source.schema_version);
   const digest=await sourceDigest(source);
+  await requireBinding(source.schema_version,digest,interactiveRelease,sourceDigest);
+  if(current)await verifyInteractiveRecord(current,sourceDigest);
   if(newer&&!current){
     curriculumWarning=undefined;
     return;
@@ -102,7 +105,7 @@ export async function localAcademicRuntime(){
   return {
     learning,
     academic,
-    service:academicService(academic,learning,LOCAL_OWNER_ID),
+    service:academicService(academic,learning,LOCAL_OWNER_ID,interactiveRelease),
     warning:curriculumWarning,
   };
 }

@@ -1,5 +1,6 @@
+import {requireBinding} from './interactive-release';
 import {AcademicError,type AcademicPackage,type AcademicAttempt,type SeedActivity} from './academic';
-import {resolveInteractiveGroups,decodeInteractiveResponse,encodeInteractiveResponse,projectInteractiveAnswers} from './interactive-pilot-contract.mjs';
+import {resolveInteractiveGroups,decodeInteractiveResponse,encodeInteractiveResponse,projectInteractiveAnswers} from './interactive-response';
 type Token={id:string;text:string};
 type IndependentBase={id:string;lessonId:string;sourceIds:[string];prompt:string;evidence_weight:1};
 export type IndependentInteraction=IndependentBase&(
@@ -21,9 +22,10 @@ const unique=(ids:string[])=>ids.length===new Set(ids).size;
 const knownOverlap=new Set(['GRA-B1-12-Q4','GRA-A1-12-Q1','GRA-A1-12-Q2','GRA-A1-12-Q3']);
 
 /** Only a trusted developer/release composition may pass this binding, never a request
- * field. No binding is configured in either shipped runtime. Per-lesson digest permits
+ * field. Only the pinned package can use the reviewed interactions. Per-lesson digest permits
  * an immutable retained lesson to be read after approved package compaction. */
 export async function resolvePilotLesson(binding:InteractivePilotBinding|undefined,pkg:AcademicPackage,lessonId:string,digest:Digest){
+ await requireBinding(pkg.version,pkg.digest,binding,digest);
  if(!binding||pkg.version!==binding.manifest.version)return null;
  const m=binding.manifest;
  try{

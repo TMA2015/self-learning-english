@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'..');
  if(serviceMode&&(process.argv.includes('--offline-demo')||process.argv.includes('--demo')))throw Error('Service QA is isolated; no demo export.');
  const out=path.join(root,serviceMode?'.sites-runtime/interactive-service-browser':'.sites-runtime/interactive-practice-browser');
  fs.rmSync(out,{recursive:true,force:true});
- await build({root,configFile:false,publicDir:false,logLevel:'error',define:{'process.env':JSON.stringify({NODE_ENV:'production'}),'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,serviceMode?'tests/interactive-service-browser-entry.tsx':'tests/interactive-practice-browser-entry.tsx'),formats:['iife'],name:'SleInteractiveBrowser',fileName:()=> 'bundle.js',cssFileName:'interaction'}}});
+ await build({root,configFile:false,publicDir:false,logLevel:'error',define:{'process.env':JSON.stringify({NODE_ENV:'production',NEXT_PUBLIC_LEARNING_RUNTIME:'browser'}),'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:out,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,serviceMode?'tests/interactive-service-browser-entry.tsx':'tests/interactive-practice-browser-entry.tsx'),formats:['iife'],name:'SleInteractiveBrowser',fileName:()=> 'bundle.js',cssFileName:'interaction'}}});
  const bundle=fs.readFileSync(path.join(out,'bundle.js'),'utf8');
  const css=fs.readFileSync(path.join(out,'interaction.css'),'utf8');
  assert(serviceMode?bundle.includes('PASS_INTERACTIVE_SERVICE'):bundle.includes('Submit answers')&&bundle.includes('Practice result:'));

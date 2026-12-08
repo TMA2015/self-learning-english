@@ -45,6 +45,31 @@ const scored={id:'saved-real-attempt',packageId:old.package_id,version:old.schem
  source.setItem(prefix+':owner:local-family:learner:primary:state',JSON.stringify({writing:'Original draft'}));
  const data=await recovery.exportLocalRecoveryV2();
  assert.equal(data.attempts,1);
+ // Simulate a recomputed envelope checksum: the versioned lesson must still be genuine.
+ const rc=require('../content/curriculum-1.35.0-candidate.json');
+ const pkg={...asPackage(rc),digest:require('../content/interactive-1.35.0.json').packageDigest};
+ const envelope=JSON.parse(data.text);
+ const row=envelope.entries.find(e=>e.key===key);
+ const pack=JSON.parse(row.value);
+ const seal=()=>{
+  row.value=JSON.stringify(pack);
+  envelope.sha256=require('node:crypto').createHash('sha256').update(JSON.stringify(envelope.entries)).digest('hex');
+  return JSON.stringify(envelope);
+ };
+ pack.records.push(pkg);
+ await recovery.verifyLocalRecoveryV2(seal());
+ const initial=new Map(source.items);
+ const changed={...rc.lessons[0],title:'Untrusted replacement'};
+ pkg.source={...rc,lessons:[changed,...rc.lessons.slice(1)]};
+ await assert.rejects(recovery.verifyLocalRecoveryV2(seal()),/checksum mismatch/);
+ pkg.archive='referenced-lessons';
+ pkg.source={...rc,lessons:[changed]};
+ pack.records.push({...asPackage({...rc,schema_version:'1.36.0'}),version:'1.36.0'});
+ await assert.rejects(recovery.verifyLocalRecoveryV2(seal()),/archived interactive lesson/);
+ pkg.source.lessons=[rc.lessons[0]];
+ await recovery.verifyLocalRecoveryV2(seal());
+ assert.deepEqual(source.items,initial);
+
  // New/unknown local schema keys must not be silently omitted from a supposedly
  // complete backup. Keep them untouched and block export/cleanup until reviewed.
  const unknown=prefix+':owner:local-family:new-progress-schema';

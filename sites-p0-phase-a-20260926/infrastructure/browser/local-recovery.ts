@@ -1,3 +1,4 @@
+import {verifyInteractiveRecord} from '../../domain/interactive-release';
 import {decodePackageDocument,retainReferencedLessons} from '../../domain/storage-retention';
 import {englishNativeBrowserStore} from './lossless-browser-storage';
 
@@ -118,6 +119,10 @@ async function parseRecovery(text:string){
  const expected=await sha256(JSON.stringify(file.entries));
  if(file.sha256!==expected)throw Error('Recovery checksum mismatch; file was modified or damaged.');
  const scope=assertSourceAvailable(file.entries);
+ const packages=file.entries.find((r:Entry)=>r.key===PREFIX+':academic:packages')!;
+ const canonical=(v:any):any=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+ for(const row of decodePackageDocument(JSON.parse(packages.value)).records)
+  await verifyInteractiveRecord(row,v=>sha256(JSON.stringify(canonical(v))));
  return {file,scope};
 }
 /**
