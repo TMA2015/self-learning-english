@@ -3,6 +3,11 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
 const prefix='sites-p0-phase-a-20260926/';
 const {groups}=require('../sites-p0-phase-a-20260926/scripts/qa-scope-registry.cjs');
+// PR-only exact control files; never a LIVE receipt.
+const policyPaths=new Set(['AGENTS.md','README.md','governance/SLE_MASTER_PLAN.md','governance/SLE_ACADEMIC_STANDARD.md','governance/SLE_TECHNICAL_STANDARD.md','scripts/classify-release.cjs','scripts/verify-actions-policy.cjs','.github/workflows/english-pr-qa.yml']);
+function selectPrMode(changes,event){
+ return event==='pull_request'&&changes.length>0&&changes.every(c=>c.status==='M'&&policyPaths.has(c.path))?'policy-only':'application';
+}
 function plan(changes,read){
  if(!changes.length)return {tier:3,skills:[],reason:'empty or uncertain diff'};
  const skills=new Set();let tier=1;
@@ -60,6 +65,12 @@ function selfTest(){
  const svg=d=>'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="'+d+'"/></svg>';
  assert.equal(plan([mod(component)],(p,s)=>'same'+svg(s==='base'?'M1 1':'M2 2')).tier,1);
  assert.equal(plan([mod(component)],(p,s)=>s+svg('M1 1')).tier,3);
+ const doc={status:'M',path:'governance/SLE_TECHNICAL_STANDARD.md'};
+ assert.equal(selectPrMode([doc],'pull_request'),'policy-only');
+ assert.equal(selectPrMode([doc,{status:'M',path:'scripts/classify-release.cjs'},{status:'M',path:'.github/workflows/english-pr-qa.yml'}],'pull_request'),'policy-only');
+ for(const event of ['push','pull_request_target','workflow_dispatch',undefined])assert.equal(selectPrMode([doc],event),'application');
+ for(const change of [mod(css),mod('app/foundation.tsx'),mod('domain/academic.ts'),mod('content/active-release.json'),mod('tests/academic.cjs'),mod('package.json'),{status:'M',path:'.github/workflows/english-manual-release-qa.yml'},{status:'M',path:'scripts/unknown.cjs'},{status:'A',path:doc.path},{status:'D',path:doc.path},{status:'R100',path:doc.path}])assert.equal(selectPrMode([doc,change],'pull_request'),'application',change.path);
+ assert.equal(selectPrMode([],'pull_request'),'application');
  console.log('QA_CLASSIFIER_SELF_TEST_PASS');
 }
 async function main(){
@@ -67,7 +78,7 @@ async function main(){
  if(process.argv.includes('--self-test'))return;
  const base=process.env.SLE_QA_BASE,head=process.env.GITHUB_SHA;
  const full=reason=>({tier:3,skills:[],reason});
- let result=full('unverified diff or previous LIVE baseline'),policyChange=false;
+ let result=full('unverified diff or previous LIVE baseline'),policyChange=false,mode='application';
  try{
   if(!/^[0-9a-f]{40}$/.test(base||'')||! /^[0-9a-f]{40}$/.test(head||'')||base===head)throw Error('invalid commit');
   const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024});
@@ -77,7 +88,11 @@ async function main(){
   if(parts.length%2)throw Error('unexpected diff format');
   const changes=[];for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
   policyChange=changes.some(x=>['scripts/classify-release.cjs','scripts/verify-actions-policy.cjs','.github/workflows/english-pr-qa.yml','.github/workflows/english-manual-release-qa.yml',prefix+'scripts/qa-scoped.mjs',prefix+'scripts/qa-scope-registry.cjs'].includes(x.path));
-  result=plan(changes,(path,side)=>git('show',(side==='base'?base:head)+':'+path));
+  if(selectPrMode(changes,process.env.GITHUB_EVENT_NAME)==='policy-only'){
+   assert.equal(git('rev-parse',base+':'+prefix.slice(0,-1)).trim(),git('rev-parse',head+':'+prefix.slice(0,-1)).trim(),'Application tree changed');
+   result={tier:1,skills:[],reason:'verified PR-only policy diff; application tree unchanged'};
+   mode='policy-only';
+  }else result=plan(changes,(path,side)=>git('show',(side==='base'?base:head)+':'+path));
   if(result.tier<3&&process.env.GITHUB_EVENT_NAME==='push'){
    // A prior main commit is not necessarily deployed. Require exact successful
    // authorized LIVE workflow, not a green PR or an older successful deploy.
@@ -95,9 +110,9 @@ async function main(){
    const detail=await jobs.json();
    if(!detail.jobs?.some(j=>j.conclusion==='success'&&['Deploy Firebase Hosting English LIVE only','Check LIVE English HTML and valid audio'].every(name=>j.steps?.some(step=>step.name===name&&step.conclusion==='success'))))throw Error('base release job skipped or incomplete');
   }
- }catch(e){result=full('uncertain scope or LIVE baseline; full QA required');}
- console.log(JSON.stringify(result));
- if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'tier='+result.tier+'\nskills='+result.skills.join(',')+'\npolicy_change='+policyChange+'\n');
+ }catch(e){mode='application';result=full('uncertain scope or LIVE baseline; full QA required');}
+ console.log(JSON.stringify({...result,mode,policyChange}));
+ if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'tier='+result.tier+'\nskills='+result.skills.join(',')+'\npolicy_change='+policyChange+'\nmode='+mode+'\n');
  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\nQA scope: Level '+result.tier+' — '+result.reason+'; skills: '+(result.skills.join(',')||'all')+'\n');
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
