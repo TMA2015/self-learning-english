@@ -1,3 +1,4 @@
+import activeRelease from '../content/active-release.json';
 import historical from '../content/curriculum-1.18.1-candidate.json';
 import historical125 from '../content/curriculum-1.25.0-candidate.json';
 import historical127 from '../content/curriculum-1.27.0-candidate.json';
@@ -39,7 +40,11 @@ async function historicalPlayerRoute(){
  }
  const runtime=await localAcademicRuntime();
  const catalog=await runtime.service.catalog() as unknown as Catalog;
- check(catalog.version==='1.28.1','current browser curriculum');
+ // Check the independently reviewed active release, not an obsolete literal or the catalog itself.
+ const activeVersion=activeRelease.version;
+ check(catalog.version===activeVersion,'current browser curriculum: expected '+activeVersion+', got '+catalog.version);
+ const currentPackage=(await runtime.academic.packages()).find(p=>p.id===catalog.packageId&&p.version===activeVersion);
+ check(currentPackage?.digest===activeRelease.canonicalSha256,'current browser package digest');
  const before=JSON.stringify(await runtime.academic.attempts(LOCAL_OWNER_ID));
  const packagesBefore=JSON.stringify((await runtime.academic.packages()).map(p=>({id:p.id,version:p.version,digest:p.digest})));
  let requests=0;window.fetch=async()=>{requests++;throw Error('Unexpected network in isolated Vocabulary fixture')};
@@ -50,7 +55,7 @@ async function historicalPlayerRoute(){
  await wait(()=>!!overlay(),'current Vocabulary overlay without starting a new attempt');
  check(overlay()?.textContent?.includes(id),'correct lesson');
  if(old){
-  check((await runtime.service.lesson(id,version)).version===version&&(await runtime.service.lesson(id,'1.28.1')).version==='1.28.1','both immutable versions available');
+  check((await runtime.service.lesson(id,version)).version===version&&(await runtime.service.lesson(id,activeVersion)).version===activeVersion,'both immutable versions available');
   check(!find('View archived notes')&&!find('View current lesson notes')&&!shell.textContent?.includes('This saved attempt uses content'),'no version-management clutter');
   find(draft?'Continue saved draft':'View saved result')!.click();
   await wait(()=>!!shell.querySelector('input[name="'+archive!.activities[0].id+'"]'),'historical practice');
