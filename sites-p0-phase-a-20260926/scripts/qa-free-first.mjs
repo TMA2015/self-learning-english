@@ -358,7 +358,9 @@ for(const test of tests){
   const result=spawnSync(process.execPath,[relative,...flags],{
     cwd:root,
     stdio:"inherit",
-    env:{...process.env,QA_AGGREGATE:"1"},
+    // A selected parent test must still execute its own manual dependencies.
+    // Only the broad legacy registry can suppress separately registered children.
+    env:{...process.env,QA_AGGREGATE:suite==="development-explicit"?"0":"1"},
   });
   if(result.error)throw result.error;
   if(result.status!==0)process.exit(result.status??1);

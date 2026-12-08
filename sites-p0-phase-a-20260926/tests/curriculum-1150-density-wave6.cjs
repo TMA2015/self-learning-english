@@ -80,7 +80,9 @@ assert.deepEqual(candidate.course.sequence.filter(id=>base.lessons.some(l=>l.id=
 const oldTags=new Set(base.lessons.flatMap(l=>l.activities.flatMap(q=>q.skill_tags??[])));
 for(const l of batch.lessons)for(const q of l.activities)for(const tag of q.skill_tags??[])assert(oldTags.has(tag),'New runtime tag '+tag);
 if(process.env.QA_AGGREGATE!=="1")execFileSync(process.execPath,['tests/content-density-wave6-draft.cjs'],{stdio:'inherit'});
-if(process.env.QA_AGGREGATE!=="1")execFileSync(process.execPath,['tests/listening-audio-manifest-coverage.cjs'],{stdio:'inherit'});
+// Historical package check no longer couples to fixed v1.18.1 live manifest.
+// The successor active-audio check validates the exact current release independently.
+if(process.env.QA_AGGREGATE!=="1")execFileSync(process.execPath,['tests/current-curriculum-audio-readiness.cjs'],{stdio:'inherit'});
 
 class Repo{
   constructor(){this.p=[]}
