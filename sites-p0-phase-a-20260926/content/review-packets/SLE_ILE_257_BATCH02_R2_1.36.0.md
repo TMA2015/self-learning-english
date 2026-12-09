@@ -1,0 +1,6 @@
+# Curriculum 1.36.0 — composite candidate provenance
+Base: immutable Curriculum 1.35.0, canonical SHA-256 67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9, SLE_ILE_257_R2_1.35.0.md.
+Batch 02: SLE-ILE-257-B02-20261208-R1 (packet SHA-256 aa7b377674583e761a88020830d5c1ae4b98ba29f5dd793100258b2d249a0585), R2 (82fcb28bdae7e9b00966812967e6f9bad0796632c94d761ca1d7daee98aa4a53).
+Owner supplied independent NotebookLM Academic PASS on 2026-12-08; Q5 required change closed, unchanged Q6 and both guided groups retain PASS, MUST_FIX NONE. [Receipt checkpoint](https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7522352706). Master v3.0.0 and Academic v1.0.0 verified.
+Exact reviewed delta: content/interactive-batch-02.json. Composite source is deterministic assembly, not a new independent review. Verify with node scripts/compose-interactive-136.mjs. Only Q5/Q6 change, 244 lessons and 1542 original activities retained; two optional guided groups have weight 0 and no attempt slots.
+Canonical SHA-256 ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92. Technical QA and release permission remain separate. Preserve both versioned sources and bindings; never rewrite old attempts.

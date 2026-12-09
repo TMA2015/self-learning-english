@@ -99,3 +99,24 @@ assert.deepEqual(resolveInteractiveGroups(pilot.manifest,pkg.digest,pkg,scope('V
 const unsafe=JSON.parse(JSON.stringify(fixture));unsafe.mixedPractice.items[0].evidence_weight=1;
 assert.throws(()=>compileInteractivePilot(source,unsafe,baseline,'1.35.0'));
 console.log('PASS_INTERACTIVE_PILOT_CONTRACT: three independent groups, five separate guided groups; draft only');
+
+// Batch 02 composition is a forward-only delta, independent of active release selection.
+const b02=await import('../scripts/compose-interactive-136.mjs');
+const source135=load('../content/curriculum-1.35.0-candidate.json'),binding135=load('../content/interactive-1.35.0.json'),delta=load('../content/interactive-batch-02.json');
+const source136=load('../content/curriculum-1.36.0-candidate.json'),binding136=load('../content/interactive-1.36.0.json');
+assert.equal(digest(source135),binding135.packageDigest);
+assert.equal(digest(source136),binding136.packageDigest);
+assert.equal(digest(binding136.manifest),binding136.manifestDigest);
+const composed=b02.applyBatch02(source135,binding135,delta);
+assert.deepEqual(composed.source,source136);
+assert.deepEqual(composed.manifest,binding136.manifest);
+assert.deepEqual(binding136.manifest.groups,binding135.manifest.groups);
+assert.deepEqual(binding136.manifest.guidedGroups.slice(0,5),binding135.manifest.guidedGroups);
+assert.equal(binding136.manifest.guidedGroups.length,7);
+for(const l of source136.lessons)assert.equal(digest(l),binding136.lessonDigests[l.id]);
+assert.deepEqual(source136.lessons.flatMap((l,i)=>l.activities.filter((q,j)=>digest(q)!==digest(source135.lessons[i].activities[j])).map(q=>q.id)),['GRA-A2-12-Q5','GRA-A2-12-Q6']);
+assert.deepEqual(source136.lessons.flatMap(l=>l.activities.map(q=>q.id)),source135.lessons.flatMap(l=>l.activities.map(q=>q.id)));
+for(const g of binding136.manifest.guidedGroups.slice(5)){
+ assert.equal(g.evidence_weight,0);assert.ok(g.transfer);assert.throws(()=>encodeInteractiveResponse(g,{}));assert.throws(()=>projectInteractiveAnswers([g],{}));
+}
+console.log('PASS_INTERACTIVE_BATCH_02_COMPOSITION');

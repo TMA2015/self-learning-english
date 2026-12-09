@@ -27,8 +27,8 @@ class Store{p=[];a=new Map();e=new Map();states=new Map();async packages(){retur
  assert.equal(ws.linkedListeningAttemptId,la.id);assert.equal(ws.status,'pending_review');assert.equal(ws.evidence.length,0);
  assert.deepEqual(await curr.submit(wa.id,'wrong-replacement'),ws);
  // Current exact release package, real academic service, isolated store and synthetic clock.
- const active=require('../content/active-curriculum.json'),bound=require('../content/interactive-1.35.0.json');
- const latestStore=new Store(),latest=academicService(latestStore,latestStore,'current-owner',bound);
+ const active=require('../content/active-curriculum.json'),{interactiveReleases}=require('../.sites-runtime/academic-tests/domain/interactive-release.js');
+ const latestStore=new Store(),latest=academicService(latestStore,latestStore,'current-owner',interactiveReleases);
  const preview=await latest.preview(active);assert.deepEqual(preview.errors,[]);await latest.importPackage(active,preview.token,true);
  const l=active.lessons.find(l=>l.id==='LIS-A2-07');
  const completeAnswers=Object.fromEntries(l.activities.map(q=>[q.id,q.answer.correct_option_id??q.answer.accepted_answers[0]]));

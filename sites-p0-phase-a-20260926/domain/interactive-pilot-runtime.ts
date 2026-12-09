@@ -8,13 +8,14 @@ export type IndependentInteraction=IndependentBase&(
  {kind:'error';words:Token[]}|
  {kind:'evidence';sentences:Token[];readingAssetId:string}
 );
-type GuidedBase={id:string;lessonId:string;relatedSourceIds:string[];prompt:string;evidence_weight:0;placement:'post-submit-or-separate-guided'};
+type GuidedBase={id:string;lessonId:string;relatedSourceIds:string[];prompt:string;evidence_weight:0;placement:'post-submit-or-separate-guided';summary?:string;transfer?:string};
 export type GuidedInteraction=GuidedBase&(
  {kind:'sequence';tiles:Token[];inline:{before:string;after:string};accepted:string[][];explanation:string}|
  {kind:'matching'|'sort';items:Token[];options:Token[];key:Record<string,string>;explanations:Record<string,string>}
 );
 export type InteractiveManifest={format:2;packageId:string;baseVersion:string;baseDigest:string;version:string;groups:IndependentInteraction[];guidedGroups:GuidedInteraction[]};
 export type InteractivePilotBinding={manifest:InteractiveManifest;packageDigest:string;manifestDigest:string;lessonDigests:Record<string,string>};
+export type InteractiveBindingInput=InteractivePilotBinding|readonly InteractivePilotBinding[];
 type Digest=(value:unknown)=>Promise<string>;
 const bad=()=>new AcademicError('Interactive practice content is unavailable for this version. Your saved work is preserved.',409);
 const responseError=()=>new AcademicError('Complete each interactive response using the supplied controls. Your draft is preserved.');
@@ -24,8 +25,8 @@ const knownOverlap=new Set(['GRA-B1-12-Q4','GRA-A1-12-Q1','GRA-A1-12-Q2','GRA-A1
 /** Only a trusted developer/release composition may pass this binding, never a request
  * field. Only the pinned package can use the reviewed interactions. Per-lesson digest permits
  * an immutable retained lesson to be read after approved package compaction. */
-export async function resolvePilotLesson(binding:InteractivePilotBinding|undefined,pkg:AcademicPackage,lessonId:string,digest:Digest){
- await requireBinding(pkg.version,pkg.digest,binding,digest);
+export async function resolvePilotLesson(input:InteractiveBindingInput|undefined,pkg:AcademicPackage,lessonId:string,digest:Digest){
+ const binding=await requireBinding(pkg.version,pkg.digest,input,digest);
  if(!binding||pkg.version!==binding.manifest.version)return null;
  const m=binding.manifest;
  try{
@@ -42,7 +43,7 @@ export async function resolvePilotLesson(binding:InteractivePilotBinding|undefin
   if(!unique(all)||all.some(id=>!lesson.activities.some(q=>q.id===id&&q.evidence_weight===1))||
     independent.some(g=>g.sourceIds.length!==1||g.evidence_weight!==1)||
     guided.some(g=>g.evidence_weight!==0||g.placement!=='post-submit-or-separate-guided'))throw bad();
-  return {independent,guided,baseVersion:m.baseVersion};
+  return {independent,guided,baseVersion:m.baseVersion,priorVersions:m.version==='1.36.0'?[m.baseVersion,'1.34.0']:[m.baseVersion]};
  }catch{throw bad()}
 }
 export function publicInteractions(groups:IndependentInteraction[]):IndependentInteraction[]{
@@ -75,5 +76,5 @@ export function pilotEvidenceDisposition(pilot:NonNullable<Awaited<ReturnType<ty
  const related=pilot.independent.some(g=>g.sourceIds.includes(q.id))||pilot.guided.some(g=>g.relatedSourceIds.includes(q.id));
  if(!related)return undefined;
  return history.some(a=>a.id!==attempt.id&&a.lessonId===attempt.lessonId&&a.packageId===attempt.packageId&&
-  (a.version===attempt.version||a.version===pilot.baseVersion)&&a.status!=='started'&&a.results?.some(row=>row.id===q.id))?'repeat-practice' as const:undefined;
+  (a.version===attempt.version||pilot.priorVersions.includes(a.version))&&a.status!=='started'&&a.results?.some(row=>row.id===q.id))?'repeat-practice' as const:undefined;
 }

@@ -31,9 +31,10 @@ const versionParts=v=>v.split('.').map(Number);
 const oldParts=versionParts(candidate.schema_version),newParts=versionParts(active.version);
 const firstDifference=newParts.findIndex((n,i)=>n!==oldParts[i]);
 assert(firstDifference===-1||newParts[firstDifference]>oldParts[firstDifference],'Active release cannot downgrade the last reviewed baseline');
-if(['1.34.0','1.35.0'].includes(active.version)){
- const pilot=active.version==='1.35.0';
- if(pilot)require('node:child_process').execFileSync(process.execPath,['scripts/compose-interactive-135.mjs'],{cwd:root,stdio:'inherit'});
+if(['1.34.0','1.35.0','1.36.0'].includes(active.version)){
+ const successor=active.version==='1.36.0',pilot=active.version==='1.35.0'||successor;
+ if(pilot)require('node:child_process').execFileSync(process.execPath,['scripts/compose-interactive-135.mjs',...(successor?['--historical']:[])],{cwd:root,stdio:'inherit'});
+ if(successor)require('node:child_process').execFileSync(process.execPath,['scripts/compose-interactive-136.mjs'],{cwd:root,stdio:'inherit'});
  const baseBytes=fs.readFileSync(path.join(root,'content/curriculum-1.34.0-candidate.json'));
  const baseline=JSON.parse(baseBytes);
  const readPinned=(p,blob)=>{const bytes=fs.readFileSync(path.join(root,p));assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),blob,p+' exact reviewed composition');return JSON.parse(bytes);};

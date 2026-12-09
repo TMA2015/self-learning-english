@@ -28,6 +28,8 @@ function GuidedGroup({group,showVi}:{group:GuidedInteraction;showVi:boolean}){
    group.kind==='matching'?<ConnectMatchingPractice left={group.items} right={group.options} answer={group.key} explanations={group.explanations} value={pairs} onChange={setPairs} revealed={revealed} showVi={showVi}/>:
    <CategorySorting cards={group.items} zones={group.options} value={pairs} onChange={setPairs} disabled={revealed} showVi={showVi} hideCardIds/>}
   {revealed&&group.kind==='sort'&&<div className="sle-interaction-feedback" aria-live="polite"><p><strong>{group.items.filter(t=>pairs[t.id]===group.key[t.id]).length}/{group.items.length} correct</strong></p>{group.items.map(t=><p key={t.id}>{t.text}: {pairs[t.id]===group.key[t.id]?'Correct.':'Review this answer.'} {group.explanations[t.id]}</p>)}</div>}
+  {revealed&&group.summary&&<p>{group.summary}</p>}
+  {revealed&&group.transfer&&<p><strong>Try it yourself (optional).</strong> {group.transfer}</p>}
   {revealed?<button type="button" className="secondary-button" onClick={()=>{setRevealed(false);setSequence([]);setPairs({})}}>Try again</button>:<button type="button" className="secondary-button" disabled={!complete} onClick={()=>setRevealed(true)}>Check practice</button>}
  </section>
 }

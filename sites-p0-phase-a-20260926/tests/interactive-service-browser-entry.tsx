@@ -13,6 +13,8 @@ import {encodePilotValue,type InteractiveManifest,type InteractivePilotBinding,t
 import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository,type BrowserKeyValueStorage} from '../infrastructure/storage/browser-local-repositories';
 import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
 import source from '../content/curriculum-1.34.0-candidate.json';
+import nextSource from '../content/curriculum-1.36.0-candidate.json';
+import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
 import '../app/foundation-practice-compact.css';
@@ -137,26 +139,79 @@ async function run(){
   check(!row.evidence.some(e=>e.questionId===id)&&row.results?.find(q=>q.id===id)?.evidenceDisposition==='model-overlap','taught example evidence leaked');
  }
  check(JSON.stringify((await repo.attempts(owner)).find(x=>x.id===old.id))===immutableOld,'old attempt changed');
+ // Batch 02: import the isolated successor without modifying the bundled 1.35.0 baseline.
+ const next=nextSource as unknown as Seed;
+ const compatible=academicService(repo,learning,owner,interactiveReleases);
+ const beforeUpgrade=JSON.stringify(await repo.attempts(owner));
+ const adviceOld=await compatible.start('GRA-A2-12','pilot-136-old-draft');
+ const adviceAnswers=fullAnswers(candidate,adviceOld.lessonId);
+ const repair=byLesson(adviceOld.lessonId).find(g=>g.kind==='error')!;
+ adviceAnswers[repair.sourceIds[0]]=encodePilotValue(repair,{id:'w2',repair:'practice'});
+ await compatible.draft(adviceOld.id,adviceAnswers);
+ const draftBefore=JSON.stringify((await repo.attempts(owner)).find(a=>a.id===adviceOld.id));
+ await rejects(()=>service.preview(next),'1.36 import without its binding');
+ check(validateSeed(next).length===0,'Batch 02 schema');
+ await importSource(compatible,next);
+ check((await compatible.catalog()).curriculum1Projection==='1.36.0','Batch 02 projection');
+ check(JSON.stringify(guide(await compatible.catalog()))===JSON.stringify(guide(catalog)),'Batch 02 Unit mapping drift');
+ check(JSON.stringify((await repo.attempts(owner)).find(a=>a.id===adviceOld.id))===draftBefore,'upgrade changed old draft');
+ const oldAdviceResult=await compatible.submit(adviceOld.id);
+ check(oldAdviceResult.version==='1.35.0'&&oldAdviceResult.results?.every(q=>q.correct===true),'old advice answer contract');
+ const newAdvice=await compatible.start('GRA-A2-12','pilot-136-new-advice');
+ const newAnswers=fullAnswers(next,newAdvice.lessonId);
+ newAnswers[repair.sourceIds[0]]=encodePilotValue(repair,{id:'w2',repair:'practice'});
+ check(newAnswers['GRA-A2-12-Q5']==='should take','new advice key');
+ await compatible.draft(newAdvice.id,newAnswers);
+ const newAdviceResult=await compatible.submit(newAdvice.id);
+ check(newAdviceResult.version==='1.36.0'&&newAdviceResult.results?.every(q=>q.correct===true),'new advice answer contract');
+ check(!newAdviceResult.evidence.some(e=>byLesson('GRA-A2-12').some(g=>g.sourceIds.includes(e.questionId??''))),'cross-version repeat evidence leaked');
+ for(const id of ['GRA-A1-04','VOC-A2-03']){
+  const oldView=await compatible.lesson(id,'1.35.0');
+  check(!oldView.lesson.hasGuidedPractice,'new guided content leaked into old version');
+  const fresh=await compatible.start(id,'pilot-136-'+id);
+  const freshView=await compatible.lesson(id,'1.36.0');
+  check(freshView.lesson.hasGuidedPractice&&!('guidedGroups' in freshView.lesson),'Batch 02 public route');
+  await rejects(()=>compatible.guidedPractice(fresh.id),'Batch 02 pre-submit reveal');
+  const answers=fullAnswers(next,id);
+  await compatible.draft(fresh.id,answers);
+  const result=await compatible.submit(fresh.id);
+  const groups=(await compatible.guidedPractice(fresh.id)).groups;
+  check(result.results?.length===next.lessons.find(l=>l.id===id)!.activities.length&&groups.length===1&&groups[0].evidence_weight===0&&!!groups[0].transfer,'guided group or denominator drift');
+ }
+ const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
+ const final=await repo.attempts(owner);
+ check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
  // Real browser runtime on the runner's temporary loopback origin only.
  check(location.hostname==='127.0.0.1'&&localStorage.length===0,'clean isolated profile required');
  const originalFetch=window.fetch;
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===candidate.schema_version&&live.curriculum1Projection===live.version,'active bundle');
+ check(live.version===next.schema_version&&live.curriculum1Projection===live.version,'active bundle');
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
   check(start.version===live.version,'browser attempt version');
   await rejects(()=>foundationRequest('/api/foundation?guided='+id),'early guided response');
-  await request({action:'draft',id,answers:row.answers});
+  const browserAnswers=row.lessonId==='GRA-A2-12'?{...row.answers,'GRA-A2-12-Q5':'should take'}:row.answers;
+  await request({action:'draft',id,answers:browserAnswers});
   const restored=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
-  check(JSON.stringify(restored.answers)===JSON.stringify(row.answers),'browser restore');
+  check(JSON.stringify(restored.answers)===JSON.stringify(browserAnswers),'browser restore');
   if(row.lessonId==='GRA-A2-12'||row.lessonId==='GRA-A1-08')continue;
   const scored=await request({action:'submit',id});
   check(JSON.stringify(scored.results?.map((r:{correct?:boolean})=>r.correct))===JSON.stringify(row.results?.map(r=>r.correct))&&scored.status==='scored','browser submit');
   const guided=await foundationRequest('/api/foundation?guided='+id);
-  check(guided.groups.length===manifest.guidedGroups.filter(g=>g.lessonId===row.lessonId).length,'browser guided');
+  check(guided.groups.length===interactiveReleases[1].manifest.guidedGroups.filter(g=>g.lessonId===row.lessonId).length,'browser guided');
+ }
+ for(const lessonId of ['GRA-A1-04','VOC-A2-03']){
+  const id='browser-136-'+lessonId;
+  const started=await request({action:'start',lessonId,id});
+  check(started.version==='1.36.0','new guided browser version');
+  await rejects(()=>foundationRequest('/api/foundation?guided='+id),'new guided answers before submission');
+  await request({action:'draft',id,answers:fullAnswers(next,lessonId)});
+  const scored=await request({action:'submit',id});
+  const guided=await foundationRequest('/api/foundation?guided='+id);
+  check(scored.results?.every((r:{correct?:boolean})=>r.correct)&&guided.groups.length===1&&guided.groups[0].evidence_weight===0&&!!guided.groups[0].transfer,'new guided browser route');
  }
  const mount=document.createElement('div');document.body.appendChild(mount);
  function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill="grammar" requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
