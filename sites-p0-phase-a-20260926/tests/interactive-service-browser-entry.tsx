@@ -222,11 +222,28 @@ async function run(){
  for(const lesson of ['GRA-A2-12','GRA-A1-08']){
   const root=createRoot(mount);
   root.render(<Route lesson={lesson}/>);
-  await click('Continue saved draft');
-  if(lesson==='GRA-A2-12')await until(()=>mount.querySelector<HTMLInputElement>('.sle-repair-label input')?.value==='practice','restore native repair');
+  if(lesson==='GRA-A2-12'){
+   await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'practice shortcut at lesson overview');
+   check(!mount.innerText.includes('Independent transfer preparation — A2-U06-TRANSFER-01'),'technical transfer ID visible');
+   await click('Resume practice');
+   await until(()=>mount.querySelector<HTMLInputElement>('.sle-repair-label input')?.value==='practice','restore native repair');
+   const wrong=[...mount.querySelectorAll<HTMLInputElement>('input[name="GRA-A2-12-Q3"]')].find(input=>!input.checked);
+   check(!!wrong,'synthetic incorrect choice available');wrong!.click();
+   await until(()=>wrong!.checked,'synthetic choice updated');
+  }else await click('Continue saved draft');
   check(!button('Open guided practice'),'early guided button');
   await click('Submit my work');
+  await until(()=>!!button('Retake lesson'),'submitted result available');
+  const reviewed=[...mount.querySelectorAll<HTMLFieldSetElement>('fieldset.foundation-question')];
+  const sourceLesson=next.lessons.find(l=>l.id===lesson)!;
+  check(reviewed.length===sourceLesson.activities.length,'all original answer explanations remain available');
+  if(lesson==='GRA-A2-12'){
+   check(reviewed[0]?.querySelector('legend')?.textContent?.trim().startsWith('3.'),'incorrect question first, original number retained');
+   check(reviewed[0]?.textContent?.includes('Incorrect · Review explanation'),'incorrect feedback remains available');
+  }
   if(lesson==='GRA-A1-08'){
+   const guidedPanel=mount.querySelector('[aria-label="Guided interactive repair"]');
+   check(!!guidedPanel&&!!reviewed[0]&&!!(guidedPanel.compareDocumentPosition(reviewed[0])&Node.DOCUMENT_POSITION_FOLLOWING),'guided practice precedes long answer review');
    await click('Open guided practice');
    await until(()=>!!mount.querySelector('[data-sle-token]'),'guided sequence');
   }

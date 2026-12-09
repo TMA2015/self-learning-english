@@ -36,7 +36,7 @@ function GuidedGroup({group,showVi}:{group:GuidedInteraction;showVi:boolean}){
 export function GuidedInteractiveRepair({attemptId,load,showVi}:{attemptId:string;load:()=>Promise<{attemptId:string;groups:GuidedInteraction[]}>;showVi:boolean}){
  const [groups,setGroups]=useState<GuidedInteraction[]|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  async function open(){setBusy(true);setError('');try{const value=await load();if(value.attemptId!==attemptId)throw Error('Attempt changed. Reopen guided practice.');setGroups(value.groups)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
- return <section className="foundation-offline-review" aria-label="Guided interactive repair"><h3>Practise and repair</h3><p>Guided practice · Check your answers and learn from the feedback. Not included in independent evidence.</p>{showVi&&<p lang="vi">Luyện có hướng dẫn, không cộng vào bằng chứng năng lực độc lập.</p>}
+ return <section className="foundation-offline-review" aria-label="Guided interactive repair"><h3>Practise and repair</h3><p>Extra practice · Check your answers and learn from the feedback. Does not count toward your lesson score or level.</p>{showVi&&<p lang="vi">Luyện thêm, không tính vào điểm bài học hoặc cấp độ năng lực.</p>}
   {groups===null?<button type="button" className="secondary-button" disabled={busy} onClick={()=>void open()}>{busy?'Loading…':'Open guided practice'}</button>:groups.map(g=><GuidedGroup key={g.id} group={g} showVi={showVi}/>)}
   {error&&<p role="alert">{error}</p>}
  </section>

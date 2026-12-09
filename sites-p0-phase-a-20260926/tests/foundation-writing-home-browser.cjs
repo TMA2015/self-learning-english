@@ -143,6 +143,8 @@ const root=path.join(__dirname,'..');
    fs.writeFileSync(path.join(out,'foundation-home-'+width+'.png'),bytes);
    console.log('FOUNDATION_HOME_SCREENSHOT '+JSON.stringify({width,bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')}));
   }
+  // Current shared learner layout: actual practice, feedback, guided and linked Writing.
+  for(const width of [375,768,1280]){await load(width);const result=await run('simplifiedLesson');results.push(result);console.log('SLE_SIMPLIFIED_LESSON '+JSON.stringify(result));}
   // Real authoring source + real HomeClient navigation/save/reload for full course.
   await load(1280);results.push(await run('foundationTwelve'));
   await load(320);results.push(await run('foundationRestore'));
