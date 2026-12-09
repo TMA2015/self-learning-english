@@ -19,7 +19,7 @@ run(pnpm,["run","qa:typecheck"]);
 test("stage3-release-activation-gate.cjs");
 test("audio-rights-release-gate.cjs",["--require-clearance"]);
 // Fail closed, but collect independent cheap contract failures in one pass.
-const browserChecks=new Set(["storage-chromium-smoke.cjs","storage-ui-browser.cjs","learning-visual-browser.cjs","foundation-compact-browser.cjs","adaptive-practice-browser.cjs","sle-combined-ui-browser.cjs","writing-studio-native-browser.cjs","p0-writing-review-browser.cjs","foundation-writing-home-browser.cjs"]);
+const browserChecks=new Set(["storage-chromium-smoke.cjs","storage-ui-browser.cjs","learning-visual-browser.cjs","foundation-compact-browser.cjs","adaptive-practice-browser.cjs","sle-combined-ui-browser.cjs","writing-studio-native-browser.cjs","p0-writing-review-browser.cjs","foundation-writing-home-browser.cjs","interactive-practice-browser.cjs"]);
 if([...browserChecks].some(name=>!releaseTests.includes(name)))throw Error("Browser scope not registered");
 const failed=[];
 if(!test("english-tutor-knowledge-only.cjs",[],true))failed.push("english-tutor-knowledge-only.cjs");
