@@ -1,0 +1,420 @@
+{
+  "packet": "SLE-SPE-PRO-PILOT-20261209-R1",
+  "packetSha256": "50968b505391c5d50aae486300e3600527e746a9cd96540c8b1c6030c10c1a86",
+  "academicVerdict": "PASS",
+  "baseVersion": "1.36.0",
+  "baseDigest": "ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92",
+  "version": "1.37.0",
+  "lessons": [
+    {
+      "id": "SPE-A2-02",
+      "baseLessonDigest": "aebf22b75d4882dc68c9d6edd82811417031a8573a07c2654e2a0f04561ee5f1",
+      "explanation": {
+        "en": "**Situation.** You need help at a sports centre. The person you ask does not know what has happened. Begin with the problem, add a detail that helps the person understand, and make a specific polite request. You may need to respond to a follow-up question; listen to or read the whole exchange before you plan your reply. These are fictional situations.\n\n**Useful language.** Start politely with “Excuse me.” Say what is wrong: “I can't …” or “There is a problem with …”. Give a relevant detail: “I tried …” or “I need … because …”. Ask clearly: “Could you help me …?” or “Could you tell me …?” If a person asks for more information, answer the question before repeating your request. You can say “Thank you” when the person offers help. A different order can also be natural; the aim is for the listener to understand the problem and the request, not to memorise a fixed script.\n\n**Independent worked model — A locker that will not open.**\n\n- Visitor: Excuse me. I can't open my locker.\n- Staff member: Have you tried the key again?\n- Visitor: Yes, I have. My bag is inside. Could you help me open it, please?\n- Staff member: Of course. I'll come with you.\n- Visitor: Thank you.\n\nThe first turn tells the listener what is wrong. The second visitor turn answers the question, adds a useful detail and asks for a specific action. “Could you …?” is a polite way to ask. The final thanks acknowledges the offer. This is a text model, not an audio conversation and not a scored response. Try reading the two roles aloud if you wish.\n\n**Plan in keywords.** Think of a problem, one useful detail, and an action you need. Try saying your message without looking at a complete script. If someone asks a question, respond with a short relevant answer. Do not share your address, phone number or other private details. You do not need to record yourself.",
+        "vi": "Khi cần giúp đỡ, hãy chào lịch sự, nêu vấn đề, thêm một chi tiết hữu ích rồi nói rõ muốn người nghe giúp gì. Trả lời câu hỏi phụ trước khi nhắc lại yêu cầu. “Could you …?” là cách nhờ giúp lịch sự. Ghi từ khóa, tự luyện nói; không bắt buộc ghi âm hay cung cấp thông tin riêng tư."
+      },
+      "examples": [],
+      "activities": [
+        {
+          "id": "SPE-A2-02-Q1",
+          "prompt": "You are at a station. The ticket machine has taken your money but has not printed a ticket. Which opening tells the staff member the problem most clearly?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I want to know the train times."
+            },
+            {
+              "id": "B",
+              "text": "The ticket machine hasn't given me my ticket."
+            },
+            {
+              "id": "C",
+              "text": "I have a ticket for the next train."
+            },
+            {
+              "id": "D",
+              "text": "The station is very busy today."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "B identifies the problem that needs help; A asks about a different matter, C says you already have a ticket, D describes the station without identifying the problem."
+          }
+        },
+        {
+          "id": "SPE-A2-02-Q2",
+          "prompt": "You are in an art class and need a ruler for the activity. Which request is polite and asks for the right thing?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Could I have a different seat, please?"
+            },
+            {
+              "id": "B",
+              "text": "I used a ruler yesterday."
+            },
+            {
+              "id": "C",
+              "text": "You must finish the drawing now."
+            },
+            {
+              "id": "D",
+              "text": "Could I borrow a ruler, please?"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "“Could I borrow …, please?” politely asks permission to use the ruler; A is polite but asks for a seat, B describes the past and C gives an instruction unrelated to the request."
+          }
+        },
+        {
+          "id": "SPE-A2-02-Q3",
+          "prompt": "You cannot return a library book today because the library is closing early. You want to ask whether you can return it tomorrow. Which message gives a clear problem, useful detail and request in that order?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I can't return my book today. The library is closing early. Could I bring it back tomorrow?"
+            },
+            {
+              "id": "B",
+              "text": "Could I bring it back tomorrow? The library is closing early. I can't return my book today."
+            },
+            {
+              "id": "C",
+              "text": "The library is closing early. Could I bring it back tomorrow? I can't return my book today."
+            },
+            {
+              "id": "D",
+              "text": "I can't return my book today. Could I bring it back tomorrow? The library is closing early."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "All four messages could be understandable in some contexts; A alone follows the explicitly requested order. This is a knowledge-of-organisation exercise, not a judgement that other orders are always wrong or impolite."
+          }
+        },
+        {
+          "id": "SPE-A2-02-Q4",
+          "prompt": "You ask a staff member to help you find your lost water bottle. Which detail would best help them look for it?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I usually drink water at home."
+            },
+            {
+              "id": "B",
+              "text": "I bought a new notebook yesterday."
+            },
+            {
+              "id": "C",
+              "text": "I left a green bottle beside the basketball court."
+            },
+            {
+              "id": "D",
+              "text": "I like watching basketball."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "It gives the location and a useful description; the other details do not help locate the lost bottle. The item measures selection of useful context, not grammar or oral proficiency."
+          }
+        },
+        {
+          "id": "SPE-A2-02-Q5",
+          "prompt": "Imagine you are at a school activity and cannot find the correct room. Plan three keywords: problem, useful detail, request. Speak for about 45–60 seconds or a shorter time if your message is complete. Ask a staff member politely for help. Then imagine the person asks, “Which activity are you looking for?” Answer that question and thank the person for any help. Use fictional details. You may practise without recording; optionally record if available. A keyword note can be saved as preparation. No automatic speaking, pronunciation or CEFR score.\n\nSelf-check: Did I explain the problem clearly? Did I give a detail that helps? Did I ask for a specific action politely? Did I answer the follow-up question? Do not require every check to be perfect or turn them into a score.",
+          "feedback": {
+            "pending_message": "Preparation saved. You can practise aloud again. No automatic oral or CEFR score is assigned."
+          }
+        }
+      ]
+    },
+    {
+      "id": "PRO-A2-03",
+      "baseLessonDigest": "49ce45f061f6707286fbc1f66eb043354a8da5610671431fdb7b7ba49a2340c2",
+      "explanation": {
+        "en": "**Listen and notice.** Regular past-tense -ed has three common pronunciations. It depends on the last **sound** of the base verb, not the last written letter. Listen to the model words and phrases. Notice that wanted and needed have one extra syllable, but worked and played do not.\n\n| Ending | Rule | Teaching examples |\n|---|---|---|\n| /ɪd/ | After /t/ or /d/: an extra syllable | wanted, needed, waited |\n| /t/ | After other voiceless sounds | worked, watched, picked |\n| /d/ | After other voiced sounds (including vowels) | played, cleaned, called |\n\nVoicing is the vibration of the vocal folds. You can gently feel the difference between /s/ and /z/ at your throat if you want. They make a useful contrast: /s/ is voiceless and /z/ is voiced. Do not press hard or strain your voice. For the -ed rule, first check for /t/ or /d/; otherwise ask whether the final sound is voiced or voiceless. The special /ɪd/ case comes first. Some speakers use a reduced vowel in the extra syllable; the three common classroom categories remain the teaching focus. Practise the sound smoothly in the whole phrase, without adding a vowel to every -ed ending. A final consonant may be less strongly released in connected speech; do not force exaggerated sounds.\n\n**Worked examples.** Work ends in /k/, a voiceless sound, so worked takes /t/. Play ends in a voiced vowel, so played takes /d/. Need ends in /d/, so needed takes an extra syllable /ɪd/. Use the available labelled model, listen again, then say a phrase. Written examples explain the rule; they cannot show whether you personally heard or produced the sound correctly.",
+        "vi": "Xét âm cuối của động từ gốc, không chỉ chữ cái. Sau /t/ hoặc /d/ thêm âm tiết /ɪd/. Sau âm vô thanh khác dùng /t/, sau âm hữu thanh khác (gồm nguyên âm) dùng /d/. Nghe mẫu thật, nhắc lại tự nhiên; bài chữ chỉ kiểm tra kiến thức về quy tắc, không chấm khả năng nghe phân biệt hay phát âm."
+      },
+      "examples": [],
+      "activities": [
+        {
+          "id": "PRO-A2-03-Q1",
+          "prompt": "Which regular past-tense verb normally ends in /t/?",
+          "options": [
+            {
+              "id": "A",
+              "text": "opened"
+            },
+            {
+              "id": "B",
+              "text": "helped"
+            },
+            {
+              "id": "C",
+              "text": "visited"
+            },
+            {
+              "id": "D",
+              "text": "saved"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "Help ends in voiceless /p/, so helped takes /t/. Opened and saved take /d/; visited takes the extra syllable /ɪd/."
+          }
+        },
+        {
+          "id": "PRO-A2-03-Q2",
+          "prompt": "Which regular past-tense verb normally ends in /d/?",
+          "options": [
+            {
+              "id": "A",
+              "text": "looked"
+            },
+            {
+              "id": "B",
+              "text": "painted"
+            },
+            {
+              "id": "C",
+              "text": "agreed"
+            },
+            {
+              "id": "D",
+              "text": "danced"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "Agree ends in a voiced vowel; agreed takes /d/. Looked and danced take /t/; painted takes /ɪd/."
+          }
+        },
+        {
+          "id": "PRO-A2-03-Q3",
+          "prompt": "Which regular past-tense verb normally gains an extra syllable /ɪd/?",
+          "options": [
+            {
+              "id": "A",
+              "text": "closed"
+            },
+            {
+              "id": "B",
+              "text": "jumped"
+            },
+            {
+              "id": "C",
+              "text": "washed"
+            },
+            {
+              "id": "D",
+              "text": "invited"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "Invite ends in /t/, so invited adds /ɪd/. Closed takes /d/; jumped and washed take /t/."
+          }
+        },
+        {
+          "id": "PRO-A2-03-Q4",
+          "prompt": "Which pair has the same normal final -ed sound?",
+          "options": [
+            {
+              "id": "A",
+              "text": "fixed / kissed"
+            },
+            {
+              "id": "B",
+              "text": "borrowed / started"
+            },
+            {
+              "id": "C",
+              "text": "missed / enjoyed"
+            },
+            {
+              "id": "D",
+              "text": "landed / cooked"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "Fix ends in /ks/, whose last sound is /s/; kiss also ends in /s/. Both take /t/. The other pairs contrast /d/ with /ɪd/, /t/ with /d/, and /ɪd/ with /t/, respectively."
+          }
+        },
+        {
+          "id": "PRO-A2-03-Q5",
+          "prompt": "Why does packed normally end in /t/, without an extra syllable?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Because every verb that ends in a written k has an extra syllable."
+            },
+            {
+              "id": "B",
+              "text": "Because pack ends in voiceless /k/, not /t/ or /d/."
+            },
+            {
+              "id": "C",
+              "text": "Because the word ends in a voiced vowel."
+            },
+            {
+              "id": "D",
+              "text": "Because regular past verbs always end in /d/."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "The rule follows the last sound of the base verb. Voiceless /k/ takes /t/, not the special /ɪd/ ending."
+          }
+        },
+        {
+          "id": "PRO-A2-03-Q6",
+          "prompt": "Listen to the exact approved model. On the first play, follow the words; notice the extra syllable in wanted and needed. On a second play, pause or replay the whole track as needed, then say each phrase aloud: worked late; played outside; wanted help; needed time. Try saying each phrase smoothly rather than reading the spelling letter by letter. Optionally record and listen to your own voice if available; recording is not required. If the model does not play, use the written rule as awareness practice only; do not claim you completed the listening/repetition task. Self-check (unscored): Which two model phrases contain an extra syllable in the past verb? Did I try the phrase after hearing it? Can I explain the rule for a new word? No automatic pronunciation or CEFR score.",
+          "feedback": {
+            "pending_message": "Practice note saved. Replay the model and try again if useful. No automatic pronunciation or CEFR score is assigned."
+          }
+        }
+      ]
+    }
+  ],
+  "guidedGroups": [
+    {
+      "id": "SPE-A2-02-GUIDED-DIALOGUE-01",
+      "lessonId": "SPE-A2-02",
+      "kind": "sequence",
+      "prompt": "Arrange a short exchange between a student and a club helper.",
+      "evidence_weight": 0,
+      "tiles": [
+        {
+          "id": "s3",
+          "text": "Student: Yes, I have a photo of the poster. Could you show me where to go?"
+        },
+        {
+          "id": "s1",
+          "text": "Student: Excuse me. I can't find the photography club."
+        },
+        {
+          "id": "s4",
+          "text": "Helper: Of course. I'll take you there."
+        },
+        {
+          "id": "s2",
+          "text": "Helper: Do you have any information about the club?"
+        },
+        {
+          "id": "s5",
+          "text": "Student: Thank you!"
+        }
+      ],
+      "accepted": [
+        [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      ],
+      "explanation": "Start with the problem. The helper asks a question; the student's ‘Yes’ answers it and introduces the request. The helper offers help, and the student thanks them.",
+      "relatedSourceIds": [
+        "SPE-A2-02-Q1",
+        "SPE-A2-02-Q2",
+        "SPE-A2-02-Q3",
+        "SPE-A2-02-Q4"
+      ],
+      "placement": "post-submit-or-separate-guided",
+      "transfer": "A sports club has moved to a different building. Imagine asking a helper where to go; use your own three keywords and respond to one question."
+    },
+    {
+      "id": "PRO-A2-03-GUIDED-ED-01",
+      "lessonId": "PRO-A2-03",
+      "kind": "sort",
+      "prompt": "Use the last sound of each base verb to sort the written past-tense forms.",
+      "evidence_weight": 0,
+      "items": [
+        {
+          "id": "c1",
+          "text": "smiled"
+        },
+        {
+          "id": "c2",
+          "text": "stopped"
+        },
+        {
+          "id": "c3",
+          "text": "shouted"
+        },
+        {
+          "id": "c4",
+          "text": "rained"
+        },
+        {
+          "id": "c5",
+          "text": "brushed"
+        },
+        {
+          "id": "c6",
+          "text": "added"
+        }
+      ],
+      "options": [
+        {
+          "id": "t",
+          "text": "/t/"
+        },
+        {
+          "id": "d",
+          "text": "/d/"
+        },
+        {
+          "id": "id",
+          "text": "/ɪd/"
+        }
+      ],
+      "key": {
+        "c1": "d",
+        "c2": "t",
+        "c3": "id",
+        "c4": "d",
+        "c5": "t",
+        "c6": "id"
+      },
+      "explanations": {
+        "c1": "Smile ends in voiced /l/.",
+        "c2": "Stop ends in voiceless /p/.",
+        "c3": "Shout ends in /t/; add a syllable.",
+        "c4": "Rain ends in voiced /n/.",
+        "c5": "Brush ends in voiceless /ʃ/.",
+        "c6": "Add ends in /d/; add a syllable."
+      },
+      "relatedSourceIds": [
+        "PRO-A2-03-Q1",
+        "PRO-A2-03-Q2",
+        "PRO-A2-03-Q3",
+        "PRO-A2-03-Q4",
+        "PRO-A2-03-Q5"
+      ],
+      "placement": "post-submit-or-separate-guided",
+      "summary": "Check /t/ or /d/ first. If neither, the voicing of the final sound determines /t/ or /d/.",
+      "transfer": "Choose one different regular past verb. Say what its final base sound is, predict its -ed ending, then try saying a short phrase. You can check a trustworthy dictionary model if available; no external service is required."
+    }
+  ]
+}
