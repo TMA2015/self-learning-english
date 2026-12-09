@@ -411,4 +411,72 @@ const studioPointerVerify=(target:any)=>{
  return {pointerDrag:true,geometrySaved:true,before:target.before,after:f.mapPos,trace:pointerTrace};
 };
 
-(window as any).__SLE_FOUNDATION_HOME_QA={full,restore,responsive,skillOverview,foundationTwelve,foundationRestore,studio,studioPointerTarget,studioPointerVerify};
+/** Actual shared lesson player and source bundle, in the existing isolated Home runner. */
+const simplifiedLesson=async()=>{
+ const ensure=(ok:unknown,message:string)=>{if(!ok)throw Error('UI simplification: '+message+' at '+innerWidth+'px')};
+ const lessonId='GRA-A1-04';
+ const openLesson=async(skill:string,id:string)=>{
+  await navTo(skill);
+  const card=()=>[...document.querySelectorAll<HTMLButtonElement>('.foundation-catalog button')].find(b=>text(b.querySelector('.foundation-lesson-id'))===id&&!b.disabled);
+  await wait(()=>!!card(),id+' catalog card');
+  card()!.click();
+  await wait(()=>!!document.querySelector('[data-lesson-id="'+id+'"] [aria-label="Practice shortcut"] button'),id+' overview and top practice action');
+ };
+ const visible=()=>document.querySelector<HTMLElement>('.foundation-focus')!;
+ const fit=()=>ensure(document.documentElement.scrollWidth<=innerWidth+3,'horizontal overflow');
+ await wait(()=>text(document.querySelector('.save-status')).includes('Saved on this device'),'local browser runtime');
+ await openLesson('Grammar',lessonId);
+ const shortcut=visible().querySelector<HTMLButtonElement>('[aria-label="Practice shortcut"] button')!;
+ const notes=visible().querySelector('.sle-lesson-header')!;
+ ensure(!!(notes.compareDocumentPosition(shortcut)&Node.DOCUMENT_POSITION_FOLLOWING),'practice shortcut follows lesson header');
+ ensure(!text(notes.querySelector('.sle-lesson-kicker')).includes('A1'),'duplicated CEFR level');
+ fit();
+ shortcut.click();
+ await wait(()=>!!button('Submit my work','main button')||!!button('Retake lesson','main button'),'practice or saved result');
+ if(button('Retake lesson','main button'))await click('Retake lesson','main button');
+ await wait(()=>!!button('Submit my work','main button'),'editable practice');
+ ensure(!visible().innerText.includes('New attempt saved')&&!visible().innerText.includes('Saved draft restored'),'redundant draft toast');
+ const source=active.lessons.find(l=>l.id===lessonId)!;
+ const questions=source.activities as unknown as {id:string;type:string;answer:{correct_option_id?:string;accepted_answers?:string[]}}[];
+ const fields=[...visible().querySelectorAll<HTMLFieldSetElement>('fieldset.foundation-question')];
+ ensure(fields.length===questions.length,'all authored questions visible before submit');
+ for(let i=0;i<questions.length;i++){
+  const q=questions[i],field=fields[i];
+  if(q.type==='single_choice'){
+   const choices=[...field.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+   const choice=choices.find(input=>i===2?input.value!==q.answer.correct_option_id:input.value===q.answer.correct_option_id);
+   ensure(!!choice,'attempt-bound option '+q.id);choice!.click();
+  }else{
+   const input=field.querySelector<HTMLInputElement|HTMLTextAreaElement>('input:not([type=radio]),textarea');
+   ensure(input&&q.answer.accepted_answers?.[0],'short answer '+q.id);
+   const proto=input instanceof HTMLTextAreaElement?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;
+   Object.getOwnPropertyDescriptor(proto,'value')?.set?.call(input,q.answer.accepted_answers![0]);
+   input!.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  await pause(60);
+ }
+ await click('Save draft','main button');
+ await wait(()=>text(visible().querySelector('.foundation-draft-feedback')).includes('All changes saved'),'confirmed draft save');
+ await click('Submit my work','main button');
+ await wait(()=>!!visible().querySelector('.foundation-result-summary'),'result summary');
+ ensure(text(visible().querySelector('.foundation-result-summary')).includes('9/10'),'same grading result for one wrong answer');
+ const review=[...visible().querySelectorAll('fieldset.foundation-question')];
+ ensure(review.length===questions.length&&text(review[0]?.querySelector('legend')??null).startsWith('3.'),'wrong answer first, all questions and original numbering retained');
+ ensure(text(review[0]).includes('Incorrect · Review explanation'),'incorrect answer feedback preserved');
+ const guided=visible().querySelector('[aria-label="Guided interactive repair"]');
+ ensure(guided&&!!(guided.compareDocumentPosition(review[0])&Node.DOCUMENT_POSITION_FOLLOWING),'guided practice before long review');
+ await click('Open guided practice','main button');
+ await wait(()=>!!visible().querySelector('[aria-label="Place the cards"]'),'a/an guided activity available after submit');
+ fit();
+ await openLesson('Writing','WRI-A2-07');
+ visible().querySelector<HTMLButtonElement>('[aria-label="Practice shortcut"] button')!.click();
+ await wait(()=>!!visible().querySelector('.writing-source-bundle [data-source-lesson-id="REA-A2-08"]'),'original Writing reading source');
+ const bundle=visible().querySelector('.writing-source-bundle')!;
+ ensure(!text(bundle.querySelector('h3')).includes('A2-U10')&&!text(bundle.querySelector('h5')).includes('REA-A2-08'),'technical IDs hidden from titles');
+ ensure(bundle.querySelectorAll('.writing-source-step h4').length===3,'read-listen-write steps intact');
+ await wait(()=>!!bundle.querySelector('audio[src*="LIS-A2-07"]'),'canonical listening reference available');
+ ensure(text(bundle).includes('does not complete or grade'),'reference audio never credits Listening');
+ fit();
+ return {phase:'simplifiedLesson',viewport:innerWidth,score:'9/10',errorFirst:true,allExplanations:true,guidedBeforeReview:true,sourceIdentity:true,saveConfirmed:true,overflow:document.documentElement.scrollWidth-innerWidth};
+};
+(window as any).__SLE_FOUNDATION_HOME_QA={full,restore,responsive,skillOverview,foundationTwelve,foundationRestore,studio,studioPointerTarget,studioPointerVerify,simplifiedLesson};
