@@ -104,16 +104,13 @@ export function WritingSourceBundle({
  if(!contract)return null;
  return <section className="foundation-learn-block writing-source-bundle"
   aria-label={'Required sources for '+lessonId}>
-  <h3>{contract.unit} · Read{listeningLessonId?', listen':''} and write here</h3>
-  <p>Everything needed from the original learning sources is shown here.
-   Read the notice{listeningLessonId?', listen to the recording':''},
-   then complete your Writing task below without leaving the page.
-   Check the exact prompt before submitting.</p>
+  <h3>Read{listeningLessonId?', listen':''} and write here</h3>
+  <p>Read the notice{listeningLessonId?', listen to the recording':''}, then write your response on this page.</p>
 
   <div className="writing-source-step">
    <h4>1. Read the original source</h4>
-   {notice?<article className="foundation-passage" aria-label="Original Reading source">
-    <h5>{notice.title} · {readingLessonId}</h5>
+   {notice?<article className="foundation-passage" aria-label="Original Reading source" data-source-lesson-id={readingLessonId}>
+    <h5>{notice.title}</h5>
     <p>{notice.body}</p>
    </article>:<p className="notice" role="status">
     {readingError||'Loading the original Reading source…'}
@@ -132,9 +129,7 @@ export function WritingSourceBundle({
    </div>:<p className="notice" role="status">
     {audioError||'Loading the original audio…'}
    </p>}
-   <p className="muted">You can replay this recording while writing.
-    This reference player does not complete or grade the separate Listening lesson.
-    No transcript or answers are displayed here.</p>
+   <p className="muted">Replay as needed. This player does not complete or grade the separate Listening lesson.</p>
   </div>}
 
   <div className="writing-source-step">

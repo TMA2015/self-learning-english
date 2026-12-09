@@ -61,7 +61,8 @@ if(phase!=='ok'&&phase!=='unavailable'&&phase!=='standalone'){
    'canonical original Reading loaded');
   const notice=document.querySelector('[aria-label="Original Reading source"]')!;
   check((notice.textContent??'').length>100&&
-   (notice.textContent??'').includes(source!.readingLessonId),
+   notice.getAttribute('data-source-lesson-id')===source!.readingLessonId&&
+   !notice.querySelector('h5')?.textContent?.includes(source!.readingLessonId),
    'Full authored Reading source is shown, not a generic paraphrase');
   if(source!.listeningLessonId){
    await wait(()=>!!document.querySelector('[aria-label="Original spoken source '+source!.listeningLessonId+'"]'),

@@ -6,8 +6,8 @@ export function PracticeSummary({data,error,onRefresh,onSkill}:{data:PracticePro
   {error&&<p role="alert">{error}</p>}
   {!data?<p>Loading saved practice answers…</p>:<>
    <p><strong>{data.overall.total?`${data.overall.correct}/${data.overall.total} correct · ${data.overall.accuracyPercent}%`:'No scored objective answers yet'}</strong></p>
-   <p>{data.overall.uniqueQuestions} distinct question(s). The accuracy denominator counts every scored objective answer across attempts; each question counts once per attempt even when it has several tags. Coverage counts a question ID together with its package and exact content version.</p>
-   <p>{data.formatOnly??0} confirmed format-only response(s) are saved but unscored: excluded from accuracy, scored coverage, repeated mistakes and recommendations. Submission records participation, not mastery.</p>
+   <p>{data.overall.uniqueQuestions} distinct question(s) · {data.formatOnly??0} format-only responses (unscored).</p>
+   <details><summary>How practice results are counted</summary><p>The accuracy denominator counts every scored objective answer across attempts; each question counts once per attempt even when it has several tags. Coverage counts a question ID together with its package and exact content version.</p><p>Format-only responses are saved but excluded from accuracy, scored coverage, repeated mistakes and recommendations. Submission records participation, not mastery.</p><p>{data.diagnosticNote} Diagnostic results and any working-level estimate belong to the separate assessment view; this page does not issue a CEFR certificate.</p></details>
    <div className="debug-table"><table><thead><tr><th>Skill</th><th>Correct / attempts</th><th>Distinct questions</th></tr></thead><tbody>{data.skills.map(row=><tr key={row.skill}><td>{row.skill}</td><td>{row.correct}/{row.total} · {row.accuracyPercent}%</td><td>{row.uniqueQuestions}</td></tr>)}</tbody></table></div>
    <details className="practice-tags"><summary>Detailed tags and denominators</summary><div className="debug-table"><table><thead><tr><th>Skill / tag</th><th>Correct / attempts</th><th>Distinct questions</th></tr></thead><tbody>{data.tags.map(row=><tr key={`${row.skill}:${row.tag}`}><td>{row.skill} · {row.tag}</td><td>{row.correct}/{row.total} · {row.accuracyPercent}%</td><td>{row.uniqueQuestions}</td></tr>)}</tbody></table></div><p>A question with multiple tags appears once in each relevant tag, and once overall. No data for a tag means unobserved, not 0% mastery.</p></details>
    <div className="practice-blocks">
@@ -25,7 +25,6 @@ export function PracticeSummary({data,error,onRefresh,onSkill}:{data:PracticePro
      {data.suggestions.length?<div className="practice-suggestion-list">{data.suggestions.map(row=><div key={row.skill+':'+row.tag} className="practice-suggestion"><div><strong>{row.skill} · {row.tag}</strong><p>{row.reason}{row.lessonId?<> Try {row.lessonId} · {row.lessonTitle}.</>:null}</p></div><button className="secondary-button" onClick={()=>onSkill(row.skill)}>Choose {row.skill} lessons</button></div>)}</div>:<p className="practice-empty">Not enough repeated, documented weak answers for a specific suggestion. You can choose any lesson in the Course Catalog.</p>}
     </section>
    </div>
-   <p className="muted">{data.diagnosticNote} Diagnostic results and any working-level estimate belong to the separate assessment view; this page does not issue a CEFR certificate.</p>
   </>}
  </section>
 }

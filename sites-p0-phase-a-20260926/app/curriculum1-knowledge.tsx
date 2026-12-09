@@ -35,7 +35,7 @@ function GrammarSupplement({lesson,showVi}:{lesson:SeedLesson;showVi:boolean}){
  const [heading,...body]=suffix.trim().split('\n');
  const content=body.join('\n').trim();
  const viIndex=content.lastIndexOf(' VI: ');
- return <article className="sle-ms-panel"><h4>{heading.replace(/^### /,'')}</h4><TeachingBlocks text={viIndex<0?content:content.slice(0,viIndex)}/>{showVi&&viIndex>=0&&<p lang="vi">{content.slice(viIndex+5)}</p>}</article>;
+ return <article className="sle-ms-panel"><h4>{heading.includes('preparation')?'Prepare for a new situation':'Try a new situation (unscored self-practice)'}</h4><TeachingBlocks text={viIndex<0?content:content.slice(0,viIndex)}/>{showVi&&viIndex>=0&&<p lang="vi">{content.slice(viIndex+5)}</p>}</article>;
 }
 export function curriculum1KnowledgeAvailable(lesson:SeedLesson,version:string){
  if(!hasCurriculum1Projection(lesson,version))return false;
