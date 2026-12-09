@@ -14,6 +14,7 @@ import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository,type Brows
 import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
 import source from '../content/curriculum-1.34.0-candidate.json';
 import nextSource from '../content/curriculum-1.36.0-candidate.json';
+import speProSource from '../content/curriculum-1.37.0-candidate.json';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -178,6 +179,39 @@ async function run(){
   const groups=(await compatible.guidedPractice(fresh.id)).groups;
   check(result.results?.length===next.lessons.find(l=>l.id===id)!.activities.length&&groups.length===1&&groups[0].evidence_weight===0&&!!groups[0].transfer,'guided group or denominator drift');
  }
+ const spePro=speProSource as unknown as Seed;
+ const oldSpePro:AcademicAttempt[]=[];
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const oldAttempt=await compatible.start(lessonId,'pilot-137-old-'+lessonId);
+  const oldAnswers=fullAnswers(next,lessonId);
+  for(const q of next.lessons.find(l=>l.id===lessonId)!.activities)if(q.type==='extended_response')oldAnswers[q.id]='Synthetic practice note';
+  await compatible.draft(oldAttempt.id,oldAnswers);
+  oldSpePro.push(await compatible.submit(oldAttempt.id));
+ }
+ check(validateSeed(spePro).length===0,'SPE/PRO schema');
+ await rejects(()=>service.preview(spePro),'1.37 without exact binding');
+ await importSource(compatible,spePro);
+ check((await compatible.catalog()).curriculum1Projection==='1.37.0','SPE/PRO projection');
+ check(JSON.stringify(guide(await compatible.catalog()))===JSON.stringify(guide(catalog)),'SPE/PRO Unit mapping drift');
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const oldView=await compatible.lesson(lessonId,'1.36.0');
+  check(!oldView.lesson.hasGuidedPractice,'SPE/PRO new guided practice leaked into old version');
+  const view=await compatible.lesson(lessonId,'1.37.0');
+  check(view.lesson.hasGuidedPractice&&!('guidedGroups' in view.lesson)&&view.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)),'SPE/PRO key secrecy');
+  if(lessonId==='PRO-A2-03')check(!!view.pronunciationAudio&&JSON.stringify(view.pronunciationAudio)===JSON.stringify(oldView.pronunciationAudio),'SPE/PRO model player binding');
+  const fresh=await compatible.start(lessonId,'pilot-137-new-'+lessonId);
+  await rejects(()=>compatible.guidedPractice(fresh.id),'SPE/PRO early guided reveal');
+  const answers=fullAnswers(spePro,lessonId);
+  for(const q of spePro.lessons.find(l=>l.id===lessonId)!.activities)if(q.type==='extended_response')answers[q.id]='Synthetic practice note';
+  await compatible.draft(fresh.id,answers);
+  const result=await compatible.submit(fresh.id);
+  check(result.status==='scored'&&result.evidence.length===0&&result.results?.filter(q=>q.correct===true).length===(lessonId==='SPE-A2-02'?4:5)&&result.results?.filter(q=>q.correct===null).length===1,'SPE/PRO score/open evidence boundary');
+  const groups=(await compatible.guidedPractice(fresh.id)).groups;
+  check(groups.length===1&&groups[0].kind===(lessonId==='SPE-A2-02'?'sequence':'sort')&&groups[0].evidence_weight===0,'SPE/PRO guided binding');
+  check(JSON.stringify(await compatible.submit(fresh.id))===JSON.stringify(result),'SPE/PRO guided changed saved result');
+ }
+ const currentAttempts=await repo.attempts(owner);
+ check(oldSpePro.every(a=>JSON.stringify(currentAttempts.find(b=>b.id===a.id))===JSON.stringify(a)),'SPE/PRO old attempts changed');
  const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
  const final=await repo.attempts(owner);
  check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
