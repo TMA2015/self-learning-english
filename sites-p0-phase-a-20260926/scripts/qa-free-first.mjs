@@ -6,6 +6,7 @@ const mode=process.argv.includes("--preflight-v1281")?"preflight-v1281":process.
 const root=process.cwd();
 
 const coreTests=[
+  "interactive-practice-browser.cjs",
   "typescript-syntax.cjs",
   "run.cjs",
   "academic.cjs",
@@ -262,7 +263,7 @@ export const foundationWritingChecks=[
   "foundation-writing-home-browser.cjs"
 ];
 const legacyCompatibilityChecks=new Set(["writing-course-v2-a.cjs","writing-course-v2-b.cjs","writing-course-v2-c.cjs","writing-week2-preview-acceptance.cjs"]);
-export function qaTestArgs(name){return legacyCompatibilityChecks.has(name)?["--legacy-compat-only"]:[];}
+export function qaTestArgs(name){return name==="interactive-practice-browser.cjs"?["--service"]:legacyCompatibilityChecks.has(name)?["--legacy-compat-only"]:[];}
 const earlyFull=["typescript-syntax.cjs","current-curriculum-integrity.cjs","current-curriculum-audio-readiness.cjs","curriculum1-knowledge-projection.cjs","lesson-overview.cjs","foundation-coaching.cjs","ux-v20-lesson-navigation.cjs","stage3-notebooklm-remediation.cjs","pronunciation-runtime-audio.cjs",...successorPreflight,...foundationWritingChecks,"reading-knowledge-v23-browser.cjs"];
 if(earlyFull.some(test=>!full.includes(test)))throw Error("Early test must remain part of full QA");
 const selected=mode==="preflight-v1281"?successorPreflight:mode==="core"?coreTests:[...new Set([...earlyFull,...full])];
@@ -319,7 +320,8 @@ export const releaseGroups={
     "learning-visual-browser.cjs",
     "foundation-compact-browser.cjs",
     "adaptive-practice-browser.cjs",
-    "sle-combined-ui-browser.cjs"
+    "sle-combined-ui-browser.cjs",
+    "interactive-practice-browser.cjs"
   ],
   "AI privacy, existing modes, saved task-bound Writing and synthetic rubric": [
     "g3-firebase-browser-bridge.cjs",

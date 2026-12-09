@@ -14,6 +14,7 @@ import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository,type Brows
 import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
 import source from '../content/curriculum-1.34.0-candidate.json';
 import nextSource from '../content/curriculum-1.36.0-candidate.json';
+import speProSource from '../content/curriculum-1.37.0-candidate.json';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -178,6 +179,41 @@ async function run(){
   const groups=(await compatible.guidedPractice(fresh.id)).groups;
   check(result.results?.length===next.lessons.find(l=>l.id===id)!.activities.length&&groups.length===1&&groups[0].evidence_weight===0&&!!groups[0].transfer,'guided group or denominator drift');
  }
+ const spePro=speProSource as unknown as Seed;
+ const oldSpePro:AcademicAttempt[]=[];
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const oldAttempt=await compatible.start(lessonId,'pilot-137-old-'+lessonId);
+  const oldAnswers=fullAnswers(next,lessonId);
+  for(const q of next.lessons.find(l=>l.id===lessonId)!.activities)if(q.type==='extended_response')oldAnswers[q.id]='Synthetic practice note';
+  await compatible.draft(oldAttempt.id,oldAnswers);
+  oldSpePro.push(await compatible.submit(oldAttempt.id));
+ }
+ check(validateSeed(spePro).length===0,'SPE/PRO schema');
+ await rejects(()=>service.preview(spePro),'1.37 without exact binding');
+ await importSource(compatible,spePro);
+ check((await compatible.catalog()).curriculum1Projection==='1.37.0','SPE/PRO projection');
+ const writing137=(await compatible.lesson('WRI-A1-01','1.37.0')).lesson;
+ check(hasCurriculum1Projection({...spePro.lessons.find(l=>l.id===writing137.id)!,curriculum1Projection:writing137.curriculum1Projection},'1.37.0'),'SPE/PRO Writing projection');
+ check(JSON.stringify(guide(await compatible.catalog()))===JSON.stringify(guide(catalog)),'SPE/PRO Unit mapping drift');
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const oldView=await compatible.lesson(lessonId,'1.36.0');
+  check(!oldView.lesson.hasGuidedPractice,'SPE/PRO new guided practice leaked into old version');
+  const view=await compatible.lesson(lessonId,'1.37.0');
+  check(view.lesson.hasGuidedPractice&&!('guidedGroups' in view.lesson)&&view.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)),'SPE/PRO key secrecy');
+  if(lessonId==='PRO-A2-03')check(!!view.pronunciationAudio&&JSON.stringify(view.pronunciationAudio)===JSON.stringify(oldView.pronunciationAudio),'SPE/PRO model player binding');
+  const fresh=await compatible.start(lessonId,'pilot-137-new-'+lessonId);
+  await rejects(()=>compatible.guidedPractice(fresh.id),'SPE/PRO early guided reveal');
+  const answers=fullAnswers(spePro,lessonId);
+  for(const q of spePro.lessons.find(l=>l.id===lessonId)!.activities)if(q.type==='extended_response')answers[q.id]='Synthetic practice note';
+  await compatible.draft(fresh.id,answers);
+  const result=await compatible.submit(fresh.id);
+  check(result.status==='scored'&&result.evidence.length===0&&result.results?.filter(q=>q.correct===true).length===(lessonId==='SPE-A2-02'?4:5)&&result.results?.filter(q=>q.correct===null).length===1,'SPE/PRO score/open evidence boundary');
+  const groups=(await compatible.guidedPractice(fresh.id)).groups;
+  check(groups.length===1&&groups[0].kind===(lessonId==='SPE-A2-02'?'sequence':'sort')&&groups[0].evidence_weight===0,'SPE/PRO guided binding');
+  check(JSON.stringify(await compatible.submit(fresh.id))===JSON.stringify(result),'SPE/PRO guided changed saved result');
+ }
+ const currentAttempts=await repo.attempts(owner);
+ check(oldSpePro.every(a=>JSON.stringify(currentAttempts.find(b=>b.id===a.id))===JSON.stringify(a)),'SPE/PRO old attempts changed');
  const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
  const final=await repo.attempts(owner);
  check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
@@ -187,7 +223,7 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===next.schema_version&&live.curriculum1Projection===live.version,'active bundle');
+ check(live.version===spePro.schema_version&&live.curriculum1Projection===live.version,'active bundle');
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
@@ -201,12 +237,12 @@ async function run(){
   const scored=await request({action:'submit',id});
   check(JSON.stringify(scored.results?.map((r:{correct?:boolean})=>r.correct))===JSON.stringify(row.results?.map(r=>r.correct))&&scored.status==='scored','browser submit');
   const guided=await foundationRequest('/api/foundation?guided='+id);
-  check(guided.groups.length===interactiveReleases[1].manifest.guidedGroups.filter(g=>g.lessonId===row.lessonId).length,'browser guided');
+  check(guided.groups.length===interactiveReleases.find(b=>b.manifest.version===live.version)!.manifest.guidedGroups.filter(g=>g.lessonId===row.lessonId).length,'browser guided');
  }
  for(const lessonId of ['GRA-A1-04','VOC-A2-03']){
   const id='browser-136-'+lessonId;
   const started=await request({action:'start',lessonId,id});
-  check(started.version==='1.36.0','new guided browser version');
+  check(started.version===spePro.schema_version,'new guided browser version');
   await rejects(()=>foundationRequest('/api/foundation?guided='+id),'new guided answers before submission');
   await request({action:'draft',id,answers:fullAnswers(next,lessonId)});
   const scored=await request({action:'submit',id});
@@ -214,7 +250,7 @@ async function run(){
   check(scored.results?.every((r:{correct?:boolean})=>r.correct)&&guided.groups.length===1&&guided.groups[0].evidence_weight===0&&!!guided.groups[0].transfer,'new guided browser route');
  }
  const mount=document.createElement('div');document.body.appendChild(mount);
- function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill="grammar" requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
+ function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
  const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text&&!b.disabled);
  async function click(text:string){
   await until(()=>!!button(text),'Foundation: '+text+' '+mount.innerText.slice(-160));button(text)!.click();
@@ -249,6 +285,55 @@ async function run(){
   }
   await click('Retake lesson');
   await until(()=>!!button('Submit my work'),'retake');
+  root.unmount();
+ }
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const id='browser-137-'+lessonId;
+  await request({action:'start',lessonId,id});
+  await rejects(()=>foundationRequest('/api/foundation?guided='+id),'pilot pre-submit guided response');
+  const answers=fullAnswers(spePro,lessonId);
+  for(const q of spePro.lessons.find(l=>l.id===lessonId)!.activities)if(q.type==='extended_response')answers[q.id]='Synthetic practice note';
+  await request({action:'draft',id,answers});
+  const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
+  await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'pilot notes loaded');
+  if(lessonId==='SPE-A2-02')check(mount.innerText.includes('A locker that will not open')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
+  else check(!!mount.querySelector('.gdp-table-scroll table')&&!!mount.querySelector('details summary')&&mount.innerText.includes('Optional: notice voicing'),'PRO rule table and disclosure');
+  await click('Resume practice');
+  check(!button('Open guided practice'),'pilot guided UI before submission');
+  if(lessonId==='PRO-A2-03')await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
+  await click('Submit my work');
+  await until(()=>!!button('Open guided practice'),'pilot guided UI after objective submission');
+  check(mount.innerText.includes('saved as unassessed practice'),'open response label');
+  const saved=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
+  check(saved?.status==='scored'&&saved.evidence.length===0&&saved.results?.filter((q:{correct:boolean|null})=>q.correct===true).length===(lessonId==='SPE-A2-02'?4:5),'pilot objective and no oral evidence');
+  await click('Open guided practice');
+  const binding=interactiveReleases.find(b=>b.manifest.version===live.version)!;
+  const group=binding.manifest.guidedGroups.find(g=>g.lessonId===lessonId)!;
+  if(group.kind==='sequence'){
+   for(const token of group.accepted[0]){
+    const selector='[data-sle-token="'+token+'"]';
+    await until(()=>!!mount.querySelector(selector),'dialogue tile');
+    (mount.querySelector(selector) as HTMLButtonElement).click();
+    await until(()=>!!mount.querySelector(selector+'[data-sle-drop="tile"]'),'dialogue tile moved');
+   }
+  }else if(group.kind==='sort'){
+   for(const card of group.items){
+    const selector='[data-sle-card="'+card.id+'"]';
+    await until(()=>!!mount.querySelector(selector),'sound card');
+    (mount.querySelector(selector) as HTMLButtonElement).click();
+    const zone='[data-sle-drop="zone"][data-drop-id="'+group.key[card.id]+'"]';
+    await until(()=>!!mount.querySelector<HTMLButtonElement>(zone+' button.sle-zone-label:not(:disabled)'),'sound category enabled');
+    mount.querySelector<HTMLButtonElement>(zone+' button.sle-zone-label')!.click();
+    await until(()=>!!mount.querySelector(zone+' '+selector),'sound card assigned');
+   }
+  }else throw Error('Unexpected pilot interaction');
+  await click('Check practice');
+  await until(()=>!!button('Try again')&&mount.innerText.includes('Try it yourself (optional).'),'pilot feedback and transfer');
+  const after=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
+  check(JSON.stringify(saved)===JSON.stringify(after),'guided UI mutated stored attempt');
+  await click('Retake lesson');
+  await until(()=>!!button('Submit my work'),'pilot retake');
+  check(!button('Open guided practice'),'guided not leaked into retake');
   root.unmount();
  }
  const backup=await exportLocalRecoveryV2();

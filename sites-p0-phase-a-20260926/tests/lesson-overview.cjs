@@ -8,14 +8,16 @@ const {source}=verifyActiveRelease(),skills=['listening','writing','speaking','p
 const lessons=source.lessons.filter(l=>skills.includes(l.module));
 let renders=0;
 for(const lesson of lessons)for(const showVi of [false,true]){
- const html=renderToStaticMarkup(React.createElement(LessonOverviewNotes,{lesson,showVi}));
+ const pilot=source.schema_version==='1.37.0'&&['SPE-A2-02','PRO-A2-03'].includes(lesson.id);
+ const html=renderToStaticMarkup(React.createElement(LessonOverviewNotes,{lesson,showVi,structuredPilot:pilot,hideExamples:pilot}));
+ if(pilot){if(lesson.id==='SPE-A2-02')assert(html.includes('A locker that will not open')&&html.includes('<li>')&&!html.includes('Room 18'));else assert(html.includes('<table>')&&html.includes('Optional: notice voicing')&&html.includes('<details>'));}
  assert(html.includes('Learning goals')&&html.includes('sle-overview-heading'),lesson.id);
  assert(!/adult review|adult reviews|adult feedback|người lớn đánh giá|người lớn nhận xét|Real MP3 required before import/i.test(html),lesson.id+' learner copy');
  assert(!html.includes('correct_option_id')&&!html.includes('accepted_answers'),lesson.id+' no key exposure');
  assert.equal(html.includes('lang="vi"'),showVi,lesson.id+' bilingual heading');
  // Current revised source uses source-driven example cards instead of the old
  // fixed demos. Test the content actually supplied, not historic wording.
- if(['1.34.0','1.35.0','1.36.0'].includes(source.schema_version)&&['WRI-A2-03','LIS-A1-02','PRO-A2-03'].includes(lesson.id)){
+ if(!pilot&&['1.34.0','1.35.0','1.36.0','1.37.0'].includes(source.schema_version)&&['WRI-A2-03','LIS-A1-02','PRO-A2-03'].includes(lesson.id)){
   for(const example of lesson.examples){
    const ix=example.indexOf(' · '),labeled=ix>0&&ix<35;
    const text=learnerLessonText(labeled?example.slice(ix+3):example);
