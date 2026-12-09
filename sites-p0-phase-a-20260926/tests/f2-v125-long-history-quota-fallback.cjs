@@ -49,8 +49,14 @@ class Storage{
  // Curriculum 1.34.0 is a reviewed revision, not an append-only release.
  // Its exact composition is checked by stage3-release-activation-gate.cjs.
  // Here protect historical identity/order and stored versioned bytes.
- if(['1.34.0','1.35.0','1.36.0'].includes(release.version)){
-  assert.equal(release.rawSha256,release.version==='1.36.0'?'17a8bf892d9b4e367d363d59f29892577ad590d77a53ffb6c76cefacaa9344c3':release.version==='1.35.0'?'5469875210bc0d9d72398681c891d73af3168a68af3665a9405b46e64d541139':'9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725');
+ const reviewedRawDigests={
+  '1.34.0':'9670eb3252ecad18cd9c258b541c2850bb5bb97e4291747d86793974d1f82725',
+  '1.35.0':'5469875210bc0d9d72398681c891d73af3168a68af3665a9405b46e64d541139',
+  '1.36.0':'17a8bf892d9b4e367d363d59f29892577ad590d77a53ffb6c76cefacaa9344c3',
+  '1.37.0':'398a2cd640eb3ecc361e286592ed0f18ee549efde3ceb9558b9d74ea98d09f1b'
+ };
+ if(Object.hasOwn(reviewedRawDigests,release.version)){
+  assert.equal(release.rawSha256,reviewedRawDigests[release.version]);
   assert.deepEqual(active.lessons.slice(0,142).map(l=>l.id),old[2].lessons.map(l=>l.id));
   assert.deepEqual(active.course.sequence.slice(0,old[2].course.sequence.length),old[2].course.sequence);
  }else assert.deepEqual(active.lessons.slice(0,142),old[2].lessons);
