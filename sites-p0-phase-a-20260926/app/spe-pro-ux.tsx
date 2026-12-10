@@ -36,13 +36,13 @@ export function RevisedPilotNotes({lesson,audio}:{lesson:SeedLesson;audio:ModelA
    return <section className="sle-overview-card" key={title}><h4>{title}</h4>{tableRows(body).slice(1).map(([speaker,dialogue,note],i)=><div key={i} className={'sle-dialogue-turn '+(speaker==='Visitor'?'sle-dialogue-visitor':'sle-dialogue-staff')}><p><strong>{speaker}</strong>{note!=='—'&&<small>{note}</small>}</p><p>{dialogue}</p></div>)}</section>
   }
   if(title==='Listen and notice'){
-   return <section className="sle-overview-card" key={title}><h4>{title}</h4><TeachingBlocks text={body.split('\n').filter(l=>!l.startsWith('|')).join('\n').trim()}/><p className="muted">Browser voice · extra examples</p><div className="gdp-table-scroll" role="region" aria-label="Ending patterns" tabIndex={0}><table><thead><tr><th>Ending</th><th>Rule</th><th>Teaching examples</th></tr></thead><tbody>{tableRows(body).slice(1).map(([ending,rule,examples])=><tr key={ending}><th scope="row">{ending}</th><td>{rule}</td><td><PhraseButtons phrases={examples.split(', ')} speak={speak}/></td></tr>)}</tbody></table></div></section>
+   return <section className="sle-overview-card" key={title}><h4>{title}</h4><TeachingBlocks text={body.split('\n').filter(l=>!l.startsWith('|')).join('\n').trim()}/><p>Listen to the model. Notice which past-tense verbs have an extra syllable. Then read the rule below.</p><ReviewedPronunciationModel audio={audio}/><p className="muted">Browser voice · extra examples</p><div className="gdp-table-scroll" role="region" aria-label="Ending patterns" tabIndex={0}><table><thead><tr><th>Ending</th><th>Rule</th><th>Teaching examples</th></tr></thead><tbody>{tableRows(body).slice(1).map(([ending,rule,examples])=><tr key={ending}><th scope="row">{ending}</th><td>{rule}</td><td><PhraseButtons phrases={examples.split(', ')} speak={speak}/></td></tr>)}</tbody></table></div></section>
   }
   if(title==='Notice voicing')return <details className="sle-overview-card" key={title}><summary>Notice voicing (optional)</summary><TeachingBlocks text={body}/></details>;
-  if(title==='Listen, then practise')return <section key={title} className="sle-overview-card"><h4>{title}</h4><TeachingBlocks text={body.split('\n').filter(l=>!l.startsWith('- ')).join('\n').trim()}/><ReviewedPronunciationModel audio={audio}/><p className="muted">Browser voice</p><PhraseButtons phrases={body.split('\n').filter(l=>l.startsWith('- ')).map(l=>l.slice(2))} speak={speak}/></section>;
+  if(title==='Listen, then practise')return <section key={title} className="sle-overview-card"><h4>{title}</h4><p>Replay the model above if you need to. Use the extra examples to practise saying the phrases aloud.</p><p className="muted">Browser voice</p><PhraseButtons phrases={body.split('\n').filter(l=>l.startsWith('- ')).map(l=>l.slice(2))} speak={speak}/></section>;
   return <section className="sle-overview-card" key={title}><h4>{title}</h4><TeachingBlocks text={body}/></section>
  })}
- {message&&<p role="status">{message}</p>}
+ {message&&<p role="status">Browser voice is unavailable on this device. Use the model above, or read the example.</p>}
  </div>
 }
 const proSelfCheck=source.proSelfCheck;
