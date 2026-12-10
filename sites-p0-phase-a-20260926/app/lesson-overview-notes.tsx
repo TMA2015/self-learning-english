@@ -2,6 +2,7 @@
 import type {ReactNode} from 'react';
 import type {SeedLesson} from '../domain/academic';
 import {TeachingBlocks} from './teaching-blocks';
+import {RevisedPilotNotes} from './spe-pro-ux';
 
 // Presentation-only copy edits, not changes to versioned lesson/assessment source.
 const learnerCopy:[string,string][]=[
@@ -32,7 +33,7 @@ function PilotTeaching({lesson}:{lesson:SeedLesson}){
  const at=lesson.id==='PRO-A2-03'?text.indexOf(optionalVoicingTip):-1;
  return at<0?<TeachingBlocks text={text}/>:<><TeachingBlocks text={text.slice(0,at)}/><details><summary>Optional: notice voicing</summary><TeachingBlocks text={optionalVoicingTip}/></details><TeachingBlocks text={text.slice(at+optionalVoicingTip.length)}/></>;
 }
-export function LessonOverviewNotes({lesson,showVi,hideExamples=false,structuredPilot=false}:{lesson:SeedLesson;showVi:boolean;hideExamples?:boolean;structuredPilot?:boolean}){
+export function LessonOverviewNotes({lesson,showVi,hideExamples=false,structuredPilot=false,revisedPilot=false,modelAudio=null}:{lesson:SeedLesson;showVi:boolean;hideExamples?:boolean;structuredPilot?:boolean;revisedPilot?:boolean;modelAudio?:{url:string;duration:number}|null}){
  const labels=headings[lesson.module]??['The core idea','Kiến thức trọng tâm','Worked examples','Ví dụ minh họa'];
  const productionNotes=lesson.module==='listening'&&['LIS-A2-03','LIS-B1-04'].includes(lesson.id)&&lesson.explanation.en.includes('Real MP3 required before import.');
  const explanation=productionNotes?'Listen for the main purpose, important details and the speakers’ final decision.':learnerLessonText(lesson.explanation.en);
@@ -54,7 +55,7 @@ export function LessonOverviewNotes({lesson,showVi,hideExamples=false,structured
  <Section n={1} en="Learning goals" vi="Mục tiêu học tập" showVi={showVi}><div className="sle-overview-goal"><ul>{lesson.objectives.map((o,i)=><li key={i}>{learnerLessonText(o)}</li>)}</ul></div></Section>
  <Section n={2} en={soundDemo?'Three ending sounds':writingDemo?'Plan your recommendation':labels[0]} vi={labels[1]} showVi={showVi}>
  {writingDemo&&<div className="sle-overview-card"><p>A useful recommendation considers another person’s needs.</p></div>}
- {structuredPilot?<div className="sle-overview-card"><PilotTeaching lesson={lesson}/></div>:steps?<ol className="sle-overview-steps">{steps.map(([t,b])=><li key={t}><strong>{t}</strong><p>{b}</p></li>)}</ol>:<div className="sle-overview-card">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>}
+ {revisedPilot?<RevisedPilotNotes lesson={lesson} audio={modelAudio}/>:structuredPilot?<div className="sle-overview-card"><PilotTeaching lesson={lesson}/></div>:steps?<ol className="sle-overview-steps">{steps.map(([t,b])=><li key={t}><strong>{t}</strong><p>{b}</p></li>)}</ol>:<div className="sle-overview-card">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>}
  {showVi&&lesson.explanation.vi&&<div className="sle-overview-vi" lang="vi">{learnerLessonText(lesson.explanation.vi)}</div>}
  {soundDemo&&!hideExamples&&<div className="sle-overview-grid three">{lesson.examples.map((e,i)=>{const [label,...body]=e.split(' · ');return <article className="sle-overview-card" key={i}><strong className="sle-overview-ipa">{label}</strong><p>{body.join(' · ')}</p></article>})}</div>}
  </Section>
@@ -62,6 +63,6 @@ export function LessonOverviewNotes({lesson,showVi,hideExamples=false,structured
  {!hideExamples&&!soundDemo&&!writingDemo&&lesson.examples.length>0&&<Section n={3} en={labels[2]} vi={labels[3]} showVi={showVi}><div className={'sle-overview-grid'+(listeningDemo?' three':'')}>{lesson.examples.map((e,i)=>{const ix=e.indexOf(' · '),labeled=ix>0&&ix<35;return <article className={writingDemo?'sle-overview-model':'sle-overview-card'} key={i}><h4>{labeled?e.slice(0,ix):'Example '+(i+1)}</h4><p>{learnerLessonText(labeled?e.slice(ix+3):e)}</p></article>})}</div></Section>}
  {writingDemo&&<Section n={4} en="Before you submit" vi="Kiểm tra lại bài viết" showVi={showVi}><div className="sle-overview-card"><p>Are there two specific reasons and a friendly ending?</p>{["My recommendation fits the reader's needs.","My reasons are supported by the facts.","I have checked every required point."].map(s=><label key={s} className="sle-overview-check"><input type="checkbox"/>{s}</label>)}</div></Section>}
  {lesson.module==='listening'&&<p className="sle-overview-vi">Play the complete recording in Practice before submitting answers. The transcript is available after submission only. If audio is unavailable, Listening remains unassessed.</p>}
- {lesson.module==='pronunciation'&&<Section n={soundDemo?3:lesson.examples.length?4:3} en="Listen, then practise" vi="Nghe mẫu rồi luyện tập" showVi={showVi}><div className="sle-overview-vi">Listen to the model in Practice before practising aloud. If audio is unavailable, you can review the examples without an audio-based score.</div>{soundDemo&&<div className="sle-overview-model"><h4>Practice phrases</h4><p>worked late · played outside<br/>wanted help · needed time</p></div>}</Section>}
+ {lesson.module==='pronunciation'&&!revisedPilot&&<Section n={soundDemo?3:lesson.examples.length?4:3} en="Listen, then practise" vi="Nghe mẫu rồi luyện tập" showVi={showVi}><div className="sle-overview-vi">Listen to the model in Practice before practising aloud. If audio is unavailable, you can review the examples without an audio-based score.</div>{soundDemo&&<div className="sle-overview-model"><h4>Practice phrases</h4><p>worked late · played outside<br/>wanted help · needed time</p></div>}</Section>}
  </section>
 }

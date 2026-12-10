@@ -1,5 +1,6 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useState} from 'react';
+import {useBrowserSpeech,BrowserSpeechButton} from './browser-speech';
 import type {SeedLesson} from '../domain/academic';
 import raw from '../content/vocabulary-knowledge-v23.json';
 import {focusedB2Task} from '../domain/curriculum1-focused-transfer';
@@ -46,13 +47,9 @@ function QuickTask({task,showVi}:{task:Quick;showVi:boolean}){
 function VocabularyBody({lesson,showVi,focusedTransfer=false}:{lesson:SeedLesson;showVi:boolean;focusedTransfer?:boolean}){
  const d=lessons[lesson.id];
  const focused=focusedTransfer&&lesson.id==='VOC-B2-01'?focusedB2Task(d.transfer):null;
- const [speechMessage,setSpeechMessage]=useState(''),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false),[draft,setDraft]=useState(''),[showModel,setShowModel]=useState(false);
- useEffect(()=>()=>{if(typeof window!=='undefined'&&'speechSynthesis' in window)window.speechSynthesis.cancel()},[]);
- function speak(text:string){
-  if(typeof window==='undefined'||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){setSpeechMessage('Speech playback is unavailable in this browser. You can still read the example.');return}
-  try{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=0.92;utterance.onerror=()=>setSpeechMessage('Speech playback is unavailable or interrupted.');window.speechSynthesis.speak(utterance);setSpeechMessage('');}catch{setSpeechMessage('Speech playback is unavailable.')}
- }
- const speaker=(c:Card,i:number)=><button type="button" className="sle-voc-speaker" aria-label={'Play '+(i===0?'word or phrase: ':'example: ')+c.term} onClick={()=>speak(c.speech[i])}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>;
+ const {message:speechMessage,speak}=useBrowserSpeech();
+ const [index,setIndex]=useState(0),[flipped,setFlipped]=useState(false),[draft,setDraft]=useState(''),[showModel,setShowModel]=useState(false);
+ const speaker=(c:Card,i:number)=><BrowserSpeechButton label={'Play '+(i===0?'word or phrase: ':'example: ')+c.term} onSpeak={()=>speak(c.speech[i])}/>;
  const deck=d.deck[index],card=d.cards.find(c=>c.id===deck.cardId)!;
  const move=(n:number)=>{setIndex((index+n+d.deck.length)%d.deck.length);setFlipped(false)};
  return <section className="sle-ms sle-voc-v23" aria-label="Vocabulary Knowledge v2.3">
