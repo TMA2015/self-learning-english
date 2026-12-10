@@ -1,0 +1,5 @@
+# SLE SPE/PRO UX pilot — independent review receipt
+
+Owner supplied independent NotebookLM verdict in project chat 2026-12-10 ICT. Packet SLE-SPE-PRO-PILOT-UX-20261210-R1, exact local attachment SHA-256 df4d0b528813f7633b2ef75a1ca8c60097d48d377d64a33f23afda958e304077 (verified). Parsed implementation delta content/spe-pro-pilot-ux-02.json SHA-256 59a6e0ea9cd27b9bba646e89856011c9e189d6b12aa1a7ab6343e8a2b5a08d3e (exact extraction, Git blob d05d1fb4ff2a00b3208ccc2b4c899a401347ef1a). Original packet remains the chat attachment, not yet mirrored as a repository blob.
+
+Selected sources: SLE-MASTER-001 v3.0.0 and SLE-ACADEMIC-001 v1.0.0, 02/12/2026; Master Curriculum Framework v1.0 PR #82; five permanent NotebookLM baseline documents 00–04 v3. Q1–Q6 PASS, SPE-A2-02 PASS, PRO-A2-03 PASS, MUST_FIX NONE, OVERALL ACADEMIC PASS. Optional voicing drawer recommended. Unchanged source, objective questions, keys, weights and audio assets are outside review. No engineering QA, live playback, STT, oral proficiency, activation or release authorization claim. Base exact 1.37.0 / main 00356bf866e0b3559c0d463670937b43d4afd86f. Source delta only; target 1.38.0, not active.

@@ -15,6 +15,7 @@ import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
 import source from '../content/curriculum-1.34.0-candidate.json';
 import nextSource from '../content/curriculum-1.36.0-candidate.json';
 import speProSource from '../content/curriculum-1.37.0-candidate.json';
+import revisedSource from '../content/curriculum-1.38.0-candidate.json';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -204,6 +205,8 @@ async function run(){
   const fresh=await compatible.start(lessonId,'pilot-137-new-'+lessonId);
   await rejects(()=>compatible.guidedPractice(fresh.id),'SPE/PRO early guided reveal');
   const answers=fullAnswers(spePro,lessonId);
+  await compatible.draft(fresh.id,answers);
+  await rejects(()=>compatible.submit(fresh.id),'historical 1.37 blank note contract changed');
   for(const q of spePro.lessons.find(l=>l.id===lessonId)!.activities)if(q.type==='extended_response')answers[q.id]='Synthetic practice note';
   await compatible.draft(fresh.id,answers);
   const result=await compatible.submit(fresh.id);
@@ -213,6 +216,35 @@ async function run(){
   check(JSON.stringify(await compatible.submit(fresh.id))===JSON.stringify(result),'SPE/PRO guided changed saved result');
  }
  const currentAttempts=await repo.attempts(owner);
+ const revised=revisedSource as unknown as Seed;
+ check(validateSeed(revised).length===0,'1.38 schema');
+ await rejects(()=>service.preview(revised),'1.38 without exact binding');
+ await importSource(compatible,revised);
+ check((await compatible.catalog()).curriculum1Projection==='1.38.0','revised projection');
+ check(JSON.stringify(guide(await compatible.catalog()))===JSON.stringify(guide(catalog)),'revised Unit mapping drift');
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const oldView=await compatible.lesson(lessonId,'1.37.0'),view=await compatible.lesson(lessonId,'1.38.0');
+  check(view.lesson.hasGuidedPractice&&!('guidedGroups' in view.lesson)&&view.lesson.activities.every(q=>!('answer'in q)&&!('feedback'in q)),'revised key secrecy');
+  if(lessonId==='PRO-A2-03')check(!!view.pronunciationAudio&&JSON.stringify(view.pronunciationAudio)===JSON.stringify(oldView.pronunciationAudio),'revised audio identity');
+  const blank=await compatible.start(lessonId,'pilot-138-blank-'+lessonId);
+  await rejects(()=>compatible.guidedPractice(blank.id),'revised early guided reveal');
+  const answers=fullAnswers(revised,lessonId),open=revised.lessons.find(l=>l.id===lessonId)!.activities.at(-1)!;
+  delete answers[open.id];
+  const incomplete={...answers};delete incomplete[revised.lessons.find(l=>l.id===lessonId)!.activities[0].id];
+  await compatible.draft(blank.id,incomplete);await rejects(()=>compatible.submit(blank.id),'missing objective accepted');
+  await compatible.draft(blank.id,answers);
+  const scored=await compatible.submit(blank.id),expected=lessonId==='SPE-A2-02'?4:5;
+  check(scored.status==='scored'&&scored.evidence.length===0&&scored.results?.filter(q=>q.correct===true).length===expected&&scored.results?.find(q=>q.id===open.id)?.explanation===(lessonId==='SPE-A2-02'?'Speaking practice is ungraded.':'Pronunciation practice is ungraded.'),'blank oral rehearsal misreported');
+  const groups=(await compatible.guidedPractice(blank.id)).groups;
+  check(groups.length===(lessonId==='SPE-A2-02'?2:1)&&groups.every(g=>g.evidence_weight===0),'revised guided mapping');
+  if(lessonId==='SPE-A2-02')check(groups.some(g=>g.kind==='dialogue')&&groups.some(g=>g.kind==='sequence'),'old and new dialogues preserved');
+  const note=await compatible.start(lessonId,'pilot-138-note-'+lessonId);
+  await compatible.draft(note.id,{...answers,[open.id]:'Synthetic optional note'});
+  const noted=await compatible.submit(note.id);
+  check(noted.answers[open.id]==='Synthetic optional note'&&noted.results?.find(q=>q.id===open.id)?.explanation===open.feedback.pending_message&&noted.evidence.length===0,'optional note contract');
+ }
+ const afterRevised=await repo.attempts(owner);
+ check(currentAttempts.every(a=>JSON.stringify(afterRevised.find(b=>b.id===a.id))===JSON.stringify(a)),'revised import changed old attempts');
  check(oldSpePro.every(a=>JSON.stringify(currentAttempts.find(b=>b.id===a.id))===JSON.stringify(a)),'SPE/PRO old attempts changed');
  const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
  const final=await repo.attempts(owner);
@@ -223,7 +255,7 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===spePro.schema_version&&live.curriculum1Projection===live.version,'active bundle');
+ check(live.version===revised.schema_version&&live.curriculum1Projection===live.version,'active bundle');
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
@@ -242,7 +274,7 @@ async function run(){
  for(const lessonId of ['GRA-A1-04','VOC-A2-03']){
   const id='browser-136-'+lessonId;
   const started=await request({action:'start',lessonId,id});
-  check(started.version===spePro.schema_version,'new guided browser version');
+  check(started.version===revised.schema_version,'new guided browser version');
   await rejects(()=>foundationRequest('/api/foundation?guided='+id),'new guided answers before submission');
   await request({action:'draft',id,answers:fullAnswers(next,lessonId)});
   const scored=await request({action:'submit',id});
@@ -288,22 +320,33 @@ async function run(){
   root.unmount();
  }
  for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
-  const id='browser-137-'+lessonId;
+  const id='browser-138-'+lessonId;
   await request({action:'start',lessonId,id});
   await rejects(()=>foundationRequest('/api/foundation?guided='+id),'pilot pre-submit guided response');
-  const answers=fullAnswers(spePro,lessonId);
-  for(const q of spePro.lessons.find(l=>l.id===lessonId)!.activities)if(q.type==='extended_response')answers[q.id]='Synthetic practice note';
+  const answers=fullAnswers(revised,lessonId);
+  delete answers[revised.lessons.find(l=>l.id===lessonId)!.activities.at(-1)!.id];
   await request({action:'draft',id,answers});
   const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
   await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'pilot notes loaded');
-  if(lessonId==='SPE-A2-02')check(mount.innerText.includes('A locker that will not open')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
-  else check(!!mount.querySelector('.gdp-table-scroll table')&&!!mount.querySelector('details summary')&&mount.innerText.includes('Optional: notice voicing'),'PRO rule table and disclosure');
+  if(lessonId==='SPE-A2-02')check(mount.innerText.includes('A locker that will not open')&&!!mount.querySelector('.sle-oral-language')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
+  else{
+   check(!!mount.querySelector('.gdp-table-scroll table')&&!!mount.querySelector('[aria-label="Pronunciation model audio"] audio')&&mount.innerText.includes('Notice voicing (optional)'),'PRO rule table, audio and disclosure');
+   const optional=[...mount.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent?.includes('Notice voicing'));check(optional&&!optional.open,'voicing collapsed');
+   const audio=mount.querySelector<HTMLAudioElement>('[aria-label="Pronunciation model audio"] audio')!;check(audio.getAttribute('src')==='/pronunciation-audio/PRO-A2-03-v1.mp3','exact model in notes');
+   const speech=window.speechSynthesis;if(speech&&typeof SpeechSynthesisUtterance!=='undefined'){
+    let spoken='';const original=Object.getOwnPropertyDescriptor(speech,'speak');
+    Object.defineProperty(speech,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{spoken=u.text}});
+    mount.querySelector<HTMLButtonElement>('[aria-label="Browser voice: wanted"]')!.click();
+    await until(()=>spoken==='wanted','browser TTS requested exact approved word');
+    if(original)Object.defineProperty(speech,'speak',original);else Reflect.deleteProperty(speech,'speak');
+   }
+  }
   await click('Resume practice');
   check(!button('Open guided practice'),'pilot guided UI before submission');
   if(lessonId==='PRO-A2-03')await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
   await click('Submit my work');
   await until(()=>!!button('Open guided practice'),'pilot guided UI after objective submission');
-  check(mount.innerText.includes('saved as unassessed practice'),'open response label');
+  check(mount.innerText.includes(lessonId==='SPE-A2-02'?'Speaking practice is ungraded.':'Pronunciation practice is ungraded.')&&!mount.innerText.includes('saved as unassessed practice')&&!mount.innerText.includes('Your own response or planning note'),'blank oral practice label');
   const saved=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
   check(saved?.status==='scored'&&saved.evidence.length===0&&saved.results?.filter((q:{correct:boolean|null})=>q.correct===true).length===(lessonId==='SPE-A2-02'?4:5),'pilot objective and no oral evidence');
   await click('Open guided practice');
@@ -329,6 +372,29 @@ async function run(){
   }else throw Error('Unexpected pilot interaction');
   await click('Check practice');
   await until(()=>!!button('Try again')&&mount.innerText.includes('Try it yourself (optional).'),'pilot feedback and transfer');
+  if(lessonId==='SPE-A2-02'){
+   const dialogue=mount.querySelector<HTMLElement>('[aria-label="Interactive dialogue"]')!;
+   check(!!dialogue&&!dialogue.innerText.includes('Have you looked at the map?')&&!dialogue.innerText.includes('Do you have a map?'),'future turns hidden');
+   const choose=async(text:string)=>{const b=[...dialogue.querySelectorAll('button')].find(x=>x.textContent?.trim()===text&&!x.disabled);check(!!b,'dialogue option '+text);b!.click();await pause(30)};
+   await choose('I like reading books.');check(dialogue.innerText.includes('Try again.')&&!dialogue.innerText.includes('Have you looked at the map?'),'wrong answer stays on turn');
+   await choose('Excuse me. I can\'t find the book stall.');await choose('Continue conversation');
+   await until(()=>dialogue.innerText.includes('Have you looked at the map?'),'branch 2A');
+   await choose('Yes, I have. Could you show me where the stall is?');await choose('Continue conversation');
+   await choose('Thank you. That would be very helpful.');await choose('Continue conversation');
+   await until(()=>dialogue.innerText.includes('Conversation complete.'),'dialogue completed');
+   await choose('Practise again');
+   await choose('Could you tell me where the book stall is, please?');await choose('Continue conversation');
+   await until(()=>dialogue.innerText.includes('Of course. Do you have a map?'),'branch 2B');
+   await choose('Yes. Could you mark the stall on it, please?');await choose('Continue conversation');
+   await choose('Thanks! Could you take me there, please?');await choose('Continue conversation');
+   await until(()=>dialogue.innerText.includes('Conversation complete.'),'alternate dialogue completed');
+  }else{
+   const self=mount.querySelector<HTMLElement>('.sle-oral-check')!;
+   const choices=[...self.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];check(choices.length===4,'PRO self-check choices');
+   choices[2].click();choices[3].click();await until(()=>choices[2].checked&&choices[3].checked,'self-check selected');
+   const checkButton=[...self.querySelectorAll('button')].find(b=>b.textContent==='Check practice');checkButton!.click();
+   await until(()=>self.innerText.includes('Want ends in /t/'),'PRO self-check feedback');
+  }
   const after=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
   check(JSON.stringify(saved)===JSON.stringify(after),'guided UI mutated stored attempt');
   await click('Retake lesson');

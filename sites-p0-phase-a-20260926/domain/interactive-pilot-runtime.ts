@@ -9,7 +9,10 @@ export type IndependentInteraction=IndependentBase&(
  {kind:'evidence';sentences:Token[];readingAssetId:string}
 );
 type GuidedBase={id:string;lessonId:string;relatedSourceIds:string[];prompt:string;evidence_weight:0;placement:'post-submit-or-separate-guided';summary?:string;transfer?:string};
-export type GuidedInteraction=GuidedBase&(
+export type DialogueChoice={id:string;text:string;next:string|null;feedback:string};
+export type DialogueTurn={id:string;staff:string;choices:DialogueChoice[]};
+export type GuidedDialogue=GuidedBase&{kind:'dialogue';situation:string;start:string;turns:DialogueTurn[];end:string};
+export type GuidedInteraction=GuidedDialogue|GuidedBase&(
  {kind:'sequence';tiles:Token[];inline:{before:string;after:string};accepted:string[][];explanation:string}|
  {kind:'matching'|'sort';items:Token[];options:Token[];key:Record<string,string>;explanations:Record<string,string>}
 );
@@ -43,7 +46,7 @@ export async function resolvePilotLesson(input:InteractiveBindingInput|undefined
   if(!unique(all)||all.some(id=>!lesson.activities.some(q=>q.id===id&&q.evidence_weight===1))||
     independent.some(g=>g.sourceIds.length!==1||g.evidence_weight!==1)||
     guided.some(g=>g.evidence_weight!==0||g.placement!=='post-submit-or-separate-guided'))throw bad();
-  return {independent,guided,baseVersion:m.baseVersion,priorVersions:m.version==='1.37.0'?[m.baseVersion,'1.35.0','1.34.0']:m.version==='1.36.0'?[m.baseVersion,'1.34.0']:[m.baseVersion]};
+  return {independent,guided,baseVersion:m.baseVersion,priorVersions:m.version==='1.38.0'?[m.baseVersion,'1.36.0','1.35.0','1.34.0']:m.version==='1.37.0'?[m.baseVersion,'1.35.0','1.34.0']:m.version==='1.36.0'?[m.baseVersion,'1.34.0']:[m.baseVersion]};
  }catch{throw bad()}
 }
 export function publicInteractions(groups:IndependentInteraction[]):IndependentInteraction[]{
