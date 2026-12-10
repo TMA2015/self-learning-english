@@ -61,10 +61,10 @@ export function RevisedRehearsal({lessonId,prompt,value,onChange,editable,audio,
  const boundary=speaking?'Speaking practice is not automatically graded.':'Pronunciation practice is not automatically graded.';
  const strip=(s:string)=>s.replace(boundary,'').trim();
  return <div className="sle-oral-rehearsal">
- {parts.filter(x=>x!==check).map(x=><div key={x.title}><TeachingBlocks text={strip(x.body)}/></div>)}
+ {parts.filter(x=>x!==check).map(x=>{const body=strip(x.body),idx=speaking?body.indexOf('**Speak:**'):-1;return <div key={x.title}>{idx>=0?<><TeachingBlocks text={body.slice(0,idx).trim()}/><OptionalNote speaking value={value} onChange={onChange} editable={editable}/><TeachingBlocks text={body.slice(idx)}/></>:<TeachingBlocks text={body}/>}</div>})}
  {!speaking&&<><ReviewedPronunciationModel audio={audio}/><p className="muted">Browser voice · extra examples</p><PhraseButtons phrases={proSelfCheck.options} speak={speak}/>{message&&<p role="status">{message}</p>}</>}
  {check&&(speaking?<fieldset className="sle-oral-check"><legend>Check yourself (optional)</legend>{check.body.split('\n').filter(l=>l.startsWith('- ')).map(l=><label key={l}><input type="checkbox"/>{l.slice(2)}</label>)}</fieldset>:<fieldset className="sle-oral-check"><legend>Self-check (optional)</legend><p>Which two phrases have an extra syllable in the past-tense verb?</p>{proSelfCheck.options.map(phrase=><label key={phrase}><input type="checkbox" checked={selected.includes(phrase)} onChange={e=>{setRevealed(false);setSelected(old=>e.target.checked?[...old,phrase]:old.filter(x=>x!==phrase))}}/>{phrase}</label>)}<div className="learning-choices"><button type="button" className="secondary-button" disabled={!selected.length||revealed} onClick={()=>setRevealed(true)}>Check practice</button>{revealed&&<button type="button" className="secondary-button" onClick={()=>{setSelected([]);setRevealed(false)}}>Try again</button>}</div>{revealed&&<p role="status">{proSelfCheck.feedback}</p>}</fieldset>)}
- <OptionalNote speaking={speaking} value={value} onChange={onChange} editable={editable}/>
+ {!speaking&&<OptionalNote speaking={false} value={value} onChange={onChange} editable={editable}/>}
  <p className="muted">{boundary}</p>{resultMessage&&<p role="status">{resultMessage}</p>}
  </div>
 }
