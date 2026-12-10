@@ -31,7 +31,8 @@ assert.ok(player.includes('role="alert"')&&player.includes('aria-live="polite"')
 assert.ok(css.includes('.foundation-question.is-unanswered')&&css.includes('@media(max-width:600px)'),'mobile highlighted question');
 const submitService=service.slice(service.indexOf('async function submit('),service.indexOf('async function skipListening('));
 assert.ok(submitService.includes("answers=pilot?projectedPilotAnswers(pilot.independent,a.answers):a.answers"),'raw answers retained when no interaction is bound');
-assert.ok(submitService.includes("if(l.activities.some(q=>q.type!=='extended_response'?!answers[q.id]?.trim():!answers[q.id]?.trim()&&!a.audio))throw new AcademicError('Answer each question;"),'server rejects missing/blank objective answers after projection');
+assert.ok(submitService.includes("const optionalRehearsal=!!pilot&&isSpeProUxPilot(a.version,l.id);"),'oral rehearsal exception requires an exact bound pilot');
+assert.ok(submitService.includes("if(l.activities.some(q=>q.type!=='extended_response'?!answers[q.id]?.trim():!optionalRehearsal&&!answers[q.id]?.trim()&&!a.audio))throw new AcademicError('Answer each question;"),'server rejects missing/blank objective answers after projection; only the open response is optional on the bound UX pilot');
 assert.ok(submitService.indexOf("Answer each question;")<submitService.indexOf('repo.finish(owner,next)'),'validation precedes persistence');
 assert.ok(service.includes("if(l.module==='listening'&&!a.playbackCompleted)"),'audio completion guard unchanged');
 assert.ok(player.includes("setDraftFeedback({kind:'saved',at:Date.now()})"),'server-confirmed draft status preserved');

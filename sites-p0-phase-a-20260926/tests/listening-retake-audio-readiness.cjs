@@ -34,6 +34,7 @@ assert.ok(server.includes("if(l.module==='listening'&&!a.playbackCompleted)throw
 assert.ok(server.includes("Date.now()-a.playStartedAt<view.audio.duration*900"),'server still enforces playback duration');
 const submitService=server.slice(server.indexOf('async function submit('),server.indexOf('async function skipListening('));
 assert.ok(submitService.includes("answers=pilot?projectedPilotAnswers(pilot.independent,a.answers):a.answers"),'raw answers retained when no interaction is bound');
-assert.ok(submitService.includes("if(l.activities.some(q=>q.type!=='extended_response'?!answers[q.id]?.trim():!answers[q.id]?.trim()&&!a.audio))throw new AcademicError('Answer each question;"),'server rejects missing/blank objective answers after projection');
+assert.ok(submitService.includes("const optionalRehearsal=!!pilot&&isSpeProUxPilot(a.version,l.id);"),'oral rehearsal exception requires an exact bound pilot');
+assert.ok(submitService.includes("if(l.activities.some(q=>q.type!=='extended_response'?!answers[q.id]?.trim():!optionalRehearsal&&!answers[q.id]?.trim()&&!a.audio))throw new AcademicError('Answer each question;"),'server rejects missing/blank objective answers after projection; only the open response is optional on the bound UX pilot');
 assert.ok(submitService.indexOf("Answer each question;")<submitService.indexOf('repo.finish(owner,next)'),'validation precedes persistence');
 console.log('PASS: answers and per-attempt audio are separate, actionable guidance, original playback and server safeguards retained.');
