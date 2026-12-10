@@ -4,12 +4,13 @@ import {
 
 /** After-submit, read-only next steps. The result summary already shows the score. */
 export function OfflineLessonReview({
- lesson,attempt,onReviewQuestion,unassessedOpenPractice=false
+ lesson,attempt,onReviewQuestion,unassessedOpenPractice=false,omitOpenPracticeStatus=false
 }:{
  lesson:PriorLesson;
  attempt:PriorAttempt;
  onReviewQuestion?:(questionId:string)=>void;
  unassessedOpenPractice?:boolean;
+ omitOpenPracticeStatus?:boolean;
 }){
  const report=buildOfflineLessonReview(lesson,attempt);
  if(!report)return null;
@@ -30,7 +31,7 @@ export function OfflineLessonReview({
     </li>)}
    </ol>
   </>:<p>{report.headline}</p>}
-  {report.reviewOnly>0&&<p>
+  {report.reviewOnly>0&&!omitOpenPracticeStatus&&<p>
    {report.reviewOnly} open response{report.reviewOnly===1?' is':'s are'} {unassessedOpenPractice?'saved as unassessed practice.':'saved for review.'}
   </p>}
   {report.formatOnly>0&&<p>
