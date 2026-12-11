@@ -35,6 +35,6 @@ assert.ok(submitService.includes("const optionalRehearsal=!!pilot&&isSpeProUxPil
 assert.ok(submitService.includes("if(l.activities.some(q=>q.type!=='extended_response'?!answers[q.id]?.trim():!optionalRehearsal&&!answers[q.id]?.trim()&&!a.audio))throw new AcademicError('Answer each question;"),'server rejects missing/blank objective answers after projection; only the open response is optional on the bound UX pilot');
 assert.ok(submitService.indexOf("Answer each question;")<submitService.indexOf('repo.finish(owner,next)'),'validation precedes persistence');
 assert.ok(service.includes("if(l.module==='listening'&&!a.playbackCompleted)"),'audio completion guard unchanged');
-assert.ok(player.includes("setDraftFeedback({kind:'saved',at:Date.now()})"),'server-confirmed draft status preserved');
+assert.ok(player.includes("const result=await api(payload);sessionOnly=result.sessionOnly===true")&&player.includes("if(currentAttemptRef.current===id&&revision===draftRevision.current)setDraftFeedback(sessionOnly?{kind:'idle'}:{kind:'saved',at:Date.now()})"),'only a confirmed persisted current draft is marked saved');
 assert.ok(player.includes('await refresh();onEvidence?.()'),'normal successful score and refresh preserved');
 console.log('PASS: blank and whitespace answers, inline Listening warning, mobile first-unanswered focus, unchanged server/audio/draft safeguards.');

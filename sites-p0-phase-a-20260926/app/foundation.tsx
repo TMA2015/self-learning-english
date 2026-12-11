@@ -124,8 +124,6 @@ export function FoundationDemo({showVi=false,onEvidence,skill,entryMode='lessons
   }
   if(request!==openingRequest.current)return;
   try{
-   await discardFoundationPreview();
-   if(request!==openingRequest.current)return;
    const existing=entry??latestAttemptForLesson(catalog?.attempts??[],id);
    const view=await loadLesson(id,existing?.version??catalog?.version);
    if(existing)validateOptionOrder(view.lesson.activities,existing);
@@ -141,6 +139,8 @@ export function FoundationDemo({showVi=false,onEvidence,skill,entryMode='lessons
      else notesError=true;
     }catch{notesError=true}
    }
+   if(request!==openingRequest.current)return;
+   if(attempt&&attempt.id!==existing?.id)await discardFoundationPreview(attempt.id);
    if(request!==openingRequest.current)return;
    setConversationOpened(null);setCurrentKnowledgeView(currentNotes);setCurrentKnowledgeNotesError(notesError);
    setSubmitError('');setShowMissing(false);setShowAudioWarning(false);setHintSteps({});setTranscript('');setTranscriptVisible(false);setDictationOpen(false);setRecording(undefined);setRecordingURL('');setPlaying(false);
@@ -160,12 +160,12 @@ export function FoundationDemo({showVi=false,onEvidence,skill,entryMode='lessons
   try{
    // Preserve the exact current draft before creating an independent root.
    if(attempt?.status==='started')await confirmLatestDraft(()=>draftRevision.current,()=>saveDraftRef.current());
-   await discardFoundationPreview();
    const a=await api({action:'start',lessonId:lesson.id,id:crypto.randomUUID?.()??'attempt-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16)).join('-'),...(revision&&attempt?{parentId:attempt.id}:{})});
    // Reuse the already loaded immutable lesson if the new attempt uses the same version.
    if(loadedLessonVersion.current!==a.version){
     const v=await loadLesson(lesson.id,a.version);validateOptionOrder(v.lesson.activities,a);setLesson(v.lesson);setAudioInfo(v.audio);setPronunciationAudio(v.pronunciationAudio??null);loadedLessonVersion.current=v.version;
    }else{validateOptionOrder(lesson.activities,a)}
+   if(attempt&&attempt.id!==a.id)await discardFoundationPreview(attempt.id);
    setAttempt(a);setAnswers({});setRecording(undefined);setRecordingURL('');setTranscript('');setTranscriptVisible(false);setDictationOpen(false);draftRevision.current++;
    confirmedDraftRevision.current=draftRevision.current;
    temporaryAttemptId.current=a.sessionOnly?a.id:null;
@@ -270,7 +270,7 @@ export function FoundationDemo({showVi=false,onEvidence,skill,entryMode='lessons
   }catch(e){if(currentAttemptRef.current===requestedAttemptId)
    setError('Could not load post-submission Listening practice. '+(e as Error).message)}
  }
- async function play(){if(!attempt||!audio.current)return;setError('');setSubmitError('');setShowAudioWarning(false);setPlaying(true);if(lesson?.id==='WRI-C2-05')setAttempt(a=>a?{...a,playbackCompleted:false}:a);try{heard.current=0;lastTime.current=0;audio.current.currentTime=0;const ticket=api({action:'play',id:attempt.id});await audio.current.play();playToken.current=(await ticket).token}catch(e){setPlaying(false);setError('Playback unavailable. No Listening score will be added. '+(e as Error).message)}}
+ async function play(){if(!attempt||!audio.current)return;setError('');setSubmitError('');setShowAudioWarning(false);setPlaying(true);setAttempt(a=>a?{...a,playbackCompleted:false}:a);try{heard.current=0;lastTime.current=0;audio.current.currentTime=0;const ticket=api({action:'play',id:attempt.id});await audio.current.play();playToken.current=(await ticket).token}catch(e){setPlaying(false);setError('Playback unavailable. No Listening score will be added. '+(e as Error).message)}}
  async function ended(){setPlaying(false);if(!attempt||!audioInfo||heard.current<audioInfo.duration*.9||(lesson?.id==='WRI-C2-05'&&(!audio.current||!routePlaybackComplete(audio.current.played,audio.current.duration,audioInfo.duration,false)))){setError('Audio was interrupted or skipped. Replay it fully before submitting.');return}try{await api({action:'play',id:attempt.id,token:playToken.current});setAttempt(a=>a?.id===attempt.id?{...a,playbackCompleted:true}:a);if(currentAttemptRef.current!==attempt.id)return;setSaved('Audio completed and verified for this attempt.');setSubmitError('');setShowAudioWarning(false)}catch(e){setSubmitError('Audio verification failed. Replay the full audio.');setShowAudioWarning(true);setError((e as Error).message)}}
  async function startRecording(){setError('');try{if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined')throw Error('Recording is unavailable. Save a planning note instead.');const stream=await navigator.mediaDevices.getUserMedia({audio:true});const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));const rec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:48000}:{audioBitsPerSecond:48000});media.current=rec;const capture=++recordingGeneration.current;const chunks:BlobPart[]=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onerror=()=>setError('Recording failed. Keep a planning note; no speaking score is assigned.');rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());if(capture!==recordingGeneration.current)return;setRecordingNow(false);if(stopTimer.current)clearTimeout(stopTimer.current);const blob=new Blob(chunks,{type:rec.mimeType});if(blob.size>750000){setError('Recording exceeds 750 KB. Try a shorter response.');return}const bytes=new Uint8Array(await blob.arrayBuffer());if(capture!==recordingGeneration.current)return;let raw='';for(const x of bytes)raw+=String.fromCharCode(x);markDraftChanged();setRecording({type:blob.type.split(';')[0],data:btoa(raw)});setRecordingURL(URL.createObjectURL(blob));setSaved('Recording ready; saving…')};rec.start();setRecordingNow(true);stopTimer.current=setTimeout(()=>{if(rec.state==='recording')rec.stop()},95000)}catch(e){setError((e as Error).message)}}
  const recent=catalog?recentSkillWork(catalog.attempts,catalog.lessons,skill):[];

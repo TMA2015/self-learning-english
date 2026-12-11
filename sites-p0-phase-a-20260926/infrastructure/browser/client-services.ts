@@ -80,7 +80,7 @@ export async function openCurriculumWritingReview(attemptId:string,activityId:st
  return createC2FoundationReviewSession(academic,LOCAL_OWNER_ID,{attemptId,activityId},()=>activeRelease,browserFormativeWritingProvider(),()=>crypto.randomUUID?.()??'review-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16)).join('-'));
 }
 
-export async function discardFoundationPreview(){if(browserLearningEnabled())await discardLocalAcademicPreview()}
+export async function discardFoundationPreview(id?:string){if(browserLearningEnabled())await discardLocalAcademicPreview(id)}
 
 export async function foundationRequest<T=any>(url:string,body?:unknown):Promise<T>{
   if(!browserLearningEnabled())return jsonFetch<T>(url,body);

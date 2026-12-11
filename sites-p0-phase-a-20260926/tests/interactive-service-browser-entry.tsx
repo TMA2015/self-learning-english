@@ -361,8 +361,12 @@ async function run(){
    await click('Open guided practice');
    await until(()=>!!mount.querySelector('[data-sle-token]'),'guided sequence');
   }
+  const savedBeforeRetake=JSON.stringify(await request());
   await click('Retake lesson');
   await until(()=>!!button('Submit my work'),'retake');
+  await pause(1150); // longer than the autosave debounce: no first answer yet
+  check(JSON.stringify(await request())===savedBeforeRetake,'retake preview must not create empty saved work');
+  check(mount.innerText.includes('Practice · not saved'),'temporary retake state shown honestly');
   root.unmount();
  }
  for(const lessonId of ['SPE-A2-02','PRO-A2-03']){

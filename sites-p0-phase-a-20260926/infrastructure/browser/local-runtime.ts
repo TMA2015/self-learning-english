@@ -115,7 +115,7 @@ export async function localAcademicRuntime(){
   };
 }
 
-export async function discardLocalAcademicPreview(){await cached?.deferred.discard(LOCAL_OWNER_ID)}
+export async function discardLocalAcademicPreview(id?:string){await cached?.deferred.discard(LOCAL_OWNER_ID,id)}
 
 export async function localPracticeProgress(){
   await ensureCurriculum();

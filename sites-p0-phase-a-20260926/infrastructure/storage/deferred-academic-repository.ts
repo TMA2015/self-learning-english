@@ -67,8 +67,9 @@ export function deferredAcademicRepository(repo:AcademicRepository){
    staged.delete(k);playback.delete(k);return saved;
   });
  }
- async function discard(owner:string){
+ async function discard(owner:string,id?:string){
   return serial(owner,async()=>{
+   if(id!==undefined){const k=key(owner,id);staged.delete(k);playback.delete(k);return;}
    for(const k of staged.keys())if(k.startsWith(prefix(owner)))staged.delete(k);
    for(const k of playback.keys())if(k.startsWith(prefix(owner)))playback.delete(k);
   });
