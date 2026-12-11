@@ -259,7 +259,7 @@ async function run(){
   check(!('phase1Speaking' in previous.lesson)&&!('phase1Pronunciation' in previous.lesson),'Phase1 not leaked into old version');
   if(lessonId==='SPE-A2-02'){
    const rehearsal=current.lesson.phase1Speaking;
-   check(rehearsal?.dialogue.id==='SPE-A2-02-GUIDED-DIALOGUE-02'&&rehearsal.dialogue.evidence_weight===0&&rehearsal.dialogue.relatedSourceIds.length===0,'standalone dialogue only');
+   check(rehearsal?.modelAudio?.url==='/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3'&&rehearsal.modelAudio.duration===11.04&&rehearsal?.dialogue.id==='SPE-A2-02-GUIDED-DIALOGUE-02'&&rehearsal.dialogue.evidence_weight===0&&rehearsal.dialogue.relatedSourceIds.length===0,'standalone dialogue only');
   }else check(current.lesson.phase1Pronunciation===true&&JSON.stringify(previous.pronunciationAudio)===JSON.stringify(current.pronunciationAudio),'Phase1 PRO exact old model');
   check(current.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)),'Phase1 independent key secrecy');
   const attempt=await compatible.start(lessonId,'phase1-optional-'+lessonId);
@@ -280,7 +280,7 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check([revised.schema_version,phase1.schema_version].includes(live.version)&&live.curriculum1Projection===live.version,'active bundle');
+ check(live.version===phase1.schema_version&&live.curriculum1Projection===live.version,'active Phase1 bundle');
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
@@ -353,7 +353,15 @@ async function run(){
   await request({action:'draft',id,answers});
   const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
   await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'pilot notes loaded');
-  if(lessonId==='SPE-A2-02')check(mount.innerText.includes('A locker that will not open')&&!!mount.querySelector('.sle-oral-language')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
+  if(lessonId==='SPE-A2-02'){
+   check(mount.innerText.includes('A locker that will not open')&&!!mount.querySelector('.sle-oral-language')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
+   const model=mount.querySelector<HTMLAudioElement>('[aria-label="Speaking model audio"] audio')!;
+   check(model?.getAttribute('src')==='/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','exact SPE model rendered');
+   const before=JSON.stringify(await request());
+   await click('Practise the conversation');await until(()=>!!mount.querySelector('[aria-label="Interactive dialogue"]'),'pre-challenge guided dialogue');
+   check(!!mount.querySelector('[aria-label="Listen to the staff member"]'),'optional voice control');
+   check(JSON.stringify(await request())===before,'pre-challenge practice must not write');
+  }
   else{
    check(!!mount.querySelector('.gdp-table-scroll table')&&!!mount.querySelector('[aria-label="Pronunciation model audio"] audio')&&mount.innerText.includes('Notice voicing (optional)'),'PRO rule table, audio and disclosure');
    const optional=[...mount.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent?.includes('Notice voicing'));check(optional&&!optional.open,'voicing collapsed');
@@ -368,7 +376,10 @@ async function run(){
   }
   await click('Resume practice');
   check(!button('Open guided practice'),'pilot guided UI before submission');
-  if(lessonId==='PRO-A2-03')await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
+  if(lessonId==='PRO-A2-03'){
+   await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
+   check(!!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'formative PRO in real lesson');
+  }
   await click('Submit my work');
   await until(()=>!!button('Open guided practice'),'pilot guided UI after objective submission');
   check(mount.innerText.includes(lessonId==='SPE-A2-02'?'Speaking practice is ungraded.':'Pronunciation practice is ungraded.')&&!mount.innerText.includes('saved as unassessed practice')&&!mount.innerText.includes('Your own response or planning note'),'blank oral practice label');

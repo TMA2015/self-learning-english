@@ -90,6 +90,12 @@ const scored={id:'saved-real-attempt',packageId:old.package_id,version:old.schem
  await assert.rejects(recovery.verifyLocalRecoveryV2(seal()),/checksum mismatch/);
  pkg138.source=rc138;
  await recovery.verifyLocalRecoveryV2(seal());
+ const rc139=require('../content/curriculum-1.39.0-candidate.json');
+ const pkg139={...asPackage(rc139),digest:require('../content/interactive-1.39.0.json').packageDigest};
+ pack.records.push(pkg139);await recovery.verifyLocalRecoveryV2(seal());
+ pkg139.source={...rc139,lessons:[changed,...rc139.lessons.slice(1)]};
+ await assert.rejects(recovery.verifyLocalRecoveryV2(seal()),/checksum mismatch/);
+ pkg139.source=rc139;await recovery.verifyLocalRecoveryV2(seal());
  assert.deepEqual(source.items,initial);
 
  // New/unknown local schema keys must not be silently omitted from a supposedly

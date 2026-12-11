@@ -25,8 +25,10 @@
   "ownerAudioQA": "PASS",
   "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY",
   "ownerAcceptedOn": "2026-12-11",
-  "stagingStatus": "PENDING_BINARY_AND_PACKAGE_BINDING",
+  "stagingStatus": "VERIFIED_BINARY_AND_PACKAGE_BINDING",
   "preflightRef": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7616144069",
   "ownerDecision": "Tôi xác nhận audio LexiVoice SPE-A2-02-MODEL-01 nghe rõ, tự nhiên, đúng và đủ nội dung. Tôi đồng ý quyền sử dụng file audio này trên website G Learning. Tiếp tục tích hợp.",
-  "producerMetadataPath": "media-staging/phase1/SPE-A2-02-MODEL-01-v1.json"
+  "producerMetadataPath": "media-staging/phase1/SPE-A2-02-MODEL-01-v1.json",
+  "archiveRef": "https://drive.google.com/file/d/1N6D4NieXCG3M1Pz4jsTq8ocMWKhiXxwD/view?usp=drivesdk",
+  "binaryTransferRef": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7618133269"
 }

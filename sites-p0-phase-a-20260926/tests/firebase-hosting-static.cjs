@@ -37,6 +37,13 @@ for(const [name,manifest] of Object.entries({listening:require('../content/found
  for(const m of Object.values(manifest)){const relative=m.url.replace(/^\//,'');assert(fs.readFileSync(path.join(out,relative)).equals(fs.readFileSync(path.join(root,'public',relative))),name+' built asset must be byte-identical');}
 }
 const crypto=require('node:crypto');
+const phase1Media=require('../content/spe-pro-phase1-media.json');
+if(require('../content/active-release.json').version==='1.39.0'){
+ const relative=phase1Media.url.replace(/^\//,'');
+ const bytes=fs.readFileSync(path.join(out,relative));
+ assert(bytes.equals(fs.readFileSync(path.join(root,'public',relative))),'Phase1 built MP3 exact bytes');
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),phase1Media.sha256,'Phase1 built audio hash');
+}
 const diagnosticManifest=require('../content/diagnostic-audio-manifest.json');
 assert.equal(Object.keys(diagnosticManifest).length,15,'Diagnostic must have 15 MP3 mappings');
 for(const [taskId,m] of Object.entries(diagnosticManifest)){
