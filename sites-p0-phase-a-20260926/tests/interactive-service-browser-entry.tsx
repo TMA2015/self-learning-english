@@ -281,6 +281,27 @@ async function run(){
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
  check(live.version===phase1.schema_version&&live.curriculum1Projection===live.version,'active Phase1 bundle');
+ // A practice preview and audio-only activity must not create persisted work.
+ const previewId='autosave-listening-preview';
+ const beforePreview=JSON.stringify(await request());
+ const beforeStorage=localStorage.getItem('g-learning:english:v1:owner:local-family:academic-attempts');
+ const preview=await request({action:'start',lessonId:'LIS-A2-01',id:previewId});
+ check(preview.sessionOnly===true,'start must be temporary');
+ check(JSON.stringify(await request())===beforePreview,'start changed catalog');
+ await request({action:'play',id:previewId});
+ await request({action:'draft',id:previewId,answers:{}});
+ check(JSON.stringify(await request())===beforePreview&&localStorage.getItem('g-learning:english:v1:owner:local-family:academic-attempts')===beforeStorage,'audio-only/empty draft changed storage');
+ const listening=phase1.lessons.find(l=>l.id==='LIS-A2-01')!;
+ const first=listening.activities[0],response=first.options?.[0]?.id??'synthetic answer';
+ const firstSave=await request({action:'draft',id:previewId,answers:{[first.id]:response}});
+ check(firstSave.sessionOnly===false,'first answer must persist');
+ const firstStored=(await request()).attempts.find((a:AcademicAttempt)=>a.id===previewId);
+ check(firstStored?.answers[first.id]===response&&firstStored.version===preview.version&&firstStored.playbackCompleted===false,'first save must retain binding and incomplete playback');
+ await rejects(()=>request({action:'submit',id:previewId}),'incomplete listening must stay unassessed');
+ const priorSaved=JSON.stringify(firstStored);
+ await request({action:'play',id:previewId});
+ check(JSON.stringify((await request()).attempts.find((a:AcademicAttempt)=>a.id===previewId))===priorSaved,'replay alone must not write persisted draft');
+
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
@@ -340,8 +361,12 @@ async function run(){
    await click('Open guided practice');
    await until(()=>!!mount.querySelector('[data-sle-token]'),'guided sequence');
   }
+  const savedBeforeRetake=JSON.stringify(await request());
   await click('Retake lesson');
   await until(()=>!!button('Submit my work'),'retake');
+  await pause(1150); // longer than the autosave debounce: no first answer yet
+  check(JSON.stringify(await request())===savedBeforeRetake,'retake preview must not create empty saved work');
+  check(mount.innerText.includes('Practice · not saved'),'temporary retake state shown honestly');
   root.unmount();
  }
  for(const lessonId of ['SPE-A2-02','PRO-A2-03']){

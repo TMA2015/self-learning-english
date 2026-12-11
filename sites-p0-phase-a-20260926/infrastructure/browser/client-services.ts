@@ -1,7 +1,7 @@
 import {AcademicError} from '../../domain/academic';
 import type {LearnerState} from '../../domain/repository';
 import {writingEvidence,type DiagnosticResult,type DiagnosticV2,type Evidence,type WritingRating} from '../../domain/learning-model';
-import {localAcademicRuntime,localCourseRuntime,localLearningRuntime,localPracticeProgress,LOCAL_OWNER_ID} from './local-runtime';
+import {localAcademicRuntime,discardLocalAcademicPreview,localCourseRuntime,localLearningRuntime,localPracticeProgress,LOCAL_OWNER_ID} from './local-runtime';
 import activeRelease from '../../content/active-release.json';
 import type {myCourses,CourseSelection} from '../../domain/course-p1';
 import {finishLocalDiagnostic} from './local-diagnostic';
@@ -80,19 +80,22 @@ export async function openCurriculumWritingReview(attemptId:string,activityId:st
  return createC2FoundationReviewSession(academic,LOCAL_OWNER_ID,{attemptId,activityId},()=>activeRelease,browserFormativeWritingProvider(),()=>crypto.randomUUID?.()??'review-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16)).join('-'));
 }
 
+export async function discardFoundationPreview(id?:string){if(browserLearningEnabled())await discardLocalAcademicPreview(id)}
+
 export async function foundationRequest<T=any>(url:string,body?:unknown):Promise<T>{
   if(!browserLearningEnabled())return jsonFetch<T>(url,body);
-  const {service,warning}=await localAcademicRuntime();
+  const {service,warning,deferred}=await localAcademicRuntime();
+  const sessionResult=(a:{id:string})=>({...a,sessionOnly:deferred.isTemporary(LOCAL_OWNER_ID,a.id)} as T);
   try{
     if(body!==undefined){
       const b=body as any;
       switch(b.action){
-        case 'start':return await service.start(b.lessonId,b.id,b.parentId) as T;
-        case 'draft':return await service.draft(b.id,b.answers,b.audio,b.studioPlans) as T;
+        case 'start':return sessionResult(await service.start(b.lessonId,b.id,b.parentId));
+        case 'draft':return sessionResult(await service.draft(b.id,b.answers,b.audio,b.studioPlans));
         case 'play':return await service.play(b.id,b.token) as T;
         case 'check-format':return await service.checkFormat(b.id) as T;
         case 'submit':return await service.submit(b.id,b.linkedListeningAttemptId) as T;
-        case 'skip':return await service.skipListening(b.id) as T;
+        case 'skip':return sessionResult(await service.skipListening(b.id));
         default:throw new AcademicError('Unknown activity action.');
       }
     }

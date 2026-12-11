@@ -186,6 +186,38 @@ const scored={id:'saved-real-attempt',packageId:old.package_id,version:old.schem
  assert.equal(interrupted.getItem(recovery.RECOVERY_MARKER),null);
  assert.deepEqual(JSON.parse(interrupted.getItem(attemptKey)),[scored]);
 
+ // Empty lesson draft cleanup: one owner key only, verified snapshot, no reset.
+ const cleanupStore=new Store();use(cleanupStore);
+ const cleanupRepo=new BrowserLocalAcademicRepository(cleanupStore);
+ await cleanupRepo.addPackage(asPackage(old));
+ const blank=(id,patch={})=>({id,packageId:old.package_id,version:old.schema_version,lessonId:scored.lessonId,rootId:id,status:'started',answers:{},createdAt:3,evidence:[],...patch});
+ const remove=[blank('empty-lesson-draft'),blank('audio-only-draft',{playStartedAt:3,playToken:'ticket',playbackCompleted:true}),blank('whitespace-only',{answers:{q:'  '}})];
+ const keep=[scored,blank('answered-draft',{answers:{q:'A'}}),blank('notes-draft',{studioPlans:{q:'synthetic plan'}}),blank('unassessed-keep',{status:'unassessed'}),blank('unknown-field',{futurePayload:1}),blank('referenced-root'),blank('referencing-child',{rootId:'referenced-root',parentId:'referenced-root',answers:{q:'B'}}),blank('external-reference')];
+ const all=[...remove,...keep];
+ cleanupStore.setItem(attemptKey,JSON.stringify(all));
+ const stateKey=prefix+':owner:local-family:learner:primary:state';
+ cleanupStore.setItem(stateKey,JSON.stringify({attempt:'external-reference'}));
+ cleanupStore.setItem('g-learning:math:protected','unchanged');
+ const cleanupPreview=await recovery.previewEmptyFoundationDrafts();
+ assert.deepEqual(cleanupPreview.rows.map(x=>x.id),remove.map(x=>x.id));
+ const cleanupBackup=await recovery.exportLocalRecoveryV2();
+ const cleanupDigest=(await recovery.verifyLocalRecoveryV2(cleanupBackup.text)).sha256;
+ const cleanupSnapshot=()=>JSON.stringify([...cleanupStore.items].sort(([a],[b])=>a.localeCompare(b)));
+ const cleanupOriginal=cleanupSnapshot();
+ await assert.rejects(()=>recovery.removeEmptyFoundationDrafts(cleanupPreview.token,cleanupDigest,false),/explicit confirmation/);
+ cleanupStore.setItem(stateKey,JSON.stringify({attempt:'external-reference',changed:true}));
+ await assert.rejects(()=>recovery.removeEmptyFoundationDrafts(cleanupPreview.token,cleanupDigest,true),/changed since/);
+ cleanupStore.setItem(stateKey,JSON.stringify({attempt:'external-reference'}));
+ assert.equal(cleanupSnapshot(),cleanupOriginal);
+ cleanupStore.failedKey=attemptKey;cleanupStore.failOnce=true;
+ await assert.rejects(()=>recovery.removeEmptyFoundationDrafts(cleanupPreview.token,cleanupDigest,true),/original attempts were preserved/);
+ assert.equal(cleanupSnapshot(),cleanupOriginal);
+ assert.deepEqual(await recovery.removeEmptyFoundationDrafts(cleanupPreview.token,cleanupDigest,true),{removed:3});
+ assert.deepEqual(await cleanupRepo.attempts('local-family'),keep);
+ assert.equal(cleanupStore.getItem(stateKey),JSON.stringify({attempt:'external-reference'}));
+ assert.equal(cleanupStore.getItem('g-learning:math:protected'),'unchanged');
+ assert.equal((await recovery.verifyLocalRecoveryV2(cleanupBackup.text)).attempts,all.length);
+ 
  // English-only reset: a verified external V2 checksum and typed confirmation
  // are mandatory. Never clear another application's or unknown storage keys.
  const resetStore=new Store();use(resetStore);

@@ -7,6 +7,7 @@ import {learningService} from '../../application/learning-service';
 import {mapSeed,validateSeed,compareVersions,type Seed} from '../../domain/academic';
 import {derivePracticeProgress} from '../../domain/practice-progress';
 import {myCourses} from '../../domain/course-p1';
+import {deferredAcademicRepository} from '../storage/deferred-academic-repository';
 import {BrowserLocalAcademicRepository,BrowserLocalCourseSelectionRepository,BrowserLocalLearningRepository,type BrowserKeyValueStorage} from '../storage/browser-local-repositories';
 
 export const LOCAL_OWNER_ID='local-family';
@@ -19,6 +20,7 @@ let cached:{
   storage:BrowserKeyValueStorage;
   learning:BrowserLocalLearningRepository;
   academic:BrowserLocalAcademicRepository;
+  deferred:ReturnType<typeof deferredAcademicRepository>;
   courses:BrowserLocalCourseSelectionRepository;
 }|null=null;
 
@@ -34,10 +36,12 @@ function repositories(){
   if(storage.getItem('g-learning:english:v1:recovery-pending-v2'))
     throw new Error('An interrupted local recovery was detected. Preserve this browser data and contact the project owner.');
   if(cached?.storage===storage)return cached;
+  const academic=new BrowserLocalAcademicRepository(storage);
   cached={
     storage,
     learning:new BrowserLocalLearningRepository(storage),
-    academic:new BrowserLocalAcademicRepository(storage),
+    academic,
+    deferred:deferredAcademicRepository(academic),
     courses:new BrowserLocalCourseSelectionRepository(storage),
   };
   return cached;
@@ -101,14 +105,17 @@ export async function localLearningRuntime(){
 
 export async function localAcademicRuntime(){
   await ensureCurriculum();
-  const {learning,academic}=repositories();
+  const {learning,academic,deferred}=repositories();
   return {
     learning,
     academic,
-    service:academicService(academic,learning,LOCAL_OWNER_ID,interactiveReleases),
+    deferred,
+    service:academicService(deferred,learning,LOCAL_OWNER_ID,interactiveReleases),
     warning:curriculumWarning,
   };
 }
+
+export async function discardLocalAcademicPreview(id?:string){await cached?.deferred.discard(LOCAL_OWNER_ID,id)}
 
 export async function localPracticeProgress(){
   await ensureCurriculum();

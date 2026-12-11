@@ -40,7 +40,9 @@ assert.ok(skill.indexOf('await saveDraft()')<skill.indexOf('void refresh().catch
 assert.ok(skill.includes("const needsSave=attempt?.status==='started'&&!prepared"),'sidebar navigation continues to guard draft state');
 assert.ok(skill.includes('setBusy(!!needsSave)'),'draft save must keep player controls disabled during sidebar transition');
 assert.ok(source.includes("const task=draftSaveQueue.current.catch(()=>{}).then("),'sequential server draft persistence retained');
-assert.ok(source.includes("if(revision===draftRevision.current)setDraftFeedback({kind:'saved',at:Date.now()})"),'only server-confirmed latest draft can show saved');
+assert.ok(source.includes("if(currentAttemptRef.current===id&&revision===draftRevision.current)setDraftFeedback(sessionOnly?{kind:'idle'}:{kind:'saved',at:Date.now()})"),'only confirmed latest persisted draft for this attempt can show saved');
+assert.ok(source.includes("const result=await api(payload);sessionOnly=result.sessionOnly===true")&&source.includes("confirmedDraftRevision.current=Math.max(confirmedDraftRevision.current,revision)"),'save acknowledgement is bound to the actual persistence response and revision');
+assert.ok(source.includes("if(!attempt||!editable||draftRevision.current===confirmedDraftRevision.current)return"),'unchanged attempt cannot trigger draft write');
 assert.ok(page.includes('onSelectSkill={next=>navigate(next as View)}'),'existing Site skill routing retained');
 assert.ok(page.includes('onNavigationGuard={registerFoundationNavigationGuard}'),'sidebar routes consult the mounted player before unmount');
 assert.ok(page.includes('disabled={navigating} onClick={()=>void navigate(n.key)}'),'every sidebar destination uses the serialized route gate');
