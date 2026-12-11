@@ -357,6 +357,10 @@ async function run(){
    check(mount.innerText.includes('A locker that will not open')&&!!mount.querySelector('.sle-oral-language')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
    const model=mount.querySelector<HTMLAudioElement>('[aria-label="Speaking model audio"] audio')!;
    check(model?.getAttribute('src')==='/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','exact SPE model rendered');
+   const asset=await originalFetch(model.src);check(asset.ok&&asset.headers.get('content-type')==='audio/mpeg','exact SPE model served');
+   const audioBytes=await asset.arrayBuffer();
+   const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',audioBytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
+   check(audioBytes.byteLength===176640&&sha==='561ab68c3b884a50c2e51b43716f1a65fc9662b05ec13ccd3747a03d1a669f3e','real SPE audio bytes in browser');
    const before=JSON.stringify(await request());
    await click('Practise the conversation');await until(()=>!!mount.querySelector('[aria-label="Interactive dialogue"]'),'pre-challenge guided dialogue');
    check(!!mount.querySelector('[aria-label="Listen to the staff member"]'),'optional voice control');

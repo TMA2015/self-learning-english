@@ -25,6 +25,16 @@ const root=path.resolve(__dirname,'..');
   const url=new URL(req.url,'http://127.0.0.1');
   if(url.pathname==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(bundle)}
   if(url.pathname==='/interaction.css'){res.writeHead(200,{'Content-Type':'text/css'});return res.end(css)}
+  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3'].includes(url.pathname)){
+   const bytes=fs.readFileSync(path.join(root,'public',url.pathname.slice(1)));
+   const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+   if(range){
+    const start=Number(range[1]),end=range[2]?Math.min(Number(range[2]),bytes.length-1):bytes.length-1;
+    if(start>end||start>=bytes.length){res.writeHead(416,{'Content-Range':'bytes */'+bytes.length});return res.end()}
+    res.writeHead(206,{'Content-Type':'audio/mpeg','Content-Length':end-start+1,'Accept-Ranges':'bytes','Content-Range':'bytes '+start+'-'+end+'/'+bytes.length});return res.end(bytes.subarray(start,end+1));
+   }
+   res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':bytes.length,'Accept-Ranges':'bytes'});return res.end(bytes);
+  }
   res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'});res.end(html);
  });
  // Optional local developer preview uses the exact same native bundle and original synthetic data.
