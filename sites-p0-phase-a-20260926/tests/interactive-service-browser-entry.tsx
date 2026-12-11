@@ -18,6 +18,7 @@ import source from '../content/curriculum-1.34.0-candidate.json';
 import nextSource from '../content/curriculum-1.36.0-candidate.json';
 import speProSource from '../content/curriculum-1.37.0-candidate.json';
 import revisedSource from '../content/curriculum-1.38.0-candidate.json';
+import phase1Source from '../content/curriculum-1.39.0-candidate.json';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -248,6 +249,28 @@ async function run(){
  const afterRevised=await repo.attempts(owner);
  check(currentAttempts.every(a=>JSON.stringify(afterRevised.find(b=>b.id===a.id))===JSON.stringify(a)),'revised import changed old attempts');
  check(oldSpePro.every(a=>JSON.stringify(currentAttempts.find(b=>b.id===a.id))===JSON.stringify(a)),'SPE/PRO old attempts changed');
+ const phase1=phase1Source as unknown as Seed;
+ check(validateSeed(phase1).length===0&&JSON.stringify({...phase1,schema_version:'1.38.0'})===JSON.stringify(revised),'Phase1 preserves exact academic source');
+ await rejects(()=>service.preview(phase1),'1.39 without exact binding');
+ await importSource(compatible,phase1);
+ check((await compatible.catalog()).curriculum1Projection==='1.39.0','Phase1 exact projection');
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const previous=await compatible.lesson(lessonId,'1.38.0'),current=await compatible.lesson(lessonId,'1.39.0');
+  check(!('phase1Speaking' in previous.lesson)&&!('phase1Pronunciation' in previous.lesson),'Phase1 not leaked into old version');
+  if(lessonId==='SPE-A2-02'){
+   const rehearsal=current.lesson.phase1Speaking;
+   check(rehearsal?.dialogue.id==='SPE-A2-02-GUIDED-DIALOGUE-02'&&rehearsal.dialogue.evidence_weight===0&&rehearsal.dialogue.relatedSourceIds.length===0,'standalone dialogue only');
+  }else check(current.lesson.phase1Pronunciation===true&&JSON.stringify(previous.pronunciationAudio)===JSON.stringify(current.pronunciationAudio),'Phase1 PRO exact old model');
+  check(current.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)),'Phase1 independent key secrecy');
+  const attempt=await compatible.start(lessonId,'phase1-optional-'+lessonId);
+  await rejects(()=>compatible.guidedPractice(attempt.id),'scored repair stays gated');
+  const answers=fullAnswers(phase1,lessonId);
+  delete answers[phase1.lessons.find(l=>l.id===lessonId)!.activities.at(-1)!.id];
+  await compatible.draft(attempt.id,answers);const result=await compatible.submit(attempt.id);
+  check(result.version==='1.39.0'&&result.status==='scored'&&result.evidence.length===0&&result.results?.filter(r=>r.correct===true).length===(lessonId==='SPE-A2-02'?4:5),'Phase1 scores and optional rehearsal preserved');
+ }
+ const phase1Attempts=await repo.attempts(owner);
+ check(afterRevised.every(a=>JSON.stringify(phase1Attempts.find(b=>b.id===a.id))===JSON.stringify(a)),'Phase1 historical preservation');
  const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
  const final=await repo.attempts(owner);
  check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
@@ -257,7 +280,7 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===revised.schema_version&&live.curriculum1Projection===live.version,'active bundle');
+ check([revised.schema_version,phase1.schema_version].includes(live.version)&&live.curriculum1Projection===live.version,'active bundle');
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
@@ -276,7 +299,7 @@ async function run(){
  for(const lessonId of ['GRA-A1-04','VOC-A2-03']){
   const id='browser-136-'+lessonId;
   const started=await request({action:'start',lessonId,id});
-  check(started.version===revised.schema_version,'new guided browser version');
+  check(started.version===live.version,'new guided browser version');
   await rejects(()=>foundationRequest('/api/foundation?guided='+id),'new guided answers before submission');
   await request({action:'draft',id,answers:fullAnswers(next,lessonId)});
   const scored=await request({action:'submit',id});

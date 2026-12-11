@@ -31,12 +31,22 @@ const versionParts=v=>v.split('.').map(Number);
 const oldParts=versionParts(candidate.schema_version),newParts=versionParts(active.version);
 const firstDifference=newParts.findIndex((n,i)=>n!==oldParts[i]);
 assert(firstDifference===-1||newParts[firstDifference]>oldParts[firstDifference],'Active release cannot downgrade the last reviewed baseline');
-if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0'].includes(active.version)){
- const ux=active.version==='1.38.0',spePro=active.version==='1.37.0'||ux,successor=active.version==='1.36.0'||spePro,pilot=active.version==='1.35.0'||successor;
+if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0'].includes(active.version)){
+ const phase1=active.version==='1.39.0',ux=active.version==='1.38.0'||phase1,spePro=active.version==='1.37.0'||ux,successor=active.version==='1.36.0'||spePro,pilot=active.version==='1.35.0'||successor;
  if(pilot)require('node:child_process').execFileSync(process.execPath,['scripts/compose-interactive-135.mjs',...(successor?['--historical']:[])],{cwd:root,stdio:'inherit'});
  if(successor)require('node:child_process').execFileSync(process.execPath,['scripts/compose-interactive-136.mjs'],{cwd:root,stdio:'inherit'});
  if(spePro)require('node:child_process').execFileSync(process.execPath,['scripts/compose-spe-pro-137.mjs'],{cwd:root,stdio:'inherit'});
  if(ux)require('node:child_process').execFileSync(process.execPath,['scripts/compose-spe-pro-138.mjs'],{cwd:root,stdio:'inherit'});
+ if(phase1){
+  require('node:child_process').execFileSync(process.execPath,['scripts/compose-spe-pro-139.mjs'],{cwd:root,stdio:'inherit'});
+  const media=require('../content/spe-pro-phase1-media.json');
+  assert.equal(media.stagingStatus,'VERIFIED_BINARY_AND_PACKAGE_BINDING','Phase1 media not ready');
+  const mediaPath='public'+media.url;
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,mediaPath))).digest('hex'),media.sha256,'Phase1 exact MP3');
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,media.producerMetadataPath))).digest('hex'),media.producerMetadataSha256,'Phase1 exact producer sidecar');
+  const rows=require('../content/audio-rights-register.json').entries.filter(r=>r.asset_path===mediaPath);
+  assert.equal(rows.length,1);assert.equal(rows[0].sha256,media.sha256);assert.equal(rows[0].release_clearance,'APPROVED');assert.equal(rows[0].owner_audio_qa,'PASS');
+ }
  const baseBytes=fs.readFileSync(path.join(root,'content/curriculum-1.34.0-candidate.json'));
  const baseline=JSON.parse(baseBytes);
  const readPinned=(p,blob)=>{const bytes=fs.readFileSync(path.join(root,p));assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),blob,p+' exact reviewed composition');return JSON.parse(bytes);};
