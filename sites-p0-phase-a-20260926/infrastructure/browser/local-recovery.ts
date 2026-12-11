@@ -1,5 +1,6 @@
 import {verifyInteractiveRecord} from '../../domain/interactive-release';
 import {decodePackageDocument,retainReferencedLessons} from '../../domain/storage-retention';
+import {emptyLessonDrafts} from '../../domain/empty-lesson-drafts';
 import {englishNativeBrowserStore} from './lossless-browser-storage';
 
 const PREFIX='g-learning:english:v1';
@@ -271,4 +272,53 @@ export async function clearLocalEnglishProgress(verifiedBackupSha256:string,conf
    :'English reset was interrupted and rollback could not finish. Keep your verified Recovery V2 file and do not save new work until recovered.');
  }
  return {deletedKeys:removed.length,attempts:scope.attempts,versions:scope.versions};
+}
+
+/** Remove only confirmed empty Foundation drafts on this device. The complete
+ * Recovery V2 snapshot must be downloaded and independently read back first. */
+const EMPTY_DRAFT_KEY=PREFIX+':owner:local-family:academic-attempts';
+function emptyDraftInventory(store:Store){
+ if(store.getItem(RECOVERY_MARKER))throw Error('Interrupted Recovery V2 detected. Empty draft cleanup blocked.');
+ assertNoUnknownEnglishKeys(store);
+ const entries=entriesIn(store);
+ assertSourceAvailable(entries);
+ const raw=entries.find(e=>e.key===EMPTY_DRAFT_KEY)?.value??null;
+ const rows:unknown=raw===null?[]:JSON.parse(raw);
+ if(!Array.isArray(rows))throw Error('Invalid academic attempts; empty draft cleanup blocked.');
+ const eligible=emptyLessonDrafts(rows,entries.filter(e=>e.key!==EMPTY_DRAFT_KEY).map(e=>e.value));
+ return {entries,raw,rows,eligible};
+}
+function assertSameEmptyDraftSnapshot(store:Store,entries:Entry[]){
+ assertNoUnknownEnglishKeys(store);
+ if(store.getItem(RECOVERY_MARKER)||JSON.stringify(entriesIn(store))!==JSON.stringify(entries))
+  throw Error('Learning data changed. Preview and verify a new backup; no drafts were removed.');
+}
+export async function previewEmptyFoundationDrafts(){
+ const store=currentStore(),inventory=emptyDraftInventory(store);
+ const token=await sha256(JSON.stringify(inventory.entries));
+ assertSameEmptyDraftSnapshot(store,inventory.entries);
+ return {token,count:inventory.eligible.length,rows:inventory.eligible};
+}
+export async function removeEmptyFoundationDrafts(token:string,verifiedBackupSha256:string,confirmed:boolean):Promise<{removed:number}>{
+ if(!confirmed||!token||!verifiedBackupSha256)throw Error('Preview, verified Recovery V2 backup and explicit confirmation are required.');
+ const store=currentStore(),inventory=emptyDraftInventory(store);
+ const actual=await sha256(JSON.stringify(inventory.entries));
+ if(token!==actual||verifiedBackupSha256!==actual)throw Error('Learning data changed since preview or backup. Preview and verify a new backup; no drafts were removed.');
+ assertSameEmptyDraftSnapshot(store,inventory.entries);
+ if(!inventory.eligible.length)return {removed:0};
+ const ids=new Set(inventory.eligible.map(row=>row.id));
+ const next=JSON.stringify(inventory.rows.filter(row=>!ids.has((row as {id:string}).id)));
+ if(inventory.raw===null)throw Error('Missing attempt inventory. No drafts removed.');
+ // One owner-scoped atomic value replacement. No curriculum, scores or other
+ // storage keys are touched, and no cleanup runs during package import.
+ try{
+  store.setItem(EMPTY_DRAFT_KEY,next);
+  if(store.getItem(EMPTY_DRAFT_KEY)!==next)throw Error('Empty draft cleanup could not be verified.');
+ }catch{
+  try{if(store.getItem(EMPTY_DRAFT_KEY)!==inventory.raw)store.setItem(EMPTY_DRAFT_KEY,inventory.raw);
+      if(store.getItem(EMPTY_DRAFT_KEY)!==inventory.raw)throw Error('Original value not restored');}
+  catch{throw Error('Empty draft cleanup interrupted. Keep the verified Recovery V2 backup and stop saving until recovered.');}
+  throw Error('Empty draft cleanup stopped; original attempts were preserved.');
+ }
+ return {removed:inventory.eligible.length};
 }

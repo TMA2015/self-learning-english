@@ -1,12 +1,13 @@
 "use client";
 import {useRef,useState} from 'react';
 import {browserLearningEnabled} from '../infrastructure/browser/client-services';
-import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2,clearLocalEnglishProgress} from '../infrastructure/browser/local-recovery';
+import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2,clearLocalEnglishProgress,previewEmptyFoundationDrafts,removeEmptyFoundationDrafts} from '../infrastructure/browser/local-recovery';
 import {localAcademicRuntime} from '../infrastructure/browser/local-runtime';
 import {estimateEnglishLocalStorage} from '../infrastructure/browser/lossless-browser-storage';
 
 type RetentionPreview=Awaited<ReturnType<Awaited<ReturnType<typeof localAcademicRuntime>>['academic']['previewRetention']>>;
 type RecoveryPreview=Awaited<ReturnType<typeof previewLocalRecoveryV2>>;
+type EmptyDraftPreview=Awaited<ReturnType<typeof previewEmptyFoundationDrafts>>;
 function download(text:string,filename:string){
  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download=filename;
@@ -17,6 +18,7 @@ export function LocalBackupPanel(){
  const [busy,setBusy]=useState(false);
  const [status,setStatus]=useState('');
  const [retention,setRetention]=useState<RetentionPreview|null>(null);
+ const [emptyDrafts,setEmptyDrafts]=useState<EmptyDraftPreview|null>(null);
  const [storageUsage,setStorageUsage]=useState<{utf16Bytes:number;keys:number}|null>(null);
  const [recoveryText,setRecoveryText]=useState('');
  const [restorePreview,setRestorePreview]=useState<RecoveryPreview|null>(null);
@@ -28,6 +30,7 @@ export function LocalBackupPanel(){
  const [resetOpen,setResetOpen]=useState(false);
  const clearVerifyInput=useRef<HTMLInputElement>(null);
  const verifyInput=useRef<HTMLInputElement>(null);
+ const emptyDraftVerifyInput=useRef<HTMLInputElement>(null);
  const restoreInput=useRef<HTMLInputElement>(null);
  const potentialSavings=retention?Math.max(0,retention.estimatedBeforeBytes-retention.estimatedAfterBytes):0;
  const cleanupUseful=potentialSavings>=1024;
@@ -55,7 +58,7 @@ export function LocalBackupPanel(){
    if(!backupExpected||recovered.sha256!==backupExpected)
     throw Error('Selected file is not the current downloaded backup. Download a new V2 recovery JSON and verify again.');
    setFullBackupExported(true);setVerifiedBackupName(file.name);
-   setStatus('Saved recovery file verified against the current export. Safe English-only reset or compaction can now be confirmed.');
+   setStatus('Saved recovery file verified against the current export. The selected cleanup or reset can now be confirmed.');
   });
  }
  async function inspect(){
@@ -84,6 +87,25 @@ export function LocalBackupPanel(){
    setRetention(null);setFullBackupExported(false);setBackupExpected('');setVerifiedBackupName('');
    const checked=await academic.previewRetention();
    setStatus('Curriculum storage compacted safely. One current full version; '+checked.protectedLessonCount+' historical lessons protected. Saved attempts are unchanged. Keep the downloaded recovery JSON.');
+  });
+ }
+ async function inspectEmptyDrafts(){
+  await run(async()=>{
+   setBackupExpected('');setFullBackupExported(false);setVerifiedBackupName('');
+   setRetention(null);setEmptyDrafts(null);
+   const result=await previewEmptyFoundationDrafts();
+   setEmptyDrafts(result);
+   setStatus(result.count?result.count+' empty lesson draft(s) found. No data changed.':'No safely removable empty lesson drafts. No data changed.');
+  });
+ }
+ async function cleanEmptyDrafts(){
+  if(!emptyDrafts?.count||!fullBackupExported||!backupExpected)return;
+  if(!window.confirm('Remove only '+emptyDrafts.count+' confirmed empty drafts on this browser? Keep the verified Recovery V2 file.'))return;
+  await run(async()=>{
+   const result=await removeEmptyFoundationDrafts(emptyDrafts.token,backupExpected,true);
+   setEmptyDrafts(null);setFullBackupExported(false);setBackupExpected('');setVerifiedBackupName('');
+   setStatus('Removed '+result.removed+' empty lesson drafts. Saved answers, submissions, notes and history are unchanged. Reload to refresh Recent Work.');
+   if(result.removed)window.location.reload();
   });
  }
  async function chooseRestore(file:File|undefined){
@@ -163,6 +185,28 @@ export function LocalBackupPanel(){
         <p>Chỉ có thể xác nhận sau khi bước 2 kiểm tra thành công. Giữ nguyên tất cả bài làm, điểm số và nội dung lịch sử cần thiết.</p>
        </div>
       </div>}
+   </div>}
+  </div>
+
+  <div className="sle-storage-section" aria-label="Empty lesson draft cleanup">
+   <div className="sle-storage-action-row">
+    <button type="button" className="secondary-button" disabled={busy} onClick={()=>void inspectEmptyDrafts()}>Preview empty lesson drafts</button>
+    <p><strong>Dọn bản nháp bài học trống.</strong> Chỉ tìm bản nháp chưa có câu trả lời, ghi chú, bản ghi âm hoặc kết quả; cả bản ghi cũ chỉ nghe audio đều có thể đủ điều kiện. Không xóa bài đã làm, đã nộp hoặc có tham chiếu lịch sử.</p>
+   </div>
+   {emptyDrafts&&<div className="foundation-storage-inspection sle-storage-preview">
+    <p role="note"><strong>{emptyDrafts.count} bản nháp trống có thể dọn.</strong> Chưa thay đổi dữ liệu.</p>
+    {emptyDrafts.count>0&&<>
+     <p>{emptyDrafts.rows.map(row=>row.lessonId+' · '+row.version).join('; ')}</p>
+     <p>Đóng các tab SLE khác, tải Recovery V2 và chọn lại đúng file vừa tải trước khi xác nhận.</p>
+     <div className="learning-choices">
+      <button type="button" className="secondary-button" disabled={busy} onClick={()=>void exportComplete()}>Tải file sao lưu đầy đủ</button>
+      <button type="button" className="secondary-button" disabled={busy||!backupExpected} onClick={()=>emptyDraftVerifyInput.current?.click()}>Xác minh file Recovery V2</button>
+      <button type="button" className="secondary-button" disabled={busy||!fullBackupExported} onClick={()=>void cleanEmptyDrafts()}>Xóa {emptyDrafts.count} bản nháp trống</button>
+     </div>
+     <input ref={emptyDraftVerifyInput} className="sle-storage-hidden-file" tabIndex={-1} aria-label="Verify downloaded Recovery V2 before empty draft cleanup" type="file" accept=".json,application/json" disabled={busy||!backupExpected}
+      onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void verifyDownloaded(file)}}/>
+     {verifiedBackupName&&<small role="note">Đã xác minh: {verifiedBackupName}</small>}
+    </>}
    </div>}
   </div>
 
