@@ -12,10 +12,13 @@ import {compileInteractivePilot} from '../domain/interactive-pilot-contract.mjs'
 import {encodePilotValue,type InteractiveManifest,type InteractivePilotBinding,type IndependentInteraction} from '../domain/interactive-pilot-runtime';
 import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository,type BrowserKeyValueStorage} from '../infrastructure/storage/browser-local-repositories';
 import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
+import {ProGuidedListen} from '../app/pro-guided-listen';
+import {proGuidedListen} from '../domain/pro-guided-listen';
 import source from '../content/curriculum-1.34.0-candidate.json';
 import nextSource from '../content/curriculum-1.36.0-candidate.json';
 import speProSource from '../content/curriculum-1.37.0-candidate.json';
 import revisedSource from '../content/curriculum-1.38.0-candidate.json';
+import phase1Source from '../content/curriculum-1.39.0-candidate.json';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -246,6 +249,28 @@ async function run(){
  const afterRevised=await repo.attempts(owner);
  check(currentAttempts.every(a=>JSON.stringify(afterRevised.find(b=>b.id===a.id))===JSON.stringify(a)),'revised import changed old attempts');
  check(oldSpePro.every(a=>JSON.stringify(currentAttempts.find(b=>b.id===a.id))===JSON.stringify(a)),'SPE/PRO old attempts changed');
+ const phase1=phase1Source as unknown as Seed;
+ check(validateSeed(phase1).length===0&&JSON.stringify({...phase1,schema_version:'1.38.0'})===JSON.stringify(revised),'Phase1 preserves exact academic source');
+ await rejects(()=>service.preview(phase1),'1.39 without exact binding');
+ await importSource(compatible,phase1);
+ check((await compatible.catalog()).curriculum1Projection==='1.39.0','Phase1 exact projection');
+ for(const lessonId of ['SPE-A2-02','PRO-A2-03']){
+  const previous=await compatible.lesson(lessonId,'1.38.0'),current=await compatible.lesson(lessonId,'1.39.0');
+  check(!('phase1Speaking' in previous.lesson)&&!('phase1Pronunciation' in previous.lesson),'Phase1 not leaked into old version');
+  if(lessonId==='SPE-A2-02'){
+   const rehearsal=current.lesson.phase1Speaking;
+   check(rehearsal?.modelAudio?.url==='/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3'&&rehearsal.modelAudio.duration===11.04&&rehearsal?.dialogue.id==='SPE-A2-02-GUIDED-DIALOGUE-02'&&rehearsal.dialogue.evidence_weight===0&&rehearsal.dialogue.relatedSourceIds.length===0,'standalone dialogue only');
+  }else check(current.lesson.phase1Pronunciation===true&&JSON.stringify(previous.pronunciationAudio)===JSON.stringify(current.pronunciationAudio),'Phase1 PRO exact old model');
+  check(current.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)),'Phase1 independent key secrecy');
+  const attempt=await compatible.start(lessonId,'phase1-optional-'+lessonId);
+  await rejects(()=>compatible.guidedPractice(attempt.id),'scored repair stays gated');
+  const answers=fullAnswers(phase1,lessonId);
+  delete answers[phase1.lessons.find(l=>l.id===lessonId)!.activities.at(-1)!.id];
+  await compatible.draft(attempt.id,answers);const result=await compatible.submit(attempt.id);
+  check(result.version==='1.39.0'&&result.status==='scored'&&result.evidence.length===0&&result.results?.filter(r=>r.correct===true).length===(lessonId==='SPE-A2-02'?4:5),'Phase1 scores and optional rehearsal preserved');
+ }
+ const phase1Attempts=await repo.attempts(owner);
+ check(afterRevised.every(a=>JSON.stringify(phase1Attempts.find(b=>b.id===a.id))===JSON.stringify(a)),'Phase1 historical preservation');
  const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
  const final=await repo.attempts(owner);
  check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
@@ -255,7 +280,7 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===revised.schema_version&&live.curriculum1Projection===live.version,'active bundle');
+ check(live.version===phase1.schema_version&&live.curriculum1Projection===live.version,'active Phase1 bundle');
  for(const row of resultRows){
   const id='browser-'+row.id;
   const start=await request({action:'start',lessonId:row.lessonId,id});
@@ -274,7 +299,7 @@ async function run(){
  for(const lessonId of ['GRA-A1-04','VOC-A2-03']){
   const id='browser-136-'+lessonId;
   const started=await request({action:'start',lessonId,id});
-  check(started.version===revised.schema_version,'new guided browser version');
+  check(started.version===live.version,'new guided browser version');
   await rejects(()=>foundationRequest('/api/foundation?guided='+id),'new guided answers before submission');
   await request({action:'draft',id,answers:fullAnswers(next,lessonId)});
   const scored=await request({action:'submit',id});
@@ -328,7 +353,19 @@ async function run(){
   await request({action:'draft',id,answers});
   const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
   await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'pilot notes loaded');
-  if(lessonId==='SPE-A2-02')check(mount.innerText.includes('A locker that will not open')&&!!mount.querySelector('.sle-oral-language')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
+  if(lessonId==='SPE-A2-02'){
+   check(mount.innerText.includes('A locker that will not open')&&!!mount.querySelector('.sle-oral-language')&&!mount.innerText.includes('Room 18'),'current SPE teaching model');
+   const model=mount.querySelector<HTMLAudioElement>('[aria-label="Speaking model audio"] audio')!;
+   check(model?.getAttribute('src')==='/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','exact SPE model rendered');
+   const asset=await originalFetch(model.src);check(asset.ok&&asset.headers.get('content-type')==='audio/mpeg','exact SPE model served');
+   const audioBytes=await asset.arrayBuffer();
+   const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',audioBytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
+   check(audioBytes.byteLength===176640&&sha==='561ab68c3b884a50c2e51b43716f1a65fc9662b05ec13ccd3747a03d1a669f3e','real SPE audio bytes in browser');
+   const before=JSON.stringify(await request());
+   await click('Practise the conversation');await until(()=>!!mount.querySelector('[aria-label="Interactive dialogue"]'),'pre-challenge guided dialogue');
+   check(!!mount.querySelector('[aria-label="Listen to the staff member"]'),'optional voice control');
+   check(JSON.stringify(await request())===before,'pre-challenge practice must not write');
+  }
   else{
    check(!!mount.querySelector('.gdp-table-scroll table')&&!!mount.querySelector('[aria-label="Pronunciation model audio"] audio')&&mount.innerText.includes('Notice voicing (optional)'),'PRO rule table, audio and disclosure');
    const optional=[...mount.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent?.includes('Notice voicing'));check(optional&&!optional.open,'voicing collapsed');
@@ -343,7 +380,10 @@ async function run(){
   }
   await click('Resume practice');
   check(!button('Open guided practice'),'pilot guided UI before submission');
-  if(lessonId==='PRO-A2-03')await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
+  if(lessonId==='PRO-A2-03'){
+   await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
+   check(!!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'formative PRO in real lesson');
+  }
   await click('Submit my work');
   await until(()=>!!button('Open guided practice'),'pilot guided UI after objective submission');
   check(mount.innerText.includes(lessonId==='SPE-A2-02'?'Speaking practice is ungraded.':'Pronunciation practice is ungraded.')&&!mount.innerText.includes('saved as unassessed practice')&&!mount.innerText.includes('Your own response or planning note'),'blank oral practice label');
@@ -401,6 +441,43 @@ async function run(){
   await until(()=>!!button('Submit my work'),'pilot retake');
   check(!button('Open guided practice'),'guided not leaked into retake');
   root.unmount();
+ }
+ // Optional formative practice: real React DOM, mocked synthesis events only.
+ if(typeof window.speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){
+  const voice=window.speechSynthesis,oldSpeak=Object.getOwnPropertyDescriptor(voice,'speak'),oldCancel=Object.getOwnPropertyDescriptor(voice,'cancel');
+  let utterance:SpeechSynthesisUtterance|undefined;
+  const originalAttempts=JSON.stringify(await request());
+  const root=createRoot(mount);
+  try{
+   Object.defineProperty(voice,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{utterance=u}});
+   Object.defineProperty(voice,'cancel',{configurable:true,value:()=>{}});
+   root.render(<ProGuidedListen/>);
+   await click('Start listening practice');
+   await until(()=>mount.innerText.includes('Word 1 of 6'),'formative group begins');
+   check(!button('Check answer')&&!mount.innerText.includes('stayed'),'no pre-play check or spelling cue');
+   for(const item of proGuidedListen.items){
+    await click('Listen to the word');
+    await until(()=>utterance?.text===item.word,'exact browser voice request');
+    check(!mount.innerText.toLowerCase().includes(item.word)&&!button('Check answer'),'hidden spelling and unfinished utterance');
+    if(item.id.endsWith('-B')){
+     utterance!.onerror?.call(utterance!,new Event('error') as SpeechSynthesisErrorEvent);
+     await until(()=>mount.innerText.includes('Browser voice is unavailable or interrupted'),'honest audio error');
+     check(!button('Check answer')&&!mount.innerText.includes(item.word),'failure remains unassessed');
+     await click('Skip this word');utterance=undefined;continue;
+    }
+    utterance!.onend?.call(utterance!,new Event('end') as SpeechSynthesisEvent);
+    const radio=Array.from(mount.querySelectorAll<HTMLInputElement>('input[type=radio]')).find(r=>r.value===item.key)!;
+    await until(()=>!radio.disabled,'formative choice unlocked');
+    radio.click();await click('Check answer');
+    await until(()=>mount.innerText.includes(item.feedback),'exact formative feedback');
+    check(mount.innerText.includes('Correct.'),'correct feedback');
+    await click('Next word');utterance=undefined;
+   }
+   await until(()=>mount.innerText.includes('Practice complete.'),'formative finish');
+   await click('Practise again');
+   await until(()=>mount.innerText.includes('Word 1 of 6')&&!mount.innerText.includes('stayed'),'reset clears prior cue');
+   check(JSON.stringify(await request())===originalAttempts,'formative practice must not mutate catalog or attempts');
+  }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
  }
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);

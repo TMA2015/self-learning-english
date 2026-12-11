@@ -25,6 +25,16 @@ const root=path.resolve(__dirname,'..');
   const url=new URL(req.url,'http://127.0.0.1');
   if(url.pathname==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(bundle)}
   if(url.pathname==='/interaction.css'){res.writeHead(200,{'Content-Type':'text/css'});return res.end(css)}
+  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3'].includes(url.pathname)){
+   const bytes=fs.readFileSync(path.join(root,'public',url.pathname.slice(1)));
+   const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+   if(range){
+    const start=Number(range[1]),end=range[2]?Math.min(Number(range[2]),bytes.length-1):bytes.length-1;
+    if(start>end||start>=bytes.length){res.writeHead(416,{'Content-Range':'bytes */'+bytes.length});return res.end()}
+    res.writeHead(206,{'Content-Type':'audio/mpeg','Content-Length':end-start+1,'Accept-Ranges':'bytes','Content-Range':'bytes '+start+'-'+end+'/'+bytes.length});return res.end(bytes.subarray(start,end+1));
+   }
+   res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':bytes.length,'Accept-Ranges':'bytes'});return res.end(bytes);
+  }
   res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'});res.end(html);
  });
  // Optional local developer preview uses the exact same native bundle and original synthetic data.
@@ -42,9 +52,11 @@ const root=path.resolve(__dirname,'..');
   for(const width of serviceMode?[375]:[375,1280]){
    const dom=await new Promise((resolve,reject)=>{
     const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-extensions','--disable-background-networking','--no-first-run','--window-size='+width+',900','--virtual-time-budget=30000','--dump-dom','--user-data-dir='+profile,host],{stdio:['ignore','pipe','pipe']});
-    let stdout='',stderr='',expired=false;const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},45000);
+    // The service lane exercises six immutable curricula before reaching the React UI.
+    const timeoutMs=serviceMode?120000:45000;
+    let stdout='',stderr='',expired=false;const timer=setTimeout(()=>{expired=true;child.kill('SIGKILL')},timeoutMs);
     child.stdout.on('data',d=>stdout+=String(d));child.stderr.on('data',d=>stderr+=String(d));child.on('error',reject);
-    child.on('close',code=>{clearTimeout(timer);if(expired||code!==0)return reject(Error('Chromium failed '+code+' '+stderr.slice(-500)));resolve(stdout)});
+    child.on('close',code=>{clearTimeout(timer);if(expired||code!==0)return reject(Error((expired?'Chromium exceeded '+timeoutMs+'ms':'Chromium failed '+code)+' '+stderr.slice(-500)));resolve(stdout)});
    });
    const result=dom.match(/<div id="sle-test-result">([\s\S]*?)<\/div>/)?.[1];
    assert.equal(result,serviceMode?'PASS_INTERACTIVE_SERVICE':'PASS_INTERACTIVE_BROWSER','width '+width+' '+result);

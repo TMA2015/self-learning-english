@@ -1,14 +1,19 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript'),React=require('react');
 const {renderToStaticMarkup}=require('react-dom/server');
-require.extensions['.tsx']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,f);
+// SSR imports both TSX components and their TypeScript domain dependencies.
+require.extensions['.ts']=require.extensions['.tsx']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,f);
+// Match the existing knowledge-compat SSR harness: CSS is handled by the real build/browser gates.
+// Register after TS/TSX so extensionless component imports cannot resolve to a stylesheet.
+require.extensions['.css']=()=>{};
+assert.equal(require.resolve('../app/interactive-practice'),require('node:path').resolve(__dirname,'../app/interactive-practice.tsx'));
 const {LessonOverviewNotes,learnerLessonText}=require('../app/lesson-overview-notes.tsx');
 const {verifyActiveRelease}=require('../scripts/active-release.cjs');
 const {source}=verifyActiveRelease(),skills=['listening','writing','speaking','pronunciation'];
 const lessons=source.lessons.filter(l=>skills.includes(l.module));
 let renders=0;
 for(const lesson of lessons)for(const showVi of [false,true]){
- const pilot=['1.37.0','1.38.0'].includes(source.schema_version)&&['SPE-A2-02','PRO-A2-03'].includes(lesson.id),revised=pilot&&source.schema_version==='1.38.0';
+ const pilot=['1.37.0','1.38.0','1.39.0'].includes(source.schema_version)&&['SPE-A2-02','PRO-A2-03'].includes(lesson.id),revised=pilot&&['1.38.0','1.39.0'].includes(source.schema_version);
  const html=renderToStaticMarkup(React.createElement(LessonOverviewNotes,{lesson,showVi,structuredPilot:pilot,revisedPilot:revised,modelAudio:revised&&lesson.id==='PRO-A2-03'?{url:'/pronunciation-audio/PRO-A2-03-v1.mp3',duration:13.536}:null,hideExamples:pilot}));
  if(revised){if(lesson.id==='SPE-A2-02')assert(html.includes('sle-oral-language')&&html.includes('A locker that will not open')&&!html.includes('Room 18'));else assert(html.includes('Notice voicing (optional)')&&html.includes('Browser voice: wanted')&&html.includes('/pronunciation-audio/PRO-A2-03-v1.mp3')&&html.includes('<details'));}
  else if(pilot){if(lesson.id==='SPE-A2-02')assert(html.includes('A locker that will not open')&&html.includes('<li>')&&!html.includes('Room 18'));else assert(html.includes('<table>')&&html.includes('Optional: notice voicing')&&html.includes('<details>'));}
@@ -18,7 +23,7 @@ for(const lesson of lessons)for(const showVi of [false,true]){
  assert.equal(html.includes('lang="vi"'),showVi,lesson.id+' bilingual heading');
  // Current revised source uses source-driven example cards instead of the old
  // fixed demos. Test the content actually supplied, not historic wording.
- if(!pilot&&['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0'].includes(source.schema_version)&&['WRI-A2-03','LIS-A1-02','PRO-A2-03'].includes(lesson.id)){
+ if(!pilot&&['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0'].includes(source.schema_version)&&['WRI-A2-03','LIS-A1-02','PRO-A2-03'].includes(lesson.id)){
   for(const example of lesson.examples){
    const ix=example.indexOf(' · '),labeled=ix>0&&ix<35;
    const text=learnerLessonText(labeled?example.slice(ix+3):example);

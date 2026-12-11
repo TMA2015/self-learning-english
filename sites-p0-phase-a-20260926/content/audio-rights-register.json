@@ -1015,6 +1015,25 @@
       "source_originality_basis": "Project-origin Owner attestation and exact project-authored source/producer sidecar/MP3 binding; not independent legal or plagiarism determination.",
       "curriculum1_lesson_or_transfer_id": "C2-U10-TRANSFER-01",
       "owner_website_use_confirmation": "Scoped exact SHA approval for G Learning educational website only."
+    },
+    {
+      "asset_path": "public/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3",
+      "sha256": "561ab68c3b884a50c2e51b43716f1a65fc9662b05ec13ccd3747a03d1a669f3e",
+      "git_blob_sha1": "d61723d58784c240af8f1aa0f601cd2ef16bc33f",
+      "source_originality": "VERIFIED",
+      "source_originality_basis": "Project-authored reviewed dialogue, exact script and original producer metadata binding; scoped Owner confirmation of actual recording and use. Not independent legal or plagiarism determination.",
+      "release_clearance": "APPROVED",
+      "owner_audio_qa": "PASS",
+      "approved_on": "2026-12-11",
+      "approved_by": "Project owner (2026-12-11 explicit exact-SHA website-use decision)",
+      "rights_decision_ref": "content/review-packets/SLE_SPE_PRO_PHASE1_1.39.0.md",
+      "model_or_engine": "LexiVoice (Gemini TTS; exact model ID not recorded)",
+      "voice_or_processing": "UK dialogue A=Clara/Aoede, B=Oliver/Fenrir; speed .95; period pause .4s; original MP3 unmodified",
+      "provenance_evidence": "Exact producer sidecar Git blob e36766041fef22dccaf1c016f43e7291761cfde9; exact script in reviewed SPE-A2-02; Owner approval #7616273421; binary transfer #7618133269; private Drive archive verified SHA and original Git blob.",
+      "remaining_rights_gate": "Exact-SHA website-use clearance only; no production release authority.",
+      "curriculum1_lesson_or_transfer_id": "SPE-A2-02-MODEL-01",
+      "producer_sidecar_git_sha": "e36766041fef22dccaf1c016f43e7291761cfde9",
+      "owner_website_use_confirmation": "Tôi xác nhận audio LexiVoice SPE-A2-02-MODEL-01 nghe rõ, tự nhiên, đúng và đủ nội dung. Tôi đồng ý quyền sử dụng file audio này trên website G Learning. Tiếp tục tích hợp."
     }
   ],
   "owner_originality_attestation": {

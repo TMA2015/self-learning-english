@@ -1,6 +1,8 @@
 'use client';
 import {useState} from 'react';
 import type {SeedLesson} from '../domain/academic';
+import type {Phase1LessonFields,Phase1Speaking} from '../domain/spe-pro-phase1';
+import {BranchingDialogue} from './interactive-pilot-player';
 import {TeachingBlocks} from './teaching-blocks';
 import {useBrowserSpeech,BrowserSpeechButton} from './browser-speech';
 import source from '../content/spe-pro-pilot-ux-02.json';
@@ -24,7 +26,15 @@ export function ReviewedPronunciationModel({audio}:{audio:ModelAudio|null}){
 function PhraseButtons({phrases,speak}:{phrases:string[];speak:(word:string)=>void}){
  return <div className="sle-oral-phrases">{phrases.map(word=><span key={word} className="sle-oral-word">{word}<BrowserSpeechButton label={'Browser voice: '+word} onSpeak={()=>speak(word)}/></span>)}</div>
 }
-export function RevisedPilotNotes({lesson,audio}:{lesson:SeedLesson;audio:ModelAudio|null}){
+export function SpeakingModel({audio}:{audio:ModelAudio|null}){
+ const [failed,setFailed]=useState(false);
+ return <div className="sle-oral-model" aria-label="Speaking model audio"><p><strong>Listen to the model</strong></p><p>Listen to how the visitor explains the problem and asks for help. Read along if useful.</p>{audio?<audio key={audio.url} controls preload="none" src={audio.url} onError={()=>setFailed(true)} onCanPlay={()=>setFailed(false)}/>:null}{(!audio||failed)&&<p role="status">Model audio is unavailable. You can still review the dialogue.</p>}</div>;
+}
+export function SpeakingConversation({speaking,showVi,onOpen}:{speaking:Phase1Speaking;showVi:boolean;onOpen?:()=>void}){
+ const [open,setOpen]=useState(false);
+ return <section className="sle-overview-card" aria-label="Practise the conversation"><h4>Practise the conversation</h4><p>You are the visitor. Read or listen to the staff member, choose a reply, then try saying your reply aloud. You can try another reply or start again. This is practice, not a test of your speaking.</p>{showVi&&<p lang="vi">Thử đối đáp, đọc câu trả lời thành tiếng nếu muốn, rồi tự nói bằng lời của mình. Phần luyện hội thoại không tính điểm nói.</p>}{open?<BranchingDialogue group={speaking.dialogue} showVi={showVi} spokenTurns/>:<button type="button" className="secondary-button" onClick={()=>{setOpen(true);onOpen?.()}}>Practise the conversation</button>}<p><strong>Now try it yourself</strong> — Use your own words in the Speaking challenge. You do not need to copy a model or type everything you say.</p></section>;
+}
+export function RevisedPilotNotes({lesson,audio,showVi=false,onConversationOpen}:{lesson:SeedLesson&Phase1LessonFields;audio:ModelAudio|null;showVi?:boolean;onConversationOpen?:()=>void}){
  const {message,speak}=useBrowserSpeech();
  return <div className="sle-oral-notes">
  {sections(lesson.explanation.en).map(({title,body})=>{
@@ -33,16 +43,17 @@ export function RevisedPilotNotes({lesson,audio}:{lesson:SeedLesson;audio:ModelA
    return <section className="sle-overview-card" key={title}><h4>{title}</h4><dl className="sle-oral-language">{rows.slice(1).map(([action,phrases])=><div key={action}><dt>{action}</dt><dd>{phrases.split(' / ').map(phrase=><span key={phrase}>{phrase}</span>)}</dd></div>)}</dl><TeachingBlocks text={body.split('\n').filter(l=>!l.startsWith('|')).join('\n').trim()}/></section>
   }
   if(title.startsWith('Worked model')){
-   return <section className="sle-overview-card" key={title}><h4>{title}</h4>{tableRows(body).slice(1).map(([speaker,dialogue,note],i)=><div key={i} className={'sle-dialogue-turn '+(speaker==='Visitor'?'sle-dialogue-visitor':'sle-dialogue-staff')}><p><strong>{speaker}</strong>{note!=='—'&&<small>{note}</small>}</p><p>{dialogue}</p></div>)}</section>
+   return <section className="sle-overview-card" key={title}><h4>{title}</h4>{lesson.phase1Speaking&&<SpeakingModel audio={lesson.phase1Speaking.modelAudio}/>} {tableRows(body).slice(1).map(([speaker,dialogue,note],i)=><div key={i} className={'sle-dialogue-turn '+(speaker==='Visitor'?'sle-dialogue-visitor':'sle-dialogue-staff')}><p><strong>{speaker}</strong>{note!=='—'&&<small>{note}</small>}</p><p>{dialogue}</p></div>)}</section>
   }
   if(title==='Listen and notice'){
-   return <section className="sle-overview-card" key={title}><h4>{title}</h4><TeachingBlocks text={body.split('\n').filter(l=>!l.startsWith('|')).join('\n').trim()}/><p className="muted">Browser voice · extra examples</p><div className="gdp-table-scroll" role="region" aria-label="Ending patterns" tabIndex={0}><table><thead><tr><th>Ending</th><th>Rule</th><th>Teaching examples</th></tr></thead><tbody>{tableRows(body).slice(1).map(([ending,rule,examples])=><tr key={ending}><th scope="row">{ending}</th><td>{rule}</td><td><PhraseButtons phrases={examples.split(', ')} speak={speak}/></td></tr>)}</tbody></table></div></section>
+   return <section className="sle-overview-card" key={title}><h4>{title}</h4><TeachingBlocks text={body.split('\n').filter(l=>!l.startsWith('|')).join('\n').trim()}/><p>Listen to the model. Notice which past-tense verbs have an extra syllable. Then read the rule below.</p><ReviewedPronunciationModel audio={audio}/><p className="muted">Browser voice · extra examples</p><div className="gdp-table-scroll" role="region" aria-label="Ending patterns" tabIndex={0}><table><thead><tr><th>Ending</th><th>Rule</th><th>Teaching examples</th></tr></thead><tbody>{tableRows(body).slice(1).map(([ending,rule,examples])=><tr key={ending}><th scope="row">{ending}</th><td>{rule}</td><td><PhraseButtons phrases={examples.split(', ')} speak={speak}/></td></tr>)}</tbody></table></div></section>
   }
   if(title==='Notice voicing')return <details className="sle-overview-card" key={title}><summary>Notice voicing (optional)</summary><TeachingBlocks text={body}/></details>;
-  if(title==='Listen, then practise')return <section key={title} className="sle-overview-card"><h4>{title}</h4><TeachingBlocks text={body.split('\n').filter(l=>!l.startsWith('- ')).join('\n').trim()}/><ReviewedPronunciationModel audio={audio}/><p className="muted">Browser voice</p><PhraseButtons phrases={body.split('\n').filter(l=>l.startsWith('- ')).map(l=>l.slice(2))} speak={speak}/></section>;
+  if(title==='Listen, then practise')return <section key={title} className="sle-overview-card"><h4>{title}</h4><p>Replay the model above if you need to. Use the extra examples to practise saying the phrases aloud.</p><p className="muted">Browser voice</p><PhraseButtons phrases={body.split('\n').filter(l=>l.startsWith('- ')).map(l=>l.slice(2))} speak={speak}/></section>;
   return <section className="sle-overview-card" key={title}><h4>{title}</h4><TeachingBlocks text={body}/></section>
  })}
- {message&&<p role="status">{message}</p>}
+ {lesson.phase1Speaking&&<SpeakingConversation speaking={lesson.phase1Speaking} showVi={showVi} onOpen={onConversationOpen}/>}
+ {message&&<p role="status">Browser voice is unavailable on this device. Use the model above, or read the example.</p>}
  </div>
 }
 const proSelfCheck=source.proSelfCheck;
