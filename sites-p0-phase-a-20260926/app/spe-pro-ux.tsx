@@ -28,7 +28,7 @@ function PhraseButtons({phrases,speak}:{phrases:string[];speak:(word:string)=>vo
 }
 export function SpeakingModel({audio}:{audio:ModelAudio|null}){
  const [failed,setFailed]=useState(false);
- return <div className="sle-oral-model" aria-label="Speaking model audio"><p><strong>Listen to the model</strong></p><p>Listen to how the visitor explains the problem and asks for help. Read along if useful.</p>{audio&&!failed?<audio key={audio.url} controls preload="none" src={audio.url} onError={()=>setFailed(true)}/>:<p role="status">Model audio is unavailable. You can still review the dialogue.</p>}</div>;
+ return <div className="sle-oral-model" aria-label="Speaking model audio"><p><strong>Listen to the model</strong></p><p>Listen to how the visitor explains the problem and asks for help. Read along if useful.</p>{audio?<audio key={audio.url} controls preload="none" src={audio.url} onError={()=>setFailed(true)} onCanPlay={()=>setFailed(false)}/>:null}{(!audio||failed)&&<p role="status">Model audio is unavailable. You can still review the dialogue.</p>}</div>;
 }
 export function SpeakingConversation({speaking,showVi,onOpen}:{speaking:Phase1Speaking;showVi:boolean;onOpen?:()=>void}){
  const [open,setOpen]=useState(false);

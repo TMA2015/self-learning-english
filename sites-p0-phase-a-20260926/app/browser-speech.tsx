@@ -1,13 +1,15 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 // Supplementary, user-initiated browser voice. Never call with private learner text.
+// speechSynthesis is global: only the owner of the current utterance cancels it on unmount.
+let activeOwner:symbol|null=null;
 export function useBrowserSpeech(){
- const [message,setMessage]=useState('');const generation=useRef(0);
- useEffect(()=>()=>{generation.current++;if(typeof window!=='undefined'&&'speechSynthesis' in window)window.speechSynthesis.cancel()},[]);
+ const [message,setMessage]=useState('');const generation=useRef(0),owner=useRef(Symbol('browser-voice'));
+ useEffect(()=>()=>{generation.current++;if(activeOwner===owner.current&&typeof window!=='undefined'&&'speechSynthesis' in window){activeOwner=null;window.speechSynthesis.cancel()}},[]);
  function speak(text:string){
   if(typeof window==='undefined'||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){setMessage('Speech playback is unavailable in this browser. You can still read the example.');return}
   const g=++generation.current;
-  try{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=0.92;utterance.onerror=()=>{if(g===generation.current)setMessage('Speech playback is unavailable or interrupted.')};window.speechSynthesis.speak(utterance);setMessage('')}catch{setMessage('Speech playback is unavailable.')}
+  try{window.speechSynthesis.cancel();activeOwner=owner.current;const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=0.92;const clear=()=>{if(g===generation.current&&activeOwner===owner.current)activeOwner=null};utterance.onend=clear;utterance.onerror=()=>{clear();if(g===generation.current)setMessage('Speech playback is unavailable or interrupted.')};window.speechSynthesis.speak(utterance);setMessage('')}catch{if(activeOwner===owner.current)activeOwner=null;setMessage('Speech playback is unavailable.')}
  }
  return {message,speak};
 }
