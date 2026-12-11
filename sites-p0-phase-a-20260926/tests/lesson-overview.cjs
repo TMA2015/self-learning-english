@@ -3,6 +3,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typ
 const {renderToStaticMarkup}=require('react-dom/server');
 // SSR imports both TSX components and their TypeScript domain dependencies.
 require.extensions['.ts']=require.extensions['.tsx']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,f);
+// Match the existing knowledge-compat SSR harness: CSS is handled by the real build/browser gates.
+// Register after TS/TSX so extensionless component imports cannot resolve to a stylesheet.
+require.extensions['.css']=()=>{};
+assert.equal(require.resolve('../app/interactive-practice'),require('node:path').resolve(__dirname,'../app/interactive-practice.tsx'));
 const {LessonOverviewNotes,learnerLessonText}=require('../app/lesson-overview-notes.tsx');
 const {verifyActiveRelease}=require('../scripts/active-release.cjs');
 const {source}=verifyActiveRelease(),skills=['listening','writing','speaking','pronunciation'];
