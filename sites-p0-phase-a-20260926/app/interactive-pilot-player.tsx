@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import {useBrowserSpeech,BrowserSpeechButton} from './browser-speech';
 import {GapFilling,ErrorDetective,EvidenceSelection,SentenceBuilderPractice,ConnectMatchingPractice,CategorySorting} from './interactive-practice';
 import {encodePilotValue,decodePilotRepair,type IndependentInteraction,type GuidedInteraction,type GuidedDialogue} from '../domain/interactive-pilot-runtime';
 import {checkTileSequence,checkMatching} from '../domain/interactive-practice.mjs';
@@ -18,7 +19,8 @@ export function NativeInteractiveQuestion({group,raw,onChange,options,disabled,s
  }
  return <EvidenceSelection sentences={group.sentences} value={raw} onChange={update} disabled={disabled} showVi={showVi}/>;
 }
-export function BranchingDialogue({group,showVi}:{group:GuidedDialogue;showVi:boolean}){
+export function BranchingDialogue({group,showVi,spokenTurns=false}:{group:GuidedDialogue;showVi:boolean;spokenTurns?:boolean}){
+ const {message,speak}=useBrowserSpeech();
  const [turnId,setTurnId]=useState(group.start),[history,setHistory]=useState<{staff:string;answer:string;feedback:string}[]>([]),[selected,setSelected]=useState<string|null>(null);
  const turn=group.turns.find(t=>t.id===turnId),choice=turn?.choices.find(c=>c.id===selected);
  function advance(){if(!turn||!choice?.next)return;setHistory(old=>[...old,{staff:turn.staff,answer:choice.text,feedback:choice.feedback}]);setTurnId(choice.next);setSelected(null)}
@@ -26,7 +28,7 @@ export function BranchingDialogue({group,showVi}:{group:GuidedDialogue;showVi:bo
  return <section className="foundation-question sle-branching-dialogue" aria-label="Interactive dialogue">
   <h4>{group.prompt}</h4><p>{group.situation}</p>
   {history.map((h,i)=><div className="sle-dialogue-turn" key={i}><p><strong>Staff:</strong> {h.staff}</p><p><strong>You:</strong> {h.answer}</p><p className="muted">{h.feedback}</p></div>)}
-  {turnId==='end'?<><p><strong>Staff:</strong> {group.end}</p><p role="status">Conversation complete.</p>{group.transfer&&<p><strong>Try it yourself (optional).</strong> {group.transfer}</p>}<button type="button" className="secondary-button" onClick={reset}>Practise again</button></>:turn?<><p><strong>Staff:</strong> {turn.staff}</p><fieldset className="sle-dialogue-options"><legend>What would you say?</legend>{turn.choices.map(c=><button type="button" key={c.id} className="secondary-button" aria-pressed={selected===c.id} disabled={!!choice?.next} onClick={()=>setSelected(c.id)}>{c.text}</button>)}</fieldset>{choice&&<div role="status" className="sle-interaction-feedback">{choice.feedback}{!choice.next&&<p>Try again.</p>}</div>}{choice?.next&&<button type="button" className="secondary-button" onClick={advance}>Continue conversation</button>}{showVi&&<p lang="vi" className="muted">Chọn một câu phù hợp để tiếp tục hội thoại.</p>}</>:<p role="alert">This conversation is unavailable.</p>}
+  {turnId==='end'?<><p><strong>Staff:</strong> {group.end}</p><p role="status">Conversation complete.</p>{group.transfer&&<p><strong>Try it yourself (optional).</strong> {group.transfer}</p>}<button type="button" className="secondary-button" onClick={reset}>Practise again</button></>:turn?<><p><strong>Staff:</strong> {turn.staff} {spokenTurns&&<BrowserSpeechButton label="Listen to the staff member" onSpeak={()=>speak(turn.staff)}/>}</p>{spokenTurns&&message&&<p role="status">Browser voice is unavailable. Read the staff member's words instead.</p>}<fieldset className="sle-dialogue-options"><legend>What would you say?</legend>{turn.choices.map(c=><button type="button" key={c.id} className="secondary-button" aria-pressed={selected===c.id} disabled={!!choice?.next} onClick={()=>setSelected(c.id)}>{c.text}</button>)}</fieldset>{choice&&<div role="status" className="sle-interaction-feedback">{choice.feedback}{!choice.next&&<p>Try again.</p>}</div>}{choice?.next&&<>{spokenTurns&&<p>Try saying your reply aloud. <BrowserSpeechButton label="Listen to your reply" onSpeak={()=>speak(choice.text)}/></p>}<button type="button" className="secondary-button" onClick={advance}>Continue conversation</button></>}{showVi&&<p lang="vi" className="muted">Chọn một câu phù hợp để tiếp tục hội thoại.</p>}</>:<p role="alert">This conversation is unavailable.</p>}
  </section>
 }
 function GuidedGroup({group,showVi}:{group:Exclude<GuidedInteraction,GuidedDialogue>;showVi:boolean}){

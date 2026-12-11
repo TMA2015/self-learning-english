@@ -3,6 +3,7 @@ import type {ReactNode} from 'react';
 import type {SeedLesson} from '../domain/academic';
 import {TeachingBlocks} from './teaching-blocks';
 import {RevisedPilotNotes} from './spe-pro-ux';
+import type {Phase1LessonFields} from '../domain/spe-pro-phase1';
 
 // Presentation-only copy edits, not changes to versioned lesson/assessment source.
 const learnerCopy:[string,string][]=[
@@ -33,7 +34,7 @@ function PilotTeaching({lesson}:{lesson:SeedLesson}){
  const at=lesson.id==='PRO-A2-03'?text.indexOf(optionalVoicingTip):-1;
  return at<0?<TeachingBlocks text={text}/>:<><TeachingBlocks text={text.slice(0,at)}/><details><summary>Optional: notice voicing</summary><TeachingBlocks text={optionalVoicingTip}/></details><TeachingBlocks text={text.slice(at+optionalVoicingTip.length)}/></>;
 }
-export function LessonOverviewNotes({lesson,showVi,hideExamples=false,structuredPilot=false,revisedPilot=false,modelAudio=null}:{lesson:SeedLesson;showVi:boolean;hideExamples?:boolean;structuredPilot?:boolean;revisedPilot?:boolean;modelAudio?:{url:string;duration:number}|null}){
+export function LessonOverviewNotes({lesson,showVi,hideExamples=false,structuredPilot=false,revisedPilot=false,modelAudio=null,onConversationOpen}:{lesson:SeedLesson&Phase1LessonFields;showVi:boolean;hideExamples?:boolean;structuredPilot?:boolean;revisedPilot?:boolean;modelAudio?:{url:string;duration:number}|null;onConversationOpen?:()=>void}){
  const labels=headings[lesson.module]??['The core idea','Kiến thức trọng tâm','Worked examples','Ví dụ minh họa'];
  const productionNotes=lesson.module==='listening'&&['LIS-A2-03','LIS-B1-04'].includes(lesson.id)&&lesson.explanation.en.includes('Real MP3 required before import.');
  const explanation=productionNotes?'Listen for the main purpose, important details and the speakers’ final decision.':learnerLessonText(lesson.explanation.en);
@@ -55,7 +56,7 @@ export function LessonOverviewNotes({lesson,showVi,hideExamples=false,structured
  <Section n={1} en="Learning goals" vi="Mục tiêu học tập" showVi={showVi}><div className="sle-overview-goal"><ul>{lesson.objectives.map((o,i)=><li key={i}>{learnerLessonText(o)}</li>)}</ul></div></Section>
  <Section n={2} en={soundDemo?'Three ending sounds':writingDemo?'Plan your recommendation':labels[0]} vi={labels[1]} showVi={showVi}>
  {writingDemo&&<div className="sle-overview-card"><p>A useful recommendation considers another person’s needs.</p></div>}
- {revisedPilot?<RevisedPilotNotes lesson={lesson} audio={modelAudio}/>:structuredPilot?<div className="sle-overview-card"><PilotTeaching lesson={lesson}/></div>:steps?<ol className="sle-overview-steps">{steps.map(([t,b])=><li key={t}><strong>{t}</strong><p>{b}</p></li>)}</ol>:<div className="sle-overview-card">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>}
+ {revisedPilot?<RevisedPilotNotes lesson={lesson} audio={modelAudio} showVi={showVi} onConversationOpen={onConversationOpen}/>:structuredPilot?<div className="sle-overview-card"><PilotTeaching lesson={lesson}/></div>:steps?<ol className="sle-overview-steps">{steps.map(([t,b])=><li key={t}><strong>{t}</strong><p>{b}</p></li>)}</ol>:<div className="sle-overview-card">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>}
  {showVi&&lesson.explanation.vi&&<div className="sle-overview-vi" lang="vi">{learnerLessonText(lesson.explanation.vi)}</div>}
  {soundDemo&&!hideExamples&&<div className="sle-overview-grid three">{lesson.examples.map((e,i)=>{const [label,...body]=e.split(' · ');return <article className="sle-overview-card" key={i}><strong className="sle-overview-ipa">{label}</strong><p>{body.join(' · ')}</p></article>})}</div>}
  </Section>
