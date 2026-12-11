@@ -10,6 +10,8 @@ export type AcademicAttempt={id:string;packageId:string;version:string;lessonId:
 export interface AcademicRepository{
  packages():Promise<AcademicPackage[]>; addPackage(value:AcademicPackage):Promise<void>;
  attempts(owner:string):Promise<AcademicAttempt[]>; start(owner:string,value:AcademicAttempt):Promise<void>;
+ /** Optional session lookup. Catalog/history use persisted attempts only. */
+ findAttempt?(owner:string,id:string):Promise<AcademicAttempt|undefined>;
  saveDraft(owner:string,id:string,patch:Partial<AcademicAttempt>):Promise<void>;
  finish(owner:string,value:AcademicAttempt):Promise<AcademicAttempt>;
  approve(owner:string,value:AcademicAttempt):Promise<AcademicAttempt>;
