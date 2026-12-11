@@ -1,7 +1,10 @@
 import type {GuidedDialogue,GuidedInteraction} from './interactive-pilot-runtime';
 import media from '../content/spe-pro-phase1-media.json';
 export type Phase1Speaking={modelAudio:{url:string;duration:number}|null;dialogue:GuidedDialogue};
-export type Phase1LessonFields={phase1Speaking?:Phase1Speaking};
+export type Phase1LessonFields={phase1Speaking?:Phase1Speaking;phase1Pronunciation?:true};
+export function phase1Pronunciation(version:string,verifiedPackage:boolean,lessonId:string):true|undefined{
+ return verifiedPackage&&version===media.targetVersion&&lessonId==='PRO-A2-03'?true:undefined;
+}
 /** Only a verified package/lesson binding may expose the standalone rehearsal.
  * The audio remains disabled until exact bytes and release gates are reconciled. */
 export function phase1Speaking(version:string,verifiedPackage:boolean,lesson:{id:string;explanation:{en:string}},guided:readonly GuidedInteraction[]):Phase1Speaking|undefined{

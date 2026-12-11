@@ -12,6 +12,8 @@ import {compileInteractivePilot} from '../domain/interactive-pilot-contract.mjs'
 import {encodePilotValue,type InteractiveManifest,type InteractivePilotBinding,type IndependentInteraction} from '../domain/interactive-pilot-runtime';
 import {BrowserLocalAcademicRepository,BrowserLocalLearningRepository,type BrowserKeyValueStorage} from '../infrastructure/storage/browser-local-repositories';
 import {NativeInteractiveQuestion} from '../app/interactive-pilot-player';
+import {ProGuidedListen} from '../app/pro-guided-listen';
+import {proGuidedListen} from '../domain/pro-guided-listen';
 import source from '../content/curriculum-1.34.0-candidate.json';
 import nextSource from '../content/curriculum-1.36.0-candidate.json';
 import speProSource from '../content/curriculum-1.37.0-candidate.json';
@@ -401,6 +403,43 @@ async function run(){
   await until(()=>!!button('Submit my work'),'pilot retake');
   check(!button('Open guided practice'),'guided not leaked into retake');
   root.unmount();
+ }
+ // Optional formative practice: real React DOM, mocked synthesis events only.
+ if(typeof window.speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){
+  const voice=window.speechSynthesis,oldSpeak=Object.getOwnPropertyDescriptor(voice,'speak'),oldCancel=Object.getOwnPropertyDescriptor(voice,'cancel');
+  let utterance:SpeechSynthesisUtterance|undefined;
+  const originalAttempts=JSON.stringify(await request());
+  const root=createRoot(mount);
+  try{
+   Object.defineProperty(voice,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{utterance=u}});
+   Object.defineProperty(voice,'cancel',{configurable:true,value:()=>{}});
+   root.render(<ProGuidedListen/>);
+   await click('Start listening practice');
+   await until(()=>mount.innerText.includes('Word 1 of 6'),'formative group begins');
+   check(!button('Check answer')&&!mount.innerText.includes('stayed'),'no pre-play check or spelling cue');
+   for(const item of proGuidedListen.items){
+    await click('Listen to the word');
+    await until(()=>utterance?.text===item.word,'exact browser voice request');
+    check(!mount.innerText.toLowerCase().includes(item.word)&&!button('Check answer'),'hidden spelling and unfinished utterance');
+    if(item.id.endsWith('-B')){
+     utterance!.onerror?.call(utterance!,new Event('error') as SpeechSynthesisErrorEvent);
+     await until(()=>mount.innerText.includes('Browser voice is unavailable or interrupted'),'honest audio error');
+     check(!button('Check answer')&&!mount.innerText.includes(item.word),'failure remains unassessed');
+     await click('Skip this word');utterance=undefined;continue;
+    }
+    utterance!.onend?.call(utterance!,new Event('end') as SpeechSynthesisEvent);
+    const radio=Array.from(mount.querySelectorAll<HTMLInputElement>('input[type=radio]')).find(r=>r.value===item.key)!;
+    await until(()=>!radio.disabled,'formative choice unlocked');
+    radio.click();await click('Check answer');
+    await until(()=>mount.innerText.includes(item.feedback),'exact formative feedback');
+    check(mount.innerText.includes('Correct.'),'correct feedback');
+    await click('Next word');utterance=undefined;
+   }
+   await until(()=>mount.innerText.includes('Practice complete.'),'formative finish');
+   await click('Practise again');
+   await until(()=>mount.innerText.includes('Word 1 of 6')&&!mount.innerText.includes('stayed'),'reset clears prior cue');
+   check(JSON.stringify(await request())===originalAttempts,'formative practice must not mutate catalog or attempts');
+  }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
  }
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);
