@@ -1,0 +1,37 @@
+export type BrowserVoiceState={status:'idle'|'playing'|'finished'|'unavailable';message:string};
+const idle:BrowserVoiceState={status:'idle',message:''};
+const interrupted='Speech playback is unavailable or interrupted.';
+type Run={synth:SpeechSynthesis;interrupt:()=>void};
+let active:Run|null=null;
+
+/** User-initiated synthesis of fixed lesson text only. A finished event supports
+ * formative UI flow; it is not verification of acoustic output or learning evidence. */
+export function createBrowserVoiceSession(report:(state:BrowserVoiceState)=>void){
+ let own:Run|null=null;
+ function cancelOwn(){
+  const run=own;own=null;
+  if(run&&active===run){active=null;try{run.synth.cancel()}catch{/* no active run remains */}}
+ }
+ function stop(){cancelOwn();report(idle)}
+ function speak(text:string){
+  cancelOwn();
+  if(typeof window==='undefined'||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+   report({status:'unavailable',message:'Speech playback is unavailable in this browser. You can still read the example.'});return;
+  }
+  const synth=window.speechSynthesis;
+  if(active){const previous=active;active=null;previous.interrupt()}
+  try{
+   synth.cancel();
+   const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=0.92;
+   const localVoice=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase()==='en-gb');
+   if(localVoice)utterance.voice=localVoice;
+   const run:Run={synth,interrupt:()=>{if(own===run){own=null;report({status:'unavailable',message:interrupted})}}};
+   own=run;active=run;
+   const finish=(state:BrowserVoiceState)=>{if(own!==run||active!==run)return;own=null;active=null;report(state)};
+   utterance.onend=()=>finish({status:'finished',message:''});
+   utterance.onerror=()=>finish({status:'unavailable',message:interrupted});
+   report({status:'playing',message:''});synth.speak(utterance);
+  }catch{cancelOwn();report({status:'unavailable',message:'Speech playback is unavailable.'})}
+ }
+ return {speak,stop,dispose:cancelOwn};
+}

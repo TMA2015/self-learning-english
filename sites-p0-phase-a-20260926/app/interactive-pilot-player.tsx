@@ -20,11 +20,11 @@ export function NativeInteractiveQuestion({group,raw,onChange,options,disabled,s
  return <EvidenceSelection sentences={group.sentences} value={raw} onChange={update} disabled={disabled} showVi={showVi}/>;
 }
 export function BranchingDialogue({group,showVi,spokenTurns=false}:{group:GuidedDialogue;showVi:boolean;spokenTurns?:boolean}){
- const {message,speak}=useBrowserSpeech();
+ const {message,speak,stop}=useBrowserSpeech();
  const [turnId,setTurnId]=useState(group.start),[history,setHistory]=useState<{staff:string;answer:string;feedback:string}[]>([]),[selected,setSelected]=useState<string|null>(null);
  const turn=group.turns.find(t=>t.id===turnId),choice=turn?.choices.find(c=>c.id===selected);
- function advance(){if(!turn||!choice?.next)return;setHistory(old=>[...old,{staff:turn.staff,answer:choice.text,feedback:choice.feedback}]);setTurnId(choice.next);setSelected(null)}
- function reset(){setTurnId(group.start);setHistory([]);setSelected(null)}
+ function advance(){if(!turn||!choice?.next)return;stop();setHistory(old=>[...old,{staff:turn.staff,answer:choice.text,feedback:choice.feedback}]);setTurnId(choice.next);setSelected(null)}
+ function reset(){stop();setTurnId(group.start);setHistory([]);setSelected(null)}
  return <section className="foundation-question sle-branching-dialogue" aria-label="Interactive dialogue">
   <h4>{group.prompt}</h4><p>{group.situation}</p>
   {history.map((h,i)=><div className="sle-dialogue-turn" key={i}><p><strong>Staff:</strong> {h.staff}</p><p><strong>You:</strong> {h.answer}</p><p className="muted">{h.feedback}</p></div>)}
