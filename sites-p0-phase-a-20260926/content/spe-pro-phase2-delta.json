@@ -1978,7 +1978,7 @@
       "reviewedDesign": "**Guided listening — PRO-B1-01-GUIDED-FOCUS-01**: three items reuse the same approved teaching recording, but only if exact audio has clearly separable WE, BLUE and TODAY takes. The production handoff must provide reviewed take boundaries and verify that no preceding take or label is heard/shown as an answer cue; no new timestamps invented here. Replay the isolated take, then choose “who / colour / time”; reveal the corresponding sentence with focus highlighted and the communicative explanation above. G1=BLUE (colour); G2=TODAY (time); G3=WE (who). This is model-based guided recognition, not independent audio assessment even if replay is hidden until Check. If reviewed segmentation is unavailable, retain labelled whole-track replay plus a **non-scored** self-check: listen to the model, pause and say which idea is prominent in each take; show the labels as teaching support, not a quiz. No automatic correctness or listening result for fallback. No production assets created in this packet."
     },
     {
-      "id": "PRO-B1-02-GUIDED-CONTOUR-01:",
+      "id": "PRO-B1-02-GUIDED-CONTOUR-01",
       "lessonId": "PRO-B1-02",
       "evidence_weight": 0,
       "mode": "labelled-whole-track-fallback",
