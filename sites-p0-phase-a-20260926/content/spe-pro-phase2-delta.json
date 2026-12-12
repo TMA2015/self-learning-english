@@ -1,0 +1,1989 @@
+{
+  "version": "1.40.0",
+  "baseVersion": "1.39.0",
+  "baseDigest": "39af4512b3e8892cf5392c108828a4cd456b8561a7147d0641593a31f72a8057",
+  "packet": "SLE-SPE-PRO-PHASE2-R1",
+  "packetSha256": "137428640ead2299a2b443de47ae04b9924fc399a6b1266c45fe65154deb6c7a",
+  "academicVerdict": "PASS",
+  "lessons": [
+    {
+      "id": "SPE-A1-01",
+      "explanation": {
+        "en": "**Knowledge**\n\nYou meet someone at a new club. You can start with a greeting, say the name you want to use, give one everyday detail, and ask a simple question. Listen to the answer before saying something else. You can use an imaginary name and hobby. Never share private contact details.\n\n| Purpose | Useful words |\n|---|---|\n| Greet | Hi! / Hello! |\n| Introduce | I'm … / My name is … |\n| Share a detail | I like … / My favourite subject is … |\n| Ask and respond | What do you like? / And you? / Me too! |\n| Close | Nice to meet you. / Nice to meet you, too. |\n\n**Worked model — first art club meeting**:\n\nA: Hi! I'm Alex. I like painting.\n\nB: Hello, Alex. I'm Sam. I like making posters.\n\nA: What colours do you like?\n\nB: I like blue and green. And you?\n\nA: I like green, too. Nice to meet you!\n\nB: Nice to meet you, too.\n\nNotice how Alex asks a question, then answers Sam's question. A short answer is fine. If you forget a word, use a simple word you know. Plan three keywords: name, interest, question. Do not read the model word for word.",
+        "vi": "Một phần giới thiệu đơn giản có thể rất ngắn: chào hỏi, tên muốn được gọi, một thông tin an toàn như sở thích hoặc môn học yêu thích, rồi hỏi người kia một câu. Không cần chia sẻ địa chỉ, số điện thoại hay họ tên đầy đủ. Chỉ ghi vài từ khóa rồi nói tự nhiên."
+      },
+      "questions": [
+        {
+          "id": "SPE-A1-01-Q1",
+          "prompt": "You meet a new partner at a game club. What is the best first sentence?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I like games, too."
+            },
+            {
+              "id": "B",
+              "text": "Hello! I'm Pat."
+            },
+            {
+              "id": "C",
+              "text": "See you next week."
+            },
+            {
+              "id": "D",
+              "text": "Thanks for the game."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "greet and introduce yourself first; the others fit later turns."
+          }
+        },
+        {
+          "id": "SPE-A1-01-Q2",
+          "prompt": "Which sentence gives a safe everyday detail about an interest?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I'm thirteen."
+            },
+            {
+              "id": "B",
+              "text": "My lesson is at nine."
+            },
+            {
+              "id": "C",
+              "text": "I like making models."
+            },
+            {
+              "id": "D",
+              "text": "My name is Jo."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "this gives an interest without private contact information; the others do not answer about an interest."
+          }
+        },
+        {
+          "id": "SPE-A1-01-Q3",
+          "prompt": "Your partner says, “I like swimming.” Which question keeps the conversation about their hobby?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Where do you swim?"
+            },
+            {
+              "id": "B",
+              "text": "What time is the class?"
+            },
+            {
+              "id": "C",
+              "text": "What colour is your bag?"
+            },
+            {
+              "id": "D",
+              "text": "Who is your teacher?"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "asks a relevant follow-up about swimming."
+          }
+        },
+        {
+          "id": "SPE-A1-01-Q4",
+          "prompt": "Which order works for a first meeting with a new partner?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ask a question → close → greet → name"
+            },
+            {
+              "id": "B",
+              "text": "Name → close → greet → hobby"
+            },
+            {
+              "id": "C",
+              "text": "Hobby → close → name → question"
+            },
+            {
+              "id": "D",
+              "text": "Greet → name → hobby → question"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "introduces you before inviting the other person to speak."
+          }
+        }
+      ],
+      "oral": {
+        "id": "SPE-A1-01-Q5",
+        "prompt": "At a fictional sports club, greet a new partner, use a made-up first name, say one interest, then ask about their interest. Answer “What do you like doing at weekends?” Speak for about 20–40 seconds, or stop when complete. Optional check: greeting and name; safe detail; clear question; relevant answer. No required note or recording.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": "A: Hi! I'm Alex. I like painting.\nB: Hello, Alex. I'm Sam. I like making posters.\nA: What colours do you like?\nB: I like blue and green. And you?\nA: I like green, too. Nice to meet you!\nB: Nice to meet you, too."
+    },
+    {
+      "id": "SPE-A2-01",
+      "explanation": {
+        "en": "**Knowledge**\n\nA routine is something you do regularly. Help your listener follow the day by using time phrases and a clear order. Choose two or three activities, not a long list. Say why you enjoy one activity. Use the present simple for habits. If you usually do something, you can say *I usually …*; do not change to the past just because you describe a sequence.\n\n| Function | Useful language |\n|---|---|\n| Start in time | On Saturdays … / After school … |\n| Connect actions | First … / Then … / After that … |\n| Add frequency | I usually … / I sometimes … |\n| Explain | I enjoy … because … |\n| Finish | Finally … / That's how I spend … |\n\n**Worked model — a Sunday market visit**:\n\nA: What do you usually do on Sunday mornings?\n\nB: I visit the market with my uncle. First, we buy some fruit. Then we look at the flower stalls. I enjoy that because the flowers are beautiful. After that, we go home.\n\nA: Do you go there every week?\n\nB: Usually, but sometimes we stay at home.\n\nThe time phrase sets the scene; *then* connects actions; *because* gives a reason. The follow-up adds frequency rather than repeating the whole talk. Plan time → actions → reason.",
+        "vi": "Lập ba ý, nói tự nhiên; chỉ ghi âm chưa đủ để chấm kỹ năng nói."
+      },
+      "questions": [
+        {
+          "id": "SPE-A2-01-Q1",
+          "prompt": "Which order best explains a regular evening?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Favourite activity → unrelated weekend → dinner"
+            },
+            {
+              "id": "B",
+              "text": "End → first activity → unrelated detail"
+            },
+            {
+              "id": "C",
+              "text": "Time → two connected activities → reason"
+            },
+            {
+              "id": "D",
+              "text": "Reason → different day → introduction"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "the listener gets the time, sequence and reason."
+          }
+        },
+        {
+          "id": "SPE-A2-01-Q3",
+          "prompt": "You finish homework at five and practise the piano at six. Which sentence connects the actions in that order?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I practise the piano before I finish homework."
+            },
+            {
+              "id": "B",
+              "text": "I finish homework, then I practise the piano."
+            },
+            {
+              "id": "C",
+              "text": "I practise the piano while I finish homework."
+            },
+            {
+              "id": "D",
+              "text": "I finish homework because I practise the piano."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "*then* signals the stated sequence."
+          },
+          "skill_tags": [
+            "speaking.organization"
+          ]
+        },
+        {
+          "id": "SPE-A2-01-Q4",
+          "prompt": "Which sentence explains why a usual activity is enjoyable?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I play chess on Fridays."
+            },
+            {
+              "id": "B",
+              "text": "Then I play chess."
+            },
+            {
+              "id": "C",
+              "text": "I sometimes play chess with Lee."
+            },
+            {
+              "id": "D",
+              "text": "I enjoy chess because I like solving problems."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "*because* adds a reason, not time or frequency."
+          },
+          "skill_tags": [
+            "speaking.idea_development"
+          ]
+        },
+        {
+          "id": "SPE-A2-01-Q5",
+          "prompt": "A friend asks, “Do you read every evening?” Which answer directly adds a useful frequency detail?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Usually, but not when I have a lot of homework."
+            },
+            {
+              "id": "B",
+              "text": "I have a book about space."
+            },
+            {
+              "id": "C",
+              "text": "I read at the library yesterday."
+            },
+            {
+              "id": "D",
+              "text": "My friend enjoys reading."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "answers the frequency question and explains the exception."
+          },
+          "skill_tags": [
+            "speaking.task_response"
+          ]
+        }
+      ],
+      "oral": {
+        "id": "SPE-A2-01-Q2",
+        "prompt": "Describe a normal weekday. Use two time expressions, two connected actions, and one reason you enjoy an activity. Follow-up: “Is your routine different at weekends?” Answer aloud. Optional 30–60 seconds; check sequence, habitual language, reason and direct follow-up. No recording or required text.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": "A: What do you usually do on Sunday mornings?\nB: I visit the market with my uncle. First, we buy some fruit. Then we look at the flower stalls. I enjoy that because the flowers are beautiful. After that, we go home.\nA: Do you go there every week?\nB: Usually, but sometimes we stay at home."
+    },
+    {
+      "id": "SPE-B1-01",
+      "explanation": {
+        "en": "**Knowledge**\n\nAn opinion is more useful when a listener knows why you hold it. State a position, give a reason, and illustrate how the reason works in one concrete example. You can acknowledge a different view without changing your mind. Avoid repeating the opinion as its own reason: *I prefer it because it is better* does not explain much. Choose a reason that matters in the situation.\n\n| Function | Useful language |\n|---|---|\n| State a view | I'd prefer … / In my view … |\n| Support | One reason is that … / This would help because … |\n| Illustrate | For instance … / Imagine … |\n| Qualify | That said, … / It might be better if … |\n| Follow-up | Yes, in that case … / It depends on … |\n\n**Worked model — trees in a public square**:\n\nA: Would you prefer more trees or a larger open area in the square?\n\nB: I'd prefer more trees. They provide shade, so people can stay outside comfortably. For instance, someone waiting for a friend could sit out of the sun.\n\nA: What about large outdoor events?\n\nB: An open area might be better for a large event. We could keep part of the square clear.\n\nThe position is clear, the example shows a concrete benefit, and the final answer responds to the concern. Plan position → reason → example → exception.",
+        "vi": "Trình bày quan điểm, lý do và ví dụ; không cần nói thật nhanh."
+      },
+      "questions": [
+        {
+          "id": "SPE-B1-01-Q1",
+          "prompt": "Which opinion about a school repair club is best supported?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A repair club would be better than a games club."
+            },
+            {
+              "id": "B",
+              "text": "I prefer a repair club because it is my first choice."
+            },
+            {
+              "id": "C",
+              "text": "I prefer a repair club because students could learn to fix broken everyday objects."
+            },
+            {
+              "id": "D",
+              "text": "A repair club and a games club are different activities."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "gives a reason related to learning, rather than just stating a preference."
+          }
+        },
+        {
+          "id": "SPE-B1-01-Q3",
+          "prompt": "You argue that a reading corner could help students relax. Which example illustrates that reason?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The room has three windows."
+            },
+            {
+              "id": "B",
+              "text": "A student could read quietly there during a busy lunch break."
+            },
+            {
+              "id": "C",
+              "text": "Some students have different hobbies."
+            },
+            {
+              "id": "D",
+              "text": "The school opens at eight."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "connects an actual use to the benefit."
+          },
+          "skill_tags": [
+            "speaking.idea_development"
+          ]
+        },
+        {
+          "id": "SPE-B1-01-Q4",
+          "prompt": "Which sentence acknowledges a limitation of a proposed school garden?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A garden is a great idea, so it must succeed."
+            },
+            {
+              "id": "B",
+              "text": "We need plants because gardens have plants."
+            },
+            {
+              "id": "C",
+              "text": "The garden would be outside the building."
+            },
+            {
+              "id": "D",
+              "text": "A garden would be useful, although it would need regular care."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "recognises a relevant practical limitation."
+          },
+          "skill_tags": [
+            "speaking.vocabulary"
+          ]
+        },
+        {
+          "id": "SPE-B1-01-Q5",
+          "prompt": "You favour a weekly club meeting. A classmate asks, “What if some members are busy that day?” Which reply addresses the concern?",
+          "options": [
+            {
+              "id": "A",
+              "text": "We could offer an alternative meeting time for those members."
+            },
+            {
+              "id": "B",
+              "text": "I still prefer a weekly club meeting."
+            },
+            {
+              "id": "C",
+              "text": "The club has a name and a room."
+            },
+            {
+              "id": "D",
+              "text": "We met last Wednesday."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "directly proposes a way to include busy members."
+          },
+          "skill_tags": [
+            "speaking.task_response"
+          ]
+        },
+        {
+          "id": "SPE-B1-01-Q6",
+          "prompt": "Which short plan develops a reason rather than repeating it?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Claim → same claim in different words → close"
+            },
+            {
+              "id": "B",
+              "text": "Example with no position → unrelated fact → close"
+            },
+            {
+              "id": "C",
+              "text": "Position → reason → specific example of the benefit"
+            },
+            {
+              "id": "D",
+              "text": "Position → three unrelated facts → position"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "the example makes the reason meaningful."
+          },
+          "skill_tags": [
+            "speaking.idea_development"
+          ]
+        }
+      ],
+      "oral": {
+        "id": "SPE-B1-01-Q2",
+        "prompt": "Is learning with other people more motivating than learning alone? Choose a view, a reason and a concrete example. Answer: “When might the other option be better?” Optional 60–90 seconds; check position, reason, example and qualification. Notes are optional; no recording or oral score.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": "A: Would you prefer more trees or a larger open area in the square?\nB: I'd prefer more trees. They provide shade, so people can stay outside comfortably. For instance, someone waiting for a friend could sit out of the sun.\nA: What about large outdoor events?\nB: An open area might be better for a large event. We could keep part of the square clear."
+    },
+    {
+      "id": "SPE-B1-02",
+      "explanation": {
+        "en": "**Knowledge**\n\nChoose criteria that are relevant to both options, such as cost, time, convenience or how much support you get. Compare each option using those criteria. State a preference, explain why those criteria matter to you, and acknowledge a useful feature of the other choice. A follow-up may change one condition; consider whether that changes your preference.\n\n| Function | Useful language |\n|---|---|\n| Compare | … is more flexible than … / whereas … |\n| Prefer | I'd choose … because … |\n| Balance | Both …, but … / However, … |\n| Condition | If …, I might choose … instead. |\n\n**Worked model — a craft workshop or an online demonstration**. Fictional facts: the workshop offers hands-on help and more materials; the online demonstration is available at home but has no live help.\n\nA: Which would you choose this afternoon?\n\nB: I'd choose the workshop because I could try the techniques with someone there to help. The online demonstration is more flexible, however, and I could watch it at home.\n\nA: What if you only had twenty minutes?\n\nB: I'd probably watch the demonstration because I wouldn't need to travel.\n\nThe comparison uses practical support and convenience; the final answer adapts to a changed condition. Avoid comparing unrelated details or treating the other option as worthless.",
+        "vi": "Khi so sánh ở B1, hãy chọn hai hoặc ba tiêu chí quan trọng thay vì liệt kê mọi chi tiết. So sánh, nêu lựa chọn và giải thích lý do. Có thể công nhận một ưu điểm của phương án còn lại. Với câu hỏi phụ, trả lời trực tiếp trước rồi thêm lý do hoặc ví dụ."
+      },
+      "questions": [
+        {
+          "id": "SPE-B1-02-Q1",
+          "prompt": "Two courses: a weekday class meets twice a week; a weekend class meets once. Which sentence compares frequency accurately?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Both classes meet at the weekend."
+            },
+            {
+              "id": "B",
+              "text": "The weekday class meets more often than the weekend class."
+            },
+            {
+              "id": "C",
+              "text": "The weekend class is always easier."
+            },
+            {
+              "id": "D",
+              "text": "The classes are different because one has a name."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "compares the same criterion using the supplied facts."
+          }
+        },
+        {
+          "id": "SPE-B1-02-Q2",
+          "prompt": "A local sports club costs less; a larger club has more equipment. You have a small budget. Which preference is supported?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I'd choose the larger club because it costs less."
+            },
+            {
+              "id": "B",
+              "text": "Both clubs have equipment, so I cannot choose."
+            },
+            {
+              "id": "C",
+              "text": "I'd choose the local club because keeping costs low matters to me."
+            },
+            {
+              "id": "D",
+              "text": "I'd choose the local club because it has more equipment."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "the reason matches the stated budget and facts."
+          }
+        },
+        {
+          "id": "SPE-B1-02-Q3",
+          "prompt": "A group meeting includes live discussion and is fixed at four; an individual online activity can be done later. Which acknowledges the alternative fairly?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Online work is always better."
+            },
+            {
+              "id": "B",
+              "text": "The group meeting has a time."
+            },
+            {
+              "id": "C",
+              "text": "The online activity has no value."
+            },
+            {
+              "id": "D",
+              "text": "The group meeting gives immediate discussion, but the online activity offers more flexibility."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "identifies a relevant benefit of each."
+          }
+        },
+        {
+          "id": "SPE-B1-02-Q4",
+          "prompt": "“The evening class is convenient for me. ___, the morning class is cheaper.” Which linker fits?",
+          "options": [
+            {
+              "id": "A",
+              "text": "However"
+            },
+            {
+              "id": "B",
+              "text": "Therefore"
+            },
+            {
+              "id": "C",
+              "text": "For example"
+            },
+            {
+              "id": "D",
+              "text": "As a result"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "contrasts two criteria rather than expressing cause or example."
+          }
+        },
+        {
+          "id": "SPE-B1-02-Q5",
+          "prompt": "You prefer walking to a nearby shop. Your friend asks what you would do in heavy rain. Which reply responds directly?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I usually walk to that shop."
+            },
+            {
+              "id": "B",
+              "text": "I'd take the bus instead if the rain were heavy."
+            },
+            {
+              "id": "C",
+              "text": "The shop sells fruit."
+            },
+            {
+              "id": "D",
+              "text": "Walking and rain are different."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "changes the choice when the condition changes."
+          }
+        }
+      ],
+      "oral": {
+        "id": "SPE-B1-02-Q6",
+        "prompt": "Compare studying in a quiet library with studying in a café. Use two relevant criteria, a preference and a fair advantage of the other option. Follow-up: “What might make you change your choice?” Optional 60–90 seconds. Check shared criteria, supported choice and response to condition. No required recording or note.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": "A: Which would you choose this afternoon?\nB: I'd choose the workshop because I could try the techniques with someone there to help. The online demonstration is more flexible, however, and I could watch it at home.\nA: What if you only had twenty minutes?\nB: I'd probably watch the demonstration because I wouldn't need to travel."
+    },
+    {
+      "id": "SPE-B1-03",
+      "explanation": {
+        "en": "**Knowledge**\n\nMake a practical problem clear: what is happening, who or what is affected, and why it matters. Choose a solution people could actually try, not a vague wish. Explain how the solution would help. When a listener raises a concern, respond to that specific concern; adjust your suggestion if needed.\n\n| Function | Useful language |\n|---|---|\n| Problem | There aren't enough … / The problem is that … |\n| Effect | As a result, … / This means that … |\n| Solution | We could … / One practical idea is to … |\n| Reason | This would help because … |\n| Concern | If that happens, we could … |\n\n**Worked model — a school plant-care rota**:\n\nA: Some of the classroom plants are drying out. What could we do?\n\nB: Nobody knows whose turn it is to water them, so some plants get missed. We could make a weekly rota and check off each day. That would help because everyone would know their turn.\n\nA: What if a student is absent?\n\nB: We could ask a second student to cover that day.\n\nThe problem and cause are specific, the effect matters, and the solution has a workable method. The follow-up addresses absence rather than restating the original idea.",
+        "vi": "Với bài nói B1 dạng vấn đề–giải pháp, hãy nêu vấn đề, giải thích ảnh hưởng, đề xuất một giải pháp thực tế và nêu lý do. Sau đó trả lời trực tiếp một mối lo hoặc câu hỏi phụ. Không cần nói quá dài; bố cục rõ và lý do cụ thể quan trọng hơn."
+      },
+      "questions": [
+        {
+          "id": "SPE-B1-03-Q1",
+          "prompt": "Which statement identifies a specific difficulty at a shared art room?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The art room is used by several classes."
+            },
+            {
+              "id": "B",
+              "text": "Some paintbrushes are large and some are small."
+            },
+            {
+              "id": "C",
+              "text": "Clean brushes are often mixed with used ones, so students cannot find a clean brush."
+            },
+            {
+              "id": "D",
+              "text": "Art activities are popular at the school."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "identifies a concrete difficulty and its immediate effect."
+          }
+        },
+        {
+          "id": "SPE-B1-03-Q2",
+          "prompt": "A club's timetable is posted too late. Which effect is most relevant?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Members may miss meetings because they cannot plan ahead."
+            },
+            {
+              "id": "B",
+              "text": "The timetable is printed on paper."
+            },
+            {
+              "id": "C",
+              "text": "The club meets in a room."
+            },
+            {
+              "id": "D",
+              "text": "Some members like other clubs."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "explains the consequence of late information."
+          }
+        },
+        {
+          "id": "SPE-B1-03-Q3",
+          "prompt": "The art room has clean and used brushes mixed together. Which solution is specific and feasible?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ask every student to buy new brushes immediately."
+            },
+            {
+              "id": "B",
+              "text": "Label two containers and put used brushes in the washing container."
+            },
+            {
+              "id": "C",
+              "text": "Stop all painting activities permanently."
+            },
+            {
+              "id": "D",
+              "text": "Write a long report about different paint colours."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "separates the brushes with a practical low-cost method."
+          }
+        },
+        {
+          "id": "SPE-B1-03-Q4",
+          "prompt": "“We could label the containers ___ students would know where to put the brushes.” Which linker gives the reason?",
+          "options": [
+            {
+              "id": "A",
+              "text": "although"
+            },
+            {
+              "id": "B",
+              "text": "whereas"
+            },
+            {
+              "id": "C",
+              "text": "meanwhile"
+            },
+            {
+              "id": "D",
+              "text": "because"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "introduces the reason the suggestion would help."
+          }
+        },
+        {
+          "id": "SPE-B1-03-Q5",
+          "prompt": "You propose a quiet period in a shared room. Someone asks, “What about students who need to discuss their work?” Which response is most useful?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Discussion is part of some projects."
+            },
+            {
+              "id": "B",
+              "text": "We should have a quiet period every day."
+            },
+            {
+              "id": "C",
+              "text": "We could set aside a separate discussion area or time."
+            },
+            {
+              "id": "D",
+              "text": "The room has several tables."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "adapts the proposal to the concern."
+          }
+        }
+      ],
+      "oral": {
+        "id": "SPE-B1-03-Q6",
+        "prompt": "A shared school study space is often noisy. Explain the problem and effect, propose one workable solution, and give a reason. Follow-up: “What could you change if other students need the same space?” Optional 60–90 seconds; check specificity, effect, feasible plan, reason and follow-up. No mandatory note or recording.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": "A: Some of the classroom plants are drying out. What could we do?\nB: Nobody knows whose turn it is to water them, so some plants get missed. We could make a weekly rota and check off each day. That would help because everyone would know their turn.\nA: What if a student is absent?\nB: We could ask a second student to cover that day."
+    },
+    {
+      "id": "PRO-A2-01",
+      "explanation": {
+        "en": "**Knowledge**\n\nListen to the existing word model first, if available. The vowel in *sheep* /ʃiːp/ is usually more close and front than the vowel in *ship* /ʃɪp/, which is slightly more open and relaxed. /iː/ is often longer, but duration also depends on the following sound and the speaker. Do not try to distinguish them by length alone. Both are single vowel sounds in the target model; practise a small, comfortable tongue movement rather than stretching your mouth or shouting.\n\n| Sound | Model words | Notice |\n|---|---|---|\n| /iː/ | sheep, leave | tongue relatively high and forward |\n| /ɪ/ | ship, live (verb) | tongue slightly lower and less front |\n\n**Model**\n\nHere *live* means reside /lɪv/, not the adjective /laɪv/. Listen to the two words, pause, repeat, then repeat the short sentences. The spelling is a clue in some words, not a universal rule.",
+        "vi": "Luyện phân biệt chất lượng nguyên âm /iː/ và /ɪ/ qua âm thanh mẫu; không chỉ dựa vào độ dài. Không tự gán điểm phát âm từ việc luyện nói."
+      },
+      "questions": [
+        {
+          "id": "PRO-A2-01-Q1",
+          "prompt": "Which written pair is a minimal vowel contrast in the target pronunciation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "tea / tree"
+            },
+            {
+              "id": "B",
+              "text": "reach / rich"
+            },
+            {
+              "id": "C",
+              "text": "pin / pink"
+            },
+            {
+              "id": "D",
+              "text": "beat / beats"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "reach /riːtʃ/ and rich /rɪtʃ/ share the surrounding consonants; only the vowel differs."
+          }
+        },
+        {
+          "id": "PRO-A2-01-Q2",
+          "prompt": "Which word normally has /iː/ in the target pronunciation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "hill"
+            },
+            {
+              "id": "B",
+              "text": "still"
+            },
+            {
+              "id": "C",
+              "text": "deep"
+            },
+            {
+              "id": "D",
+              "text": "thin"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "deep /diːp/ has /iː/; the others have /ɪ/."
+          }
+        },
+        {
+          "id": "PRO-A2-01-Q4",
+          "prompt": "Which word normally has /ɪ/?",
+          "options": [
+            {
+              "id": "A",
+              "text": "lip"
+            },
+            {
+              "id": "B",
+              "text": "meal"
+            },
+            {
+              "id": "C",
+              "text": "dream"
+            },
+            {
+              "id": "D",
+              "text": "team"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "lip /lɪp/ uses /ɪ/; the other words use /iː/."
+          },
+          "skill_tags": [
+            "pronunciation.sound_awareness"
+          ]
+        },
+        {
+          "id": "PRO-A2-01-Q5",
+          "prompt": "What is a useful way to practise the contrast?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Make /iː/ loud and /ɪ/ quiet."
+            },
+            {
+              "id": "B",
+              "text": "Use the number of written letters as the only clue."
+            },
+            {
+              "id": "C",
+              "text": "Hold both sounds for exactly the same time in every sentence."
+            },
+            {
+              "id": "D",
+              "text": "Listen to a model and notice vowel quality as well as duration."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "vowel quality and context matter; loudness, spelling and rigid timing are unreliable."
+          },
+          "skill_tags": [
+            "pronunciation.sound_awareness"
+          ]
+        }
+      ],
+      "oral": {
+        "id": "PRO-A2-01-Q3",
+        "prompt": "Play the teaching model. Repeat each word slowly, then say “I see a sheep” and “I see a ship” at a comfortable pace. Self-check: can I hear a difference in the vowel? Can I say both without forcing the sound? Try *fill* and *feel* aloud as a new pair. No recording or typed response is required. If audio is unavailable, defer the listening/repetition activity.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": null
+    },
+    {
+      "id": "PRO-A2-02",
+      "explanation": {
+        "en": "**Knowledge**\n\nIn many English words with two syllables, one syllable is more prominent. It may be longer, clearer, higher or lower in pitch, or a little louder. You do not need to shout. The other syllable may have a reduced vowel. Listen to the whole word to hear the pattern, then say it naturally. Stress can depend on the word; spelling and capital letters alone do not tell you where it belongs. Capitals below are only teaching marks.\n\n| Pattern | Model examples |\n|---|---|\n| First syllable stronger | TAble, WINdow, DOCtor |\n| Second syllable stronger | hoTEL, beGIN, reLAX |\n\n**Model**\n\nListen to each word, tap gently on the prominent syllable, then repeat the phrases. In phrases, the prominence of the whole word may change with the message; the lexical stress pattern remains useful.",
+        "vi": "Trong từ hai âm tiết, thường có một âm tiết được nhấn mạnh hơn: có thể to hơn, dài hơn hoặc rõ hơn. Ví dụ TAble nhấn âm đầu, còn hoTEL nhấn âm sau. Cần nghe âm thanh mẫu thật trước khi luyện."
+      },
+      "questions": [
+        {
+          "id": "PRO-A2-02-Q1",
+          "prompt": "Which word normally has first-syllable stress?",
+          "options": [
+            {
+              "id": "A",
+              "text": "about"
+            },
+            {
+              "id": "B",
+              "text": "away"
+            },
+            {
+              "id": "C",
+              "text": "water"
+            },
+            {
+              "id": "D",
+              "text": "enjoy"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "WAter has initial stress; the other words normally have final stress."
+          }
+        },
+        {
+          "id": "PRO-A2-02-Q2",
+          "prompt": "Which word normally has second-syllable stress?",
+          "options": [
+            {
+              "id": "A",
+              "text": "morning"
+            },
+            {
+              "id": "B",
+              "text": "little"
+            },
+            {
+              "id": "C",
+              "text": "sister"
+            },
+            {
+              "id": "D",
+              "text": "today"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "toDAY has second-syllable stress; little normally has first-syllable stress."
+          }
+        },
+        {
+          "id": "PRO-A2-02-Q3",
+          "prompt": "What does the teaching mark in SUNny indicate?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The first syllable is stressed."
+            },
+            {
+              "id": "B",
+              "text": "The first syllable must be shouted."
+            },
+            {
+              "id": "C",
+              "text": "The second syllable is silent."
+            },
+            {
+              "id": "D",
+              "text": "The word has only one syllable."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "capitals here mark the prominent syllable, not shouting or a spelling rule."
+          }
+        },
+        {
+          "id": "PRO-A2-02-Q4",
+          "prompt": "Which pair normally has first-syllable stress in both words?",
+          "options": [
+            {
+              "id": "A",
+              "text": "alone / easy"
+            },
+            {
+              "id": "B",
+              "text": "teacher / simple"
+            },
+            {
+              "id": "C",
+              "text": "across / dinner"
+            },
+            {
+              "id": "D",
+              "text": "again / music"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "TEAcher and SIMple both have initial stress; each other pair includes a word with second-syllable stress."
+          }
+        }
+      ],
+      "oral": {
+        "id": "PRO-A2-02-Q5",
+        "prompt": "Play the model; repeat *table, window, hotel, relax* in the model phrases. Tap lightly on the stressed syllable if useful. Then say *a sunny day* and *come today*. Self-check: did I make the prominent syllable clear without shouting? Do not force equal loudness on all syllables. No required text or recording. If audio fails, skip the listening task.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": null,
+      "objectiveReplacement": {
+        "from": "Practise stressed words with an audio model before recording.",
+        "to": "Practise stressed words with an audio model before repeating them aloud."
+      }
+    },
+    {
+      "id": "PRO-B1-01",
+      "explanation": {
+        "en": "**Knowledge**\n\nSentence stress can highlight the part of the message that is new, corrected or contrasted. In a neutral sentence, content words often carry stress, but the most prominent word depends on what the listener already knows and what the speaker means. Grammar words can also be stressed for contrast. For example, *I said **TO** the station, not FROM it.* A short pause can separate meaningful thought groups; it does not replace stress.\n\n**Listen to the labelled teaching model**\n\n| Listener's question/contrast | Intended focus | What the listener learns |\n|---|---|---|\n| Who needs it? | **WE** need the blue folder today. | who |\n| Which colour? | We need the **BLUE** folder today. | colour |\n| When? | We need the blue folder **TODAY**. | time |\n\nAnother example (text only): *After the meeting / I'll send you the notes.* Pause after the first meaningful group if that helps the listener. Keep the rest of the sentence natural.",
+        "vi": "Trọng âm câu giúp người nghe nhận ra thông tin quan trọng. Danh từ, động từ chính, tính từ và trạng từ thường được nhấn rõ hơn; nhiều từ ngữ pháp ngắn thường nhẹ hơn. Người nói cũng có thể chuyển trọng âm để sửa hoặc đối lập một ý, ví dụ BLUE để đối lập với red."
+      },
+      "questions": [
+        {
+          "id": "PRO-B1-01-Q1",
+          "prompt": "“We booked the SMALL room, not the large one.” What does the marked focus convey?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The time of the booking."
+            },
+            {
+              "id": "B",
+              "text": "The person who booked."
+            },
+            {
+              "id": "C",
+              "text": "A contrast in room size."
+            },
+            {
+              "id": "D",
+              "text": "A change of location."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "SMALL contrasts with large."
+          }
+        },
+        {
+          "id": "PRO-B1-01-Q2",
+          "prompt": "Which statement is most accurate about sentence stress?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Grammar words can never be stressed."
+            },
+            {
+              "id": "B",
+              "text": "A content word may be prominent, but the intended contrast matters."
+            },
+            {
+              "id": "C",
+              "text": "Each noun is equally strong in every sentence."
+            },
+            {
+              "id": "D",
+              "text": "The longest written word always carries the focus."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "prominence depends on meaning and context."
+          }
+        },
+        {
+          "id": "PRO-B1-01-Q3",
+          "prompt": "Correct the idea that Ben called Maya. Which focus best expresses that Leo called Maya instead?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Leo CALLED Maya."
+            },
+            {
+              "id": "B",
+              "text": "Leo called MAYA."
+            },
+            {
+              "id": "C",
+              "text": "Leo called Maya YESTERDAY."
+            },
+            {
+              "id": "D",
+              "text": "LEO called Maya."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "contrasts the person who called, not the action, recipient or time."
+          }
+        },
+        {
+          "id": "PRO-B1-01-Q4",
+          "prompt": "Where is a useful thought-group break in “When the rain stops we can start the match”?",
+          "options": [
+            {
+              "id": "A",
+              "text": "When the rain stops / we can start the match."
+            },
+            {
+              "id": "B",
+              "text": "When / the rain stops we can start the match."
+            },
+            {
+              "id": "C",
+              "text": "When the rain / stops we can start the match."
+            },
+            {
+              "id": "D",
+              "text": "When the rain stops we can start / the match."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "separates the time clause and main message naturally."
+          }
+        },
+        {
+          "id": "PRO-B1-01-Q5",
+          "prompt": "A listener thinks the bus leaves at six. Which text focus corrects the time to seven?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The BUS leaves at seven."
+            },
+            {
+              "id": "B",
+              "text": "The bus LEAVES at seven."
+            },
+            {
+              "id": "C",
+              "text": "The bus leaves at SEVEN."
+            },
+            {
+              "id": "D",
+              "text": "THE bus leaves at seven."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "contrasts the departure time."
+          }
+        }
+      ],
+      "oral": {
+        "id": "PRO-B1-01-Q6",
+        "prompt": "Replay the approved model. Say “We need the blue folder today” three times, highlighting who, colour and time respectively. Then try “They want the small box tomorrow,” changing the focus for who, size and time. Self-check: does each version make the intended correction clear? Keep unstressed words natural. If the audio is unavailable, skip imitation rather than claim that sound was assessed. No required recording/text, score or evidence.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": null
+    },
+    {
+      "id": "PRO-B1-02",
+      "explanation": {
+        "en": "**Knowledge**\n\nIntonation is how pitch moves across a phrase. Many ordinary information-seeking wh- questions end with a falling contour, and many neutral yes/no questions end with a rise. A rise on a short phrase can signal checking or confirming. These are common tendencies, not rules that always apply. Intonation also depends on discourse, politeness, regional variety and speaker intention. A fall may occur in a yes/no question, and a rise in a wh- question may signal checking or an invitation to elaborate. Listen to context rather than decide from punctuation alone.\n\n| Situation | Labelled example | Common pattern in this model |\n|---|---|---|\n| Ask for information | Where is the meeting room? | falling ↘ |\n| Ask whether something is true | Is the meeting at three? | rising ↗ |\n| Check a detail just heard | Room fourteen? | rising ↗ |\n\nThe same words can have a different contour in another context; no universal rule is claimed.",
+        "vi": "Ngữ điệu là sự lên xuống của giọng trong một cụm nói. Nhiều câu hỏi wh- thông thường có xu hướng xuống giọng, còn câu hỏi yes/no thường lên giọng. Người nói cũng có thể lên giọng để kiểm tra hoặc xác nhận thông tin. Đây là xu hướng phổ biến chứ không phải luật tuyệt đối; ngữ cảnh và ý định người nói rất quan trọng."
+      },
+      "questions": [
+        {
+          "id": "PRO-B1-02-Q1",
+          "prompt": "Which question often has a rising contour when neutrally asking for yes/no information?",
+          "options": [
+            {
+              "id": "A",
+              "text": "When does the bus leave?"
+            },
+            {
+              "id": "B",
+              "text": "Did you bring your lunch?"
+            },
+            {
+              "id": "C",
+              "text": "How does this work?"
+            },
+            {
+              "id": "D",
+              "text": "Where can I put my bag?"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "this is a neutral yes/no question; rising is common, not obligatory."
+          }
+        },
+        {
+          "id": "PRO-B1-02-Q2",
+          "prompt": "Which question often has a falling contour when asking for new information neutrally?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Is that your pencil?"
+            },
+            {
+              "id": "B",
+              "text": "Are you ready?"
+            },
+            {
+              "id": "C",
+              "text": "We start at ten?"
+            },
+            {
+              "id": "D",
+              "text": "What did you find at the market?"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "ordinary wh- information questions commonly fall; other contours are possible."
+          }
+        },
+        {
+          "id": "PRO-B1-02-Q3",
+          "prompt": "A friend says “Gate seven?” with a rise after hearing the gate number. What are they likely doing in that context?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Checking that they heard the right number."
+            },
+            {
+              "id": "B",
+              "text": "Giving a full travel announcement."
+            },
+            {
+              "id": "C",
+              "text": "Saying they have definitely finished travelling."
+            },
+            {
+              "id": "D",
+              "text": "Asking for an unrelated address."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "the short repeated detail and context suggest confirmation."
+          }
+        },
+        {
+          "id": "PRO-B1-02-Q4",
+          "prompt": "Which statement best describes intonation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A question mark tells us the exact pitch movement."
+            },
+            {
+              "id": "B",
+              "text": "All speakers use an identical pattern."
+            },
+            {
+              "id": "C",
+              "text": "Common contours depend on context and intention, not a fixed rule for every question."
+            },
+            {
+              "id": "D",
+              "text": "Pitch does not help communicate a speaker's intention."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "intonation varies with meaning and delivery."
+          }
+        },
+        {
+          "id": "PRO-B1-02-Q5",
+          "prompt": "Why is listening to an utterance in context useful when practising intonation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "It makes all question types sound the same."
+            },
+            {
+              "id": "B",
+              "text": "It lets you hear how pitch and meaning work together."
+            },
+            {
+              "id": "C",
+              "text": "It replaces the need to know what words mean."
+            },
+            {
+              "id": "D",
+              "text": "It proves your own pronunciation is correct."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "the recording illustrates delivery and context; it does not assess the learner's production."
+          }
+        }
+      ],
+      "oral": {
+        "id": "PRO-B1-02-Q6",
+        "prompt": "Replay the model and imitate each contour gently. Then try a new situation: ask for a club room (“Where is the club room?”), ask if it is open (“Is it open today?”), and check a room number just heard (“Room eight?”). Self-check: did the question sound appropriate to the situation? Do not force a rise/fall when speaking naturally. No required note, recording or automatic pronunciation score. Skip imitation if the model is unavailable.",
+        "pending_message": "Optional rehearsal only. No automatic speaking, pronunciation or CEFR score is assigned."
+      },
+      "modelScript": null
+    }
+  ],
+  "guidedDialogues": [
+    {
+      "id": "SPE-A1-01-GUIDED-DIALOGUE-01",
+      "lessonId": "SPE-A1-01",
+      "kind": "dialogue",
+      "situation": "new library club, fictional names",
+      "prompt": "Choose a reply, then try saying it aloud.",
+      "start": "1",
+      "turns": [
+        {
+          "id": "1",
+          "staff": "Hello! I'm Robin.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Hi! I'm Jamie.",
+              "next": "2A",
+              "feedback": "friendly introduction"
+            },
+            {
+              "id": "B",
+              "text": "Hello! My name is Casey.",
+              "next": "2B",
+              "feedback": "clear introduction"
+            },
+            {
+              "id": "C",
+              "text": "See you tomorrow.",
+              "next": null,
+              "feedback": "greet and introduce yourself before leaving"
+            }
+          ]
+        },
+        {
+          "id": "2A",
+          "staff": "What do you like reading?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "I like stories.",
+              "next": "3",
+              "feedback": "answers the question"
+            },
+            {
+              "id": "B",
+              "text": "I like comics. And you?",
+              "next": "3",
+              "feedback": "answers and returns the question"
+            },
+            {
+              "id": "C",
+              "text": "My name is Jamie.",
+              "next": null,
+              "feedback": "you already gave your name; answer about reading"
+            }
+          ]
+        },
+        {
+          "id": "2B",
+          "staff": "Do you like books about animals?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Yes, I do.",
+              "next": "3",
+              "feedback": "clear answer"
+            },
+            {
+              "id": "B",
+              "text": "I like books about birds.",
+              "next": "3",
+              "feedback": "relevant detail"
+            },
+            {
+              "id": "C",
+              "text": "It's Monday.",
+              "next": null,
+              "feedback": "answer about books"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "staff": "I like adventure books. Nice to meet you!",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Nice to meet you, too.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "Thanks! See you at the club.",
+              "next": "end",
+              "feedback": "both close politely"
+            },
+            {
+              "id": "C",
+              "text": "What is a book?",
+              "next": null,
+              "feedback": "respond to the closing"
+            }
+          ]
+        }
+      ],
+      "end": "See you soon!",
+      "transfer": "introduce a fictional person at a music club using a new question.",
+      "evidence_weight": 0,
+      "placement": "post-submit-or-separate-guided",
+      "relatedSourceIds": []
+    },
+    {
+      "id": "SPE-A2-01-GUIDED-DIALOGUE-01",
+      "lessonId": "SPE-A2-01",
+      "kind": "dialogue",
+      "situation": "a weekend at the park",
+      "prompt": "Choose a reply, then try saying it aloud.",
+      "start": "1",
+      "turns": [
+        {
+          "id": "1",
+          "staff": "What do you usually do on Saturday afternoons?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "I go to the park with a friend.",
+              "next": "2A",
+              "feedback": "clear activity"
+            },
+            {
+              "id": "B",
+              "text": "I usually ride my bike in the park.",
+              "next": "2B",
+              "feedback": "habit plus place"
+            },
+            {
+              "id": "C",
+              "text": "I went to a museum last Tuesday.",
+              "next": null,
+              "feedback": "the question asks about a usual Saturday"
+            }
+          ]
+        },
+        {
+          "id": "2A",
+          "staff": "What do you do there?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "First we walk, then we play badminton.",
+              "next": "3",
+              "feedback": "sequence"
+            },
+            {
+              "id": "B",
+              "text": "We usually have a snack and play a game.",
+              "next": "3",
+              "feedback": "two connected details"
+            },
+            {
+              "id": "C",
+              "text": "Saturday is a day.",
+              "next": null,
+              "feedback": "give activities"
+            }
+          ]
+        },
+        {
+          "id": "2B",
+          "staff": "What do you do after your bike ride?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "I have a drink, then go home.",
+              "next": "3",
+              "feedback": "later actions"
+            },
+            {
+              "id": "B",
+              "text": "I usually meet my friend for a snack.",
+              "next": "3",
+              "feedback": "relevant detail"
+            },
+            {
+              "id": "C",
+              "text": "My bike is blue.",
+              "next": null,
+              "feedback": "answer what happens afterwards"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "staff": "Why do you enjoy your afternoons there?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Because I can relax with my friend.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "I like being outside because it helps me feel fresh.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "After that, I go home.",
+              "next": null,
+              "feedback": "give a reason, not another time step"
+            }
+          ]
+        }
+      ],
+      "end": "That sounds nice.",
+      "transfer": "describe a different usual afternoon using keywords, not the model.",
+      "evidence_weight": 0,
+      "placement": "post-submit-or-separate-guided",
+      "relatedSourceIds": []
+    },
+    {
+      "id": "SPE-B1-01-GUIDED-DIALOGUE-01",
+      "lessonId": "SPE-B1-01",
+      "kind": "dialogue",
+      "situation": "a youth club chooses a cooking or gardening activity",
+      "prompt": "Choose a reply, then try saying it aloud.",
+      "start": "1",
+      "turns": [
+        {
+          "id": "1",
+          "staff": "Which activity would you choose?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "I'd choose cooking because we could learn to make simple meals.",
+              "next": "2A",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "I'd choose gardening because we'd learn how plants grow.",
+              "next": "2B",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Both activities have names.",
+              "next": null,
+              "feedback": "make a choice and support it"
+            }
+          ]
+        },
+        {
+          "id": "2A",
+          "staff": "Can you give an example of a useful skill?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "We could learn to prepare a healthy lunch.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "We could practise measuring ingredients for a recipe.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Cooking is better because it is better.",
+              "next": null,
+              "feedback": "give a concrete example"
+            }
+          ]
+        },
+        {
+          "id": "2B",
+          "staff": "Can you give an example of what you might learn?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "We could learn how much water seedlings need.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "We could compare plants growing in sun and shade.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Gardening is a type of activity.",
+              "next": null,
+              "feedback": "give a concrete example"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "staff": "When might the other activity be a better choice?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "It might be better if more members wanted to learn that skill.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "We could choose it if we had the right materials and enough time.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "I already gave my opinion.",
+              "next": null,
+              "feedback": "respond to the alternative"
+            }
+          ]
+        }
+      ],
+      "end": "That gives us something to discuss.",
+      "transfer": "choose between a photography club and a drama club; provide your own reason and example.",
+      "evidence_weight": 0,
+      "placement": "post-submit-or-separate-guided",
+      "relatedSourceIds": []
+    },
+    {
+      "id": "SPE-B1-02-GUIDED-DIALOGUE-01",
+      "lessonId": "SPE-B1-02",
+      "kind": "dialogue",
+      "situation": "travel to a club event Fixed facts for dialogue: walking takes 25 minutes and costs nothing; bus usually takes 15 minutes including wait and costs a small fare; traffic can add time.",
+      "prompt": "Choose a reply, then try saying it aloud.",
+      "start": "1",
+      "turns": [
+        {
+          "id": "1",
+          "staff": "Which way would you choose to get there?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "I'd walk because it's free and I have enough time.",
+              "next": "2A",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "I'd take the bus because it's usually quicker.",
+              "next": "2B",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Both have something to do with travel.",
+              "next": null,
+              "feedback": "choose using a relevant criterion"
+            }
+          ]
+        },
+        {
+          "id": "2A",
+          "staff": "What's one advantage of the bus?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "It normally takes less time.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "It may be useful when we're in a hurry.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Walking is the only useful way to travel.",
+              "next": null,
+              "feedback": "recognise the other option's stated advantage"
+            }
+          ]
+        },
+        {
+          "id": "2B",
+          "staff": "What's one advantage of walking?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "It doesn't cost anything.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "We can leave without waiting for the bus.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "The bus is faster.",
+              "next": null,
+              "feedback": "give an advantage of walking"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "staff": "What if there's heavy traffic and we have thirty minutes?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Walking could be the more predictable choice.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "I'd check the bus delay, then walk if it might take more than twenty-five minutes.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "The bus is always faster, whatever happens.",
+              "next": null,
+              "feedback": "consider the changed condition"
+            }
+          ]
+        }
+      ],
+      "end": "Let's decide before we leave.",
+      "transfer": "compare borrowing a book and buying a second-hand book; create your own relevant criteria.",
+      "evidence_weight": 0,
+      "placement": "post-submit-or-separate-guided",
+      "relatedSourceIds": []
+    },
+    {
+      "id": "SPE-B1-03-GUIDED-DIALOGUE-01",
+      "lessonId": "SPE-B1-03",
+      "kind": "dialogue",
+      "situation": "shared club noticeboard, old announcements cover new ones",
+      "prompt": "Choose a reply, then try saying it aloud.",
+      "start": "1",
+      "turns": [
+        {
+          "id": "1",
+          "staff": "Why are people missing our club announcements?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Old notices cover the new ones, so members can't find important dates.",
+              "next": "2A",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "The board is crowded and the newest information is difficult to see.",
+              "next": "2B",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "The board is in the corridor.",
+              "next": null,
+              "feedback": "describe the specific difficulty and its effect"
+            }
+          ]
+        },
+        {
+          "id": "2A",
+          "staff": "How could we keep the board useful?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Remove notices after their event dates.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "Keep a section for this week's events.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Put every notice on top of another one.",
+              "next": null,
+              "feedback": "propose a change that reduces clutter"
+            }
+          ]
+        },
+        {
+          "id": "2B",
+          "staff": "What would make new notices easier to find?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Use a clearly marked new-announcements section.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "Ask one member to update the board each week.",
+              "next": "3",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Make all notices smaller without sorting them.",
+              "next": null,
+              "feedback": "a specific organising method is needed"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "staff": "What if two clubs have important news at the same time?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Give each club a clearly marked space.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "B",
+              "text": "Use a dated weekly list so both announcements remain visible.",
+              "next": "end",
+              "feedback": "Continue."
+            },
+            {
+              "id": "C",
+              "text": "Tell one club never to post news.",
+              "next": null,
+              "feedback": "find a fair way to keep both visible"
+            }
+          ]
+        }
+      ],
+      "end": "Let's try the idea this week.",
+      "transfer": "propose a solution to long queues at a fictional equipment desk.",
+      "evidence_weight": 0,
+      "placement": "post-submit-or-separate-guided",
+      "relatedSourceIds": []
+    }
+  ],
+  "guidedListening": [
+    {
+      "id": "PRO-A2-01-GUIDED-VOWELS-01",
+      "lessonId": "PRO-A2-01",
+      "evidence_weight": 0,
+      "mode": "optional-browser-voice",
+      "items": [
+        {
+          "id": "G1",
+          "spoken": "feet",
+          "key": "/iː/",
+          "reveal": "feet /fiːt/ — the vowel is /iː/."
+        },
+        {
+          "id": "G2",
+          "spoken": "sit",
+          "key": "/ɪ/",
+          "reveal": "sit /sɪt/ — the vowel is /ɪ/."
+        },
+        {
+          "id": "G3",
+          "spoken": "green",
+          "key": "/iː/",
+          "reveal": "green /ɡriːn/ — the vowel is /iː/."
+        },
+        {
+          "id": "G4",
+          "spoken": "fish",
+          "key": "/ɪ/",
+          "reveal": "fish /fɪʃ/ — the vowel is /ɪ/."
+        },
+        {
+          "id": "G5",
+          "spoken": "milk",
+          "key": "/ɪ/",
+          "reveal": "milk /mɪlk/ — the vowel is /ɪ/."
+        },
+        {
+          "id": "G6",
+          "spoken": "see",
+          "key": "/iː/",
+          "reveal": "see /siː/ — the vowel is /iː/."
+        }
+      ],
+      "reviewedDesign": "**Guided listening — PRO-A2-01-GUIDED-VOWELS-01** (six new isolated browser-voice words, optional, no evidence). Play a word before enabling the two options `/iː/` and `/ɪ/`. No word, spelling, transcript, text cue or answer is shown until the learner checks. Feedback below is revealed only after Check. Replay freely; allow skip with no claimed result if speech synthesis is unavailable. Use an English voice suitable for the contrast; variability is explicitly disclosed. Items:\n\n| ID | Exact spoken text | Key | Reveal and explanation |\n|---|---|---|---|\n| G1 | feet | /iː/ | feet /fiːt/ — the vowel is /iː/. |\n| G2 | sit | /ɪ/ | sit /sɪt/ — the vowel is /ɪ/. |\n| G3 | green | /iː/ | green /ɡriːn/ — the vowel is /iː/. |\n| G4 | fish | /ɪ/ | fish /fɪʃ/ — the vowel is /ɪ/. |\n| G5 | milk | /ɪ/ | milk /mɪlk/ — the vowel is /ɪ/. |\n| G6 | see | /iː/ | see /siː/ — the vowel is /iː/. |\n\nUse fixed order G1–G6 or shuffle without changing the key. Transfer: after reveal, say *feet* and *sit* in short phrases; notice the vowel quality. The two words are not presented as a minimal pair. If a voice renders a word unexpectedly, replay or skip; no grade is awarded."
+    },
+    {
+      "id": "PRO-A2-02-GUIDED-STRESS-01",
+      "lessonId": "PRO-A2-02",
+      "evidence_weight": 0,
+      "mode": "optional-browser-voice",
+      "items": [
+        {
+          "id": "G1",
+          "spoken": "garden",
+          "key": "first",
+          "reveal": "GARden — stress on the first syllable."
+        },
+        {
+          "id": "G2",
+          "spoken": "arrive",
+          "key": "second",
+          "reveal": "arRIVE — stress on the second syllable."
+        },
+        {
+          "id": "G3",
+          "spoken": "happy",
+          "key": "first",
+          "reveal": "HAPpy — stress on the first syllable."
+        },
+        {
+          "id": "G4",
+          "spoken": "forget",
+          "key": "second",
+          "reveal": "forGET — stress on the second syllable."
+        },
+        {
+          "id": "G5",
+          "spoken": "return",
+          "key": "second",
+          "reveal": "reTURN — stress on the second syllable."
+        },
+        {
+          "id": "G6",
+          "spoken": "pencil",
+          "key": "first",
+          "reveal": "PENcil — stress on the first syllable."
+        }
+      ],
+      "reviewedDesign": "**Guided listening — PRO-A2-02-GUIDED-STRESS-01** (six new isolated optional browser-voice words; no written form before choice). After audio ends, choose “first syllable” or “second syllable”; then Check reveals the written word and the expected stress. Replay/skip as above; no score/evidence.\n\n| ID | Exact spoken text | Key | Reveal |\n|---|---|---|---|\n| G1 | garden | first | GARden — stress on the first syllable. |\n| G2 | arrive | second | arRIVE — stress on the second syllable. |\n| G3 | happy | first | HAPpy — stress on the first syllable. |\n| G4 | forget | second | forGET — stress on the second syllable. |\n| G5 | return | second | reTURN — stress on the second syllable. |\n| G6 | pencil | first | PENcil — stress on the first syllable. |\n\nTransfer: repeat two revealed words in short everyday phrases. For optional synthesis, use a suitable English voice; acoustic reliability is not certified. Avoid ambiguous noun/verb stress pairs unless context is supplied; skip if the voice gives an unexpected reading."
+    },
+    {
+      "id": "PRO-B1-01-GUIDED-FOCUS-01",
+      "lessonId": "PRO-B1-01",
+      "evidence_weight": 0,
+      "mode": "labelled-whole-track-fallback",
+      "items": [],
+      "reviewedDesign": "**Guided listening — PRO-B1-01-GUIDED-FOCUS-01**: three items reuse the same approved teaching recording, but only if exact audio has clearly separable WE, BLUE and TODAY takes. The production handoff must provide reviewed take boundaries and verify that no preceding take or label is heard/shown as an answer cue; no new timestamps invented here. Replay the isolated take, then choose “who / colour / time”; reveal the corresponding sentence with focus highlighted and the communicative explanation above. G1=BLUE (colour); G2=TODAY (time); G3=WE (who). This is model-based guided recognition, not independent audio assessment even if replay is hidden until Check. If reviewed segmentation is unavailable, retain labelled whole-track replay plus a **non-scored** self-check: listen to the model, pause and say which idea is prominent in each take; show the labels as teaching support, not a quiz. No automatic correctness or listening result for fallback. No production assets created in this packet."
+    },
+    {
+      "id": "PRO-B1-02-GUIDED-CONTOUR-01",
+      "lessonId": "PRO-B1-02",
+      "evidence_weight": 0,
+      "mode": "labelled-whole-track-fallback",
+      "items": [],
+      "reviewedDesign": "**Guided listening — PRO-B1-02-GUIDED-CONTOUR-01:** reuse the existing three takes if each exact audio boundary and actual contour is independently verified. G1 “Is the meeting at three?” → rising; G2 “Where is the meeting room?” → falling; G3 “Room fourteen?” → rising. Play without showing words, punctuation, arrows or function label; after playback, choose rising/falling, then Check reveals the phrase and its model-specific function. A rise alone does not distinguish yes/no vs confirmation: explain each using supplied context. This is formative recognition of a familiar model, not evidence of independent auditory or oral proficiency. If exact takes are not available, use whole-track labelled listen-and-notice and optional self-check with no automated answer; keep the written practice. No generated timing or acoustic verification claimed."
+    }
+  ]
+}

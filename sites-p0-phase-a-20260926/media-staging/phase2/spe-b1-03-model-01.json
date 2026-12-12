@@ -1,0 +1,34 @@
+{
+  "title": "SPE-B1-03-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Some of the classroom plants are drying out. What could we do?\nB: Nobody knows whose turn it is to water them, so some plants get missed. We could make a weekly rota and check off each day. That would help because everyone would know their turn.\nA: What if a student is absent?\nB: We could ask a second student to cover that day.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-12T06:18:18.441Z"
+}

@@ -202,3 +202,17 @@
   outline: 2px solid #3e7bca;
   outline-offset: 2px;
 }
+
+/* Speaking only: two practice parts, one visual hierarchy. */
+.foundation-focus .sle-speaking-challenge {font-size:15px;line-height:1.65;overflow-wrap:anywhere;}
+.foundation-focus .sle-speaking-challenge h3 {font-size:16px;line-height:1.45;color:#24518d;margin:0 0 12px;font-weight:750;}
+.foundation-focus .sle-speaking-challenge .sle-speaking-independent-heading {border-top:1px solid #dce6f1;margin:22px 0 14px;padding-top:18px;}
+.foundation-focus .sle-speaking-challenge p {font-size:15px;line-height:1.65;margin:0 0 10px;}
+.foundation-focus .sle-speaking-challenge .sle-speaking-part>.sle-overview-card,.foundation-focus .sle-speaking-challenge .sle-branching-dialogue {border:0;box-shadow:none;padding:0;margin:0 0 14px;background:transparent;}
+.foundation-focus .sle-speaking-challenge .sle-dialogue-turn {border:0;border-bottom:1px solid #dce6f1;border-radius:0;padding:10px 0;margin:0;background:transparent;}
+.foundation-focus .sle-speaking-challenge .sle-dialogue-options,.foundation-focus .sle-speaking-challenge .sle-oral-check {border:0;padding:0;margin:10px 0;}
+.foundation-focus .sle-speaking-challenge .sle-oral-rehearsal {gap:12px;}
+.foundation-focus .sle-speaking-challenge .sle-speaking-self-check summary {cursor:pointer;font-weight:650;min-height:44px;padding:9px 0;}
+.foundation-focus .sle-speaking-challenge .sle-speaking-self-check label {min-height:44px;align-items:center;}
+.foundation-focus .sle-speaking-challenge .sle-speaking-self-check input {margin:0;}
+.foundation-focus .sle-speaking-challenge .sle-speaking-self-check summary:focus-visible {outline:2px solid #3e7bca;outline-offset:2px;}

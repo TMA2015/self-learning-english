@@ -25,7 +25,7 @@ const root=path.resolve(__dirname,'..');
   const url=new URL(req.url,'http://127.0.0.1');
   if(url.pathname==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(bundle)}
   if(url.pathname==='/interaction.css'){res.writeHead(200,{'Content-Type':'text/css'});return res.end(css)}
-  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3'].includes(url.pathname)){
+  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3',...require('../content/spe-pro-phase2-media.json').assets.map(a=>a.url),...Object.values(require('../content/pronunciation-audio.json')).map(a=>a.url)].includes(url.pathname)){
    const bytes=fs.readFileSync(path.join(root,'public',url.pathname.slice(1)));
    const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
    if(range){

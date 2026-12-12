@@ -9,7 +9,7 @@ export const curriculum1Binding:Curriculum1Binding|null={version:"1.34.0",digest
 // Compatibility only: allow the exact compiled pilot, never select or install it.
 const pilotBinding:Curriculum1Binding={version:'1.35.0',digest:'67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9'};
 export function curriculum1BindingFor(version?:string):Curriculum1Binding|null{
- return version==='1.39.0'?{version:'1.39.0',digest:'39af4512b3e8892cf5392c108828a4cd456b8561a7147d0641593a31f72a8057'}:version==='1.38.0'?{version:'1.38.0',digest:'a1b291ae3552bef3ac64857b8ca9d16e16401abfc5ab36140d7823f1fabbae93'}:version==='1.37.0'?{version:'1.37.0',digest:'4d15c65a5cce1f11f9aafe810f9d140564809b53c0f8b0a343b3f566686d9d27'}:version==='1.36.0'?{version:'1.36.0',digest:'ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92'}:version===pilotBinding.version?pilotBinding:version===curriculum1Binding?.version?curriculum1Binding:null;
+ return version==='1.40.1'?{version:'1.40.1',digest:'7322657e67bf55d19e0f8fa16c1bf33f54c499f0ccf4daa003d584f30a5b7013'}:version==='1.40.0'?{version:'1.40.0',digest:'817cdfa0915c2fe609d20ec603ad4f7de38fef737f1ceed2a007b36abf4cd600'}:version==='1.39.0'?{version:'1.39.0',digest:'39af4512b3e8892cf5392c108828a4cd456b8561a7147d0641593a31f72a8057'}:version==='1.38.0'?{version:'1.38.0',digest:'a1b291ae3552bef3ac64857b8ca9d16e16401abfc5ab36140d7823f1fabbae93'}:version==='1.37.0'?{version:'1.37.0',digest:'4d15c65a5cce1f11f9aafe810f9d140564809b53c0f8b0a343b3f566686d9d27'}:version==='1.36.0'?{version:'1.36.0',digest:'ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92'}:version===pilotBinding.version?pilotBinding:version===curriculum1Binding?.version?curriculum1Binding:null;
 }
 export function matchesCurriculum1Package(version:string,digest:string,binding:Curriculum1Binding|null=curriculum1BindingFor(version)):boolean{
  if(!binding||!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(binding.version))return false;
@@ -17,11 +17,13 @@ export function matchesCurriculum1Package(version:string,digest:string,binding:C
  const future=major>1||(major===1&&(minor>32||(minor===32&&patch>0)));
  return future&&[major,minor,patch].every(Number.isSafeInteger)&&/^[a-f0-9]{64}$/.test(binding.digest)&&version===binding.version&&digest===binding.digest;
 }
+export const phase2LessonIds=["SPE-A1-01","SPE-A2-01","SPE-B1-01","SPE-B1-02","SPE-B1-03","PRO-A2-01","PRO-A2-02","PRO-B1-01","PRO-B1-02"] as readonly string[];
+export function isSpeProPhase2(version:string,lessonId:string):boolean{return ['1.40.0','1.40.1'].includes(version)&&phase2LessonIds.includes(lessonId)}
 export function isSpeProPilot(version:string,lessonId:string):boolean{
- return ['1.37.0','1.38.0','1.39.0'].includes(version)&&['SPE-A2-02','PRO-A2-03'].includes(lessonId);
+ return isSpeProPhase2(version,lessonId)||['1.37.0','1.38.0','1.39.0','1.40.0','1.40.1'].includes(version)&&['SPE-A2-02','PRO-A2-03'].includes(lessonId);
 }
 export function isSpeProUxPilot(version:string,lessonId:string):boolean{
- return ['1.38.0','1.39.0'].includes(version)&&isSpeProPilot(version,lessonId);
+ return ['1.38.0','1.39.0','1.40.0','1.40.1'].includes(version)&&isSpeProPilot(version,lessonId);
 }
 export type Curriculum1ProjectionLesson=SeedLesson&{curriculum1Projection?:string};
 export function hasCurriculum1Projection(lesson:Curriculum1ProjectionLesson,version:string,binding:Curriculum1Binding|null=curriculum1BindingFor(version)):boolean{

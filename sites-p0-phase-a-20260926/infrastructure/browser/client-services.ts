@@ -104,7 +104,7 @@ export async function foundationRequest<T=any>(url:string,body?:unknown):Promise
     if(parsed.searchParams.has('guided'))return await service.guidedPractice(parsed.searchParams.get('guided')!) as T;
     if(parsed.searchParams.has('lesson')){
       const view=await service.lesson(parsed.searchParams.get('lesson')!,parsed.searchParams.get('version')??undefined);
-      return {...view,audio:view.audio?{...view.audio,url:publicPath(view.audio.url)}:null,pronunciationAudio:view.pronunciationAudio?{...view.pronunciationAudio,url:publicPath(view.pronunciationAudio.url)}:null} as T;
+      return {...view,lesson:{...view.lesson,...(view.lesson.phase2Speaking?.modelAudio?{phase2Speaking:{...view.lesson.phase2Speaking,modelAudio:{...view.lesson.phase2Speaking.modelAudio,url:publicPath(view.lesson.phase2Speaking.modelAudio.url)}}}:{})},audio:view.audio?{...view.audio,url:publicPath(view.audio.url)}:null,pronunciationAudio:view.pronunciationAudio?{...view.pronunciationAudio,url:publicPath(view.pronunciationAudio.url)}:null} as T;
     }
     if(parsed.searchParams.has('audio'))throw new AcademicError('Browser-local recording playback is not enabled yet.',501);
     const catalog=await service.catalog();

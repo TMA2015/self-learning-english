@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {createHash} from 'node:crypto';
+const bytes=p=>read(new URL('../'+p,import.meta.url)),load=p=>JSON.parse(bytes(p));
+const sha=v=>createHash('sha256').update(v).digest('hex');
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+const digest=v=>sha(JSON.stringify(canonical(v)));
+const delta=load('content/spe-a2-02-q5-delta-r1.json'),source=load('content/curriculum-1.40.0-candidate.json'),prior=load('content/interactive-1.40.0.json');
+assert.equal(delta.review.verdict,'PASS');assert.equal(delta.review.mustFix.length,0);assert.equal(sha(bytes('content/curriculum-1.40.0-candidate.json')),delta.baseRawSha256);assert.equal(digest(source),delta.baseDigest);assert.equal(digest(prior.manifest),delta.baseManifestDigest);assert.equal(prior.packageDigest,delta.baseDigest);
+assert.equal(source.schema_version,delta.baseVersion);const lesson=source.lessons.find(l=>l.id===delta.lessonId);assert.equal(digest(lesson),prior.lessonDigests[lesson.id]);const q=lesson.activities.find(a=>a.id===delta.activityId);assert.equal(q.prompt,delta.oldPrompt);assert.equal(q.evidence_weight,0);assert.equal(q.answer,null);q.prompt=delta.newPrompt;source.schema_version=delta.version;
+const manifest={...prior.manifest,baseVersion:delta.baseVersion,baseDigest:prior.packageDigest,version:delta.version};const binding={manifest,manifestDigest:digest(manifest),packageDigest:digest(source),lessonDigests:{...prior.lessonDigests,[lesson.id]:digest(lesson)}};
+assert.equal(binding.packageDigest,delta.packageDigest);assert.equal(binding.manifestDigest,delta.manifestDigest);assert.equal(binding.lessonDigests[lesson.id],delta.lessonDigest);assert.equal(source.lessons.length,244);assert.equal(source.lessons.flatMap(l=>l.activities).length,1551);assert.equal(sha(bytes('content/curriculum-1.40.1-candidate.json')),delta.rawSha256);assert.equal(bytes('content/curriculum-1.40.1-candidate.json').toString(),JSON.stringify(source)+'\n');assert.equal(bytes('content/interactive-1.40.1.json').toString(),JSON.stringify(binding,null,2)+'\n');
+console.log(JSON.stringify({result:'PASS',scope:'Q5 source-only delta',version:delta.version,changedLessons:1,changedActivities:1,lessons:244,activities:1551}));

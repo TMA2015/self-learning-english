@@ -1,0 +1,108 @@
+[
+  {
+    "id": "PRO-A2-01-GUIDED-VOWELS-01",
+    "lessonId": "PRO-A2-01",
+    "mode": "optional-browser-voice",
+    "evidence_weight": 0,
+    "items": [
+      {
+        "id": "G1",
+        "spoken": "feet",
+        "key": "/iː/",
+        "reveal": "feet /fiːt/ — the vowel is /iː/."
+      },
+      {
+        "id": "G2",
+        "spoken": "sit",
+        "key": "/ɪ/",
+        "reveal": "sit /sɪt/ — the vowel is /ɪ/."
+      },
+      {
+        "id": "G3",
+        "spoken": "green",
+        "key": "/iː/",
+        "reveal": "green /ɡriːn/ — the vowel is /iː/."
+      },
+      {
+        "id": "G4",
+        "spoken": "fish",
+        "key": "/ɪ/",
+        "reveal": "fish /fɪʃ/ — the vowel is /ɪ/."
+      },
+      {
+        "id": "G5",
+        "spoken": "milk",
+        "key": "/ɪ/",
+        "reveal": "milk /mɪlk/ — the vowel is /ɪ/."
+      },
+      {
+        "id": "G6",
+        "spoken": "see",
+        "key": "/iː/",
+        "reveal": "see /siː/ — the vowel is /iː/."
+      }
+    ],
+    "transfer": "Repeat feet and sit in short phrases; notice the vowel quality."
+  },
+  {
+    "id": "PRO-A2-02-GUIDED-STRESS-01",
+    "lessonId": "PRO-A2-02",
+    "mode": "optional-browser-voice",
+    "evidence_weight": 0,
+    "items": [
+      {
+        "id": "G1",
+        "spoken": "garden",
+        "key": "first",
+        "reveal": "GARden — stress on the first syllable."
+      },
+      {
+        "id": "G2",
+        "spoken": "arrive",
+        "key": "second",
+        "reveal": "arRIVE — stress on the second syllable."
+      },
+      {
+        "id": "G3",
+        "spoken": "happy",
+        "key": "first",
+        "reveal": "HAPpy — stress on the first syllable."
+      },
+      {
+        "id": "G4",
+        "spoken": "forget",
+        "key": "second",
+        "reveal": "forGET — stress on the second syllable."
+      },
+      {
+        "id": "G5",
+        "spoken": "return",
+        "key": "second",
+        "reveal": "reTURN — stress on the second syllable."
+      },
+      {
+        "id": "G6",
+        "spoken": "pencil",
+        "key": "first",
+        "reveal": "PENcil — stress on the first syllable."
+      }
+    ],
+    "transfer": "Repeat two revealed words in short everyday phrases."
+  },
+  {
+    "id": "PRO-B1-01-GUIDED-FOCUS-01",
+    "lessonId": "PRO-B1-01",
+    "mode": "labelled-whole-track-fallback",
+    "evidence_weight": 0,
+    "items": [],
+    "transfer": "Listen and notice which idea is prominent in each take; use the labels as teaching support."
+  },
+  {
+    "id": "PRO-B1-02-GUIDED-CONTOUR-01",
+    "lessonId": "PRO-B1-02",
+    "mode": "labelled-whole-track-fallback",
+    "evidence_weight": 0,
+    "items": [],
+    "transfer": "Listen and notice the labelled question patterns in the model."
+  }
+]
