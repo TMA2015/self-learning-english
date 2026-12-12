@@ -13,8 +13,8 @@ export function SpeakingConversationPilot({provider,capture}:{provider:PilotProv
   if(!capture||!micConsent||lock.current||listening||feedback)return;
   setError('');setListening(true);const generation=++captureGeneration.current;
   const current=()=>generation===captureGeneration.current;
-  try{captureRun.current=capture(v=>{if(current())setText(v.slice(0,300))},()=>{if(current())setError('Speech recognition did not return usable text. Type your reply or try again.')},()=>{if(current()){setListening(false);captureRun.current=null}})}
-  catch{if(current()){setListening(false);setError('Microphone unavailable. Type your reply instead.')}}
+  try{captureRun.current=capture(v=>{if(current())setText(v.slice(0,300))},()=>{if(current())setError('Speech recognition did not return usable text. Type your reply or try again.')},()=>{if(current()){captureGeneration.current++;setListening(false);captureRun.current=null}})}
+  catch{if(current()){captureGeneration.current++;setListening(false);setError('Microphone unavailable. Type your reply instead.')}}
  }
  async function send(){
   const learner=text.trim();if(!consent||!started||!learner||learner.length>300||lock.current||listening||feedback||turns.length>=limit||requests.current>=6)return;
