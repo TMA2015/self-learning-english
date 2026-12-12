@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {buildTurnDictationSheet,checkDictationAnswers,splitSpeakerTurns,
+import {buildTurnDictationSheet,checkDictationAnswers,splitSpeakerTurns,dictationDialogueExtension,
  type TurnPracticeMode} from '../domain/listening-dictation';
 import {ORIGINAL_TURN_ASSETS,prepareOriginalTurnReplay,type TurnRange}
  from '../domain/listening-turn-replay';
@@ -29,7 +29,8 @@ export function ListeningDictationPractice({
  const endMs=useRef<number|null>(null);
  const turns=useMemo(()=>splitSpeakerTurns(transcript),[transcript]);
  const expected=ORIGINAL_TURN_ASSETS[lessonId];
- const sourceReady=Boolean(expected&&turns.length===expected.turnCount);
+ const extension=dictationDialogueExtension(lessonId);
+ const sourceReady=Boolean(extension?audioUrl===extension.url&&turns.length===extension.count:expected&&turns.length===expected.turnCount);
  const sheet=useMemo(()=>{
   if(!sourceReady)return null;
   try{return buildTurnDictationSheet(transcript,lessonId,mode)}
@@ -54,6 +55,10 @@ export function ListeningDictationPractice({
    setMediaState('unavailable');setMediaMessage('Original recording or speaker-turn transcript is unavailable.');
    return ()=>controller.abort();
   }
+  if(extension){
+   setMediaState('unavailable');setMediaMessage('Use the full recording. Individual turn replay is not yet verified.');
+   return ()=>controller.abort();
+  }
   void prepareOriginalTurnReplay(lessonId,audioUrl,turns,controller.signal)
    .then(found=>{
     if(!active)return;
@@ -67,7 +72,7 @@ export function ListeningDictationPractice({
      ' You can still play the full recording.');
    });
   return ()=>{active=false;controller.abort();audio.current?.pause();endMs.current=null};
- },[sourceReady,lessonId,audioUrl,transcript,retrySeq]);
+ },[sourceReady,lessonId,audioUrl,transcript,retrySeq,extension]);
  function stopTurn(){
   endMs.current=null;setActiveLine(null);audio.current?.pause();
  }
@@ -119,15 +124,14 @@ export function ListeningDictationPractice({
    <span role="status" className="sle-turn-media-status">
     {mediaState==='preparing'?'Checking original MP3 and locating A/B turns…':
      mediaState==='ready'?'✓ '+turns.length+' A/B turns ready':
-     'Turn replay unavailable'}
+     extension?'Full recording only · turn replay not verified':'Turn replay unavailable'}
    </span>
-   {mediaState==='unavailable'&&<button type="button" className="sle-turn-retry"
+   {mediaState==='unavailable'&&!extension&&<button type="button" className="sle-turn-retry"
     onClick={()=>setRetrySeq(v=>v+1)}>Try again</button>}
   </div>
   {mediaMessage&&<p className="sle-turn-helper" role="status">{mediaMessage}</p>}
   <p className="sle-turn-instruction">
-   <strong>Type the exact word spoken in the recording.</strong> Listen to each whole speaker turn,
-   then fill one small gap where shown. <strong>Literal Word Match</strong> only.
+   <strong>Type the exact word spoken in the recording.</strong> {extension?'Listen to the full recording and fill the gaps.':'Listen to each whole speaker turn, then fill one small gap where shown.'} <strong>Literal Word Match</strong> only.
   </p>
   <audio ref={audio} preload="metadata" src={audioUrl} onTimeUpdate={checkTime}
    onEnded={()=>{endMs.current=null;setActiveLine(null)}}
@@ -160,9 +164,9 @@ export function ListeningDictationPractice({
        </span>;
       })}
      </div>
-     <button className="sle-turn-speaker-btn" type="button" title={'Play speaker turn '+(i+1)}
+     {!extension&&<button className="sle-turn-speaker-btn" type="button" title={'Play speaker turn '+(i+1)}
       aria-label={'Play speaker turn '+(i+1)} disabled={!playbackReady}
-      onClick={()=>void playTurn(i)}>{activeLine===line.id?'◼':'🔊'}</button>
+      onClick={()=>void playTurn(i)}>{activeLine===line.id?'◼':'🔊'}</button>}
     </div>;
    })}
   </div>

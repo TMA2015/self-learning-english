@@ -2,6 +2,7 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {ListeningDictationPractice} from '../app/listening-dictation';
 import {buildTurnDictationSheet} from '../domain/listening-dictation';
+import manifest from '../content/foundation-audio.json';
 
 // SYNTHETIC already-scored transcript, never the actual answer-bearing lesson.
 const source=[
@@ -23,7 +24,8 @@ const wait=async(test:()=>boolean,meaning:string)=>{
 };
 const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '+meaning)};
 (async()=>{
- createRoot(root).render(<ListeningDictationPractice attemptId="synthetic-scored-01"
+ const reactRoot=createRoot(root);
+ reactRoot.render(<ListeningDictationPractice attemptId="synthetic-scored-01"
   lessonId="LIS-A1-03" transcript={source}
   audioUrl="/foundation-audio/fixture-does-not-exist.mp3" durationSeconds={40}/>);
  await wait(()=>!!document.querySelector('[data-learning-interaction="ListeningDictation"]'),'component mount');
@@ -63,5 +65,23 @@ const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '
   'Extra mode has 9 (not 20 or 30 percent) blanks');
  check(!widget.textContent?.includes('Practice check'),'Mode switch clears old check');
  check(widget.textContent?.includes('Answers stay in memory'),'No auto-persisted learner answers');
+ // Exact reviewed source as a test-only post-submit fixture; the application bundle
+ // does not import it through this component. MP3 server deliberately returns 404.
+ const extensionSource=manifest['LIS-A1-05'].source;
+ reactRoot.render(<ListeningDictationPractice key="r1" attemptId="synthetic-scored-r1"
+  lessonId="LIS-A1-05" transcript={extensionSource}
+  audioUrl="/foundation-audio/LIS-A1-05-v1.mp3" durationSeconds={35.275}/>);
+ await wait(()=>!!root.textContent?.includes('LIS-A1-05'),'R1 mount');
+ const extended=root.querySelector('[data-learning-interaction="ListeningDictation"]') as HTMLElement;
+ await wait(()=>!!extended.textContent?.includes('Full recording only'),'Unverified turn fallback');
+ check(extended.querySelectorAll('button.sle-turn-speaker-btn').length===0,'No unverified turn buttons');
+ check(extended.querySelectorAll('input.sle-turn-gap').length===5,'R1 Light reviewed gaps');
+ check(extended.querySelector('audio')?.getAttribute('src')==='/foundation-audio/LIS-A1-05-v1.mp3','Exact original recording');
+ const extendedModes=[...extended.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+ extendedModes[1].click();
+ await wait(()=>extended.querySelectorAll('input.sle-turn-gap').length===9,'R1 Extra reviewed gaps');
+ const extendedCheck=[...extended.querySelectorAll<HTMLButtonElement>('button')].find(x=>x.textContent?.includes('Check exact words'));
+ extendedCheck!.click();
+ await wait(()=>!!extended.textContent?.includes('/9 correct words'),'Full-track fallback does not block practice check');
  status.textContent='PASS_DICTATION_BROWSER';
 })().catch(e=>status.textContent='FAIL_DICTATION_BROWSER '+String(e)+' '+(e as Error).stack?.slice(0,700));
