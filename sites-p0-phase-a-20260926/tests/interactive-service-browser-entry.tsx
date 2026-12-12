@@ -541,8 +541,8 @@ async function run(){
     check(hash===asset.sha256&&bytes.byteLength===asset.bytes,'Phase2 served exact audio');
     await click('Practise the conversation');await until(()=>!!mount.querySelector('[aria-label="Interactive dialogue"]'),'Phase2 dialogue mounted');
     const dlg=mount.querySelector<HTMLElement>('[aria-label="Interactive dialogue"]')!;
-    const wrong=[...dlg.querySelectorAll('fieldset button')][2];wrong.click();await until(()=>dlg.innerText.includes('Try again.'),'Phase2 wrong stays');
-    const accepted=[...dlg.querySelectorAll('fieldset button')][0];accepted.click();await click('Continue conversation');
+    const wrong=[...dlg.querySelectorAll<HTMLButtonElement>('fieldset button')][2];wrong.click();await until(()=>dlg.innerText.includes('Try again.'),'Phase2 wrong stays');
+    const accepted=[...dlg.querySelectorAll<HTMLButtonElement>('fieldset button')][0];accepted.click();await click('Continue conversation');
     await until(()=>dlg.innerText.includes('What do you like reading?'),'Phase2 route branch');
    }
    check(JSON.stringify(await request())===before,'Phase2 notes and guided preview write nothing');
