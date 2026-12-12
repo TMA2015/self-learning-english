@@ -623,8 +623,9 @@ async function run(){
   check(!buildPilotRequest({...requestSample,history:[],finish:true}),'pilot rejects premature feedback');
   check(!buildPilotRequest({...requestSample,history:[...requestSample.history,...requestSample.history]}),'pilot turn cap');
   const before=JSON.stringify(await request());const root=createRoot(mount);let requests=0,captureCalls=0;
-  const synth=window.speechSynthesis;const originals=['speak','cancel','getVoices'].map(name=>[name,Object.getOwnPropertyDescriptor(synth,name)] as const);let spoken:SpeechSynthesisUtterance|undefined;
-  Object.defineProperty(synth,'getVoices',{configurable:true,value:()=>[{lang:'en-GB',localService:true} as SpeechSynthesisVoice]});Object.defineProperty(synth,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{spoken=u}});Object.defineProperty(synth,'cancel',{configurable:true,value:()=>{}});
+  const synth=window.speechSynthesis;const originals=['speak','cancel','getVoices'].map(name=>[name,Object.getOwnPropertyDescriptor(synth,name)] as const);const originalUtterance=Object.getOwnPropertyDescriptor(window,'SpeechSynthesisUtterance');let spoken:SpeechSynthesisUtterance|undefined;let localVoice=true;
+  Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(public text:string){}}});
+  Object.defineProperty(synth,'getVoices',{configurable:true,value:()=>localVoice?[{lang:'en-GB',localService:true} as SpeechSynthesisVoice]:[{lang:'en-GB',localService:false} as SpeechSynthesisVoice]});Object.defineProperty(synth,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{spoken=u}});Object.defineProperty(synth,'cancel',{configurable:true,value:()=>{}});
   let finalCapture:((text:string)=>void)|null=null,finishCapture:(()=>void)|null=null;
   const capture:Capture=(onFinal,_onFailure,onEnd)=>{captureCalls++;finalCapture=onFinal;finishCapture=onEnd;return {stop:()=>onEnd(),abort:()=>{}}};
   const provider=createPilotProvider({available:true,model:'synthetic',async generateJSON(input){requests++;const r=input.userPayload;const learner=String(r.learner);return {reply:'The art workshop is upstairs.',feedback:r.finish?{summary:'You asked for help.',criteria:pilotCriteria.map((criterion,i)=>({criterion,status:i===0?'observed':'not-yet',evidence:i===0?learner:'',tip:'Use a clear polite request.'})),corrections:[]}:null}}});
@@ -632,13 +633,15 @@ async function run(){
    root.render(<Route lesson="SPE-A2-02" speakingPilot={{provider,capture}}/>);
    await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'pilot route notes');
    check(!mount.querySelector('[aria-label="Optional AI conversation"]'),'pilot not in notes');
-   const shortcut=mount.querySelector<HTMLButtonElement>('[aria-label="Practice shortcut"] button')!;shortcut.click();
+   await click('View saved result');await until(()=>!!button('Retake lesson'),'historical result still available');
+   check(!mount.querySelector('[aria-label="Optional AI conversation"]'),'pilot not in submitted result');await click('Retake lesson');
    await until(()=>!!button('Practise with AI (optional)'),'pilot Part B route');await click('Practise with AI (optional)');
    const anyButton=(label:string)=>[...mount.querySelectorAll('button')].find(b=>b.textContent?.trim()===label);
    await until(()=>!!anyButton('Start conversation'),'pilot mounted');check(anyButton('Start conversation')?.disabled&&requests===0&&captureCalls===0,'no implicit consent or traffic');
    const consent=mount.querySelector<HTMLInputElement>('[aria-label="Speaking conversation pilot"] input[type=checkbox]')!;consent.click();await click('Start conversation');
    await until(()=>!!anyButton('Speak'),'pilot microphone option');check(anyButton('Speak')?.disabled,'mic consent separate');
    const panel=mount.querySelector<HTMLElement>('[aria-label="Speaking conversation pilot"]')!;panel.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();
+   localVoice=false;await click('Listen to staff');await until(()=>mount.innerText.includes('No local English voice is available.'),'pilot no cloud fallback');check(!spoken,'no remote synthesis request');localVoice=true;
    await click('Listen to staff');await until(()=>spoken?.text==='Hello! Can I help you?','pilot local opening voice');check(anyButton('Speak')?.disabled&&captureCalls===0,'mic blocked during playback');
    spoken!.onend?.call(spoken!,new Event('end') as SpeechSynthesisEvent);await click('Speak');check(captureCalls===1&&requests===0,'capture does not send');
    (finalCapture as unknown as (v:string)=>void)('Excuse me. I cannot find the art workshop.');(finishCapture as unknown as ()=>void)();
@@ -653,8 +656,8 @@ async function run(){
    await until(()=>!!mount.querySelector('[aria-label="Conversation feedback"]'),'final feedback');check(requests===3&&mount.innerText.includes('No pronunciation, fluency, CEFR or lesson score.'),'three bounded requests and explicit evidence boundary');
    check(JSON.stringify(await request())===before,'pilot must not write learner state');
    await click('End conversation / clear text');await until(()=>!!anyButton('Start conversation'),'pilot reset');check(!mount.innerText.includes('Thank you for your help.'),'pilot clears transcript');
-   await click('Return to solo practice');check(!mount.querySelector('[aria-label="Speaking conversation pilot"]'),'pilot unmounted; solo practice retained');
-  }finally{root.unmount();for(const [name,desc] of originals){if(desc)Object.defineProperty(synth,name,desc);else Reflect.deleteProperty(synth,name)}}
+   await click('Return to solo practice');await until(()=>!mount.querySelector('[aria-label="Speaking conversation pilot"]'),'pilot unmounted; solo practice retained');
+  }finally{root.unmount();for(const [name,desc] of originals){if(desc)Object.defineProperty(synth,name,desc);else Reflect.deleteProperty(synth,name)}if(originalUtterance)Object.defineProperty(window,'SpeechSynthesisUtterance',originalUtterance);else Reflect.deleteProperty(window,'SpeechSynthesisUtterance')}
  }
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);

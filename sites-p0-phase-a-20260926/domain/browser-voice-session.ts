@@ -4,7 +4,7 @@ const interrupted='Speech playback is unavailable or interrupted.';
 type Run={synth:SpeechSynthesis;interrupt:()=>void};
 let active:Run|null=null;
 
-/** User-initiated synthesis of fixed lesson text only. A finished event supports
+/** User-initiated synthesis of fixed lesson text; generated partner replies require localOnly. A finished event supports
  * formative UI flow; it is not verification of acoustic output or learning evidence. */
 export function createBrowserVoiceSession(report:(state:BrowserVoiceState)=>void,localOnly=false){
  let own:Run|null=null;
@@ -19,10 +19,10 @@ export function createBrowserVoiceSession(report:(state:BrowserVoiceState)=>void
    report({status:'unavailable',message:'Speech playback is unavailable in this browser. You can still read the example.'});return;
   }
   const synth=window.speechSynthesis;
-  if(active){const previous=active;active=null;previous.interrupt()}
   try{
    const voices=synth.getVoices();const localVoice=voices.find(v=>v.localService&&v.lang.toLowerCase()==='en-gb')??(localOnly?voices.find(v=>v.localService&&/^en(?:-|$)/i.test(v.lang)):undefined);
    if(localOnly&&!localVoice){report({status:'unavailable',message:'No local English voice is available. Read the reply instead.'});return;}
+   if(active){const previous=active;active=null;previous.interrupt()}
    synth.cancel();
    const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=0.92;
    if(localVoice)utterance.voice=localVoice;

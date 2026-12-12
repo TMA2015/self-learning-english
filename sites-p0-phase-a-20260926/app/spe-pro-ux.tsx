@@ -6,6 +6,7 @@ import {BranchingDialogue} from './interactive-pilot-player';
 import {TeachingBlocks} from './teaching-blocks';
 import {useBrowserSpeech,BrowserSpeechButton} from './browser-speech';
 import source from '../content/spe-pro-pilot-ux-02.json';
+import {SpeakingConversationPilot,type SpeakingPilotAdapters} from './speaking-conversation-pilot';
 
 type ModelAudio={url:string;duration:number};
 function sections(text:string){
@@ -64,7 +65,6 @@ function OptionalNote({speaking,value,onChange,editable}:{speaking:boolean;value
  if(!editable)return value.trim()?<details><summary>{speaking?'Saved planning note':'Saved practice note'}</summary><p className="sle-oral-saved-note">{value}</p></details>:null;
  return <details className="sle-oral-note"><summary>{speaking?'Add a planning note (optional)':'Add a practice note (optional)'}</summary>{speaking&&plan?<div className="sle-oral-plan">{planLabels.map((label,i)=><label className="field" key={label}>{label}<input value={plan[i]} onChange={e=>{const next=plan.map((x,j)=>i===j?e.target.value:x);onChange(next.some(x=>x.trim())?next.map((x,j)=>planLabels[j]+': '+x).join('\n'):'')}}/></label>)}</div>:<label className="field">{speaking?'Planning note':'Practice note'}<textarea rows={3} value={value} onChange={e=>onChange(e.target.value)}/></label>}</details>
 }
-import {SpeakingConversationPilot,type SpeakingPilotAdapters} from './speaking-conversation-pilot';
 export function RevisedRehearsal({lessonId,prompt,value,onChange,editable,audio,resultMessage,pilot}:{lessonId:string;prompt:string;value:string;onChange:(v:string)=>void;editable:boolean;audio:ModelAudio|null;resultMessage?:string;pilot?:SpeakingPilotAdapters}){
  const speaking=lessonId==='SPE-A2-02',parts=sections(prompt);
  const {message,speak}=useBrowserSpeech();const [selected,setSelected]=useState<string[]>([]),[revealed,setRevealed]=useState(false),[pilotOpen,setPilotOpen]=useState(false);
