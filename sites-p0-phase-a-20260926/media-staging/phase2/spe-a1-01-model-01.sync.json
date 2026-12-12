@@ -1,0 +1,356 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "SPE-A1-01-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "spe-a1-01-model-01.mp3",
+  "duration_sec": 14.57,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 12,
+    "parsed_sentence_count": 12
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Hi!",
+      "speechStartSec": 0,
+      "speechEndSec": 0.486,
+      "pauseEndSec": 0.886,
+      "words": [
+        {
+          "text": "Hi!",
+          "startSec": 0,
+          "endSec": 0.486
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "I'm Alex.",
+      "speechStartSec": 0.886,
+      "speechEndSec": 1.822,
+      "pauseEndSec": 2.222,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 0.886,
+          "endSec": 1.22296
+        },
+        {
+          "text": "Alex.",
+          "startSec": 1.22296,
+          "endSec": 1.822
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "I like painting.",
+      "speechStartSec": 2.222,
+      "speechEndSec": 3.194,
+      "pauseEndSec": 3.594,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 2.222,
+          "endSec": 2.3667659574468085
+        },
+        {
+          "text": "like",
+          "startSec": 2.3667659574468085,
+          "endSec": 2.6562978723404256
+        },
+        {
+          "text": "painting.",
+          "startSec": 2.6562978723404256,
+          "endSec": 3.194
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "Hello, Alex.",
+      "speechStartSec": 3.594,
+      "speechEndSec": 4.206,
+      "pauseEndSec": 4.606,
+      "words": [
+        {
+          "text": "Hello,",
+          "startSec": 3.594,
+          "endSec": 3.934
+        },
+        {
+          "text": "Alex.",
+          "startSec": 3.934,
+          "endSec": 4.206
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "B",
+      "text": "I'm Sam.",
+      "speechStartSec": 4.606,
+      "speechEndSec": 5.164,
+      "pauseEndSec": 5.564,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 4.606,
+          "endSec": 4.8292
+        },
+        {
+          "text": "Sam.",
+          "startSec": 4.8292,
+          "endSec": 5.164
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "I like making posters.",
+      "speechStartSec": 5.564,
+      "speechEndSec": 6.662,
+      "pauseEndSec": 7.062,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 5.564,
+          "endSec": 5.68503937007874
+        },
+        {
+          "text": "like",
+          "startSec": 5.68503937007874,
+          "endSec": 5.92711811023622
+        },
+        {
+          "text": "making",
+          "startSec": 5.92711811023622,
+          "endSec": 6.255653543307086
+        },
+        {
+          "text": "posters.",
+          "startSec": 6.255653543307086,
+          "endSec": 6.662
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "A",
+      "text": "What colours do you like?",
+      "speechStartSec": 7.062,
+      "speechEndSec": 8.34,
+      "pauseEndSec": 8.74,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 7.062,
+          "endSec": 7.3105
+        },
+        {
+          "text": "colours",
+          "startSec": 7.3105,
+          "endSec": 7.692125
+        },
+        {
+          "text": "do",
+          "startSec": 7.692125,
+          "endSec": 7.851875
+        },
+        {
+          "text": "you",
+          "startSec": 7.851875,
+          "endSec": 8.056
+        },
+        {
+          "text": "like?",
+          "startSec": 8.056,
+          "endSec": 8.34
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "B",
+      "text": "I like blue and green.",
+      "speechStartSec": 8.74,
+      "speechEndSec": 9.982,
+      "pauseEndSec": 10.382,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 8.74,
+          "endSec": 8.873753846153846
+        },
+        {
+          "text": "like",
+          "startSec": 8.873753846153846,
+          "endSec": 9.141261538461539
+        },
+        {
+          "text": "blue",
+          "startSec": 9.141261538461539,
+          "endSec": 9.40876923076923
+        },
+        {
+          "text": "and",
+          "startSec": 9.40876923076923,
+          "endSec": 9.628507692307693
+        },
+        {
+          "text": "green.",
+          "startSec": 9.628507692307693,
+          "endSec": 9.982
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "speaker": "B",
+      "text": "And you?",
+      "speechStartSec": 10.382,
+      "speechEndSec": 10.67,
+      "pauseEndSec": 11.07,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 10.382,
+          "endSec": 10.514479999999999
+        },
+        {
+          "text": "you?",
+          "startSec": 10.514479999999999,
+          "endSec": 10.67
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "speaker": "A",
+      "text": "I like green, too.",
+      "speechStartSec": 11.07,
+      "speechEndSec": 12.078,
+      "pauseEndSec": 12.478,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 11.07,
+          "endSec": 11.199467889908258
+        },
+        {
+          "text": "like",
+          "startSec": 11.199467889908258,
+          "endSec": 11.45840366972477
+        },
+        {
+          "text": "green,",
+          "startSec": 11.45840366972477,
+          "endSec": 11.828311926605505
+        },
+        {
+          "text": "too.",
+          "startSec": 11.828311926605505,
+          "endSec": 12.078
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "speaker": "A",
+      "text": "Nice to meet you!",
+      "speechStartSec": 12.478,
+      "speechEndSec": 13.288,
+      "pauseEndSec": 13.688,
+      "words": [
+        {
+          "text": "Nice",
+          "startSec": 12.478,
+          "endSec": 12.702554455445544
+        },
+        {
+          "text": "to",
+          "startSec": 12.702554455445544,
+          "endSec": 12.846910891089108
+        },
+        {
+          "text": "meet",
+          "startSec": 12.846910891089108,
+          "endSec": 13.071465346534652
+        },
+        {
+          "text": "you!",
+          "startSec": 13.071465346534652,
+          "endSec": 13.288
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "speaker": "B",
+      "text": "Nice to meet you, too.",
+      "speechStartSec": 13.688,
+      "speechEndSec": 14.57,
+      "pauseEndSec": 14.57,
+      "words": [
+        {
+          "text": "Nice",
+          "startSec": 13.688,
+          "endSec": 13.876519083969466
+        },
+        {
+          "text": "to",
+          "startSec": 13.876519083969466,
+          "endSec": 13.997709923664123
+        },
+        {
+          "text": "meet",
+          "startSec": 13.997709923664123,
+          "endSec": 14.186229007633589
+        },
+        {
+          "text": "you,",
+          "startSec": 14.186229007633589,
+          "endSec": 14.388213740458017
+        },
+        {
+          "text": "too.",
+          "startSec": 14.388213740458017,
+          "endSec": 14.57
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-12T06:12:03.230Z"
+}

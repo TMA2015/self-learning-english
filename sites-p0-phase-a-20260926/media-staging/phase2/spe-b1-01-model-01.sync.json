@@ -1,0 +1,421 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "SPE-B1-01-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "spe-b1-01-model-01.mp3",
+  "duration_sec": 20.724,
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 7,
+    "parsed_sentence_count": 7
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Would you prefer more trees or a larger open area in the square?",
+      "speechStartSec": 0,
+      "speechEndSec": 4.41,
+      "pauseEndSec": 4.81,
+      "words": [
+        {
+          "text": "Would",
+          "startSec": 0,
+          "endSec": 0.39980769230769225
+        },
+        {
+          "text": "you",
+          "startSec": 0.39980769230769225,
+          "endSec": 0.6784615384615383
+        },
+        {
+          "text": "prefer",
+          "startSec": 0.6784615384615383,
+          "endSec": 1.1388461538461536
+        },
+        {
+          "text": "more",
+          "startSec": 1.1388461538461536,
+          "endSec": 1.4780769230769226
+        },
+        {
+          "text": "trees",
+          "startSec": 1.4780769230769226,
+          "endSec": 1.877884615384615
+        },
+        {
+          "text": "or",
+          "startSec": 1.877884615384615,
+          "endSec": 2.095961538461538
+        },
+        {
+          "text": "a",
+          "startSec": 2.095961538461538,
+          "endSec": 2.2655769230769227
+        },
+        {
+          "text": "larger",
+          "startSec": 2.2655769230769227,
+          "endSec": 2.725961538461538
+        },
+        {
+          "text": "open",
+          "startSec": 2.725961538461538,
+          "endSec": 3.065192307692307
+        },
+        {
+          "text": "area",
+          "startSec": 3.065192307692307,
+          "endSec": 3.404423076923076
+        },
+        {
+          "text": "in",
+          "startSec": 3.404423076923076,
+          "endSec": 3.6224999999999987
+        },
+        {
+          "text": "the",
+          "startSec": 3.6224999999999987,
+          "endSec": 3.9011538461538446
+        },
+        {
+          "text": "square?",
+          "startSec": 3.9011538461538446,
+          "endSec": 4.41
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "I'd prefer more trees.",
+      "speechStartSec": 4.81,
+      "speechEndSec": 5.98,
+      "pauseEndSec": 6.38,
+      "words": [
+        {
+          "text": "I'd",
+          "startSec": 4.81,
+          "endSec": 4.984049586776859
+        },
+        {
+          "text": "prefer",
+          "startSec": 4.984049586776859,
+          "endSec": 5.3514876033057845
+        },
+        {
+          "text": "more",
+          "startSec": 5.3514876033057845,
+          "endSec": 5.6222314049586775
+        },
+        {
+          "text": "trees.",
+          "startSec": 5.6222314049586775,
+          "endSec": 5.98
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "B",
+      "text": "They provide shade, so people can stay outside comfortably.",
+      "speechStartSec": 6.38,
+      "speechEndSec": 9.71,
+      "pauseEndSec": 10.11,
+      "words": [
+        {
+          "text": "They",
+          "startSec": 6.38,
+          "endSec": 6.664268292682927
+        },
+        {
+          "text": "provide",
+          "startSec": 6.664268292682927,
+          "endSec": 7.100823170731707
+        },
+        {
+          "text": "shade,",
+          "startSec": 7.100823170731707,
+          "endSec": 7.506920731707317
+        },
+        {
+          "text": "so",
+          "startSec": 7.506920731707317,
+          "endSec": 7.689664634146341
+        },
+        {
+          "text": "people",
+          "startSec": 7.689664634146341,
+          "endSec": 8.075457317073171
+        },
+        {
+          "text": "can",
+          "startSec": 8.075457317073171,
+          "endSec": 8.308963414634148
+        },
+        {
+          "text": "stay",
+          "startSec": 8.308963414634148,
+          "endSec": 8.593231707317075
+        },
+        {
+          "text": "outside",
+          "startSec": 8.593231707317075,
+          "endSec": 9.029786585365857
+        },
+        {
+          "text": "comfortably.",
+          "startSec": 9.029786585365857,
+          "endSec": 9.71
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "For instance, someone waiting for a friend could sit out of the sun.",
+      "speechStartSec": 10.11,
+      "speechEndSec": 13.26,
+      "pauseEndSec": 13.66,
+      "words": [
+        {
+          "text": "For",
+          "startSec": 10.11,
+          "endSec": 10.297694300518135
+        },
+        {
+          "text": "instance,",
+          "startSec": 10.297694300518135,
+          "endSec": 10.746528497409326
+        },
+        {
+          "text": "someone",
+          "startSec": 10.746528497409326,
+          "endSec": 11.09743523316062
+        },
+        {
+          "text": "waiting",
+          "startSec": 11.09743523316062,
+          "endSec": 11.448341968911915
+        },
+        {
+          "text": "for",
+          "startSec": 11.448341968911915,
+          "endSec": 11.63603626943005
+        },
+        {
+          "text": "a",
+          "startSec": 11.63603626943005,
+          "endSec": 11.750284974093264
+        },
+        {
+          "text": "friend",
+          "startSec": 11.750284974093264,
+          "endSec": 12.06038860103627
+        },
+        {
+          "text": "could",
+          "startSec": 12.06038860103627,
+          "endSec": 12.329689119170984
+        },
+        {
+          "text": "sit",
+          "startSec": 12.329689119170984,
+          "endSec": 12.51738341968912
+        },
+        {
+          "text": "out",
+          "startSec": 12.51738341968912,
+          "endSec": 12.705077720207255
+        },
+        {
+          "text": "of",
+          "startSec": 12.705077720207255,
+          "endSec": 12.8519689119171
+        },
+        {
+          "text": "the",
+          "startSec": 12.8519689119171,
+          "endSec": 13.039663212435235
+        },
+        {
+          "text": "sun.",
+          "startSec": 13.039663212435235,
+          "endSec": 13.26
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "What about large outdoor events?",
+      "speechStartSec": 13.66,
+      "speechEndSec": 15.91,
+      "pauseEndSec": 16.31,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 13.66,
+          "endSec": 14.01195530726257
+        },
+        {
+          "text": "about",
+          "startSec": 14.01195530726257,
+          "endSec": 14.426759776536313
+        },
+        {
+          "text": "large",
+          "startSec": 14.426759776536313,
+          "endSec": 14.841564245810057
+        },
+        {
+          "text": "outdoor",
+          "startSec": 14.841564245810057,
+          "endSec": 15.382067039106147
+        },
+        {
+          "text": "events?",
+          "startSec": 15.382067039106147,
+          "endSec": 15.91
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "An open area might be better for a large event.",
+      "speechStartSec": 16.31,
+      "speechEndSec": 18.65,
+      "pauseEndSec": 19.05,
+      "words": [
+        {
+          "text": "An",
+          "startSec": 16.31,
+          "endSec": 16.465999999999998
+        },
+        {
+          "text": "open",
+          "startSec": 16.465999999999998,
+          "endSec": 16.708666666666666
+        },
+        {
+          "text": "area",
+          "startSec": 16.708666666666666,
+          "endSec": 16.951333333333334
+        },
+        {
+          "text": "might",
+          "startSec": 16.951333333333334,
+          "endSec": 17.237333333333336
+        },
+        {
+          "text": "be",
+          "startSec": 17.237333333333336,
+          "endSec": 17.393333333333334
+        },
+        {
+          "text": "better",
+          "startSec": 17.393333333333334,
+          "endSec": 17.72266666666667
+        },
+        {
+          "text": "for",
+          "startSec": 17.72266666666667,
+          "endSec": 17.922
+        },
+        {
+          "text": "a",
+          "startSec": 17.922,
+          "endSec": 18.043333333333333
+        },
+        {
+          "text": "large",
+          "startSec": 18.043333333333333,
+          "endSec": 18.329333333333334
+        },
+        {
+          "text": "event.",
+          "startSec": 18.329333333333334,
+          "endSec": 18.65
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "B",
+      "text": "We could keep part of the square clear.",
+      "speechStartSec": 19.05,
+      "speechEndSec": 20.724,
+      "pauseEndSec": 20.724,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 19.05,
+          "endSec": 19.185121076233184
+        },
+        {
+          "text": "could",
+          "startSec": 19.185121076233184,
+          "endSec": 19.432843049327353
+        },
+        {
+          "text": "keep",
+          "startSec": 19.432843049327353,
+          "endSec": 19.643031390134528
+        },
+        {
+          "text": "part",
+          "startSec": 19.643031390134528,
+          "endSec": 19.853219730941703
+        },
+        {
+          "text": "of",
+          "startSec": 19.853219730941703,
+          "endSec": 19.988340807174886
+        },
+        {
+          "text": "the",
+          "startSec": 19.988340807174886,
+          "endSec": 20.160995515695067
+        },
+        {
+          "text": "square",
+          "startSec": 20.160995515695067,
+          "endSec": 20.446251121076234
+        },
+        {
+          "text": "clear.",
+          "startSec": 20.446251121076234,
+          "endSec": 20.724
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-12T06:16:09.912Z"
+}
