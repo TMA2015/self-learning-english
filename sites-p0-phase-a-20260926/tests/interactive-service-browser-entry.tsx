@@ -585,7 +585,7 @@ async function run(){
   check(response.ok&&hash===asset.sha256&&data.byteLength===asset.bytes,'LexiVoice exact served MP3 '+asset.assetId);
   const invalid=JSON.parse(JSON.stringify(sync));invalid.sentences[0].words[0].endSec=999;
   check(!validateModelSync(invalid,asset.source,sync.settings.speed,asset.duration),'LexiVoice malformed timing rejected');
-  for(const s of sync.sentences){check(activeModelSentence(sync,s.speechStartSec)===s.index&&activeModelWord(s,s.words[0].startSec)===0,'LexiVoice timeline');check(sentenceStop(s,asset.duration)<=Math.max(s.pauseEndSec,asset.duration),'LexiVoice sentence stop');if(s.pauseEndSec>s.speechEndSec)check(activeModelWord(s,(s.speechEndSec+s.pauseEndSec)/2)===-1,'LexiVoice silence word highlight')}
+  for(const s of sync.sentences){check(activeModelSentence(sync,s.speechStartSec)===s.index&&activeModelWord(s,s.words[0].startSec)===0,'LexiVoice timeline');check(sentenceStop(s,asset.duration)<= (s.index===sync.sentences.length-1?asset.duration:s.pauseEndSec)&&sentenceStop(s,asset.duration)>=s.speechEndSec,'LexiVoice sentence stop');if(s.pauseEndSec>s.speechEndSec)check(activeModelWord(s,(s.speechEndSec+s.pauseEndSec)/2)===-1,'LexiVoice silence word highlight')}
  }
  check(syncSentences===39&&syncWords===269,'LexiVoice exact counts');
  console.log('PASS_LEXIVOICE_SYNC_5_MODELS_39_SENTENCES_269_ESTIMATED_WORDS');

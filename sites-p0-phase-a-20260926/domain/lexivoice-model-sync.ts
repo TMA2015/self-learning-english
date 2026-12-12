@@ -44,4 +44,4 @@ export function modelSync(audio:ModelAudio|null):LexiVoiceSync|undefined{
 export function activeModelSentence(sync:LexiVoiceSync,time:number){return sync.sentences.findIndex(s=>time>=s.speechStartSec&&time<s.pauseEndSec)}
 export function activeModelWord(sentence:TimedSentence,time:number){return sentence.words.findIndex(w=>time>=w.startSec&&time<w.endSec)}
 /** Preserve the end of speech; never enter the next sentence. MP3 encoder delay is small but not a word alignment. */
-export function sentenceStop(s:TimedSentence,duration:number){return Math.min(duration,s.speechEndSec+Math.min(.075,Math.max(0,(s.pauseEndSec-s.speechEndSec)/2)||.075))}
+export function sentenceStop(s:TimedSentence,duration:number){return Math.min(duration,s.speechEndSec+Math.min(.075,s.pauseEndSec>s.speechEndSec?(s.pauseEndSec-s.speechEndSec)/2:.075))}

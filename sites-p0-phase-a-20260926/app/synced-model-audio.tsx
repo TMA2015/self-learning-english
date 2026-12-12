@@ -4,12 +4,12 @@ import {activeModelSentence,activeModelWord,sentenceStop,syncDurationMatches,typ
 import type {ModelAudio} from '../domain/spe-pro-phase2';
 type Mode={kind:'once'|'repeat'|'shadow'|'shadow-ready';index:number}|null;
 export function SyncedModelAudio({audio,sync}:{audio:ModelAudio;sync:LexiVoiceSync}){
- const ref=useRef<HTMLAudioElement>(null),modeRef=useRef<Mode>(null);
+ const ref=useRef<HTMLAudioElement>(null),modeRef=useRef<Mode>(null),playGeneration=useRef(0);
  const [mode,setMode]=useState<Mode>(null),[open,setOpen]=useState(false),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[playError,setPlayError]=useState(false),[selected,setSelected]=useState(0),[time,setTime]=useState(0);
  function setPractice(next:Mode){modeRef.current=next;setMode(next)}
- function stop(){setPractice(null);ref.current?.pause()}
- function checkMedia(){const a=ref.current;if(a)setReady(syncDurationMatches(a.duration,sync))}
- function play(a:HTMLAudioElement){setPlayError(false);void a.play().catch(()=>{setPractice(null);setPlayError(true)})}
+ function stop(){playGeneration.current++;setPractice(null);ref.current?.pause()}
+ function checkMedia(){const a=ref.current;if(a){const matches=syncDurationMatches(a.duration,sync);setReady(matches);if(!matches&&modeRef.current)stop()}}
+ function play(a:HTMLAudioElement){const generation=++playGeneration.current;setPlayError(false);void a.play().catch(()=>{if(playGeneration.current===generation){setPractice(null);setPlayError(true)}})}
  function start(kind:'once'|'repeat'|'shadow',index:number){const a=ref.current,s=sync.sentences[index];if(!a||!s||!ready||failed)return;setSelected(index);setPractice({kind,index});a.currentTime=s.speechStartSec;setTime(s.speechStartSec);play(a)}
  function finish(a:HTMLAudioElement,m:NonNullable<Mode>){
   if(m.kind==='repeat'){a.currentTime=sync.sentences[m.index].speechStartSec;setTime(a.currentTime);if(a.paused)play(a);return}
@@ -20,8 +20,8 @@ export function SyncedModelAudio({audio,sync}:{audio:ModelAudio;sync:LexiVoiceSy
   if(m&&m.kind!=='shadow-ready'&&!a.paused&&!a.seeking&&a.currentTime>=sentenceStop(sync.sentences[m.index],a.duration))finish(a,m)
  }
  function seeking(){const a=ref.current,m=modeRef.current;if(a&&m){const s=sync.sentences[m.index];if(m.kind==='shadow-ready'||a.currentTime<s.speechStartSec-.05||a.currentTime>sentenceStop(s,a.duration)+.05)setPractice(null)}tick()}
- useEffect(()=>{let frame=0;const animate=()=>{const a=ref.current;if(a&&!a.paused&&!a.seeking)tick();frame=requestAnimationFrame(animate)};frame=requestAnimationFrame(animate);const a=ref.current;return()=>{cancelAnimationFrame(frame);modeRef.current=null;a?.pause()}},[sync]);
- const current=activeModelSentence(sync,time);
+ useEffect(()=>{let frame=0;const animate=()=>{const a=ref.current;if(a&&!a.paused&&!a.seeking)tick();frame=requestAnimationFrame(animate)};frame=requestAnimationFrame(animate);const a=ref.current;const visibility=()=>{if(document.hidden&&modeRef.current)stop()};document.addEventListener('visibilitychange',visibility);return()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);playGeneration.current++;modeRef.current=null;a?.pause()}},[sync]);
+ const current=ready&&!failed?activeModelSentence(sync,time):-1;
  return <>
  <audio ref={ref} src={audio.url} controls preload="metadata" style={{maxWidth:'100%'}} onLoadedMetadata={checkMedia} onDurationChange={checkMedia} onCanPlay={()=>{setFailed(false);checkMedia()}} onError={()=>{setFailed(true);setReady(false);stop()}} onTimeUpdate={tick} onSeeking={seeking} onEnded={()=>{const a=ref.current,m=modeRef.current;if(a&&m&&m.kind!=='shadow-ready')finish(a,m);else setPractice(null)}}/>
  {failed&&<p role="status">Model audio is unavailable. You can still read the dialogue.</p>}
