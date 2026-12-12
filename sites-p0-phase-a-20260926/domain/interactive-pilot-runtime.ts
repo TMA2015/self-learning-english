@@ -1,4 +1,5 @@
 import {requireBinding} from './interactive-release';
+import {isSpeProPhase2} from './curriculum1-knowledge-projection';
 import {AcademicError,type AcademicPackage,type AcademicAttempt,type SeedActivity} from './academic';
 import {resolveInteractiveGroups,decodeInteractiveResponse,encodeInteractiveResponse,projectInteractiveAnswers} from './interactive-response';
 type Token={id:string;text:string};
@@ -40,13 +41,13 @@ export async function resolvePilotLesson(input:InteractiveBindingInput|undefined
   if(!lesson)throw bad();
   const independent=resolveInteractiveGroups(m,binding.packageDigest,pkg,{version:pkg.version,packageId:pkg.id,lessonId}) as unknown as IndependentInteraction[];
   const guided=m.guidedGroups.filter(g=>g.lessonId===lessonId);
-  if(!independent.length&&!guided.length)return null;
+  if(!independent.length&&!guided.length&&!isSpeProPhase2(pkg.version,lessonId))return null;
   if(!binding.lessonDigests[lessonId]||await digest(lesson)!==binding.lessonDigests[lessonId])throw bad();
   const all=[...independent.flatMap(g=>g.sourceIds),...guided.flatMap(g=>g.relatedSourceIds)];
   if(!unique(all)||all.some(id=>!lesson.activities.some(q=>q.id===id&&q.evidence_weight===1))||
     independent.some(g=>g.sourceIds.length!==1||g.evidence_weight!==1)||
     guided.some(g=>g.evidence_weight!==0||g.placement!=='post-submit-or-separate-guided'))throw bad();
-  return {independent,guided,baseVersion:m.baseVersion,priorVersions:m.version==='1.39.0'?[m.baseVersion,'1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.38.0'?[m.baseVersion,'1.36.0','1.35.0','1.34.0']:m.version==='1.37.0'?[m.baseVersion,'1.35.0','1.34.0']:m.version==='1.36.0'?[m.baseVersion,'1.34.0']:[m.baseVersion]};
+  return {independent,guided,baseVersion:m.baseVersion,priorVersions:m.version==='1.40.0'?[m.baseVersion,'1.38.0','1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.39.0'?[m.baseVersion,'1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.38.0'?[m.baseVersion,'1.36.0','1.35.0','1.34.0']:m.version==='1.37.0'?[m.baseVersion,'1.35.0','1.34.0']:m.version==='1.36.0'?[m.baseVersion,'1.34.0']:[m.baseVersion]};
  }catch{throw bad()}
 }
 export function publicInteractions(groups:IndependentInteraction[]):IndependentInteraction[]{
