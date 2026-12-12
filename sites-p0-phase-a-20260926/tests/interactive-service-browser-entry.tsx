@@ -657,8 +657,10 @@ async function run(){
    check(JSON.stringify(await request())===before,'pilot must not write learner state');
    await click('End conversation / clear text');await until(()=>!!anyButton('Start conversation'),'pilot reset');check(!mount.innerText.includes('Thank you for your help.'),'pilot clears transcript');
    // Repeat with four typed turns and one provider failure. No microphone required.
-   const select=panel.querySelector<HTMLSelectElement>('select')!;
-   const setSelect=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value')!.set!;
+   const select=panel.querySelector<HTMLElement>('select');
+   if(!select)throw Error('pilot turn selector missing');
+   const setSelect=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(select),'value')?.set;
+   if(!setSelect)throw Error('native select value setter missing');
    setSelect.call(select,'4');select.dispatchEvent(new Event('change',{bubbles:true}));
    panel.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();await click('Start conversation');
    await until(()=>panel.innerText.includes('0 of 4 learner turns'),'four-turn selection');
