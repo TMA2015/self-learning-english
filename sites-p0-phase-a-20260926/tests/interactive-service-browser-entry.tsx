@@ -428,6 +428,20 @@ async function run(){
   }
   await click('Resume practice');
   check(!button('Open guided practice'),'pilot guided UI before submission');
+  if(lessonId==='SPE-A2-02'){
+   const partA=mount.querySelector<HTMLElement>('[aria-label="Guided practice"]');
+   const partB=mount.querySelector<HTMLElement>('.sle-speaking-independent-heading');
+   check(!!partA&&!!partB&&partA.textContent?.includes('Part A. Guided practice')&&partB.textContent==='Part B. Speak on your own','Speaking two distinct parts');
+   const self=mount.querySelector<HTMLDetailsElement>('.sle-speaking-self-check');
+   check(!!self&&!self.open,'Speaking checklist initially closed');
+   const summary=self!.querySelector<HTMLElement>('summary')!;
+   summary.click();await until(()=>self!.open,'Speaking checklist opens');
+   const first=self!.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+   first.click();check(first.checked,'Speaking checklist interactive');
+   summary.click();await until(()=>!self!.open,'Speaking checklist closes');
+   summary.click();await until(()=>self!.open,'Speaking checklist reopens');
+   check(first.checked,'Speaking checklist retains in-view choice');
+  }
   if(lessonId==='PRO-A2-03'){
    await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
    check(!!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'formative PRO in real lesson');
