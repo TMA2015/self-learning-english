@@ -302,8 +302,12 @@ async function run(){
  const tampered=structuredClone(q5Version);
  tampered.lessons.find(l=>l.id==='SPE-A2-02')!.activities.find(q=>q.id==='SPE-A2-02-Q5')!.prompt=q5Delta.oldPrompt;
  await rejects(()=>compatible.preview(tampered),'1.40.1 rejects wrong exact source');
+ const oldQ5Attempt=await compatible.start('SPE-A2-02','q5-historical-note');
+ await compatible.draft(oldQ5Attempt.id,{...fullAnswers(phase2,'SPE-A2-02'),'SPE-A2-02-Q5':'Synthetic historical planning note'});
  const beforeQ5=await repo.attempts(owner);
- await importSource(compatible,q5Version);
+ const q5Preview=await compatible.preview(q5Version);
+ check(!q5Preview.errors.length&&q5Preview.counts.add===0&&q5Preview.counts.update===1&&q5Preview.counts.skip===243&&q5Preview.counts.conflict===0&&q5Preview.rows.find(r=>r.id==='SPE-A2-02')?.action==='update','Q5 exact import delta');
+ await compatible.importPackage(q5Version,q5Preview.token,true);
  check((await compatible.catalog()).curriculum1Projection==='1.40.1','1.40.1 exact projection');
  const currentQ5=await compatible.lesson('SPE-A2-02','1.40.1'),historicalQ5=await compatible.lesson('SPE-A2-02','1.40.0');
  check(currentQ5.lesson.activities.find(q=>q.id==='SPE-A2-02-Q5')?.prompt===q5Delta.newPrompt&&historicalQ5.lesson.activities.find(q=>q.id==='SPE-A2-02-Q5')?.prompt===q5Delta.oldPrompt,'Q5 exact current and historical prompts');
