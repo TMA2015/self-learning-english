@@ -1,0 +1,356 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "SPE-B1-02-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "spe-b1-02-model-01.mp3",
+  "duration_sec": 17.386,
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 5,
+    "parsed_sentence_count": 5
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Which would you choose this afternoon?",
+      "speechStartSec": 0,
+      "speechEndSec": 1.98,
+      "pauseEndSec": 2.38,
+      "words": [
+        {
+          "text": "Which",
+          "startSec": 0,
+          "endSec": 0.3082075471698113
+        },
+        {
+          "text": "would",
+          "startSec": 0.3082075471698113,
+          "endSec": 0.6164150943396226
+        },
+        {
+          "text": "you",
+          "startSec": 0.6164150943396226,
+          "endSec": 0.8312264150943396
+        },
+        {
+          "text": "choose",
+          "startSec": 0.8312264150943396,
+          "endSec": 1.186132075471698
+        },
+        {
+          "text": "this",
+          "startSec": 1.186132075471698,
+          "endSec": 1.447641509433962
+        },
+        {
+          "text": "afternoon?",
+          "startSec": 1.447641509433962,
+          "endSec": 1.98
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "I'd choose the workshop because I could try the techniques with someone there to help.",
+      "speechStartSec": 2.38,
+      "speechEndSec": 6.7,
+      "pauseEndSec": 7.1,
+      "words": [
+        {
+          "text": "I'd",
+          "startSec": 2.38,
+          "endSec": 2.5437052631578947
+        },
+        {
+          "text": "choose",
+          "startSec": 2.5437052631578947,
+          "endSec": 2.889305263157895
+        },
+        {
+          "text": "the",
+          "startSec": 2.889305263157895,
+          "endSec": 3.098484210526316
+        },
+        {
+          "text": "workshop",
+          "startSec": 3.098484210526316,
+          "endSec": 3.5350315789473687
+        },
+        {
+          "text": "because",
+          "startSec": 3.5350315789473687,
+          "endSec": 3.926105263157895
+        },
+        {
+          "text": "I",
+          "startSec": 3.926105263157895,
+          "endSec": 4.053431578947369
+        },
+        {
+          "text": "could",
+          "startSec": 4.053431578947369,
+          "endSec": 4.353557894736842
+        },
+        {
+          "text": "try",
+          "startSec": 4.353557894736842,
+          "endSec": 4.562736842105263
+        },
+        {
+          "text": "the",
+          "startSec": 4.562736842105263,
+          "endSec": 4.771915789473684
+        },
+        {
+          "text": "techniques",
+          "startSec": 4.771915789473684,
+          "endSec": 5.299410526315789
+        },
+        {
+          "text": "with",
+          "startSec": 5.299410526315789,
+          "endSec": 5.554063157894737
+        },
+        {
+          "text": "someone",
+          "startSec": 5.554063157894737,
+          "endSec": 5.945136842105263
+        },
+        {
+          "text": "there",
+          "startSec": 5.945136842105263,
+          "endSec": 6.245263157894736
+        },
+        {
+          "text": "to",
+          "startSec": 6.245263157894736,
+          "endSec": 6.408968421052631
+        },
+        {
+          "text": "help.",
+          "startSec": 6.408968421052631,
+          "endSec": 6.7
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "B",
+      "text": "The online demonstration is more flexible, however, and I could watch it at home.",
+      "speechStartSec": 7.1,
+      "speechEndSec": 11.132,
+      "pauseEndSec": 11.532,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 7.1,
+          "endSec": 7.303368421052631
+        },
+        {
+          "text": "online",
+          "startSec": 7.303368421052631,
+          "endSec": 7.639368421052631
+        },
+        {
+          "text": "demonstration",
+          "startSec": 7.639368421052631,
+          "endSec": 8.284842105263158
+        },
+        {
+          "text": "is",
+          "startSec": 8.284842105263158,
+          "endSec": 8.443999999999999
+        },
+        {
+          "text": "more",
+          "startSec": 8.443999999999999,
+          "endSec": 8.69157894736842
+        },
+        {
+          "text": "flexible,",
+          "startSec": 8.69157894736842,
+          "endSec": 9.177894736842104
+        },
+        {
+          "text": "however,",
+          "startSec": 9.177894736842104,
+          "endSec": 9.62
+        },
+        {
+          "text": "and",
+          "startSec": 9.62,
+          "endSec": 9.823368421052631
+        },
+        {
+          "text": "I",
+          "startSec": 9.823368421052631,
+          "endSec": 9.947157894736842
+        },
+        {
+          "text": "could",
+          "startSec": 9.947157894736842,
+          "endSec": 10.238947368421051
+        },
+        {
+          "text": "watch",
+          "startSec": 10.238947368421051,
+          "endSec": 10.530736842105261
+        },
+        {
+          "text": "it",
+          "startSec": 10.530736842105261,
+          "endSec": 10.689894736842103
+        },
+        {
+          "text": "at",
+          "startSec": 10.689894736842103,
+          "endSec": 10.849052631578944
+        },
+        {
+          "text": "home.",
+          "startSec": 10.849052631578944,
+          "endSec": 11.132
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "What if you only had twenty minutes?",
+      "speechStartSec": 11.532,
+      "speechEndSec": 13.566,
+      "pauseEndSec": 13.966,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 11.532,
+          "endSec": 11.809814634146342
+        },
+        {
+          "text": "if",
+          "startSec": 11.809814634146342,
+          "endSec": 11.988409756097562
+        },
+        {
+          "text": "you",
+          "startSec": 11.988409756097562,
+          "endSec": 12.216614634146342
+        },
+        {
+          "text": "only",
+          "startSec": 12.216614634146342,
+          "endSec": 12.494429268292684
+        },
+        {
+          "text": "had",
+          "startSec": 12.494429268292684,
+          "endSec": 12.722634146341465
+        },
+        {
+          "text": "twenty",
+          "startSec": 12.722634146341465,
+          "endSec": 13.099668292682928
+        },
+        {
+          "text": "minutes?",
+          "startSec": 13.099668292682928,
+          "endSec": 13.566
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "B",
+      "text": "I'd probably watch the demonstration because I wouldn't need to travel.",
+      "speechStartSec": 13.966,
+      "speechEndSec": 17.386,
+      "pauseEndSec": 17.386,
+      "words": [
+        {
+          "text": "I'd",
+          "startSec": 13.966,
+          "endSec": 14.126731070496083
+        },
+        {
+          "text": "probably",
+          "startSec": 14.126731070496083,
+          "endSec": 14.55534725848564
+        },
+        {
+          "text": "watch",
+          "startSec": 14.55534725848564,
+          "endSec": 14.850020887728459
+        },
+        {
+          "text": "the",
+          "startSec": 14.850020887728459,
+          "endSec": 15.055399477806787
+        },
+        {
+          "text": "demonstration",
+          "startSec": 15.055399477806787,
+          "endSec": 15.707253263707571
+        },
+        {
+          "text": "because",
+          "startSec": 15.707253263707571,
+          "endSec": 16.09122193211488
+        },
+        {
+          "text": "I",
+          "startSec": 16.09122193211488,
+          "endSec": 16.216234986945167
+        },
+        {
+          "text": "wouldn't",
+          "startSec": 16.216234986945167,
+          "endSec": 16.600203655352477
+        },
+        {
+          "text": "need",
+          "startSec": 16.600203655352477,
+          "endSec": 16.85022976501305
+        },
+        {
+          "text": "to",
+          "startSec": 16.85022976501305,
+          "endSec": 17.010960835509135
+        },
+        {
+          "text": "travel.",
+          "startSec": 17.010960835509135,
+          "endSec": 17.386
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-12T06:17:06.081Z"
+}
