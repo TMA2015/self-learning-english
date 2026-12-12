@@ -622,13 +622,13 @@ async function run(){
   check(!validatePilotReply({...valid,feedback:{...valid.feedback,criteria:valid.feedback.criteria.map((x,i)=>i===0?{...x,evidence:'invented evidence'}:x)}},requestSample),'pilot rejects invented evidence');
   check(!buildPilotRequest({...requestSample,history:[],finish:true}),'pilot rejects premature feedback');
   check(!buildPilotRequest({...requestSample,history:[...requestSample.history,...requestSample.history]}),'pilot turn cap');
-  const before=JSON.stringify(await request());const root=createRoot(mount);let requests=0,captureCalls=0;
+  const before=JSON.stringify(await request());const root=createRoot(mount);let requests=0,captureCalls=0,failNext=false;
   const synth=window.speechSynthesis;const originals=['speak','cancel','getVoices'].map(name=>[name,Object.getOwnPropertyDescriptor(synth,name)] as const);const originalUtterance=Object.getOwnPropertyDescriptor(window,'SpeechSynthesisUtterance');let spoken:SpeechSynthesisUtterance|undefined;let localVoice=true;
   Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(public text:string){}}});
   Object.defineProperty(synth,'getVoices',{configurable:true,value:()=>localVoice?[{lang:'en-GB',localService:true} as SpeechSynthesisVoice]:[{lang:'en-GB',localService:false} as SpeechSynthesisVoice]});Object.defineProperty(synth,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{spoken=u}});Object.defineProperty(synth,'cancel',{configurable:true,value:()=>{}});
   let finalCapture:((text:string)=>void)|null=null,finishCapture:(()=>void)|null=null;
   const capture:Capture=(onFinal,_onFailure,onEnd)=>{captureCalls++;finalCapture=onFinal;finishCapture=onEnd;return {stop:()=>onEnd(),abort:()=>{}}};
-  const provider=createPilotProvider({available:true,model:'synthetic',async generateJSON(input){requests++;const r=input.userPayload;const learner=String(r.learner);return {reply:'The art workshop is upstairs.',feedback:r.finish?{summary:'You asked for help.',criteria:pilotCriteria.map((criterion,i)=>({criterion,status:i===0?'observed':'not-yet',evidence:i===0?learner:'',tip:'Use a clear polite request.'})),corrections:[]}:null}}});
+  const provider=createPilotProvider({available:true,model:'synthetic',async generateJSON(input){requests++;if(failNext){failNext=false;throw Error('synthetic unavailable')}const r=input.userPayload;const learner=String(r.learner);return {reply:'The art workshop is upstairs.',feedback:r.finish?{summary:'You asked for help.',criteria:pilotCriteria.map((criterion,i)=>({criterion,status:i===0?'observed':'not-yet',evidence:i===0?learner:'',tip:'Use a clear polite request.'})),corrections:[]}:null}}});
   try{
    root.render(<Route lesson="SPE-A2-02" speakingPilot={{provider,capture}}/>);
    await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'pilot route notes');
@@ -656,6 +656,28 @@ async function run(){
    await until(()=>!!mount.querySelector('[aria-label="Conversation feedback"]'),'final feedback');check(requests===3&&mount.innerText.includes('No pronunciation, fluency, CEFR or lesson score.'),'three bounded requests and explicit evidence boundary');
    check(JSON.stringify(await request())===before,'pilot must not write learner state');
    await click('End conversation / clear text');await until(()=>!!anyButton('Start conversation'),'pilot reset');check(!mount.innerText.includes('Thank you for your help.'),'pilot clears transcript');
+   // Repeat with four typed turns and one provider failure. No microphone required.
+   const select=panel.querySelector<HTMLSelectElement>('select')!;
+   const setSelect=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value')!.set!;
+   setSelect.call(select,'4');select.dispatchEvent(new Event('change',{bubbles:true}));
+   panel.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();await click('Start conversation');
+   await until(()=>panel.innerText.includes('0 of 4 learner turns'),'four-turn selection');
+   const typeReply=async(value:string)=>{
+    const input=panel.querySelector<HTMLTextAreaElement>('textarea')!;
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(input,value);
+    input.dispatchEvent(new Event('input',{bubbles:true}));await until(()=>!!button('Send confirmed reply'),'typed reply ready');
+   };
+   failNext=true;await typeReply('Hello.');await click('Send confirmed reply');
+   await until(()=>panel.innerText.includes('No usable reply was returned.'),'provider failure shown');
+   check(panel.querySelector<HTMLTextAreaElement>('textarea')?.value==='Hello.'&&panel.innerText.includes('0 of 4 learner turns')&&!panel.querySelector('[aria-label="Conversation feedback"]'),'failure preserves text and turn; no invented feedback');
+   await click('Send confirmed reply');await until(()=>panel.innerText.includes('1 of 4 learner turns'),'retry advances once');
+   for(const [index,value] of ['Art workshop.','OK.','Yes, please.'].entries()){
+    await typeReply(value);await click('Send confirmed reply');await until(()=>panel.innerText.includes((index+2)+' of 4 learner turns'),'four-turn reply settled');
+   }
+   await until(()=>!!panel.querySelector('[aria-label="Conversation feedback"]'),'four-turn feedback');
+   check(requests===8&&captureCalls===3,'four typed turns plus one failed call, no new mic capture');
+   check(panel.innerText.includes('Short answers are fine when they fit the conversation.'),'reviewer optional encouragement');
+   check(JSON.stringify(await request())===before,'four-turn failure/retry no learner writes');
    await click('Return to solo practice');await until(()=>!mount.querySelector('[aria-label="Speaking conversation pilot"]'),'pilot unmounted; solo practice retained');
   }finally{root.unmount();for(const [name,desc] of originals){if(desc)Object.defineProperty(synth,name,desc);else Reflect.deleteProperty(synth,name)}if(originalUtterance)Object.defineProperty(window,'SpeechSynthesisUtterance',originalUtterance);else Reflect.deleteProperty(window,'SpeechSynthesisUtterance')}
  }
