@@ -47,7 +47,7 @@ export async function resolvePilotLesson(input:InteractiveBindingInput|undefined
   if(!unique(all)||all.some(id=>!lesson.activities.some(q=>q.id===id&&q.evidence_weight===1))||
     independent.some(g=>g.sourceIds.length!==1||g.evidence_weight!==1)||
     guided.some(g=>g.evidence_weight!==0||g.placement!=='post-submit-or-separate-guided'))throw bad();
-  return {independent,guided,baseVersion:m.baseVersion,priorVersions:m.version==='1.40.0'?[m.baseVersion,'1.38.0','1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.39.0'?[m.baseVersion,'1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.38.0'?[m.baseVersion,'1.36.0','1.35.0','1.34.0']:m.version==='1.37.0'?[m.baseVersion,'1.35.0','1.34.0']:m.version==='1.36.0'?[m.baseVersion,'1.34.0']:[m.baseVersion]};
+  return {independent,guided,baseVersion:m.baseVersion,priorVersions:m.version==='1.40.1'?[m.baseVersion,'1.39.0','1.38.0','1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.40.0'?[m.baseVersion,'1.38.0','1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.39.0'?[m.baseVersion,'1.37.0','1.36.0','1.35.0','1.34.0']:m.version==='1.38.0'?[m.baseVersion,'1.36.0','1.35.0','1.34.0']:m.version==='1.37.0'?[m.baseVersion,'1.35.0','1.34.0']:m.version==='1.36.0'?[m.baseVersion,'1.34.0']:[m.baseVersion]};
  }catch{throw bad()}
 }
 export function publicInteractions(groups:IndependentInteraction[]):IndependentInteraction[]{

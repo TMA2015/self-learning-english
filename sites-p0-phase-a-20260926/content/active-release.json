@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.40.0",
-  "sourcePath": "content/curriculum-1.40.0-candidate.json",
-  "reviewedPath": "content/review-packets/curriculum-1.40.0-composite-reviewed-source.json",
-  "reviewReceiptPath": "content/review-packets/SLE_SPE_PRO_PHASE2_1.40.0.md",
-  "reviewReceiptSha256": "09257d0eeb9799a0674d792f4e9710fadda61579ad0c8d98e6091f4e66b12269",
-  "rawSha256": "ae439d12c6262182c374b5a677f03d9757b545b80be02f7a80d0d7b7111b3729",
-  "canonicalSha256": "817cdfa0915c2fe609d20ec603ad4f7de38fef737f1ceed2a007b36abf4cd600",
+  "version": "1.40.1",
+  "sourcePath": "content/curriculum-1.40.1-candidate.json",
+  "reviewedPath": "content/review-packets/curriculum-1.40.1-composite-reviewed-source.json",
+  "reviewReceiptPath": "content/review-packets/SLE_SPE_A2_02_Q5_1.40.1.md",
+  "reviewReceiptSha256": "fd80ce17dfed02fcbc3cca057958fc92d40381e3775a19b928b9cd7d10064fc6",
+  "rawSha256": "eb32d5aefb3caafdce54eb6386ee933b5364b5727d3db3ca28f296cc7beaa400",
+  "canonicalSha256": "7322657e67bf55d19e0f8fa16c1bf33f54c499f0ccf4daa003d584f30a5b7013",
   "lessons": 244,
   "activities": 1551,
-  "bundledAt": "2026-12-12T07:30:00.000Z"
+  "bundledAt": "2026-12-12T10:07:16.000Z"
 }

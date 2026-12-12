@@ -4,18 +4,20 @@ import speProRelease from '../content/interactive-1.37.0.json';
 import speProUxRelease from '../content/interactive-1.38.0.json';
 import phase1Release from '../content/interactive-1.39.0.json';
 import phase2Release from '../content/interactive-1.40.0.json';
+import q5Release from '../content/interactive-1.40.1.json';
 import type {InteractivePilotBinding,InteractiveBindingInput} from './interactive-pilot-runtime';
 import type {StoredAcademicPackage} from './storage-retention';
 
 export const interactiveRelease=release as unknown as InteractivePilotBinding;
-export const interactiveReleases:readonly InteractivePilotBinding[]=[interactiveRelease,nextRelease as unknown as InteractivePilotBinding,speProRelease as unknown as InteractivePilotBinding,speProUxRelease as unknown as InteractivePilotBinding,phase1Release as unknown as InteractivePilotBinding,phase2Release as unknown as InteractivePilotBinding];
+export const interactiveReleases:readonly InteractivePilotBinding[]=[interactiveRelease,nextRelease as unknown as InteractivePilotBinding,speProRelease as unknown as InteractivePilotBinding,speProUxRelease as unknown as InteractivePilotBinding,phase1Release as unknown as InteractivePilotBinding,phase2Release as unknown as InteractivePilotBinding,q5Release as unknown as InteractivePilotBinding];
 const identities=[
  {version:'1.35.0',packageHash:'67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9',manifestHash:'10dd4dabb9f62c744b180db554be9750757fb26c964a67407672cb7528b71061'},
  {version:'1.36.0',packageHash:'ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92',manifestHash:'a56c60af70578330096b726a6cf671c008822fe9d492fe79a2532746ced4f25f'},
  {version:'1.37.0',packageHash:'4d15c65a5cce1f11f9aafe810f9d140564809b53c0f8b0a343b3f566686d9d27',manifestHash:'3c8013acf127bf84e246587bcefbd7a3545f761e7769136f3d2dd15a94a68dd8'},
  {version:'1.38.0',packageHash:'a1b291ae3552bef3ac64857b8ca9d16e16401abfc5ab36140d7823f1fabbae93',manifestHash:'71228a7a092ad1d253585526332e0b106437365fb80629c43d88ed1cadd3839f'},
  {version:'1.39.0',packageHash:'39af4512b3e8892cf5392c108828a4cd456b8561a7147d0641593a31f72a8057',manifestHash:'91d688e9dc81d7c92e7a0a56a1189b758da990d9fe851dbf5af0bb23837a0cd7'},
- {version:'1.40.0',packageHash:'817cdfa0915c2fe609d20ec603ad4f7de38fef737f1ceed2a007b36abf4cd600',manifestHash:'57de5c871539b496778bf1ab3e3328bb2a45588779f9598f962d8fbbeb90d64a'}
+ {version:'1.40.0',packageHash:'817cdfa0915c2fe609d20ec603ad4f7de38fef737f1ceed2a007b36abf4cd600',manifestHash:'57de5c871539b496778bf1ab3e3328bb2a45588779f9598f962d8fbbeb90d64a'},
+ {version:'1.40.1',packageHash:'7322657e67bf55d19e0f8fa16c1bf33f54c499f0ccf4daa003d584f30a5b7013',manifestHash:'eb0814aa1140a176a824f04f8c9c35f49fe4c57a6bf82f7f637695c7df239c31'}
 ] as const;
 type Digest=(value:unknown)=>Promise<string>;
 export async function requireBinding(v:string,hash:string,input:InteractiveBindingInput|undefined,digest:Digest):Promise<InteractivePilotBinding|undefined>{

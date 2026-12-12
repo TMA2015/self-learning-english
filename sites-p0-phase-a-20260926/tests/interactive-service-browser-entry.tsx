@@ -20,6 +20,8 @@ import speProSource from '../content/curriculum-1.37.0-candidate.json';
 import revisedSource from '../content/curriculum-1.38.0-candidate.json';
 import phase1Source from '../content/curriculum-1.39.0-candidate.json';
 import phase2Source from '../content/curriculum-1.40.0-candidate.json';
+import q5Source from '../content/curriculum-1.40.1-candidate.json';
+import q5Delta from '../content/spe-a2-02-q5-delta-r1.json';
 import phase2Media from '../content/spe-pro-phase2-media.json';
 import {phase2Guide} from '../domain/spe-pro-phase2';
 import {Phase2GuidedListen} from '../app/spe-pro-phase2';
@@ -294,6 +296,28 @@ async function run(){
  const retainedPhase1=await repo.attempts(owner);check(phase1Attempts.every(a=>JSON.stringify(retainedPhase1.find(b=>b.id===a.id))===JSON.stringify(a)),'Phase2 old history changed');
  const inheritedSpeaking=await compatible.lesson('SPE-A2-02','1.40.0'),inheritedPronunciation=await compatible.lesson('PRO-A2-03','1.40.0');
  check(!!inheritedSpeaking.lesson.phase1Speaking?.modelAudio&&inheritedPronunciation.lesson.phase1Pronunciation===true,'inherited Phase1 renderer paths');
+ const q5Version=q5Source as unknown as Seed;
+ check(validateSeed(q5Version).length===0,'1.40.1 schema');
+ await rejects(()=>service.preview(q5Version),'1.40.1 without binding');
+ const tampered=structuredClone(q5Version);
+ tampered.lessons.find(l=>l.id==='SPE-A2-02')!.activities.find(q=>q.id==='SPE-A2-02-Q5')!.prompt=q5Delta.oldPrompt;
+ await rejects(()=>compatible.preview(tampered),'1.40.1 rejects wrong exact source');
+ const beforeQ5=await repo.attempts(owner);
+ await importSource(compatible,q5Version);
+ check((await compatible.catalog()).curriculum1Projection==='1.40.1','1.40.1 exact projection');
+ const currentQ5=await compatible.lesson('SPE-A2-02','1.40.1'),historicalQ5=await compatible.lesson('SPE-A2-02','1.40.0');
+ check(currentQ5.lesson.activities.find(q=>q.id==='SPE-A2-02-Q5')?.prompt===q5Delta.newPrompt&&historicalQ5.lesson.activities.find(q=>q.id==='SPE-A2-02-Q5')?.prompt===q5Delta.oldPrompt,'Q5 exact current and historical prompts');
+ check(JSON.stringify(currentQ5.lesson.phase1Speaking)===JSON.stringify(historicalQ5.lesson.phase1Speaking),'Q5 inherits exact Phase1 media and dialogue');
+ for(const lessonId of ["SPE-A1-01","SPE-A2-01","SPE-B1-01","SPE-B1-02","SPE-B1-03","PRO-A2-01","PRO-A2-02","PRO-B1-01","PRO-B1-02","PRO-A2-03"]){
+  const old=await compatible.lesson(lessonId,'1.40.0'),fresh=await compatible.lesson(lessonId,'1.40.1');
+  check(JSON.stringify(old.lesson.phase2Speaking)===JSON.stringify(fresh.lesson.phase2Speaking)&&old.lesson.phase2Pronunciation===fresh.lesson.phase2Pronunciation&&old.lesson.phase1Pronunciation===fresh.lesson.phase1Pronunciation&&JSON.stringify(old.pronunciationAudio)===JSON.stringify(fresh.pronunciationAudio),'Q5 inherits media and renderer '+lessonId);
+ }
+ const q5Attempt=await compatible.start('SPE-A2-02','q5-version-optional');
+ const q5Answers=fullAnswers(q5Version,'SPE-A2-02');delete q5Answers['SPE-A2-02-Q5'];
+ await compatible.draft(q5Attempt.id,q5Answers);const q5Result=await compatible.submit(q5Attempt.id);
+ check(q5Result.version==='1.40.1'&&q5Result.status==='scored'&&q5Result.evidence.length===0&&q5Result.results?.filter(q=>q.correct===true).length===4,'Q5 optional no oral score/evidence');
+ const afterQ5=await repo.attempts(owner);
+ check(beforeQ5.every(a=>JSON.stringify(afterQ5.find(b=>b.id===a.id))===JSON.stringify(a)),'Q5 upgrade mutated historical attempts');
  const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
  const final=await repo.attempts(owner);
  check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
@@ -303,7 +327,7 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===phase2.schema_version&&live.curriculum1Projection===live.version,'active Phase2 bundle');
+ check(live.version===q5Version.schema_version&&live.curriculum1Projection===live.version,'active Q5 bundle');
  // A practice preview and audio-only activity must not create persisted work.
  const previewId='autosave-listening-preview';
  const beforePreview=JSON.stringify(await request());
@@ -432,8 +456,10 @@ async function run(){
    const partA=mount.querySelector<HTMLElement>('[aria-label="Guided practice"]');
    const partB=mount.querySelector<HTMLElement>('.sle-speaking-independent-heading');
    check(!!partA&&!!partB&&partA.textContent?.includes('Part A. Guided practice')&&partB.textContent==='Part B. Speak on your own','Speaking two distinct parts');
+   check(mount.innerText.includes('art workshop')&&!mount.innerText.includes('Which activity are you looking for?'),'Q5 revised scenario renders');
    const self=mount.querySelector<HTMLDetailsElement>('.sle-speaking-self-check');
    check(!!self&&!self.open,'Speaking checklist initially closed');
+   check(self!.textContent?.includes('I responded appropriately to the help I received.'),'Q5 reviewed self-check rendered');
    const summary=self!.querySelector<HTMLElement>('summary')!;
    summary.click();await until(()=>self!.open,'Speaking checklist opens');
    const first=self!.querySelector<HTMLInputElement>('input[type=checkbox]')!;

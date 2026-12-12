@@ -38,7 +38,7 @@ for(const [name,manifest] of Object.entries({listening:require('../content/found
 }
 const crypto=require('node:crypto');
 const phase1Media=require('../content/spe-pro-phase1-media.json');
-if(['1.39.0','1.40.0'].includes(require('../content/active-release.json').version)){
+if(['1.39.0','1.40.0','1.40.1'].includes(require('../content/active-release.json').version)){
  const relative=phase1Media.url.replace(/^\//,'');
  const bytes=fs.readFileSync(path.join(out,relative));
  assert(bytes.equals(fs.readFileSync(path.join(root,'public',relative))),'Phase1 built MP3 exact bytes');
