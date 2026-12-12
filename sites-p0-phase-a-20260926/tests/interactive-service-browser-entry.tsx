@@ -19,6 +19,10 @@ import nextSource from '../content/curriculum-1.36.0-candidate.json';
 import speProSource from '../content/curriculum-1.37.0-candidate.json';
 import revisedSource from '../content/curriculum-1.38.0-candidate.json';
 import phase1Source from '../content/curriculum-1.39.0-candidate.json';
+import phase2Source from '../content/curriculum-1.40.0-candidate.json';
+import phase2Media from '../content/spe-pro-phase2-media.json';
+import {phase2Guide} from '../domain/spe-pro-phase2';
+import {Phase2GuidedListen} from '../app/spe-pro-phase2';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -271,6 +275,25 @@ async function run(){
  }
  const phase1Attempts=await repo.attempts(owner);
  check(afterRevised.every(a=>JSON.stringify(phase1Attempts.find(b=>b.id===a.id))===JSON.stringify(a)),'Phase1 historical preservation');
+ const phase2=phase2Source as unknown as Seed;
+ check(validateSeed(phase2).length===0,'1.40 schema: '+validateSeed(phase2).join('; '));
+ await rejects(()=>service.preview(phase2),'1.40 without binding');await importSource(compatible,phase2);
+ check((await compatible.catalog()).curriculum1Projection==='1.40.0','Phase2 projection');
+ check(JSON.stringify(guide(await compatible.catalog()))===JSON.stringify(guide(catalog)),'Phase2 unit mapping');
+ for(const lessonId of ["SPE-A1-01","SPE-A2-01","SPE-B1-01","SPE-B1-02","SPE-B1-03","PRO-A2-01","PRO-A2-02","PRO-B1-01","PRO-B1-02"]){
+  const old=await compatible.lesson(lessonId,'1.39.0'),view=await compatible.lesson(lessonId,'1.40.0');
+  check(!old.lesson.phase2Speaking&&!old.lesson.phase2Pronunciation,'Phase2 must not affect historical views');
+  check(view.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)),'Phase2 independent key secrecy');
+  if(lessonId.startsWith('SPE-')){const a=phase2Media.assets.find(x=>x.lessonId===lessonId)!;check(view.lesson.phase2Speaking?.modelAudio?.url===a.url&&view.lesson.phase2Speaking?.dialogue.evidence_weight===0,'Phase2 exact SPE binding '+lessonId)}
+  else check(view.lesson.phase2Pronunciation===true&&!!view.pronunciationAudio,'Phase2 PRO binding '+lessonId);
+  const attempt=await compatible.start(lessonId,'phase2-optional-'+lessonId);
+  const answers=fullAnswers(phase2,lessonId);delete answers[phase2.lessons.find(l=>l.id===lessonId)!.activities.at(-1)!.id];
+  await compatible.draft(attempt.id,answers);const result=await compatible.submit(attempt.id);
+  check(result.version==='1.40.0'&&result.status==='scored'&&result.evidence.length===0&&result.results?.filter(q=>q.correct===true).length===Object.keys(answers).length,'Phase2 optional ungraded rehearsal '+lessonId);
+ }
+ const retainedPhase1=await repo.attempts(owner);check(phase1Attempts.every(a=>JSON.stringify(retainedPhase1.find(b=>b.id===a.id))===JSON.stringify(a)),'Phase2 old history changed');
+ const inheritedSpeaking=await compatible.lesson('SPE-A2-02','1.40.0'),inheritedPronunciation=await compatible.lesson('PRO-A2-03','1.40.0');
+ check(!!inheritedSpeaking.lesson.phase1Speaking?.modelAudio&&inheritedPronunciation.lesson.phase1Pronunciation===true,'inherited Phase1 renderer paths');
  const prior=JSON.parse(beforeUpgrade) as AcademicAttempt[];
  const final=await repo.attempts(owner);
  check(prior.every(a=>JSON.stringify(final.find(b=>b.id===a.id))===JSON.stringify(a)),'historical attempts changed');
@@ -280,7 +303,7 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===phase1.schema_version&&live.curriculum1Projection===live.version,'active Phase1 bundle');
+ check(live.version===phase2.schema_version&&live.curriculum1Projection===live.version,'active Phase2 bundle');
  // A practice preview and audio-only activity must not create persisted work.
  const previewId='autosave-listening-preview';
  const beforePreview=JSON.stringify(await request());
@@ -502,6 +525,45 @@ async function run(){
    await click('Practise again');
    await until(()=>mount.innerText.includes('Word 1 of 6')&&!mount.innerText.includes('stayed'),'reset clears prior cue');
    check(JSON.stringify(await request())===originalAttempts,'formative practice must not mutate catalog or attempts');
+  }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
+ }
+ // Representative real route for new SPE, A2 PRO and B1 fallback; all source rows checked above.
+ for(const lessonId of ['SPE-A1-01','PRO-A2-01','PRO-B1-02']){
+  const before=JSON.stringify(await request());const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
+  try{
+   await until(()=>!!mount.querySelector('[aria-label="Lesson notes"]'),'Phase2 notes '+lessonId);
+   if(lessonId.startsWith('SPE-')){
+    const asset=phase2Media.assets.find(a=>a.lessonId===lessonId)!;
+    const model=mount.querySelector<HTMLAudioElement>('[aria-label="Speaking model audio"] audio');
+    check(model?.getAttribute('src')===asset.url,'Phase2 audio mapped');
+    const response=await originalFetch(asset.url);check(response.ok&&response.headers.get('content-type')==='audio/mpeg','Phase2 audio served');
+    const bytes=await response.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
+    check(hash===asset.sha256&&bytes.byteLength===asset.bytes,'Phase2 served exact audio');
+    await click('Practise the conversation');await until(()=>!!mount.querySelector('[aria-label="Interactive dialogue"]'),'Phase2 dialogue mounted');
+    const dlg=mount.querySelector<HTMLElement>('[aria-label="Interactive dialogue"]')!;
+    const wrong=[...dlg.querySelectorAll('fieldset button')][2];wrong.click();await until(()=>dlg.innerText.includes('Try again.'),'Phase2 wrong stays');
+    const accepted=[...dlg.querySelectorAll('fieldset button')][0];accepted.click();await click('Continue conversation');
+    await until(()=>dlg.innerText.includes('What do you like reading?'),'Phase2 route branch');
+   }
+   check(JSON.stringify(await request())===before,'Phase2 notes and guided preview write nothing');
+   await click('Start practice');await until(()=>!!button('Submit my work'),'Phase2 practice mounted');
+   if(lessonId==='PRO-A2-01')check(!!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'A2 guided listening real route');
+   if(lessonId==='PRO-B1-02')check(!!mount.querySelector('[aria-label="Listen and notice (optional)"]')&&!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'B1 no artificial segmented quiz');
+   await pause(1150);check(JSON.stringify(await request())===before,'Phase2 view and no-op practice create no saved attempt');
+  }finally{root.unmount()}
+ }
+ if(typeof window.speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){
+  const voice=window.speechSynthesis,oldSpeak=Object.getOwnPropertyDescriptor(voice,'speak'),oldCancel=Object.getOwnPropertyDescriptor(voice,'cancel');
+  const before=JSON.stringify(await request());let utterance:SpeechSynthesisUtterance|undefined;const root=createRoot(mount);
+  try{
+   Object.defineProperty(voice,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{utterance=u}});Object.defineProperty(voice,'cancel',{configurable:true,value:()=>{}});
+   root.render(<Phase2GuidedListen lessonId="PRO-A2-01" audio={null}/>);
+   await click('Start listening practice');const item=phase2Guide('PRO-A2-01')!.items[0];await click('Listen to the word');
+   await until(()=>utterance?.text===item.spoken,'Phase2 exact TTS request');
+   check(!mount.innerText.includes(item.spoken)&&!button('Check answer'),'Phase2 no pre-end spelling or check');
+   utterance!.onend?.call(utterance!,new Event('end') as SpeechSynthesisEvent);
+   const radio=[...mount.querySelectorAll<HTMLInputElement>('input[type=radio]')].find(r=>r.value===item.key)!;await until(()=>!radio.disabled,'Phase2 choice enabled');radio.click();await click('Check answer');await until(()=>mount.innerText.includes(item.reveal),'Phase2 reviewed reveal');
+   check(JSON.stringify(await request())===before,'Phase2 formative no persistence');
   }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
  }
  const backup=await exportLocalRecoveryV2();
