@@ -25,6 +25,9 @@ import q5Delta from '../content/spe-a2-02-q5-delta-r1.json';
 import phase2Media from '../content/spe-pro-phase2-media.json';
 import {phase2Guide} from '../domain/spe-pro-phase2';
 import {Phase2GuidedListen} from '../app/spe-pro-phase2';
+import type {SpeakingPilotAdapters} from '../app/speaking-conversation-pilot';
+import {createPilotProvider,pilotCriteria,validatePilotReply,buildPilotRequest} from '../domain/speaking-conversation-pilot';
+import type {Capture} from '../domain/speaking-recognition-pilot';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -379,7 +382,7 @@ async function run(){
   check(scored.results?.every((r:{correct?:boolean})=>r.correct)&&guided.groups.length===1&&guided.groups[0].evidence_weight===0&&!!guided.groups[0].transfer,'new guided browser route');
  }
  const mount=document.createElement('div');document.body.appendChild(mount);
- function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
+ function Route({lesson,speakingPilot}:{lesson:string;speakingPilot?:SpeakingPilotAdapters}){const [id,setId]=useState(lesson);return <FoundationDemo speakingPilot={speakingPilot} skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
  const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text&&!b.disabled);
  async function click(text:string){
   await until(()=>!!button(text),'Foundation: '+text+' '+mount.innerText.slice(-160));button(text)!.click();
@@ -609,6 +612,76 @@ async function run(){
    const radio=[...mount.querySelectorAll<HTMLInputElement>('input[type=radio]')].find(r=>r.value===item.key)!;await until(()=>!radio.disabled,'Phase2 choice enabled');radio.click();await click('Check answer');await until(()=>mount.innerText.includes(item.reveal),'Phase2 reviewed reveal');
    check(JSON.stringify(await request())===before,'Phase2 formative no persistence');
   }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
+ }
+ // Isolated pilot: synthetic transcript and provider only. Never call real speech or Gemini.
+ {
+  const requestSample={history:[{learner:'I need help.',partner:'Yes?'},{learner:'I cannot find the room.',partner:'It is upstairs.'}],learner:'Thank you.',finish:true};
+  const valid={reply:'You are welcome.',feedback:{summary:'You asked for help.',criteria:pilotCriteria.map((criterion,i)=>({criterion,status:i===0?'observed':'not-yet',evidence:i===0?'I need help.':'',tip:'Keep it clear.'})),corrections:[]}};
+  check(!!validatePilotReply(valid,requestSample),'pilot valid feedback');
+  check(!validatePilotReply({...valid,feedback:{...valid.feedback,score:10}},requestSample),'pilot rejects numerical score');
+  check(!validatePilotReply({...valid,feedback:{...valid.feedback,criteria:valid.feedback.criteria.map((x,i)=>i===0?{...x,evidence:'invented evidence'}:x)}},requestSample),'pilot rejects invented evidence');
+  check(!buildPilotRequest({...requestSample,history:[],finish:true}),'pilot rejects premature feedback');
+  check(!buildPilotRequest({...requestSample,history:[...requestSample.history,...requestSample.history]}),'pilot turn cap');
+  const before=JSON.stringify(await request());const root=createRoot(mount);let requests=0,captureCalls=0,failNext=false;
+  const synth=window.speechSynthesis;const originals=['speak','cancel','getVoices'].map(name=>[name,Object.getOwnPropertyDescriptor(synth,name)] as const);const originalUtterance=Object.getOwnPropertyDescriptor(window,'SpeechSynthesisUtterance');let spoken:SpeechSynthesisUtterance|undefined;let localVoice=true;
+  Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(public text:string){}}});
+  Object.defineProperty(synth,'getVoices',{configurable:true,value:()=>localVoice?[{lang:'en-GB',localService:true} as SpeechSynthesisVoice]:[{lang:'en-GB',localService:false} as SpeechSynthesisVoice]});Object.defineProperty(synth,'speak',{configurable:true,value:(u:SpeechSynthesisUtterance)=>{spoken=u}});Object.defineProperty(synth,'cancel',{configurable:true,value:()=>{}});
+  let finalCapture:((text:string)=>void)|null=null,finishCapture:(()=>void)|null=null;
+  const capture:Capture=(onFinal,_onFailure,onEnd)=>{captureCalls++;finalCapture=onFinal;finishCapture=onEnd;return {stop:()=>onEnd(),abort:()=>{}}};
+  const provider=createPilotProvider({available:true,model:'synthetic',async generateJSON(input){requests++;if(failNext){failNext=false;throw Error('synthetic unavailable')}const r=input.userPayload;const learner=String(r.learner);return {reply:'The art workshop is upstairs.',feedback:r.finish?{summary:'You asked for help.',criteria:pilotCriteria.map((criterion,i)=>({criterion,status:i===0?'observed':'not-yet',evidence:i===0?learner:'',tip:'Use a clear polite request.'})),corrections:[]}:null}}});
+  try{
+   root.render(<Route lesson="SPE-A2-02" speakingPilot={{provider,capture}}/>);
+   await until(()=>!!mount.querySelector('[aria-label="Practice shortcut"] button'),'pilot route notes');
+   check(!mount.querySelector('[aria-label="Optional AI conversation"]'),'pilot not in notes');
+   await click('View saved result');await until(()=>!!button('Retake lesson'),'historical result still available');
+   check(!mount.querySelector('[aria-label="Optional AI conversation"]'),'pilot not in submitted result');await click('Retake lesson');
+   await until(()=>!!button('Practise with AI (optional)'),'pilot Part B route');await click('Practise with AI (optional)');
+   const anyButton=(label:string)=>[...mount.querySelectorAll('button')].find(b=>b.textContent?.trim()===label);
+   await until(()=>!!anyButton('Start conversation'),'pilot mounted');check(anyButton('Start conversation')?.disabled&&requests===0&&captureCalls===0,'no implicit consent or traffic');
+   const consent=mount.querySelector<HTMLInputElement>('[aria-label="Speaking conversation pilot"] input[type=checkbox]')!;consent.click();await click('Start conversation');
+   await until(()=>!!anyButton('Speak'),'pilot microphone option');check(anyButton('Speak')?.disabled,'mic consent separate');
+   const panel=mount.querySelector<HTMLElement>('[aria-label="Speaking conversation pilot"]')!;panel.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();
+   localVoice=false;await click('Listen to staff');await until(()=>mount.innerText.includes('No local English voice is available.'),'pilot no cloud fallback');check(!spoken,'no remote synthesis request');localVoice=true;
+   await click('Listen to staff');await until(()=>spoken?.text==='Hello! Can I help you?','pilot local opening voice');check(anyButton('Speak')?.disabled&&captureCalls===0,'mic blocked during playback');
+   spoken!.onend?.call(spoken!,new Event('end') as SpeechSynthesisEvent);await click('Speak');check(captureCalls===1&&requests===0,'capture does not send');
+   (finalCapture as unknown as (v:string)=>void)('Excuse me. I cannot find the art workshop.');(finishCapture as unknown as ()=>void)();
+   await until(()=>!!panel.querySelector<HTMLTextAreaElement>('textarea')?.value.includes('art workshop'),'final transcript for confirmation');
+   check(requests===0,'transcript not automatically sent');
+   await click('Send confirmed reply');await until(()=>mount.innerText.includes('1 of 3 learner turns'),'first accepted turn');
+   await click('Listen to staff');await until(()=>spoken?.text==='The art workshop is upstairs.','pilot reply voice');await click('Stop playback');
+   for(const [index,value] of ['Could you tell me where it is?','Thank you for your help.'].entries()){
+    await click('Speak');(finalCapture as unknown as (v:string)=>void)(value);(finishCapture as unknown as ()=>void)();await until(()=>panel.querySelector<HTMLTextAreaElement>('textarea')?.value===value,'next confirmed text');
+    await click('Send confirmed reply');await until(()=>mount.innerText.includes((index+2)+' of 3 learner turns'),'reply settled');
+   }
+   await until(()=>!!mount.querySelector('[aria-label="Conversation feedback"]'),'final feedback');check(requests===3&&mount.innerText.includes('No pronunciation, fluency, CEFR or lesson score.'),'three bounded requests and explicit evidence boundary');
+   check(JSON.stringify(await request())===before,'pilot must not write learner state');
+   await click('End conversation / clear text');await until(()=>!!anyButton('Start conversation'),'pilot reset');check(!mount.innerText.includes('Thank you for your help.'),'pilot clears transcript');
+   // Repeat with four typed turns and one provider failure. No microphone required.
+   const select=panel.querySelector<HTMLElement>('select');
+   if(!select)throw Error('pilot turn selector missing');
+   const setSelect=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(select),'value')?.set;
+   if(!setSelect)throw Error('native select value setter missing');
+   setSelect.call(select,'4');select.dispatchEvent(new Event('change',{bubbles:true}));
+   panel.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();await click('Start conversation');
+   await until(()=>panel.innerText.includes('0 of 4 learner turns'),'four-turn selection');
+   const typeReply=async(value:string)=>{
+    const input=panel.querySelector<HTMLTextAreaElement>('textarea')!;
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(input,value);
+    input.dispatchEvent(new Event('input',{bubbles:true}));await until(()=>!!button('Send confirmed reply'),'typed reply ready');
+   };
+   failNext=true;await typeReply('Hello.');await click('Send confirmed reply');
+   await until(()=>panel.innerText.includes('No usable reply was returned.'),'provider failure shown');
+   check(panel.querySelector<HTMLTextAreaElement>('textarea')?.value==='Hello.'&&panel.innerText.includes('0 of 4 learner turns')&&!panel.querySelector('[aria-label="Conversation feedback"]'),'failure preserves text and turn; no invented feedback');
+   await click('Send confirmed reply');await until(()=>panel.innerText.includes('1 of 4 learner turns'),'retry advances once');
+   for(const [index,value] of ['Art workshop.','OK.','Yes, please.'].entries()){
+    await typeReply(value);await click('Send confirmed reply');await until(()=>panel.innerText.includes((index+2)+' of 4 learner turns'),'four-turn reply settled');
+   }
+   await until(()=>!!panel.querySelector('[aria-label="Conversation feedback"]'),'four-turn feedback');
+   check(requests===8&&captureCalls===3,'four typed turns plus one failed call, no new mic capture');
+   check(panel.innerText.includes('Short answers are fine when they fit the conversation.'),'reviewer optional encouragement');
+   check(JSON.stringify(await request())===before,'four-turn failure/retry no learner writes');
+   await click('Return to solo practice');await until(()=>!mount.querySelector('[aria-label="Speaking conversation pilot"]'),'pilot unmounted; solo practice retained');
+  }finally{root.unmount();for(const [name,desc] of originals){if(desc)Object.defineProperty(synth,name,desc);else Reflect.deleteProperty(synth,name)}if(originalUtterance)Object.defineProperty(window,'SpeechSynthesisUtterance',originalUtterance);else Reflect.deleteProperty(window,'SpeechSynthesisUtterance')}
  }
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);
