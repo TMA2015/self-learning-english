@@ -1,6 +1,8 @@
 import {foundationRequest} from '../infrastructure/browser/client-services';
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 import {FoundationDemo} from '../app/foundation';
+import {ListeningDictationPractice} from '../app/listening-dictation';
+import {buildTurnDictationSheet,dictationDialogueExtension} from '../domain/listening-dictation';
 import {matchesCurriculum1Package,hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
 import {unitGuideForCatalog} from '../domain/unit-guide-60';
 import React,{useState} from 'react';
@@ -610,6 +612,41 @@ async function run(){
    check(JSON.stringify(await request())===before,'Phase2 formative no persistence');
   }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
  }
+ // Reviewed Dictation extension: actual component, exact approved audio bytes,
+ // post-submission source authorization checked against the real service.
+ const dictationId='LIS-A1-05',dictationAttempt='dictation-r1-fixture';
+ const dictationMeta=dictationDialogueExtension(dictationId)!;
+ const dictationSource=(q5Source as unknown as Seed).lessons.find(l=>l.id===dictationId)!.audio_asset!.source_text;
+ await request({action:'start',lessonId:dictationId,id:dictationAttempt});
+ await rejects(()=>foundationRequest('/api/foundation?transcript='+dictationAttempt),'R1 transcript must remain gated before submission');
+ const beforeDictation=JSON.stringify(await request());
+ const dictationRoot=createRoot(mount);
+ try{
+  dictationRoot.render(<ListeningDictationPractice attemptId="synthetic-post-submit-r1"
+   lessonId={dictationId} transcript={dictationSource} audioUrl={dictationMeta.url} durationSeconds={dictationMeta.duration}/>);
+  await until(()=>mount.innerText.includes('Full recording only'),'R1 full-recording fallback');
+  const widget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
+  check(!!widget&&widget.querySelectorAll('button.sle-turn-speaker-btn').length===0,'R1 no unverified segments');
+  const player=widget.querySelector<HTMLAudioElement>('audio')!;
+  check(player?.getAttribute('src')===dictationMeta.url,'R1 exact source recording');
+  const media=await originalFetch(player.src);check(media.ok&&media.headers.get('content-type')==='audio/mpeg','R1 actual MP3 served');
+  const bytes=await media.arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
+  check(hash===dictationMeta.sha256,'R1 browser MP3 digest');
+  const modes=[...widget.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+  const inputs=widget.querySelectorAll<HTMLInputElement>('input.sle-turn-gap');
+  const light=buildTurnDictationSheet(dictationSource,dictationId,'light');
+  check(inputs.length===5&&light.gaps.length===5,'R1 Light count');
+  const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!;
+  setter.call(inputs[0],light.gaps[0].answer);inputs[0].dispatchEvent(new Event('input',{bubbles:true}));
+  await click('✓ Check exact words');
+  await until(()=>widget.innerText.includes('1/5 correct words'),'R1 literal word feedback');
+  modes[1].click();await until(()=>widget.querySelectorAll('input.sle-turn-gap').length===9,'R1 Extra count');
+  check(!widget.innerText.includes('Practice check'),'R1 switching clears result');
+  await click('✓ Check exact words');
+  await until(()=>widget.innerText.includes('0/9 correct words'),'R1 fallback does not block checking');
+  check(JSON.stringify(await request())===beforeDictation,'R1 practice mutated learner state');
+ }finally{dictationRoot.unmount()}
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);
  mount.remove();window.fetch=originalFetch;

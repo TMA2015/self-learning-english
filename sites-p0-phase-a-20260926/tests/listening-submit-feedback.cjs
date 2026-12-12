@@ -38,3 +38,5 @@ assert.ok(service.includes("if(l.module==='listening'&&!a.playbackCompleted)"),'
 assert.ok(player.includes("const result=await api(payload);sessionOnly=result.sessionOnly===true")&&player.includes("if(currentAttemptRef.current===id&&revision===draftRevision.current)setDraftFeedback(sessionOnly?{kind:'idle'}:{kind:'saved',at:Date.now()})"),'only a confirmed persisted current draft is marked saved');
 assert.ok(player.includes('await refresh();onEvidence?.()'),'normal successful score and refresh preserved');
 console.log('PASS: blank and whitespace answers, inline Listening warning, mobile first-unanswered focus, unchanged server/audio/draft safeguards.');
+// Dictation is part of the current Listening post-submission contract.
+require('./listening-turn-compact.cjs');
