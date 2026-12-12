@@ -1,0 +1,36 @@
+{
+  "packet": "SLE-SPE-A2-02-Q5-DELTA-R1",
+  "packetSha256": "8ef4e267d059939a4f1cfa9365d6b8b063a0059f398ba9b8eea8d5ba5fd1526d",
+  "review": {
+    "source": "Owner-supplied NotebookLM verdict 2026-12-12",
+    "baseline": [
+      "SLE-MASTER-001 v3.0.0",
+      "SLE-ACADEMIC-001 v1.0.0",
+      "Master Curriculum Framework v1.0 PR #82"
+    ],
+    "verdict": "PASS",
+    "questions": [
+      "PASS: explicit situation and outcome",
+      "PASS: model independence",
+      "PASS: imagined response and self-check",
+      "PASS: timing, safety and baseline",
+      "PASS: zero weight and no oral score"
+    ],
+    "mustFix": [],
+    "optional": [],
+    "scope": "Q5 semantic delta only; runtime, provider, release out of scope"
+  },
+  "baseVersion": "1.40.0",
+  "version": "1.40.1",
+  "baseRawSha256": "ae439d12c6262182c374b5a677f03d9757b545b80be02f7a80d0d7b7111b3729",
+  "baseDigest": "817cdfa0915c2fe609d20ec603ad4f7de38fef737f1ceed2a007b36abf4cd600",
+  "baseManifestDigest": "57de5c871539b496778bf1ab3e3328bb2a45588779f9598f962d8fbbeb90d64a",
+  "lessonId": "SPE-A2-02",
+  "activityId": "SPE-A2-02-Q5",
+  "oldPrompt": "**Speaking challenge**\n\n**Situation:** You are at a school activity and cannot find the correct room. Use an imaginary situation.\n\n**Prepare:** Think of three keywords: problem, useful detail, request.\n\n**Speak:** Ask a staff member for help. Aim for about 45–60 seconds, or stop earlier if your message is complete.\n\n**Follow-up question:** “Which activity are you looking for?” Answer, then thank the staff member for any help.\n\n**Check yourself** (optional)\n\n- I explained the problem clearly.\n- I gave a useful detail.\n- I asked politely for specific help.\n- I answered the follow-up question.\n\nSpeaking practice is not automatically graded.",
+  "newPrompt": "**Speaking challenge**\n\n**Situation:** You are at a school fair. You want to join the art workshop, but you cannot find the correct room. Ask a member of staff for help. Use an imaginary situation.\n\n**Prepare:** Think of three keywords: problem, useful detail, request.\n\n**Speak:** Explain what you are looking for, give a useful detail and ask for help in your own words. Imagine the staff member tells you where the room is. Thank them, or ask for more detail if you need it. Aim for about 45–60 seconds, or stop earlier if your message is complete.\n\n**Check yourself** (optional)\n\n- I explained the problem clearly.\n- I gave a useful detail.\n- I asked politely for specific help.\n- I responded appropriately to the help I received.\n\nSpeaking practice is not automatically graded.",
+  "rawSha256": "eb32d5aefb3caafdce54eb6386ee933b5364b5727d3db3ca28f296cc7beaa400",
+  "packageDigest": "7322657e67bf55d19e0f8fa16c1bf33f54c499f0ccf4daa003d584f30a5b7013",
+  "manifestDigest": "eb0814aa1140a176a824f04f8c9c35f49fe4c57a6bf82f7f637695c7df239c31",
+  "lessonDigest": "ced4e820d572792a0040b6ba6c1260d4acf685e8463b07853bcf75f7c2ef02e1"
+}
