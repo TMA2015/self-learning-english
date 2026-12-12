@@ -52,6 +52,178 @@ for(const lesson of lessons){
   }
  }
 }
+// R1 exact reviewed targets (test-only; no runtime answer bank).
+const reviewed={
+ "LIS-A1-05": {
+  "w": [
+   "seen",
+   "dark",
+   "flower",
+   "fountain",
+   "bench",
+   "office",
+   "scarf",
+   "name",
+   "helping"
+  ],
+  "light": [
+   2,
+   3,
+   4,
+   6,
+   7
+  ]
+ },
+ "LIS-A2-03": {
+  "w": [
+   "term",
+   "costs",
+   "thirty",
+   "badminton",
+   "racket",
+   "music",
+   "finishes",
+   "easier",
+   "Thursday"
+  ],
+  "light": [
+   2,
+   3,
+   5,
+   7,
+   9
+  ]
+ },
+ "LIS-A2-04": {
+  "w": [
+   "coast",
+   "delayed",
+   "lunchtime",
+   "twelve",
+   "direct",
+   "route",
+   "tickets",
+   "platform",
+   "station"
+  ],
+  "light": [
+   2,
+   3,
+   4,
+   5,
+   8
+  ]
+ },
+ "LIS-A2-06": {
+  "w": [
+   "noise",
+   "wheel",
+   "safe",
+   "promise",
+   "borrow",
+   "fixed",
+   "river",
+   "bridge"
+  ],
+  "light": [
+   1,
+   2,
+   6,
+   8
+  ]
+ },
+ "LIS-B1-04": {
+  "w": [
+   "garden",
+   "available",
+   "tight",
+   "booked",
+   "microphone",
+   "clear",
+   "questions",
+   "noisy",
+   "backup"
+  ],
+  "light": [
+   2,
+   4,
+   5,
+   8,
+   9
+  ]
+ },
+ "LIS-B1-05": {
+  "w": [
+   "equipment",
+   "expensive",
+   "condition",
+   "reasonable",
+   "Volunteers",
+   "sharing",
+   "calendar",
+   "wasteful",
+   "gardening"
+  ],
+  "light": [
+   1,
+   3,
+   4,
+   7,
+   8
+  ]
+ },
+ "LIS-B1-07": {
+  "w": [
+   "chemicals",
+   "taken",
+   "date",
+   "natural",
+   "certain",
+   "reliable",
+   "harmless",
+   "possibility",
+   "confirmed",
+   "ignoring"
+  ],
+  "light": [
+   1,
+   3,
+   6,
+   7,
+   9
+  ]
+ }
+};
+const curriculum=require('../content/curriculum-1.40.1-candidate.json');
+const rights=require('../content/audio-rights-register.json').entries;
+const crypto=require('node:crypto');
+let extraCount=0,lightCount=0;
+for(const [id,row] of Object.entries(reviewed)){
+ const source=curriculum.lessons.find(l=>l.id===id).audio_asset.source_text;
+ const meta=dict.dictationDialogueExtension(id);
+ const recording=[manifest[id],...(manifest[id].revisions??[])].find(m=>m.source===source);
+ assert.equal(meta.url,recording.url);assert.equal(meta.duration,recording.duration);
+ const right=rights.find(r=>r.asset_path==='public'+recording.url);
+ assert.equal(right.release_clearance,'APPROVED');assert.equal(meta.sha256,right.sha256);
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public'+recording.url))).digest('hex'),meta.sha256);
+ assert.equal(dict.dictationPilotEligible(id,recording.url),true);
+ assert.equal(dict.dictationPilotEligible(id,'/foundation-audio/wrong.mp3'),false);
+ assert.equal(audio.ORIGINAL_TURN_ASSETS[id],undefined,'No unverified segmented playback');
+ const extra=dict.buildTurnDictationSheet(source,id,'focus');
+ const light=dict.buildTurnDictationSheet(source,id,'light');
+ assert.deepEqual(Array.from(extra.gaps,g=>g.answer),row.w);
+ assert.deepEqual(Array.from(light.gaps,g=>g.answer),row.light.map(i=>row.w[i-1]));
+ assert.deepEqual(Array.from(light.gaps,g=>g.lineId),row.light.map(i=>'L'+i));
+ for(const sheet of [extra,light])for(const line of sheet.lines){
+  const actual=line.parts.map(p=>p.kind==='text'?p.text:sheet.gaps.find(g=>g.id===p.id).answer).join('');
+  assert.equal(actual,line.displayText);
+ }
+ assert.throws(()=>dict.buildTurnDictationSheet(source.replace(/:/,': Changed'),id,'focus'));
+ extraCount+=extra.gaps.length;lightCount+=light.gaps.length;
+}
+assert.equal(extraCount,63);assert.equal(lightCount,34);
+console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R1_REVIEWED_DELTA',lessons:7,extraCount,lightCount,actualAssetSha:true,segmentPlayback:'DISABLED_PENDING_ACOUSTIC_QA'}));
+
 // A true speaker pause yields two ordered clip ranges with a short safety pad.
 const testRanges=audio.estimateSpeakerTurnRanges([
  'A: Please bring original sandwiches on Monday.',
