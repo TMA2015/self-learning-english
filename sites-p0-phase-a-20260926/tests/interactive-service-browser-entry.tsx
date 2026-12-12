@@ -25,6 +25,9 @@ import q5Delta from '../content/spe-a2-02-q5-delta-r1.json';
 import phase2Media from '../content/spe-pro-phase2-media.json';
 import {phase2Guide} from '../domain/spe-pro-phase2';
 import {Phase2GuidedListen} from '../app/spe-pro-phase2';
+import {SpeakingConversationPilot} from '../app/speaking-conversation-pilot';
+import {createPilotProvider,pilotCriteria} from '../domain/speaking-conversation-pilot';
+import type {Capture} from '../domain/speaking-recognition-pilot';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -609,6 +612,31 @@ async function run(){
    const radio=[...mount.querySelectorAll<HTMLInputElement>('input[type=radio]')].find(r=>r.value===item.key)!;await until(()=>!radio.disabled,'Phase2 choice enabled');radio.click();await click('Check answer');await until(()=>mount.innerText.includes(item.reveal),'Phase2 reviewed reveal');
    check(JSON.stringify(await request())===before,'Phase2 formative no persistence');
   }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
+ }
+ // Isolated pilot: synthetic transcript and provider only. Never call real speech or Gemini.
+ {
+  const before=JSON.stringify(await request());const root=createRoot(mount);let requests=0,captureCalls=0;
+  let finalCapture:((text:string)=>void)|null=null,finishCapture:(()=>void)|null=null;
+  const capture:Capture=(onFinal,_onFailure,onEnd)=>{captureCalls++;finalCapture=onFinal;finishCapture=onEnd;return {stop:()=>onEnd(),abort:()=>{}}};
+  const provider=createPilotProvider({available:true,model:'synthetic',async generateJSON(input){requests++;const r=input.userPayload;const learner=String(r.learner);return {reply:'The art workshop is upstairs.',feedback:r.finish?{summary:'You asked for help.',criteria:pilotCriteria.map((criterion,i)=>({criterion,status:i===0?'observed':'not-yet',evidence:i===0?learner:'',tip:'Use a clear polite request.'})),corrections:[]}:null}}});
+  try{
+   root.render(<SpeakingConversationPilot provider={provider} capture={capture}/>);
+   await until(()=>!!button('Start conversation'),'pilot mounted');check(button('Start conversation')?.disabled&&requests===0&&captureCalls===0,'no implicit consent or traffic');
+   const consent=mount.querySelector<HTMLInputElement>('input[type=checkbox]')!;consent.click();await click('Start conversation');
+   await until(()=>!!button('Speak'),'pilot microphone option');check(button('Speak')?.disabled,'mic consent separate');
+   mount.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();await click('Speak');check(captureCalls===1&&requests===0,'capture does not send');
+   (finalCapture as unknown as (v:string)=>void)('Excuse me. I cannot find the art workshop.');(finishCapture as unknown as ()=>void)();
+   await until(()=>!!mount.querySelector<HTMLTextAreaElement>('textarea')?.value.includes('art workshop'),'final transcript for confirmation');
+   check(requests===0,'transcript not automatically sent');
+   await click('Send confirmed reply');await until(()=>mount.innerText.includes('1 of 3 learner turns'),'first accepted turn');
+   for(const value of ['Could you tell me where it is?','Thank you for your help.']){
+    await click('Speak');(finalCapture as unknown as (v:string)=>void)(value);(finishCapture as unknown as ()=>void)();await until(()=>mount.querySelector<HTMLTextAreaElement>('textarea')?.value===value,'next confirmed text');
+    await click('Send confirmed reply');await until(()=>!button('Waiting for reply…'),'reply settled');
+   }
+   await until(()=>!!mount.querySelector('[aria-label="Conversation feedback"]'),'final feedback');check(requests===3&&mount.innerText.includes('No pronunciation, fluency, CEFR or lesson score.'),'three bounded requests and explicit evidence boundary');
+   check(JSON.stringify(await request())===before,'pilot must not write learner state');
+   await click('End conversation / clear text');await until(()=>!!button('Start conversation'),'pilot reset');check(!mount.innerText.includes('Thank you for your help.'),'pilot clears transcript');
+  }finally{root.unmount()}
  }
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);
