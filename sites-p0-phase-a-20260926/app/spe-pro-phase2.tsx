@@ -10,7 +10,7 @@ import {modelSync} from '../domain/lexivoice-model-sync';
 import {SyncedModelAudio} from './synced-model-audio';
 export function Phase2Conversation({speaking,showVi,onOpen}:{speaking:Phase2Speaking;showVi:boolean;onOpen?:()=>void}){
  const [open,setOpen]=useState(false);
- return <section className="sle-overview-card" aria-label="Practise the conversation"><h4>Practise the conversation</h4><p>Read or listen to your partner, choose a reply, then try saying it aloud. This is optional practice, not a speaking test.</p>{open?<BranchingDialogue group={speaking.dialogue} showVi={showVi} spokenTurns/>:<button type="button" className="secondary-button" onClick={()=>{setOpen(true);onOpen?.()}}>Practise the conversation</button>}</section>;
+ return <section className="sle-overview-card" aria-label="Practise the conversation"><h4>Practise the conversation</h4><p>Listen, choose a reply, then say it aloud.</p>{open?<BranchingDialogue group={speaking.dialogue} showVi={showVi} spokenTurns/>:<button type="button" className="secondary-button" onClick={()=>{setOpen(true);onOpen?.()}}>Practise the conversation</button>}</section>;
 }
 export function Phase2Model({audio}:{audio:ModelAudio|null}){
  const [failed,setFailed]=useState(false);
