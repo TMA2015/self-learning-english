@@ -666,7 +666,14 @@ async function run(){
  try{
   dictationRoot.render(<ListeningDictationPractice attemptId="synthetic-post-submit-r1"
    lessonId={dictationId} transcript={dictationSource} audioUrl={dictationMeta.url} durationSeconds={dictationMeta.duration}/>);
-  await until(()=>mount.innerText.includes('✓ 9 turns ready'),'R1 exact original decoded and fixed cuts ready');
+  // Decode runs on a browser worker; wait for a terminal result on real time.
+  const audioDeadline=Date.now()+15000;
+  while(!mount.innerText.includes('✓ 9 turns ready')){
+   const status=mount.querySelector('.sle-turn-media-status')?.textContent??'not mounted';
+   if(status.includes('Full recording only'))throw Error('R1 audio preparation failed: '+mount.querySelector('.sle-turn-helper')?.textContent);
+   if(Date.now()>audioDeadline)throw Error('R1 audio preparation timeout; status='+status);
+   await pause(50);
+  }
   const widget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
   check(!!widget&&widget.querySelectorAll('button.sle-turn-speaker-btn').length===9&&widget.querySelectorAll('button.sle-turn-repeat-btn').length===9,'R1 compact turn controls');
   const player=widget.querySelector<HTMLAudioElement>('audio')!;
