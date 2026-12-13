@@ -37,7 +37,9 @@ const check=(condition:unknown,message:string)=>{if(!condition)throw Error(messa
 async function rejects(action:()=>Promise<unknown>,message:string){let rejected=false;try{await action()}catch{rejected=true}check(rejected,message)}
 const pause=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
 async function until(predicate:()=>boolean,message:string){for(let i=0;i<200;i++){if(predicate())return;await pause(20)}throw Error(message)}
+const qaStage=(name:string)=>{document.getElementById('sle-test-result')!.textContent='QA_STAGE '+name};
 async function run(){
+ qaStage('service startup');
  const store=new Map<string,string>();
  const storage:BrowserKeyValueStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>{store.set(k,v)},removeItem:k=>{store.delete(k)}};
  const owner='interactive-qa-owner';
@@ -653,6 +655,7 @@ async function run(){
  }
  // Reviewed Dictation extension: actual component, exact approved audio bytes,
  // post-submission source authorization checked against the real service.
+ qaStage('R1 transcript guard and preparation');
  const dictationId='LIS-A1-05',dictationAttempt='dictation-r1-fixture';
  const dictationMeta=dictationDialogueExtension(dictationId)!;
  const dictationSource=(q5Source as unknown as Seed).lessons.find(l=>l.id===dictationId)!.audio_asset!.source_text;
@@ -667,6 +670,7 @@ async function run(){
   dictationRoot.render(<ListeningDictationPractice attemptId="synthetic-post-submit-r1"
    lessonId={dictationId} transcript={dictationSource} audioUrl={dictationMeta.url} durationSeconds={dictationMeta.duration}/>);
   // Decode runs on a browser worker; wait for a terminal result on real time.
+  qaStage('R1 original fetch, SHA and decode');
   const audioDeadline=Date.now()+15000;
   while(!mount.innerText.includes('✓ 9 turns ready')){
    const status=mount.querySelector('.sle-turn-media-status')?.textContent??'not mounted';
@@ -674,6 +678,7 @@ async function run(){
    if(Date.now()>audioDeadline)throw Error('R1 audio preparation timeout; status='+status);
    await pause(50);
   }
+  qaStage('R1 fixed cuts ready; playback and feedback checks');
   const widget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
   check(!!widget&&widget.querySelectorAll('button.sle-turn-speaker-btn').length===9&&widget.querySelectorAll('button.sle-turn-repeat-btn').length===9,'R1 compact turn controls');
   const player=widget.querySelector<HTMLAudioElement>('audio')!;
