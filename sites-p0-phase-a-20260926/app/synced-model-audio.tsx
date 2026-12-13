@@ -6,7 +6,7 @@ type Mode={kind:'once'|'repeat'|'shadow'|'shadow-wait';index:number}|null;
 const compact={minHeight:44,minWidth:44,padding:'4px 10px',fontSize:'inherit'} as const;
 
 export function SyncedModelAudio({audio,sync}:{audio:ModelAudio;sync:LexiVoiceSync}){
- const ref=useRef<HTMLAudioElement>(null),modeRef=useRef<Mode>(null),playGeneration=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const ref=useRef<HTMLAudioElement>(null),modeRef=useRef<Mode>(null),playGeneration=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null),delayRef=useRef(3);
  const [mode,setMode]=useState<Mode>(null),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[playError,setPlayError]=useState(false),[time,setTime]=useState(0),[delay,setDelay]=useState(3);
  function clearWait(){if(timer.current!==null){clearTimeout(timer.current);timer.current=null}}
  function setPractice(next:Mode){modeRef.current=next;setMode(next)}
@@ -15,7 +15,7 @@ export function SyncedModelAudio({audio,sync}:{audio:ModelAudio;sync:LexiVoiceSy
  function checkMedia(){const a=ref.current;if(a){const matches=syncDurationMatches(a.duration,sync);setReady(matches);if(!matches&&modeRef.current)stop()}}
  function play(a:HTMLAudioElement){const generation=++playGeneration.current;setPlayError(false);void a.play().catch(()=>{if(playGeneration.current===generation){stop();setPlayError(true)}})}
  function start(kind:'once'|'repeat'|'shadow',index:number){
-  const a=ref.current,s=sync.sentences[index];if(!a||!s||!ready||failed||!syncDurationMatches(a.duration,sync))return;
+  const a=ref.current,s=sync.sentences[index];if(!a||!s||a.error||!syncDurationMatches(a.duration,sync))return;
   clearWait();setPractice({kind,index});a.currentTime=s.speechStartSec;setTime(s.speechStartSec);play(a)
  }
  function finish(a:HTMLAudioElement,m:NonNullable<Mode>){
@@ -28,20 +28,20 @@ export function SyncedModelAudio({audio,sync}:{audio:ModelAudio;sync:LexiVoiceSy
     if(modeRef.current!==waiting||ref.current!==a)return;
     if(document.hidden||!syncDurationMatches(a.duration,sync)){stop();return}
     if(m.index+1<sync.sentences.length)start('shadow',m.index+1);else stop()
-   },delay*1000);
+   },delayRef.current*1000);
   }else{setPractice(null);a.pause()}
  }
  function tick(){const a=ref.current;if(!a)return;setTime(a.currentTime);const m=modeRef.current;
   if(m&&m.kind!=='shadow-wait'&&!a.paused&&!a.seeking&&a.currentTime>=sentenceStop(sync.sentences[m.index],a.duration))finish(a,m)
  }
  function seeking(){const a=ref.current,m=modeRef.current;if(a&&m){const s=sync.sentences[m.index];if(m.kind==='shadow-wait'||a.currentTime<s.speechStartSec-.05||a.currentTime>sentenceStop(s,a.duration)+.05)cancel()}tick()}
- useEffect(()=>{let frame=0;const animate=()=>{const a=ref.current;if(a&&!a.paused&&!a.seeking)tick();frame=requestAnimationFrame(animate)};frame=requestAnimationFrame(animate);const a=ref.current;const visibility=()=>{if(document.hidden&&modeRef.current)stop()};document.addEventListener('visibilitychange',visibility);return()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);clearWait();playGeneration.current++;modeRef.current=null;a?.pause()}},[sync,delay]);
+ useEffect(()=>{let frame=0;const animate=()=>{const a=ref.current;if(a&&!a.paused&&!a.seeking)tick();frame=requestAnimationFrame(animate)};frame=requestAnimationFrame(animate);const a=ref.current;const visibility=()=>{if(document.hidden&&modeRef.current)stop()};document.addEventListener('visibilitychange',visibility);return()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);clearWait();playGeneration.current++;modeRef.current=null;a?.pause()}},[sync]);
  const current=ready&&!failed?activeModelSentence(sync,time):-1,shadowing=mode?.kind==='shadow'||mode?.kind==='shadow-wait',enabled=ready&&!failed;
  return <div aria-label="Synchronized model practice">
  <audio ref={ref} src={audio.url} controls preload="metadata" style={{width:'100%',maxWidth:'100%'}} onLoadedMetadata={checkMedia} onDurationChange={checkMedia} onCanPlay={()=>{setFailed(false);checkMedia()}} onError={()=>{setFailed(true);setReady(false);stop()}} onTimeUpdate={tick} onSeeking={seeking} onPlay={()=>{if(modeRef.current?.kind==='shadow-wait')cancel()}} onPause={()=>{const a=ref.current,m=modeRef.current;if(a?.paused&&!a.ended&&m&&m.kind!=='shadow-wait')cancel()}} onEnded={()=>{const a=ref.current,m=modeRef.current;if(a&&m&&m.kind!=='shadow-wait')finish(a,m)}}/>
  <div style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:'4px 12px',marginBlock:8}}>
  <button type="button" className="secondary-button" style={compact} disabled={!enabled} aria-pressed={!!shadowing} onClick={()=>shadowing?stop():start('shadow',0)}>{shadowing?'Stop shadowing':'Shadowing'}</button>
- <label style={{display:'inline-flex',alignItems:'center',gap:6,flexWrap:'wrap',minHeight:44}}>Pause <input aria-label="Shadowing pause" type="range" min={1} max={10} step={1} value={delay} disabled={!!mode} onChange={e=>setDelay(Number(e.target.value))} style={{width:96,maxWidth:'100%'}}/><span>{delay}s</span></label>
+ <label style={{display:'inline-flex',alignItems:'center',gap:6,flexWrap:'wrap',minHeight:44}}>Pause <input aria-label="Shadowing pause" type="range" min={1} max={10} step={1} value={delay} disabled={!!mode} onChange={e=>{delayRef.current=Number(e.target.value);setDelay(delayRef.current)}} style={{width:96,maxWidth:'100%'}}/><span>{delay}s</span></label>
  {mode&&!shadowing&&<button type="button" className="secondary-button" style={compact} onClick={stop}>Stop</button>}
  </div>
  {mode?.kind==='shadow-wait'&&<span role="status">Your turn</span>}
