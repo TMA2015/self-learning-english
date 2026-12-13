@@ -198,7 +198,7 @@ const curriculum=require('../content/curriculum-1.40.1-candidate.json');
 const rights=require('../content/audio-rights-register.json').entries;
 const crypto=require('node:crypto');
 let extraCount=0,lightCount=0;
-// Review-only acoustic candidate diagnostics. Never enable learner segment replay from silence estimates.
+// Check the owner-accepted fixed boundaries against the same exact original recordings.
 const {spawnSync,execFileSync}=require('node:child_process');
 const ffmpegAvailable=spawnSync('ffmpeg',['-version'],{stdio:'ignore'}).status===0;
 const turnReview=[];
@@ -212,7 +212,11 @@ for(const [id,row] of Object.entries(reviewed)){
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public'+recording.url))).digest('hex'),meta.sha256);
  assert.equal(dict.dictationPilotEligible(id,recording.url),true);
  assert.equal(dict.dictationPilotEligible(id,'/foundation-audio/wrong.mp3'),false);
- assert.equal(audio.ORIGINAL_TURN_ASSETS[id],undefined,'No unverified segmented playback');
+ const approved=audio.ORIGINAL_TURN_ASSETS[id];
+ assert.equal(approved.filename,recording.url.split('/').pop());assert.equal(approved.sha256,meta.sha256);
+ assert.equal(approved.duration,meta.duration);assert.equal(approved.turnCount,meta.count);
+ assert.equal(audio.approvedTurnRanges(approved,meta.duration).length,meta.count);
+ assert.equal(audio.approvedTurnRanges(approved,meta.duration+1).length,0);
  const extra=dict.buildTurnDictationSheet(source,id,'focus');
  const light=dict.buildTurnDictationSheet(source,id,'light');
  assert.deepEqual(Array.from(extra.gaps,g=>g.answer),row.w);
@@ -234,14 +238,19 @@ for(const [id,row] of Object.entries(reviewed)){
   assert(Math.abs(duration-meta.duration)<1.1,'Decoded duration differs from approved manifest');
   const turns=dict.splitSpeakerTurns(source);
   const pauses=audio.turnPauseCandidates({sampleRate,duration,getChannelData:()=>samples});
-  const ranges=audio.estimateSpeakerTurnRanges(turns,duration,pauses);
-  assert(ranges.length===0||ranges.length===turns.length,'Partial ranges must fail closed');
-  turnReview.push({id,url:meta.url,sha256:meta.sha256,manifestDuration:meta.duration,decodedDuration:Number(duration.toFixed(3)),turns:turns.length,eligiblePauses:pauses.filter(p=>p.width>=.14).length,pauses:pauses.map(p=>({ms:Math.round(p.t*1000),widthMs:Math.round(p.width*1000)})),ranges,status:ranges.length?'CANDIDATE_UNVERIFIED':'NO_SAFE_CANDIDATE',humanVerified:false,productionEnabled:false});
+  const ranges=audio.approvedTurnRanges(approved,duration);
+  assert.equal(ranges.length,turns.length);
+  assert.equal(ranges[0].startMs,0);assert.equal(ranges.at(-1).endMs,Math.round(duration*1000));
+  for(let i=1;i<ranges.length;i++){
+   assert.equal(ranges[i].startMs,ranges[i-1].endMs);
+   assert(pauses.some(p=>p.width>=1.1&&Math.abs(p.t*1000-ranges[i].startMs)<=2),'Owner-reviewed cut must remain in original quiet interval');
+  }
+  turnReview.push({id,turns:turns.length,sha256:meta.sha256,decodedDuration:Number(duration.toFixed(3)),ranges});
  }
 }
 assert.equal(extraCount,63);assert.equal(lightCount,34);
-console.log(JSON.stringify({gate:'SLE_DICTATION_R1_TURN_REVIEW',result:ffmpegAvailable?'DIAGNOSTIC_COMPLETE':'NOT_TESTED_FFMPEG_UNAVAILABLE',decodedAssets:turnReview.length,expectedAssets:7,review:turnReview,verifiedSegments:0,productionEnabled:false}));
-console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R1_REVIEWED_DELTA',lessons:7,extraCount,lightCount,actualAssetSha:true,segmentPlayback:'DISABLED_PENDING_ACOUSTIC_QA'}));
+console.log(JSON.stringify({gate:'SLE_DICTATION_R1_TURN_REVIEW',result:ffmpegAvailable?'FIXED_CUTS_PASS':'NOT_TESTED_FFMPEG_UNAVAILABLE',decodedAssets:turnReview.length,expectedAssets:7,review:turnReview,ownerAcousticAcceptance:'7/7 lessons,63/63 turns (reported 2026-12-13)'}));
+console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R1_REVIEWED_DELTA',lessons:7,extraCount,lightCount,actualAssetSha:true,segmentPlayback:'OWNER_REVIEWED_FIXED_CUTS'}));
 
 // A true speaker pause yields two ordered clip ranges with a short safety pad.
 const testRanges=audio.estimateSpeakerTurnRanges([

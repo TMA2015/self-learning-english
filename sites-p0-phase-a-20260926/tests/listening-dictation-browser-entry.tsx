@@ -34,7 +34,7 @@ const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '
  check(widget.textContent?.includes('Type the exact word spoken in the recording'),
   'Reviewer-required literal word instruction visible');
  check(widget.textContent?.includes('Literal Word Match'),'Honest feedback framing visible');
- const modes=[...widget.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+ const modes=[...widget.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button[aria-pressed]')];
  check(modes.length===2,'Easy and extra modes must both be visible');
  check(modes[0].getAttribute('aria-pressed')==='true','Light mode is default');
  const speakerButtons=[...widget.querySelectorAll<HTMLButtonElement>('button.sle-turn-speaker-btn')];
@@ -73,11 +73,11 @@ const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '
   audioUrl="/foundation-audio/LIS-A1-05-v1.mp3" durationSeconds={35.275}/>);
  await wait(()=>!!root.textContent?.includes('LIS-A1-05'),'R1 mount');
  const extended=root.querySelector('[data-learning-interaction="ListeningDictation"]') as HTMLElement;
- await wait(()=>!!extended.textContent?.includes('Full recording only'),'Unverified turn fallback');
- check(extended.querySelectorAll('button.sle-turn-speaker-btn').length===0,'No unverified turn buttons');
+ await wait(()=>!!extended.textContent?.includes('Full recording only'),'Missing audio fallback');
+ check(extended.querySelectorAll('button.sle-turn-speaker-btn').length===9&&[...extended.querySelectorAll<HTMLButtonElement>('.sle-turn-line-controls button')].every(b=>b.disabled),'All turn controls disabled if recording unavailable');
  check(extended.querySelectorAll('input.sle-turn-gap').length===5,'R1 Light reviewed gaps');
  check(extended.querySelector('audio')?.getAttribute('src')==='/foundation-audio/LIS-A1-05-v1.mp3','Exact original recording');
- const extendedModes=[...extended.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+ const extendedModes=[...extended.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button[aria-pressed]')];
  extendedModes[1].click();
  await wait(()=>extended.querySelectorAll('input.sle-turn-gap').length===9,'R1 Extra reviewed gaps');
  const extendedCheck=[...extended.querySelectorAll<HTMLButtonElement>('button')].find(x=>x.textContent?.includes('Check exact words'));

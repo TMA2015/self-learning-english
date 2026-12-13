@@ -26,7 +26,10 @@ export function ListeningDictationPractice({
  const [activeLine,setActiveLine]=useState<string|null>(null);
  const root=useRef<HTMLElement|null>(null);
  const audio=useRef<HTMLAudioElement|null>(null);
- const endMs=useRef<number|null>(null);
+ const session=useRef<{range:TurnRange;line:string;repeat:boolean}|null>(null);
+ const generation=useRef(0);
+ const [repeatLine,setRepeatLine]=useState<string|null>(null);
+ const [wholePlaying,setWholePlaying]=useState(false);
  const turns=useMemo(()=>splitSpeakerTurns(transcript),[transcript]);
  const expected=ORIGINAL_TURN_ASSETS[lessonId];
  const extension=dictationDialogueExtension(lessonId);
@@ -44,58 +47,75 @@ export function ListeningDictationPractice({
  const [retrySeq,setRetrySeq]=useState(0);
  useEffect(()=>{
   setAnswers({});setChecked(false);
-  audio.current?.pause();endMs.current=null;setActiveLine(null);
+  stopTurn();
  },[attemptId,lessonId,mode,transcript]);
  useEffect(()=>{
   let active=true;
   const controller=new AbortController();
-  audio.current?.pause();endMs.current=null;setActiveLine(null);
+  stopTurn();
   setRanges([]);setMediaState('preparing');setMediaMessage('');
   if(!sourceReady||!audioUrl){
    setMediaState('unavailable');setMediaMessage('Original recording or speaker-turn transcript is unavailable.');
-   return ()=>controller.abort();
-  }
-  if(extension){
-   setMediaState('unavailable');setMediaMessage('Use the full recording. Individual turn replay is not yet verified.');
    return ()=>controller.abort();
   }
   void prepareOriginalTurnReplay(lessonId,audioUrl,turns,controller.signal)
    .then(found=>{
     if(!active)return;
     setRanges(found);setMediaState('ready');
-    setMediaMessage('Original MP3 checked · '+found.length+' speaker turns ready.');
+    setMediaMessage('');
    })
-   .catch(error=>{
+   .catch(()=>{
     if(!active)return;
     setRanges([]);setMediaState('unavailable');
-    setMediaMessage('Turn replay unavailable: '+String(error instanceof Error?error.message:error)+
-     ' You can still play the full recording.');
+    setMediaMessage('Turn replay unavailable. Use the full recording or try again.');
    });
-  return ()=>{active=false;controller.abort();audio.current?.pause();endMs.current=null};
+  const player=audio.current;
+  return ()=>{active=false;controller.abort();generation.current++;session.current=null;player?.pause()};
  },[sourceReady,lessonId,audioUrl,transcript,retrySeq,extension]);
+ useEffect(()=>{
+  const hide=()=>{if(document.hidden)stopTurn()};
+  document.addEventListener('visibilitychange',hide);
+  return ()=>document.removeEventListener('visibilitychange',hide);
+ },[]);
  function stopTurn(){
-  endMs.current=null;setActiveLine(null);audio.current?.pause();
+  generation.current++;session.current=null;setActiveLine(null);setRepeatLine(null);
+  setWholePlaying(false);audio.current?.pause();
  }
  async function playWhole(){
   const player=audio.current;if(!player)return;
-  stopTurn();setMediaMessage('');
+  if(wholePlaying){stopTurn();return}
+  const token=++generation.current;session.current=null;
+  setActiveLine(null);setRepeatLine(null);setWholePlaying(true);setMediaMessage('');
   try{player.currentTime=0;await player.play()}
-  catch{setMediaMessage('Could not play the original recording on this device.')}
+  catch{if(token===generation.current){stopTurn();setMediaMessage('Could not play the recording. Try again.')}}
  }
- async function playTurn(index:number){
-  const player=audio.current,range=ranges[index];
+ async function playTurn(index:number,repeat=false){
+  const player=audio.current,range=ranges[index],line='L'+(index+1);
   if(!playbackReady||!range||!player)return;
-  stopTurn();setActiveLine('L'+(index+1));endMs.current=range.endMs;
+  if(session.current?.line===line&&session.current.repeat===repeat){stopTurn();return}
+  const token=++generation.current;
+  session.current={range,line,repeat};setActiveLine(line);
+  setRepeatLine(repeat?line:null);setWholePlaying(false);setMediaMessage('');
   try{
    player.currentTime=range.startMs/1000;
    await player.play();
   }catch{
-   stopTurn();setMediaMessage('Turn audio could not start. Try the full recording.');
+   if(token===generation.current){stopTurn();setMediaMessage('Turn audio could not start. Try the full recording.')}
   }
  }
- function checkTime(){
-  if(!audio.current||endMs.current===null)return;
-  if(audio.current.currentTime*1000>=endMs.current-45)stopTurn();
+ function checkTime(ended=false){
+  const player=audio.current,current=session.current;
+  if(!player)return;
+  if(!current){if(ended)setWholePlaying(false);return}
+  if(!ended&&player.currentTime*1000<current.range.endMs-45)return;
+  if(!current.repeat){stopTurn();return}
+  const token=generation.current;
+  try{
+   player.currentTime=current.range.startMs/1000;
+   if(player.paused||ended)void player.play().catch(()=>{
+    if(token===generation.current){stopTurn();setMediaMessage('Repeat could not continue. Try again.')}
+   });
+  }catch{stopTurn();setMediaMessage('Repeat could not continue. Try again.')}
  }
  function nextInput(current:HTMLInputElement){
   const inputs=Array.from(root.current?.querySelectorAll<HTMLInputElement>('input.sle-turn-gap')??[]);
@@ -119,23 +139,23 @@ export function ListeningDictationPractice({
   </header>
   <div className="sle-turn-tools">
    <button type="button" className="sle-turn-whole" onClick={()=>void playWhole()}>
-    ▶ Full recording
+    {wholePlaying?'■ Stop':'▶ Full recording'}
    </button>
    <span role="status" className="sle-turn-media-status">
-    {mediaState==='preparing'?'Checking original MP3 and locating A/B turns…':
-     mediaState==='ready'?'✓ '+turns.length+' A/B turns ready':
-     extension?'Full recording only · turn replay not verified':'Turn replay unavailable'}
+    {mediaState==='preparing'?'Checking audio…':
+     mediaState==='ready'?'✓ '+turns.length+' turns ready':'Full recording only'}
    </span>
-   {mediaState==='unavailable'&&!extension&&<button type="button" className="sle-turn-retry"
+   {mediaState==='unavailable'&&<button type="button" className="sle-turn-retry"
     onClick={()=>setRetrySeq(v=>v+1)}>Try again</button>}
   </div>
   {mediaMessage&&<p className="sle-turn-helper" role="status">{mediaMessage}</p>}
   <p className="sle-turn-instruction">
-   <strong>Type the exact word spoken in the recording.</strong> {extension?'Listen to the full recording and fill the gaps.':'Listen to each whole speaker turn, then fill one small gap where shown.'} <strong>Literal Word Match</strong> only.
+   <strong>Type the exact word spoken in the recording.</strong> Listen to the full recording or a turn. <strong>Literal Word Match</strong>.
   </p>
-  <audio ref={audio} preload="metadata" src={audioUrl} onTimeUpdate={checkTime}
-   onEnded={()=>{endMs.current=null;setActiveLine(null)}}
-   onError={()=>setMediaMessage('The recording cannot be loaded; please retry.')}/>
+  <audio ref={audio} preload="metadata" src={audioUrl} onTimeUpdate={()=>checkTime()}
+   onEnded={()=>checkTime(true)}
+   onPause={()=>{const player=audio.current;if(player?.paused&&!player.ended&&(session.current||wholePlaying))stopTurn()}}
+   onError={()=>{stopTurn();setMediaMessage('The recording cannot be loaded; please retry.')}}/>
   <div className="sle-turn-lines" role="list" aria-label="Original speaker turns">
    {sheet.lines.map((line,i)=>{
     const speakerMatch=line.displayText.match(/^\s*[\p{L}][\p{L} .'-]{0,22}:\s*/u);
@@ -164,9 +184,14 @@ export function ListeningDictationPractice({
        </span>;
       })}
      </div>
-     {!extension&&<button className="sle-turn-speaker-btn" type="button" title={'Play speaker turn '+(i+1)}
-      aria-label={'Play speaker turn '+(i+1)} disabled={!playbackReady}
-      onClick={()=>void playTurn(i)}>{activeLine===line.id?'◼':'🔊'}</button>}
+     <div className="sle-turn-line-controls">
+      <button className="sle-turn-speaker-btn" type="button" title={'Play speaker turn '+(i+1)}
+       aria-label={'Play speaker turn '+(i+1)} disabled={!playbackReady}
+       onClick={()=>void playTurn(i)}>{activeLine===line.id&&repeatLine!==line.id?'■':'▶'}</button>
+      <button className="sle-turn-repeat-btn" type="button" title={'Repeat speaker turn '+(i+1)}
+       aria-label={'Repeat speaker turn '+(i+1)} aria-pressed={repeatLine===line.id} disabled={!playbackReady}
+       onClick={()=>void playTurn(i,true)}>↻</button>
+     </div>
     </div>;
    })}
   </div>

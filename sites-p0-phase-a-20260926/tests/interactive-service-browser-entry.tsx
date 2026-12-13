@@ -660,19 +660,39 @@ async function run(){
  await rejects(()=>foundationRequest('/api/foundation?transcript='+dictationAttempt),'R1 transcript must remain gated before submission');
  const beforeDictation=JSON.stringify(await request());
  const dictationRoot=createRoot(mount);
+ const blockedFetch=window.fetch;
+ // Permit only this exact reviewed recording during Dictation preparation.
+ window.fetch=(input,init)=>{const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href);return url.origin===location.origin&&url.pathname===dictationMeta.url?originalFetch(input,init):blockedFetch(input,init)};
  try{
   dictationRoot.render(<ListeningDictationPractice attemptId="synthetic-post-submit-r1"
    lessonId={dictationId} transcript={dictationSource} audioUrl={dictationMeta.url} durationSeconds={dictationMeta.duration}/>);
-  await until(()=>mount.innerText.includes('Full recording only'),'R1 full-recording fallback');
+  await until(()=>mount.innerText.includes('✓ 9 turns ready'),'R1 exact original decoded and fixed cuts ready');
   const widget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
-  check(!!widget&&widget.querySelectorAll('button.sle-turn-speaker-btn').length===0,'R1 no unverified segments');
+  check(!!widget&&widget.querySelectorAll('button.sle-turn-speaker-btn').length===9&&widget.querySelectorAll('button.sle-turn-repeat-btn').length===9,'R1 compact turn controls');
   const player=widget.querySelector<HTMLAudioElement>('audio')!;
   check(player?.getAttribute('src')===dictationMeta.url,'R1 exact source recording');
   const media=await originalFetch(player.src);check(media.ok&&media.headers.get('content-type')==='audio/mpeg','R1 actual MP3 served');
   const bytes=await media.arrayBuffer();
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
   check(hash===dictationMeta.sha256,'R1 browser MP3 digest');
-  const modes=[...widget.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+  // Exact original download/decode above; isolate deterministic media-clock events for repeat/stop checks.
+  let clock=0,paused=true;
+  Object.defineProperty(player,'currentTime',{configurable:true,get:()=>clock,set:(v:number)=>{clock=v}});
+  Object.defineProperty(player,'paused',{configurable:true,get:()=>paused});
+  Object.defineProperty(player,'play',{configurable:true,value:async()=>{paused=false}});
+  Object.defineProperty(player,'pause',{configurable:true,value:()=>{paused=true}});
+  const play=widget.querySelectorAll<HTMLButtonElement>('.sle-turn-speaker-btn');
+  const repeats=widget.querySelectorAll<HTMLButtonElement>('.sle-turn-repeat-btn');
+  play[1].click();await until(()=>!paused&&Math.abs(clock-2.978)<.001,'R1 direct second turn exact start');
+  clock=7.185;player.dispatchEvent(new Event('timeupdate'));await until(()=>paused,'R1 one turn stops');
+  repeats[1].click();await until(()=>!paused&&repeats[1].getAttribute('aria-pressed')==='true','R1 repeat starts');
+  clock=7.185;player.dispatchEvent(new Event('timeupdate'));await until(()=>Math.abs(clock-2.978)<.001&&!paused,'R1 repeat returns to fixed start');
+  repeats[1].click();await until(()=>paused&&repeats[1].getAttribute('aria-pressed')==='false','R1 repeat toggle stops');
+  repeats[8].click();await until(()=>!paused&&Math.abs(clock-31.38)<.001,'R1 final turn start');
+  clock=35.275;paused=true;player.dispatchEvent(new Event('ended'));await until(()=>!paused&&Math.abs(clock-31.38)<.001,'R1 final turn repeats after ended');
+  await click('▶ Full recording');await until(()=>!paused&&clock===0&&repeats[8].getAttribute('aria-pressed')==='false','R1 full recording cancels repeat');
+  await click('■ Stop');await until(()=>paused,'R1 stop full recording');
+  const modes=[...widget.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button[aria-pressed]')];
   const inputs=widget.querySelectorAll<HTMLInputElement>('input.sle-turn-gap');
   const light=buildTurnDictationSheet(dictationSource,dictationId,'light');
   check(inputs.length===5&&light.gaps.length===5,'R1 Light count');
@@ -683,9 +703,9 @@ async function run(){
   modes[1].click();await until(()=>widget.querySelectorAll('input.sle-turn-gap').length===9,'R1 Extra count');
   check(!widget.innerText.includes('Practice check'),'R1 switching clears result');
   await click('✓ Check exact words');
-  await until(()=>widget.innerText.includes('0/9 correct words'),'R1 fallback does not block checking');
+  await until(()=>widget.innerText.includes('0/9 correct words'),'R1 replay does not block checking');
   check(JSON.stringify(await request())===beforeDictation,'R1 practice mutated learner state');
- }finally{dictationRoot.unmount()}
+ }finally{dictationRoot.unmount();window.fetch=blockedFetch}
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);
  mount.remove();window.fetch=originalFetch;
