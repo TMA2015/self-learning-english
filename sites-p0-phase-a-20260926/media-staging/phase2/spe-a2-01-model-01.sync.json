@@ -1,0 +1,386 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "SPE-A2-01-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "spe-a2-01-model-01.mp3",
+  "duration_sec": 18.82,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 8,
+    "parsed_sentence_count": 8
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "What do you usually do on Sunday mornings?",
+      "speechStartSec": 0,
+      "speechEndSec": 3.168,
+      "pauseEndSec": 3.568,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 0,
+          "endSec": 0.37270588235294116
+        },
+        {
+          "text": "do",
+          "startSec": 0.37270588235294116,
+          "endSec": 0.6123025210084033
+        },
+        {
+          "text": "you",
+          "startSec": 0.6123025210084033,
+          "endSec": 0.918453781512605
+        },
+        {
+          "text": "usually",
+          "startSec": 0.918453781512605,
+          "endSec": 1.4908235294117649
+        },
+        {
+          "text": "do",
+          "startSec": 1.4908235294117649,
+          "endSec": 1.730420168067227
+        },
+        {
+          "text": "on",
+          "startSec": 1.730420168067227,
+          "endSec": 1.9700168067226893
+        },
+        {
+          "text": "Sunday",
+          "startSec": 1.9700168067226893,
+          "endSec": 2.4758319327731093
+        },
+        {
+          "text": "mornings?",
+          "startSec": 2.4758319327731093,
+          "endSec": 3.168
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "I visit the market with my uncle.",
+      "speechStartSec": 3.568,
+      "speechEndSec": 5.224,
+      "pauseEndSec": 5.624,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 3.568,
+          "endSec": 3.6893821989528797
+        },
+        {
+          "text": "visit",
+          "startSec": 3.6893821989528797,
+          "endSec": 3.975497382198953
+        },
+        {
+          "text": "the",
+          "startSec": 3.975497382198953,
+          "endSec": 4.1749109947643985
+        },
+        {
+          "text": "market",
+          "startSec": 4.1749109947643985,
+          "endSec": 4.504376963350786
+        },
+        {
+          "text": "with",
+          "startSec": 4.504376963350786,
+          "endSec": 4.747141361256546
+        },
+        {
+          "text": "my",
+          "startSec": 4.747141361256546,
+          "endSec": 4.903204188481676
+        },
+        {
+          "text": "uncle.",
+          "startSec": 4.903204188481676,
+          "endSec": 5.224
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "B",
+      "text": "First, we buy some fruit.",
+      "speechStartSec": 5.624,
+      "speechEndSec": 7.352,
+      "pauseEndSec": 7.752,
+      "words": [
+        {
+          "text": "First,",
+          "startSec": 5.624,
+          "endSec": 6.097424657534247
+        },
+        {
+          "text": "we",
+          "startSec": 6.097424657534247,
+          "endSec": 6.3104657534246575
+        },
+        {
+          "text": "buy",
+          "startSec": 6.3104657534246575,
+          "endSec": 6.58268493150685
+        },
+        {
+          "text": "some",
+          "startSec": 6.58268493150685,
+          "endSec": 6.914082191780823
+        },
+        {
+          "text": "fruit.",
+          "startSec": 6.914082191780823,
+          "endSec": 7.352
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "Then we look at the flower stalls.",
+      "speechStartSec": 7.752,
+      "speechEndSec": 9.66,
+      "pauseEndSec": 10.06,
+      "words": [
+        {
+          "text": "Then",
+          "startSec": 7.752,
+          "endSec": 8.025969230769231
+        },
+        {
+          "text": "we",
+          "startSec": 8.025969230769231,
+          "endSec": 8.202092307692308
+        },
+        {
+          "text": "look",
+          "startSec": 8.202092307692308,
+          "endSec": 8.476061538461538
+        },
+        {
+          "text": "at",
+          "startSec": 8.476061538461538,
+          "endSec": 8.652184615384614
+        },
+        {
+          "text": "the",
+          "startSec": 8.652184615384614,
+          "endSec": 8.877230769230769
+        },
+        {
+          "text": "flower",
+          "startSec": 8.877230769230769,
+          "endSec": 9.249046153846153
+        },
+        {
+          "text": "stalls.",
+          "startSec": 9.249046153846153,
+          "endSec": 9.66
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "B",
+      "text": "I enjoy that because the flowers are beautiful.",
+      "speechStartSec": 10.06,
+      "speechEndSec": 12.544,
+      "pauseEndSec": 12.944,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 10.06,
+          "endSec": 10.191727272727274
+        },
+        {
+          "text": "enjoy",
+          "startSec": 10.191727272727274,
+          "endSec": 10.502227272727273
+        },
+        {
+          "text": "that",
+          "startSec": 10.502227272727273,
+          "endSec": 10.765681818181818
+        },
+        {
+          "text": "because",
+          "startSec": 10.765681818181818,
+          "endSec": 11.170272727272728
+        },
+        {
+          "text": "the",
+          "startSec": 11.170272727272728,
+          "endSec": 11.386681818181819
+        },
+        {
+          "text": "flowers",
+          "startSec": 11.386681818181819,
+          "endSec": 11.791272727272728
+        },
+        {
+          "text": "are",
+          "startSec": 11.791272727272728,
+          "endSec": 12.007681818181819
+        },
+        {
+          "text": "beautiful.",
+          "startSec": 12.007681818181819,
+          "endSec": 12.544
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "After that, we go home.",
+      "speechStartSec": 12.944,
+      "speechEndSec": 14.168,
+      "pauseEndSec": 14.568,
+      "words": [
+        {
+          "text": "After",
+          "startSec": 12.944,
+          "endSec": 13.241
+        },
+        {
+          "text": "that,",
+          "startSec": 13.241,
+          "endSec": 13.556
+        },
+        {
+          "text": "we",
+          "startSec": 13.556,
+          "endSec": 13.717999999999998
+        },
+        {
+          "text": "go",
+          "startSec": 13.717999999999998,
+          "endSec": 13.879999999999997
+        },
+        {
+          "text": "home.",
+          "startSec": 13.879999999999997,
+          "endSec": 14.168
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "A",
+      "text": "Do you go there every week?",
+      "speechStartSec": 14.568,
+      "speechEndSec": 16.08,
+      "pauseEndSec": 16.48,
+      "words": [
+        {
+          "text": "Do",
+          "startSec": 14.568,
+          "endSec": 14.741350318471337
+        },
+        {
+          "text": "you",
+          "startSec": 14.741350318471337,
+          "endSec": 14.962853503184713
+        },
+        {
+          "text": "go",
+          "startSec": 14.962853503184713,
+          "endSec": 15.13620382165605
+        },
+        {
+          "text": "there",
+          "startSec": 15.13620382165605,
+          "endSec": 15.454012738853502
+        },
+        {
+          "text": "every",
+          "startSec": 15.454012738853502,
+          "endSec": 15.771821656050953
+        },
+        {
+          "text": "week?",
+          "startSec": 15.771821656050953,
+          "endSec": 16.08
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "B",
+      "text": "Usually, but sometimes we stay at home.",
+      "speechStartSec": 16.48,
+      "speechEndSec": 18.82,
+      "pauseEndSec": 18.82,
+      "words": [
+        {
+          "text": "Usually,",
+          "startSec": 16.48,
+          "endSec": 17.00702702702703
+        },
+        {
+          "text": "but",
+          "startSec": 17.00702702702703,
+          "endSec": 17.249459459459462
+        },
+        {
+          "text": "sometimes",
+          "startSec": 17.249459459459462,
+          "endSec": 17.80810810810811
+        },
+        {
+          "text": "we",
+          "startSec": 17.80810810810811,
+          "endSec": 17.997837837837842
+        },
+        {
+          "text": "stay",
+          "startSec": 17.997837837837842,
+          "endSec": 18.292972972972976
+        },
+        {
+          "text": "at",
+          "startSec": 18.292972972972976,
+          "endSec": 18.482702702702706
+        },
+        {
+          "text": "home.",
+          "startSec": 18.482702702702706,
+          "endSec": 18.82
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-12T06:15:02.810Z"
+}

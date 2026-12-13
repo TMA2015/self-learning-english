@@ -1,0 +1,421 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "SPE-B1-03-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "spe-b1-03-model-01.mp3",
+  "duration_sec": 18.402,
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 7,
+    "parsed_sentence_count": 7
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Some of the classroom plants are drying out.",
+      "speechStartSec": 0,
+      "speechEndSec": 3.006,
+      "pauseEndSec": 3.406,
+      "words": [
+        {
+          "text": "Some",
+          "startSec": 0,
+          "endSec": 0.3393870967741935
+        },
+        {
+          "text": "of",
+          "startSec": 0.3393870967741935,
+          "endSec": 0.5575645161290321
+        },
+        {
+          "text": "the",
+          "startSec": 0.5575645161290321,
+          "endSec": 0.8363467741935482
+        },
+        {
+          "text": "classroom",
+          "startSec": 0.8363467741935482,
+          "endSec": 1.4787580645161287
+        },
+        {
+          "text": "plants",
+          "startSec": 1.4787580645161287,
+          "endSec": 1.939354838709677
+        },
+        {
+          "text": "are",
+          "startSec": 1.939354838709677,
+          "endSec": 2.218137096774193
+        },
+        {
+          "text": "drying",
+          "startSec": 2.218137096774193,
+          "endSec": 2.6787338709677413
+        },
+        {
+          "text": "out.",
+          "startSec": 2.6787338709677413,
+          "endSec": 3.006
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "What could we do?",
+      "speechStartSec": 3.406,
+      "speechEndSec": 4.234,
+      "pauseEndSec": 4.634,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 3.406,
+          "endSec": 3.6355445544554454
+        },
+        {
+          "text": "could",
+          "startSec": 3.6355445544554454,
+          "endSec": 3.9060792079207918
+        },
+        {
+          "text": "we",
+          "startSec": 3.9060792079207918,
+          "endSec": 4.0536435643564355
+        },
+        {
+          "text": "do?",
+          "startSec": 4.0536435643564355,
+          "endSec": 4.234
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "B",
+      "text": "Nobody knows whose turn it is to water them, so some plants get missed.",
+      "speechStartSec": 4.634,
+      "speechEndSec": 8.45,
+      "pauseEndSec": 8.85,
+      "words": [
+        {
+          "text": "Nobody",
+          "startSec": 4.634,
+          "endSec": 4.993821339950372
+        },
+        {
+          "text": "knows",
+          "startSec": 4.993821339950372,
+          "endSec": 5.306297766749379
+        },
+        {
+          "text": "whose",
+          "startSec": 5.306297766749379,
+          "endSec": 5.618774193548386
+        },
+        {
+          "text": "turn",
+          "startSec": 5.618774193548386,
+          "endSec": 5.883905707196029
+        },
+        {
+          "text": "it",
+          "startSec": 5.883905707196029,
+          "endSec": 6.054347394540942
+        },
+        {
+          "text": "is",
+          "startSec": 6.054347394540942,
+          "endSec": 6.224789081885855
+        },
+        {
+          "text": "to",
+          "startSec": 6.224789081885855,
+          "endSec": 6.395230769230768
+        },
+        {
+          "text": "water",
+          "startSec": 6.395230769230768,
+          "endSec": 6.707707196029775
+        },
+        {
+          "text": "them,",
+          "startSec": 6.707707196029775,
+          "endSec": 7.039121588089328
+        },
+        {
+          "text": "so",
+          "startSec": 7.039121588089328,
+          "endSec": 7.209563275434241
+        },
+        {
+          "text": "some",
+          "startSec": 7.209563275434241,
+          "endSec": 7.474694789081884
+        },
+        {
+          "text": "plants",
+          "startSec": 7.474694789081884,
+          "endSec": 7.834516129032256
+        },
+        {
+          "text": "get",
+          "startSec": 7.834516129032256,
+          "endSec": 8.052302729528533
+        },
+        {
+          "text": "missed.",
+          "startSec": 8.052302729528533,
+          "endSec": 8.45
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "We could make a weekly rota and check off each day.",
+      "speechStartSec": 8.85,
+      "speechEndSec": 11.334,
+      "pauseEndSec": 11.734,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 8.85,
+          "endSec": 9.002600682593856
+        },
+        {
+          "text": "could",
+          "startSec": 9.002600682593856,
+          "endSec": 9.282368600682593
+        },
+        {
+          "text": "make",
+          "startSec": 9.282368600682593,
+          "endSec": 9.519747440273036
+        },
+        {
+          "text": "a",
+          "startSec": 9.519747440273036,
+          "endSec": 9.638436860068259
+        },
+        {
+          "text": "weekly",
+          "startSec": 9.638436860068259,
+          "endSec": 9.96059385665529
+        },
+        {
+          "text": "rota",
+          "startSec": 9.96059385665529,
+          "endSec": 10.197972696245733
+        },
+        {
+          "text": "and",
+          "startSec": 10.197972696245733,
+          "endSec": 10.392962457337884
+        },
+        {
+          "text": "check",
+          "startSec": 10.392962457337884,
+          "endSec": 10.672730375426621
+        },
+        {
+          "text": "off",
+          "startSec": 10.672730375426621,
+          "endSec": 10.867720136518772
+        },
+        {
+          "text": "each",
+          "startSec": 10.867720136518772,
+          "endSec": 11.105098976109215
+        },
+        {
+          "text": "day.",
+          "startSec": 11.105098976109215,
+          "endSec": 11.334
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "B",
+      "text": "That would help because everyone would know their turn.",
+      "speechStartSec": 11.734,
+      "speechEndSec": 13.84,
+      "pauseEndSec": 14.24,
+      "words": [
+        {
+          "text": "That",
+          "startSec": 11.734,
+          "endSec": 11.926705882352941
+        },
+        {
+          "text": "would",
+          "startSec": 11.926705882352941,
+          "endSec": 12.153823529411765
+        },
+        {
+          "text": "help",
+          "startSec": 12.153823529411765,
+          "endSec": 12.346529411764706
+        },
+        {
+          "text": "because",
+          "startSec": 12.346529411764706,
+          "endSec": 12.642470588235295
+        },
+        {
+          "text": "everyone",
+          "startSec": 12.642470588235295,
+          "endSec": 12.972823529411766
+        },
+        {
+          "text": "would",
+          "startSec": 12.972823529411766,
+          "endSec": 13.19994117647059
+        },
+        {
+          "text": "know",
+          "startSec": 13.19994117647059,
+          "endSec": 13.392647058823531
+        },
+        {
+          "text": "their",
+          "startSec": 13.392647058823531,
+          "endSec": 13.619764705882355
+        },
+        {
+          "text": "turn.",
+          "startSec": 13.619764705882355,
+          "endSec": 13.84
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "A",
+      "text": "What if a student is absent?",
+      "speechStartSec": 14.24,
+      "speechEndSec": 15.842,
+      "pauseEndSec": 16.242,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 14.24,
+          "endSec": 14.51519018404908
+        },
+        {
+          "text": "if",
+          "startSec": 14.51519018404908,
+          "endSec": 14.692098159509204
+        },
+        {
+          "text": "a",
+          "startSec": 14.692098159509204,
+          "endSec": 14.829693251533744
+        },
+        {
+          "text": "student",
+          "startSec": 14.829693251533744,
+          "endSec": 15.252306748466259
+        },
+        {
+          "text": "is",
+          "startSec": 15.252306748466259,
+          "endSec": 15.429214723926382
+        },
+        {
+          "text": "absent?",
+          "startSec": 15.429214723926382,
+          "endSec": 15.842
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "B",
+      "text": "We could ask a second student to cover that day.",
+      "speechStartSec": 16.242,
+      "speechEndSec": 18.402,
+      "pauseEndSec": 18.402,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 16.242,
+          "endSec": 16.383381818181817
+        },
+        {
+          "text": "could",
+          "startSec": 16.383381818181817,
+          "endSec": 16.642581818181817
+        },
+        {
+          "text": "ask",
+          "startSec": 16.642581818181817,
+          "endSec": 16.82323636363636
+        },
+        {
+          "text": "a",
+          "startSec": 16.82323636363636,
+          "endSec": 16.9332
+        },
+        {
+          "text": "second",
+          "startSec": 16.9332,
+          "endSec": 17.231672727272727
+        },
+        {
+          "text": "student",
+          "startSec": 17.231672727272727,
+          "endSec": 17.569418181818182
+        },
+        {
+          "text": "to",
+          "startSec": 17.569418181818182,
+          "endSec": 17.7108
+        },
+        {
+          "text": "cover",
+          "startSec": 17.7108,
+          "endSec": 17.97
+        },
+        {
+          "text": "that",
+          "startSec": 17.97,
+          "endSec": 18.18992727272727
+        },
+        {
+          "text": "day.",
+          "startSec": 18.18992727272727,
+          "endSec": 18.402
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-12T06:18:18.441Z"
+}

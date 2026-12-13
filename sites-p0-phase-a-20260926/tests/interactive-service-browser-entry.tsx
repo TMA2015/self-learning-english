@@ -27,6 +27,7 @@ import q5Delta from '../content/spe-a2-02-q5-delta-r1.json';
 import phase2Media from '../content/spe-pro-phase2-media.json';
 import {phase2Guide} from '../domain/spe-pro-phase2';
 import {Phase2GuidedListen} from '../app/spe-pro-phase2';
+import {modelSync,activeModelSentence,activeModelWord,validateModelSync,sentenceStop} from '../domain/lexivoice-model-sync';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -573,6 +574,21 @@ async function run(){
    check(JSON.stringify(await request())===originalAttempts,'formative practice must not mutate catalog or attempts');
   }finally{root.unmount();if(oldSpeak)Object.defineProperty(voice,'speak',oldSpeak);else Reflect.deleteProperty(voice,'speak');if(oldCancel)Object.defineProperty(voice,'cancel',oldCancel);else Reflect.deleteProperty(voice,'cancel')}
  }
+ // LexiVoice pilot: all exact original assets and full metadata contract, no generated word alignment claim.
+ let syncSentences=0,syncWords=0;
+ for(const asset of phase2Media.assets){
+  const sync=modelSync({url:asset.url,duration:asset.duration});check(!!sync,'LexiVoice exact model '+asset.assetId);if(!sync)throw Error('Missing sync');
+  syncSentences+=sync.sentences.length;syncWords+=sync.sentences.reduce((n,s)=>n+s.words.length,0);
+  check(!modelSync({url:asset.url,duration:asset.duration+1})&&!modelSync({url:asset.url+'?other',duration:asset.duration}),'LexiVoice wrong asset rejection');
+  const response=await originalFetch(asset.url);const data=await response.arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).map(n=>n.toString(16).padStart(2,'0')).join('');
+  check(response.ok&&hash===asset.sha256&&data.byteLength===asset.bytes,'LexiVoice exact served MP3 '+asset.assetId);
+  const invalid=JSON.parse(JSON.stringify(sync));invalid.sentences[0].words[0].endSec=999;
+  check(!validateModelSync(invalid,asset.source,sync.settings.speed,asset.duration),'LexiVoice malformed timing rejected');
+  for(const s of sync.sentences){check(activeModelSentence(sync,s.speechStartSec)===s.index&&activeModelWord(s,s.words[0].startSec)===0,'LexiVoice timeline');check(sentenceStop(s,asset.duration)<= (s.index===sync.sentences.length-1?asset.duration:s.pauseEndSec)&&sentenceStop(s,asset.duration)>=s.speechEndSec,'LexiVoice sentence stop');if(s.pauseEndSec>s.speechEndSec)check(activeModelWord(s,(s.speechEndSec+s.pauseEndSec)/2)===-1,'LexiVoice silence word highlight')}
+ }
+ check(syncSentences===39&&syncWords===269,'LexiVoice exact counts');
+ console.log('PASS_LEXIVOICE_SYNC_5_MODELS_39_SENTENCES_269_ESTIMATED_WORDS');
  // Representative real route for new SPE, A2 PRO and B1 fallback; all source rows checked above.
  for(const lessonId of ['SPE-A1-01','PRO-A2-01','PRO-B1-02']){
   const before=JSON.stringify(await request());const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
@@ -585,6 +601,23 @@ async function run(){
     const response=await originalFetch(asset.url);check(response.ok&&response.headers.get('content-type')==='audio/mpeg','Phase2 audio served');
     const bytes=await response.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
     check(hash===asset.sha256&&bytes.byteLength===asset.bytes,'Phase2 served exact audio');
+    const details=mount.querySelector<HTMLDetailsElement>('[aria-label="Speaking model audio"] details')!;
+    check(!!details,'LexiVoice practice available');details.open=true;
+    await until(()=>!!mount.querySelector('[aria-label="Synchronized model practice"]'),'LexiVoice practice open');
+    check(mount.innerText.includes('Word highlighting is approximate.')&&mount.innerText.includes("I'm Alex."),'LexiVoice model-only transcript');
+    // Deterministic media-event simulation on real component; actual MP3 bytes checked separately above.
+    let simulatedTime=0,simulatedPaused=true;
+    Object.defineProperties(model!,{duration:{configurable:true,get:()=>asset.duration},currentTime:{configurable:true,get:()=>simulatedTime,set:(v:number)=>{simulatedTime=v}},paused:{configurable:true,get:()=>simulatedPaused},seeking:{configurable:true,get:()=>false},play:{configurable:true,value:()=>{simulatedPaused=false;return Promise.resolve()}},pause:{configurable:true,value:()=>{simulatedPaused=true}}});
+    model!.dispatchEvent(new Event('loadedmetadata'));
+    await click('Play sentence');check(!simulatedPaused,'LexiVoice sentence starts');
+    simulatedTime=.25;model!.dispatchEvent(new Event('timeupdate'));
+    await until(()=>mount.querySelector('[data-model-active-word]')?.textContent==='Hi!','LexiVoice word highlight');
+    simulatedTime=.6;model!.dispatchEvent(new Event('timeupdate'));await until(()=>simulatedPaused,'LexiVoice sentence stops');
+    await click('Repeat sentence');simulatedTime=.6;model!.dispatchEvent(new Event('timeupdate'));await until(()=>simulatedTime===0&&!simulatedPaused,'LexiVoice repeat seeks');
+    await click('Stop practice');await click('Shadow sentence');simulatedTime=.6;model!.dispatchEvent(new Event('timeupdate'));await until(()=>!!button('Next shadow sentence')&&simulatedPaused,'LexiVoice shadow pauses');
+    await click('Next shadow sentence');check(Math.abs(simulatedTime-.886)<.001&&!simulatedPaused,'LexiVoice next shadow starts');await click('Stop practice');
+    details.open=false;
+    check(JSON.stringify(await request())===before,'LexiVoice practice no saved work');
     await click('Practise the conversation');await until(()=>!!mount.querySelector('[aria-label="Interactive dialogue"]'),'Phase2 dialogue mounted');
     const dlg=mount.querySelector<HTMLElement>('[aria-label="Interactive dialogue"]')!;
     const wrong=[...dlg.querySelectorAll<HTMLButtonElement>('fieldset button')][2];wrong.click();await until(()=>dlg.innerText.includes('Try again.'),'Phase2 wrong stays');
