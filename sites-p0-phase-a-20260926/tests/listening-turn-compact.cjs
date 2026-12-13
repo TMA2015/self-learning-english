@@ -198,6 +198,10 @@ const curriculum=require('../content/curriculum-1.40.1-candidate.json');
 const rights=require('../content/audio-rights-register.json').entries;
 const crypto=require('node:crypto');
 let extraCount=0,lightCount=0;
+// Review-only acoustic candidate diagnostics. Never enable learner segment replay from silence estimates.
+const {spawnSync,execFileSync}=require('node:child_process');
+const ffmpegAvailable=spawnSync('ffmpeg',['-version'],{stdio:'ignore'}).status===0;
+const turnReview=[];
 for(const [id,row] of Object.entries(reviewed)){
  const source=curriculum.lessons.find(l=>l.id===id).audio_asset.source_text;
  const meta=dict.dictationDialogueExtension(id);
@@ -220,8 +224,23 @@ for(const [id,row] of Object.entries(reviewed)){
  }
  assert.throws(()=>dict.buildTurnDictationSheet(source.replace(/:/,': Changed'),id,'focus'));
  extraCount+=extra.gaps.length;lightCount+=light.gaps.length;
+ if(ffmpegAvailable){
+  const sampleRate=24000;
+  const pcm=execFileSync('ffmpeg',['-nostdin','-v','error','-i',path.join(root,'public'+recording.url),'-vn','-af','pan=mono|c0=c0','-ar',String(sampleRate),'-f','f32le','-acodec','pcm_f32le','pipe:1'],{maxBuffer:20*1024*1024});
+  assert(pcm.length>0&&pcm.length%4===0,'Decoded actual original MP3');
+  const samples=new Float32Array(pcm.length/4);
+  for(let i=0;i<samples.length;i++)samples[i]=pcm.readFloatLE(i*4);
+  const duration=samples.length/sampleRate;
+  assert(Math.abs(duration-meta.duration)<1.1,'Decoded duration differs from approved manifest');
+  const turns=dict.splitSpeakerTurns(source);
+  const pauses=audio.turnPauseCandidates({sampleRate,duration,getChannelData:()=>samples});
+  const ranges=audio.estimateSpeakerTurnRanges(turns,duration,pauses);
+  assert(ranges.length===0||ranges.length===turns.length,'Partial ranges must fail closed');
+  turnReview.push({id,url:meta.url,sha256:meta.sha256,manifestDuration:meta.duration,decodedDuration:Number(duration.toFixed(3)),turns:turns.length,eligiblePauses:pauses.filter(p=>p.width>=.14).length,pauses:pauses.map(p=>({ms:Math.round(p.t*1000),widthMs:Math.round(p.width*1000)})),ranges,status:ranges.length?'CANDIDATE_UNVERIFIED':'NO_SAFE_CANDIDATE',humanVerified:false,productionEnabled:false});
+ }
 }
 assert.equal(extraCount,63);assert.equal(lightCount,34);
+console.log(JSON.stringify({gate:'SLE_DICTATION_R1_TURN_REVIEW',result:ffmpegAvailable?'DIAGNOSTIC_COMPLETE':'NOT_TESTED_FFMPEG_UNAVAILABLE',decodedAssets:turnReview.length,expectedAssets:7,review:turnReview,verifiedSegments:0,productionEnabled:false}));
 console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R1_REVIEWED_DELTA',lessons:7,extraCount,lightCount,actualAssetSha:true,segmentPlayback:'DISABLED_PENDING_ACOUSTIC_QA'}));
 
 // A true speaker pause yields two ordered clip ranges with a short safety pad.
