@@ -57,7 +57,12 @@ export function ListeningDictationPractice({
   const controller=new AbortController();
   stopTurn();
   setRanges([]);setMediaState('preparing');setMediaMessage('');
-  if(wholeTrack){setMediaState('unavailable');setSeekReady(false);return ()=>controller.abort()}
+  if(wholeTrack){
+   setMediaState('unavailable');updateSeekReady();
+   const player=audio.current;
+   if(player?.error)setMediaMessage('The recording cannot be loaded; please retry.');
+   return ()=>{controller.abort();player?.pause()};
+  }
   if(!sourceReady||!audioUrl){
    setMediaState('unavailable');setMediaMessage('Original recording or speaker-turn transcript is unavailable.');
    return ()=>controller.abort();
@@ -170,13 +175,14 @@ export function ListeningDictationPractice({
    {mediaState==='unavailable'&&<button type="button" className="sle-turn-retry"
     onClick={()=>setRetrySeq(v=>v+1)}>Try again</button>}
   </div>}
-  {mediaMessage&&<p className="sle-turn-helper" role="status">{mediaMessage}</p>}
+  {mediaMessage&&<p className="sle-turn-helper" role="status">{mediaMessage}{wholeTrack&&<button type="button" className="sle-turn-retry" onClick={()=>{setMediaMessage('');audio.current?.load()}}>Retry audio</button>}</p>}
   <p className="sle-turn-instruction">
    <strong>Type the exact word spoken in the recording.</strong> {wholeTrack?'Listen and use the player to revisit words.':'Listen to the full recording or a turn.'} <strong>Literal Word Match</strong>.
   </p>
   <audio ref={audio} preload="metadata" src={audioUrl} controls={Boolean(wholeTrack)}
    aria-label={wholeTrack?'Original full recording':undefined} className={wholeTrack?'sle-whole-audio':undefined}
-   onLoadedMetadata={wholeTrack?updateSeekReady:undefined} onDurationChange={wholeTrack?updateSeekReady:undefined} onProgress={wholeTrack?updateSeekReady:undefined} onTimeUpdate={()=>checkTime()}
+   onLoadedMetadata={wholeTrack?updateSeekReady:undefined} onDurationChange={wholeTrack?updateSeekReady:undefined} onProgress={wholeTrack?updateSeekReady:undefined} onCanPlay={wholeTrack?updateSeekReady:undefined}
+   onEmptied={wholeTrack?()=>setSeekReady(false):undefined} onTimeUpdate={()=>checkTime()}
    onEnded={()=>checkTime(true)}
    onPause={()=>{const player=audio.current;if(player?.paused&&!player.ended&&(session.current||wholePlaying))stopTurn()}}
    onError={()=>{stopTurn();setSeekReady(false);setMediaMessage('The recording cannot be loaded; please retry.')}}/>

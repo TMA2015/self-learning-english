@@ -1,7 +1,7 @@
 # SLE Listening Dictation R2 — Academic Review Packet
 
 Packet ID: SLE-LIS-DICTATION-R2-20261214
-Status: AUTHORING DRAFT / independent academic review required; not implemented, not released.
+Status: ACADEMIC PASS (receipt below); whole-track engineering candidate, not released.
 Base: main f3c80817d4ab567ba34860a0f50a205c07817f76 (PR #280 released 14 December 2026). Source: `sites-p0-phase-a-20260926/content/foundation-audio.json` at that exact commit; all 23 remaining LIS IDs in its 33-entry manifest. Previous 10 Dictation lessons are outside review scope; inherit their accepted content and behavior. No changes to scored questions, answers, scripts, audio, rights, curriculum version, learner data or CEFR evidence.
 
 ## Review scope and proposed learning experience

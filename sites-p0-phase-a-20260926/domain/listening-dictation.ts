@@ -397,7 +397,7 @@ export function buildWholeTrackDictationSheet(source:string,id:string,mode:TurnP
  const gaps:DictationGap[]=[],lines:DictationLine[]=[];
  // Display-only sentence/paragraph boundaries; preserve all original characters.
  // These are NOT replay ranges or speaker-turn timing.
- const edges=[0,...Array.from(source.matchAll(/(?:[.!?]\\s+|\\n+)/g),m=>(m.index??0)+m[0].length).filter(n=>n<source.length),source.length];
+ const edges=[0,...Array.from(source.matchAll(/(?:[.!?]\s+|\n+)/g),m=>(m.index??0)+m[0].length).filter(n=>n<source.length),source.length];
  for(let i=0;i<edges.length-1;i++){
   const start=edges[i],end=edges[i+1],lineId='L'+(i+1),parts:DictationPart[]=[];
   let cursor=start;
@@ -405,7 +405,7 @@ export function buildWholeTrackDictationSheet(source:string,id:string,mode:TurnP
    if(offset<start||offset>=end)return;
    if(offset+length>end||offset<cursor)throw Error('Reviewed gap crosses display boundary');
    const answer=source.slice(offset,offset+length);
-   if(!/^[A-Za-z]+(?:['’\\-][A-Za-z]+)*$/.test(answer))throw Error('Invalid reviewed word');
+   if(!/^[A-Za-z]+(?:['’\-][A-Za-z]+)*$/.test(answer))throw Error('Invalid reviewed word');
    if(mode==='light'&&!isLight)return;
    if(offset>cursor)parts.push({kind:'text',text:source.slice(cursor,offset)});
    const gapId='G'+String(index+1).padStart(2,'0');
@@ -416,7 +416,7 @@ export function buildWholeTrackDictationSheet(source:string,id:string,mode:TurnP
   lines.push({id:lineId,parts,displayText:source.slice(start,end)});
  }
  if(gaps.length!==spec.gaps.filter(g=>mode==='focus'||g[2]).length)throw Error('Reviewed whole-track gap count differs');
- return {lines,gaps,spokenWords:(source.match(words)||[]).length,mode};
+ return {lines,gaps,spokenWords:(source.replace(/(?:^|\s)[A-Z][a-zA-Z]{0,20}:\s*/g,' ').match(words)||[]).length,mode};
 }
 /** Whole-track seek is learner-controlled navigation, not verified segment replay. */
 export function wholeTrackSeekTarget(current:number,duration:number,delta:number):number|null{

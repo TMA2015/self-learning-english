@@ -139,6 +139,7 @@ for(const section of r2packet.split(/^## (?=LIS-)/m).slice(1)){
   assert.deepEqual(Array.from(sheet.gaps,g=>[g.id,g.answer]),expected.map(k=>[k[1],k[2]]));
   const answers=Object.fromEntries(sheet.gaps.map(g=>[g.id,g.answer]));
   assert.equal(sheet.lines.map(l=>l.parts.map(p=>p.kind==='text'?p.text:answers[p.id]).join('')).join(''),m.source);
+  assert(sheet.lines.length>1,'Long text must not collapse into a single display row');
   assert(checkDictationAnswers(sheet,answers).every(x=>x.correct));
   assert(checkDictationAnswers(sheet,{}).every(x=>!x.correct));
   if(mode==='light')r2Light+=sheet.gaps.length;else r2Extra+=sheet.gaps.length;
