@@ -60,3 +60,11 @@
  .sle-turn-modes button{padding:7px 8px;font-size:12px}
  .sle-turn-lines{max-height:52vh}
 }
+
+/* Inline controls remain two separate tap targets; wrap below text on narrow screens. */
+.sle-turn-line{grid-template-columns:25px minmax(0,1fr) auto}
+.sle-turn-line-controls{display:flex;align-items:center;gap:4px}
+.sle-turn-speaker-btn,.sle-turn-repeat-btn{font:inherit;font-size:16px;border:1px solid #d2e2f4;background:#fff;color:#205c9d;border-radius:7px;width:44px;height:44px;padding:0;display:grid;place-items:center;cursor:pointer}
+.sle-turn-repeat-btn[aria-pressed='true']{background:#1764b8;color:#fff;border-color:#1764b8}
+.sle-turn-repeat-btn:disabled{opacity:.38;cursor:not-allowed}
+@media(max-width:520px){.sle-turn-line{grid-template-columns:22px minmax(0,1fr);gap:5px}.sle-turn-line-controls{grid-column:2;justify-self:end}}

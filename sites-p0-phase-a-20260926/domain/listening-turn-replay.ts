@@ -6,7 +6,7 @@
  * offline A/B-turn v2 prototype. No guessed equal/proportional fallback cuts.
  */
 export type TurnRange={startMs:number;endMs:number};
-export type OriginalTurnAsset={filename:string;sha256:string;duration:number;turnCount:number};
+export type OriginalTurnAsset={filename:string;sha256:string;duration:number;turnCount:number;approvedCutsMs?:readonly number[]};
 export const ORIGINAL_TURN_ASSETS:Readonly<Record<string,OriginalTurnAsset>>=Object.freeze({
  'LIS-A1-03':{filename:'LIS-A1-03-v1.mp3',
   sha256:'7659ec83a5c67a483333304f59730c8061583051311d8fd7ac3e1145e9722f02',
@@ -16,7 +16,16 @@ export const ORIGINAL_TURN_ASSETS:Readonly<Record<string,OriginalTurnAsset>>=Obj
   duration:30.575,turnCount:7},
  'LIS-B1-01':{filename:'LIS-B1-01-v2.mp3',
   sha256:'e14ebf40777dd8bc24ffde008c06ec1053089b9f7919c78c999be2a15e11de1e',
-  duration:47.6,turnCount:6}
+  duration:47.6,turnCount:6},
+ // Owner listened to all 63 R1 turns in the exact SHA-bound offline review (2026-12-13).
+ // Midpoints are the same as that review, not recalculated from browser silence.
+ "LIS-A1-05":{"filename":"LIS-A1-05-v1.mp3","sha256":"f97d2a280d3800b70f45fd99e32de2d0a5a01c0cb541f48d9cfc5443ea75f109","duration":35.275,"turnCount":9,"approvedCutsMs":[2978,7185,11407,16463,19800,24563,28065,31380]},
+ "LIS-A2-03":{"filename":"LIS-A2-03-v1.mp3","sha256":"9142946715f6108c8b8ea7bca13f0d253cbe4f4770d87edad9d0905b2f17aaef","duration":58.566531,"turnCount":9,"approvedCutsMs":[9435,12600,22035,25860,33870,38618,45803,50798]},
+ "LIS-A2-04":{"filename":"LIS-A2-04-v1.mp3","sha256":"7bdc3f53e355e3bb5d2c630277a90fe8c8a2d8ec0d93ee23dd851e42e81795b9","duration":47.85,"turnCount":9,"approvedCutsMs":[3563,10320,15390,23933,27578,33240,37575,43110]},
+ "LIS-A2-06":{"filename":"LIS-A2-06-v1.mp3","sha256":"3196ce810efbaf5d15e2472e2eac41e2d87ba6ba25ee607713fcb12b94485494","duration":40.475,"turnCount":8,"approvedCutsMs":[5018,10170,15413,20948,26490,31868,35978]},
+ "LIS-B1-04":{"filename":"LIS-B1-04-v2.mp3","sha256":"5dde5cf6514d40c37dd4e04d0c1dd21b43fefbc722fba700e3278c8dae017a51","duration":84.576,"turnCount":9,"approvedCutsMs":[10508,24390,30510,41048,49965,58950,67500,80333]},
+ "LIS-B1-05":{"filename":"LIS-B1-05-v1.mp3","sha256":"104a38b181fa7588ccab4619e0655cdbc513494f7c0e925e52b6bfaf8ae2eea1","duration":64.219,"turnCount":9,"approvedCutsMs":[8040,15075,22973,28853,36143,45165,51240,58725]},
+ "LIS-B1-07":{"filename":"LIS-B1-07-v1.mp3","sha256":"e601704b3e7579a4880b490f4b07b6b10092415cdd25fa238384cec37e89b435","duration":68.816,"turnCount":10,"approvedCutsMs":[8655,13043,18030,25215,29873,39840,48683,54023,63540]}
 });
 type Silence={t:number;width:number};
 type AudioLike={sampleRate:number;duration:number;getChannelData:(channel:number)=>Float32Array};
@@ -92,6 +101,13 @@ export function estimateSpeakerTurnRanges(
  }
  return segments;
 }
+export function approvedTurnRanges(asset:OriginalTurnAsset,duration:number):TurnRange[]{
+ const cuts=asset.approvedCutsMs;
+ if(!cuts||cuts.length!==asset.turnCount-1||!Number.isFinite(duration)||Math.abs(duration-asset.duration)>.15)return [];
+ const edges=[0,...cuts,Math.round(duration*1000)];
+ if(edges.some((edge,i)=>!Number.isSafeInteger(edge)||(i>0&&edge-edges[i-1]<300)))return [];
+ return edges.slice(0,-1).map((startMs,i)=>({startMs,endMs:edges[i+1]}));
+}
 export function originalAssetMatchesUrl(lessonId:string,url:string):boolean{
  const asset=ORIGINAL_TURN_ASSETS[lessonId];
  if(!asset)return false;
@@ -101,7 +117,7 @@ export function originalAssetMatchesUrl(lessonId:string,url:string):boolean{
  }catch{return false}
 }
 /**
- * Called ONLY by an explicit tap inside the after-scoring Dictation component.
+ * Called only inside the after-scoring Dictation component.
  * Verify actual MP3 SHA before decoding. Fails closed; whole-track audio stays.
  */
 export async function prepareOriginalTurnReplay(
@@ -110,11 +126,11 @@ export async function prepareOriginalTurnReplay(
 ):Promise<TurnRange[]>{
  const asset=ORIGINAL_TURN_ASSETS[lessonId];
  if(!asset||turns.length!==asset.turnCount||!originalAssetMatchesUrl(lessonId,url))
-  throw Error('Source MP3 or approved speaker-turn count differs from pilot manifest.');
+  throw Error('Source MP3 or approved speaker-turn count differs from manifest.');
  if(!globalThis.crypto?.subtle)throw Error('Secure SHA-256 verification is unavailable.');
  const AudioCtor=window.AudioContext;
  if(!AudioCtor)throw Error('This browser cannot decode the original MP3.');
- // Construct in the user gesture before the first await (iOS Safari).
+ // Decode-only context; actual playback starts from the learner's tap.
  const ctx=new AudioCtor();
  try{
   const response=await fetch(url,{credentials:'same-origin',signal});
@@ -131,7 +147,8 @@ export async function prepareOriginalTurnReplay(
   const decoded=await ctx.decodeAudioData(bytes.slice(0));
   if(Math.abs(decoded.duration-asset.duration)>1.1)
    throw Error('Audio duration differs from original manifest.');
-  const ranges=estimateSpeakerTurnRanges(turns,decoded.duration,turnPauseCandidates(decoded));
+  const ranges=asset.approvedCutsMs?approvedTurnRanges(asset,decoded.duration):
+  estimateSpeakerTurnRanges(turns,decoded.duration,turnPauseCandidates(decoded));
   if(ranges.length!==turns.length)throw Error('Could not identify every A/B speaker change safely.');
   if(signal?.aborted)throw Error('Audio preparation cancelled.');
   return ranges;
