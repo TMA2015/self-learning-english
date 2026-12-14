@@ -289,3 +289,41 @@ console.log(JSON.stringify({result:'PASS',gate:'SLE_COMPACT_OWNER_ACCEPTED_TURNS
  originalShaMatchesManifest:true,sourceOnlyAfterScored:true,
  failClosedWithoutRealSilences:true,zeroScoredWrites:true,noClientAnswerBank:true,
  physicalSafari:'NOT_TESTED',firebaseDeploy:false}));
+
+// R2 exact reviewed packet is the test-only source of expected answers/anchors.
+// All 23 current assets; no timing metadata or source transcript is bundled by the widget.
+const r2packet=read('content/review-packets/SLE_LISTENING_DICTATION_R2_20261214.md');
+let r2Lessons=0,r2Light=0,r2Extra=0;
+for(const section of r2packet.split(/^## (?=LIS-)/m).slice(1)){
+ const id=section.split('\n')[0],m=manifest[id],spec=dict.dictationWholeTrackExtension(id);
+ const keys=[...section.matchAll(/^- (G\d+): \*\*(.*?)\*\* · offset (\d+) · token (\d+)( · Light)?$/gm)];
+ assert(spec&&keys.length,id+' R2 metadata');
+ assert.equal(spec.url,m.url);assert.equal(spec.sha256,m.sha256);assert.equal(spec.duration,m.duration);
+ assert.equal(curriculum.lessons.find(l=>l.id===id).audio_asset.source_text,m.source);
+ const right=rights.find(r=>r.asset_path==='public'+m.url);
+ assert.equal(right.release_clearance,'APPROVED');assert.equal(right.sha256,spec.sha256);
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public'+m.url))).digest('hex'),spec.sha256);
+ assert(dict.dictationPilotEligible(id,m.url));assert(!dict.dictationPilotEligible(id,'/wrong.mp3'));
+ for(const mode of ['light','focus']){
+  const sheet=dict.buildWholeTrackDictationSheet(m.source,id,mode);
+  const expected=keys.filter(k=>mode==='focus'||k[5]);
+  assert.deepEqual(Array.from(sheet.gaps,g=>[g.id,g.answer]),expected.map(k=>[k[1],k[2]]));
+  const answers=Object.fromEntries(sheet.gaps.map(g=>[g.id,g.answer]));
+  assert.equal(sheet.lines.map(l=>l.parts.map(p=>p.kind==='text'?p.text:answers[p.id]).join('')).join(''),m.source);
+  assert(sheet.lines.length>1,'Long text must not collapse into a single display row');
+  assert(dict.checkDictationAnswers(sheet,answers).every(x=>x.correct));
+  assert(dict.checkDictationAnswers(sheet,{}).every(x=>!x.correct));
+  if(mode==='light')r2Light+=sheet.gaps.length;else r2Extra+=sheet.gaps.length;
+ }
+ assert.throws(()=>dict.buildWholeTrackDictationSheet('x'+m.source.slice(1),id,'focus'));
+ assert.throws(()=>dict.buildWholeTrackDictationSheet(m.source+' ',id,'light'));
+ assert.equal(dict.validVerifiedSegments([],undefined,spec.sha256,spec.duration),false);
+ assert.equal(audio.ORIGINAL_TURN_ASSETS[id],undefined,'R2 must not have unverified per-turn timings');
+ r2Lessons++;
+}
+assert.equal(r2Lessons,23);assert.equal(r2Light,122);assert.equal(r2Extra,231);
+assert.equal(dict.wholeTrackSeekTarget(2,20,-5),0);
+assert.equal(dict.wholeTrackSeekTarget(18,20,5),20);
+assert.equal(dict.wholeTrackSeekTarget(10,20,-5),5);
+assert.equal(dict.wholeTrackSeekTarget(0,NaN,5),null);
+console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R2_REVIEWED_WHOLE_TRACK',lessons:r2Lessons,light:r2Light,extra:r2Extra,segmentAlignment:'NOT_TESTED'}));

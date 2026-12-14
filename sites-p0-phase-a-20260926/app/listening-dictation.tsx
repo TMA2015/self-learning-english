@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {buildTurnDictationSheet,checkDictationAnswers,splitSpeakerTurns,dictationDialogueExtension,
+ dictationWholeTrackExtension,buildWholeTrackDictationSheet,wholeTrackSeekTarget,
  type TurnPracticeMode} from '../domain/listening-dictation';
 import {ORIGINAL_TURN_ASSETS,prepareOriginalTurnReplay,type TurnRange}
  from '../domain/listening-turn-replay';
@@ -31,19 +32,21 @@ export function ListeningDictationPractice({
  const [repeatLine,setRepeatLine]=useState<string|null>(null);
  const [wholePlaying,setWholePlaying]=useState(false);
  const turns=useMemo(()=>splitSpeakerTurns(transcript),[transcript]);
+ const [seekReady,setSeekReady]=useState(false);
+ const wholeTrack=dictationWholeTrackExtension(lessonId);
  const expected=ORIGINAL_TURN_ASSETS[lessonId];
  const extension=dictationDialogueExtension(lessonId);
- const sourceReady=Boolean(extension?audioUrl===extension.url&&turns.length===extension.count:expected&&turns.length===expected.turnCount);
+ const sourceReady=Boolean(wholeTrack?audioUrl===wholeTrack.url&&Number.isFinite(durationSeconds)&&Math.abs((durationSeconds??0)-wholeTrack.duration)<.15:extension?audioUrl===extension.url&&turns.length===extension.count:expected&&turns.length===expected.turnCount);
  const sheet=useMemo(()=>{
   if(!sourceReady)return null;
-  try{return buildTurnDictationSheet(transcript,lessonId,mode)}
+  try{return wholeTrack?buildWholeTrackDictationSheet(transcript,lessonId,mode):buildTurnDictationSheet(transcript,lessonId,mode)}
   catch{return null}
- },[sourceReady,transcript,lessonId,mode]);
+ },[sourceReady,transcript,lessonId,mode,wholeTrack]);
  const checkedResults=useMemo(()=>sheet&&checked?checkDictationAnswers(sheet,answers):[],[sheet,checked,answers]);
  const resultById=new Map(checkedResults.map(x=>[x.id,x]));
  const gapById=new Map(sheet?.gaps.map(x=>[x.id,x])??[]);
  const score=checkedResults.filter(r=>r.correct).length;
- const playbackReady=mediaState==='ready'&&ranges.length===turns.length;
+ const playbackReady=!wholeTrack&&mediaState==='ready'&&ranges.length===turns.length;
  const [retrySeq,setRetrySeq]=useState(0);
  useEffect(()=>{
   setAnswers({});setChecked(false);
@@ -54,6 +57,12 @@ export function ListeningDictationPractice({
   const controller=new AbortController();
   stopTurn();
   setRanges([]);setMediaState('preparing');setMediaMessage('');
+  if(wholeTrack){
+   setMediaState('unavailable');updateSeekReady();
+   const player=audio.current;
+   if(player?.error)setMediaMessage('The recording cannot be loaded; please retry.');
+   return ()=>{controller.abort();player?.pause()};
+  }
   if(!sourceReady||!audioUrl){
    setMediaState('unavailable');setMediaMessage('Original recording or speaker-turn transcript is unavailable.');
    return ()=>controller.abort();
@@ -71,7 +80,7 @@ export function ListeningDictationPractice({
    });
   const player=audio.current;
   return ()=>{active=false;controller.abort();generation.current++;session.current=null;player?.pause()};
- },[sourceReady,lessonId,audioUrl,transcript,retrySeq,extension]);
+ },[sourceReady,lessonId,audioUrl,transcript,retrySeq,extension,wholeTrack]);
  useEffect(()=>{
   const hide=()=>{if(document.hidden)stopTurn()};
   document.addEventListener('visibilitychange',hide);
@@ -117,27 +126,45 @@ export function ListeningDictationPractice({
    });
   }catch{stopTurn();setMediaMessage('Repeat could not continue. Try again.')}
  }
+ function updateSeekReady(){
+  const player=audio.current;
+  setSeekReady(Boolean(player&&Number.isFinite(player.duration)&&player.duration>0&&player.seekable.length));
+ }
+ function seekWhole(delta:number){
+  const player=audio.current;
+  if(!wholeTrack||!player||!seekReady)return;
+  const target=wholeTrackSeekTarget(player.currentTime,player.duration,delta);
+  if(target===null)return;
+  try{player.currentTime=target;setMediaMessage('')}
+  catch{setMediaMessage('Could not seek in this recording. Use the audio controls.')}
+ }
  function nextInput(current:HTMLInputElement){
   const inputs=Array.from(root.current?.querySelectorAll<HTMLInputElement>('input.sle-turn-gap')??[]);
   const index=inputs.indexOf(current);
   if(index>=0)inputs[(index+1)%inputs.length]?.focus();
  }
- if(!sheet||!audioUrl)return null;
- return <section ref={root} className="sle-turn-practice" data-learning-interaction="ListeningDictation"
+ if(!sheet||!audioUrl)return wholeTrack?<p role="status">Fill-the-gaps practice is unavailable for this recording or transcript. Your submitted work is unchanged.</p>:null;
+ const lightCount=wholeTrack?wholeTrack.gaps.filter(g=>g[2]).length:buildTurnDictationSheet(transcript,lessonId,'light').gaps.length;
+ const extraCount=wholeTrack?wholeTrack.gaps.length:turns.length;
+ return <section ref={root} className={"sle-turn-practice"+(wholeTrack?" sle-whole-track":"")} data-learning-interaction="ListeningDictation"
   aria-label="Post-submission listening dictation practice">
   <header className="sle-turn-header">
    <div className="sle-turn-heading">
     <strong>✎ Listening practice · Fill the gaps</strong>
-    <span>{lessonId} · {turns.length} speaker turns</span>
+    <span>{lessonId} · {wholeTrack?'Full recording':turns.length+' speaker turns'}</span>
    </div>
    <div className="sle-turn-modes" role="group" aria-label="Practice difficulty">
     <button type="button" aria-pressed={mode==='light'} onClick={()=>setMode('light')}
-     className={mode==='light'?'selected':''}>Light · {buildTurnDictationSheet(transcript,lessonId,'light').gaps.length} words</button>
+     className={mode==='light'?'selected':''}>Light · {lightCount} words</button>
     <button type="button" aria-pressed={mode==='focus'} onClick={()=>setMode('focus')}
-     className={mode==='focus'?'selected':''}>Extra practice · {turns.length} words</button>
+     className={mode==='focus'?'selected':''}>Extra practice · {extraCount} words</button>
    </div>
   </header>
-  <div className="sle-turn-tools">
+  {wholeTrack?<div className="sle-turn-tools sle-whole-tools">
+   <span className="sle-turn-media-status">Full recording only</span>
+   <button type="button" className="sle-turn-whole" disabled={!seekReady} onClick={()=>seekWhole(-5)} aria-label="Back 5 seconds">Back 5 s</button>
+   <button type="button" className="sle-turn-whole" disabled={!seekReady} onClick={()=>seekWhole(5)} aria-label="Forward 5 seconds">Forward 5 s</button>
+  </div>:<div className="sle-turn-tools">
    <button type="button" className="sle-turn-whole" onClick={()=>void playWhole()}>
     {wholePlaying?'■ Stop':'▶ Full recording'}
    </button>
@@ -147,19 +174,22 @@ export function ListeningDictationPractice({
    </span>
    {mediaState==='unavailable'&&<button type="button" className="sle-turn-retry"
     onClick={()=>setRetrySeq(v=>v+1)}>Try again</button>}
-  </div>
-  {mediaMessage&&<p className="sle-turn-helper" role="status">{mediaMessage}</p>}
+  </div>}
+  {mediaMessage&&<p className="sle-turn-helper" role="status">{mediaMessage}{wholeTrack&&<button type="button" className="sle-turn-retry" onClick={()=>{setMediaMessage('');audio.current?.load()}}>Retry audio</button>}</p>}
   <p className="sle-turn-instruction">
-   <strong>Type the exact word spoken in the recording.</strong> Listen to the full recording or a turn. <strong>Literal Word Match</strong>.
+   <strong>Type the exact word spoken in the recording.</strong> {wholeTrack?'Listen and use the player to revisit words.':'Listen to the full recording or a turn.'} <strong>Literal Word Match</strong>.
   </p>
-  <audio ref={audio} preload="metadata" src={audioUrl} onTimeUpdate={()=>checkTime()}
+  <audio ref={audio} preload="metadata" src={audioUrl} controls={Boolean(wholeTrack)}
+   aria-label={wholeTrack?'Original full recording':undefined} className={wholeTrack?'sle-whole-audio':undefined}
+   onLoadedMetadata={wholeTrack?updateSeekReady:undefined} onDurationChange={wholeTrack?updateSeekReady:undefined} onProgress={wholeTrack?updateSeekReady:undefined} onCanPlay={wholeTrack?updateSeekReady:undefined}
+   onEmptied={wholeTrack?()=>setSeekReady(false):undefined} onTimeUpdate={()=>checkTime()}
    onEnded={()=>checkTime(true)}
    onPause={()=>{const player=audio.current;if(player?.paused&&!player.ended&&(session.current||wholePlaying))stopTurn()}}
-   onError={()=>{stopTurn();setMediaMessage('The recording cannot be loaded; please retry.')}}/>
-  <div className="sle-turn-lines" role="list" aria-label="Original speaker turns">
+   onError={()=>{stopTurn();setSeekReady(false);setMediaMessage('The recording cannot be loaded; please retry.')}}/>
+  <div className="sle-turn-lines" role="list" aria-label={wholeTrack?"Transcript practice":"Original speaker turns"}>
    {sheet.lines.map((line,i)=>{
     const speakerMatch=line.displayText.match(/^\s*[\p{L}][\p{L} .'-]{0,22}:\s*/u);
-    const speaker=speakerMatch?.[0]||'';
+    const speaker=wholeTrack?'':speakerMatch?.[0]||'';
     return <div className={'sle-turn-line'+(activeLine===line.id?' playing':'')} key={line.id} role="listitem">
      <span className="sle-turn-number">{String(i+1).padStart(2,'0')}</span>
      <div className="sle-turn-text">
@@ -174,7 +204,7 @@ export function ListeningDictationPractice({
        return <span key={part.id} className="sle-turn-input-wrap">
         <input className={'sle-turn-gap'+(feedback?(feedback.correct?' correct':' wrong'):'')}
          type="text" autoComplete="off" autoCorrect="off" spellCheck={false}
-         aria-label={'Missing word in speaker turn '+(i+1)}
+         aria-label={wholeTrack?'Missing word '+part.id:'Missing word in speaker turn '+(i+1)}
          style={{width:Math.max(60,Math.min(110,(gap?.answer.length||6)*9+12))+'px'}}
          value={answers[part.id]??''}
          onChange={event=>{setAnswers(old=>({...old,[part.id]:event.target.value}));setChecked(false)}}
@@ -184,14 +214,14 @@ export function ListeningDictationPractice({
        </span>;
       })}
      </div>
-     <div className="sle-turn-line-controls">
+     {!wholeTrack&&<div className="sle-turn-line-controls">
       <button className="sle-turn-speaker-btn" type="button" title={'Play speaker turn '+(i+1)}
        aria-label={'Play speaker turn '+(i+1)} disabled={!playbackReady}
        onClick={()=>void playTurn(i)}>{activeLine===line.id&&repeatLine!==line.id?'■':'▶'}</button>
       <button className="sle-turn-repeat-btn" type="button" title={'Repeat speaker turn '+(i+1)}
        aria-label={'Repeat speaker turn '+(i+1)} aria-pressed={repeatLine===line.id} disabled={!playbackReady}
        onClick={()=>void playTurn(i,true)}>↻</button>
-     </div>
+     </div>}
     </div>;
    })}
   </div>

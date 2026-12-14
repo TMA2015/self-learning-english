@@ -2,7 +2,7 @@ import {foundationRequest} from '../infrastructure/browser/client-services';
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 import {FoundationDemo} from '../app/foundation';
 import {ListeningDictationPractice} from '../app/listening-dictation';
-import {buildTurnDictationSheet,dictationDialogueExtension} from '../domain/listening-dictation';
+import {buildTurnDictationSheet,dictationDialogueExtension,dictationWholeTrackExtension} from '../domain/listening-dictation';
 import {matchesCurriculum1Package,hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
 import {unitGuideForCatalog} from '../domain/unit-guide-60';
 import React,{useState} from 'react';
@@ -718,6 +718,65 @@ async function run(){
   await until(()=>widget.innerText.includes('0/9 correct words'),'R1 replay does not block checking');
   check(JSON.stringify(await request())===beforeDictation,'R1 practice mutated learner state');
  }finally{dictationRoot.unmount();window.fetch=blockedFetch}
+ // R2 native whole-track seek with the exact approved monologue over HTTP ranges.
+ qaStage('R2 original whole-track metadata, seek and feedback');
+ const r2Id='LIS-B2-02',r2Meta=dictationWholeTrackExtension(r2Id)!;
+ const r2Source=(q5Source as unknown as Seed).lessons.find(l=>l.id===r2Id)!.audio_asset!.source_text;
+ await request({action:'start',lessonId:r2Id,id:'dictation-r2-fixture'});
+ await rejects(()=>foundationRequest('/api/foundation?transcript=dictation-r2-fixture'),'R2 transcript must remain gated before submission');
+ const r2Before=JSON.stringify(await request());
+ const r2Root=createRoot(mount);
+ try{
+  r2Root.render(<ListeningDictationPractice attemptId="synthetic-post-submit-r2" lessonId={r2Id}
+   transcript={r2Source} audioUrl={r2Meta.url} durationSeconds={r2Meta.duration}/>);
+  await until(()=>!!mount.querySelector('audio.sle-whole-audio'),'R2 native player mount');
+  const widget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
+  const player=widget.querySelector<HTMLAudioElement>('audio')!;
+  const seekBack=widget.querySelector<HTMLButtonElement>('[aria-label="Back 5 seconds"]')!;
+  const seekForward=widget.querySelector<HTMLButtonElement>('[aria-label="Forward 5 seconds"]')!;
+  const deadline=Date.now()+12000;
+  while(seekBack.disabled||seekForward.disabled){
+   if(player.error||Date.now()>deadline)throw Error('R2 actual media seek readiness: '+(player.error?.message??'timeout'));
+   await pause(50);
+  }
+  check(player.controls&&Math.abs(player.duration-r2Meta.duration)<1.1,'R2 exact recording duration and native controls');
+  check(!widget.querySelector('.sle-turn-line-controls'),'R2 no unverified segment controls');
+  seekForward.click();
+  await until(()=>!player.seeking&&Math.abs(player.currentTime-5)<.25,'R2 actual native seek forward');
+  seekBack.click();
+  await until(()=>!player.seeking&&player.currentTime<.25,'R2 actual native seek back');
+  const inputs=widget.querySelectorAll<HTMLInputElement>('input.sle-turn-gap');
+  check(inputs.length===6,'R2 Light reviewed count');
+  const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!;
+  setter.call(inputs[0],'alternative');inputs[0].dispatchEvent(new Event('input',{bubbles:true}));
+  await click('✓ Check exact words');
+  await until(()=>widget.innerText.includes('1/6 correct words'),'R2 literal feedback');
+  const modes=widget.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button');
+  modes[1].click();
+  await until(()=>widget.querySelectorAll('input.sle-turn-gap').length===11,'R2 Extra count');
+  await until(()=>!widget.innerText.includes('Practice check'),'R2 difficulty clears feedback');
+  check([...widget.querySelectorAll<HTMLInputElement>('input.sle-turn-gap')].every(i=>!i.value),'R2 difficulty clears entered answers');
+  await click('✓ Check exact words');
+  await until(()=>widget.innerText.includes('0/11 correct words'),'R2 Extra exact feedback');
+  check(JSON.stringify(await request())===r2Before,'R2 practice mutated learner state');
+  qaStage('R2 inline dialogue, media fallback and transcript drift');
+  const missingId='LIS-B1-02',missingMeta=dictationWholeTrackExtension(missingId)!;
+  const missingSource=(q5Source as unknown as Seed).lessons.find(l=>l.id===missingId)!.audio_asset!.source_text;
+  r2Root.render(<ListeningDictationPractice key={missingId} attemptId="synthetic-r2-missing" lessonId={missingId}
+   transcript={missingSource} audioUrl={missingMeta.url} durationSeconds={missingMeta.duration}/>);
+  await until(()=>mount.innerText.includes(missingId)&&mount.innerText.includes('cannot be loaded'),'R2 explicit missing-media feedback');
+  const missingWidget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
+  check(missingWidget.querySelectorAll('input.sle-turn-gap').length===5,'R2 inline dialogue Light count');
+  check(!missingWidget.querySelector('.sle-turn-line-controls'),'R2 inline dialogue has no unverified segments');
+  const skipButtons=[...missingWidget.querySelectorAll<HTMLButtonElement>('.sle-whole-tools button')];
+  check(skipButtons.length===2&&skipButtons.every(b=>b.disabled),'R2 seek disabled on missing media');
+  check(!![...missingWidget.querySelectorAll('button')].find(b=>b.textContent==='Retry audio'),'R2 explicit retry');
+  r2Root.render(<ListeningDictationPractice key="r2-drift" attemptId="synthetic-r2-drift" lessonId={missingId}
+   transcript={missingSource+' changed'} audioUrl={missingMeta.url} durationSeconds={missingMeta.duration}/>);
+  await until(()=>mount.innerText.includes('practice is unavailable'),'R2 changed transcript rejected');
+  check(!mount.querySelector('input.sle-turn-gap')&&!mount.querySelector('audio'),'R2 drift no stale practice or media');
+  check(JSON.stringify(await request())===r2Before,'R2 fallback mutated learner state');
+ }finally{r2Root.unmount()}
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);
  mount.remove();window.fetch=originalFetch;
