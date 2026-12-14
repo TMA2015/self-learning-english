@@ -115,3 +115,42 @@ console.log(JSON.stringify({result:'PASS',gate:'SLE_POST_SUBMIT_DICTATION_SOURCE
  lessons:ids,scenarios:tested,densities:[10,20,30],literalFeedbackOnly:true,
  sourceFromScoredServer:true,segmentModeGate:'ORIGINAL_SHA_AND_AUDIO_TURNS_REQUIRED',
  evidenceWrites:0,AIRequests:0,fireBaseLive:false}));
+
+// R2 exact reviewed packet is the test-only source of expected answers/anchors.
+// All 23 current assets; no timing metadata or source transcript is bundled by the widget.
+const r2packet=read('content/review-packets/SLE_LISTENING_DICTATION_R2_20261214.md');
+const r2curriculum=require('../content/curriculum-1.40.1-candidate.json');
+const r2rights=require('../content/audio-rights-register.json').entries;
+const r2crypto=require('node:crypto');
+let r2Lessons=0,r2Light=0,r2Extra=0;
+for(const section of r2packet.split(/^## (?=LIS-)/m).slice(1)){
+ const id=section.split('\n')[0],m=manifest[id],spec=o.exports.dictationWholeTrackExtension(id);
+ const keys=[...section.matchAll(/^- (G\d+): \*\*(.*?)\*\* · offset (\d+) · token (\d+)( · Light)?$/gm)];
+ assert(spec&&keys.length,id+' R2 metadata');
+ assert.equal(spec.url,m.url);assert.equal(spec.sha256,m.sha256);assert.equal(spec.duration,m.duration);
+ assert.equal(r2curriculum.lessons.find(l=>l.id===id).audio_asset.source_text,m.source);
+ const right=r2rights.find(r=>r.asset_path==='public'+m.url);
+ assert.equal(right.release_clearance,'APPROVED');assert.equal(right.sha256,spec.sha256);
+ assert.equal(r2crypto.createHash('sha256').update(fs.readFileSync(path.join(base,'public'+m.url))).digest('hex'),spec.sha256);
+ assert(o.exports.dictationPilotEligible(id,m.url));assert(!o.exports.dictationPilotEligible(id,'/wrong.mp3'));
+ for(const mode of ['light','focus']){
+  const sheet=o.exports.buildWholeTrackDictationSheet(m.source,id,mode);
+  const expected=keys.filter(k=>mode==='focus'||k[5]);
+  assert.deepEqual(Array.from(sheet.gaps,g=>[g.id,g.answer]),expected.map(k=>[k[1],k[2]]));
+  const answers=Object.fromEntries(sheet.gaps.map(g=>[g.id,g.answer]));
+  assert.equal(sheet.lines.map(l=>l.parts.map(p=>p.kind==='text'?p.text:answers[p.id]).join('')).join(''),m.source);
+  assert(checkDictationAnswers(sheet,answers).every(x=>x.correct));
+  assert(checkDictationAnswers(sheet,{}).every(x=>!x.correct));
+  if(mode==='light')r2Light+=sheet.gaps.length;else r2Extra+=sheet.gaps.length;
+ }
+ assert.throws(()=>o.exports.buildWholeTrackDictationSheet('x'+m.source.slice(1),id,'focus'));
+ assert.throws(()=>o.exports.buildWholeTrackDictationSheet(m.source+' ',id,'light'));
+ assert.equal(o.exports.validVerifiedSegments([],undefined,spec.sha256,spec.duration),false);
+ r2Lessons++;
+}
+assert.equal(r2Lessons,23);assert.equal(r2Light,122);assert.equal(r2Extra,231);
+assert.equal(o.exports.wholeTrackSeekTarget(2,20,-5),0);
+assert.equal(o.exports.wholeTrackSeekTarget(18,20,5),20);
+assert.equal(o.exports.wholeTrackSeekTarget(10,20,-5),5);
+assert.equal(o.exports.wholeTrackSeekTarget(0,NaN,5),null);
+console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R2_REVIEWED_WHOLE_TRACK',lessons:r2Lessons,light:r2Light,extra:r2Extra,segmentAlignment:'NOT_TESTED'}));

@@ -68,3 +68,11 @@
 .sle-turn-repeat-btn[aria-pressed='true']{background:#1764b8;color:#fff;border-color:#1764b8}
 .sle-turn-repeat-btn:disabled{opacity:.38;cursor:not-allowed}
 @media(max-width:520px){.sle-turn-line{grid-template-columns:22px minmax(0,1fr);gap:5px}.sle-turn-line-controls{grid-column:2;justify-self:end}}
+
+/* R2 shares the compact widget; no inactive per-segment buttons or empty column. */
+.sle-whole-track .sle-turn-line{grid-template-columns:25px minmax(0,1fr)}
+.sle-whole-track .sle-turn-text{white-space:pre-wrap}
+.sle-whole-audio{display:block;width:calc(100% - 24px);margin:0 12px 10px;max-width:100%}
+.sle-whole-tools .sle-turn-whole{min-height:44px}
+.sle-whole-tools .sle-turn-whole:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.sle-whole-track .sle-turn-line{grid-template-columns:22px minmax(0,1fr)}}

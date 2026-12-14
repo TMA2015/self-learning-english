@@ -791,3 +791,10 @@ Chair: Then the shared proposal is to prepare a reversible route and a [G12] int
 - G10: **reversible** · offset 1768 · token 290
 - G11: **suspended** · offset 2130 · token 350 · Light
 - G12: **qualified** · offset 2406 · token 396
+
+
+---
+
+## Academic review receipt — 14 December 2026
+
+Owner supplied NotebookLM verdict for this exact packet (base f3c80817d4ab567ba34860a0f50a205c07817f76). Q1–Q5 PASS; 23/23 eligible, 122 Light / 231 Extra; MUST_FIX NONE. All 231 ordered answer words in the returned verdict were reconciled to the above committed packet. Current manifest and curriculum 1.40.1 exact scripts agree for 23/23; approved rights register matches all 23 manifest SHA values. Reviewer verified SLE-MASTER-001 v3.0.0, SLE-ACADEMIC-001 v1.0.0 and Master Curriculum Framework v1.0. Academic PASS applies to reviewed text/gaps/modes and unscored post-submission practice only. Reviewer wording about audibility and implementation is not actual acoustic or engineering evidence. No independent segment alignment; whole-track only. Adopt optional ±5 s whole-track navigation with native controls. No merge/deploy permission inferred.

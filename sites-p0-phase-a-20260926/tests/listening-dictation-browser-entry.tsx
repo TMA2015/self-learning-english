@@ -1,7 +1,7 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {ListeningDictationPractice} from '../app/listening-dictation';
-import {buildTurnDictationSheet} from '../domain/listening-dictation';
+import {buildTurnDictationSheet,buildWholeTrackDictationSheet} from '../domain/listening-dictation';
 import manifest from '../content/foundation-audio.json';
 
 // SYNTHETIC already-scored transcript, never the actual answer-bearing lesson.
@@ -83,5 +83,32 @@ const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '
  const extendedCheck=[...extended.querySelectorAll<HTMLButtonElement>('button')].find(x=>x.textContent?.includes('Check exact words'));
  extendedCheck!.click();
  await wait(()=>!!extended.textContent?.includes('/9 correct words'),'Full-track fallback does not block practice check');
+ // R2: one short monologue, inline dialogue and one long multi-speaker recording.
+ for(const id of ['LIS-A1-01','LIS-B1-02','LIS-C2-03'] as const){
+  const m=manifest[id],source=m.source;
+  reactRoot.render(<ListeningDictationPractice key={id} attemptId={'synthetic-'+id} lessonId={id}
+   transcript={source} audioUrl={m.url} durationSeconds={m.duration}/>);
+  await wait(()=>!!root.textContent?.includes(id),'R2 mount '+id);
+  const w=root.querySelector('[data-learning-interaction="ListeningDictation"]') as HTMLElement;
+  const expectedLight=buildWholeTrackDictationSheet(source,id,'light');
+  check(w.querySelectorAll('input.sle-turn-gap').length===expectedLight.gaps.length,'R2 Light count '+id);
+  check(w.querySelectorAll('.sle-turn-line-controls').length===0,'No unverified clip controls');
+  check(w.querySelector('audio')?.controls&&w.querySelector('audio')?.getAttribute('src')===m.url,'Native whole-track controls');
+  await wait(()=>!!w.textContent?.includes('cannot be loaded'),'404 media feedback');
+  check([...w.querySelectorAll<HTMLButtonElement>('.sle-whole-tools button')].every(b=>b.disabled),'Seek disabled without media');
+  const modes=w.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button');
+  modes[1].click();
+  const expectedExtra=buildWholeTrackDictationSheet(source,id,'focus');
+  await wait(()=>w.querySelectorAll('input.sle-turn-gap').length===expectedExtra.gaps.length,'R2 Extra count');
+  const checkButton=[...w.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.includes('Check exact words'));
+  checkButton!.click();
+  await wait(()=>!!w.textContent?.includes('/'+expectedExtra.gaps.length+' correct words'),'R2 literal feedback');
+  check(w.textContent?.includes('This is not a Listening score or CEFR evaluation.'),'Evidence boundary');
+ }
+ const wrong=manifest['LIS-A1-01'];
+ reactRoot.render(<ListeningDictationPractice key="drift" attemptId="synthetic-drift" lessonId="LIS-A1-01"
+  transcript={wrong.source+' changed'} audioUrl={wrong.url} durationSeconds={wrong.duration}/>);
+ await wait(()=>!!root.textContent?.includes('practice is unavailable'),'R2 drift fails closed');
+ check(!root.querySelector('input.sle-turn-gap')&&!root.querySelector('audio'),'No stale R2 data');
  status.textContent='PASS_DICTATION_BROWSER';
 })().catch(e=>status.textContent='FAIL_DICTATION_BROWSER '+String(e)+' '+(e as Error).stack?.slice(0,700));
