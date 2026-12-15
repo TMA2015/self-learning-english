@@ -1,5 +1,5 @@
 # SLE Curriculum 2.0 — Batch 02: From information to useful messages
-Packet ID: SLE-C2.0-S3-B01B02-R0
+Packet ID: SLE-C2.0-S3-B02-R0
 Status: AUTHOR DRAFT — independent academic review pending; not importable, not released.
 Baseline: main 107e01f75f269a6f9ec6843fcb269d9bd43fa578, active 1.40.1 (244 lessons). Batch 01 unchanged candidate 9afae98f7a755869a639451bc8ac21623a8a85c9 (1.41.0, 250 lessons). Source-only branch based on main. Proposed delta after Batch 01: two new lessons (252 total), one compact A2 transfer inside existing GRA-A2-11, no new lesson for that transfer. No package number assigned. Capacity gate pending.
 Authority: AGENTS R2, SLE Master v3.0.0, Academic/Technical v1.0.0, adopted Curriculum Framework v1.0.0; #282 Stage 1 A2/B1 and six-level consolidation; Stage 2 approved design. All new texts and scripts below are original fictional educational material. No real personal details, external browsing or posting required. English core; optional Vietnamese support collapsed by default. Existing Batch 01 review and media are outside scope.
@@ -36,18 +36,18 @@ Listen to the whole recording. Take notes if helpful. Choose the best answer. Th
 | Item | Question | A | B | C | Key / tag |
 |---|---|---|---|---|---|
 | LIS-B1-09-Q1 | What are the speakers mainly deciding? | How to change the book swap arrangements | Which books volunteers should read | How to organise the dance class | A / listening.gist |
-| LIS-B1-09-Q2 | Why does B prefer the hall? | The garden is too small | Rain may damage uncovered books | The dance teacher has requested it | B / listening.detail |
-| LIS-B1-09-Q3 | Why does the original opening time cause a problem in the hall? | The volunteers must leave at ten | The caretaker will not arrive before eleven | Another class finishes shortly before it | C / listening.inference |
-| LIS-B1-09-Q4 | What time should volunteers now arrive? | 10:15 | 10:30 | 11:00 | A / listening.detail |
-| LIS-B1-09-Q5 | What still needs to be confirmed? | Whether there are enough boxes | Whether a table can be placed near the entrance | Whether the book swap will happen on Saturday | B / listening.detail |
+| LIS-B1-09-Q2 | Why does B prefer the hall? | The garden is too small | Showers are possible and not all tables have covers | The dance teacher has requested it | B / listening.detail |
+| LIS-B1-09-Q3 | Why does the original opening time cause a problem in the hall? | The volunteers must leave at ten | Another class finishes shortly before it | The caretaker will not arrive before eleven | B / listening.inference |
+| LIS-B1-09-Q4 | What time should volunteers now arrive? | 11:00 | 10:30 | 10:15 | C / listening.detail |
+| LIS-B1-09-Q5 | What still needs to be confirmed? | Whether a table can be placed near the entrance | Whether there are enough boxes | Whether the book swap will happen on Saturday | A / listening.detail |
 | LIS-B1-09-Q6 | Why will A leave the drop-off table out of the first message? | A no longer wants a drop-off point | Volunteers have already been told about it | A wants to avoid announcing an arrangement before it is checked | C / listening.speaker_intention |
 
 Feedback after submission:
 Q1: A — They discuss venue, meeting and opening times. The dance class is a constraint, not the event they are organising.
 Q2: B — B mentions possible showers and lack of covers. A describes the garden as spacious; no dance teacher request is mentioned. Rain is possible, not certain.
-Q3: C — The class ends at ten and the planned opening was 10:30; moving the opening gives more setup time. Nothing says volunteers must leave or that the caretaker arrives at eleven.
-Q4: A — 10:15 is the volunteer meeting time; 10:30 is the old public opening and 11:00 is the new public opening. Keep arrival and opening separate.
-Q5: B — B must ask the caretaker about the entrance table. Boxes are sufficient and Saturday remains the plan.
+Q3: B — The class ends at ten and the planned opening was 10:30; moving the opening gives more setup time. Nothing says volunteers must leave or that the caretaker arrives at eleven.
+Q4: C — 10:15 is the volunteer meeting time; 10:30 is the old public opening and 11:00 is the new public opening. Keep arrival and opening separate.
+Q5: A — B must ask the caretaker about the entrance table. Boxes are sufficient and Saturday remains the plan.
 Q6: C — A asks for confirmation before including the table. A has not rejected it and no completed announcement about the table is mentioned.
 
 ### Transfer: a message for an absent volunteer (LIS-B1-09-TR01 proposed)
@@ -75,14 +75,14 @@ Optional Vietnamese help: kiểm tra ngày, nguồn và phạm vi; thông tin ch
 ### Independent practice
 | Item | Question | A | B | C | Key / tag |
 |---|---|---|---|---|---|
-| REA-B1-11-Q1 | What does Source B mainly do? | It confirms the whole event is cancelled | It gives updated information about one repair limitation | It explains how to replace a brake cable | B / reading.author_purpose |
-| REA-B1-11-Q2 | Which detail is supported by the organisers' update? | The parts will arrive on Friday | Every bicycle repair is cancelled | Volunteers can still adjust gears | C / reading.detail |
-| REA-B1-11-Q3 | Which claim in Source A is contradicted by Source B? | The whole event will be closed | Someone heard a message from a friend | The event is on Saturday | A / reading.inference |
+| REA-B1-11-Q1 | What does Source B mainly do? | It confirms the whole event is cancelled | It explains how to replace a brake cable | It gives updated information about one repair limitation | C / reading.author_purpose |
+| REA-B1-11-Q2 | Which detail is supported by the organisers' update? | Volunteers can still adjust gears | Every bicycle repair is cancelled | The parts will arrive on Friday | A / reading.detail |
+| REA-B1-11-Q3 | Which claim in Source A is contradicted by Source B? | Someone heard a message from a friend | The whole event will be closed | The event is on Saturday | B / reading.inference |
 | REA-B1-11-Q4 | What does the update NOT establish? | Where the event takes place | When the brake cables will arrive | Whether the clothing table will operate | B / reading.detail |
 | REA-B1-11-Q5 | A visitor needs a brake cable replacement. What is the best next step based on Source B? | Travel there expecting the replacement | Assume no repair will ever be possible | Contact the organisers before travelling | C / reading.detail |
 | REA-B1-11-Q6 | Which short message is most faithful to both sources? | The event is on, but brake-cable replacement is unavailable this session; check with organisers if needed. | The event is off because every spare part is missing. | All bike repairs will be available once the doors open. | A / reading.gist |
 
-Feedback: Q1 B — the later update confirms the event and narrows the problem to brake cables; it is not a repair manual. Q2 C — gear adjustment is explicitly available; no delivery date is known and some bike repairs remain possible. Q3 A — B says the event will go ahead; it does not establish whether the friend really spoke, and both sources refer to Saturday. Q4 B — a future update is promised once the delivery date is known, not a known date now. Q5 C — this is the exact practical advice in B; do not infer permanent closure or promise a repair. Q6 A — preserves what is confirmed and the limited restriction. B exaggerates the problem and C removes the limitation.
+Feedback: Q1 C — the later update confirms the event and narrows the problem to brake cables; it is not a repair manual. Q2 A — gear adjustment is explicitly available; no delivery date is known and some bike repairs remain possible. Q3 B — B says the event will go ahead; it does not establish whether the friend really spoke, and both sources refer to Saturday. Q4 B — a future update is promised once the delivery date is known, not a known date now. Q5 C — this is the exact practical advice in B; do not infer permanent closure or promise a repair. Q6 A — preserves what is confirmed and the limited restriction. B exaggerates the problem and C removes the limitation.
 
 ### Transfer (REA-B1-11-TR01 proposed)
 New mini-sources: (1) Student group message, Monday 09:00: "Our art exhibition is postponed because the lift is broken." (2) School office update, Monday 11:00: "The exhibition opens on Wednesday at 15:30 as planned. The lift is under repair. The exhibition will take place on the ground floor instead of the first floor. We do not yet know when the lift will reopen."
