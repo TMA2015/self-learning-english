@@ -1,0 +1,581 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-A2-08",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "lis-a2-08.mp3",
+  "duration_sec": 28.106,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 12,
+    "parsed_sentence_count": 12
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "You usually have lunch in the school cafe, don't you?",
+      "speechStartSec": 0,
+      "speechEndSec": 3.33,
+      "pauseEndSec": 3.73,
+      "words": [
+        {
+          "text": "You",
+          "startSec": 0,
+          "endSec": 0.2587499999999999
+        },
+        {
+          "text": "usually",
+          "startSec": 0.2587499999999999,
+          "endSec": 0.7424999999999999
+        },
+        {
+          "text": "have",
+          "startSec": 0.7424999999999999,
+          "endSec": 1.0574999999999999
+        },
+        {
+          "text": "lunch",
+          "startSec": 1.0574999999999999,
+          "endSec": 1.42875
+        },
+        {
+          "text": "in",
+          "startSec": 1.42875,
+          "endSec": 1.6312499999999999
+        },
+        {
+          "text": "the",
+          "startSec": 1.6312499999999999,
+          "endSec": 1.8899999999999997
+        },
+        {
+          "text": "school",
+          "startSec": 1.8899999999999997,
+          "endSec": 2.3175
+        },
+        {
+          "text": "cafe,",
+          "startSec": 2.3175,
+          "endSec": 2.7112499999999997
+        },
+        {
+          "text": "don't",
+          "startSec": 2.7112499999999997,
+          "endSec": 3.0262499999999997
+        },
+        {
+          "text": "you?",
+          "startSec": 3.0262499999999997,
+          "endSec": 3.33
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "Yes, but this week I'm bringing sandwiches from home.",
+      "speechStartSec": 3.73,
+      "speechEndSec": 6.592,
+      "pauseEndSec": 6.992,
+      "words": [
+        {
+          "text": "Yes,",
+          "startSec": 3.73,
+          "endSec": 4.023037542662116
+        },
+        {
+          "text": "but",
+          "startSec": 4.023037542662116,
+          "endSec": 4.2476996587030715
+        },
+        {
+          "text": "this",
+          "startSec": 4.2476996587030715,
+          "endSec": 4.521201365187713
+        },
+        {
+          "text": "week",
+          "startSec": 4.521201365187713,
+          "endSec": 4.794703071672355
+        },
+        {
+          "text": "I'm",
+          "startSec": 4.794703071672355,
+          "endSec": 4.970525597269625
+        },
+        {
+          "text": "bringing",
+          "startSec": 4.970525597269625,
+          "endSec": 5.439385665529011
+        },
+        {
+          "text": "sandwiches",
+          "startSec": 5.439385665529011,
+          "endSec": 6.005924914675768
+        },
+        {
+          "text": "from",
+          "startSec": 6.005924914675768,
+          "endSec": 6.27942662116041
+        },
+        {
+          "text": "home.",
+          "startSec": 6.27942662116041,
+          "endSec": 6.592
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "B",
+      "text": "The cafe is closed for repairs.",
+      "speechStartSec": 6.992,
+      "speechEndSec": 8.72,
+      "pauseEndSec": 9.12,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 6.992,
+          "endSec": 7.216542372881356
+        },
+        {
+          "text": "cafe",
+          "startSec": 7.216542372881356,
+          "endSec": 7.489898305084745
+        },
+        {
+          "text": "is",
+          "startSec": 7.489898305084745,
+          "endSec": 7.665627118644068
+        },
+        {
+          "text": "closed",
+          "startSec": 7.665627118644068,
+          "endSec": 8.036610169491526
+        },
+        {
+          "text": "for",
+          "startSec": 8.036610169491526,
+          "endSec": 8.261152542372882
+        },
+        {
+          "text": "repairs.",
+          "startSec": 8.261152542372882,
+          "endSec": 8.72
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "What about your piano lessons?",
+      "speechStartSec": 9.12,
+      "speechEndSec": 10.794,
+      "pauseEndSec": 11.194,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 9.12,
+          "endSec": 9.397349112426035
+        },
+        {
+          "text": "about",
+          "startSec": 9.397349112426035,
+          "endSec": 9.724224852071005
+        },
+        {
+          "text": "your",
+          "startSec": 9.724224852071005,
+          "endSec": 10.001573964497041
+        },
+        {
+          "text": "piano",
+          "startSec": 10.001573964497041,
+          "endSec": 10.328449704142011
+        },
+        {
+          "text": "lessons?",
+          "startSec": 10.328449704142011,
+          "endSec": 10.794
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Are you still going on Tuesdays?",
+      "speechStartSec": 11.194,
+      "speechEndSec": 12.778,
+      "pauseEndSec": 13.178,
+      "words": [
+        {
+          "text": "Are",
+          "startSec": 11.194,
+          "endSec": 11.394175824175825
+        },
+        {
+          "text": "you",
+          "startSec": 11.394175824175825,
+          "endSec": 11.59435164835165
+        },
+        {
+          "text": "still",
+          "startSec": 11.59435164835165,
+          "endSec": 11.88156043956044
+        },
+        {
+          "text": "going",
+          "startSec": 11.88156043956044,
+          "endSec": 12.16876923076923
+        },
+        {
+          "text": "on",
+          "startSec": 12.16876923076923,
+          "endSec": 12.32542857142857
+        },
+        {
+          "text": "Tuesdays?",
+          "startSec": 12.32542857142857,
+          "endSec": 12.778
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "Usually I go on Tuesdays, but my teacher is away this week.",
+      "speechStartSec": 13.178,
+      "speechEndSec": 16.436,
+      "pauseEndSec": 16.836,
+      "words": [
+        {
+          "text": "Usually",
+          "startSec": 13.178,
+          "endSec": 13.59247928994083
+        },
+        {
+          "text": "I",
+          "startSec": 13.59247928994083,
+          "endSec": 13.72742603550296
+        },
+        {
+          "text": "go",
+          "startSec": 13.72742603550296,
+          "endSec": 13.900928994082841
+        },
+        {
+          "text": "on",
+          "startSec": 13.900928994082841,
+          "endSec": 14.074431952662723
+        },
+        {
+          "text": "Tuesdays,",
+          "startSec": 14.074431952662723,
+          "endSec": 14.604579881656806
+        },
+        {
+          "text": "but",
+          "startSec": 14.604579881656806,
+          "endSec": 14.826278106508877
+        },
+        {
+          "text": "my",
+          "startSec": 14.826278106508877,
+          "endSec": 14.999781065088758
+        },
+        {
+          "text": "teacher",
+          "startSec": 14.999781065088758,
+          "endSec": 15.414260355029587
+        },
+        {
+          "text": "is",
+          "startSec": 15.414260355029587,
+          "endSec": 15.587763313609468
+        },
+        {
+          "text": "away",
+          "startSec": 15.587763313609468,
+          "endSec": 15.857656804733729
+        },
+        {
+          "text": "this",
+          "startSec": 15.857656804733729,
+          "endSec": 16.12755029585799
+        },
+        {
+          "text": "week.",
+          "startSec": 16.12755029585799,
+          "endSec": 16.436
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "B",
+      "text": "I'm practising at home instead.",
+      "speechStartSec": 16.836,
+      "speechEndSec": 18.258,
+      "pauseEndSec": 18.658,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 16.836,
+          "endSec": 16.987455621301773
+        },
+        {
+          "text": "practising",
+          "startSec": 16.987455621301773,
+          "endSec": 17.475479289940825
+        },
+        {
+          "text": "at",
+          "startSec": 17.475479289940825,
+          "endSec": 17.6269349112426
+        },
+        {
+          "text": "home",
+          "startSec": 17.6269349112426,
+          "endSec": 17.862532544378695
+        },
+        {
+          "text": "instead.",
+          "startSec": 17.862532544378695,
+          "endSec": 18.258
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "A",
+      "text": "What are you doing now?",
+      "speechStartSec": 18.658,
+      "speechEndSec": 19.738,
+      "pauseEndSec": 20.138,
+      "words": [
+        {
+          "text": "What",
+          "startSec": 18.658,
+          "endSec": 18.883671641791047
+        },
+        {
+          "text": "are",
+          "startSec": 18.883671641791047,
+          "endSec": 19.069044776119405
+        },
+        {
+          "text": "you",
+          "startSec": 19.069044776119405,
+          "endSec": 19.254417910447764
+        },
+        {
+          "text": "doing",
+          "startSec": 19.254417910447764,
+          "endSec": 19.520388059701496
+        },
+        {
+          "text": "now?",
+          "startSec": 19.520388059701496,
+          "endSec": 19.738
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "speaker": "B",
+      "text": "I'm waiting for my sister.",
+      "speechStartSec": 20.138,
+      "speechEndSec": 21.434,
+      "pauseEndSec": 21.834,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 20.138,
+          "endSec": 20.3
+        },
+        {
+          "text": "waiting",
+          "startSec": 20.3,
+          "endSec": 20.687
+        },
+        {
+          "text": "for",
+          "startSec": 20.687,
+          "endSec": 20.894000000000002
+        },
+        {
+          "text": "my",
+          "startSec": 20.894000000000002,
+          "endSec": 21.056
+        },
+        {
+          "text": "sister.",
+          "startSec": 21.056,
+          "endSec": 21.434
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "speaker": "B",
+      "text": "We're going to the library together.",
+      "speechStartSec": 21.834,
+      "speechEndSec": 23.094,
+      "pauseEndSec": 23.494,
+      "words": [
+        {
+          "text": "We're",
+          "startSec": 21.834,
+          "endSec": 22.013086294416244
+        },
+        {
+          "text": "going",
+          "startSec": 22.013086294416244,
+          "endSec": 22.22415228426396
+        },
+        {
+          "text": "to",
+          "startSec": 22.22415228426396,
+          "endSec": 22.339279187817258
+        },
+        {
+          "text": "the",
+          "startSec": 22.339279187817258,
+          "endSec": 22.48638578680203
+        },
+        {
+          "text": "library",
+          "startSec": 22.48638578680203,
+          "endSec": 22.761411167512687
+        },
+        {
+          "text": "together.",
+          "startSec": 22.761411167512687,
+          "endSec": 23.094
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "speaker": "A",
+      "text": "Will you go back to the cafe next week?",
+      "speechStartSec": 23.494,
+      "speechEndSec": 25.87,
+      "pauseEndSec": 26.27,
+      "words": [
+        {
+          "text": "Will",
+          "startSec": 23.494,
+          "endSec": 23.788371681415928
+        },
+        {
+          "text": "you",
+          "startSec": 23.788371681415928,
+          "endSec": 24.03017699115044
+        },
+        {
+          "text": "go",
+          "startSec": 24.03017699115044,
+          "endSec": 24.21941592920354
+        },
+        {
+          "text": "back",
+          "startSec": 24.21941592920354,
+          "endSec": 24.513787610619467
+        },
+        {
+          "text": "to",
+          "startSec": 24.513787610619467,
+          "endSec": 24.703026548672565
+        },
+        {
+          "text": "the",
+          "startSec": 24.703026548672565,
+          "endSec": 24.944831858407078
+        },
+        {
+          "text": "cafe",
+          "startSec": 24.944831858407078,
+          "endSec": 25.239203539823006
+        },
+        {
+          "text": "next",
+          "startSec": 25.239203539823006,
+          "endSec": 25.533575221238934
+        },
+        {
+          "text": "week?",
+          "startSec": 25.533575221238934,
+          "endSec": 25.87
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "speaker": "B",
+      "text": "Yes, if the repairs are finished.",
+      "speechStartSec": 26.27,
+      "speechEndSec": 28.106,
+      "pauseEndSec": 28.106,
+      "words": [
+        {
+          "text": "Yes,",
+          "startSec": 26.27,
+          "endSec": 26.56142857142857
+        },
+        {
+          "text": "if",
+          "startSec": 26.56142857142857,
+          "endSec": 26.736285714285714
+        },
+        {
+          "text": "the",
+          "startSec": 26.736285714285714,
+          "endSec": 26.959714285714284
+        },
+        {
+          "text": "repairs",
+          "startSec": 26.959714285714284,
+          "endSec": 27.37742857142857
+        },
+        {
+          "text": "are",
+          "startSec": 27.37742857142857,
+          "endSec": 27.60085714285714
+        },
+        {
+          "text": "finished.",
+          "startSec": 27.60085714285714,
+          "endSec": 28.106
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-15T09:40:44.099Z"
+}

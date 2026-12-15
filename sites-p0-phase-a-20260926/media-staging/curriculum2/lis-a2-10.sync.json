@@ -1,0 +1,1498 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-A2-10",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "lis-a2-10.mp3",
+  "duration_sec": 31.248,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "acoustic_island_dp",
+    "word_method": "estimated",
+    "confidence": "high",
+    "highlight_granularity": "word",
+    "rms_segment_count": 15,
+    "detected_island_count": 20,
+    "rejected_noise_count": 0,
+    "parsed_sentence_count": 15,
+    "turn_count": 9,
+    "audio_duration_source": "mp3_decoded"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Excuse me. Could you check my receipt, please?",
+      "speechStartSec": 0.015,
+      "speechEndSec": 3.52,
+      "pauseEndSec": 3.955,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 0,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "Excuse me.",
+          "speechStartSec": 0.015,
+          "speechEndSec": 0.84,
+          "pauseEndSec": 1.27,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Excuse",
+              "startSec": 0.015,
+              "endSec": 0.5375,
+              "estimated": true
+            },
+            {
+              "text": "me.",
+              "startSec": 0.5375,
+              "endSec": 0.84,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "Could you check my receipt, please?",
+          "speechStartSec": 1.27,
+          "speechEndSec": 3.52,
+          "pauseEndSec": 3.955,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Could",
+              "startSec": 1.27,
+              "endSec": 1.6431155778894473,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 1.6431155778894473,
+              "endSec": 1.9031658291457287,
+              "estimated": true
+            },
+            {
+              "text": "check",
+              "startSec": 1.9031658291457287,
+              "endSec": 2.276281407035176,
+              "estimated": true
+            },
+            {
+              "text": "my",
+              "startSec": 2.276281407035176,
+              "endSec": 2.479798994974874,
+              "estimated": true
+            },
+            {
+              "text": "receipt,",
+              "startSec": 2.479798994974874,
+              "endSec": 3.0451256281407035,
+              "estimated": true
+            },
+            {
+              "text": "please?",
+              "startSec": 3.0451256281407035,
+              "endSec": 3.52,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "Of course. Is something wrong?",
+      "speechStartSec": 3.955,
+      "speechEndSec": 5.84,
+      "pauseEndSec": 6.2700000000000005,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 2,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "Of course.",
+          "speechStartSec": 3.955,
+          "speechEndSec": 4.61,
+          "pauseEndSec": 5.04,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Of",
+              "startSec": 3.955,
+              "endSec": 4.1515,
+              "estimated": true
+            },
+            {
+              "text": "course.",
+              "startSec": 4.1515,
+              "endSec": 4.61,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "Is something wrong?",
+          "speechStartSec": 5.04,
+          "speechEndSec": 5.84,
+          "pauseEndSec": 6.2700000000000005,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Is",
+              "startSec": 5.04,
+              "endSec": 5.173333333333334,
+              "estimated": true
+            },
+            {
+              "text": "something",
+              "startSec": 5.173333333333334,
+              "endSec": 5.565925925925926,
+              "estimated": true
+            },
+            {
+              "text": "wrong?",
+              "startSec": 5.565925925925926,
+              "endSec": 5.84,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "I bought two water bottles at four pounds each, but the receipt says three.",
+      "speechStartSec": 6.2700000000000005,
+      "speechEndSec": 11.760000000000002,
+      "pauseEndSec": 12.19,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 4,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "I bought two water bottles at four pounds each, but the receipt says three.",
+          "speechStartSec": 6.2700000000000005,
+          "speechEndSec": 11.760000000000002,
+          "pauseEndSec": 12.19,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I",
+              "startSec": 6.2700000000000005,
+              "endSec": 6.451273584905661,
+              "estimated": true
+            },
+            {
+              "text": "bought",
+              "startSec": 6.451273584905661,
+              "endSec": 6.943301886792454,
+              "estimated": true
+            },
+            {
+              "text": "two",
+              "startSec": 6.943301886792454,
+              "endSec": 7.241108490566038,
+              "estimated": true
+            },
+            {
+              "text": "water",
+              "startSec": 7.241108490566038,
+              "endSec": 7.668396226415095,
+              "estimated": true
+            },
+            {
+              "text": "bottles",
+              "startSec": 7.668396226415095,
+              "endSec": 8.225165094339623,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 8.225165094339623,
+              "endSec": 8.458231132075472,
+              "estimated": true
+            },
+            {
+              "text": "four",
+              "startSec": 8.458231132075472,
+              "endSec": 8.820778301886794,
+              "estimated": true
+            },
+            {
+              "text": "pounds",
+              "startSec": 8.820778301886794,
+              "endSec": 9.312806603773586,
+              "estimated": true
+            },
+            {
+              "text": "each,",
+              "startSec": 9.312806603773586,
+              "endSec": 9.765990566037736,
+              "estimated": true
+            },
+            {
+              "text": "but",
+              "startSec": 9.765990566037736,
+              "endSec": 10.063797169811322,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 10.063797169811322,
+              "endSec": 10.361603773584907,
+              "estimated": true
+            },
+            {
+              "text": "receipt",
+              "startSec": 10.361603773584907,
+              "endSec": 10.918372641509436,
+              "estimated": true
+            },
+            {
+              "text": "says",
+              "startSec": 10.918372641509436,
+              "endSec": 11.280919811320757,
+              "estimated": true
+            },
+            {
+              "text": "three.",
+              "startSec": 11.280919811320757,
+              "endSec": 11.760000000000002,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "Let me see. You're right. It shows twelve pounds for the bottles.",
+      "speechStartSec": 12.19,
+      "speechEndSec": 16.165,
+      "pauseEndSec": 16.6,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 5,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "Let me see.",
+          "speechStartSec": 12.19,
+          "speechEndSec": 12.695,
+          "pauseEndSec": 13.13,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Let",
+              "startSec": 12.19,
+              "endSec": 12.360808823529412,
+              "estimated": true
+            },
+            {
+              "text": "me",
+              "startSec": 12.360808823529412,
+              "endSec": 12.494485294117649,
+              "estimated": true
+            },
+            {
+              "text": "see.",
+              "startSec": 12.494485294117649,
+              "endSec": 12.695,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "You're right.",
+          "speechStartSec": 13.13,
+          "speechEndSec": 13.815000000000001,
+          "pauseEndSec": 14.255,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "You're",
+              "startSec": 13.13,
+              "endSec": 13.452928571428572,
+              "estimated": true
+            },
+            {
+              "text": "right.",
+              "startSec": 13.452928571428572,
+              "endSec": 13.815000000000001,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "It shows twelve pounds for the bottles.",
+          "speechStartSec": 14.255,
+          "speechEndSec": 16.165,
+          "pauseEndSec": 16.6,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "It",
+              "startSec": 14.255,
+              "endSec": 14.411272727272728,
+              "estimated": true
+            },
+            {
+              "text": "shows",
+              "startSec": 14.411272727272728,
+              "endSec": 14.697772727272728,
+              "estimated": true
+            },
+            {
+              "text": "twelve",
+              "startSec": 14.697772727272728,
+              "endSec": 15.027681818181819,
+              "estimated": true
+            },
+            {
+              "text": "pounds",
+              "startSec": 15.027681818181819,
+              "endSec": 15.35759090909091,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 15.35759090909091,
+              "endSec": 15.557272727272727,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 15.557272727272727,
+              "endSec": 15.756954545454544,
+              "estimated": true
+            },
+            {
+              "text": "bottles.",
+              "startSec": 15.756954545454544,
+              "endSec": 16.165,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "And I bought one pencil case for five pounds.",
+      "speechStartSec": 16.6,
+      "speechEndSec": 19.705,
+      "pauseEndSec": 20.145,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 8,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "And I bought one pencil case for five pounds.",
+          "speechStartSec": 16.6,
+          "speechEndSec": 19.705,
+          "pauseEndSec": 20.145,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "And",
+              "startSec": 16.6,
+              "endSec": 16.877879377431906,
+              "estimated": true
+            },
+            {
+              "text": "I",
+              "startSec": 16.877879377431906,
+              "endSec": 17.0470233463035,
+              "estimated": true
+            },
+            {
+              "text": "bought",
+              "startSec": 17.0470233463035,
+              "endSec": 17.50612840466926,
+              "estimated": true
+            },
+            {
+              "text": "one",
+              "startSec": 17.50612840466926,
+              "endSec": 17.784007782101163,
+              "estimated": true
+            },
+            {
+              "text": "pencil",
+              "startSec": 17.784007782101163,
+              "endSec": 18.24311284046692,
+              "estimated": true
+            },
+            {
+              "text": "case",
+              "startSec": 18.24311284046692,
+              "endSec": 18.58140077821011,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 18.58140077821011,
+              "endSec": 18.859280155642015,
+              "estimated": true
+            },
+            {
+              "text": "five",
+              "startSec": 18.859280155642015,
+              "endSec": 19.197568093385204,
+              "estimated": true
+            },
+            {
+              "text": "pounds.",
+              "startSec": 19.197568093385204,
+              "endSec": 19.705,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "Yes, that's correct. The total should be thirteen pounds, not seventeen.",
+      "speechStartSec": 20.145,
+      "speechEndSec": 24.68,
+      "pauseEndSec": 25.105,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 9,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "Yes, that's correct.",
+          "speechStartSec": 20.145,
+          "speechEndSec": 21.259999999999998,
+          "pauseEndSec": 21.7,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Yes,",
+              "startSec": 20.145,
+              "endSec": 20.44909090909091,
+              "estimated": true
+            },
+            {
+              "text": "that's",
+              "startSec": 20.44909090909091,
+              "endSec": 20.783590909090908,
+              "estimated": true
+            },
+            {
+              "text": "correct.",
+              "startSec": 20.783590909090908,
+              "endSec": 21.259999999999998,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "The total should be thirteen pounds, not seventeen.",
+          "speechStartSec": 21.7,
+          "speechEndSec": 24.68,
+          "pauseEndSec": 25.105,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 21.7,
+              "endSec": 21.940491228070176,
+              "estimated": true
+            },
+            {
+              "text": "total",
+              "startSec": 21.940491228070176,
+              "endSec": 22.285543859649124,
+              "estimated": true
+            },
+            {
+              "text": "should",
+              "startSec": 22.285543859649124,
+              "endSec": 22.682877192982456,
+              "estimated": true
+            },
+            {
+              "text": "be",
+              "startSec": 22.682877192982456,
+              "endSec": 22.871087719298245,
+              "estimated": true
+            },
+            {
+              "text": "thirteen",
+              "startSec": 22.871087719298245,
+              "endSec": 23.37298245614035,
+              "estimated": true
+            },
+            {
+              "text": "pounds,",
+              "startSec": 23.37298245614035,
+              "endSec": 23.843508771929823,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 23.843508771929823,
+              "endSec": 24.084,
+              "estimated": true
+            },
+            {
+              "text": "seventeen.",
+              "startSec": 24.084,
+              "endSec": 24.68,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "A",
+      "text": "Can you give me back the difference?",
+      "speechStartSec": 25.105,
+      "speechEndSec": 26.945,
+      "pauseEndSec": 27.375,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 11,
+          "turnIndex": 6,
+          "speaker": "A",
+          "text": "Can you give me back the difference?",
+          "speechStartSec": 25.105,
+          "speechEndSec": 26.945,
+          "pauseEndSec": 27.375,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Can",
+              "startSec": 25.105,
+              "endSec": 25.311439024390243,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 25.311439024390243,
+              "endSec": 25.517878048780485,
+              "estimated": true
+            },
+            {
+              "text": "give",
+              "startSec": 25.517878048780485,
+              "endSec": 25.769195121951217,
+              "estimated": true
+            },
+            {
+              "text": "me",
+              "startSec": 25.769195121951217,
+              "endSec": 25.930756097560973,
+              "estimated": true
+            },
+            {
+              "text": "back",
+              "startSec": 25.930756097560973,
+              "endSec": 26.182073170731705,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 26.182073170731705,
+              "endSec": 26.388512195121947,
+              "estimated": true
+            },
+            {
+              "text": "difference?",
+              "startSec": 26.388512195121947,
+              "endSec": 26.945,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "B",
+      "text": "Certainly. I'll refund four pounds to your card.",
+      "speechStartSec": 27.375,
+      "speechEndSec": 30.24,
+      "pauseEndSec": 30.675,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 12,
+          "turnIndex": 7,
+          "speaker": "B",
+          "text": "Certainly.",
+          "speechStartSec": 27.375,
+          "speechEndSec": 27.905,
+          "pauseEndSec": 28.335,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Certainly.",
+              "startSec": 27.375,
+              "endSec": 27.905,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "turnIndex": 7,
+          "speaker": "B",
+          "text": "I'll refund four pounds to your card.",
+          "speechStartSec": 28.335,
+          "speechEndSec": 30.24,
+          "pauseEndSec": 30.675,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I'll",
+              "startSec": 28.335,
+              "endSec": 28.548731707317074,
+              "estimated": true
+            },
+            {
+              "text": "refund",
+              "startSec": 28.548731707317074,
+              "endSec": 28.901853658536584,
+              "estimated": true
+            },
+            {
+              "text": "four",
+              "startSec": 28.901853658536584,
+              "endSec": 29.162048780487805,
+              "estimated": true
+            },
+            {
+              "text": "pounds",
+              "startSec": 29.162048780487805,
+              "endSec": 29.515170731707315,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 29.515170731707315,
+              "endSec": 29.68243902439024,
+              "estimated": true
+            },
+            {
+              "text": "your",
+              "startSec": 29.68243902439024,
+              "endSec": 29.94263414634146,
+              "estimated": true
+            },
+            {
+              "text": "card.",
+              "startSec": 29.94263414634146,
+              "endSec": 30.24,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "speaker": "A",
+      "text": "Thank you.",
+      "speechStartSec": 30.675,
+      "speechEndSec": 31.245,
+      "pauseEndSec": 31.248,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 14,
+          "turnIndex": 8,
+          "speaker": "A",
+          "text": "Thank you.",
+          "speechStartSec": 30.675,
+          "speechEndSec": 31.245,
+          "pauseEndSec": 31.248,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Thank",
+              "startSec": 30.675,
+              "endSec": 30.988500000000002,
+              "estimated": true
+            },
+            {
+              "text": "you.",
+              "startSec": 30.988500000000002,
+              "endSec": 31.245,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "Excuse me.",
+      "speechStartSec": 0.015,
+      "speechEndSec": 0.84,
+      "pauseEndSec": 1.27,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Excuse",
+          "startSec": 0.015,
+          "endSec": 0.5375,
+          "estimated": true
+        },
+        {
+          "text": "me.",
+          "startSec": 0.5375,
+          "endSec": 0.84,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "Could you check my receipt, please?",
+      "speechStartSec": 1.27,
+      "speechEndSec": 3.52,
+      "pauseEndSec": 3.955,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Could",
+          "startSec": 1.27,
+          "endSec": 1.6431155778894473,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 1.6431155778894473,
+          "endSec": 1.9031658291457287,
+          "estimated": true
+        },
+        {
+          "text": "check",
+          "startSec": 1.9031658291457287,
+          "endSec": 2.276281407035176,
+          "estimated": true
+        },
+        {
+          "text": "my",
+          "startSec": 2.276281407035176,
+          "endSec": 2.479798994974874,
+          "estimated": true
+        },
+        {
+          "text": "receipt,",
+          "startSec": 2.479798994974874,
+          "endSec": 3.0451256281407035,
+          "estimated": true
+        },
+        {
+          "text": "please?",
+          "startSec": 3.0451256281407035,
+          "endSec": 3.52,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "Of course.",
+      "speechStartSec": 3.955,
+      "speechEndSec": 4.61,
+      "pauseEndSec": 5.04,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Of",
+          "startSec": 3.955,
+          "endSec": 4.1515,
+          "estimated": true
+        },
+        {
+          "text": "course.",
+          "startSec": 4.1515,
+          "endSec": 4.61,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "Is something wrong?",
+      "speechStartSec": 5.04,
+      "speechEndSec": 5.84,
+      "pauseEndSec": 6.2700000000000005,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Is",
+          "startSec": 5.04,
+          "endSec": 5.173333333333334,
+          "estimated": true
+        },
+        {
+          "text": "something",
+          "startSec": 5.173333333333334,
+          "endSec": 5.565925925925926,
+          "estimated": true
+        },
+        {
+          "text": "wrong?",
+          "startSec": 5.565925925925926,
+          "endSec": 5.84,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "I bought two water bottles at four pounds each, but the receipt says three.",
+      "speechStartSec": 6.2700000000000005,
+      "speechEndSec": 11.760000000000002,
+      "pauseEndSec": 12.19,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I",
+          "startSec": 6.2700000000000005,
+          "endSec": 6.451273584905661,
+          "estimated": true
+        },
+        {
+          "text": "bought",
+          "startSec": 6.451273584905661,
+          "endSec": 6.943301886792454,
+          "estimated": true
+        },
+        {
+          "text": "two",
+          "startSec": 6.943301886792454,
+          "endSec": 7.241108490566038,
+          "estimated": true
+        },
+        {
+          "text": "water",
+          "startSec": 7.241108490566038,
+          "endSec": 7.668396226415095,
+          "estimated": true
+        },
+        {
+          "text": "bottles",
+          "startSec": 7.668396226415095,
+          "endSec": 8.225165094339623,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 8.225165094339623,
+          "endSec": 8.458231132075472,
+          "estimated": true
+        },
+        {
+          "text": "four",
+          "startSec": 8.458231132075472,
+          "endSec": 8.820778301886794,
+          "estimated": true
+        },
+        {
+          "text": "pounds",
+          "startSec": 8.820778301886794,
+          "endSec": 9.312806603773586,
+          "estimated": true
+        },
+        {
+          "text": "each,",
+          "startSec": 9.312806603773586,
+          "endSec": 9.765990566037736,
+          "estimated": true
+        },
+        {
+          "text": "but",
+          "startSec": 9.765990566037736,
+          "endSec": 10.063797169811322,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 10.063797169811322,
+          "endSec": 10.361603773584907,
+          "estimated": true
+        },
+        {
+          "text": "receipt",
+          "startSec": 10.361603773584907,
+          "endSec": 10.918372641509436,
+          "estimated": true
+        },
+        {
+          "text": "says",
+          "startSec": 10.918372641509436,
+          "endSec": 11.280919811320757,
+          "estimated": true
+        },
+        {
+          "text": "three.",
+          "startSec": 11.280919811320757,
+          "endSec": 11.760000000000002,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "Let me see.",
+      "speechStartSec": 12.19,
+      "speechEndSec": 12.695,
+      "pauseEndSec": 13.13,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Let",
+          "startSec": 12.19,
+          "endSec": 12.360808823529412,
+          "estimated": true
+        },
+        {
+          "text": "me",
+          "startSec": 12.360808823529412,
+          "endSec": 12.494485294117649,
+          "estimated": true
+        },
+        {
+          "text": "see.",
+          "startSec": 12.494485294117649,
+          "endSec": 12.695,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "You're right.",
+      "speechStartSec": 13.13,
+      "speechEndSec": 13.815000000000001,
+      "pauseEndSec": 14.255,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "You're",
+          "startSec": 13.13,
+          "endSec": 13.452928571428572,
+          "estimated": true
+        },
+        {
+          "text": "right.",
+          "startSec": 13.452928571428572,
+          "endSec": 13.815000000000001,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "It shows twelve pounds for the bottles.",
+      "speechStartSec": 14.255,
+      "speechEndSec": 16.165,
+      "pauseEndSec": 16.6,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "It",
+          "startSec": 14.255,
+          "endSec": 14.411272727272728,
+          "estimated": true
+        },
+        {
+          "text": "shows",
+          "startSec": 14.411272727272728,
+          "endSec": 14.697772727272728,
+          "estimated": true
+        },
+        {
+          "text": "twelve",
+          "startSec": 14.697772727272728,
+          "endSec": 15.027681818181819,
+          "estimated": true
+        },
+        {
+          "text": "pounds",
+          "startSec": 15.027681818181819,
+          "endSec": 15.35759090909091,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 15.35759090909091,
+          "endSec": 15.557272727272727,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 15.557272727272727,
+          "endSec": 15.756954545454544,
+          "estimated": true
+        },
+        {
+          "text": "bottles.",
+          "startSec": 15.756954545454544,
+          "endSec": 16.165,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "And I bought one pencil case for five pounds.",
+      "speechStartSec": 16.6,
+      "speechEndSec": 19.705,
+      "pauseEndSec": 20.145,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "And",
+          "startSec": 16.6,
+          "endSec": 16.877879377431906,
+          "estimated": true
+        },
+        {
+          "text": "I",
+          "startSec": 16.877879377431906,
+          "endSec": 17.0470233463035,
+          "estimated": true
+        },
+        {
+          "text": "bought",
+          "startSec": 17.0470233463035,
+          "endSec": 17.50612840466926,
+          "estimated": true
+        },
+        {
+          "text": "one",
+          "startSec": 17.50612840466926,
+          "endSec": 17.784007782101163,
+          "estimated": true
+        },
+        {
+          "text": "pencil",
+          "startSec": 17.784007782101163,
+          "endSec": 18.24311284046692,
+          "estimated": true
+        },
+        {
+          "text": "case",
+          "startSec": 18.24311284046692,
+          "endSec": 18.58140077821011,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 18.58140077821011,
+          "endSec": 18.859280155642015,
+          "estimated": true
+        },
+        {
+          "text": "five",
+          "startSec": 18.859280155642015,
+          "endSec": 19.197568093385204,
+          "estimated": true
+        },
+        {
+          "text": "pounds.",
+          "startSec": 19.197568093385204,
+          "endSec": 19.705,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "Yes, that's correct.",
+      "speechStartSec": 20.145,
+      "speechEndSec": 21.259999999999998,
+      "pauseEndSec": 21.7,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Yes,",
+          "startSec": 20.145,
+          "endSec": 20.44909090909091,
+          "estimated": true
+        },
+        {
+          "text": "that's",
+          "startSec": 20.44909090909091,
+          "endSec": 20.783590909090908,
+          "estimated": true
+        },
+        {
+          "text": "correct.",
+          "startSec": 20.783590909090908,
+          "endSec": 21.259999999999998,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "The total should be thirteen pounds, not seventeen.",
+      "speechStartSec": 21.7,
+      "speechEndSec": 24.68,
+      "pauseEndSec": 25.105,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 21.7,
+          "endSec": 21.940491228070176,
+          "estimated": true
+        },
+        {
+          "text": "total",
+          "startSec": 21.940491228070176,
+          "endSec": 22.285543859649124,
+          "estimated": true
+        },
+        {
+          "text": "should",
+          "startSec": 22.285543859649124,
+          "endSec": 22.682877192982456,
+          "estimated": true
+        },
+        {
+          "text": "be",
+          "startSec": 22.682877192982456,
+          "endSec": 22.871087719298245,
+          "estimated": true
+        },
+        {
+          "text": "thirteen",
+          "startSec": 22.871087719298245,
+          "endSec": 23.37298245614035,
+          "estimated": true
+        },
+        {
+          "text": "pounds,",
+          "startSec": 23.37298245614035,
+          "endSec": 23.843508771929823,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 23.843508771929823,
+          "endSec": 24.084,
+          "estimated": true
+        },
+        {
+          "text": "seventeen.",
+          "startSec": 24.084,
+          "endSec": 24.68,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "turnIndex": 6,
+      "speaker": "A",
+      "text": "Can you give me back the difference?",
+      "speechStartSec": 25.105,
+      "speechEndSec": 26.945,
+      "pauseEndSec": 27.375,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Can",
+          "startSec": 25.105,
+          "endSec": 25.311439024390243,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 25.311439024390243,
+          "endSec": 25.517878048780485,
+          "estimated": true
+        },
+        {
+          "text": "give",
+          "startSec": 25.517878048780485,
+          "endSec": 25.769195121951217,
+          "estimated": true
+        },
+        {
+          "text": "me",
+          "startSec": 25.769195121951217,
+          "endSec": 25.930756097560973,
+          "estimated": true
+        },
+        {
+          "text": "back",
+          "startSec": 25.930756097560973,
+          "endSec": 26.182073170731705,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 26.182073170731705,
+          "endSec": 26.388512195121947,
+          "estimated": true
+        },
+        {
+          "text": "difference?",
+          "startSec": 26.388512195121947,
+          "endSec": 26.945,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "turnIndex": 7,
+      "speaker": "B",
+      "text": "Certainly.",
+      "speechStartSec": 27.375,
+      "speechEndSec": 27.905,
+      "pauseEndSec": 28.335,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Certainly.",
+          "startSec": 27.375,
+          "endSec": 27.905,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "turnIndex": 7,
+      "speaker": "B",
+      "text": "I'll refund four pounds to your card.",
+      "speechStartSec": 28.335,
+      "speechEndSec": 30.24,
+      "pauseEndSec": 30.675,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I'll",
+          "startSec": 28.335,
+          "endSec": 28.548731707317074,
+          "estimated": true
+        },
+        {
+          "text": "refund",
+          "startSec": 28.548731707317074,
+          "endSec": 28.901853658536584,
+          "estimated": true
+        },
+        {
+          "text": "four",
+          "startSec": 28.901853658536584,
+          "endSec": 29.162048780487805,
+          "estimated": true
+        },
+        {
+          "text": "pounds",
+          "startSec": 29.162048780487805,
+          "endSec": 29.515170731707315,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 29.515170731707315,
+          "endSec": 29.68243902439024,
+          "estimated": true
+        },
+        {
+          "text": "your",
+          "startSec": 29.68243902439024,
+          "endSec": 29.94263414634146,
+          "estimated": true
+        },
+        {
+          "text": "card.",
+          "startSec": 29.94263414634146,
+          "endSec": 30.24,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "turnIndex": 8,
+      "speaker": "A",
+      "text": "Thank you.",
+      "speechStartSec": 30.675,
+      "speechEndSec": 31.245,
+      "pauseEndSec": 31.248,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Thank",
+          "startSec": 30.675,
+          "endSec": 30.988500000000002,
+          "estimated": true
+        },
+        {
+          "text": "you.",
+          "startSec": 30.988500000000002,
+          "endSec": 31.245,
+          "estimated": true
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-15T12:42:36.079Z"
+}
