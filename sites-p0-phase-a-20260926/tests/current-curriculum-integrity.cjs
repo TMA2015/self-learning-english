@@ -93,6 +93,19 @@ if(process.argv[2]==='--curriculum2-batch01'){
   assert.equal(a.rights_status,'APPROVED_EXACT_SLE_WEBSITE_USE');assert.equal(l.audio_asset.transcript_reveal,'after_submission');assert.equal(l.audio_asset.requires_real_playback,true);
   const row={source:a.source,url:a.url,duration:a.duration,sha256:a.sha256};
   assert.deepEqual(candidateMedia[l.id],row);
+  const sync=require('../media-staging/curriculum2/'+l.id.toLowerCase()+'.sync.json');
+  const ranges=[],lines=[];
+  let previous;
+  for(const part of sync.sentences){
+   const {speaker,text,speechStartSec:start,speechEndSec:end}=part;
+   assert(start>=(ranges.at(-1)?.[1]??0)&&start<end&&end<=row.duration);
+   if(speaker&&speaker===previous){
+    ranges.at(-1)[1]=end;lines[lines.length-1]+=' '+text;
+   }else{ranges.push([start,end]);lines.push(speaker?speaker+': '+text:text)}
+   previous=speaker;
+  }
+  assert.equal(lines.join(previous?'\n':' '),row.source,l.id);
+  assert.deepEqual(require('../content/batch01-replay.json')[l.id],{url:row.url,dialogue:!!previous,ranges});
   assert.deepEqual(resolveListeningAudio(l.id,l.audio_asset.source_text,candidateMedia[l.id]),row);
   const repair=repairGroups.find(g=>g.lessonId===l.id);
   assert(repair&&repair.evidence_weight===0&&repair.placement==='post-submit-or-separate-guided');
