@@ -7,6 +7,7 @@ import type {LearningRepository} from '../domain/repository';
 import type {Evidence} from '../domain/learning-model';
 import {hash,learningService} from './learning-service';
 import audioManifest from '../content/foundation-audio.json';
+import batch01AudioManifest from '../content/foundation-audio-1.41.0.json';
 import {resolveListeningAudio} from '../domain/foundation-audio';
 import pronunciationManifest from '../content/pronunciation-audio.json';
 import speProUx from '../content/spe-pro-pilot-ux-02.json';
@@ -17,6 +18,12 @@ import {verifiedLinkedListening} from '../domain/linked-writing-listening';
 import {resolvePilotLesson,publicInteractions,validatePilotDraft,projectedPilotAnswers,pilotEvidenceDisposition,type InteractiveBindingInput} from '../domain/interactive-pilot-runtime';
 import {phase1Speaking,phase1Pronunciation} from '../domain/spe-pro-phase1';
 import {phase2Speaking,phase2Pronunciation} from '../domain/spe-pro-phase2';
+// Candidate media is only selectable for the exact pinned package. Historical audio remains unchanged.
+function listeningEntry(pkg:AcademicPackage,id:string):unknown{
+ const old=(audioManifest as Record<string,unknown>)[id];
+ if(old!==undefined)return old;
+ return pkg.version==='1.41.0'&&matchesCurriculum1Package(pkg.version,pkg.digest)?(batch01AudioManifest as Record<string,unknown>)[id]:undefined;
+}
 export const canonicalJSON=(v:any):any=>Array.isArray(v)?v.map(canonicalJSON):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonicalJSON(v[k])])):v;
 export async function sourceDigest(s:unknown){return hash(canonicalJSON(s))}
 export function academicService(repo:AcademicRepository,learning:LearningRepository,owner:string,pilotBinding?:InteractiveBindingInput){
@@ -34,7 +41,7 @@ export function academicService(repo:AcademicRepository,learning:LearningReposit
  const counts={add:rows.filter(x=>x.action==='add').length,update:rows.filter(x=>x.action==='update').length,skip:rows.filter(x=>x.action==='skip').length,conflict:rows.filter(x=>x.action==='conflict').length};return {errors:conflict?['Version conflict: keep immutable versions; increase the version for changed content. Downgrades are not supported.']:[],rows,counts,token:await hash({digest,versions:all.map(p=>p.digest).sort()}),digest,version:source.schema_version,packageId:source.package_id};}
  async function importPackage(raw:unknown,token:string,confirmed:boolean){if(!confirmed)throw new AcademicError('An administrator must confirm this content-only import.');const check=await preview(raw);if(check.errors.length||check.token!==token)throw new AcademicError(check.errors.join(' ')||'Content changed since preview. Run the dry run again.',409);const source=raw as Seed;await repo.addPackage({id:source.package_id,version:source.schema_version,digest:check.digest!,source,bundle:mapSeed(source),at:Date.now()});return check}
  async function catalog(){const p=await current();if(p)await requireBinding(p.version,p.digest,binding,sourceDigest);return {packageId:p?.id,version:p?.version,curriculum1Projection:p&&matchesCurriculum1Package(p.version,p.digest)?p.version:undefined,course:p?.source.course,journey:p?.source.integrated_journey,lessons:p?.source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes})),attempts:(await repo.attempts(owner)).map(({audio,...a})=>({...a,hasAudio:!!audio})),imported:!!p}}
- async function lesson(lessonId:string,version?:string){const p=version?await getPackage(version):await current();const l=p?.source.lessons.find(l=>l.id===lessonId);if(!p||!l)throw new AcademicError('Lesson not found.',404);const {audio_asset,...rest}=l;const manifest=l.module==='listening'?resolveListeningAudio(l.id,audio_asset?.source_text,(audioManifest as Record<string,unknown>)[l.id]):null;const integrated=l.id===c2WritingMedia.lessonId&&l.module==='writing'&&audio_asset?.source_text===c2WritingMedia.source&&audio_asset?.requires_real_playback===true;
+ async function lesson(lessonId:string,version?:string){const p=version?await getPackage(version):await current();const l=p?.source.lessons.find(l=>l.id===lessonId);if(!p||!l)throw new AcademicError('Lesson not found.',404);const {audio_asset,...rest}=l;const manifest=l.module==='listening'?resolveListeningAudio(l.id,audio_asset?.source_text,listeningEntry(p,l.id)):null;const integrated=l.id===c2WritingMedia.lessonId&&l.module==='writing'&&audio_asset?.source_text===c2WritingMedia.source&&audio_asset?.requires_real_playback===true;
  const audio=manifest?{url:manifest.url,duration:manifest.duration}:integrated?{url:c2WritingMedia.url,duration:c2WritingMedia.duration}:null;
  const model=(pronunciationManifest as Record<string,{source_text:string[];url:string;duration:number}>)[l.id];
  const pronunciationAudio=l.module==='pronunciation'&&model&&Array.isArray(l.audio_model?.text)&&JSON.stringify(model.source_text)===JSON.stringify(l.audio_model.text)?{url:model.url,duration:model.duration}:null;
@@ -57,7 +64,7 @@ export function academicService(repo:AcademicRepository,learning:LearningReposit
  const binding=(linkedWritingListening as Record<string,{lessonId:string;assetId:string}>)[l.id];
  if(linkedListeningAttemptId!==undefined){
   if(!binding)throw new AcademicError('This writing task does not use a linked Listening attempt.');
-  const lessons=p.source.lessons.filter(x=>x.id===binding.lessonId),linked=lessons[0],recording=linked&&resolveListeningAudio(linked.id,linked.audio_asset?.source_text,(audioManifest as Record<string,unknown>)[linked.id]);
+  const lessons=p.source.lessons.filter(x=>x.id===binding.lessonId),linked=lessons[0],recording=linked&&resolveListeningAudio(linked.id,linked.audio_asset?.source_text,listeningEntry(p,linked.id));
   if(lessons.length!==1||!recording||!verifiedLinkedListening(await repo.attempts(owner),a,linkedListeningAttemptId,linked,binding.assetId,recording.duration,now))throw new AcademicError('Choose a completed Listening attempt from this exact lesson and content version, or save your writing without a linked review.');
  }
  const results=l.activities.map(q=>{if(q.type==='extended_response')return {id:q.id,correct:null,explanation:optionalRehearsal&&!answers[q.id]?.trim()?(speProUx.lessons.find(d=>d.activity.id===q.id)?.activity.blank_message??'Practice is ungraded.'):(q.feedback.pending_message??'Pending Review'),tags:q.skill_tags};if(answerFormat(q,answers[q.id]??'',l.module)==='format-only')return {id:q.id,correct:null,outcome:'format-only' as const,explanation:FORMAT_MESSAGE,tags:[]};const answer=answers[q.id],correct=q.type==='single_choice'?answer===q.answer?.correct_option_id:q.answer?.accepted_answers?.some(s=>normalizeAnswer(s)===normalizeAnswer(answer))??false;

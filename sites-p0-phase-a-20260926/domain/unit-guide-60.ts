@@ -38,7 +38,7 @@ export const UNIT_DEFINITIONS=authoredUnits.units;
 // older packages, and never display lessons absent from the available catalog.
 function assignmentsForProjection(projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)):Record<string,string>{
  return binding&&projectionVersion===binding.version&&matchesCurriculum1Package(projectionVersion,binding.digest,binding)
-  ?{...assignments,...primaryAssignments.confirmed_curriculum1}:assignments;
+  ?{...assignments,...primaryAssignments.confirmed_curriculum1,...(projectionVersion==='1.41.0'?primaryAssignments.confirmed_curriculum2_batch01:{})}:assignments;
 }
 export function primaryUnitForLessonId(lessonId:string,projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)):string|undefined{
  return assignmentsForProjection(projectionVersion,binding)[lessonId];

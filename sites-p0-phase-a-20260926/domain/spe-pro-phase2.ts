@@ -9,7 +9,7 @@ export type Phase2Listening={id:string;lessonId:string;mode:string;evidence_weig
 export function phase2Guide(lessonId:string):Phase2Listening|undefined{return guides.find(g=>g.lessonId===lessonId)}
 /** Caller must resolve the exact per-lesson digest via the trusted interactive binding. */
 export function phase2Speaking(version:string,verifiedPackage:boolean,lesson:{id:string;explanation:{en:string}},guided:readonly GuidedInteraction[]):Phase2Speaking|undefined{
- if(!verifiedPackage||!isSpeProPhase2(version,lesson.id)||(version!==media.targetVersion&&version!=='1.40.1')||!lesson.id.startsWith('SPE-'))return;
+ if(!verifiedPackage||!isSpeProPhase2(version,lesson.id)||(version!==media.targetVersion&&version!=='1.40.1'&&version!=='1.41.0')||!lesson.id.startsWith('SPE-'))return;
  const dialogue=guided.find((g):g is GuidedDialogue=>g.kind==='dialogue'&&g.lessonId===lesson.id&&g.id===lesson.id+'-GUIDED-DIALOGUE-01'&&g.evidence_weight===0&&g.placement==='post-submit-or-separate-guided'&&g.relatedSourceIds.length===0);
  if(!dialogue)return;
  const asset=media.assets.find(a=>a.lessonId===lesson.id&&a.assetId===lesson.id+'-MODEL-01');
