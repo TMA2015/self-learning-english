@@ -40,6 +40,71 @@ if(process.argv[2]==='--curriculum1-staging'){
  console.log(JSON.stringify({gate:'CURRICULUM1_AUTHORING_PREFLIGHT',result:'KNOWN_HOLD_ONLY_NOT_IMPORTABLE',lessons:source.lessons.length,activities:source.lessons.reduce((n,l)=>n+l.activities.length,0),advancedGrammar:advanced,heldListening:held.length,importable:false}));
  process.exit(0);
 }
+// Batch 01 candidate preflight: real importer/model checks, exact media, no active alias or learner writes.
+if(process.argv[2]==='--curriculum2-batch01'){
+ const base=require('../content/curriculum-1.40.1-candidate.json');
+ const candidate=require('../content/curriculum-1.41.0-candidate.json');
+ const wrapper=require('../content/batches/curriculum2-a1-a2-audio-batch01-cumulative-staging.json');
+ const delta=require('../content/batches/curriculum2-a1-a2-audio-batch01-integration.json');
+ const previousBinding=require('../content/interactive-1.40.1.json');
+ const binding=require('../content/interactive-1.41.0.json');
+ const nav=require('../content/sle-unit-navigation-map-v1.json');
+ const rights=require('../content/audio-rights-register.json');
+ const manifest=require('../content/foundation-audio.json');
+ const path=require('node:path'),root=path.resolve(__dirname,'..');
+ const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+ const digest=v=>hash(JSON.stringify(canonical(v)));
+ assert.equal(delta.importAuthorized,false);assert.equal(delta.releaseAuthorized,false);
+ assert.equal(wrapper.status,'STAGING_ONLY_NOT_IMPORTABLE_NOT_RELEASED');
+ assert.deepEqual(candidate,wrapper.curriculum);
+ assert.equal(candidate.schema_version,'1.41.0');
+ assert.equal(candidate.lessons.length,250);assert.equal(candidate.lessons.flatMap(l=>l.activities).length,1586);
+ assert.deepEqual(candidate.lessons.slice(0,base.lessons.length),base.lessons);
+ assert.deepEqual(candidate.course.sequence.filter(id=>base.course.sequence.includes(id)),base.course.sequence);
+ assert.deepEqual(candidate.lessons.slice(base.lessons.length),delta.lessons);
+ assert.equal(new Set(candidate.course.sequence).size,250);
+ assert(Buffer.byteLength(JSON.stringify(candidate),'utf8')<5_000_000);
+ require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
+ const {validateSeed,mapSeed,MAX_CURRICULUM_LESSONS}=require('../domain/academic.ts');
+ const {validateContent}=require('../domain/content-model.ts');
+ const {resolveListeningAudio}=require('../domain/foundation-audio.ts');
+ assert.equal(MAX_CURRICULUM_LESSONS,250);
+ assert.deepEqual(validateSeed(candidate),[]);
+ const bundle=mapSeed(candidate);assert.deepEqual(validateContent(bundle),[]);
+ assert.equal(bundle.lessons.length,250);assert.equal(bundle.exercises.length,1586);
+ assert.equal(digest(base),previousBinding.packageDigest);
+ assert.equal(digest(candidate),binding.packageDigest);
+ assert.equal(digest(binding.manifest),binding.manifestDigest);
+ assert.equal(binding.manifest.baseVersion,base.schema_version);assert.equal(binding.manifest.baseDigest,previousBinding.packageDigest);
+ assert.equal(binding.manifest.version,candidate.schema_version);
+ for(const key of ['groups','guidedGroups','phase1'])assert.deepEqual(binding.manifest[key],previousBinding.manifest[key]);
+ for(const l of candidate.lessons)assert.equal(binding.lessonDigests[l.id],digest(l),l.id+' exact lesson digest');
+ const priorAssignments=Object.assign({},...Object.entries(nav).filter(([k])=>k==='baseline'||k.startsWith('conditional_')||k.startsWith('confirmed_')&&k!=='confirmed_curriculum2_batch01').map(([,v])=>v));
+ assert.deepEqual(nav.confirmed_curriculum2_batch01,Object.fromEntries(delta.insertions.map(x=>[x.id,x.unit])));
+ for(const step of delta.insertions){
+  assert(!priorAssignments[step.id]);assert.equal(candidate.course.sequence.indexOf(step.id),candidate.course.sequence.indexOf(step.after)+1);
+  const l=candidate.lessons.find(row=>row.id===step.id),a=delta.plannedListeningManifest[step.id];
+  assert.equal(a.rights_status,'APPROVED_EXACT_SLE_WEBSITE_USE');assert.equal(l.audio_asset.transcript_reveal,'after_submission');assert.equal(l.audio_asset.requires_real_playback,true);
+  const row={source:a.source,url:a.url,duration:a.duration,sha256:a.sha256};
+  assert.deepEqual(resolveListeningAudio(l.id,l.audio_asset.source_text,row),row);
+  assert.equal(resolveListeningAudio(l.id,l.audio_asset.source_text+' ',row),null);
+  assert(!manifest[l.id],'active manifest must remain unchanged in this staged preflight');
+  const publicPath='public'+a.url;
+  const right=rights.entries.find(x=>x.asset_path===publicPath);
+  assert(right&&right.release_clearance==='APPROVED');assert.equal(right.sha256,a.sha256);
+  const bytes=fs.readFileSync(path.join(root,publicPath));
+  assert.equal(hash(bytes),a.sha256);assert(bytes.equals(fs.readFileSync(path.join(root,a.staging_path))));
+ }
+ for(const a of delta.pronunciation.items){
+  assert.equal(a.rights_status,'APPROVED_EXACT_SLE_WEBSITE_USE');
+  assert.equal(a.evidence_weight,0);assert.equal(a.oral_proficiency_weight,0);assert.match(a.activation,/^HOLD/);
+  assert.equal(hash(fs.readFileSync(path.join(root,a.staging_path))),a.sha256);
+  assert(!rights.entries.some(r=>r.sha256===a.sha256),'held clip must not enter public rights inventory');
+ }
+ console.log(JSON.stringify({gate:'CURRICULUM2_BATCH01_CANDIDATE_PREFLIGHT',result:'PASS_NOT_RELEASE',lessons:250,activities:1586,priorInteractiveGroups:binding.manifest.groups.length+binding.manifest.guidedGroups.length,media:16,importAuthorized:false,releaseAuthorized:false}));
+ process.exit(0);
+}
 const {source,manifest}=require('../scripts/active-release.cjs').verifyActiveRelease();
 const historical=[
   ["content/curriculum-1.33.0-candidate.json","363c96cc76d3670285aa05a46b58a2085b4345be"],
