@@ -21,6 +21,106 @@ const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}
  =require(path.join(root,target,'infrastructure/storage/browser-local-repositories.js'));
 const {academicService,sourceDigest}
  =require(path.join(root,target,'application/academic-service.js'));
+// New opt-in lane uses the exact current sources and the actual production
+// codec/repository. Above-bound fixtures are storage-only, never imports.
+if(process.argv.includes('--current-expansion')){
+ const {englishLosslessStore,estimateEnglishLocalStorage}=require(path.join(root,target,'infrastructure/browser/lossless-browser-storage.js'));
+ const {interactiveReleases,verifyInteractiveRecord}=require(path.join(root,target,'domain/interactive-release.js'));
+ const old=require('../content/curriculum-1.40.1-candidate.json');
+ const current=require('../content/curriculum-1.41.0-candidate.json');
+ const binding=require('../content/interactive-1.41.0.json');
+ const oldBinding=require('../content/interactive-1.40.1.json');
+ const key='g-learning:english:v1:academic:packages';
+ const owner='synthetic-capacity',stateKey='g-learning:english:v1:owner:'+owner+':learner:primary:state';
+ const size=m=>[...m].reduce((n,[k,v])=>n+2*(k.length+v.length),0);
+ class QuotaStorage{
+  constructor(){this.map=new Map();this.max=Infinity;this.writes=[]}
+  get length(){return this.map.size}
+  key(i){return [...this.map.keys()][i]??null}
+  getItem(k){return this.map.get(k)??null}
+  setItem(k,v){const next=new Map(this.map);next.set(k,String(v));
+   if(size(next)>this.max){const e=Error('Browser quota exceeded');e.name='QuotaExceededError';throw e}
+   this.map=next;this.writes.push(k)}
+  removeItem(){throw Error('Deleting stored data is forbidden')}
+ }
+ const make=number=>{
+  assert(number>=250&&number<=270);
+  const s=structuredClone(current);s.schema_version='1.99.0';s.status='SYNTHETIC_CAPACITY_QA_ONLY_NOT_FOR_RELEASE';
+  for(let i=0;i<number-250;i++){
+   const l=structuredClone(current.lessons[current.lessons.length-6+i%6]);
+   l.id='LIS-A1-'+(100+i);l.title='Synthetic storage fixture '+i;
+   l.activities.forEach((q,j)=>q.id=l.id+'-Q'+(j+1));
+   s.lessons.push(l);s.course.sequence.push(l.id);
+  }
+  assert.equal(new Set(s.lessons.map(l=>l.id)).size,number);return s
+ };
+ (async()=>{
+  assert.equal(MAX_CURRICULUM_LESSONS,250);
+  assert.equal(old.lessons.length,244);assert.equal(current.lessons.length,250);
+  assert.deepEqual(validateSeed(current),[]);assert.deepEqual(validateContent(mapSeed(current)),[]);
+  assert.equal(await sourceDigest(old),oldBinding.packageDigest);
+  assert.equal(await sourceDigest(current),binding.packageDigest);
+  const native=new QuotaStorage(),storage=englishLosslessStore(native),repo=new BrowserLocalAcademicRepository(storage);
+  const svc=academicService(repo,new BrowserLocalLearningRepository(storage),owner,interactiveReleases);
+  const packageRow=async(s,at)=>({id:s.package_id,version:s.schema_version,digest:await sourceDigest(s),source:s,bundle:mapSeed(s),at});
+  const oldRow=await packageRow(old,1),currentRow=await packageRow(current,2);
+  await repo.addPackage(oldRow);
+  const addAttempts=async(s,number,distinct,offset)=>{
+   for(let i=0;i<number;i++){
+    const l=s.lessons[i%distinct],q=l.activities[0],id='capacity-synthetic-'+(offset+i);
+    await repo.start(owner,{id,rootId:id,packageId:s.package_id,version:s.schema_version,lessonId:l.id,status:i%3===0?'started':'scored',
+     answers:{[q.id]:'Synthetic response '+i},evidence:[],createdAt:1700000000000+offset+i,
+     ...(i%3===0?{}:{submittedAt:1700000100000+offset+i,results:[{id:q.id,correct:i%2===0,explanation:'Synthetic saved result',tags:q.skill_tags}]})});
+   }
+  };
+  await addAttempts(old,100,50,0);
+  storage.setItem(stateKey,JSON.stringify({writing:'Synthetic retained draft',feedback:{note:'Synthetic old feedback'}}));
+  const preview=await svc.preview(current);assert.deepEqual(preview.errors,[]);assert.deepEqual(preview.counts,{add:6,update:0,skip:244,conflict:0});
+  const before=new Map(native.map);native.max=size(before)+128;native.writes=[];
+  await assert.rejects(()=>repo.addPackage(currentRow),/no storage space|quota/i);
+  assert.deepEqual(native.map,before);assert.deepEqual(native.writes,[]);
+  native.max=Infinity;await repo.addPackage(currentRow);await addAttempts(current,40,20,100);
+  const history=await repo.attempts(owner),state=storage.getItem(stateKey);
+  assert.equal(history.length,140);
+  const legacy=estimateEnglishLocalStorage(native);
+  assert.equal((await svc.catalog()).version,'1.41.0');
+  const beforeRetention=new Map(native.map);
+  const proposal=await repo.previewRetention();
+  await assert.rejects(()=>repo.compactRetention(proposal.token,false));
+  assert.deepEqual(native.map,beforeRetention);
+  await repo.compactRetention(proposal.token,true);
+  assert.deepEqual(await repo.attempts(owner),history);assert.equal(storage.getItem(stateKey),state);
+  const retained=estimateEnglishLocalStorage(native);
+  const records=JSON.parse(storage.getItem(key)).records;
+  assert.equal(records.find(r=>r.version===old.schema_version).source.lessons.length,50);
+  for(const row of records)await verifyInteractiveRecord(row,sourceDigest);
+  const scenarios=[];
+  // Each scenario starts from the same actual retained data; do not change
+  // the production validation limit. Only the isolated repository storage
+  // probe bypasses the importer after asserting it rejects the fixture.
+  for(const n of [251,260,270]){
+   const s=make(n),errors=validateSeed(s);assert(errors.some(x=>/250 lessons|Course sequence/.test(x)));
+   const dry=await svc.preview(s);assert(dry.errors.length>0);
+   const fixture=await packageRow(s,3),sim=new QuotaStorage();sim.map=new Map(native.map);
+   const wrapped=englishLosslessStore(sim),r=new BrowserLocalAcademicRepository(wrapped);
+   const before=new Map(sim.map);sim.max=1;sim.writes=[];
+   await assert.rejects(()=>r.addPackage(fixture),/no storage space|quota/i);
+   assert.deepEqual(sim.map,before);assert.deepEqual(sim.writes,[]);
+   sim.max=5*1024*1024;let fit=true;
+   try{await r.addPackage(fixture)}catch(e){assert.match(String(e),/no storage space|quota/i);assert.deepEqual(sim.map,before);fit=false}
+   if(fit){
+    assert.deepEqual(await r.attempts(owner),history);assert.equal(wrapped.getItem(stateKey),state);
+    const data=JSON.parse(wrapped.getItem(key));assert.equal(data.records.find(r=>r.version===s.schema_version).source.lessons.length,n);
+    for(const v of [old.schema_version,current.schema_version]){const r=data.records.find(row=>row.version===v);await verifyInteractiveRecord(r,sourceDigest)}
+    assert.equal(data.records.find(r=>r.version===current.schema_version).source.lessons.length,20);
+    for(const [k,v] of before)if(k!==key)assert.equal(sim.getItem(k),v);
+   }
+   scenarios.push({lessons:n,importerRejected:true,simulated5MiBFits:fit,storage:estimateEnglishLocalStorage(sim),quotaFailureAtomic:true});
+  }
+  console.log(JSON.stringify({gate:'CURRENT_CURRICULUM_EXPANSION_STORAGE_PREFLIGHT',result:'PASS_SCOPE_ONLY',legacy,retained,scenarios,attempts:history.length,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
+ })().catch(e=>{console.error(e);process.exitCode=1});
+ return;
+}
 const baseline=require('../content/curriculum-1.24.0-candidate.json');
 assert.equal(MAX_CURRICULUM_LESSONS,250,'Ceiling must remain explicitly bounded at 250');
 assert.equal(baseline.schema_version,'1.24.0');
