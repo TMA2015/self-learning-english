@@ -1270,6 +1270,340 @@
         "evidence_weight": 0,
         "placement": "post-submit-or-separate-guided",
         "relatedSourceIds": []
+      },
+      {
+        "id": "LIS-A1-07-GUIDED-REPAIR-01",
+        "lessonId": "LIS-A1-07",
+        "prompt": "Put each detail with the correct person.",
+        "evidence_weight": 0,
+        "placement": "post-submit-or-separate-guided",
+        "relatedSourceIds": [
+          "LIS-A1-07-Q1",
+          "LIS-A1-07-Q2",
+          "LIS-A1-07-Q3",
+          "LIS-A1-07-Q4",
+          "LIS-A1-07-Q5",
+          "LIS-A1-07-Q6"
+        ],
+        "summary": "Keep the two speakers separate. Listen around “I like” and “I play” for interests.",
+        "transfer": "At a fictional craft club, your partner says “Hi, I'm Taylor. I like making cards.” Use a made-up name, give a different interest and ask one question. Check your greeting, name, interest and question.",
+        "kind": "sort",
+        "items": [
+          {
+            "id": "drawing",
+            "text": "Likes drawing"
+          },
+          {
+            "id": "canada",
+            "text": "From Canada"
+          },
+          {
+            "id": "guitar",
+            "text": "Plays the guitar"
+          },
+          {
+            "id": "australia",
+            "text": "From Australia"
+          }
+        ],
+        "options": [
+          {
+            "id": "nora",
+            "text": "Nora"
+          },
+          {
+            "id": "ben",
+            "text": "Ben"
+          }
+        ],
+        "key": {
+          "drawing": "nora",
+          "canada": "ben",
+          "guitar": "ben",
+          "australia": "nora"
+        },
+        "explanations": {
+          "drawing": "Nora says she likes drawing.",
+          "canada": "Ben says he is from Canada.",
+          "guitar": "Ben says he plays the guitar.",
+          "australia": "Nora says she is from Australia."
+        }
+      },
+      {
+        "id": "LIS-A1-08-GUIDED-REPAIR-01",
+        "lessonId": "LIS-A1-08",
+        "prompt": "Match the two times to the right event.",
+        "evidence_weight": 0,
+        "placement": "post-submit-or-separate-guided",
+        "relatedSourceIds": [
+          "LIS-A1-08-Q1",
+          "LIS-A1-08-Q2",
+          "LIS-A1-08-Q3",
+          "LIS-A1-08-Q4",
+          "LIS-A1-08-Q5"
+        ],
+        "summary": "The meeting is earlier than the club start.",
+        "transfer": "Invite a fictional friend to a music club on a different day. Accept or decline and suggest a time. Check availability, preference and the final agreement.",
+        "kind": "sort",
+        "items": [
+          {
+            "id": "two",
+            "text": "Two o'clock"
+          },
+          {
+            "id": "half",
+            "text": "Half past one"
+          }
+        ],
+        "options": [
+          {
+            "id": "meet",
+            "text": "Meeting time"
+          },
+          {
+            "id": "start",
+            "text": "Club start"
+          }
+        ],
+        "key": {
+          "two": "start",
+          "half": "meet"
+        },
+        "explanations": {
+          "two": "The club starts at two.",
+          "half": "They agree to meet at half past one."
+        }
+      },
+      {
+        "id": "LIS-A2-08-GUIDED-REPAIR-01",
+        "lessonId": "LIS-A2-08",
+        "prompt": "Sort the notes by time.",
+        "evidence_weight": 0,
+        "placement": "post-submit-or-separate-guided",
+        "relatedSourceIds": [
+          "LIS-A2-08-Q1",
+          "LIS-A2-08-Q2",
+          "LIS-A2-08-Q3",
+          "LIS-A2-08-Q4",
+          "LIS-A2-08-Q5",
+          "LIS-A2-08-Q6"
+        ],
+        "summary": "Separate usual routines, temporary changes and what is happening now.",
+        "transfer": "Describe a fictional normal weekday and one temporary change using different details.",
+        "kind": "sort",
+        "items": [
+          {
+            "id": "home",
+            "text": "Practising piano at home"
+          },
+          {
+            "id": "cafe",
+            "text": "Having lunch in the school cafe"
+          },
+          {
+            "id": "wait",
+            "text": "Waiting for a sister"
+          },
+          {
+            "id": "sandwiches",
+            "text": "Bringing sandwiches"
+          },
+          {
+            "id": "tues",
+            "text": "Piano lessons on Tuesdays"
+          }
+        ],
+        "options": [
+          {
+            "id": "usual",
+            "text": "Usual routine"
+          },
+          {
+            "id": "week",
+            "text": "This week"
+          },
+          {
+            "id": "now",
+            "text": "Now"
+          }
+        ],
+        "key": {
+          "home": "week",
+          "cafe": "usual",
+          "wait": "now",
+          "sandwiches": "week",
+          "tues": "usual"
+        },
+        "explanations": {
+          "home": "The teacher is away this week, so B practises at home.",
+          "cafe": "B usually has lunch in the school cafe.",
+          "wait": "B is waiting now.",
+          "sandwiches": "The cafe is closed for repairs this week.",
+          "tues": "Usually the lessons are on Tuesdays."
+        }
+      },
+      {
+        "id": "LIS-A2-09-GUIDED-REPAIR-01",
+        "lessonId": "LIS-A2-09",
+        "prompt": "Put the events in the order you heard.",
+        "evidence_weight": 0,
+        "placement": "post-submit-or-separate-guided",
+        "relatedSourceIds": [
+          "LIS-A2-09-Q1",
+          "LIS-A2-09-Q2",
+          "LIS-A2-09-Q3",
+          "LIS-A2-09-Q4",
+          "LIS-A2-09-Q5",
+          "LIS-A2-09-Q6"
+        ],
+        "summary": "The food was being put out when the rain began. The rain interrupted the picnic.",
+        "transfer": "Retell a different fictional interrupted journey in three sentences.",
+        "kind": "sequence",
+        "tiles": [
+          {
+            "id": "cafe",
+            "text": "Went to the cafe"
+          },
+          {
+            "id": "rain",
+            "text": "Rain began"
+          },
+          {
+            "id": "food",
+            "text": "Were putting food out"
+          },
+          {
+            "id": "shelter",
+            "text": "Ran to a shelter"
+          }
+        ],
+        "inline": {
+          "before": "",
+          "after": ""
+        },
+        "accepted": [
+          [
+            "food",
+            "rain",
+            "shelter",
+            "cafe"
+          ]
+        ],
+        "explanation": "They were putting food out when the rain began. They ran to a shelter, then went to the cafe after the rain stopped."
+      },
+      {
+        "id": "LIS-A2-10-GUIDED-REPAIR-01",
+        "lessonId": "LIS-A2-10",
+        "prompt": "Sort the amounts into the actual purchase and the incorrect receipt.",
+        "evidence_weight": 0,
+        "placement": "post-submit-or-separate-guided",
+        "relatedSourceIds": [
+          "LIS-A2-10-Q1",
+          "LIS-A2-10-Q2",
+          "LIS-A2-10-Q3",
+          "LIS-A2-10-Q4",
+          "LIS-A2-10-Q5",
+          "LIS-A2-10-Q6"
+        ],
+        "summary": "The receipt charged for three bottles instead of two. The correct total is thirteen pounds, not seventeen.",
+        "transfer": "Imagine a fictional stationery purchase with a different quantity error. Ask politely and explain the correction.",
+        "kind": "sort",
+        "items": [
+          {
+            "id": "seventeen",
+            "text": "Seventeen pounds total"
+          },
+          {
+            "id": "two",
+            "text": "Two bottles"
+          },
+          {
+            "id": "three",
+            "text": "Three bottles"
+          },
+          {
+            "id": "thirteen",
+            "text": "Thirteen pounds total"
+          }
+        ],
+        "options": [
+          {
+            "id": "actual",
+            "text": "Actual purchase / correct total"
+          },
+          {
+            "id": "charged",
+            "text": "Incorrect receipt"
+          }
+        ],
+        "key": {
+          "seventeen": "charged",
+          "two": "actual",
+          "three": "charged",
+          "thirteen": "actual"
+        },
+        "explanations": {
+          "seventeen": "Seventeen pounds is the incorrect total.",
+          "two": "A bought two bottles.",
+          "three": "The receipt shows three bottles.",
+          "thirteen": "Two bottles at four pounds plus five pounds is thirteen."
+        }
+      },
+      {
+        "id": "LIS-A2-11-GUIDED-REPAIR-01",
+        "lessonId": "LIS-A2-11",
+        "prompt": "Sort the notes into experience, a dated event and not yet.",
+        "evidence_weight": 0,
+        "placement": "post-submit-or-separate-guided",
+        "relatedSourceIds": [
+          "LIS-A2-11-Q1",
+          "LIS-A2-11-Q2",
+          "LIS-A2-11-Q3",
+          "LIS-A2-11-Q4",
+          "LIS-A2-11-Q5",
+          "LIS-A2-11-Q6"
+        ],
+        "summary": "Experience up to now is different from a specific event in the past and something not done yet.",
+        "transfer": "Ask a fictional partner about an activity, when they did it and one thing they haven't tried yet.",
+        "kind": "sort",
+        "items": [
+          {
+            "id": "soup",
+            "text": "Hasn't made soup"
+          },
+          {
+            "id": "summer",
+            "text": "Took a class last summer"
+          },
+          {
+            "id": "bread",
+            "text": "Has made bread three times at home"
+          }
+        ],
+        "options": [
+          {
+            "id": "experience",
+            "text": "Experience"
+          },
+          {
+            "id": "dated",
+            "text": "Dated event"
+          },
+          {
+            "id": "notyet",
+            "text": "Not yet"
+          }
+        ],
+        "key": {
+          "soup": "notyet",
+          "summer": "dated",
+          "bread": "experience"
+        },
+        "explanations": {
+          "soup": "B has bought the vegetables but has not made the soup.",
+          "summer": "Last summer is a finished past time.",
+          "bread": "Three times since then describes experience up to now."
+        }
       }
     ],
     "phase1": {
@@ -1282,7 +1616,7 @@
       "evidence_weight": 0
     }
   },
-  "manifestDigest": "5b44a2557b9ed8d4d2f4b365cdcf7a7fdbb373f2d936f337a430b53dbf00eca3",
+  "manifestDigest": "8c38f1ca49c072188f61769e100282f55bc3055293d333c7ed039cebfed4a2e9",
   "packageDigest": "98604e785fab60d72f8293ec0d4b1c13e3437efe0b3247f3330c2ac74617401c",
   "lessonDigests": {
     "GRA-A1-01": "994627f5432babd9988f4bcfa114ab5d0dcdb6db62a3a4695c244c422a71cb75",

@@ -308,6 +308,7 @@ export function FoundationDemo({showVi=false,onEvidence,skill,entryMode='lessons
   <button className="secondary-button" type="button" onClick={()=>void revealPostSubmission('read')}>Read transcript after submission</button>
   {audioInfo&&dictationPilotEligible(lesson.id,audioInfo.url)&&<button className="secondary-button" type="button" onClick={()=>void revealPostSubmission('dictation')}>Start fill-the-gaps listening practice</button>}
  </div>
+ {attempt.version==='1.41.0'&&audioInfo&&lesson.hasGuidedPractice&&<div><p>Replay for review. This practice does not change your score.</p><audio controls preload="none" src={audioInfo.url}/></div>}
  {transcriptVisible&&transcript&&<p style={{whiteSpace:'pre-wrap'}}>{transcript}</p>}
  {dictationOpen&&transcript&&audioInfo&&dictationPilotEligible(lesson.id,audioInfo.url)&&<ListeningDictationPractice
   key={'post-submit-dictation-'+attempt.id+'-'+attempt.version}

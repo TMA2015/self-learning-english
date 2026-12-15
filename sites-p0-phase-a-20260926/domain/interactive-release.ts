@@ -19,7 +19,7 @@ const identities=[
  {version:'1.39.0',packageHash:'39af4512b3e8892cf5392c108828a4cd456b8561a7147d0641593a31f72a8057',manifestHash:'91d688e9dc81d7c92e7a0a56a1189b758da990d9fe851dbf5af0bb23837a0cd7'},
  {version:'1.40.0',packageHash:'817cdfa0915c2fe609d20ec603ad4f7de38fef737f1ceed2a007b36abf4cd600',manifestHash:'57de5c871539b496778bf1ab3e3328bb2a45588779f9598f962d8fbbeb90d64a'},
  {version:'1.40.1',packageHash:'7322657e67bf55d19e0f8fa16c1bf33f54c499f0ccf4daa003d584f30a5b7013',manifestHash:'eb0814aa1140a176a824f04f8c9c35f49fe4c57a6bf82f7f637695c7df239c31'},
- {version:'1.41.0',packageHash:'98604e785fab60d72f8293ec0d4b1c13e3437efe0b3247f3330c2ac74617401c',manifestHash:'5b44a2557b9ed8d4d2f4b365cdcf7a7fdbb373f2d936f337a430b53dbf00eca3'}
+ {version:'1.41.0',packageHash:'98604e785fab60d72f8293ec0d4b1c13e3437efe0b3247f3330c2ac74617401c',manifestHash:'8c38f1ca49c072188f61769e100282f55bc3055293d333c7ed039cebfed4a2e9'}
 ] as const;
 type Digest=(value:unknown)=>Promise<string>;
 export async function requireBinding(v:string,hash:string,input:InteractiveBindingInput|undefined,digest:Digest):Promise<InteractivePilotBinding|undefined>{
