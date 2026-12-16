@@ -479,9 +479,11 @@
       "producer_blob": "b703473b7f5bf25aef2049abb6d1bcedb9d17e1c",
       "sync_blob": "3ad14152d499c8bc842b9b979128c608badd0f8e",
       "sync_sha256": "7ddb06869e02aa93c12d9fd1ca22e3213fe73a4dc15fe9a4edf894fe646a34dd",
-      "rights_status": "PENDING_EXACT_BATCH02_SLE_WEBSITE_USE_CLEARANCE",
+      "rights_status": "APPROVED_EXACT_SLE_WEBSITE_USE",
       "karaoke_qa": "PASS_OWNER_AND_FILE_CHECK_SCOPE",
-      "media_receipt": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7761442215"
+      "media_receipt": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7761442215",
+      "owner_audio_qa": "PASS",
+      "rights_decision_ref": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7761620947"
     }
   },
   "unmodifiedBatch01Pronunciation": "HOLD_WEIGHT_ZERO",
