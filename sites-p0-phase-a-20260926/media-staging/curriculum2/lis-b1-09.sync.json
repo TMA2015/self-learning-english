@@ -1,0 +1,3052 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-B1-09",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "lis-b1-09.mp3",
+  "duration_sec": 62.112,
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "acoustic_island_dp",
+    "word_method": "estimated",
+    "confidence": "medium",
+    "highlight_granularity": "word",
+    "rms_segment_count": 19,
+    "detected_island_count": 24,
+    "rejected_noise_count": 0,
+    "parsed_sentence_count": 19,
+    "turn_count": 8,
+    "audio_duration_source": "mp3_decoded",
+    "mean_abs_log_err": 0.109,
+    "subsplit_count": 0,
+    "cross_turn_share_verified": true
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "We need to tell the volunteers where to meet for the book swap on Saturday. I'd like to use the garden because there's plenty of room for people to look through the books.",
+      "speechStartSec": 0.025,
+      "speechEndSec": 9.020000000000001,
+      "pauseEndSec": 9.465,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 0,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "We need to tell the volunteers where to meet for the book swap on Saturday.",
+          "speechStartSec": 0.025,
+          "speechEndSec": 4.065,
+          "pauseEndSec": 4.51,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 0.025,
+              "endSec": 0.15088825712151385,
+              "estimated": true
+            },
+            {
+              "text": "need",
+              "startSec": 0.15088825712151385,
+              "endSec": 0.36,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 0.36,
+              "endSec": 0.53,
+              "estimated": true
+            },
+            {
+              "text": "tell",
+              "startSec": 0.53,
+              "endSec": 0.81,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 0.81,
+              "endSec": 0.9702350085904644,
+              "estimated": true
+            },
+            {
+              "text": "volunteers",
+              "startSec": 0.9702350085904644,
+              "endSec": 1.57,
+              "estimated": true
+            },
+            {
+              "text": "where",
+              "startSec": 1.57,
+              "endSec": 1.83,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 1.83,
+              "endSec": 2.023383250826751,
+              "estimated": true
+            },
+            {
+              "text": "meet",
+              "startSec": 2.023383250826751,
+              "endSec": 2.455,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 2.455,
+              "endSec": 2.73,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 2.73,
+              "endSec": 2.91,
+              "estimated": true
+            },
+            {
+              "text": "book",
+              "startSec": 2.91,
+              "endSec": 3.18,
+              "estimated": true
+            },
+            {
+              "text": "swap",
+              "startSec": 3.18,
+              "endSec": 3.465,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 3.465,
+              "endSec": 3.7399999999999998,
+              "estimated": true
+            },
+            {
+              "text": "Saturday.",
+              "startSec": 3.86,
+              "endSec": 4.065,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "I'd like to use the garden because there's plenty of room for people to look through the books.",
+          "speechStartSec": 4.51,
+          "speechEndSec": 9.020000000000001,
+          "pauseEndSec": 9.465,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I'd",
+              "startSec": 4.51,
+              "endSec": 4.63,
+              "estimated": true
+            },
+            {
+              "text": "like",
+              "startSec": 4.63,
+              "endSec": 4.8950000000000005,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 4.8950000000000005,
+              "endSec": 5.1000000000000005,
+              "estimated": true
+            },
+            {
+              "text": "use",
+              "startSec": 5.1000000000000005,
+              "endSec": 5.305,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 5.305,
+              "endSec": 5.411600768121799,
+              "estimated": true
+            },
+            {
+              "text": "garden",
+              "startSec": 5.411600768121799,
+              "endSec": 5.76,
+              "estimated": true
+            },
+            {
+              "text": "because",
+              "startSec": 5.76,
+              "endSec": 6.07,
+              "estimated": true
+            },
+            {
+              "text": "there's",
+              "startSec": 6.07,
+              "endSec": 6.38,
+              "estimated": true
+            },
+            {
+              "text": "plenty",
+              "startSec": 6.705,
+              "endSec": 7.105,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 7.105,
+              "endSec": 7.235,
+              "estimated": true
+            },
+            {
+              "text": "room",
+              "startSec": 7.235,
+              "endSec": 7.386793324137857,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 7.386793324137857,
+              "endSec": 7.479131259037083,
+              "estimated": true
+            },
+            {
+              "text": "people",
+              "startSec": 7.479131259037083,
+              "endSec": 7.825,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 7.825,
+              "endSec": 7.96,
+              "estimated": true
+            },
+            {
+              "text": "look",
+              "startSec": 7.96,
+              "endSec": 8.19,
+              "estimated": true
+            },
+            {
+              "text": "through",
+              "startSec": 8.19,
+              "endSec": 8.5,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 8.5,
+              "endSec": 8.675,
+              "estimated": true
+            },
+            {
+              "text": "books.",
+              "startSec": 8.675,
+              "endSec": 9.020000000000001,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "I'd prefer the hall. The forecast says there may be showers, and we don't have covers for all the tables.",
+      "speechStartSec": 9.465,
+      "speechEndSec": 15.505,
+      "pauseEndSec": 15.935,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 2,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "I'd prefer the hall.",
+          "speechStartSec": 9.465,
+          "speechEndSec": 10.735000000000001,
+          "pauseEndSec": 11.16,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I'd",
+              "startSec": 9.465,
+              "endSec": 9.73,
+              "estimated": true
+            },
+            {
+              "text": "prefer",
+              "startSec": 9.73,
+              "endSec": 10.175,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 10.175,
+              "endSec": 10.36,
+              "estimated": true
+            },
+            {
+              "text": "hall.",
+              "startSec": 10.36,
+              "endSec": 10.735000000000001,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "The forecast says there may be showers, and we don't have covers for all the tables.",
+          "speechStartSec": 11.16,
+          "speechEndSec": 15.505,
+          "pauseEndSec": 15.935,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 11.16,
+              "endSec": 11.275,
+              "estimated": true
+            },
+            {
+              "text": "forecast",
+              "startSec": 11.275,
+              "endSec": 11.71,
+              "estimated": true
+            },
+            {
+              "text": "says",
+              "startSec": 11.71,
+              "endSec": 11.945,
+              "estimated": true
+            },
+            {
+              "text": "there",
+              "startSec": 11.945,
+              "endSec": 12.235,
+              "estimated": true
+            },
+            {
+              "text": "may",
+              "startSec": 12.235,
+              "endSec": 12.405905272055318,
+              "estimated": true
+            },
+            {
+              "text": "be",
+              "startSec": 12.405905272055318,
+              "endSec": 12.63,
+              "estimated": true
+            },
+            {
+              "text": "showers,",
+              "startSec": 12.63,
+              "endSec": 13.365,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 13.58,
+              "endSec": 13.685,
+              "estimated": true
+            },
+            {
+              "text": "we",
+              "startSec": 13.685,
+              "endSec": 13.81,
+              "estimated": true
+            },
+            {
+              "text": "don't",
+              "startSec": 13.81,
+              "endSec": 13.96,
+              "estimated": true
+            },
+            {
+              "text": "have",
+              "startSec": 13.96,
+              "endSec": 14.14,
+              "estimated": true
+            },
+            {
+              "text": "covers",
+              "startSec": 14.14,
+              "endSec": 14.39,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 14.39,
+              "endSec": 14.615,
+              "estimated": true
+            },
+            {
+              "text": "all",
+              "startSec": 14.615,
+              "endSec": 14.77767874616434,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 14.77767874616434,
+              "endSec": 14.89,
+              "estimated": true
+            },
+            {
+              "text": "tables.",
+              "startSec": 14.89,
+              "endSec": 15.505,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "The hall could be crowded, though. The dance class finishes there at ten. We planned to open the swap at half past ten.",
+      "speechStartSec": 15.935,
+      "speechEndSec": 23.099999999999998,
+      "pauseEndSec": 23.525000000000002,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 4,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "The hall could be crowded, though.",
+          "speechStartSec": 15.935,
+          "speechEndSec": 17.544999999999998,
+          "pauseEndSec": 17.97,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 15.935,
+              "endSec": 16.11,
+              "estimated": true
+            },
+            {
+              "text": "hall",
+              "startSec": 16.11,
+              "endSec": 16.325,
+              "estimated": true
+            },
+            {
+              "text": "could",
+              "startSec": 16.325,
+              "endSec": 16.605,
+              "estimated": true
+            },
+            {
+              "text": "be",
+              "startSec": 16.605,
+              "endSec": 16.881268530076234,
+              "estimated": true
+            },
+            {
+              "text": "crowded,",
+              "startSec": 16.881268530076234,
+              "endSec": 17.19,
+              "estimated": true
+            },
+            {
+              "text": "though.",
+              "startSec": 17.19,
+              "endSec": 17.544999999999998,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "The dance class finishes there at ten.",
+          "speechStartSec": 17.97,
+          "speechEndSec": 20.095,
+          "pauseEndSec": 20.51,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 17.97,
+              "endSec": 18.075,
+              "estimated": true
+            },
+            {
+              "text": "dance",
+              "startSec": 18.075,
+              "endSec": 18.39,
+              "estimated": true
+            },
+            {
+              "text": "class",
+              "startSec": 18.39,
+              "endSec": 18.735,
+              "estimated": true
+            },
+            {
+              "text": "finishes",
+              "startSec": 18.735,
+              "endSec": 19.225,
+              "estimated": true
+            },
+            {
+              "text": "there",
+              "startSec": 19.225,
+              "endSec": 19.5,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 19.5,
+              "endSec": 19.755,
+              "estimated": true
+            },
+            {
+              "text": "ten.",
+              "startSec": 19.755,
+              "endSec": 20.095,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "We planned to open the swap at half past ten.",
+          "speechStartSec": 20.51,
+          "speechEndSec": 23.099999999999998,
+          "pauseEndSec": 23.525000000000002,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 20.51,
+              "endSec": 20.675,
+              "estimated": true
+            },
+            {
+              "text": "planned",
+              "startSec": 20.675,
+              "endSec": 20.915,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 20.915,
+              "endSec": 21.14,
+              "estimated": true
+            },
+            {
+              "text": "open",
+              "startSec": 21.14,
+              "endSec": 21.490000000000002,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 21.490000000000002,
+              "endSec": 21.57,
+              "estimated": true
+            },
+            {
+              "text": "swap",
+              "startSec": 21.57,
+              "endSec": 21.82,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 21.82,
+              "endSec": 22.09,
+              "estimated": true
+            },
+            {
+              "text": "half",
+              "startSec": 22.09,
+              "endSec": 22.435,
+              "estimated": true
+            },
+            {
+              "text": "past",
+              "startSec": 22.435,
+              "endSec": 22.76,
+              "estimated": true
+            },
+            {
+              "text": "ten.",
+              "startSec": 22.76,
+              "endSec": 23.099999999999998,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "We can ask the volunteers to meet at ten fifteen and open at eleven instead. That gives us forty-five minutes to set up.",
+      "speechStartSec": 23.525000000000002,
+      "speechEndSec": 30.169999999999998,
+      "pauseEndSec": 30.605,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 7,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "We can ask the volunteers to meet at ten fifteen and open at eleven instead.",
+          "speechStartSec": 23.525000000000002,
+          "speechEndSec": 27.755,
+          "pauseEndSec": 28.19,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 23.525000000000002,
+              "endSec": 23.650000000000002,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 23.650000000000002,
+              "endSec": 23.82362238742977,
+              "estimated": true
+            },
+            {
+              "text": "ask",
+              "startSec": 23.82362238742977,
+              "endSec": 24.025000000000002,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 24.025000000000002,
+              "endSec": 24.19,
+              "estimated": true
+            },
+            {
+              "text": "volunteers",
+              "startSec": 24.19,
+              "endSec": 24.61588651066529,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 24.61588651066529,
+              "endSec": 24.78,
+              "estimated": true
+            },
+            {
+              "text": "meet",
+              "startSec": 24.78,
+              "endSec": 24.95,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 24.95,
+              "endSec": 25.135,
+              "estimated": true
+            },
+            {
+              "text": "ten",
+              "startSec": 25.135,
+              "endSec": 25.37,
+              "estimated": true
+            },
+            {
+              "text": "fifteen",
+              "startSec": 25.37,
+              "endSec": 25.885,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 25.885,
+              "endSec": 26.125,
+              "estimated": true
+            },
+            {
+              "text": "open",
+              "startSec": 26.125,
+              "endSec": 26.575,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 26.575,
+              "endSec": 26.696050392326534,
+              "estimated": true
+            },
+            {
+              "text": "eleven",
+              "startSec": 26.696050392326534,
+              "endSec": 27.1,
+              "estimated": true
+            },
+            {
+              "text": "instead.",
+              "startSec": 27.1,
+              "endSec": 27.755,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "That gives us forty-five minutes to set up.",
+          "speechStartSec": 28.19,
+          "speechEndSec": 30.169999999999998,
+          "pauseEndSec": 30.605,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "That",
+              "startSec": 28.19,
+              "endSec": 28.365000000000002,
+              "estimated": true
+            },
+            {
+              "text": "gives",
+              "startSec": 28.365000000000002,
+              "endSec": 28.515,
+              "estimated": true
+            },
+            {
+              "text": "us",
+              "startSec": 28.515,
+              "endSec": 28.675,
+              "estimated": true
+            },
+            {
+              "text": "forty-five",
+              "startSec": 28.675,
+              "endSec": 29.115000000000002,
+              "estimated": true
+            },
+            {
+              "text": "minutes",
+              "startSec": 29.115000000000002,
+              "endSec": 29.475,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 29.475,
+              "endSec": 29.675,
+              "estimated": true
+            },
+            {
+              "text": "set",
+              "startSec": 29.675,
+              "endSec": 29.855,
+              "estimated": true
+            },
+            {
+              "text": "up.",
+              "startSec": 29.855,
+              "endSec": 30.169999999999998,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "All right, let's use the hall and open at eleven. But can we keep a small table near the entrance for people who only want to drop off books?",
+      "speechStartSec": 30.605,
+      "speechEndSec": 39.300000000000004,
+      "pauseEndSec": 39.72,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 9,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "All right, let's use the hall and open at eleven.",
+          "speechStartSec": 30.605,
+          "speechEndSec": 34.260000000000005,
+          "pauseEndSec": 34.675000000000004,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "All",
+              "startSec": 30.605,
+              "endSec": 30.775000000000002,
+              "estimated": true
+            },
+            {
+              "text": "right,",
+              "startSec": 30.775000000000002,
+              "endSec": 31.23,
+              "estimated": true
+            },
+            {
+              "text": "let's",
+              "startSec": 31.445,
+              "endSec": 31.68,
+              "estimated": true
+            },
+            {
+              "text": "use",
+              "startSec": 31.68,
+              "endSec": 31.915,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 31.915,
+              "endSec": 32.230000000000004,
+              "estimated": true
+            },
+            {
+              "text": "hall",
+              "startSec": 32.230000000000004,
+              "endSec": 32.54260184867967,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 32.54260184867967,
+              "endSec": 32.723877895144504,
+              "estimated": true
+            },
+            {
+              "text": "open",
+              "startSec": 32.723877895144504,
+              "endSec": 33.195,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 33.195,
+              "endSec": 33.44,
+              "estimated": true
+            },
+            {
+              "text": "eleven.",
+              "startSec": 33.44,
+              "endSec": 34.260000000000005,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "But can we keep a small table near the entrance for people who only want to drop off books?",
+          "speechStartSec": 34.675000000000004,
+          "speechEndSec": 39.300000000000004,
+          "pauseEndSec": 39.72,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "But",
+              "startSec": 34.675000000000004,
+              "endSec": 34.765,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 34.765,
+              "endSec": 34.995,
+              "estimated": true
+            },
+            {
+              "text": "we",
+              "startSec": 34.995,
+              "endSec": 35.195,
+              "estimated": true
+            },
+            {
+              "text": "keep",
+              "startSec": 35.195,
+              "endSec": 35.475,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 35.475,
+              "endSec": 35.595,
+              "estimated": true
+            },
+            {
+              "text": "small",
+              "startSec": 35.595,
+              "endSec": 35.745,
+              "estimated": true
+            },
+            {
+              "text": "table",
+              "startSec": 35.745,
+              "endSec": 36.005,
+              "estimated": true
+            },
+            {
+              "text": "near",
+              "startSec": 36.005,
+              "endSec": 36.29,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 36.29,
+              "endSec": 36.40075558230266,
+              "estimated": true
+            },
+            {
+              "text": "entrance",
+              "startSec": 36.40075558230266,
+              "endSec": 36.805,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 36.805,
+              "endSec": 37.06,
+              "estimated": true
+            },
+            {
+              "text": "people",
+              "startSec": 37.06,
+              "endSec": 37.385,
+              "estimated": true
+            },
+            {
+              "text": "who",
+              "startSec": 37.385,
+              "endSec": 37.6,
+              "estimated": true
+            },
+            {
+              "text": "only",
+              "startSec": 37.6,
+              "endSec": 37.93600542667225,
+              "estimated": true
+            },
+            {
+              "text": "want",
+              "startSec": 37.93600542667225,
+              "endSec": 38.175000000000004,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 38.175000000000004,
+              "endSec": 38.355000000000004,
+              "estimated": true
+            },
+            {
+              "text": "drop",
+              "startSec": 38.355000000000004,
+              "endSec": 38.59,
+              "estimated": true
+            },
+            {
+              "text": "off",
+              "startSec": 38.59,
+              "endSec": 38.85,
+              "estimated": true
+            },
+            {
+              "text": "books?",
+              "startSec": 38.85,
+              "endSec": 39.300000000000004,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "Good idea, as long as it doesn't block the door. I'll ask the caretaker this afternoon. We don't know yet whether we can put a table there.",
+      "speechStartSec": 39.72,
+      "speechEndSec": 48.09,
+      "pauseEndSec": 48.52,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 11,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "Good idea, as long as it doesn't block the door.",
+          "speechStartSec": 39.72,
+          "speechEndSec": 42.855000000000004,
+          "pauseEndSec": 43.29,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Good",
+              "startSec": 39.72,
+              "endSec": 40.025,
+              "estimated": true
+            },
+            {
+              "text": "idea,",
+              "startSec": 40.025,
+              "endSec": 40.445,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 41.09,
+              "endSec": 41.19,
+              "estimated": true
+            },
+            {
+              "text": "long",
+              "startSec": 41.19,
+              "endSec": 41.44,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 41.44,
+              "endSec": 41.585,
+              "estimated": true
+            },
+            {
+              "text": "it",
+              "startSec": 41.585,
+              "endSec": 41.735,
+              "estimated": true
+            },
+            {
+              "text": "doesn't",
+              "startSec": 41.735,
+              "endSec": 41.96,
+              "estimated": true
+            },
+            {
+              "text": "block",
+              "startSec": 41.96,
+              "endSec": 42.375,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 42.375,
+              "endSec": 42.56,
+              "estimated": true
+            },
+            {
+              "text": "door.",
+              "startSec": 42.56,
+              "endSec": 42.855000000000004,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "I'll ask the caretaker this afternoon.",
+          "speechStartSec": 43.29,
+          "speechEndSec": 45.330000000000005,
+          "pauseEndSec": 45.76,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I'll",
+              "startSec": 43.29,
+              "endSec": 43.42576054002809,
+              "estimated": true
+            },
+            {
+              "text": "ask",
+              "startSec": 43.42576054002809,
+              "endSec": 43.595,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 43.595,
+              "endSec": 43.800000000000004,
+              "estimated": true
+            },
+            {
+              "text": "caretaker",
+              "startSec": 43.800000000000004,
+              "endSec": 44.515,
+              "estimated": true
+            },
+            {
+              "text": "this",
+              "startSec": 44.515,
+              "endSec": 44.795,
+              "estimated": true
+            },
+            {
+              "text": "afternoon.",
+              "startSec": 44.795,
+              "endSec": 45.330000000000005,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "We don't know yet whether we can put a table there.",
+          "speechStartSec": 45.76,
+          "speechEndSec": 48.09,
+          "pauseEndSec": 48.52,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 45.76,
+              "endSec": 45.895,
+              "estimated": true
+            },
+            {
+              "text": "don't",
+              "startSec": 45.895,
+              "endSec": 46.08,
+              "estimated": true
+            },
+            {
+              "text": "know",
+              "startSec": 46.08,
+              "endSec": 46.22261699988039,
+              "estimated": true
+            },
+            {
+              "text": "yet",
+              "startSec": 46.22261699988039,
+              "endSec": 46.385,
+              "estimated": true
+            },
+            {
+              "text": "whether",
+              "startSec": 46.385,
+              "endSec": 46.68,
+              "estimated": true
+            },
+            {
+              "text": "we",
+              "startSec": 46.68,
+              "endSec": 46.815,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 46.815,
+              "endSec": 47.025,
+              "estimated": true
+            },
+            {
+              "text": "put",
+              "startSec": 47.025,
+              "endSec": 47.18,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 47.18,
+              "endSec": 47.415,
+              "estimated": true
+            },
+            {
+              "text": "table",
+              "startSec": 47.415,
+              "endSec": 47.775,
+              "estimated": true
+            },
+            {
+              "text": "there.",
+              "startSec": 47.775,
+              "endSec": 48.09,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "A",
+      "text": "Please let me know before I send the final message. I'll tell everyone about the new meeting time now, but I'll leave out the drop-off table until you've checked.",
+      "speechStartSec": 48.52,
+      "speechEndSec": 56.720000000000006,
+      "pauseEndSec": 57.145,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 14,
+          "turnIndex": 6,
+          "speaker": "A",
+          "text": "Please let me know before I send the final message.",
+          "speechStartSec": 48.52,
+          "speechEndSec": 51.080000000000005,
+          "pauseEndSec": 51.51,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Please",
+              "startSec": 48.52,
+              "endSec": 48.75,
+              "estimated": true
+            },
+            {
+              "text": "let",
+              "startSec": 48.75,
+              "endSec": 48.94,
+              "estimated": true
+            },
+            {
+              "text": "me",
+              "startSec": 48.94,
+              "endSec": 49.10702301092431,
+              "estimated": true
+            },
+            {
+              "text": "know",
+              "startSec": 49.10702301092431,
+              "endSec": 49.315,
+              "estimated": true
+            },
+            {
+              "text": "before",
+              "startSec": 49.315,
+              "endSec": 49.61142892252571,
+              "estimated": true
+            },
+            {
+              "text": "I",
+              "startSec": 49.61142892252571,
+              "endSec": 49.755,
+              "estimated": true
+            },
+            {
+              "text": "send",
+              "startSec": 49.755,
+              "endSec": 50.02,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 50.02,
+              "endSec": 50.165,
+              "estimated": true
+            },
+            {
+              "text": "final",
+              "startSec": 50.165,
+              "endSec": 50.59,
+              "estimated": true
+            },
+            {
+              "text": "message.",
+              "startSec": 50.59,
+              "endSec": 51.080000000000005,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "turnIndex": 6,
+          "speaker": "A",
+          "text": "I'll tell everyone about the new meeting time now, but I'll leave out the drop-off table until you've checked.",
+          "speechStartSec": 51.51,
+          "speechEndSec": 56.720000000000006,
+          "pauseEndSec": 57.145,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I'll",
+              "startSec": 51.51,
+              "endSec": 51.660000000000004,
+              "estimated": true
+            },
+            {
+              "text": "tell",
+              "startSec": 51.660000000000004,
+              "endSec": 51.83016236120755,
+              "estimated": true
+            },
+            {
+              "text": "everyone",
+              "startSec": 51.83016236120755,
+              "endSec": 52.19,
+              "estimated": true
+            },
+            {
+              "text": "about",
+              "startSec": 52.19,
+              "endSec": 52.43,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 52.43,
+              "endSec": 52.545,
+              "estimated": true
+            },
+            {
+              "text": "new",
+              "startSec": 52.545,
+              "endSec": 52.75768357143147,
+              "estimated": true
+            },
+            {
+              "text": "meeting",
+              "startSec": 52.75768357143147,
+              "endSec": 53.075,
+              "estimated": true
+            },
+            {
+              "text": "time",
+              "startSec": 53.075,
+              "endSec": 53.335,
+              "estimated": true
+            },
+            {
+              "text": "now,",
+              "startSec": 53.335,
+              "endSec": 53.575,
+              "estimated": true
+            },
+            {
+              "text": "but",
+              "startSec": 53.575,
+              "endSec": 53.73886669682527,
+              "estimated": true
+            },
+            {
+              "text": "I'll",
+              "startSec": 53.73886669682527,
+              "endSec": 53.965,
+              "estimated": true
+            },
+            {
+              "text": "leave",
+              "startSec": 53.965,
+              "endSec": 54.195,
+              "estimated": true
+            },
+            {
+              "text": "out",
+              "startSec": 54.195,
+              "endSec": 54.49,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 54.49,
+              "endSec": 54.555,
+              "estimated": true
+            },
+            {
+              "text": "drop-off",
+              "startSec": 54.555,
+              "endSec": 54.96,
+              "estimated": true
+            },
+            {
+              "text": "table",
+              "startSec": 54.96,
+              "endSec": 55.44,
+              "estimated": true
+            },
+            {
+              "text": "until",
+              "startSec": 55.44,
+              "endSec": 55.89,
+              "estimated": true
+            },
+            {
+              "text": "you've",
+              "startSec": 55.89,
+              "endSec": 56.12594106863773,
+              "estimated": true
+            },
+            {
+              "text": "checked.",
+              "startSec": 56.12594106863773,
+              "endSec": 56.720000000000006,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "B",
+      "text": "Fine. And remind the volunteers to bring labels. We have enough boxes already.",
+      "speechStartSec": 57.145,
+      "speechEndSec": 62.11000000000001,
+      "pauseEndSec": 62.112,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 16,
+          "turnIndex": 7,
+          "speaker": "B",
+          "text": "Fine.",
+          "speechStartSec": 57.145,
+          "speechEndSec": 57.57,
+          "pauseEndSec": 57.995000000000005,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Fine.",
+              "startSec": 57.145,
+              "endSec": 57.57,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "turnIndex": 7,
+          "speaker": "B",
+          "text": "And remind the volunteers to bring labels.",
+          "speechStartSec": 57.995000000000005,
+          "speechEndSec": 60.205000000000005,
+          "pauseEndSec": 60.63,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "And",
+              "startSec": 57.995000000000005,
+              "endSec": 58.155,
+              "estimated": true
+            },
+            {
+              "text": "remind",
+              "startSec": 58.155,
+              "endSec": 58.47835927350015,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 58.47835927350015,
+              "endSec": 58.595,
+              "estimated": true
+            },
+            {
+              "text": "volunteers",
+              "startSec": 58.595,
+              "endSec": 59.160000000000004,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 59.160000000000004,
+              "endSec": 59.38771799568554,
+              "estimated": true
+            },
+            {
+              "text": "bring",
+              "startSec": 59.38771799568554,
+              "endSec": 59.62571277257712,
+              "estimated": true
+            },
+            {
+              "text": "labels.",
+              "startSec": 59.62571277257712,
+              "endSec": 60.205000000000005,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "turnIndex": 7,
+          "speaker": "B",
+          "text": "We have enough boxes already.",
+          "speechStartSec": 60.63,
+          "speechEndSec": 62.11000000000001,
+          "pauseEndSec": 62.112,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 60.63,
+              "endSec": 60.745000000000005,
+              "estimated": true
+            },
+            {
+              "text": "have",
+              "startSec": 60.745000000000005,
+              "endSec": 60.935,
+              "estimated": true
+            },
+            {
+              "text": "enough",
+              "startSec": 60.935,
+              "endSec": 61.375,
+              "estimated": true
+            },
+            {
+              "text": "boxes",
+              "startSec": 61.375,
+              "endSec": 61.61,
+              "estimated": true
+            },
+            {
+              "text": "already.",
+              "startSec": 61.61,
+              "endSec": 62.11000000000001,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "We need to tell the volunteers where to meet for the book swap on Saturday.",
+      "speechStartSec": 0.025,
+      "speechEndSec": 4.065,
+      "pauseEndSec": 4.51,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 0.025,
+          "endSec": 0.15088825712151385,
+          "estimated": true
+        },
+        {
+          "text": "need",
+          "startSec": 0.15088825712151385,
+          "endSec": 0.36,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 0.36,
+          "endSec": 0.53,
+          "estimated": true
+        },
+        {
+          "text": "tell",
+          "startSec": 0.53,
+          "endSec": 0.81,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 0.81,
+          "endSec": 0.9702350085904644,
+          "estimated": true
+        },
+        {
+          "text": "volunteers",
+          "startSec": 0.9702350085904644,
+          "endSec": 1.57,
+          "estimated": true
+        },
+        {
+          "text": "where",
+          "startSec": 1.57,
+          "endSec": 1.83,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 1.83,
+          "endSec": 2.023383250826751,
+          "estimated": true
+        },
+        {
+          "text": "meet",
+          "startSec": 2.023383250826751,
+          "endSec": 2.455,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 2.455,
+          "endSec": 2.73,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 2.73,
+          "endSec": 2.91,
+          "estimated": true
+        },
+        {
+          "text": "book",
+          "startSec": 2.91,
+          "endSec": 3.18,
+          "estimated": true
+        },
+        {
+          "text": "swap",
+          "startSec": 3.18,
+          "endSec": 3.465,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 3.465,
+          "endSec": 3.7399999999999998,
+          "estimated": true
+        },
+        {
+          "text": "Saturday.",
+          "startSec": 3.86,
+          "endSec": 4.065,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "I'd like to use the garden because there's plenty of room for people to look through the books.",
+      "speechStartSec": 4.51,
+      "speechEndSec": 9.020000000000001,
+      "pauseEndSec": 9.465,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I'd",
+          "startSec": 4.51,
+          "endSec": 4.63,
+          "estimated": true
+        },
+        {
+          "text": "like",
+          "startSec": 4.63,
+          "endSec": 4.8950000000000005,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 4.8950000000000005,
+          "endSec": 5.1000000000000005,
+          "estimated": true
+        },
+        {
+          "text": "use",
+          "startSec": 5.1000000000000005,
+          "endSec": 5.305,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 5.305,
+          "endSec": 5.411600768121799,
+          "estimated": true
+        },
+        {
+          "text": "garden",
+          "startSec": 5.411600768121799,
+          "endSec": 5.76,
+          "estimated": true
+        },
+        {
+          "text": "because",
+          "startSec": 5.76,
+          "endSec": 6.07,
+          "estimated": true
+        },
+        {
+          "text": "there's",
+          "startSec": 6.07,
+          "endSec": 6.38,
+          "estimated": true
+        },
+        {
+          "text": "plenty",
+          "startSec": 6.705,
+          "endSec": 7.105,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 7.105,
+          "endSec": 7.235,
+          "estimated": true
+        },
+        {
+          "text": "room",
+          "startSec": 7.235,
+          "endSec": 7.386793324137857,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 7.386793324137857,
+          "endSec": 7.479131259037083,
+          "estimated": true
+        },
+        {
+          "text": "people",
+          "startSec": 7.479131259037083,
+          "endSec": 7.825,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 7.825,
+          "endSec": 7.96,
+          "estimated": true
+        },
+        {
+          "text": "look",
+          "startSec": 7.96,
+          "endSec": 8.19,
+          "estimated": true
+        },
+        {
+          "text": "through",
+          "startSec": 8.19,
+          "endSec": 8.5,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 8.5,
+          "endSec": 8.675,
+          "estimated": true
+        },
+        {
+          "text": "books.",
+          "startSec": 8.675,
+          "endSec": 9.020000000000001,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "I'd prefer the hall.",
+      "speechStartSec": 9.465,
+      "speechEndSec": 10.735000000000001,
+      "pauseEndSec": 11.16,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I'd",
+          "startSec": 9.465,
+          "endSec": 9.73,
+          "estimated": true
+        },
+        {
+          "text": "prefer",
+          "startSec": 9.73,
+          "endSec": 10.175,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 10.175,
+          "endSec": 10.36,
+          "estimated": true
+        },
+        {
+          "text": "hall.",
+          "startSec": 10.36,
+          "endSec": 10.735000000000001,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "The forecast says there may be showers, and we don't have covers for all the tables.",
+      "speechStartSec": 11.16,
+      "speechEndSec": 15.505,
+      "pauseEndSec": 15.935,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 11.16,
+          "endSec": 11.275,
+          "estimated": true
+        },
+        {
+          "text": "forecast",
+          "startSec": 11.275,
+          "endSec": 11.71,
+          "estimated": true
+        },
+        {
+          "text": "says",
+          "startSec": 11.71,
+          "endSec": 11.945,
+          "estimated": true
+        },
+        {
+          "text": "there",
+          "startSec": 11.945,
+          "endSec": 12.235,
+          "estimated": true
+        },
+        {
+          "text": "may",
+          "startSec": 12.235,
+          "endSec": 12.405905272055318,
+          "estimated": true
+        },
+        {
+          "text": "be",
+          "startSec": 12.405905272055318,
+          "endSec": 12.63,
+          "estimated": true
+        },
+        {
+          "text": "showers,",
+          "startSec": 12.63,
+          "endSec": 13.365,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 13.58,
+          "endSec": 13.685,
+          "estimated": true
+        },
+        {
+          "text": "we",
+          "startSec": 13.685,
+          "endSec": 13.81,
+          "estimated": true
+        },
+        {
+          "text": "don't",
+          "startSec": 13.81,
+          "endSec": 13.96,
+          "estimated": true
+        },
+        {
+          "text": "have",
+          "startSec": 13.96,
+          "endSec": 14.14,
+          "estimated": true
+        },
+        {
+          "text": "covers",
+          "startSec": 14.14,
+          "endSec": 14.39,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 14.39,
+          "endSec": 14.615,
+          "estimated": true
+        },
+        {
+          "text": "all",
+          "startSec": 14.615,
+          "endSec": 14.77767874616434,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 14.77767874616434,
+          "endSec": 14.89,
+          "estimated": true
+        },
+        {
+          "text": "tables.",
+          "startSec": 14.89,
+          "endSec": 15.505,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "The hall could be crowded, though.",
+      "speechStartSec": 15.935,
+      "speechEndSec": 17.544999999999998,
+      "pauseEndSec": 17.97,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 15.935,
+          "endSec": 16.11,
+          "estimated": true
+        },
+        {
+          "text": "hall",
+          "startSec": 16.11,
+          "endSec": 16.325,
+          "estimated": true
+        },
+        {
+          "text": "could",
+          "startSec": 16.325,
+          "endSec": 16.605,
+          "estimated": true
+        },
+        {
+          "text": "be",
+          "startSec": 16.605,
+          "endSec": 16.881268530076234,
+          "estimated": true
+        },
+        {
+          "text": "crowded,",
+          "startSec": 16.881268530076234,
+          "endSec": 17.19,
+          "estimated": true
+        },
+        {
+          "text": "though.",
+          "startSec": 17.19,
+          "endSec": 17.544999999999998,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "The dance class finishes there at ten.",
+      "speechStartSec": 17.97,
+      "speechEndSec": 20.095,
+      "pauseEndSec": 20.51,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 17.97,
+          "endSec": 18.075,
+          "estimated": true
+        },
+        {
+          "text": "dance",
+          "startSec": 18.075,
+          "endSec": 18.39,
+          "estimated": true
+        },
+        {
+          "text": "class",
+          "startSec": 18.39,
+          "endSec": 18.735,
+          "estimated": true
+        },
+        {
+          "text": "finishes",
+          "startSec": 18.735,
+          "endSec": 19.225,
+          "estimated": true
+        },
+        {
+          "text": "there",
+          "startSec": 19.225,
+          "endSec": 19.5,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 19.5,
+          "endSec": 19.755,
+          "estimated": true
+        },
+        {
+          "text": "ten.",
+          "startSec": 19.755,
+          "endSec": 20.095,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "We planned to open the swap at half past ten.",
+      "speechStartSec": 20.51,
+      "speechEndSec": 23.099999999999998,
+      "pauseEndSec": 23.525000000000002,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 20.51,
+          "endSec": 20.675,
+          "estimated": true
+        },
+        {
+          "text": "planned",
+          "startSec": 20.675,
+          "endSec": 20.915,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 20.915,
+          "endSec": 21.14,
+          "estimated": true
+        },
+        {
+          "text": "open",
+          "startSec": 21.14,
+          "endSec": 21.490000000000002,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 21.490000000000002,
+          "endSec": 21.57,
+          "estimated": true
+        },
+        {
+          "text": "swap",
+          "startSec": 21.57,
+          "endSec": 21.82,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 21.82,
+          "endSec": 22.09,
+          "estimated": true
+        },
+        {
+          "text": "half",
+          "startSec": 22.09,
+          "endSec": 22.435,
+          "estimated": true
+        },
+        {
+          "text": "past",
+          "startSec": 22.435,
+          "endSec": 22.76,
+          "estimated": true
+        },
+        {
+          "text": "ten.",
+          "startSec": 22.76,
+          "endSec": 23.099999999999998,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "We can ask the volunteers to meet at ten fifteen and open at eleven instead.",
+      "speechStartSec": 23.525000000000002,
+      "speechEndSec": 27.755,
+      "pauseEndSec": 28.19,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 23.525000000000002,
+          "endSec": 23.650000000000002,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 23.650000000000002,
+          "endSec": 23.82362238742977,
+          "estimated": true
+        },
+        {
+          "text": "ask",
+          "startSec": 23.82362238742977,
+          "endSec": 24.025000000000002,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 24.025000000000002,
+          "endSec": 24.19,
+          "estimated": true
+        },
+        {
+          "text": "volunteers",
+          "startSec": 24.19,
+          "endSec": 24.61588651066529,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 24.61588651066529,
+          "endSec": 24.78,
+          "estimated": true
+        },
+        {
+          "text": "meet",
+          "startSec": 24.78,
+          "endSec": 24.95,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 24.95,
+          "endSec": 25.135,
+          "estimated": true
+        },
+        {
+          "text": "ten",
+          "startSec": 25.135,
+          "endSec": 25.37,
+          "estimated": true
+        },
+        {
+          "text": "fifteen",
+          "startSec": 25.37,
+          "endSec": 25.885,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 25.885,
+          "endSec": 26.125,
+          "estimated": true
+        },
+        {
+          "text": "open",
+          "startSec": 26.125,
+          "endSec": 26.575,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 26.575,
+          "endSec": 26.696050392326534,
+          "estimated": true
+        },
+        {
+          "text": "eleven",
+          "startSec": 26.696050392326534,
+          "endSec": 27.1,
+          "estimated": true
+        },
+        {
+          "text": "instead.",
+          "startSec": 27.1,
+          "endSec": 27.755,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "That gives us forty-five minutes to set up.",
+      "speechStartSec": 28.19,
+      "speechEndSec": 30.169999999999998,
+      "pauseEndSec": 30.605,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "That",
+          "startSec": 28.19,
+          "endSec": 28.365000000000002,
+          "estimated": true
+        },
+        {
+          "text": "gives",
+          "startSec": 28.365000000000002,
+          "endSec": 28.515,
+          "estimated": true
+        },
+        {
+          "text": "us",
+          "startSec": 28.515,
+          "endSec": 28.675,
+          "estimated": true
+        },
+        {
+          "text": "forty-five",
+          "startSec": 28.675,
+          "endSec": 29.115000000000002,
+          "estimated": true
+        },
+        {
+          "text": "minutes",
+          "startSec": 29.115000000000002,
+          "endSec": 29.475,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 29.475,
+          "endSec": 29.675,
+          "estimated": true
+        },
+        {
+          "text": "set",
+          "startSec": 29.675,
+          "endSec": 29.855,
+          "estimated": true
+        },
+        {
+          "text": "up.",
+          "startSec": 29.855,
+          "endSec": 30.169999999999998,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "All right, let's use the hall and open at eleven.",
+      "speechStartSec": 30.605,
+      "speechEndSec": 34.260000000000005,
+      "pauseEndSec": 34.675000000000004,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "All",
+          "startSec": 30.605,
+          "endSec": 30.775000000000002,
+          "estimated": true
+        },
+        {
+          "text": "right,",
+          "startSec": 30.775000000000002,
+          "endSec": 31.23,
+          "estimated": true
+        },
+        {
+          "text": "let's",
+          "startSec": 31.445,
+          "endSec": 31.68,
+          "estimated": true
+        },
+        {
+          "text": "use",
+          "startSec": 31.68,
+          "endSec": 31.915,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 31.915,
+          "endSec": 32.230000000000004,
+          "estimated": true
+        },
+        {
+          "text": "hall",
+          "startSec": 32.230000000000004,
+          "endSec": 32.54260184867967,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 32.54260184867967,
+          "endSec": 32.723877895144504,
+          "estimated": true
+        },
+        {
+          "text": "open",
+          "startSec": 32.723877895144504,
+          "endSec": 33.195,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 33.195,
+          "endSec": 33.44,
+          "estimated": true
+        },
+        {
+          "text": "eleven.",
+          "startSec": 33.44,
+          "endSec": 34.260000000000005,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "But can we keep a small table near the entrance for people who only want to drop off books?",
+      "speechStartSec": 34.675000000000004,
+      "speechEndSec": 39.300000000000004,
+      "pauseEndSec": 39.72,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "But",
+          "startSec": 34.675000000000004,
+          "endSec": 34.765,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 34.765,
+          "endSec": 34.995,
+          "estimated": true
+        },
+        {
+          "text": "we",
+          "startSec": 34.995,
+          "endSec": 35.195,
+          "estimated": true
+        },
+        {
+          "text": "keep",
+          "startSec": 35.195,
+          "endSec": 35.475,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 35.475,
+          "endSec": 35.595,
+          "estimated": true
+        },
+        {
+          "text": "small",
+          "startSec": 35.595,
+          "endSec": 35.745,
+          "estimated": true
+        },
+        {
+          "text": "table",
+          "startSec": 35.745,
+          "endSec": 36.005,
+          "estimated": true
+        },
+        {
+          "text": "near",
+          "startSec": 36.005,
+          "endSec": 36.29,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 36.29,
+          "endSec": 36.40075558230266,
+          "estimated": true
+        },
+        {
+          "text": "entrance",
+          "startSec": 36.40075558230266,
+          "endSec": 36.805,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 36.805,
+          "endSec": 37.06,
+          "estimated": true
+        },
+        {
+          "text": "people",
+          "startSec": 37.06,
+          "endSec": 37.385,
+          "estimated": true
+        },
+        {
+          "text": "who",
+          "startSec": 37.385,
+          "endSec": 37.6,
+          "estimated": true
+        },
+        {
+          "text": "only",
+          "startSec": 37.6,
+          "endSec": 37.93600542667225,
+          "estimated": true
+        },
+        {
+          "text": "want",
+          "startSec": 37.93600542667225,
+          "endSec": 38.175000000000004,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 38.175000000000004,
+          "endSec": 38.355000000000004,
+          "estimated": true
+        },
+        {
+          "text": "drop",
+          "startSec": 38.355000000000004,
+          "endSec": 38.59,
+          "estimated": true
+        },
+        {
+          "text": "off",
+          "startSec": 38.59,
+          "endSec": 38.85,
+          "estimated": true
+        },
+        {
+          "text": "books?",
+          "startSec": 38.85,
+          "endSec": 39.300000000000004,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "Good idea, as long as it doesn't block the door.",
+      "speechStartSec": 39.72,
+      "speechEndSec": 42.855000000000004,
+      "pauseEndSec": 43.29,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Good",
+          "startSec": 39.72,
+          "endSec": 40.025,
+          "estimated": true
+        },
+        {
+          "text": "idea,",
+          "startSec": 40.025,
+          "endSec": 40.445,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 41.09,
+          "endSec": 41.19,
+          "estimated": true
+        },
+        {
+          "text": "long",
+          "startSec": 41.19,
+          "endSec": 41.44,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 41.44,
+          "endSec": 41.585,
+          "estimated": true
+        },
+        {
+          "text": "it",
+          "startSec": 41.585,
+          "endSec": 41.735,
+          "estimated": true
+        },
+        {
+          "text": "doesn't",
+          "startSec": 41.735,
+          "endSec": 41.96,
+          "estimated": true
+        },
+        {
+          "text": "block",
+          "startSec": 41.96,
+          "endSec": 42.375,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 42.375,
+          "endSec": 42.56,
+          "estimated": true
+        },
+        {
+          "text": "door.",
+          "startSec": 42.56,
+          "endSec": 42.855000000000004,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "I'll ask the caretaker this afternoon.",
+      "speechStartSec": 43.29,
+      "speechEndSec": 45.330000000000005,
+      "pauseEndSec": 45.76,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I'll",
+          "startSec": 43.29,
+          "endSec": 43.42576054002809,
+          "estimated": true
+        },
+        {
+          "text": "ask",
+          "startSec": 43.42576054002809,
+          "endSec": 43.595,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 43.595,
+          "endSec": 43.800000000000004,
+          "estimated": true
+        },
+        {
+          "text": "caretaker",
+          "startSec": 43.800000000000004,
+          "endSec": 44.515,
+          "estimated": true
+        },
+        {
+          "text": "this",
+          "startSec": 44.515,
+          "endSec": 44.795,
+          "estimated": true
+        },
+        {
+          "text": "afternoon.",
+          "startSec": 44.795,
+          "endSec": 45.330000000000005,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "We don't know yet whether we can put a table there.",
+      "speechStartSec": 45.76,
+      "speechEndSec": 48.09,
+      "pauseEndSec": 48.52,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 45.76,
+          "endSec": 45.895,
+          "estimated": true
+        },
+        {
+          "text": "don't",
+          "startSec": 45.895,
+          "endSec": 46.08,
+          "estimated": true
+        },
+        {
+          "text": "know",
+          "startSec": 46.08,
+          "endSec": 46.22261699988039,
+          "estimated": true
+        },
+        {
+          "text": "yet",
+          "startSec": 46.22261699988039,
+          "endSec": 46.385,
+          "estimated": true
+        },
+        {
+          "text": "whether",
+          "startSec": 46.385,
+          "endSec": 46.68,
+          "estimated": true
+        },
+        {
+          "text": "we",
+          "startSec": 46.68,
+          "endSec": 46.815,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 46.815,
+          "endSec": 47.025,
+          "estimated": true
+        },
+        {
+          "text": "put",
+          "startSec": 47.025,
+          "endSec": 47.18,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 47.18,
+          "endSec": 47.415,
+          "estimated": true
+        },
+        {
+          "text": "table",
+          "startSec": 47.415,
+          "endSec": 47.775,
+          "estimated": true
+        },
+        {
+          "text": "there.",
+          "startSec": 47.775,
+          "endSec": 48.09,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "turnIndex": 6,
+      "speaker": "A",
+      "text": "Please let me know before I send the final message.",
+      "speechStartSec": 48.52,
+      "speechEndSec": 51.080000000000005,
+      "pauseEndSec": 51.51,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Please",
+          "startSec": 48.52,
+          "endSec": 48.75,
+          "estimated": true
+        },
+        {
+          "text": "let",
+          "startSec": 48.75,
+          "endSec": 48.94,
+          "estimated": true
+        },
+        {
+          "text": "me",
+          "startSec": 48.94,
+          "endSec": 49.10702301092431,
+          "estimated": true
+        },
+        {
+          "text": "know",
+          "startSec": 49.10702301092431,
+          "endSec": 49.315,
+          "estimated": true
+        },
+        {
+          "text": "before",
+          "startSec": 49.315,
+          "endSec": 49.61142892252571,
+          "estimated": true
+        },
+        {
+          "text": "I",
+          "startSec": 49.61142892252571,
+          "endSec": 49.755,
+          "estimated": true
+        },
+        {
+          "text": "send",
+          "startSec": 49.755,
+          "endSec": 50.02,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 50.02,
+          "endSec": 50.165,
+          "estimated": true
+        },
+        {
+          "text": "final",
+          "startSec": 50.165,
+          "endSec": 50.59,
+          "estimated": true
+        },
+        {
+          "text": "message.",
+          "startSec": 50.59,
+          "endSec": 51.080000000000005,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "turnIndex": 6,
+      "speaker": "A",
+      "text": "I'll tell everyone about the new meeting time now, but I'll leave out the drop-off table until you've checked.",
+      "speechStartSec": 51.51,
+      "speechEndSec": 56.720000000000006,
+      "pauseEndSec": 57.145,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I'll",
+          "startSec": 51.51,
+          "endSec": 51.660000000000004,
+          "estimated": true
+        },
+        {
+          "text": "tell",
+          "startSec": 51.660000000000004,
+          "endSec": 51.83016236120755,
+          "estimated": true
+        },
+        {
+          "text": "everyone",
+          "startSec": 51.83016236120755,
+          "endSec": 52.19,
+          "estimated": true
+        },
+        {
+          "text": "about",
+          "startSec": 52.19,
+          "endSec": 52.43,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 52.43,
+          "endSec": 52.545,
+          "estimated": true
+        },
+        {
+          "text": "new",
+          "startSec": 52.545,
+          "endSec": 52.75768357143147,
+          "estimated": true
+        },
+        {
+          "text": "meeting",
+          "startSec": 52.75768357143147,
+          "endSec": 53.075,
+          "estimated": true
+        },
+        {
+          "text": "time",
+          "startSec": 53.075,
+          "endSec": 53.335,
+          "estimated": true
+        },
+        {
+          "text": "now,",
+          "startSec": 53.335,
+          "endSec": 53.575,
+          "estimated": true
+        },
+        {
+          "text": "but",
+          "startSec": 53.575,
+          "endSec": 53.73886669682527,
+          "estimated": true
+        },
+        {
+          "text": "I'll",
+          "startSec": 53.73886669682527,
+          "endSec": 53.965,
+          "estimated": true
+        },
+        {
+          "text": "leave",
+          "startSec": 53.965,
+          "endSec": 54.195,
+          "estimated": true
+        },
+        {
+          "text": "out",
+          "startSec": 54.195,
+          "endSec": 54.49,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 54.49,
+          "endSec": 54.555,
+          "estimated": true
+        },
+        {
+          "text": "drop-off",
+          "startSec": 54.555,
+          "endSec": 54.96,
+          "estimated": true
+        },
+        {
+          "text": "table",
+          "startSec": 54.96,
+          "endSec": 55.44,
+          "estimated": true
+        },
+        {
+          "text": "until",
+          "startSec": 55.44,
+          "endSec": 55.89,
+          "estimated": true
+        },
+        {
+          "text": "you've",
+          "startSec": 55.89,
+          "endSec": 56.12594106863773,
+          "estimated": true
+        },
+        {
+          "text": "checked.",
+          "startSec": 56.12594106863773,
+          "endSec": 56.720000000000006,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "turnIndex": 7,
+      "speaker": "B",
+      "text": "Fine.",
+      "speechStartSec": 57.145,
+      "speechEndSec": 57.57,
+      "pauseEndSec": 57.995000000000005,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Fine.",
+          "startSec": 57.145,
+          "endSec": 57.57,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "turnIndex": 7,
+      "speaker": "B",
+      "text": "And remind the volunteers to bring labels.",
+      "speechStartSec": 57.995000000000005,
+      "speechEndSec": 60.205000000000005,
+      "pauseEndSec": 60.63,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "And",
+          "startSec": 57.995000000000005,
+          "endSec": 58.155,
+          "estimated": true
+        },
+        {
+          "text": "remind",
+          "startSec": 58.155,
+          "endSec": 58.47835927350015,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 58.47835927350015,
+          "endSec": 58.595,
+          "estimated": true
+        },
+        {
+          "text": "volunteers",
+          "startSec": 58.595,
+          "endSec": 59.160000000000004,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 59.160000000000004,
+          "endSec": 59.38771799568554,
+          "estimated": true
+        },
+        {
+          "text": "bring",
+          "startSec": 59.38771799568554,
+          "endSec": 59.62571277257712,
+          "estimated": true
+        },
+        {
+          "text": "labels.",
+          "startSec": 59.62571277257712,
+          "endSec": 60.205000000000005,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "turnIndex": 7,
+      "speaker": "B",
+      "text": "We have enough boxes already.",
+      "speechStartSec": 60.63,
+      "speechEndSec": 62.11000000000001,
+      "pauseEndSec": 62.112,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 60.63,
+          "endSec": 60.745000000000005,
+          "estimated": true
+        },
+        {
+          "text": "have",
+          "startSec": 60.745000000000005,
+          "endSec": 60.935,
+          "estimated": true
+        },
+        {
+          "text": "enough",
+          "startSec": 60.935,
+          "endSec": 61.375,
+          "estimated": true
+        },
+        {
+          "text": "boxes",
+          "startSec": 61.375,
+          "endSec": 61.61,
+          "estimated": true
+        },
+        {
+          "text": "already.",
+          "startSec": 61.61,
+          "endSec": 62.11000000000001,
+          "estimated": true
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-15T15:16:01.663Z"
+}
