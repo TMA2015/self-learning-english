@@ -21,6 +21,122 @@ const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}
  =require(path.join(root,target,'infrastructure/storage/browser-local-repositories.js'));
 const {academicService,sourceDigest}
  =require(path.join(root,target,'application/academic-service.js'));
+// Opt-in exact Batch 02 source/retention probe. No production import or cap change.
+if(process.argv.includes('--batch02-exact')){
+ const {englishLosslessStore,estimateEnglishLocalStorage}=require(path.join(root,target,'infrastructure/browser/lossless-browser-storage.js'));
+ const {interactiveReleases,verifyInteractiveRecord}=require(path.join(root,target,'domain/interactive-release.js'));
+ const old=require('../content/curriculum-1.40.1-candidate.json');
+ const current=require('../content/curriculum-1.41.0-candidate.json');
+ const binding=require('../content/interactive-1.41.0.json');
+ const oldBinding=require('../content/interactive-1.40.1.json');
+ const key='g-learning:english:v1:academic:packages';
+ const owner='synthetic-capacity',stateKey='g-learning:english:v1:owner:'+owner+':learner:primary:state';
+ const size=m=>[...m].reduce((n,[k,v])=>n+2*(k.length+v.length),0);
+ class QuotaStorage{
+  constructor(){this.map=new Map();this.max=Infinity;this.writes=[]}
+  get length(){return this.map.size}
+  key(i){return [...this.map.keys()][i]??null}
+  getItem(k){return this.map.get(k)??null}
+  setItem(k,v){const next=new Map(this.map);next.set(k,String(v));
+   if(size(next)>this.max){const e=Error('Browser quota exceeded');e.name='QuotaExceededError';throw e}
+   this.map=next;this.writes.push(k)}
+  removeItem(){throw Error('Deleting stored data is forbidden')}
+ }
+ const delta=require('../content/batches/curriculum2-b1-batch02-integration.json');
+ const make=()=>{
+  assert.equal(delta.baseCommit,'9afae98f7a755869a639451bc8ac21623a8a85c9');
+  assert.equal(delta.importAuthorized,false);
+  assert.equal(delta.releaseAuthorized,false);
+  assert.equal(delta.plannedListeningManifest['LIS-B1-09'].rights_status,'APPROVED_EXACT_SLE_WEBSITE_USE');
+  const s=structuredClone(current);s.schema_version='1.99.0';s.status='CAPACITY_QA_ONLY_NOT_FOR_RELEASE';
+  for(const insertion of delta.insertions){
+   const lesson=delta.lessons.find(l=>l.id===insertion.id);
+   const at=s.lessons.findIndex(l=>l.id===insertion.after),seq=s.course.sequence.indexOf(insertion.after);
+   assert(lesson&&at>=0&&seq>=0&&!s.lessons.some(l=>l.id===lesson.id));
+   s.lessons.splice(at+1,0,structuredClone(lesson));
+   s.course.sequence.splice(seq+1,0,lesson.id);
+  }
+  assert.equal(s.lessons.length,252);
+  assert.equal(s.lessons.flatMap(l=>l.activities).length,1598);
+  assert.equal(new Set(s.course.sequence).size,252);
+  assert.deepEqual(s.lessons.filter(l=>!delta.lessons.some(n=>n.id===l.id)),current.lessons);
+  assert.deepEqual(validateContent(mapSeed(s)),[]);
+  return s;
+ };
+ (async()=>{
+  assert.equal(MAX_CURRICULUM_LESSONS,250);
+  assert.equal(old.lessons.length,244);assert.equal(current.lessons.length,250);
+  assert.deepEqual(validateSeed(current),[]);assert.deepEqual(validateContent(mapSeed(current)),[]);
+  assert.equal(await sourceDigest(old),oldBinding.packageDigest);
+  assert.equal(await sourceDigest(current),binding.packageDigest);
+  const native=new QuotaStorage(),storage=englishLosslessStore(native),repo=new BrowserLocalAcademicRepository(storage);
+  const svc=academicService(repo,new BrowserLocalLearningRepository(storage),owner,interactiveReleases);
+  const packageRow=async(s,at)=>({id:s.package_id,version:s.schema_version,digest:await sourceDigest(s),source:s,bundle:mapSeed(s),at});
+  const oldRow=await packageRow(old,1),currentRow=await packageRow(current,2);
+  await repo.addPackage(oldRow);
+  const addAttempts=async(s,number,distinct,offset)=>{
+   for(let i=0;i<number;i++){
+    const l=s.lessons[i%distinct],q=l.activities[0],id='capacity-synthetic-'+(offset+i);
+    await repo.start(owner,{id,rootId:id,packageId:s.package_id,version:s.schema_version,lessonId:l.id,status:i%3===0?'started':'scored',
+     answers:{[q.id]:'Synthetic response '+i},evidence:[],createdAt:1700000000000+offset+i,
+     ...(i%3===0?{}:{submittedAt:1700000100000+offset+i,results:[{id:q.id,correct:i%2===0,explanation:'Synthetic saved result',tags:q.skill_tags}]})});
+   }
+  };
+  await addAttempts(old,100,50,0);
+  storage.setItem(stateKey,JSON.stringify({writing:'Synthetic retained draft',feedback:{note:'Synthetic old feedback'}}));
+  const preview=await svc.preview(current);assert.deepEqual(preview.errors,[]);assert.deepEqual(preview.counts,{add:6,update:0,skip:244,conflict:0});
+  const before=new Map(native.map);native.max=size(before)+128;native.writes=[];
+  await assert.rejects(()=>repo.addPackage(currentRow),/no storage space|quota/i);
+  assert.deepEqual(native.map,before);assert.deepEqual(native.writes,[]);
+  native.max=Infinity;await repo.addPackage(currentRow);await addAttempts(current,40,20,100);
+  const history=await repo.attempts(owner),state=storage.getItem(stateKey);
+  assert.equal(history.length,140);
+  const legacy=estimateEnglishLocalStorage(native);
+  const exact=make(),errors=validateSeed(exact);
+  assert(errors.some(x=>/250 lessons/.test(x)),'Existing importer must reject 252 before storage');
+  assert((await svc.preview(exact)).errors.length>0);
+  const fixture=await packageRow(exact,3);
+  // Storage-only probe after explicit importer rejection; never call the production import.
+  const legacySim=new QuotaStorage();legacySim.map=new Map(native.map);
+  const legacyRepo=new BrowserLocalAcademicRepository(englishLosslessStore(legacySim));
+  const legacyBefore=new Map(legacySim.map);
+  legacySim.max=5*1024*1024;legacySim.writes=[];
+  let legacy252Fits=true;
+  try{await legacyRepo.addPackage(fixture)}
+  catch(e){assert.match(String(e),/no storage space|quota/i);assert.deepEqual(legacySim.map,legacyBefore);assert.deepEqual(legacySim.writes,[]);legacy252Fits=false;}
+  const legacy252=estimateEnglishLocalStorage(legacySim);
+  legacySim.max=Infinity;await legacyRepo.addPackage(fixture);
+  const legacy252Unbounded=estimateEnglishLocalStorage(legacySim);
+  assert.equal((await svc.catalog()).version,'1.41.0');
+  const beforeRetention=new Map(native.map);
+  const proposal=await repo.previewRetention();
+  await assert.rejects(()=>repo.compactRetention(proposal.token,false));
+  assert.deepEqual(native.map,beforeRetention);
+  await repo.compactRetention(proposal.token,true);
+  assert.deepEqual(await repo.attempts(owner),history);assert.equal(storage.getItem(stateKey),state);
+  const retained=estimateEnglishLocalStorage(native);
+  const records=JSON.parse(storage.getItem(key)).records;
+  assert.equal(records.find(r=>r.version===old.schema_version).source.lessons.length,50);
+  for(const row of records)await verifyInteractiveRecord(row,sourceDigest);
+  const sim=new QuotaStorage();sim.map=new Map(native.map);
+  const wrapped=englishLosslessStore(sim),r=new BrowserLocalAcademicRepository(wrapped);
+  const retainedBefore=new Map(sim.map);sim.max=1;sim.writes=[];
+  await assert.rejects(()=>r.addPackage(fixture),/no storage space|quota/i);
+  assert.deepEqual(sim.map,retainedBefore);assert.deepEqual(sim.writes,[]);
+  sim.max=5*1024*1024;await r.addPackage(fixture);
+  assert.deepEqual(await r.attempts(owner),history);assert.equal(wrapped.getItem(stateKey),state);
+  const data=JSON.parse(wrapped.getItem(key));
+  assert.equal(data.records.find(row=>row.version===exact.schema_version).source.lessons.length,252);
+  for(const v of [old.schema_version,current.schema_version]){const row=data.records.find(x=>x.version===v);await verifyInteractiveRecord(row,sourceDigest)}
+  assert.equal(data.records.find(row=>row.version===old.schema_version).source.lessons.length,50);
+  assert.equal(data.records.find(row=>row.version===current.schema_version).source.lessons.length,20);
+  for(const [k,v] of retainedBefore)if(k!==key)assert.equal(sim.getItem(k),v);
+  const retained252=estimateEnglishLocalStorage(sim);
+  console.log(JSON.stringify({gate:'EXACT_BATCH02_STORAGE_PREFLIGHT',result:'PASS_SCOPE_ONLY',legacy,retained,legacy252Fits,legacy252,legacy252Unbounded,retained252,attempts:history.length,quotaFailureAtomic:true,importerRejected252:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
+ })().catch(e=>{console.error(e);process.exitCode=1});
+ return;
+}
+
 const baseline=require('../content/curriculum-1.24.0-candidate.json');
 assert.equal(MAX_CURRICULUM_LESSONS,250,'Ceiling must remain explicitly bounded at 250');
 assert.equal(baseline.schema_version,'1.24.0');
