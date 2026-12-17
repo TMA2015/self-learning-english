@@ -1243,6 +1243,38 @@
       "curriculum2_batch01_asset_id": "LIS-A2-11",
       "producer_sidecar_git_sha": "f7d94449e76fce8f5404e508c25697723613df6c",
       "owner_website_use_confirmation": "xác nhận quyền sử dụng toàn bộ 16 audio Batch 01 trên website SLE"
+    },
+    {
+      "asset_path": "public/foundation-audio/LIS-B1-09-v1.mp3",
+      "sha256": "d0c11c72030978ce4e89f08f4f1413cf189c33e53ff7759492b385d4ab11a268",
+      "git_blob_sha1": "bdb01882eccef213e0145ffaf668e609e5f99338",
+      "source_originality": "VERIFIED",
+      "source_originality_basis": "Project-authored Academy PASS source and exact producer-sidecar script parity; not independent legal determination.",
+      "release_clearance": "APPROVED",
+      "owner_audio_qa": "PASS",
+      "approved_on": "2026-12-16",
+      "approved_by": "Project owner (scoped exact-file SLE use acceptance)",
+      "rights_decision_ref": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7761620947",
+      "model_or_engine": "LexiVoice (Gemini TTS; exact model ID not recorded)",
+      "voice_or_processing": "UK A=Clara/Aoede, B=Arthur/Charon; speed 0.95; period pause 0.4 s; original MP3 unchanged",
+      "provenance_evidence": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7761442215; producer SHA-256 7b2e4b6a6ee5840269849da5216289c3f87dd64ef0eda5a2a1879f64fe086c76; sync SHA-256 7ddb06869e02aa93c12d9fd1ca22e3213fe73a4dc15fe9a4edf894fe646a34dd",
+      "remaining_rights_gate": "Exact SLE website-use clearance; no release authorization; sentence/turn replay runtime and browser/device QA pending."
+    },
+    {
+      "asset_path": "public/foundation-audio/LIS-B2-05-v1.mp3",
+      "sha256": "2e77b11888893f5d4e0d84c50e725a133e4973fed0887ff58fabb35e4ed7c577",
+      "git_blob_sha1": "69de0e9b38b3b5d1813232d09100a2c71be8dce7",
+      "source_originality": "VERIFIED",
+      "source_originality_basis": "Project-authored Academy PASS source and exact producer-sidecar script parity; not independent legal determination.",
+      "release_clearance": "APPROVED",
+      "owner_audio_qa": "PASS",
+      "approved_on": "2026-12-17",
+      "approved_by": "Project owner (scoped exact-file SLE use acceptance)",
+      "rights_decision_ref": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7801778173",
+      "model_or_engine": "LexiVoice (Gemini TTS; exact model ID not recorded)",
+      "voice_or_processing": "UK Clara/Aoede; speed 0.95; period pause 0.4 s; original MP3 unchanged",
+      "provenance_evidence": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7801778173; producer SHA-256 6105290477e5bbf9e51ecd0f24c7e48af3a85335f06abb05bf723dbf83b823d9; sync SHA-256 b381aed40ca5e08c3e2570d05013f55cc9cf4f478104a594370966abd42862b3",
+      "remaining_rights_gate": "Exact SLE website-use clearance; no release authorization; sentence/turn replay runtime and browser/device QA pending."
     }
   ],
   "owner_originality_attestation": {

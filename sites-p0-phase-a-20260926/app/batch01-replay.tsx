@@ -1,10 +1,11 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import clips from '../content/batch01-replay.json';
+import stage3 from '../content/curriculum2-stage3-runtime.json';
 
 // Mounted only in the scored Listening view. Never share the graded audio element.
-export function BatchReplay({lessonId,url}:{lessonId:string;url:string}){
- const clip=clips[lessonId as keyof typeof clips];
+export function BatchReplay({lessonId,url,version='1.41.0'}:{lessonId:string;url:string;version?:string}){
+ const clip=version===stage3.version?((stage3.replay as Record<string,{url:string;dialogue:boolean;ranges:number[][]}>)[lessonId]??clips[lessonId as keyof typeof clips]):version==='1.41.0'?clips[lessonId as keyof typeof clips]:undefined;
  const player=useRef<HTMLAudioElement>(null);
  const [active,setActive]=useState(-1);
  const [failed,setFailed]=useState(false);
@@ -21,11 +22,12 @@ export function BatchReplay({lessonId,url}:{lessonId:string;url:string}){
   return ()=>{generation.current++;window.clearInterval(timer.current);el?.pause();document.removeEventListener('visibilitychange',hide)};
  },[]);
  if(!clip||clip.url!==url)return null;
+ const ranges=clip.ranges;
  async function play(i:number){
   const el=player.current;if(!el)return;
   stop();if(i===active)return;
   const token=generation.current;
-  const [start,end]=clip.ranges[i-1]??[0,Infinity];
+  const [start,end]=ranges[i-1]??[0,Infinity];
   try{
    el.currentTime=start;setActive(i);setFailed(false);
    await el.play();
@@ -42,7 +44,7 @@ export function BatchReplay({lessonId,url}:{lessonId:string;url:string}){
   <p>Replay for review. This practice does not change your score.</p>
   <audio ref={player} preload="metadata" src={url} onEnded={stop} onError={()=>{stop();setFailed(true)}}/>
   <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-   {['Full recording',...clip.ranges.map((_,i)=>label+' '+(i+1))].map((name,i)=>
+   {['Full recording',...ranges.map((_,i)=>label+' '+(i+1))].map((name,i)=>
     <button type="button" className="secondary-button" key={name} aria-pressed={active===i} onClick={()=>void play(i)}>{active===i?'Stop: ':''}{name}</button>)}
   </div>
   {failed&&<p role="status">Could not play this selection. Try the full recording.</p>}

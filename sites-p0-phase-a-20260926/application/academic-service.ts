@@ -8,6 +8,8 @@ import type {Evidence} from '../domain/learning-model';
 import {hash,learningService} from './learning-service';
 import audioManifest from '../content/foundation-audio.json';
 import batch01AudioManifest from '../content/foundation-audio-1.41.0.json';
+import stage3 from '../content/curriculum2-stage3-runtime.json';
+import stage3AudioManifest from '../content/foundation-audio-1.42.0.json';
 import {resolveListeningAudio} from '../domain/foundation-audio';
 import pronunciationManifest from '../content/pronunciation-audio.json';
 import speProUx from '../content/spe-pro-pilot-ux-02.json';
@@ -22,7 +24,12 @@ import {phase2Speaking,phase2Pronunciation} from '../domain/spe-pro-phase2';
 function listeningEntry(pkg:AcademicPackage,id:string):unknown{
  const old=(audioManifest as Record<string,unknown>)[id];
  if(old!==undefined)return old;
- return pkg.version==='1.41.0'&&matchesCurriculum1Package(pkg.version,pkg.digest)?(batch01AudioManifest as Record<string,unknown>)[id]:undefined;
+ if(!matchesCurriculum1Package(pkg.version,pkg.digest))return undefined;
+ if(pkg.version===stage3.version&&pkg.digest===stage3.packageDigest){
+  const newEntry=(stage3AudioManifest as Record<string,unknown>)[id];
+  if(newEntry!==undefined)return newEntry;
+ }
+ return (pkg.version==='1.41.0'||pkg.version===stage3.version)?(batch01AudioManifest as Record<string,unknown>)[id]:undefined;
 }
 export const canonicalJSON=(v:any):any=>Array.isArray(v)?v.map(canonicalJSON):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonicalJSON(v[k])])):v;
 export async function sourceDigest(s:unknown){return hash(canonicalJSON(s))}
@@ -50,7 +57,7 @@ export function academicService(repo:AcademicRepository,learning:LearningReposit
  const pronunciation=pilot?phase1Pronunciation(p.version,matchesCurriculum1Package(p.version,p.digest),l.id):undefined;
  const phase2Sp=pilot?phase2Speaking(p.version,matchesCurriculum1Package(p.version,p.digest),l,pilot.guided):undefined;
  const phase2Pro=pilot?phase2Pronunciation(p.version,matchesCurriculum1Package(p.version,p.digest),l.id):undefined;
- return {version:p.version,lesson:{...rest,...(speaking?{phase1Speaking:speaking}:{}),...(pronunciation?{phase1Pronunciation:pronunciation}:{}),...(phase2Sp?{phase2Speaking:phase2Sp}:{}),...(phase2Pro?{phase2Pronunciation:phase2Pro}:{}),...(pilot?{interactivePractice:publicInteractions(pilot.independent),hasGuidedPractice:pilot.guided.length>0}:{}),curriculum1Projection:matchesCurriculum1Package(p.version,p.digest)?p.version:undefined,activities:l.activities.map(({answer,feedback,...q})=>q)},audio,pronunciationAudio};}
+ return {version:p.version,lesson:{...rest,...(p.version===stage3.version&&p.digest===stage3.packageDigest&&l.id==='LIS-B2-05'?{stage3PrePlayback:stage3.prePlayback[l.id]}:{}),...(speaking?{phase1Speaking:speaking}:{}),...(pronunciation?{phase1Pronunciation:pronunciation}:{}),...(phase2Sp?{phase2Speaking:phase2Sp}:{}),...(phase2Pro?{phase2Pronunciation:phase2Pro}:{}),...(pilot?{interactivePractice:publicInteractions(pilot.independent),hasGuidedPractice:pilot.guided.length>0}:{}),curriculum1Projection:matchesCurriculum1Package(p.version,p.digest)?p.version:undefined,activities:l.activities.map(({answer,feedback,...q})=>q)},audio,pronunciationAudio};}
  async function start(lessonId:string,id:string,parentId?:string){if(!/^[\w-]{10,100}$/.test(id))throw new AcademicError('Invalid attempt ID.');const existing=await lookup(id);if(existing){if(existing.lessonId!==lessonId||existing.parentId!==parentId)throw new AcademicError('Attempt ID conflict.',409);return existing}const parent=parentId?await find(parentId):undefined;if(parent&&(parent.status==='started'||parent.lessonId!==lessonId))throw new AcademicError('Choose a submitted attempt from this lesson.');const p=parent?await getPackage(parent.version):await current();if(!p?.source.lessons.some(l=>l.id===lessonId))throw new AcademicError('Import the course first.');await pilotFor(p,lessonId);const a:AcademicAttempt={id,packageId:p.id,version:p.version,lessonId,parentId,rootId:parent?.rootId??id,status:'started',answers:{},...(optionOrderEnabled(p.version)?{optionOrder:createOptionOrder(p.source.lessons.find(l=>l.id===lessonId)!.activities)}:{}),createdAt:Date.now(),evidence:[]};await repo.start(owner,a);return find(id)}
  async function draft(id:string,answers:Record<string,string>,audio?:AcademicAttempt['audio'],studioPlans?:unknown){const a=await find(id);if(a.status!=='started')throw new AcademicError('Submitted work is immutable. Start a revision or retake.',409);const p=await getPackage(a.version),l=p.source.lessons.find(l=>l.id===a.lessonId)!;if(!answers||typeof answers!=='object'||Array.isArray(answers)||Object.entries(answers).some(([k,v])=>!l.activities.some(q=>q.id===k)||typeof v!=='string'||v.length>12000))throw new AcademicError('Invalid response fields.');if(audio){if(!['audio/webm','audio/ogg','audio/mp4','audio/wav'].includes(audio.type)||typeof audio.data!=='string'||audio.data.length>1000000||!/^[A-Za-z0-9+/]+=*$/.test(audio.data))throw new AcademicError('Audio must be a supported recording under 750 KB.');const bytes=atob(audio.data),magic=bytes.slice(0,4);if(!(audio.type==='audio/webm'&&magic==='\x1a\x45\xdf\xa3'||audio.type==='audio/ogg'&&magic==='OggS'||audio.type==='audio/wav'&&magic==='RIFF'||audio.type==='audio/mp4'&&bytes.slice(4,8)==='ftyp'))throw new AcademicError('Invalid audio file.');if(!['speaking','pronunciation'].includes(l.module))throw new AcademicError('Audio is only accepted for speaking practice.');}
  const pilot=await pilotFor(p,l.id);if(pilot)validatePilotDraft(pilot.independent,answers);
