@@ -26,7 +26,7 @@ const modules={};
 for(const file of walk(out))
  modules['/'+path.relative(out,file).replaceAll(path.sep,'/')]=fs.readFileSync(file,'utf8');
 const seed=JSON.parse(fs.readFileSync(path.join(root,'content/academic-seed-v1.json'),'utf8'));
-function browserMain(MODULES,seed){
+function browserMain(MODULES,seed,format){
  const cache={};
  function norm(p){
   const out=[];
@@ -57,6 +57,7 @@ function browserMain(MODULES,seed){
  (async()=>{
   const {BrowserLocalAcademicRepository}=load('/infrastructure/storage/browser-local-repositories.js');
   const recovery=load('/infrastructure/browser/local-recovery.js');
+  const {decodePackageDocument,verifyRetainedPackageDigests}=load('/domain/storage-retention.js');
   const {englishLosslessStore}=load('/infrastructure/browser/lossless-browser-storage.js');
   const owner='test-family',id=seed.lessons[0].id,ns='g-learning:english:v1';
   const pkg=(v)=>({id:'chrome-'+v,version:v,digest:'digest-'+v,
@@ -71,17 +72,22 @@ function browserMain(MODULES,seed){
     status:'started',answers:{},createdAt:1,evidence:[]});
    await repo.addPackage(pkg('1.18.1'));
    const before=englishLosslessStore(localStorage).getItem(ns+':academic:packages').length;
-   const p=await repo.previewRetention();
+   const p=await repo.previewRetention(format);
    check(p.protectedLessonCount===1,'must protect one historical lesson');
-   await repo.compactRetention(p.token,true);
-   const doc=JSON.parse(englishLosslessStore(localStorage).getItem(ns+':academic:packages'));
-   check(doc.schema===2&&doc.records.length===2,'retention document schema');
+   await repo.compactRetention(p.token,true,format);
+   const rawDoc=JSON.parse(englishLosslessStore(localStorage).getItem(ns+':academic:packages'));
+   check(rawDoc.schema===format,'retention document schema');
+   await verifyRetainedPackageDigests(rawDoc);
+   const doc=decodePackageDocument(rawDoc);
+   check(doc.records.length===2,'retained versions');
    check(doc.records.filter(x=>!x.archive).length===1,'one complete active curriculum');
    check(doc.records.find(x=>x.version==='1.18.0').source.lessons.length===1,'exact historic lesson');
    const after=englishLosslessStore(localStorage).getItem(ns+':academic:packages').length;
    check(after<before,'retention reduces bytes');
    const file=await recovery.exportLocalRecoveryV2();
    const verified=await recovery.verifyLocalRecoveryV2(file.text);
+   const portable=JSON.parse(JSON.parse(file.text).entries.find(x=>x.key===ns+':academic:packages').value);
+   check(portable.schema===2,'rollback-compatible recovery payload');
    check(verified.attempts===1,'backup includes attempt');
    const browserFile=new File([file.text],file.filename,{type:'application/json'});
    check((await recovery.verifyLocalRecoveryV2(await browserFile.text())).sha256===verified.sha256,'File API SHA256');
@@ -106,7 +112,7 @@ function browserMain(MODULES,seed){
   }else throw Error('Unknown browser QA phase');
  })().catch(err=>finish('FAIL',{error:String(err),stack:String(err?.stack).slice(0,750)}));
 }
-const init='('+browserMain.toString()+')('+JSON.stringify(modules)+','+JSON.stringify(seed)+')';
+const init='('+browserMain.toString()+')('+JSON.stringify(modules)+','+JSON.stringify(seed)+','+(process.argv.includes('--deduplicate')?3:2)+')';
 const html='<!doctype html><html><head><meta charset="utf-8"></head><body><div id="result">STARTED</div><script>'+init.replaceAll('</script>','<\\/script>')+'</script></body></html>';
 const candidates=['google-chrome','google-chrome-stable','chromium','chromium-browser'];
 let chrome='';

@@ -1,5 +1,5 @@
 import {verifyInteractiveRecord} from '../../domain/interactive-release';
-import {decodePackageDocument,retainReferencedLessons} from '../../domain/storage-retention';
+import {decodePackageDocument,retainReferencedLessons,verifyRetainedPackageDigests} from '../../domain/storage-retention';
 import {emptyLessonDrafts} from '../../domain/empty-lesson-drafts';
 import {englishNativeBrowserStore} from './lossless-browser-storage';
 
@@ -88,12 +88,19 @@ export async function exportLocalRecoveryV2():Promise<{
  if(JSON.stringify(entries)!==JSON.stringify(again))
   throw Error('Learning data changed during export. Close other learning tabs and export again.');
  const validation=assertSourceAvailable(entries);
- const checksum=await sha256(JSON.stringify(entries));
+ const portable=await Promise.all(entries.map(async e=>{
+  if(e.key!==PREFIX+':academic:packages')return e;
+  const raw=JSON.parse(e.value);
+  await verifyRetainedPackageDigests(raw);
+  const decoded=decodePackageDocument(raw);
+  return decoded.schema===3?{...e,value:JSON.stringify({schema:2,retention:true,records:decoded.records})}:e;
+ }));
+ const checksum=await sha256(JSON.stringify(portable));
  assertNoUnknownEnglishKeys(storage);
  if(JSON.stringify(entriesIn(storage))!==JSON.stringify(entries))
   throw Error('Learning data changed during export. Close other learning tabs and export again.');
  const file:RecoveryFile={format:'g-learning-english.recovery',schemaVersion:2,
-  exportedAt:new Date().toISOString(),entries,sha256:checksum};
+  exportedAt:new Date().toISOString(),entries:portable,sha256:checksum};
  const text=JSON.stringify(file,null,2)+'\n';
  if(bytes(text)>RECOVERY_MAX_BYTES)throw Error('Complete recovery file exceeds the 25 MB safety limit.');
  return {filename:RECOVERY_FILENAME,text,bytes:bytes(text),versions:validation.versions,attempts:validation.attempts};
@@ -122,6 +129,7 @@ async function parseRecovery(text:string){
  const scope=assertSourceAvailable(file.entries);
  const packages=file.entries.find((r:Entry)=>r.key===PREFIX+':academic:packages')!;
  const canonical=(v:any):any=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+ await verifyRetainedPackageDigests(JSON.parse(packages.value));
  for(const row of decodePackageDocument(JSON.parse(packages.value)).records)
   await verifyInteractiveRecord(row,v=>sha256(JSON.stringify(canonical(v))));
  return {file,scope};

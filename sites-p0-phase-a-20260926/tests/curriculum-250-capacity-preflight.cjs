@@ -24,6 +24,9 @@ const {academicService,sourceDigest}
 // Opt-in exact Batch 02 source/retention probe. No production import or cap change.
 if(process.argv.includes('--batch02-exact')){
  const {englishLosslessStore,estimateEnglishLocalStorage}=require(path.join(root,target,'infrastructure/browser/lossless-browser-storage.js'));
+ const {decodePackageDocument,verifyRetainedPackageDigests}=require(path.join(root,target,'domain/storage-retention.js'));
+ const deduplicated=process.argv.includes('--deduplicate');
+ const format=deduplicated?3:2;
  const {interactiveReleases,verifyInteractiveRecord}=require(path.join(root,target,'domain/interactive-release.js'));
  const old=require('../content/curriculum-1.40.1-candidate.json');
  const current=require('../content/curriculum-1.41.0-candidate.json');
@@ -109,13 +112,17 @@ if(process.argv.includes('--batch02-exact')){
   const legacy252Unbounded=estimateEnglishLocalStorage(legacySim);
   assert.equal((await svc.catalog()).version,'1.41.0');
   const beforeRetention=new Map(native.map);
-  const proposal=await repo.previewRetention();
-  await assert.rejects(()=>repo.compactRetention(proposal.token,false));
+  const proposal=await repo.previewRetention(format);
+  await assert.rejects(()=>repo.compactRetention(proposal.token,false,format));
+  if(deduplicated)await assert.rejects(()=>repo.compactRetention(proposal.token,true,2),/Preview again/);
   assert.deepEqual(native.map,beforeRetention);
-  await repo.compactRetention(proposal.token,true);
+  await repo.compactRetention(proposal.token,true,format);
   assert.deepEqual(await repo.attempts(owner),history);assert.equal(storage.getItem(stateKey),state);
   const retained=estimateEnglishLocalStorage(native);
-  const records=JSON.parse(storage.getItem(key)).records;
+  const rawRetained=JSON.parse(storage.getItem(key));
+  assert.equal(rawRetained.schema,format);
+  await verifyRetainedPackageDigests(rawRetained);
+  const records=decodePackageDocument(rawRetained).records;
   assert.equal(records.find(r=>r.version===old.schema_version).source.lessons.length,50);
   for(const row of records)await verifyInteractiveRecord(row,sourceDigest);
   const sim=new QuotaStorage();sim.map=new Map(native.map);
@@ -125,14 +132,43 @@ if(process.argv.includes('--batch02-exact')){
   assert.deepEqual(sim.map,retainedBefore);assert.deepEqual(sim.writes,[]);
   sim.max=5*1024*1024;await r.addPackage(fixture);
   assert.deepEqual(await r.attempts(owner),history);assert.equal(wrapped.getItem(stateKey),state);
-  const data=JSON.parse(wrapped.getItem(key));
+  const rawData=JSON.parse(wrapped.getItem(key));
+  assert.equal(rawData.schema,format);
+  await verifyRetainedPackageDigests(rawData);
+  const data=decodePackageDocument(rawData);
   assert.equal(data.records.find(row=>row.version===exact.schema_version).source.lessons.length,252);
   for(const v of [old.schema_version,current.schema_version]){const row=data.records.find(x=>x.version===v);await verifyInteractiveRecord(row,sourceDigest)}
   assert.equal(data.records.find(row=>row.version===old.schema_version).source.lessons.length,50);
   assert.equal(data.records.find(row=>row.version===current.schema_version).source.lessons.length,20);
   for(const [k,v] of retainedBefore)if(k!==key)assert.equal(sim.getItem(k),v);
+  assert.deepEqual(data.records.find(row=>row.version===exact.schema_version).source,exact);
+  for(const [version,original] of [[old.schema_version,old],[current.schema_version,current]]){
+   const saved=data.records.find(row=>row.version===version);
+   assert.deepEqual(saved.source.lessons,original.lessons.filter(l=>history.some(a=>a.version===version&&a.lessonId===l.id)));
+   assert.deepEqual(saved.source.rubrics,original.rubrics);
+  }
+  let uniqueLessonPayloads=null,logicalLessonReferences=null;
+  if(deduplicated){
+   uniqueLessonPayloads=Object.keys(rawData.lessonsByDigest).length;
+   logicalLessonReferences=data.records.reduce((n,r)=>n+r.source.lessons.length,0);
+   assert(uniqueLessonPayloads<logicalLessonReferences,'unchanged lessons share a digest');
+   const wrong=structuredClone(rawData),ref=wrong.records[0].source.lessons[0];
+   delete wrong.lessonsByDigest[ref];
+   assert.throws(()=>decodePackageDocument(wrong),/Invalid retained/);
+   const corrupted=structuredClone(rawData);
+   corrupted.lessonsByDigest[ref].title+=' changed';
+   await assert.rejects(()=>verifyRetainedPackageDigests(corrupted),/digest mismatch/);
+   // Different content with the same stable lesson ID cannot collapse into one payload.
+   const changed=structuredClone(exact),original=changed.lessons[0];
+   original.title+=' (synthetic revision)';
+   const changedRow={...fixture,version:'1.99.1',digest:await sourceDigest({...changed,schema_version:'1.99.1'}),source:{...changed,schema_version:'1.99.1'}};
+   const {encodeRetainedPackages}=require(path.join(root,target,'domain/storage-retention.js'));
+   const revisionDoc=await encodeRetainedPackages([fixture,changedRow]);
+   assert.notEqual(revisionDoc.records[0].source.lessons[0],revisionDoc.records[1].source.lessons[0]);
+   assert.equal(Object.keys(revisionDoc.lessonsByDigest).length,253);
+  }
   const retained252=estimateEnglishLocalStorage(sim);
-  console.log(JSON.stringify({gate:'EXACT_BATCH02_STORAGE_PREFLIGHT',result:'PASS_SCOPE_ONLY',legacy,retained,legacy252Fits,legacy252,legacy252Unbounded,retained252,attempts:history.length,quotaFailureAtomic:true,importerRejected252:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
+  console.log(JSON.stringify({gate:'EXACT_BATCH02_STORAGE_PREFLIGHT',result:'PASS_SCOPE_ONLY',legacy,retained,legacy252Fits,legacy252,legacy252Unbounded,retained252,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,importerRejected252:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
  })().catch(e=>{console.error(e);process.exitCode=1});
  return;
 }

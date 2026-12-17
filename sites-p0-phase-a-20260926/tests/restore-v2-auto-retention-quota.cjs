@@ -9,7 +9,7 @@ cp.execFileSync(process.execPath,['node_modules/typescript/bin/tsc',
  {cwd:root,stdio:'inherit'});
 fs.writeFileSync(path.join(root,out,'package.json'),'{"type":"commonjs"}');
 const recovery=require('../'+out+'/infrastructure/browser/local-recovery.js');
-const {retainReferencedLessons}=require('../'+out+'/domain/storage-retention.js');
+const {retainReferencedLessons,encodeRetainedPackages,decodePackageDocument}=require('../'+out+'/domain/storage-retention.js');
 const source1=require('../content/curriculum-1.11.0-candidate.json');
 const source2=require('../content/curriculum-1.18.0-candidate.json');
 const source3=require('../content/curriculum-1.18.1-candidate.json');
@@ -88,6 +88,32 @@ function used(e){return e.reduce((n,x)=>n+2*(x.key.length+x.value.length),0)}
  assert.equal(exported.attempts,73);
  assert.equal(exported.versions,2);
  assert.equal((await recovery.verifyLocalRecoveryV2(exported.text)).attempts,73);
+ if(process.argv.includes('--deduplicate')){
+  const doc=await encodeRetainedPackages(saved.records);
+  target.limit=Infinity;
+  target.setItem(contentKey,JSON.stringify(doc));
+  const before=new Map(target.items);
+  const portable=await recovery.exportLocalRecoveryV2();
+  assert.deepEqual(target.items,before,'export never rewrites data');
+  assert.equal((await recovery.verifyLocalRecoveryV2(portable.text)).attempts,73);
+  const payload=JSON.parse(JSON.parse(portable.text).entries.find(e=>e.key===contentKey).value);
+  assert.equal(payload.schema,2,'older recovery reader remains compatible');
+  assert.deepEqual(payload.records,decodePackageDocument(doc).records);
+  const empty=new Store();global.window={localStorage:empty};
+  const preview=await recovery.previewLocalRecoveryV2(portable.text);
+  assert.equal(preview.valid,true);
+  await recovery.restoreLocalRecoveryV2(portable.text,preview.token,true);
+  assert.equal(JSON.parse(empty.getItem(contentKey)).schema,2);
+  for(const k of [attemptsKey,otherKey,stateKey])assert.equal(empty.getItem(k),target.getItem(k));
+  assert.deepEqual(JSON.parse(empty.getItem(contentKey)).records,payload.records);
+  global.window={localStorage:target};
+  const damaged=structuredClone(doc);
+  damaged.lessonsByDigest[damaged.records[0].source.lessons[0]].title+=' altered';
+  target.setItem(contentKey,JSON.stringify(damaged));
+  await assert.rejects(()=>recovery.exportLocalRecoveryV2(),/digest mismatch/);
+  target.setItem(contentKey,JSON.stringify(doc));
+  console.log(JSON.stringify({gate:'DEDUP_PORTABLE_V2_RECOVERY',result:'PASS',attempts:73,sourceUnchanged:true,corruptDigestBlocked:true}));
+ }
  assert.equal((await recovery.previewLocalRecoveryV2(text)).valid,false,
   'Repeated Restore must never overwrite real learner work');
  console.log(JSON.stringify({result:'PASS',gate:'restore-auto-retention-quota',
