@@ -10,7 +10,7 @@ const {mapSeed,validateSeed,MAX_CURRICULUM_LESSONS}=require('../domain/academic.
 const {validateContent}=require('../domain/content-model.ts');
 const {interactiveReleases,requireBinding,verifyInteractiveRecord}=require('../domain/interactive-release.ts');
 const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
-const {todayLearningPath}=require('../domain/today-learning-path.ts');
+const {todayLearningPath,nextLessonAfterResult}=require('../domain/today-learning-path.ts');
 const {resolvePilotLesson,pilotEvidenceDisposition}=require('../domain/interactive-pilot-runtime.ts');
 const {resolveListeningAudio}=require('../domain/foundation-audio.ts');
 const old=require('../content/curriculum-1.41.0-candidate.json'),source=require('../.sites-runtime/curriculum2-stage3/runtime-candidate.json');
@@ -45,6 +45,19 @@ const pkg=(s,d)=>({id:s.package_id,version:s.schema_version,digest:d,source:s,bu
  assert.equal(guide.mappedLessonCount,265);assert.equal(guide.unmappedLessons.length,0);assert.equal(guide.units.length,60);
  for(const [id,unit] of Object.entries(stage.navigation))assert(guide.units.find(u=>u.id===unit).lessons.some(l=>l.id===id),id);
  assert.equal(unitGuideForCatalog(catalog.lessons,catalog.course.sequence,old.schema_version).mappedLessonCount,250);
+ const allPlan=todayLearningPath(catalog);
+ assert.equal(allPlan.availableUnits.length,60);
+ for(const unit of unitGuideForCatalog(catalog.lessons,catalog.course.sequence,catalog.curriculum1Projection).units){
+  assert.equal(todayLearningPath(catalog,undefined,unit.id).learn?.lesson.id,unit.lessons[0].id,'Exact Stage 3 Unit path: '+unit.id);
+ }
+ // A prior scored version remains a review target; new result navigation
+ // must still find an unattempted lesson in the same skill.
+ const first=catalog.lessons.find(l=>l.id==='LIS-A1-07');
+ const history={id:'old-attempt',lessonId:first.id,version:'1.41.0',createdAt:1,status:'scored',results:[{id:'q',correct:false}]};
+ const withHistory={...catalog,attempts:[history]};
+ assert.equal(todayLearningPath(withHistory,'listening').review?.attempt?.id,history.id);
+ const next=nextLessonAfterResult(withHistory,first.id,'listening');
+ assert(next&&next.lesson.id!==first.id&&next.lesson.module==='listening');
  const plan=todayLearningPath({...catalog,lessons:catalog.lessons.filter(l=>l.id==='LIS-B2-05')},'listening');
  assert.equal(plan.learn.lesson.id,'LIS-B2-05');assert.equal(plan.focusUnit,'B2-U04');
  assert.deepEqual(await service.lesson('LIS-A1-07',old.schema_version),previousView);

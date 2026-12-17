@@ -22,7 +22,7 @@ execFileSync(process.execPath,[
  '--resolveJsonModule','--esModuleInterop','--skipLibCheck'
 ],{cwd:root,stdio:'inherit'});
 fs.writeFileSync(path.join(root,out,'package.json'),'{"type":"commonjs"}');
-const {todayLearningPath,primaryUnitForLesson}=require('../'+out+'/domain/today-learning-path.js');
+const {todayLearningPath,primaryUnitForLesson,nextLessonAfterResult}=require('../'+out+'/domain/today-learning-path.js');
 const {lessonProgressForLesson,summarizeLessonProgress}=require('../'+out+'/domain/attempt-navigation.js');
 const lessons=seed.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
 const course={sequence:seed.course.sequence};
@@ -75,6 +75,33 @@ assert.equal(proposedToday.learn?.lesson.id,'VOC-B2-01',
  'Once genuinely imported, candidate Unit placement becomes navigable');
 assert.equal(todayLearningPath({lessons:[],attempts:[],course}).learn,undefined);
 assert.equal(todayLearningPath({lessons:[],attempts:[],course}).availableUnits.length,0);
+// The exact bound current catalog must share every Unit with Unit Browser;
+ // older packages without the verified marker must not activate new placement.
+const {unitGuideForCatalog}=require('../'+out+'/domain/unit-guide-60.js');
+for(const version of ['1.40.1','1.41.0']){
+ const source=require('../content/curriculum-'+version+'-candidate.json');
+ const ls=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
+ const c={lessons:ls,attempts:[],course:{sequence:source.course.sequence},curriculum1Projection:version};
+ const guide=unitGuideForCatalog(ls,c.course.sequence,version);
+ const plan=todayLearningPath(c);
+ assert.equal(guide.mappedLessonCount,ls.length);
+ assert.equal(plan.availableUnits.length,60);
+ for(const unit of guide.units){
+  assert.equal(todayLearningPath(c,undefined,unit.id).learn?.lesson.id,unit.lessons[0].id);
+ }
+}
+const a={id:'LIS-A1-07',title:'Newly available listening',module:'listening',cefr:'A1',minutes:20};
+const b={id:'LIS-B2-01',title:'Another Unit',module:'listening',cefr:'B2',minutes:20};
+const c={id:'GRA-A1-01',title:'Grammar',module:'grammar',cefr:'A1',minutes:20};
+const pathCatalog={lessons:[a,b,c],curriculum1Projection:'1.41.0',course:{sequence:[a.id,c.id,b.id]},attempts:[{id:'historical',lessonId:a.id,version:'1.40.1',createdAt:1,status:'scored',results:[{id:'q',correct:false}]}]};
+const dailyPath=todayLearningPath(pathCatalog,'listening');
+assert.equal(dailyPath.review.attempt.version,'1.40.1','Keep original review and lesson identity');
+assert.equal(dailyPath.learn.lesson.id,b.id,'Completed Unit must not stall the next available lesson');
+assert.equal(nextLessonAfterResult(pathCatalog,a.id,'listening').lesson.id,b.id,'Never cross skill or repeat a previous attempt');
+assert.equal(todayLearningPath(pathCatalog,'listening',dailyPath.focusUnit).learn,undefined,'Explicit Unit scope does not silently expand');
+assert.equal(nextLessonAfterResult({...pathCatalog,attempts:[...pathCatalog.attempts,{id:'b-attempt',lessonId:b.id,version:'1.41.0',createdAt:2,status:'scored',results:[{id:'q',correct:true}]}]},a.id,'listening'),undefined,'All attempted: do not restart automatically');
+assert.equal(todayLearningPath({...pathCatalog,attempts:[{...pathCatalog.attempts[0],results:[{id:'format',correct:false,outcome:'format-only'}]}]},'listening').review,undefined,'Format check is not a knowledge mistake');
+assert.equal(todayLearningPath({...pathCatalog,curriculum1Projection:undefined},'listening').availableUnits.includes(dailyPath.focusUnit),false,'Unbound placement is not exposed');
 // Progress counts unique lessons and distinguishes submissions from drafts/unassessed work.
 const five=lessons.slice(0,5),[one,two,three,four,fiveLesson]=five;
 const records=[
