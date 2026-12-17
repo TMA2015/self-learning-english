@@ -26,6 +26,7 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
  const {englishLosslessStore,estimateEnglishLocalStorage}=require(path.join(root,target,'infrastructure/browser/lossless-browser-storage.js'));
  const {decodePackageDocument,verifyRetainedPackageDigests}=require(path.join(root,target,'domain/storage-retention.js'));
  const stage3=process.argv.includes('--stage3-exact');
+ const runtimeExact=stage3&&process.argv.includes('--runtime-exact');
  const targetCount=stage3?265:252, targetActivities=stage3?1678:1598;
  const deduplicated=process.argv.includes('--deduplicate');
  const format=deduplicated?3:2;
@@ -50,9 +51,9 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
  const delta=require('../content/batches/curriculum2-b1-batch02-integration.json');
  const make=()=>{
   if(stage3){
-   execFileSync(process.execPath,['scripts/compose-curriculum2-stage3.cjs'],{cwd:root,stdio:'inherit'});
-   const s=JSON.parse(fs.readFileSync(path.join(root,'.sites-runtime/curriculum2-stage3/capacity-fixture.json'),'utf8'));
-   assert.equal(s.status,'CAPACITY_QA_ONLY_NOT_FOR_RELEASE');
+   execFileSync(process.execPath,[runtimeExact?'scripts/compose-stage3-runtime.cjs':'scripts/compose-curriculum2-stage3.cjs'],{cwd:root,stdio:'inherit'});
+   const s=JSON.parse(fs.readFileSync(path.join(root,runtimeExact?'.sites-runtime/curriculum2-stage3/runtime-candidate.json':'.sites-runtime/curriculum2-stage3/capacity-fixture.json'),'utf8'));
+   assert.equal(s.status,runtimeExact?'STAGING_ONLY_NOT_RELEASED':'CAPACITY_QA_ONLY_NOT_FOR_RELEASE');
    assert.equal(s.lessons.length,targetCount);
    assert.equal(s.lessons.flatMap(l=>l.activities).length,targetActivities);
    assert.deepEqual(s.lessons.filter(l=>current.lessons.some(c=>c.id===l.id)),current.lessons);
@@ -108,6 +109,7 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
   assert.equal(history.length,140);
   const legacy=estimateEnglishLocalStorage(native);
   const exact=make(),errors=validateSeed(exact);
+  if(runtimeExact)assert.equal(await sourceDigest(exact),require('../content/curriculum2-stage3-runtime.json').packageDigest);
   assert(errors.some(x=>/250 lessons/.test(x)),'Existing importer must reject oversized fixture before storage');
   if(stage3){
    // Override only the compiled CommonJS export in this disposable test process.
@@ -190,7 +192,14 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
    assert.equal(Object.keys(revisionDoc.lessonsByDigest).length,targetCount+1);
   }
   const retained252=estimateEnglishLocalStorage(sim);
-  let withRawSupportReserve=null;
+  let withRawSupportReserve=null,withRuntimeDeliveryReserve=null;
+  if(runtimeExact){
+   const exactRuntimeReserve=JSON.stringify(require('../content/curriculum2-stage3-delivery.json'));
+   const reserveSim=new QuotaStorage();reserveSim.map=new Map(sim.map);reserveSim.max=sim.max;
+   reserveSim.setItem('SYNTHETIC_EXACT_RUNTIME_DELIVERY_RESERVE_ONLY',exactRuntimeReserve);
+   withRuntimeDeliveryReserve={serializedUtf16:size(reserveSim.map)-retained252.utf16Bytes,totalSimulatedUtf16:size(reserveSim.map),keys:reserveSim.length};
+   assert(withRuntimeDeliveryReserve.totalSimulatedUtf16<=reserveSim.max);
+  }
   if(stage3){
    // Stress-only reserve for not-yet-integrated supplements: serialized
    // wrapper, all full transfer packets, and the full Batch02 staging delta.
@@ -205,7 +214,7 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
    assert(withRawSupportReserve.totalSimulatedUtf16<=sim.max);
    assert.deepEqual(await r.attempts(owner),history);assert.equal(wrapped.getItem(stateKey),state);
   }
-  console.log(JSON.stringify({gate:stage3?'STAGE3_SOURCE_PROJECTION_STORAGE_PREFLIGHT':'EXACT_BATCH02_STORAGE_PREFLIGHT',targetCount,targetActivities,fullSchemaAtTestCeiling:stage3,result:'PASS_SCOPE_ONLY',legacy,retained,legacyTargetFits:legacy252Fits,legacyTarget:legacy252,legacyTargetUnbounded:legacy252Unbounded,retainedTarget:retained252,...(!stage3?{legacy252Fits,legacy252,legacy252Unbounded,retained252,importerRejected252:true}:{}),withRawSupportReserve,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,importerRejectedOversize:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
+  console.log(JSON.stringify({gate:runtimeExact?'STAGE3_EXACT_RUNTIME_STORAGE_PREFLIGHT':stage3?'STAGE3_SOURCE_PROJECTION_STORAGE_PREFLIGHT':'EXACT_BATCH02_STORAGE_PREFLIGHT',targetCount,targetActivities,fullSchemaAtTestCeiling:stage3,result:'PASS_SCOPE_ONLY',legacy,retained,legacyTargetFits:legacy252Fits,legacyTarget:legacy252,legacyTargetUnbounded:legacy252Unbounded,retainedTarget:retained252,...(!stage3?{legacy252Fits,legacy252,legacy252Unbounded,retained252,importerRejected252:true}:{}),withRawSupportReserve,withRuntimeDeliveryReserve,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,importerRejectedOversize:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
  })().catch(e=>{console.error(e);process.exitCode=1});
  return;
 }

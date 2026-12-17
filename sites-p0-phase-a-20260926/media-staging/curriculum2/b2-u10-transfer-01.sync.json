@@ -1,0 +1,3345 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "B2-U10-TRANSFER-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "b2-u10-transfer-01.mp3",
+  "duration_sec": 79.354,
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "acoustic_island_dp",
+    "word_method": "estimated",
+    "confidence": "medium",
+    "word_confidence": "medium",
+    "highlight_granularity": "word",
+    "rms_segment_count": 17,
+    "detected_island_count": 28,
+    "rejected_noise_count": 1,
+    "parsed_sentence_count": 17,
+    "turn_count": 6,
+    "word_reliable_count": 8,
+    "sentence_fallback_count": 9,
+    "audio_duration_source": "wav_processed",
+    "mean_abs_log_err": 0.096,
+    "subsplit_count": 0,
+    "cross_turn_share_verified": true
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "The club recorded fewer moth sightings on the second evening. Some pupils wondered whether that meant there were fewer moths in the garden. How should we explain the difference to visitors?",
+      "speechStartSec": 0.005,
+      "speechEndSec": 11.12,
+      "pauseEndSec": 11.565,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 0,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "The club recorded fewer moth sightings on the second evening.",
+          "speechStartSec": 0.005,
+          "speechEndSec": 3.78,
+          "pauseEndSec": 4.195,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 0.005,
+              "endSec": 0.252,
+              "estimated": true
+            },
+            {
+              "text": "club",
+              "startSec": 0.252,
+              "endSec": 0.547,
+              "estimated": true
+            },
+            {
+              "text": "recorded",
+              "startSec": 0.547,
+              "endSec": 1.034,
+              "estimated": true
+            },
+            {
+              "text": "fewer",
+              "startSec": 1.034,
+              "endSec": 1.446,
+              "estimated": true
+            },
+            {
+              "text": "moth",
+              "startSec": 1.446,
+              "endSec": 1.741,
+              "estimated": true
+            },
+            {
+              "text": "sightings",
+              "startSec": 1.741,
+              "endSec": 2.253,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 2.253,
+              "endSec": 2.5,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 2.5,
+              "endSec": 2.748,
+              "estimated": true
+            },
+            {
+              "text": "second",
+              "startSec": 2.748,
+              "endSec": 3.185,
+              "estimated": true
+            },
+            {
+              "text": "evening.",
+              "startSec": 3.185,
+              "endSec": 3.78,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "Some pupils wondered whether that meant there were fewer moths in the garden.",
+          "speechStartSec": 4.195,
+          "speechEndSec": 8.32,
+          "pauseEndSec": 8.74,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "Some",
+              "startSec": 4.195,
+              "endSec": 4.46,
+              "estimated": true
+            },
+            {
+              "text": "pupils",
+              "startSec": 4.46,
+              "endSec": 4.854,
+              "estimated": true
+            },
+            {
+              "text": "wondered",
+              "startSec": 4.854,
+              "endSec": 5.292,
+              "estimated": true
+            },
+            {
+              "text": "whether",
+              "startSec": 5.292,
+              "endSec": 5.708,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 5.708,
+              "endSec": 5.973,
+              "estimated": true
+            },
+            {
+              "text": "meant",
+              "startSec": 5.973,
+              "endSec": 6.26,
+              "estimated": true
+            },
+            {
+              "text": "there",
+              "startSec": 6.26,
+              "endSec": 6.548,
+              "estimated": true
+            },
+            {
+              "text": "were",
+              "startSec": 6.548,
+              "endSec": 6.786,
+              "estimated": true
+            },
+            {
+              "text": "fewer",
+              "startSec": 6.786,
+              "endSec": 7.158,
+              "estimated": true
+            },
+            {
+              "text": "moths",
+              "startSec": 7.158,
+              "endSec": 7.445,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 7.445,
+              "endSec": 7.668,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 7.668,
+              "endSec": 7.89,
+              "estimated": true
+            },
+            {
+              "text": "garden.",
+              "startSec": 7.89,
+              "endSec": 8.32,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "How should we explain the difference to visitors?",
+          "speechStartSec": 8.74,
+          "speechEndSec": 11.12,
+          "pauseEndSec": 11.565,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "How",
+              "startSec": 8.74,
+              "endSec": 8.953,
+              "estimated": true
+            },
+            {
+              "text": "should",
+              "startSec": 8.953,
+              "endSec": 9.219,
+              "estimated": true
+            },
+            {
+              "text": "we",
+              "startSec": 9.219,
+              "endSec": 9.411,
+              "estimated": true
+            },
+            {
+              "text": "explain",
+              "startSec": 9.411,
+              "endSec": 9.769,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 9.769,
+              "endSec": 9.961,
+              "estimated": true
+            },
+            {
+              "text": "difference",
+              "startSec": 9.961,
+              "endSec": 10.448,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 10.448,
+              "endSec": 10.64,
+              "estimated": true
+            },
+            {
+              "text": "visitors?",
+              "startSec": 10.64,
+              "endSec": 11.12,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "I'd start by explaining how the observations were made. The sheet shows only the moths that were noticed there during those short visits. It doesn't tell us how many were elsewhere in the garden. A change in the count might reflect the observation conditions, not just a change in the number of moths.",
+      "speechStartSec": 11.565,
+      "speechEndSec": 28.445,
+      "pauseEndSec": 29.135,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 3,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "I'd start by explaining how the observations were made.",
+          "speechStartSec": 11.565,
+          "speechEndSec": 15.225,
+          "pauseEndSec": 15.66,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "I'd",
+              "startSec": 11.565,
+              "endSec": 11.864,
+              "estimated": true
+            },
+            {
+              "text": "start",
+              "startSec": 11.864,
+              "endSec": 12.211,
+              "estimated": true
+            },
+            {
+              "text": "by",
+              "startSec": 12.211,
+              "endSec": 12.48,
+              "estimated": true
+            },
+            {
+              "text": "explaining",
+              "startSec": 12.48,
+              "endSec": 13.165,
+              "estimated": true
+            },
+            {
+              "text": "how",
+              "startSec": 13.165,
+              "endSec": 13.464,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 13.464,
+              "endSec": 13.733,
+              "estimated": true
+            },
+            {
+              "text": "observations",
+              "startSec": 13.733,
+              "endSec": 14.573,
+              "estimated": true
+            },
+            {
+              "text": "were",
+              "startSec": 14.573,
+              "endSec": 14.861,
+              "estimated": true
+            },
+            {
+              "text": "made.",
+              "startSec": 14.861,
+              "endSec": 15.225,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "The sheet shows only the moths that were noticed there during those short visits.",
+          "speechStartSec": 15.66,
+          "speechEndSec": 19.955,
+          "pauseEndSec": 20.395,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 15.66,
+              "endSec": 15.874,
+              "estimated": true
+            },
+            {
+              "text": "sheet",
+              "startSec": 15.874,
+              "endSec": 16.151,
+              "estimated": true
+            },
+            {
+              "text": "shows",
+              "startSec": 16.151,
+              "endSec": 16.427,
+              "estimated": true
+            },
+            {
+              "text": "only",
+              "startSec": 16.427,
+              "endSec": 16.762,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 16.762,
+              "endSec": 16.977,
+              "estimated": true
+            },
+            {
+              "text": "moths",
+              "startSec": 16.977,
+              "endSec": 17.253,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 17.253,
+              "endSec": 17.508,
+              "estimated": true
+            },
+            {
+              "text": "were",
+              "startSec": 17.508,
+              "endSec": 17.737,
+              "estimated": true
+            },
+            {
+              "text": "noticed",
+              "startSec": 17.737,
+              "endSec": 18.137,
+              "estimated": true
+            },
+            {
+              "text": "there",
+              "startSec": 18.137,
+              "endSec": 18.414,
+              "estimated": true
+            },
+            {
+              "text": "during",
+              "startSec": 18.414,
+              "endSec": 18.792,
+              "estimated": true
+            },
+            {
+              "text": "those",
+              "startSec": 18.792,
+              "endSec": 19.069,
+              "estimated": true
+            },
+            {
+              "text": "short",
+              "startSec": 19.069,
+              "endSec": 19.345,
+              "estimated": true
+            },
+            {
+              "text": "visits.",
+              "startSec": 19.46,
+              "endSec": 19.955,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "It doesn't tell us how many were elsewhere in the garden.",
+          "speechStartSec": 20.395,
+          "speechEndSec": 22.845,
+          "pauseEndSec": 23.265,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "It",
+              "startSec": 20.395,
+              "endSec": 20.56,
+              "estimated": true
+            },
+            {
+              "text": "doesn't",
+              "startSec": 20.56,
+              "endSec": 20.79,
+              "estimated": true
+            },
+            {
+              "text": "tell",
+              "startSec": 20.79,
+              "endSec": 20.987,
+              "estimated": true
+            },
+            {
+              "text": "us",
+              "startSec": 20.987,
+              "endSec": 21.171,
+              "estimated": true
+            },
+            {
+              "text": "how",
+              "startSec": 21.171,
+              "endSec": 21.355,
+              "estimated": true
+            },
+            {
+              "text": "many",
+              "startSec": 21.355,
+              "endSec": 21.614,
+              "estimated": true
+            },
+            {
+              "text": "were",
+              "startSec": 21.614,
+              "endSec": 21.791,
+              "estimated": true
+            },
+            {
+              "text": "elsewhere",
+              "startSec": 21.791,
+              "endSec": 22.195,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 22.195,
+              "endSec": 22.361,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 22.361,
+              "endSec": 22.526,
+              "estimated": true
+            },
+            {
+              "text": "garden.",
+              "startSec": 22.526,
+              "endSec": 22.845,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "A change in the count might reflect the observation conditions, not just a change in the number of moths.",
+          "speechStartSec": 23.265,
+          "speechEndSec": 28.445,
+          "pauseEndSec": 29.135,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "A",
+              "startSec": 23.265,
+              "endSec": 23.459,
+              "estimated": true
+            },
+            {
+              "text": "change",
+              "startSec": 23.459,
+              "endSec": 23.729,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 23.729,
+              "endSec": 23.923,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 23.923,
+              "endSec": 24.117,
+              "estimated": true
+            },
+            {
+              "text": "count",
+              "startSec": 24.117,
+              "endSec": 24.367,
+              "estimated": true
+            },
+            {
+              "text": "might",
+              "startSec": 24.367,
+              "endSec": 24.617,
+              "estimated": true
+            },
+            {
+              "text": "reflect",
+              "startSec": 24.617,
+              "endSec": 24.98,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 24.98,
+              "endSec": 25.174,
+              "estimated": true
+            },
+            {
+              "text": "observation",
+              "startSec": 25.174,
+              "endSec": 25.76,
+              "estimated": true
+            },
+            {
+              "text": "conditions,",
+              "startSec": 25.76,
+              "endSec": 26.32,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 26.32,
+              "endSec": 26.535,
+              "estimated": true
+            },
+            {
+              "text": "just",
+              "startSec": 26.535,
+              "endSec": 26.766,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 26.766,
+              "endSec": 26.96,
+              "estimated": true
+            },
+            {
+              "text": "change",
+              "startSec": 27.08,
+              "endSec": 27.329,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 27.329,
+              "endSec": 27.509,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 27.509,
+              "endSec": 27.688,
+              "estimated": true
+            },
+            {
+              "text": "number",
+              "startSec": 27.688,
+              "endSec": 28.005,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 28.005,
+              "endSec": 28.185,
+              "estimated": true
+            },
+            {
+              "text": "moths.",
+              "startSec": 28.185,
+              "endSec": 28.445,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Would you mention the wind? The pupils also started at a different time.",
+      "speechStartSec": 29.135,
+      "speechEndSec": 33.43,
+      "pauseEndSec": 33.855,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 7,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "Would you mention the wind?",
+          "speechStartSec": 29.135,
+          "speechEndSec": 30.425,
+          "pauseEndSec": 30.85,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Would",
+              "startSec": 29.135,
+              "endSec": 29.366,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 29.366,
+              "endSec": 29.587,
+              "estimated": true
+            },
+            {
+              "text": "mention",
+              "startSec": 29.587,
+              "endSec": 29.958,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 29.958,
+              "endSec": 30.156,
+              "estimated": true
+            },
+            {
+              "text": "wind?",
+              "startSec": 30.156,
+              "endSec": 30.425,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "The pupils also started at a different time.",
+          "speechStartSec": 30.85,
+          "speechEndSec": 33.43,
+          "pauseEndSec": 33.855,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 30.85,
+              "endSec": 31.072,
+              "estimated": true
+            },
+            {
+              "text": "pupils",
+              "startSec": 31.072,
+              "endSec": 31.464,
+              "estimated": true
+            },
+            {
+              "text": "also",
+              "startSec": 31.464,
+              "endSec": 31.812,
+              "estimated": true
+            },
+            {
+              "text": "started",
+              "startSec": 31.812,
+              "endSec": 32.143,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 32.143,
+              "endSec": 32.365,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 32.365,
+              "endSec": 32.587,
+              "estimated": true
+            },
+            {
+              "text": "different",
+              "startSec": 32.587,
+              "endSec": 33.13,
+              "estimated": true
+            },
+            {
+              "text": "time.",
+              "startSec": 33.13,
+              "endSec": 33.43,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "Yes, both are worth noting, but we can't tell which, if either, affected the count. For a fairer comparison, I'd repeat the observations at the same time, for the same length of time, and record the conditions each evening. Even then, the results would describe sightings, not a complete count of the garden's moths.",
+      "speechStartSec": 33.855,
+      "speechEndSec": 53.71,
+      "pauseEndSec": 54.135,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 9,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "Yes, both are worth noting, but we can't tell which, if either, affected the count.",
+          "speechStartSec": 33.855,
+          "speechEndSec": 39.245,
+          "pauseEndSec": 39.675,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "Yes,",
+              "startSec": 33.855,
+              "endSec": 34.231,
+              "estimated": true
+            },
+            {
+              "text": "both",
+              "startSec": 34.231,
+              "endSec": 34.54,
+              "estimated": true
+            },
+            {
+              "text": "are",
+              "startSec": 34.54,
+              "endSec": 34.799,
+              "estimated": true
+            },
+            {
+              "text": "worth",
+              "startSec": 34.799,
+              "endSec": 35.134,
+              "estimated": true
+            },
+            {
+              "text": "noting,",
+              "startSec": 35.134,
+              "endSec": 35.68,
+              "estimated": true
+            },
+            {
+              "text": "but",
+              "startSec": 35.985,
+              "endSec": 36.224,
+              "estimated": true
+            },
+            {
+              "text": "we",
+              "startSec": 36.224,
+              "endSec": 36.463,
+              "estimated": true
+            },
+            {
+              "text": "can't",
+              "startSec": 36.463,
+              "endSec": 36.747,
+              "estimated": true
+            },
+            {
+              "text": "tell",
+              "startSec": 36.747,
+              "endSec": 37.031,
+              "estimated": true
+            },
+            {
+              "text": "which,",
+              "startSec": 37.031,
+              "endSec": 37.421,
+              "estimated": true
+            },
+            {
+              "text": "if",
+              "startSec": 37.421,
+              "endSec": 37.686,
+              "estimated": true
+            },
+            {
+              "text": "either,",
+              "startSec": 37.686,
+              "endSec": 38.189,
+              "estimated": true
+            },
+            {
+              "text": "affected",
+              "startSec": 38.189,
+              "endSec": 38.659,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 38.659,
+              "endSec": 38.898,
+              "estimated": true
+            },
+            {
+              "text": "count.",
+              "startSec": 38.898,
+              "endSec": 39.245,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "For a fairer comparison, I'd repeat the observations at the same time, for the same length of time, and record the conditions each evening.",
+          "speechStartSec": 39.675,
+          "speechEndSec": 48.08,
+          "pauseEndSec": 48.5,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "For",
+              "startSec": 39.675,
+              "endSec": 39.852,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 39.852,
+              "endSec": 40.029,
+              "estimated": true
+            },
+            {
+              "text": "fairer",
+              "startSec": 40.029,
+              "endSec": 40.342,
+              "estimated": true
+            },
+            {
+              "text": "comparison,",
+              "startSec": 40.342,
+              "endSec": 40.92,
+              "estimated": true
+            },
+            {
+              "text": "I'd",
+              "startSec": 41.15,
+              "endSec": 41.412,
+              "estimated": true
+            },
+            {
+              "text": "repeat",
+              "startSec": 41.412,
+              "endSec": 41.828,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 41.828,
+              "endSec": 42.063,
+              "estimated": true
+            },
+            {
+              "text": "observations",
+              "startSec": 42.063,
+              "endSec": 42.798,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 42.798,
+              "endSec": 43.034,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 43.034,
+              "endSec": 43.269,
+              "estimated": true
+            },
+            {
+              "text": "same",
+              "startSec": 43.269,
+              "endSec": 43.55,
+              "estimated": true
+            },
+            {
+              "text": "time,",
+              "startSec": 43.55,
+              "endSec": 43.91,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 44.17,
+              "endSec": 44.358,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 44.358,
+              "endSec": 44.545,
+              "estimated": true
+            },
+            {
+              "text": "same",
+              "startSec": 44.545,
+              "endSec": 44.769,
+              "estimated": true
+            },
+            {
+              "text": "length",
+              "startSec": 44.769,
+              "endSec": 45.03,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 45.03,
+              "endSec": 45.218,
+              "estimated": true
+            },
+            {
+              "text": "time,",
+              "startSec": 45.218,
+              "endSec": 45.505,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 45.84,
+              "endSec": 46.066,
+              "estimated": true
+            },
+            {
+              "text": "record",
+              "startSec": 46.066,
+              "endSec": 46.466,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 46.466,
+              "endSec": 46.692,
+              "estimated": true
+            },
+            {
+              "text": "conditions",
+              "startSec": 46.692,
+              "endSec": 47.267,
+              "estimated": true
+            },
+            {
+              "text": "each",
+              "startSec": 47.267,
+              "endSec": 47.536,
+              "estimated": true
+            },
+            {
+              "text": "evening.",
+              "startSec": 47.536,
+              "endSec": 48.08,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "Even then, the results would describe sightings, not a complete count of the garden's moths.",
+          "speechStartSec": 48.5,
+          "speechEndSec": 53.71,
+          "pauseEndSec": 54.135,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "Even",
+              "startSec": 48.5,
+              "endSec": 48.868,
+              "estimated": true
+            },
+            {
+              "text": "then,",
+              "startSec": 48.868,
+              "endSec": 49.227,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 49.227,
+              "endSec": 49.462,
+              "estimated": true
+            },
+            {
+              "text": "results",
+              "startSec": 49.462,
+              "endSec": 49.9,
+              "estimated": true
+            },
+            {
+              "text": "would",
+              "startSec": 49.9,
+              "endSec": 50.173,
+              "estimated": true
+            },
+            {
+              "text": "describe",
+              "startSec": 50.173,
+              "endSec": 50.635,
+              "estimated": true
+            },
+            {
+              "text": "sightings,",
+              "startSec": 50.635,
+              "endSec": 51.201,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 51.201,
+              "endSec": 51.461,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 51.461,
+              "endSec": 51.696,
+              "estimated": true
+            },
+            {
+              "text": "complete",
+              "startSec": 51.696,
+              "endSec": 52.158,
+              "estimated": true
+            },
+            {
+              "text": "count",
+              "startSec": 52.158,
+              "endSec": 52.461,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 52.461,
+              "endSec": 52.696,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 52.696,
+              "endSec": 52.931,
+              "estimated": true
+            },
+            {
+              "text": "garden's",
+              "startSec": 52.931,
+              "endSec": 53.369,
+              "estimated": true
+            },
+            {
+              "text": "moths.",
+              "startSec": 53.369,
+              "endSec": 53.71,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "What could a family do during a normal daytime visit, when the club isn't using the sheet?",
+      "speechStartSec": 54.135,
+      "speechEndSec": 58.9,
+      "pauseEndSec": 59.325,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 12,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "What could a family do during a normal daytime visit, when the club isn't using the sheet?",
+          "speechStartSec": 54.135,
+          "speechEndSec": 58.9,
+          "pauseEndSec": 59.325,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "What",
+              "startSec": 54.135,
+              "endSec": 54.374,
+              "estimated": true
+            },
+            {
+              "text": "could",
+              "startSec": 54.374,
+              "endSec": 54.633,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 54.633,
+              "endSec": 54.834,
+              "estimated": true
+            },
+            {
+              "text": "family",
+              "startSec": 54.834,
+              "endSec": 55.265,
+              "estimated": true
+            },
+            {
+              "text": "do",
+              "startSec": 55.265,
+              "endSec": 55.466,
+              "estimated": true
+            },
+            {
+              "text": "during",
+              "startSec": 55.466,
+              "endSec": 55.821,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 55.821,
+              "endSec": 56.021,
+              "estimated": true
+            },
+            {
+              "text": "normal",
+              "startSec": 56.021,
+              "endSec": 56.376,
+              "estimated": true
+            },
+            {
+              "text": "daytime",
+              "startSec": 56.376,
+              "endSec": 56.752,
+              "estimated": true
+            },
+            {
+              "text": "visit,",
+              "startSec": 56.752,
+              "endSec": 57.155,
+              "estimated": true
+            },
+            {
+              "text": "when",
+              "startSec": 57.155,
+              "endSec": 57.394,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 57.394,
+              "endSec": 57.595,
+              "estimated": true
+            },
+            {
+              "text": "club",
+              "startSec": 57.595,
+              "endSec": 57.834,
+              "estimated": true
+            },
+            {
+              "text": "isn't",
+              "startSec": 57.834,
+              "endSec": 58.073,
+              "estimated": true
+            },
+            {
+              "text": "using",
+              "startSec": 58.073,
+              "endSec": 58.408,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 58.408,
+              "endSec": 58.608,
+              "estimated": true
+            },
+            {
+              "text": "sheet?",
+              "startSec": 58.608,
+              "endSec": 58.9,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "They could look at the illustrated notebook and compare the wing patterns without trying to name species. If they notice insects in the garden, they should watch from the path, leave them where they are and avoid touching them. They can note the time and place on paper. The aim is careful observation, not collecting a large number of sightings.",
+      "speechStartSec": 59.325,
+      "speechEndSec": 79.35,
+      "pauseEndSec": 79.354,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 13,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "They could look at the illustrated notebook and compare the wing patterns without trying to name species.",
+          "speechStartSec": 59.325,
+          "speechEndSec": 65.03,
+          "pauseEndSec": 65.465,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "They",
+              "startSec": 59.325,
+              "endSec": 59.575,
+              "estimated": true
+            },
+            {
+              "text": "could",
+              "startSec": 59.575,
+              "endSec": 59.876,
+              "estimated": true
+            },
+            {
+              "text": "look",
+              "startSec": 59.876,
+              "endSec": 60.154,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 60.154,
+              "endSec": 60.387,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 60.387,
+              "endSec": 60.621,
+              "estimated": true
+            },
+            {
+              "text": "illustrated",
+              "startSec": 60.621,
+              "endSec": 61.238,
+              "estimated": true
+            },
+            {
+              "text": "notebook",
+              "startSec": 61.238,
+              "endSec": 61.785,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 61.785,
+              "endSec": 62.019,
+              "estimated": true
+            },
+            {
+              "text": "compare",
+              "startSec": 62.019,
+              "endSec": 62.455,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 62.455,
+              "endSec": 62.688,
+              "estimated": true
+            },
+            {
+              "text": "wing",
+              "startSec": 62.688,
+              "endSec": 62.966,
+              "estimated": true
+            },
+            {
+              "text": "patterns",
+              "startSec": 62.966,
+              "endSec": 63.425,
+              "estimated": true
+            },
+            {
+              "text": "without",
+              "startSec": 63.535,
+              "endSec": 63.908,
+              "estimated": true
+            },
+            {
+              "text": "trying",
+              "startSec": 63.908,
+              "endSec": 64.186,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 64.186,
+              "endSec": 64.386,
+              "estimated": true
+            },
+            {
+              "text": "name",
+              "startSec": 64.386,
+              "endSec": 64.624,
+              "estimated": true
+            },
+            {
+              "text": "species.",
+              "startSec": 64.624,
+              "endSec": 65.03,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "If they notice insects in the garden, they should watch from the path, leave them where they are and avoid touching them.",
+          "speechStartSec": 65.465,
+          "speechEndSec": 71.815,
+          "pauseEndSec": 72.235,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "If",
+              "startSec": 65.465,
+              "endSec": 65.688,
+              "estimated": true
+            },
+            {
+              "text": "they",
+              "startSec": 65.688,
+              "endSec": 65.903,
+              "estimated": true
+            },
+            {
+              "text": "notice",
+              "startSec": 65.903,
+              "endSec": 66.257,
+              "estimated": true
+            },
+            {
+              "text": "insects",
+              "startSec": 66.257,
+              "endSec": 66.631,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 66.631,
+              "endSec": 66.832,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 66.832,
+              "endSec": 67.032,
+              "estimated": true
+            },
+            {
+              "text": "garden,",
+              "startSec": 67.032,
+              "endSec": 67.455,
+              "estimated": true
+            },
+            {
+              "text": "they",
+              "startSec": 67.635,
+              "endSec": 67.871,
+              "estimated": true
+            },
+            {
+              "text": "should",
+              "startSec": 67.871,
+              "endSec": 68.177,
+              "estimated": true
+            },
+            {
+              "text": "watch",
+              "startSec": 68.177,
+              "endSec": 68.461,
+              "estimated": true
+            },
+            {
+              "text": "from",
+              "startSec": 68.461,
+              "endSec": 68.723,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 68.723,
+              "endSec": 68.943,
+              "estimated": true
+            },
+            {
+              "text": "path,",
+              "startSec": 68.943,
+              "endSec": 69.28,
+              "estimated": true
+            },
+            {
+              "text": "leave",
+              "startSec": 69.685,
+              "endSec": 69.917,
+              "estimated": true
+            },
+            {
+              "text": "them",
+              "startSec": 69.917,
+              "endSec": 70.132,
+              "estimated": true
+            },
+            {
+              "text": "where",
+              "startSec": 70.132,
+              "endSec": 70.364,
+              "estimated": true
+            },
+            {
+              "text": "they",
+              "startSec": 70.364,
+              "endSec": 70.557,
+              "estimated": true
+            },
+            {
+              "text": "are",
+              "startSec": 70.557,
+              "endSec": 70.737,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 70.737,
+              "endSec": 70.917,
+              "estimated": true
+            },
+            {
+              "text": "avoid",
+              "startSec": 70.917,
+              "endSec": 71.217,
+              "estimated": true
+            },
+            {
+              "text": "touching",
+              "startSec": 71.217,
+              "endSec": 71.572,
+              "estimated": true
+            },
+            {
+              "text": "them.",
+              "startSec": 71.572,
+              "endSec": 71.815,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "They can note the time and place on paper.",
+          "speechStartSec": 72.235,
+          "speechEndSec": 74.55,
+          "pauseEndSec": 74.975,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "They",
+              "startSec": 72.235,
+              "endSec": 72.47,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 72.47,
+              "endSec": 72.689,
+              "estimated": true
+            },
+            {
+              "text": "note",
+              "startSec": 72.689,
+              "endSec": 72.949,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 72.949,
+              "endSec": 73.168,
+              "estimated": true
+            },
+            {
+              "text": "time",
+              "startSec": 73.168,
+              "endSec": 73.429,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 73.429,
+              "endSec": 73.648,
+              "estimated": true
+            },
+            {
+              "text": "place",
+              "startSec": 73.648,
+              "endSec": 73.931,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 73.931,
+              "endSec": 74.15,
+              "estimated": true
+            },
+            {
+              "text": "paper.",
+              "startSec": 74.15,
+              "endSec": 74.55,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "The aim is careful observation, not collecting a large number of sightings.",
+          "speechStartSec": 74.975,
+          "speechEndSec": 79.35,
+          "pauseEndSec": 79.354,
+          "timingConfidence": "medium",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 74.975,
+              "endSec": 75.192,
+              "estimated": true
+            },
+            {
+              "text": "aim",
+              "startSec": 75.192,
+              "endSec": 75.433,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 75.433,
+              "endSec": 75.65,
+              "estimated": true
+            },
+            {
+              "text": "careful",
+              "startSec": 75.65,
+              "endSec": 76.136,
+              "estimated": true
+            },
+            {
+              "text": "observation,",
+              "startSec": 76.136,
+              "endSec": 76.865,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 77.2,
+              "endSec": 77.355,
+              "estimated": true
+            },
+            {
+              "text": "collecting",
+              "startSec": 77.505,
+              "endSec": 77.983,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 77.983,
+              "endSec": 78.17,
+              "estimated": true
+            },
+            {
+              "text": "large",
+              "startSec": 78.17,
+              "endSec": 78.412,
+              "estimated": true
+            },
+            {
+              "text": "number",
+              "startSec": 78.412,
+              "endSec": 78.744,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 78.744,
+              "endSec": 78.932,
+              "estimated": true
+            },
+            {
+              "text": "sightings.",
+              "startSec": 78.932,
+              "endSec": 79.35,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "The club recorded fewer moth sightings on the second evening.",
+      "speechStartSec": 0.005,
+      "speechEndSec": 3.78,
+      "pauseEndSec": 4.195,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 0.005,
+          "endSec": 0.252,
+          "estimated": true
+        },
+        {
+          "text": "club",
+          "startSec": 0.252,
+          "endSec": 0.547,
+          "estimated": true
+        },
+        {
+          "text": "recorded",
+          "startSec": 0.547,
+          "endSec": 1.034,
+          "estimated": true
+        },
+        {
+          "text": "fewer",
+          "startSec": 1.034,
+          "endSec": 1.446,
+          "estimated": true
+        },
+        {
+          "text": "moth",
+          "startSec": 1.446,
+          "endSec": 1.741,
+          "estimated": true
+        },
+        {
+          "text": "sightings",
+          "startSec": 1.741,
+          "endSec": 2.253,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 2.253,
+          "endSec": 2.5,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 2.5,
+          "endSec": 2.748,
+          "estimated": true
+        },
+        {
+          "text": "second",
+          "startSec": 2.748,
+          "endSec": 3.185,
+          "estimated": true
+        },
+        {
+          "text": "evening.",
+          "startSec": 3.185,
+          "endSec": 3.78,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "Some pupils wondered whether that meant there were fewer moths in the garden.",
+      "speechStartSec": 4.195,
+      "speechEndSec": 8.32,
+      "pauseEndSec": 8.74,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "Some",
+          "startSec": 4.195,
+          "endSec": 4.46,
+          "estimated": true
+        },
+        {
+          "text": "pupils",
+          "startSec": 4.46,
+          "endSec": 4.854,
+          "estimated": true
+        },
+        {
+          "text": "wondered",
+          "startSec": 4.854,
+          "endSec": 5.292,
+          "estimated": true
+        },
+        {
+          "text": "whether",
+          "startSec": 5.292,
+          "endSec": 5.708,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 5.708,
+          "endSec": 5.973,
+          "estimated": true
+        },
+        {
+          "text": "meant",
+          "startSec": 5.973,
+          "endSec": 6.26,
+          "estimated": true
+        },
+        {
+          "text": "there",
+          "startSec": 6.26,
+          "endSec": 6.548,
+          "estimated": true
+        },
+        {
+          "text": "were",
+          "startSec": 6.548,
+          "endSec": 6.786,
+          "estimated": true
+        },
+        {
+          "text": "fewer",
+          "startSec": 6.786,
+          "endSec": 7.158,
+          "estimated": true
+        },
+        {
+          "text": "moths",
+          "startSec": 7.158,
+          "endSec": 7.445,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 7.445,
+          "endSec": 7.668,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 7.668,
+          "endSec": 7.89,
+          "estimated": true
+        },
+        {
+          "text": "garden.",
+          "startSec": 7.89,
+          "endSec": 8.32,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "How should we explain the difference to visitors?",
+      "speechStartSec": 8.74,
+      "speechEndSec": 11.12,
+      "pauseEndSec": 11.565,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "How",
+          "startSec": 8.74,
+          "endSec": 8.953,
+          "estimated": true
+        },
+        {
+          "text": "should",
+          "startSec": 8.953,
+          "endSec": 9.219,
+          "estimated": true
+        },
+        {
+          "text": "we",
+          "startSec": 9.219,
+          "endSec": 9.411,
+          "estimated": true
+        },
+        {
+          "text": "explain",
+          "startSec": 9.411,
+          "endSec": 9.769,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 9.769,
+          "endSec": 9.961,
+          "estimated": true
+        },
+        {
+          "text": "difference",
+          "startSec": 9.961,
+          "endSec": 10.448,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 10.448,
+          "endSec": 10.64,
+          "estimated": true
+        },
+        {
+          "text": "visitors?",
+          "startSec": 10.64,
+          "endSec": 11.12,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "I'd start by explaining how the observations were made.",
+      "speechStartSec": 11.565,
+      "speechEndSec": 15.225,
+      "pauseEndSec": 15.66,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "I'd",
+          "startSec": 11.565,
+          "endSec": 11.864,
+          "estimated": true
+        },
+        {
+          "text": "start",
+          "startSec": 11.864,
+          "endSec": 12.211,
+          "estimated": true
+        },
+        {
+          "text": "by",
+          "startSec": 12.211,
+          "endSec": 12.48,
+          "estimated": true
+        },
+        {
+          "text": "explaining",
+          "startSec": 12.48,
+          "endSec": 13.165,
+          "estimated": true
+        },
+        {
+          "text": "how",
+          "startSec": 13.165,
+          "endSec": 13.464,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 13.464,
+          "endSec": 13.733,
+          "estimated": true
+        },
+        {
+          "text": "observations",
+          "startSec": 13.733,
+          "endSec": 14.573,
+          "estimated": true
+        },
+        {
+          "text": "were",
+          "startSec": 14.573,
+          "endSec": 14.861,
+          "estimated": true
+        },
+        {
+          "text": "made.",
+          "startSec": 14.861,
+          "endSec": 15.225,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "The sheet shows only the moths that were noticed there during those short visits.",
+      "speechStartSec": 15.66,
+      "speechEndSec": 19.955,
+      "pauseEndSec": 20.395,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 15.66,
+          "endSec": 15.874,
+          "estimated": true
+        },
+        {
+          "text": "sheet",
+          "startSec": 15.874,
+          "endSec": 16.151,
+          "estimated": true
+        },
+        {
+          "text": "shows",
+          "startSec": 16.151,
+          "endSec": 16.427,
+          "estimated": true
+        },
+        {
+          "text": "only",
+          "startSec": 16.427,
+          "endSec": 16.762,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 16.762,
+          "endSec": 16.977,
+          "estimated": true
+        },
+        {
+          "text": "moths",
+          "startSec": 16.977,
+          "endSec": 17.253,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 17.253,
+          "endSec": 17.508,
+          "estimated": true
+        },
+        {
+          "text": "were",
+          "startSec": 17.508,
+          "endSec": 17.737,
+          "estimated": true
+        },
+        {
+          "text": "noticed",
+          "startSec": 17.737,
+          "endSec": 18.137,
+          "estimated": true
+        },
+        {
+          "text": "there",
+          "startSec": 18.137,
+          "endSec": 18.414,
+          "estimated": true
+        },
+        {
+          "text": "during",
+          "startSec": 18.414,
+          "endSec": 18.792,
+          "estimated": true
+        },
+        {
+          "text": "those",
+          "startSec": 18.792,
+          "endSec": 19.069,
+          "estimated": true
+        },
+        {
+          "text": "short",
+          "startSec": 19.069,
+          "endSec": 19.345,
+          "estimated": true
+        },
+        {
+          "text": "visits.",
+          "startSec": 19.46,
+          "endSec": 19.955,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "It doesn't tell us how many were elsewhere in the garden.",
+      "speechStartSec": 20.395,
+      "speechEndSec": 22.845,
+      "pauseEndSec": 23.265,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "It",
+          "startSec": 20.395,
+          "endSec": 20.56,
+          "estimated": true
+        },
+        {
+          "text": "doesn't",
+          "startSec": 20.56,
+          "endSec": 20.79,
+          "estimated": true
+        },
+        {
+          "text": "tell",
+          "startSec": 20.79,
+          "endSec": 20.987,
+          "estimated": true
+        },
+        {
+          "text": "us",
+          "startSec": 20.987,
+          "endSec": 21.171,
+          "estimated": true
+        },
+        {
+          "text": "how",
+          "startSec": 21.171,
+          "endSec": 21.355,
+          "estimated": true
+        },
+        {
+          "text": "many",
+          "startSec": 21.355,
+          "endSec": 21.614,
+          "estimated": true
+        },
+        {
+          "text": "were",
+          "startSec": 21.614,
+          "endSec": 21.791,
+          "estimated": true
+        },
+        {
+          "text": "elsewhere",
+          "startSec": 21.791,
+          "endSec": 22.195,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 22.195,
+          "endSec": 22.361,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 22.361,
+          "endSec": 22.526,
+          "estimated": true
+        },
+        {
+          "text": "garden.",
+          "startSec": 22.526,
+          "endSec": 22.845,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "A change in the count might reflect the observation conditions, not just a change in the number of moths.",
+      "speechStartSec": 23.265,
+      "speechEndSec": 28.445,
+      "pauseEndSec": 29.135,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "A",
+          "startSec": 23.265,
+          "endSec": 23.459,
+          "estimated": true
+        },
+        {
+          "text": "change",
+          "startSec": 23.459,
+          "endSec": 23.729,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 23.729,
+          "endSec": 23.923,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 23.923,
+          "endSec": 24.117,
+          "estimated": true
+        },
+        {
+          "text": "count",
+          "startSec": 24.117,
+          "endSec": 24.367,
+          "estimated": true
+        },
+        {
+          "text": "might",
+          "startSec": 24.367,
+          "endSec": 24.617,
+          "estimated": true
+        },
+        {
+          "text": "reflect",
+          "startSec": 24.617,
+          "endSec": 24.98,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 24.98,
+          "endSec": 25.174,
+          "estimated": true
+        },
+        {
+          "text": "observation",
+          "startSec": 25.174,
+          "endSec": 25.76,
+          "estimated": true
+        },
+        {
+          "text": "conditions,",
+          "startSec": 25.76,
+          "endSec": 26.32,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 26.32,
+          "endSec": 26.535,
+          "estimated": true
+        },
+        {
+          "text": "just",
+          "startSec": 26.535,
+          "endSec": 26.766,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 26.766,
+          "endSec": 26.96,
+          "estimated": true
+        },
+        {
+          "text": "change",
+          "startSec": 27.08,
+          "endSec": 27.329,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 27.329,
+          "endSec": 27.509,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 27.509,
+          "endSec": 27.688,
+          "estimated": true
+        },
+        {
+          "text": "number",
+          "startSec": 27.688,
+          "endSec": 28.005,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 28.005,
+          "endSec": 28.185,
+          "estimated": true
+        },
+        {
+          "text": "moths.",
+          "startSec": 28.185,
+          "endSec": 28.445,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "Would you mention the wind?",
+      "speechStartSec": 29.135,
+      "speechEndSec": 30.425,
+      "pauseEndSec": 30.85,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Would",
+          "startSec": 29.135,
+          "endSec": 29.366,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 29.366,
+          "endSec": 29.587,
+          "estimated": true
+        },
+        {
+          "text": "mention",
+          "startSec": 29.587,
+          "endSec": 29.958,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 29.958,
+          "endSec": 30.156,
+          "estimated": true
+        },
+        {
+          "text": "wind?",
+          "startSec": 30.156,
+          "endSec": 30.425,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "The pupils also started at a different time.",
+      "speechStartSec": 30.85,
+      "speechEndSec": 33.43,
+      "pauseEndSec": 33.855,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 30.85,
+          "endSec": 31.072,
+          "estimated": true
+        },
+        {
+          "text": "pupils",
+          "startSec": 31.072,
+          "endSec": 31.464,
+          "estimated": true
+        },
+        {
+          "text": "also",
+          "startSec": 31.464,
+          "endSec": 31.812,
+          "estimated": true
+        },
+        {
+          "text": "started",
+          "startSec": 31.812,
+          "endSec": 32.143,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 32.143,
+          "endSec": 32.365,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 32.365,
+          "endSec": 32.587,
+          "estimated": true
+        },
+        {
+          "text": "different",
+          "startSec": 32.587,
+          "endSec": 33.13,
+          "estimated": true
+        },
+        {
+          "text": "time.",
+          "startSec": 33.13,
+          "endSec": 33.43,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "Yes, both are worth noting, but we can't tell which, if either, affected the count.",
+      "speechStartSec": 33.855,
+      "speechEndSec": 39.245,
+      "pauseEndSec": 39.675,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "Yes,",
+          "startSec": 33.855,
+          "endSec": 34.231,
+          "estimated": true
+        },
+        {
+          "text": "both",
+          "startSec": 34.231,
+          "endSec": 34.54,
+          "estimated": true
+        },
+        {
+          "text": "are",
+          "startSec": 34.54,
+          "endSec": 34.799,
+          "estimated": true
+        },
+        {
+          "text": "worth",
+          "startSec": 34.799,
+          "endSec": 35.134,
+          "estimated": true
+        },
+        {
+          "text": "noting,",
+          "startSec": 35.134,
+          "endSec": 35.68,
+          "estimated": true
+        },
+        {
+          "text": "but",
+          "startSec": 35.985,
+          "endSec": 36.224,
+          "estimated": true
+        },
+        {
+          "text": "we",
+          "startSec": 36.224,
+          "endSec": 36.463,
+          "estimated": true
+        },
+        {
+          "text": "can't",
+          "startSec": 36.463,
+          "endSec": 36.747,
+          "estimated": true
+        },
+        {
+          "text": "tell",
+          "startSec": 36.747,
+          "endSec": 37.031,
+          "estimated": true
+        },
+        {
+          "text": "which,",
+          "startSec": 37.031,
+          "endSec": 37.421,
+          "estimated": true
+        },
+        {
+          "text": "if",
+          "startSec": 37.421,
+          "endSec": 37.686,
+          "estimated": true
+        },
+        {
+          "text": "either,",
+          "startSec": 37.686,
+          "endSec": 38.189,
+          "estimated": true
+        },
+        {
+          "text": "affected",
+          "startSec": 38.189,
+          "endSec": 38.659,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 38.659,
+          "endSec": 38.898,
+          "estimated": true
+        },
+        {
+          "text": "count.",
+          "startSec": 38.898,
+          "endSec": 39.245,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "For a fairer comparison, I'd repeat the observations at the same time, for the same length of time, and record the conditions each evening.",
+      "speechStartSec": 39.675,
+      "speechEndSec": 48.08,
+      "pauseEndSec": 48.5,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "For",
+          "startSec": 39.675,
+          "endSec": 39.852,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 39.852,
+          "endSec": 40.029,
+          "estimated": true
+        },
+        {
+          "text": "fairer",
+          "startSec": 40.029,
+          "endSec": 40.342,
+          "estimated": true
+        },
+        {
+          "text": "comparison,",
+          "startSec": 40.342,
+          "endSec": 40.92,
+          "estimated": true
+        },
+        {
+          "text": "I'd",
+          "startSec": 41.15,
+          "endSec": 41.412,
+          "estimated": true
+        },
+        {
+          "text": "repeat",
+          "startSec": 41.412,
+          "endSec": 41.828,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 41.828,
+          "endSec": 42.063,
+          "estimated": true
+        },
+        {
+          "text": "observations",
+          "startSec": 42.063,
+          "endSec": 42.798,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 42.798,
+          "endSec": 43.034,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 43.034,
+          "endSec": 43.269,
+          "estimated": true
+        },
+        {
+          "text": "same",
+          "startSec": 43.269,
+          "endSec": 43.55,
+          "estimated": true
+        },
+        {
+          "text": "time,",
+          "startSec": 43.55,
+          "endSec": 43.91,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 44.17,
+          "endSec": 44.358,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 44.358,
+          "endSec": 44.545,
+          "estimated": true
+        },
+        {
+          "text": "same",
+          "startSec": 44.545,
+          "endSec": 44.769,
+          "estimated": true
+        },
+        {
+          "text": "length",
+          "startSec": 44.769,
+          "endSec": 45.03,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 45.03,
+          "endSec": 45.218,
+          "estimated": true
+        },
+        {
+          "text": "time,",
+          "startSec": 45.218,
+          "endSec": 45.505,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 45.84,
+          "endSec": 46.066,
+          "estimated": true
+        },
+        {
+          "text": "record",
+          "startSec": 46.066,
+          "endSec": 46.466,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 46.466,
+          "endSec": 46.692,
+          "estimated": true
+        },
+        {
+          "text": "conditions",
+          "startSec": 46.692,
+          "endSec": 47.267,
+          "estimated": true
+        },
+        {
+          "text": "each",
+          "startSec": 47.267,
+          "endSec": 47.536,
+          "estimated": true
+        },
+        {
+          "text": "evening.",
+          "startSec": 47.536,
+          "endSec": 48.08,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "Even then, the results would describe sightings, not a complete count of the garden's moths.",
+      "speechStartSec": 48.5,
+      "speechEndSec": 53.71,
+      "pauseEndSec": 54.135,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "Even",
+          "startSec": 48.5,
+          "endSec": 48.868,
+          "estimated": true
+        },
+        {
+          "text": "then,",
+          "startSec": 48.868,
+          "endSec": 49.227,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 49.227,
+          "endSec": 49.462,
+          "estimated": true
+        },
+        {
+          "text": "results",
+          "startSec": 49.462,
+          "endSec": 49.9,
+          "estimated": true
+        },
+        {
+          "text": "would",
+          "startSec": 49.9,
+          "endSec": 50.173,
+          "estimated": true
+        },
+        {
+          "text": "describe",
+          "startSec": 50.173,
+          "endSec": 50.635,
+          "estimated": true
+        },
+        {
+          "text": "sightings,",
+          "startSec": 50.635,
+          "endSec": 51.201,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 51.201,
+          "endSec": 51.461,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 51.461,
+          "endSec": 51.696,
+          "estimated": true
+        },
+        {
+          "text": "complete",
+          "startSec": 51.696,
+          "endSec": 52.158,
+          "estimated": true
+        },
+        {
+          "text": "count",
+          "startSec": 52.158,
+          "endSec": 52.461,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 52.461,
+          "endSec": 52.696,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 52.696,
+          "endSec": 52.931,
+          "estimated": true
+        },
+        {
+          "text": "garden's",
+          "startSec": 52.931,
+          "endSec": 53.369,
+          "estimated": true
+        },
+        {
+          "text": "moths.",
+          "startSec": 53.369,
+          "endSec": 53.71,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "What could a family do during a normal daytime visit, when the club isn't using the sheet?",
+      "speechStartSec": 54.135,
+      "speechEndSec": 58.9,
+      "pauseEndSec": 59.325,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "What",
+          "startSec": 54.135,
+          "endSec": 54.374,
+          "estimated": true
+        },
+        {
+          "text": "could",
+          "startSec": 54.374,
+          "endSec": 54.633,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 54.633,
+          "endSec": 54.834,
+          "estimated": true
+        },
+        {
+          "text": "family",
+          "startSec": 54.834,
+          "endSec": 55.265,
+          "estimated": true
+        },
+        {
+          "text": "do",
+          "startSec": 55.265,
+          "endSec": 55.466,
+          "estimated": true
+        },
+        {
+          "text": "during",
+          "startSec": 55.466,
+          "endSec": 55.821,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 55.821,
+          "endSec": 56.021,
+          "estimated": true
+        },
+        {
+          "text": "normal",
+          "startSec": 56.021,
+          "endSec": 56.376,
+          "estimated": true
+        },
+        {
+          "text": "daytime",
+          "startSec": 56.376,
+          "endSec": 56.752,
+          "estimated": true
+        },
+        {
+          "text": "visit,",
+          "startSec": 56.752,
+          "endSec": 57.155,
+          "estimated": true
+        },
+        {
+          "text": "when",
+          "startSec": 57.155,
+          "endSec": 57.394,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 57.394,
+          "endSec": 57.595,
+          "estimated": true
+        },
+        {
+          "text": "club",
+          "startSec": 57.595,
+          "endSec": 57.834,
+          "estimated": true
+        },
+        {
+          "text": "isn't",
+          "startSec": 57.834,
+          "endSec": 58.073,
+          "estimated": true
+        },
+        {
+          "text": "using",
+          "startSec": 58.073,
+          "endSec": 58.408,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 58.408,
+          "endSec": 58.608,
+          "estimated": true
+        },
+        {
+          "text": "sheet?",
+          "startSec": 58.608,
+          "endSec": 58.9,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "They could look at the illustrated notebook and compare the wing patterns without trying to name species.",
+      "speechStartSec": 59.325,
+      "speechEndSec": 65.03,
+      "pauseEndSec": 65.465,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "They",
+          "startSec": 59.325,
+          "endSec": 59.575,
+          "estimated": true
+        },
+        {
+          "text": "could",
+          "startSec": 59.575,
+          "endSec": 59.876,
+          "estimated": true
+        },
+        {
+          "text": "look",
+          "startSec": 59.876,
+          "endSec": 60.154,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 60.154,
+          "endSec": 60.387,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 60.387,
+          "endSec": 60.621,
+          "estimated": true
+        },
+        {
+          "text": "illustrated",
+          "startSec": 60.621,
+          "endSec": 61.238,
+          "estimated": true
+        },
+        {
+          "text": "notebook",
+          "startSec": 61.238,
+          "endSec": 61.785,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 61.785,
+          "endSec": 62.019,
+          "estimated": true
+        },
+        {
+          "text": "compare",
+          "startSec": 62.019,
+          "endSec": 62.455,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 62.455,
+          "endSec": 62.688,
+          "estimated": true
+        },
+        {
+          "text": "wing",
+          "startSec": 62.688,
+          "endSec": 62.966,
+          "estimated": true
+        },
+        {
+          "text": "patterns",
+          "startSec": 62.966,
+          "endSec": 63.425,
+          "estimated": true
+        },
+        {
+          "text": "without",
+          "startSec": 63.535,
+          "endSec": 63.908,
+          "estimated": true
+        },
+        {
+          "text": "trying",
+          "startSec": 63.908,
+          "endSec": 64.186,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 64.186,
+          "endSec": 64.386,
+          "estimated": true
+        },
+        {
+          "text": "name",
+          "startSec": 64.386,
+          "endSec": 64.624,
+          "estimated": true
+        },
+        {
+          "text": "species.",
+          "startSec": 64.624,
+          "endSec": 65.03,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "If they notice insects in the garden, they should watch from the path, leave them where they are and avoid touching them.",
+      "speechStartSec": 65.465,
+      "speechEndSec": 71.815,
+      "pauseEndSec": 72.235,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "If",
+          "startSec": 65.465,
+          "endSec": 65.688,
+          "estimated": true
+        },
+        {
+          "text": "they",
+          "startSec": 65.688,
+          "endSec": 65.903,
+          "estimated": true
+        },
+        {
+          "text": "notice",
+          "startSec": 65.903,
+          "endSec": 66.257,
+          "estimated": true
+        },
+        {
+          "text": "insects",
+          "startSec": 66.257,
+          "endSec": 66.631,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 66.631,
+          "endSec": 66.832,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 66.832,
+          "endSec": 67.032,
+          "estimated": true
+        },
+        {
+          "text": "garden,",
+          "startSec": 67.032,
+          "endSec": 67.455,
+          "estimated": true
+        },
+        {
+          "text": "they",
+          "startSec": 67.635,
+          "endSec": 67.871,
+          "estimated": true
+        },
+        {
+          "text": "should",
+          "startSec": 67.871,
+          "endSec": 68.177,
+          "estimated": true
+        },
+        {
+          "text": "watch",
+          "startSec": 68.177,
+          "endSec": 68.461,
+          "estimated": true
+        },
+        {
+          "text": "from",
+          "startSec": 68.461,
+          "endSec": 68.723,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 68.723,
+          "endSec": 68.943,
+          "estimated": true
+        },
+        {
+          "text": "path,",
+          "startSec": 68.943,
+          "endSec": 69.28,
+          "estimated": true
+        },
+        {
+          "text": "leave",
+          "startSec": 69.685,
+          "endSec": 69.917,
+          "estimated": true
+        },
+        {
+          "text": "them",
+          "startSec": 69.917,
+          "endSec": 70.132,
+          "estimated": true
+        },
+        {
+          "text": "where",
+          "startSec": 70.132,
+          "endSec": 70.364,
+          "estimated": true
+        },
+        {
+          "text": "they",
+          "startSec": 70.364,
+          "endSec": 70.557,
+          "estimated": true
+        },
+        {
+          "text": "are",
+          "startSec": 70.557,
+          "endSec": 70.737,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 70.737,
+          "endSec": 70.917,
+          "estimated": true
+        },
+        {
+          "text": "avoid",
+          "startSec": 70.917,
+          "endSec": 71.217,
+          "estimated": true
+        },
+        {
+          "text": "touching",
+          "startSec": 71.217,
+          "endSec": 71.572,
+          "estimated": true
+        },
+        {
+          "text": "them.",
+          "startSec": 71.572,
+          "endSec": 71.815,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "They can note the time and place on paper.",
+      "speechStartSec": 72.235,
+      "speechEndSec": 74.55,
+      "pauseEndSec": 74.975,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "They",
+          "startSec": 72.235,
+          "endSec": 72.47,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 72.47,
+          "endSec": 72.689,
+          "estimated": true
+        },
+        {
+          "text": "note",
+          "startSec": 72.689,
+          "endSec": 72.949,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 72.949,
+          "endSec": 73.168,
+          "estimated": true
+        },
+        {
+          "text": "time",
+          "startSec": 73.168,
+          "endSec": 73.429,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 73.429,
+          "endSec": 73.648,
+          "estimated": true
+        },
+        {
+          "text": "place",
+          "startSec": 73.648,
+          "endSec": 73.931,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 73.931,
+          "endSec": 74.15,
+          "estimated": true
+        },
+        {
+          "text": "paper.",
+          "startSec": 74.15,
+          "endSec": 74.55,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "The aim is careful observation, not collecting a large number of sightings.",
+      "speechStartSec": 74.975,
+      "speechEndSec": 79.35,
+      "pauseEndSec": 79.354,
+      "timingConfidence": "medium",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 74.975,
+          "endSec": 75.192,
+          "estimated": true
+        },
+        {
+          "text": "aim",
+          "startSec": 75.192,
+          "endSec": 75.433,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 75.433,
+          "endSec": 75.65,
+          "estimated": true
+        },
+        {
+          "text": "careful",
+          "startSec": 75.65,
+          "endSec": 76.136,
+          "estimated": true
+        },
+        {
+          "text": "observation,",
+          "startSec": 76.136,
+          "endSec": 76.865,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 77.2,
+          "endSec": 77.355,
+          "estimated": true
+        },
+        {
+          "text": "collecting",
+          "startSec": 77.505,
+          "endSec": 77.983,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 77.983,
+          "endSec": 78.17,
+          "estimated": true
+        },
+        {
+          "text": "large",
+          "startSec": 78.17,
+          "endSec": 78.412,
+          "estimated": true
+        },
+        {
+          "text": "number",
+          "startSec": 78.412,
+          "endSec": 78.744,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 78.744,
+          "endSec": 78.932,
+          "estimated": true
+        },
+        {
+          "text": "sightings.",
+          "startSec": 78.932,
+          "endSec": 79.35,
+          "estimated": true
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-16T08:16:19.675Z"
+}

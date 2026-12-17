@@ -65,8 +65,26 @@ for(const a of assets){
   provenance_evidence:a.receipt+'; producer SHA-256 '+a.producer+'; sync SHA-256 '+a.sync,
   remaining_rights_gate:'Exact SLE website-use clearance; no release authorization; sentence/turn replay runtime and browser/device QA pending.'});
 }
-const b07=wrapper.mediaReceipts['C2-U07-TRANSFER-01'];
-for(const [suffix,hash] of [['.mp3',b07.mp3],['.json',b07.producer],['.sync.json',b07.sync]])assert.equal(sha(read('media-staging/curriculum2/c2-u07-transfer-01'+suffix)),hash);
+// Approved exact transfer audio; source and sync identity were independently reconciled in the cited receipts.
+const transferMedia={};
+const transferAssets=[
+ {id:'B2-U10-TRANSFER-01',mp3:'dc9ca3f4c1e6f0160b34f618ddeb8accf4828826208d7419f8364a64e73d5cef',producer:'37f36253259c86adb7d7d059a6146c39558e584968e0d99567c5efc717ac9bbb',sync:'1d9112f631ad61810c8b79b5e225a274368f1538c68c445aab5aad184c161627',duration:79.392,receipt:'https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7764125398',approvedOn:'2026-12-16'},
+ {id:'C2-U07-TRANSFER-01',...wrapper.mediaReceipts['C2-U07-TRANSFER-01'],duration:125.016,approvedOn:'2026-12-17'}
+];
+for(const a of transferAssets){
+ const p='media-staging/curriculum2/'+a.id.toLowerCase(),bytes=read(p+'.mp3'),producer=json(p+'.json'),sync=json(p+'.sync.json');
+ for(const [suffix,hash] of [['.mp3',a.mp3],['.json',a.producer],['.sync.json',a.sync]])assert.equal(sha(read(p+suffix)),hash,a.id+suffix);
+ assert.equal(sync.schema,'lexivoice-sync-v1');assert.equal(sync.audio_filename,a.id.toLowerCase()+'.mp3');assert(Math.abs(sync.duration_sec-a.duration)<.1);assert.deepEqual(sync.settings,producer.settings);assert.deepEqual(sync.speakers,producer.speakers);
+ const url='/foundation-audio/'+a.id+'-v1.mp3',dest='public'+url;
+ if(process.argv.includes('--write'))fs.copyFileSync(path.join(root,p+'.mp3'),path.join(root,dest));assert(read(dest).equals(bytes),a.id+' public byte match');
+ const voices=producer.speakers.map(s=>[s.slot,s.name+'/'+s.voice_model].filter(Boolean).join('=')).join(', ');
+ transferMedia[a.id]={url,duration:a.duration,sha256:a.mp3}; // never project transcript or estimated word alignment into transfer UI
+ rightsRows.push({asset_path:dest,sha256:a.mp3,git_blob_sha1:crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),source_originality:'VERIFIED',source_originality_basis:'Project-authored Academic PASS source and exact producer-sidecar script parity in cited receipt; not independent legal determination.',release_clearance:'APPROVED',owner_audio_qa:'PASS',approved_on:a.approvedOn,approved_by:'Project owner (scoped exact-file SLE use acceptance)',rights_decision_ref:a.receipt,model_or_engine:'LexiVoice (Gemini TTS; exact model ID not recorded)',voice_or_processing:producer.accent+' '+voices+'; speed '+producer.settings.speed+'; period pause '+producer.settings.period_pause_sec+' s; original MP3 unchanged',provenance_evidence:a.receipt+'; producer SHA-256 '+a.producer+'; sync SHA-256 '+a.sync,remaining_rights_gate:'Exact SLE website-use clearance; no release authorization; actual transfer player/browser QA pending.'});
+}
+const {projectSupports,projectTransfers}=require('./stage3-delivery.cjs');
+const delivery={version:seed.schema_version,packageDigest,supports:projectSupports(wrapper),transfers:projectTransfers(wrapper,read,transferMedia)};
+assert.equal(Object.keys(delivery.supports).length,13);assert.equal(Object.keys(delivery.transfers).length,6);
+emit('content/curriculum2-stage3-delivery.json',delivery);
 const rights=json('content/audio-rights-register.json');
 for(const row of rightsRows){
  const existing=rights.entries.filter(e=>e.asset_path===row.asset_path);
@@ -76,10 +94,10 @@ for(const row of rightsRows){
 if(process.argv.includes('--write'))fs.writeFileSync(path.join(root,'content/audio-rights-register.json'),JSON.stringify(rights,null,2)+'\n');
 const context=wrapper.supports['LIS-B2-05'].prePractice.split(/\n\s*\n/)[0];
 assert(context.startsWith('An educator gives a short talk'));
-const projection={version:seed.schema_version,packageDigest,navigation:wrapper.plannedNavigation,replay,prePlayback:{'LIS-B2-05':context},
+const projection={version:seed.schema_version,packageDigest,navigation:wrapper.plannedNavigation,replay,deliveryDigest:digest(delivery),prePlayback:{'LIS-B2-05':context},
  status:'STAGED_RUNTIME_NOT_RELEASED'};
 emit('content/interactive-1.42.0.json',binding);
 emit('content/foundation-audio-1.42.0.json',listen);
 emit('content/curriculum2-stage3-runtime.json',projection);
 fs.writeFileSync(path.join(root,dir,'runtime-candidate.json'),JSON.stringify(seed));
-console.log(JSON.stringify({status:'STAGED_RUNTIME_NOT_RELEASED',version:seed.schema_version,packageDigest,manifestDigest:binding.manifestDigest,lessons:265,listening:Object.keys(listen),b07:'STAGED_ONLY'}));
+console.log(JSON.stringify({status:'STAGED_RUNTIME_NOT_RELEASED',version:seed.schema_version,packageDigest,manifestDigest:binding.manifestDigest,lessons:265,listening:Object.keys(listen),transfers:Object.keys(delivery.transfers),supports:Object.keys(delivery.supports).length}));
