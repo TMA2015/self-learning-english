@@ -14,17 +14,19 @@ execFileSync(process.execPath,[
  '--resolveJsonModule','--esModuleInterop','--skipLibCheck','--lib','es2022,dom'
 ],{cwd:root,stdio:'inherit'});
 fs.writeFileSync(path.join(root,target,'package.json'),'{"type":"commonjs"}\n');
-const {MAX_CURRICULUM_LESSONS,validateSeed,mapSeed}
- =require(path.join(root,target,'domain/academic.js'));
+const academic=require(path.join(root,target,'domain/academic.js'));
+const {MAX_CURRICULUM_LESSONS,validateSeed,mapSeed}=academic;
 const {validateContent}=require(path.join(root,target,'domain/content-model.js'));
 const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}
  =require(path.join(root,target,'infrastructure/storage/browser-local-repositories.js'));
 const {academicService,sourceDigest}
  =require(path.join(root,target,'application/academic-service.js'));
 // Opt-in exact Batch 02 source/retention probe. No production import or cap change.
-if(process.argv.includes('--batch02-exact')){
+if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exact')){
  const {englishLosslessStore,estimateEnglishLocalStorage}=require(path.join(root,target,'infrastructure/browser/lossless-browser-storage.js'));
  const {decodePackageDocument,verifyRetainedPackageDigests}=require(path.join(root,target,'domain/storage-retention.js'));
+ const stage3=process.argv.includes('--stage3-exact');
+ const targetCount=stage3?265:252, targetActivities=stage3?1678:1598;
  const deduplicated=process.argv.includes('--deduplicate');
  const format=deduplicated?3:2;
  const {interactiveReleases,verifyInteractiveRecord}=require(path.join(root,target,'domain/interactive-release.js'));
@@ -47,6 +49,16 @@ if(process.argv.includes('--batch02-exact')){
  }
  const delta=require('../content/batches/curriculum2-b1-batch02-integration.json');
  const make=()=>{
+  if(stage3){
+   execFileSync(process.execPath,['scripts/compose-curriculum2-stage3.cjs'],{cwd:root,stdio:'inherit'});
+   const s=JSON.parse(fs.readFileSync(path.join(root,'.sites-runtime/curriculum2-stage3/capacity-fixture.json'),'utf8'));
+   assert.equal(s.status,'CAPACITY_QA_ONLY_NOT_FOR_RELEASE');
+   assert.equal(s.lessons.length,targetCount);
+   assert.equal(s.lessons.flatMap(l=>l.activities).length,targetActivities);
+   assert.deepEqual(s.lessons.filter(l=>current.lessons.some(c=>c.id===l.id)),current.lessons);
+   assert.deepEqual(validateContent(mapSeed(s)),[]);
+   return s;
+  }
   assert.equal(delta.baseCommit,'9afae98f7a755869a639451bc8ac21623a8a85c9');
   assert.equal(delta.importAuthorized,false);
   assert.equal(delta.releaseAuthorized,false);
@@ -96,7 +108,17 @@ if(process.argv.includes('--batch02-exact')){
   assert.equal(history.length,140);
   const legacy=estimateEnglishLocalStorage(native);
   const exact=make(),errors=validateSeed(exact);
-  assert(errors.some(x=>/250 lessons/.test(x)),'Existing importer must reject 252 before storage');
+  assert(errors.some(x=>/250 lessons/.test(x)),'Existing importer must reject oversized fixture before storage');
+  if(stage3){
+   // Override only the compiled CommonJS export in this disposable test process.
+   // Never change the source or activate the cap or candidate release binding.
+   assert.deepEqual(errors,['Course sequence must list each imported lesson once.','Expected between 13 and 250 lessons.']);
+   try{
+    academic.MAX_CURRICULUM_LESSONS=targetCount;
+    assert.deepEqual(validateSeed(exact),[],'Full schema/contract validation at test-only ceiling');
+   }finally{academic.MAX_CURRICULUM_LESSONS=250}
+   assert.equal(academic.MAX_CURRICULUM_LESSONS,250);
+  }
   assert((await svc.preview(exact)).errors.length>0);
   const fixture=await packageRow(exact,3);
   // Storage-only probe after explicit importer rejection; never call the production import.
@@ -136,7 +158,7 @@ if(process.argv.includes('--batch02-exact')){
   assert.equal(rawData.schema,format);
   await verifyRetainedPackageDigests(rawData);
   const data=decodePackageDocument(rawData);
-  assert.equal(data.records.find(row=>row.version===exact.schema_version).source.lessons.length,252);
+  assert.equal(data.records.find(row=>row.version===exact.schema_version).source.lessons.length,targetCount);
   for(const v of [old.schema_version,current.schema_version]){const row=data.records.find(x=>x.version===v);await verifyInteractiveRecord(row,sourceDigest)}
   assert.equal(data.records.find(row=>row.version===old.schema_version).source.lessons.length,50);
   assert.equal(data.records.find(row=>row.version===current.schema_version).source.lessons.length,20);
@@ -165,10 +187,25 @@ if(process.argv.includes('--batch02-exact')){
    const {encodeRetainedPackages}=require(path.join(root,target,'domain/storage-retention.js'));
    const revisionDoc=await encodeRetainedPackages([fixture,changedRow]);
    assert.notEqual(revisionDoc.records[0].source.lessons[0],revisionDoc.records[1].source.lessons[0]);
-   assert.equal(Object.keys(revisionDoc.lessonsByDigest).length,253);
+   assert.equal(Object.keys(revisionDoc.lessonsByDigest).length,targetCount+1);
   }
   const retained252=estimateEnglishLocalStorage(sim);
-  console.log(JSON.stringify({gate:'EXACT_BATCH02_STORAGE_PREFLIGHT',result:'PASS_SCOPE_ONLY',legacy,retained,legacy252Fits,legacy252,legacy252Unbounded,retained252,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,importerRejected252:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
+  let withRawSupportReserve=null;
+  if(stage3){
+   // Stress-only reserve for not-yet-integrated supplements: serialized
+   // wrapper, all full transfer packets, and the full Batch02 staging delta.
+   // Not an estimate of final runtime rendering/storage, nor a learner write.
+   const wrapper=fs.readFileSync(path.join(root,'.sites-runtime/curriculum2-stage3/staging-wrapper.json'),'utf8');
+   const meta=JSON.parse(wrapper);
+   const sources=[...new Set(meta.transfers.map(t=>t.path)),meta.baseDelta];
+   const reserve=JSON.stringify([wrapper,...sources.map(p=>fs.readFileSync(path.join(root,p),'utf8'))]);
+   sim.setItem('SYNTHETIC_STAGE3_SUPPORT_RESERVE_ONLY',reserve);
+   withRawSupportReserve={rawReserveUtf16:size(sim.map)-retained252.utf16Bytes,totalSimulatedUtf16:size(sim.map),keys:sim.length};
+   assert(withRawSupportReserve.rawReserveUtf16>0);
+   assert(withRawSupportReserve.totalSimulatedUtf16<=sim.max);
+   assert.deepEqual(await r.attempts(owner),history);assert.equal(wrapped.getItem(stateKey),state);
+  }
+  console.log(JSON.stringify({gate:stage3?'STAGE3_SOURCE_PROJECTION_STORAGE_PREFLIGHT':'EXACT_BATCH02_STORAGE_PREFLIGHT',targetCount,targetActivities,fullSchemaAtTestCeiling:stage3,result:'PASS_SCOPE_ONLY',legacy,retained,legacyTargetFits:legacy252Fits,legacyTarget:legacy252,legacyTargetUnbounded:legacy252Unbounded,retainedTarget:retained252,...(!stage3?{legacy252Fits,legacy252,legacy252Unbounded,retained252,importerRejected252:true}:{}),withRawSupportReserve,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,importerRejectedOversize:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
  })().catch(e=>{console.error(e);process.exitCode=1});
  return;
 }
