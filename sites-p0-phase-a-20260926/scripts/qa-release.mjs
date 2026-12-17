@@ -16,6 +16,8 @@ function test(name,args=qaTestArgs(name),collect=false){
  return ok;
 }
 run(pnpm,["run","qa:typecheck"]);
+// Exact staged candidate native recovery; independent of active release checks.
+run(process.execPath,["tests/stage3-exact-recovery.cjs"]);
 test("stage3-release-activation-gate.cjs");
 test("audio-rights-release-gate.cjs",["--require-clearance"]);
 // Fail closed, but collect independent cheap contract failures in one pass.
