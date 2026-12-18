@@ -32,7 +32,7 @@ assert(!routePlaybackComplete(ranges([[0,8]]),8,6.048,false));
 assert(!routePlaybackComplete(ranges([[0,6.048]]),NaN,6.048,false));
 const {focusedGrammarTransfers,focusedB2,focusedB2Task,focusedTransferComplete}=require('../domain/curriculum1-focused-transfer.ts');
 const voc=require('../content/vocabulary-knowledge-v23.json');
-const {resolveVocabularyGames,wordPath,normalizeGameWord}=require('../domain/vocabulary-games.ts');
+const {resolveVocabularyGames,wordPath,normalizeGameWord,wordSearchCellAt}=require('../domain/vocabulary-games.ts');
 const layouts=require('../content/vocabulary-game-layouts.json');
 let memory=0,crossword=0,wordSearch=0,sprint=0,eligible=0;
 for(const [id,d] of Object.entries(voc.lessons)){
@@ -53,6 +53,14 @@ assert.deepEqual(resolveVocabularyGames('VOC-A1-03',[]),{});
 const bad=structuredClone(layouts);bad['VOC-A1-03'].crossword.entries[0].row=-1;bad['VOC-A1-03'].wordSearch.entries[0].end=63;bad['VOC-A1-03'].memory[0]='unknown';bad['VOC-A1-03'].sprint[0].cardIds.push(bad['VOC-A1-03'].sprint[1].cardIds[0]);
 assert.deepEqual(resolveVocabularyGames('VOC-A1-03',voc.lessons['VOC-A1-03'].cards,bad),{});
 assert.equal(normalizeGameWord('bus stop'),'BUSSTOP');
+for(const size of [8,10])for(let n=0;n<size*size;n++){
+ const x=12+(n%size+.5)*253/size,y=21+(Math.floor(n/size)+.5)*253/size;
+ assert.equal(wordSearchCellAt(size,x,y,12,21,253,253),n);
+}
+assert.equal(wordSearchCellAt(8,11,21,12,21,253,253),null);
+assert.equal(wordSearchCellAt(8,265,21,12,21,253,253),null);
+assert.equal(wordSearchCellAt(8,12,274,12,21,253,253),null);
+assert.equal(wordSearchCellAt(8,NaN,21,12,21,253,253),null);
 assert.equal(resolveVocabularyGames('VOC-A1-03',voc.lessons['VOC-A1-03'].cards).wordSearch.words.length,8);
 assert.equal(resolveVocabularyGames('VOC-A1-04',voc.lessons['VOC-A1-04'].cards).wordSearch.words.length,7);
 assert.deepEqual(wordPath(8,0,10),[]);assert.deepEqual(wordPath(8,0,0),[]);assert.deepEqual(wordPath(8,63,0),[63,54,45,36,27,18,9,0]);

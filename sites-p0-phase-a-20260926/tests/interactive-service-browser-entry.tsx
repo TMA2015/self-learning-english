@@ -754,11 +754,12 @@ async function run(){
    cell(word.cells[0]).click();await until(()=>search.innerText.includes('1 / '+games.wordSearch!.words.length+' found'),'Word search reverse path');
    check(search.querySelectorAll('button[aria-label*="(found)"]').length===word.cells.length&&search.innerText.includes(word.card.meaningEn),'Word search found highlight and meaning');
    const another=games.wordSearch!.words[1],board=cell(another.cells[0]).parentElement!;
-   board.scrollIntoView({block:'center'});
+   board.scrollIntoView({block:'center'});await pause(120);
    const point=(n:number)=>{const r=cell(n).getBoundingClientRect();return {clientX:r.x+r.width/2,clientY:r.y+r.height/2}};
    const firstCell=cell(another.cells[0]),lastCell=cell(another.cells.at(-1)!);
    firstCell.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,pointerId:42,pointerType:'touch',button:0,...point(another.cells[0])}));
    lastCell.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,isPrimary:true,pointerId:42,pointerType:'touch',...point(another.cells.at(-1)!)}));
+   await until(()=>search.querySelectorAll('svg line').length===2,'Word search pointer preview on exact board geometry');
    lastCell.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,isPrimary:true,pointerId:42,pointerType:'touch',button:0,...point(another.cells.at(-1)!)}));
    await until(()=>search.innerText.includes('2 / '+games.wordSearch!.words.length+' found'),'Word search pointer drag in touch mode');
    check(new Set([...search.querySelectorAll('svg line')].map(l=>l.getAttribute('stroke'))).size===2,'Word search distinct found path colours');

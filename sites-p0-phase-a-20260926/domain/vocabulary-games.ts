@@ -19,6 +19,12 @@ export function wordPath(size:number,start:number,end:number):number[]{
  if(dr&&dc&&Math.abs(dr)!==Math.abs(dc))return [];
  return Array.from({length:Math.max(Math.abs(dr),Math.abs(dc))+1},(_,i)=>(r+i*Math.sign(dr))*size+c+i*Math.sign(dc));
 }
+export function wordSearchCellAt(size:number,x:number,y:number,left:number,top:number,width:number,height:number):number|null{
+ if(!Number.isSafeInteger(size)||size<2||size>12||![x,y,left,top,width,height].every(Number.isFinite)||width<=0||height<=0)return null;
+ const dx=x-left,dy=y-top;
+ if(dx<0||dy<0||dx>=width||dy>=height)return null;
+ return Math.floor(dy/height*size)*size+Math.floor(dx/width*size);
+}
 export function resolveVocabularyGames(id:string,cards:readonly GameCard[],specs:Readonly<Record<string,Layout>>=layouts):VocabularyGameSet{
  const spec=Object.prototype.hasOwnProperty.call(specs,id)?specs[id]:undefined;if(!spec)return {};
  const map=new Map(cards.filter(validCard).map(c=>[c.id,c]));

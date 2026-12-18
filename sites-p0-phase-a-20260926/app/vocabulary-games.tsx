@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {normalizeGameWord,gameWordLengths,resolveVocabularyGames,wordPath,type GameCard,type Crossword,type WordSearch,type SprintCategory} from '../domain/vocabulary-games';
+import {normalizeGameWord,gameWordLengths,resolveVocabularyGames,wordPath,wordSearchCellAt,type GameCard,type Crossword,type WordSearch,type SprintCategory} from '../domain/vocabulary-games';
 const cardStyle={minHeight:76,width:'100%',whiteSpace:'normal',overflowWrap:'anywhere',fontSize:'inherit'} as const;
 type Mode='memory'|'wordSearch'|'crossword'|'sprint';
 type MemoryTile={id:string;card:GameCard;kind:'word'|'meaning'};
@@ -62,6 +62,10 @@ function Search({puzzle}:{puzzle:WordSearch}){
   const node=target instanceof Element?target.closest<HTMLElement>('[data-word-cell]'):null;
   return node&&board.contains(node)?Number(node.dataset.wordCell):null;
  }
+ function pointCell(board:HTMLElement,x:number,y:number){
+  const rect=board.getBoundingClientRect();
+  return wordSearchCellAt(size,x,y,rect.left+board.clientLeft,rect.top+board.clientTop,board.clientWidth,board.clientHeight);
+ }
  function reset(){drag.current=null;setPreview([]);setFound([]);setHints([]);setStart(null);setFeedback('')}
  function line(cells:readonly number[],color:string,key:string,opacity:number){
   if(cells.length<2)return null;
@@ -73,8 +77,8 @@ function Search({puzzle}:{puzzle:WordSearch}){
   <p role="status">{found.length} / {puzzle.words.length} found. {found.length===puzzle.words.length?'All words found!':feedback}</p>
   <div style={{position:'relative',width:'100%',maxWidth:400,aspectRatio:'1',touchAction:'none',userSelect:'none',display:'grid',gridTemplateColumns:'repeat('+size+',minmax(0,1fr))',gridTemplateRows:'repeat('+size+',minmax(0,1fr))',background:'#fff',border:'1px solid #9eb1c0',borderRadius:5,overflow:'hidden'}}
    onPointerDown={e=>{if(!e.isPrimary||e.button!==0)return;const n=cellAt(e.target,e.currentTarget);if(n===null)return;drag.current={id:e.pointerId,start:n,end:n,moved:false};try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}}}
-   onPointerMove={e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;const n=cellAt(document.elementFromPoint(e.clientX,e.clientY),e.currentTarget);d.end=n;if(n!==null&&n!==d.start)d.moved=true;if(d.moved)setPreview(n===null?[]:wordPath(size,d.start,n))}}
-   onPointerUp={e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;drag.current=null;try{e.currentTarget.releasePointerCapture(e.pointerId)}catch{};const n=cellAt(document.elementFromPoint(e.clientX,e.clientY),e.currentTarget);if(d.moved||n!==d.start){if(n!==null&&n!==d.start)commit(d.start,n);else{setPreview([]);setStart(null)}}else{setPreview([]);tap(d.start)}}}
+   onPointerMove={e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;const n=pointCell(e.currentTarget,e.clientX,e.clientY);d.end=n;if(n!==null&&n!==d.start)d.moved=true;if(d.moved)setPreview(n===null?[]:wordPath(size,d.start,n))}}
+   onPointerUp={e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;drag.current=null;try{e.currentTarget.releasePointerCapture(e.pointerId)}catch{};const n=pointCell(e.currentTarget,e.clientX,e.clientY);if(d.moved||n!==d.start){if(n!==null&&n!==d.start)commit(d.start,n);else{setPreview([]);setStart(null)}}else{setPreview([]);tap(d.start)}}}
    onPointerCancel={()=>{drag.current=null;setPreview([]);setStart(null)}} onLostPointerCapture={()=>{if(drag.current){drag.current=null;setPreview([])}}}>
    <svg aria-hidden="true" viewBox={'0 0 '+size+' '+size} preserveAspectRatio="none" style={{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}>
     {puzzle.words.map((w,i)=>found.includes(w.card.id)?line(w.cells,searchColors[i%searchColors.length],w.card.id,.54):null)}
