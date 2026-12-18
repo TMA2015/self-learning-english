@@ -150,7 +150,7 @@ for(const version of (activeRelease.version==='1.42.0'?['1.41.0','1.42.0']:activ
  }
 }
 const ts=require('typescript');
-require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,f);
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,f);
 const {listeningRecordings,resolveListeningAudio}=require('../domain/foundation-audio.ts');
 const pronunciationManifest = require('../content/pronunciation-audio.json');
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -190,6 +190,37 @@ for (const lesson of listening) {
   // Validate every retained recording, not only the active curriculum script.
   for(const recording of recordings)validateAudio(lesson,recording,'Listening',recording.source);
   validateAudio(lesson,resolveListeningAudio(lesson.id,lesson.audio_asset.source_text,entry),'Listening',lesson.audio_asset.source_text);
+}
+// Verified turn replay is optional practice: exact recording and reviewed gaps only.
+{
+ const {verifiedWholeTrackReplay,dictationWholeTrackExtension,buildWholeTrackDictationSheet,checkDictationAnswers}=require('../domain/listening-dictation.ts');
+ const replay=require('../content/listening-dictation-verified-replay.json');
+ const resolved=new Set();
+ for(const lesson of listening){
+  const recording=resolveListeningAudio(lesson.id,lesson.audio_asset.source_text,listeningManifest[lesson.id]);
+  const spec=dictationWholeTrackExtension(lesson.id);
+  if(!spec||!recording||spec.url!==recording.url)continue;
+  const source=recording.source;
+  const actual=verifiedWholeTrackReplay(lesson.id,source,recording.url);
+  assert.deepEqual(actual,replay[lesson.id],lesson.id+' replay eligibility');
+  assert.equal(verifiedWholeTrackReplay(lesson.id,source+' ',recording.url),undefined);
+  assert.equal(verifiedWholeTrackReplay(lesson.id,source,recording.url+'?modified'),undefined);
+  if(actual){
+   resolved.add(lesson.id);
+   assert.equal(actual.duration,recording.duration);
+   assert.equal(actual.sha256,sha256(fs.readFileSync(path.join(root,'public',recording.url.slice(1)))));
+   assert.equal(actual.textOffsets.length,actual.rangesMs.length+1);
+  }
+  for(const mode of ['light','focus']){
+   const sheet=buildWholeTrackDictationSheet(source,lesson.id,mode);
+   const expected=spec.gaps.map(([offset,length,light],index)=>({id:'G'+String(index+1).padStart(2,'0'),answer:source.slice(offset,offset+length),light})).filter(g=>mode==='focus'||g.light).map(({id,answer},index)=>({id,answer,ordinal:index+1}));
+   assert.deepEqual(sheet.gaps.map(({id,answer,ordinal})=>({id,answer,ordinal})),expected,lesson.id+' reviewed gaps unchanged');
+   assert.equal(sheet.lines.map(line=>line.displayText).join(''),source);
+   assert(checkDictationAnswers(sheet,Object.fromEntries(expected.map(g=>[g.id,g.answer]))).every(g=>g.correct));
+   if(actual)assert.equal(sheet.lines.length,actual.rangesMs.length);
+  }
+ }
+ assert.deepEqual([...resolved].sort(),Object.keys(replay).sort(),'All verified replay records bind to the active recordings');
 }
 for (const lesson of pronunciation) {
   assert.equal(lesson.audio_model?.requires_real_playback, true, `${lesson.id}: playback requirement changed`);
