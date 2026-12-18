@@ -1,11 +1,13 @@
 'use client';
-import {useState} from 'react';
+import {useMemo,useState} from 'react';
 import type {SeedLesson} from '../domain/academic';
 import type {Phase1LessonFields,Phase1Speaking} from '../domain/spe-pro-phase1';
 import {BranchingDialogue} from './interactive-pilot-player';
 import {TeachingBlocks} from './teaching-blocks';
 import {useBrowserSpeech,BrowserSpeechButton} from './browser-speech';
 import source from '../content/spe-pro-pilot-ux-02.json';
+import {pronunciationModelReplay} from '../domain/pronunciation-model-replay';
+import {SyncedModelAudio} from './synced-model-audio';
 
 type ModelAudio={url:string;duration:number};
 function sections(text:string){
@@ -21,7 +23,8 @@ function tableRows(body:string){return body.split('\n').filter(l=>l.startsWith('
 function modelPlayerText(){return 'Model audio is unavailable. You can still review the written examples.'}
 export function ReviewedPronunciationModel({audio}:{audio:ModelAudio|null}){
  const [failed,setFailed]=useState(false);
- return <div className="sle-oral-model" aria-label="Pronunciation model audio"><p><strong>Listen to the model</strong></p>{audio?<audio key={audio.url} controls preload="none" src={audio.url} onError={()=>setFailed(true)} onCanPlay={()=>setFailed(false)}/>:null}{(!audio||failed)&&<p role="status">{modelPlayerText()}</p>}</div>
+ const replay=useMemo(()=>pronunciationModelReplay(audio),[audio]);
+ return <div className="sle-oral-model" aria-label="Pronunciation model audio"><p><strong>Listen to the model</strong></p>{audio&&replay?<SyncedModelAudio key={audio.url} audio={audio} replay={replay}/>:<>{audio?<audio key={audio.url} controls preload="none" src={audio.url} onError={()=>setFailed(true)} onCanPlay={()=>setFailed(false)}/>:null}{(!audio||failed)&&<p role="status">{modelPlayerText()}</p>}</>}</div>
 }
 function PhraseButtons({phrases,speak}:{phrases:string[];speak:(word:string)=>void}){
  return <div className="sle-oral-phrases">{phrases.map(word=><span key={word} className="sle-oral-word">{word}<BrowserSpeechButton label={'Browser voice: '+word} onSpeak={()=>speak(word)}/></span>)}</div>

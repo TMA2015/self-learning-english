@@ -222,11 +222,34 @@ for (const lesson of listening) {
  }
  assert.deepEqual([...resolved].sort(),Object.keys(replay).sort(),'All verified replay records bind to the active recordings');
 }
+const {pronunciationModelReplay}=require('../domain/pronunciation-model-replay.ts');
+const stage4PronunciationIds=new Set(['PRO-A2-01','PRO-A2-02','PRO-A2-03','PRO-B1-01','PRO-B1-02']);
+let pronunciationExamples=0;
 for (const lesson of pronunciation) {
   assert.equal(lesson.audio_model?.requires_real_playback, true, `${lesson.id}: playback requirement changed`);
   assert(Array.isArray(lesson.audio_model?.text), `${lesson.id}: invalid ordered model text`);
-  validateAudio(lesson, pronunciationManifest[lesson.id], 'Pronunciation', lesson.audio_model.text);
+  const entry=pronunciationManifest[lesson.id];
+  validateAudio(lesson, entry, 'Pronunciation', lesson.audio_model.text);
+  const replay=pronunciationModelReplay({url:entry.url,duration:entry.duration});
+  if(!stage4PronunciationIds.has(lesson.id)&&!entry.replay)continue;
+  assert.ok(replay,`${lesson.id}: exact example replay`);
+  assert.deepEqual(replay.examples,lesson.audio_model.text);
+  assert.equal(replay.sha256,sha256(fs.readFileSync(path.join(root,'public',entry.url.slice(1)))));
+  assert.equal(replay.rangesMs.length,replay.examples.length);
+  assert.equal(pronunciationModelReplay({url:entry.url+'?other',duration:entry.duration}),undefined);
+  assert.equal(pronunciationModelReplay({url:entry.url,duration:entry.duration+1}),undefined);
+  for(const mutate of [
+   x=>{x.replay.sha256='0'.repeat(64)},
+   x=>{x.replay.source_text[0]+=' changed'},
+   x=>{x.replay.ranges_ms[1][0]+=1},
+   x=>{x.replay.ranges_ms.pop()}
+  ]){
+   const changed=JSON.parse(JSON.stringify(entry));mutate(changed);
+   assert.equal(pronunciationModelReplay({url:entry.url,duration:entry.duration},{[lesson.id]:changed}),undefined);
+  }
+  if(stage4PronunciationIds.has(lesson.id))pronunciationExamples+=replay.examples.length;
 }
+assert.equal(pronunciationExamples,29,'All original Pronunciation model examples covered');
 // Integrated Writing audio is not an extra Listening lesson or score.
 const integrated=curriculum.lessons.filter(l=>l.module==='writing'&&l.audio_asset?.requires_real_playback);
 if(integrated.length){

@@ -159,9 +159,9 @@ export async function prepareOriginalTurnReplay(
 /** SHA-bound ranges derived from producer durations or independently measured speaker transitions in the original decoded MP3. */
 export async function prepareVerifiedWholeTrackReplay(
  url:string,asset:{url:string;sha256:string;duration:number;rangesMs:readonly (readonly number[])[]},
- signal?:AbortSignal
+ signal?:AbortSignal,family:'foundation-audio'|'pronunciation-audio'='foundation-audio'
 ):Promise<TurnRange[]>{
- if(url!==asset.url||!url.startsWith('/foundation-audio/')||!globalThis.crypto?.subtle)
+ if(url!==asset.url||!url.startsWith('/'+family+'/')||!globalThis.crypto?.subtle)
   throw Error('Verified original recording is unavailable.');
  const response=await fetch(url,{credentials:'same-origin',signal});
  if(!response.ok||Number(response.headers.get('content-length')||0)>6_000_000)

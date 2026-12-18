@@ -33,6 +33,7 @@ import phase2Media from '../content/spe-pro-phase2-media.json';
 import {phase2Guide} from '../domain/spe-pro-phase2';
 import {Phase2GuidedListen} from '../app/spe-pro-phase2';
 import {modelSync,activeModelSentence,activeModelWord,validateModelSync,sentenceStop} from '../domain/lexivoice-model-sync';
+import {pronunciationModelReplay} from '../domain/pronunciation-model-replay';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -597,9 +598,20 @@ async function run(){
  }
  check(syncSentences===39&&syncWords===269,'LexiVoice exact counts');
  console.log('PASS_LEXIVOICE_SYNC_5_MODELS_39_SENTENCES_269_ESTIMATED_WORDS');
- // Representative real route for new SPE, A2 PRO and B1 fallback; all source rows checked above.
+ // Representative actual route for SPE and Pronunciation A2/B1. Only isolated original audio URLs allowed.
+ const phase2BlockedFetch=window.fetch;
  for(const lessonId of ['SPE-A1-01','PRO-A2-01','PRO-B1-02']){
-  const before=JSON.stringify(await request());const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
+  const before=JSON.stringify(await request());const root=createRoot(mount);
+  let wrongBytes=false,tamperedPro=false;
+  if(lessonId.startsWith('PRO-'))window.fetch=async(input,init)=>{
+   const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href);
+   if(url.origin!==location.origin||url.pathname!=='/pronunciation-audio/'+lessonId+'-v1.mp3')return phase2BlockedFetch(input,init);
+   const response=await originalFetch(input,init);
+   if(!wrongBytes||!response.ok)return response;
+   const bytes=new Uint8Array(await response.arrayBuffer());check(bytes.length>=10000,'PRO exact recording bytes before fault injection');
+   bytes[bytes.length-1]^=1;tamperedPro=true;return new Response(bytes,{status:200,headers:response.headers});
+  };
+  root.render(<Route lesson={lessonId}/>);
   try{
    await until(()=>!!mount.querySelector('[aria-label="Lesson notes"]'),'Phase2 notes '+lessonId);
    if(lessonId.startsWith('SPE-')){
@@ -638,12 +650,53 @@ async function run(){
     const accepted=[...dlg.querySelectorAll<HTMLButtonElement>('fieldset button')][0];accepted.click();await click('Continue conversation');
     await until(()=>dlg.innerText.includes('What do you like reading?'),'Phase2 route branch');
    }
+   if(lessonId.startsWith('PRO-')){
+    qaStage('Pronunciation exact example replay '+lessonId);
+    const panel=mount.querySelector<HTMLElement>('[aria-label="Pronunciation example practice"]')!;
+    check(!!panel,'PRO original example controls in actual notes');
+    const player=panel.querySelector<HTMLAudioElement>('audio')!;
+    const prepared=await compatible.lesson(lessonId,'1.40.0');
+    const replay=pronunciationModelReplay(prepared.pronunciationAudio)!;
+    check(!!replay&&player.getAttribute('src')===replay.url&&player.controls,'PRO original model bound');
+    const play=[...panel.querySelectorAll<HTMLButtonElement>('button[aria-label^="Play example "]')];
+    const repeat=[...panel.querySelectorAll<HTMLButtonElement>('button[aria-label^="Repeat example "]')];
+    const waitPro=async(predicate:()=>boolean,message:string)=>{const end=Date.now()+12000;while(!predicate()){if(Date.now()>end)throw Error(message+' '+panel.innerText.slice(0,250));await pause(20)}};
+    await waitPro(()=>play.length>0&&play.every(b=>!b.disabled)&&repeat.every(b=>!b.disabled),'PRO exact verified MP3 and native seek readiness');
+    check(play.length===replay.examples.length&&repeat.length===play.length&&play.every((b,i)=>b.textContent?.includes(replay.examples[i])),'PRO all exact labelled examples');
+    check(!panel.querySelector('[data-model-active-word]')&&!panel.innerText.includes('Approximate highlighting'),'PRO no invented word timing');
+    const [startMs,endMs]=replay.rangesMs[1],start=startMs/1000,end=endMs/1000;
+    play[1].click();
+    await waitPro(()=>!player.paused&&!player.seeking&&player.currentTime>start+.05&&player.currentTime<end,'PRO actual selected example playing');
+    player.currentTime=end-.18;
+    await waitPro(()=>player.paused,'PRO stops at verified pause');
+    check(player.currentTime<=end+.15,'PRO no spill into following example');
+    repeat[1].click();
+    await waitPro(()=>!player.paused&&!player.seeking&&player.currentTime>start+.05&&player.currentTime<end,'PRO repeat starts');
+    player.currentTime=end-.18;
+    await waitPro(()=>!player.paused&&!player.seeking&&player.currentTime>=start&&player.currentTime<start+.6,'PRO repeat loops same example');
+    repeat[1].click();await waitPro(()=>player.paused&&repeat[1].getAttribute('aria-pressed')==='false','PRO repeat stops');
+    if(lessonId==='PRO-A2-01'){
+     await click('Listen and repeat');
+     await waitPro(()=>!player.paused&&!player.seeking,'PRO listen and repeat begins');
+     player.currentTime=replay.rangesMs[0][1]/1000-.18;
+     await waitPro(()=>player.paused&&panel.innerText.includes('Your turn'),'PRO pause for own voice');
+     await click('Stop shadowing');await pause(100);
+     check(player.paused&&!panel.innerText.includes('Your turn'),'PRO stop cancels pending advance');
+    }
+    wrongBytes=lessonId==='PRO-B1-02';
+   }
    check(JSON.stringify(await request())===before,'Phase2 notes and guided preview write nothing');
    await click('Start practice');await until(()=>!!button('Submit my work'),'Phase2 practice mounted');
+   if(wrongBytes){
+    const panel=mount.querySelector<HTMLElement>('[aria-label="Pronunciation example practice"]')!;
+    await until(()=>tamperedPro&&panel.innerText.includes('Example replay unavailable'),'PRO changed bytes fail closed');
+    const controls=[...panel.querySelectorAll<HTMLButtonElement>('button[aria-label^="Play example "],button[aria-label^="Repeat example "]')];
+    check(controls.length===6&&controls.every(b=>b.disabled)&&!!panel.querySelector('audio[controls]'),'PRO full recording fallback with disabled segmented controls');
+   }
    if(lessonId==='PRO-A2-01')check(!!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'A2 guided listening real route');
    if(lessonId==='PRO-B1-02')check(!!mount.querySelector('[aria-label="Listen and notice (optional)"]')&&!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'B1 no artificial segmented quiz');
    await pause(1150);check(JSON.stringify(await request())===before,'Phase2 view and no-op practice create no saved attempt');
-  }finally{root.unmount()}
+  }finally{root.unmount();window.fetch=phase2BlockedFetch}
  }
  if(typeof window.speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){
   const voice=window.speechSynthesis,oldSpeak=Object.getOwnPropertyDescriptor(voice,'speak'),oldCancel=Object.getOwnPropertyDescriptor(voice,'cancel');
