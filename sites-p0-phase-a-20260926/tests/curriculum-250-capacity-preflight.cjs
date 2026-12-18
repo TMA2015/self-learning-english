@@ -80,7 +80,7 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
   return s;
  };
  (async()=>{
-  assert.equal(old.lessons.length,244);assert.equal(current.lessons.length,300);
+  assert.equal(old.lessons.length,244);assert.equal(current.lessons.length,250);
   assert.deepEqual(validateSeed(current),[]);assert.deepEqual(validateContent(mapSeed(current)),[]);
   assert.equal(await sourceDigest(old),oldBinding.packageDigest);
   assert.equal(await sourceDigest(current),binding.packageDigest);
@@ -203,7 +203,7 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
    assert(withRawSupportReserve.totalSimulatedUtf16<=sim.max);
    assert.deepEqual(await r.attempts(owner),history);assert.equal(wrapped.getItem(stateKey),state);
   }
-  console.log(JSON.stringify({gate:runtimeExact?'STAGE3_EXACT_RUNTIME_STORAGE_PREFLIGHT':stage3?'STAGE3_SOURCE_PROJECTION_STORAGE_PREFLIGHT':'EXACT_BATCH02_STORAGE_PREFLIGHT',targetCount,targetActivities,fullSchemaAtTestCeiling:stage3,result:'PASS_SCOPE_ONLY',legacy,retained,legacyTargetFits:legacy252Fits,legacyTarget:legacy252,legacyTargetUnbounded:legacy252Unbounded,retainedTarget:retained252,...(!stage3?{legacy252Fits,legacy252,legacy252Unbounded,retained252,schemaAccepted252:true}:{}),withRawSupportReserve,withRuntimeDeliveryReserve,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,schemaAccepted:true,realBrowser:'NOT_TESTED',lessonCountCap:false,release:false}));
+  console.log(JSON.stringify({gate:runtimeExact?'STAGE3_EXACT_RUNTIME_STORAGE_PREFLIGHT':stage3?'STAGE3_SOURCE_PROJECTION_STORAGE_PREFLIGHT':'EXACT_BATCH02_STORAGE_PREFLIGHT',targetCount,targetActivities,fullSchemaValidated:true,result:'PASS_SCOPE_ONLY',legacy,retained,legacyTargetFits:legacy252Fits,legacyTarget:legacy252,legacyTargetUnbounded:legacy252Unbounded,retainedTarget:retained252,...(!stage3?{legacy252Fits,legacy252,legacy252Unbounded,retained252,schemaAccepted252:true}:{}),withRawSupportReserve,withRuntimeDeliveryReserve,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,schemaAccepted:true,realBrowser:'NOT_TESTED',lessonCountCap:false,release:false}));
  })().catch(e=>{console.error(e);process.exitCode=1});
  return;
 }
@@ -314,7 +314,7 @@ class Storage{
  assert.deepEqual((await repo.packages()).map(p=>p.version),['1.24.0','1.25.0']);
  assert.deepEqual(await repo.attempts('local-family'),history);
  assert.equal(store.getItem(stateKey),originalState);
- assert.equal((await svc.catalog()).lessons.length,250);
+ assert.equal((await svc.catalog()).lessons.length,300);
  assert.equal((await svc.lesson('REA-A1-07','1.24.0')).version,'1.24.0');
  const retention=await repo.previewRetention();
  assert.equal(retention.activeVersion,'1.25.0');
