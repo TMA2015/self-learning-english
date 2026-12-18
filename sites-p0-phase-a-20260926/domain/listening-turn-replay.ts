@@ -156,7 +156,7 @@ export async function prepareOriginalTurnReplay(
 }
 
 
-/** SHA-bound ranges derived from producer turn durations and validated against decoded MP3 silence. */
+/** SHA-bound ranges derived from producer durations or independently measured speaker transitions in the original decoded MP3. */
 export async function prepareVerifiedWholeTrackReplay(
  url:string,asset:{url:string;sha256:string;duration:number;rangesMs:readonly (readonly number[])[]},
  signal?:AbortSignal
