@@ -12,7 +12,7 @@ function runPhase(load,fixtures,phase,backupTransport){
  const equal=(a,b,m)=>check(JSON.stringify(a)===JSON.stringify(b),m);
  const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}=load('infrastructure/storage/browser-local-repositories');
  const {academicService,sourceDigest}=load('application/academic-service');
- const {mapSeed,MAX_CURRICULUM_LESSONS}=load('domain/academic');
+ const {mapSeed,MAX_CURRICULUM_LESSONS,curriculumLessonLimit}=load('domain/academic');
  const {interactiveReleases}=load('domain/interactive-release');
  const {englishNativeBrowserStore,estimateEnglishLocalStorage}=load('infrastructure/browser/lossless-browser-storage');
  const recovery=load('infrastructure/browser/local-recovery');
@@ -46,7 +46,7 @@ function runPhase(load,fixtures,phase,backupTransport){
   return estimateEnglishLocalStorage(native);
  };
  return (async()=>{
-  check(MAX_CURRICULUM_LESSONS===250,'Production cap changed prematurely');
+  check(MAX_CURRICULUM_LESSONS===250&&curriculumLessonLimit('1.42.0')===265,'Unexpected capacity policy');
   check(exact.lessons.length===265&&exact.lessons.flatMap(l=>l.activities).length===1678,'Incorrect exact candidate counts');
   check(await sourceDigest(exact)===digest,'Incorrect exact candidate identity');
   if(phase===1){
@@ -59,9 +59,12 @@ function runPhase(load,fixtures,phase,backupTransport){
    const proposal=await repo.previewRetention(3);
    await repo.compactRetention(proposal.token,true,3);
    const svc=academicService(repo,new BrowserLocalLearningRepository(native),owner,interactiveReleases);
-   check((await svc.preview(exact)).errors.length>0,'Production importer unexpectedly accepts beyond cap');
-   // Direct repository fixture ONLY; deliberately bypass importer in disposable QA.
-   await repo.addPackage(await packageRow(exact,3));
+   const preview=await svc.preview(exact);
+   check(preview.errors.length===0&&preview.counts.add===15&&preview.counts.skip===250,'Exact candidate preview failed');
+   const tampered=structuredClone(exact);tampered.lessons[0].title+=' changed';
+   let rejected=false;try{await svc.preview(tampered)}catch{rejected=true}check(rejected,'Tampered candidate accepted');
+   await svc.importPackage(exact,preview.token,true);
+   check((await svc.catalog()).lessons.length===265,'Imported catalog incomplete');
    const before=await verify();
    const file=await recovery.exportLocalRecoveryV2();
    const verified=await recovery.verifyLocalRecoveryV2(file.text);
@@ -114,7 +117,7 @@ function runPhase(load,fixtures,phase,backupTransport){
   const load=name=>require(path.join(out,name+'.js')),transport={put:async t=>{backup=t},get:async()=>backup};
   const first=await runPhase(load,fixtures,1,transport);
   const second=await runPhase(load,fixtures,2,transport);
-  console.log(JSON.stringify({result:'PASS_SCOPE_ONLY',nativeBrowser:false,quotaEmulator:'5 MiB UTF-16',first,second,capUnchanged:250,release:false}));
+  console.log(JSON.stringify({result:'PASS_SCOPE_ONLY',nativeBrowser:false,quotaEmulator:'5 MiB UTF-16',first,second,legacyCap:250,exactCandidateCap:265,release:false}));
   return;
  }
  const modules={};
@@ -182,6 +185,6 @@ function runPhase(load,fixtures,phase,backupTransport){
    }
   }
   const first=await launch(1),second=await launch(2);
-  console.log(JSON.stringify({result:'PASS',nativeBrowser:true,first,second,capUnchanged:250,release:false}));
+  console.log(JSON.stringify({result:'PASS',nativeBrowser:true,first,second,legacyCap:250,exactCandidateCap:265,release:false}));
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});
