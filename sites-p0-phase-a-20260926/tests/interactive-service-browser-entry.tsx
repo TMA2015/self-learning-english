@@ -7,7 +7,7 @@ import {Stage3Recall,Stage3TransferPractice} from '../app/curriculum2-stage3-pra
 import {stage3TransferForUnit} from '../domain/curriculum2-stage3-delivery';
 import stage3Media from '../content/foundation-audio-1.42.0.json';
 import {ListeningDictationPractice} from '../app/listening-dictation';
-import {buildTurnDictationSheet,dictationDialogueExtension,dictationWholeTrackExtension} from '../domain/listening-dictation';
+import {buildTurnDictationSheet,dictationDialogueExtension,dictationWholeTrackExtension,verifiedWholeTrackReplay} from '../domain/listening-dictation';
 import {matchesCurriculum1Package,hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
 import {unitGuideForCatalog} from '../domain/unit-guide-60';
 import React,{useState} from 'react';
@@ -765,16 +765,81 @@ async function run(){
   await click('✓ Check exact words');
   await until(()=>widget.innerText.includes('0/11 correct words'),'R2 Extra exact feedback');
   check(JSON.stringify(await request())===r2Before,'R2 practice mutated learner state');
+  qaStage('R2 verified original dialogue, native playback and repeat');
+  const readyId='LIS-A2-02',readyMeta=dictationWholeTrackExtension(readyId)!;
+  const readySource=(q5Source as unknown as Seed).lessons.find(l=>l.id===readyId)!.audio_asset!.source_text;
+  const readyReplay=verifiedWholeTrackReplay(readyId,readySource,readyMeta.url)!;
+  const badId='LIS-B1-03',badMeta=dictationWholeTrackExtension(badId)!;
+  const badSource=(q5Source as unknown as Seed).lessons.find(l=>l.id===badId)!.audio_asset!.source_text;
+  const badReplay=verifiedWholeTrackReplay(badId,badSource,badMeta.url)!;
+  const missingMetaUrl=dictationWholeTrackExtension('LIS-B1-02')!.url;
+  let tampered=false;
+  window.fetch=async(input,init)=>{
+   const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href);
+   if(url.origin!==location.origin||![readyMeta.url,badMeta.url,missingMetaUrl].includes(url.pathname))return blockedFetch(input,init);
+   const response=await originalFetch(input,init);
+   if(url.pathname!==badMeta.url||!response.ok)return response;
+   const bytes=new Uint8Array(await response.arrayBuffer());
+   check(bytes.length>=10000,'R2 full original bytes before fault injection');
+   bytes[bytes.length-1]^=1;tampered=true;
+   return new Response(bytes,{status:200,headers:response.headers});
+  };
+  const waitReplay=async(predicate:()=>boolean,message:string)=>{
+   const deadline=Date.now()+12000;
+   while(!predicate()){if(Date.now()>deadline)throw Error(message+' '+mount.innerText.slice(0,300));await pause(20)}
+  };
+  r2Root.render(<ListeningDictationPractice key={readyId} attemptId="synthetic-r2-verified" lessonId={readyId}
+   transcript={readySource} audioUrl={readyMeta.url} durationSeconds={readyMeta.duration}/>);
+  await waitReplay(()=>mount.innerText.includes('Speaker turns ready'),'R2 exact verified MP3 enables turn replay');
+  const readyWidget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
+  const readyPlayer=readyWidget.querySelector<HTMLAudioElement>('audio')!;
+  const play=[...readyWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-speaker-btn')];
+  const repeats=[...readyWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-repeat-btn')];
+  check(readyPlayer.controls&&play.length===7&&play.length===readyReplay.rangesMs.length&&repeats.length===play.length&&[...play,...repeats].every(b=>!b.disabled),
+   'R2 exact seven enabled speaker turns with native full recording');
+  const [startMs,endMs]=readyReplay.rangesMs[1],start=startMs/1000,end=endMs/1000;
+  play[1].click();
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking&&readyPlayer.currentTime>start+.05&&readyPlayer.currentTime<end,'R2 selected turn advances');
+  check(readyPlayer.currentTime<start+2,'R2 starts at selected turn rather than recording start');
+  readyPlayer.currentTime=end-.18;
+  await waitReplay(()=>readyPlayer.paused&&!readyWidget.querySelector('.sle-turn-line.playing'),'R2 stops at verified end');
+  check(readyPlayer.currentTime<=end+.15,'R2 no spill into next turn');
+  repeats[1].click();
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking&&readyPlayer.currentTime>start+.05&&readyPlayer.currentTime<end,'R2 repeat starts');
+  readyPlayer.currentTime=end-.18;
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking&&readyPlayer.currentTime>=start&&readyPlayer.currentTime<start+1.5,'R2 repeat loops to same turn');
+  check(repeats[1].getAttribute('aria-pressed')==='true','R2 repeat status');
+  repeats[1].click();
+  await waitReplay(()=>readyPlayer.paused&&repeats[1].getAttribute('aria-pressed')==='false','R2 repeat toggles off');
+  const readyModes=readyWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button');
+  play[1].click();
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking,'R2 replay restarts');
+  readyModes[1].click();
+  await waitReplay(()=>readyPlayer.paused&&readyModes[1].getAttribute('aria-pressed')==='true','R2 mode change stops playback');
+  qaStage('R2 wrong bytes disable replay and retain original whole-track player');
+  r2Root.render(<ListeningDictationPractice key={badId} attemptId="synthetic-r2-wrong-sha" lessonId={badId}
+   transcript={badSource} audioUrl={badMeta.url} durationSeconds={badMeta.duration}/>);
+  await waitReplay(()=>tampered&&mount.innerText.includes('Turn replay unavailable'),'R2 altered verification bytes rejected');
+  const badWidget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
+  const badButtons=[...badWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-line-controls button')];
+  check(badButtons.length===2*badReplay.rangesMs.length&&badButtons.every(b=>b.disabled),'R2 wrong SHA disables turn controls');
+  const badPlayer=badWidget.querySelector<HTMLAudioElement>('audio')!;
+  await waitReplay(()=>!!badPlayer.seekable.length&&!badPlayer.error,'R2 original native full-track fallback ready');
+  check(badPlayer.controls,'R2 native whole-track controls retained');
+  check(JSON.stringify(await request())===r2Before,'R2 verified replay or failed verification mutated learner state');
   qaStage('R2 inline dialogue, media fallback and transcript drift');
   const missingId='LIS-B1-02',missingMeta=dictationWholeTrackExtension(missingId)!;
   const missingSource=(q5Source as unknown as Seed).lessons.find(l=>l.id===missingId)!.audio_asset!.source_text;
   r2Root.render(<ListeningDictationPractice key={missingId} attemptId="synthetic-r2-missing" lessonId={missingId}
    transcript={missingSource} audioUrl={missingMeta.url} durationSeconds={missingMeta.duration}/>);
-  await until(()=>mount.innerText.includes(missingId)&&mount.innerText.includes('cannot be loaded'),'R2 explicit missing-media feedback');
+  await waitReplay(()=>mount.innerText.includes(missingId)&&!!mount.querySelector<HTMLAudioElement>('audio')?.error
+   &&mount.innerText.includes('Full recording only')&&[...mount.querySelectorAll('button')].some(b=>b.textContent==='Try again'),'R2 missing-media and verification failure');
   const missingWidget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
   check(missingWidget.querySelectorAll('input.sle-turn-gap').length===5,'R2 inline dialogue Light count');
-  check(!missingWidget.querySelector('.sle-turn-line-controls'),'R2 inline dialogue has no unverified segments');
-  const skipButtons=[...missingWidget.querySelectorAll<HTMLButtonElement>('.sle-whole-tools button')];
+  const missingReplay=verifiedWholeTrackReplay(missingId,missingSource,missingMeta.url)!;
+  const missingButtons=[...missingWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-line-controls button')];
+  check(missingButtons.length===2*missingReplay.rangesMs.length&&missingButtons.every(b=>b.disabled),'R2 verified metadata never enables controls without exact media');
+  const skipButtons=[...missingWidget.querySelectorAll<HTMLButtonElement>('[aria-label="Back 5 seconds"],[aria-label="Forward 5 seconds"]')];
   check(skipButtons.length===2&&skipButtons.every(b=>b.disabled),'R2 seek disabled on missing media');
   check(!![...missingWidget.querySelectorAll('button')].find(b=>b.textContent==='Retry audio'),'R2 explicit retry');
   r2Root.render(<ListeningDictationPractice key="r2-drift" attemptId="synthetic-r2-drift" lessonId={missingId}
@@ -782,7 +847,7 @@ async function run(){
   await until(()=>mount.innerText.includes('practice is unavailable'),'R2 changed transcript rejected');
   check(!mount.querySelector('input.sle-turn-gap')&&!mount.querySelector('audio'),'R2 drift no stale practice or media');
   check(JSON.stringify(await request())===r2Before,'R2 fallback mutated learner state');
- }finally{r2Root.unmount()}
+ }finally{r2Root.unmount();window.fetch=blockedFetch}
  // Activation must reach the actual learner renderer, media and service.
  if(live.version==='1.42.0'){
   const waitFor=async(predicate:()=>boolean,message:string,ms=15000)=>{const deadline=Date.now()+ms;while(!predicate()){if(Date.now()>deadline)throw Error(message+' '+mount.innerText.slice(-250));await pause(50)}};
