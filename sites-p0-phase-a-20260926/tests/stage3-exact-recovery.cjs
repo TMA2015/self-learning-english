@@ -12,7 +12,7 @@ function runPhase(load,fixtures,phase,backupTransport){
  const equal=(a,b,m)=>check(JSON.stringify(a)===JSON.stringify(b),m);
  const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}=load('infrastructure/storage/browser-local-repositories');
  const {academicService,sourceDigest}=load('application/academic-service');
- const {mapSeed,MAX_CURRICULUM_LESSONS,curriculumLessonLimit}=load('domain/academic');
+ const {mapSeed}=load('domain/academic');
  const {interactiveReleases}=load('domain/interactive-release');
  const {englishNativeBrowserStore,estimateEnglishLocalStorage}=load('infrastructure/browser/lossless-browser-storage');
  const recovery=load('infrastructure/browser/local-recovery');
@@ -46,7 +46,6 @@ function runPhase(load,fixtures,phase,backupTransport){
   return estimateEnglishLocalStorage(native);
  };
  return (async()=>{
-  check(MAX_CURRICULUM_LESSONS===250&&curriculumLessonLimit('1.42.0')===265,'Unexpected capacity policy');
   check(exact.lessons.length===265&&exact.lessons.flatMap(l=>l.activities).length===1678,'Incorrect exact candidate counts');
   check(await sourceDigest(exact)===digest,'Incorrect exact candidate identity');
   if(phase===1){
@@ -117,7 +116,7 @@ function runPhase(load,fixtures,phase,backupTransport){
   const load=name=>require(path.join(out,name+'.js')),transport={put:async t=>{backup=t},get:async()=>backup};
   const first=await runPhase(load,fixtures,1,transport);
   const second=await runPhase(load,fixtures,2,transport);
-  console.log(JSON.stringify({result:'PASS_SCOPE_ONLY',nativeBrowser:false,quotaEmulator:'5 MiB UTF-16',first,second,legacyCap:250,exactCandidateCap:265,release:false}));
+  console.log(JSON.stringify({result:'PASS_SCOPE_ONLY',nativeBrowser:false,quotaEmulator:'5 MiB UTF-16',first,second,importedLessons:265,release:false}));
   return;
  }
  const modules={};
@@ -185,6 +184,6 @@ function runPhase(load,fixtures,phase,backupTransport){
    }
   }
   const first=await launch(1),second=await launch(2);
-  console.log(JSON.stringify({result:'PASS',nativeBrowser:true,first,second,legacyCap:250,exactCandidateCap:265,release:false}));
+  console.log(JSON.stringify({result:'PASS',nativeBrowser:true,first,second,importedLessons:265,release:false}));
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});
