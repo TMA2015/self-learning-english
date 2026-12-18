@@ -34,6 +34,8 @@ import {phase2Guide} from '../domain/spe-pro-phase2';
 import {Phase2GuidedListen} from '../app/spe-pro-phase2';
 import {modelSync,activeModelSentence,activeModelWord,validateModelSync,sentenceStop} from '../domain/lexivoice-model-sync';
 import {pronunciationModelReplay} from '../domain/pronunciation-model-replay';
+import {resolveVocabularyGames} from '../domain/vocabulary-games';
+import vocabularyGamesSource from '../content/vocabulary-knowledge-v23.json';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -391,7 +393,7 @@ async function run(){
   check(scored.results?.every((r:{correct?:boolean})=>r.correct)&&guided.groups.length===1&&guided.groups[0].evidence_weight===0&&!!guided.groups[0].transfer,'new guided browser route');
  }
  const mount=document.createElement('div');document.body.appendChild(mount);
- function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
+ function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':lesson.startsWith('VOC-')?'vocabulary':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
  const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text&&!b.disabled);
  async function click(text:string){
   await until(()=>!!button(text),'Foundation: '+text+' '+mount.innerText.slice(-160));button(text)!.click();
@@ -697,6 +699,57 @@ async function run(){
    if(lessonId==='PRO-B1-02')check(!!mount.querySelector('[aria-label="Listen and notice (optional)"]')&&!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'B1 no artificial segmented quiz');
    await pause(1150);check(JSON.stringify(await request())===before,'Phase2 view and no-op practice create no saved attempt');
   }finally{root.unmount();window.fetch=phase2BlockedFetch}
+ }
+ qaStage('Vocabulary optional games real lesson route');
+ {
+  const before=JSON.stringify(await request()),root=createRoot(mount);
+  try{
+   const id='VOC-A1-03',games=resolveVocabularyGames(id,vocabularyGamesSource.lessons[id].cards);
+   root.render(<Route lesson={id}/>);
+   await until(()=>!!mount.querySelector('details[aria-label="Vocabulary games"]'),'Vocabulary games mounted in actual notes');
+   const panel=mount.querySelector<HTMLDetailsElement>('details[aria-label="Vocabulary games"]')!;
+   check(!panel.open&&!panel.querySelector('[aria-label="Memory game"]'),'Vocabulary games optional and unopened');
+   panel.querySelector('summary')!.click();await until(()=>panel.open,'Open optional games');
+   await click('Memory game');
+   const memory=panel.querySelector<HTMLElement>('[aria-label="Memory game"]')!;
+   const initialWords=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="word card "]')];
+   check(initialWords.length===games.memory!.length,'Memory complete reviewed pair deck');
+   initialWords[0].click();await until(()=>!!memory.querySelector('button[aria-label^="word: "]'),'Memory word revealed');
+   initialWords[1].click();await until(()=>memory.innerText.includes('Not a pair'),'Memory mismatch feedback');
+   await click('Turn cards back');
+   const first=memory.querySelector<HTMLButtonElement>('button[aria-label^="word card "]')!,firstLabel=first.getAttribute('aria-label')!;
+   const meaningLabels=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="meaning card "]')].map(b=>b.getAttribute('aria-label')!);
+   for(const label of meaningLabels){
+    memory.querySelector<HTMLButtonElement>('button[aria-label="'+firstLabel+'"]')!.click();
+    await until(()=>!!memory.querySelector('button[aria-label^="word: "]'),'Memory first card flipped');
+    memory.querySelector<HTMLButtonElement>('button[aria-label="'+label+'"]')!.click();
+    await until(()=>memory.innerText.includes('Matched:')||memory.innerText.includes('Not a pair'),'Memory pair checked');
+    if(memory.innerText.includes('Matched:'))break;
+    await click('Turn cards back');
+   }
+   check(memory.innerText.includes('1 / '+games.memory!.length+' pairs matched'),'Memory valid pair');
+   await click('New round');await until(()=>memory.innerText.includes('0 / '+games.memory!.length+' pairs matched'),'Memory redo');
+   await click('Word search');
+   const search=panel.querySelector<HTMLElement>('[aria-label="Word search game"]')!;
+   const word=games.wordSearch!.words[0];
+   const cell=(n:number)=>search.querySelectorAll<HTMLButtonElement>('button[aria-label^="Row "]')[n];
+   cell(word.cells.at(-1)!).click();await until(()=>cell(word.cells.at(-1)!).getAttribute('aria-pressed')==='true','Word search reverse start');
+   cell(word.cells[0]).click();await until(()=>search.innerText.includes('1 / '+games.wordSearch!.words.length+' found'),'Word search reverse path');
+   check(search.querySelectorAll('button[aria-label*="(found)"]').length===word.cells.length&&search.innerText.includes(word.card.meaningEn),'Word search found highlight and meaning');
+   [...search.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent==='Try again')!.click();await until(()=>search.innerText.includes('0 / '+games.wordSearch!.words.length+' found'),'Word search reset');
+   await click('Crossword');
+   const cross=panel.querySelector<HTMLElement>('[aria-label="Crossword game"]')!;
+   const field=cross.querySelector<HTMLInputElement>('input')!;
+   const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!;
+   setter.call(field,'wrong');field.dispatchEvent(new Event('input',{bubbles:true}));
+   await click('Check word');await until(()=>cross.innerText.includes('Not the target word'),'Crossword wrong answer feedback');
+   setter.call(field,games.crossword!.words[0].card.term);field.dispatchEvent(new Event('input',{bubbles:true}));
+   await click('Check word');await until(()=>cross.innerText.includes('1 / '+games.crossword!.words.length+' filled'),'Crossword exact reviewed answer');
+   const clue=[...cross.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')][1];clue.click();await until(()=>clue.getAttribute('aria-pressed')==='true','Crossword select second clue');
+   await click('Reveal word');await until(()=>cross.innerText.includes('(1 revealed)'),'Crossword reveal separately identified');
+   check(JSON.stringify(await request())===before,'Vocabulary games never create a learner attempt, score or evidence');
+   panel.querySelector('summary')!.click();await until(()=>!panel.open&&!panel.querySelector('[aria-label="Crossword game"]'),'Closing optional practice clears game session');
+  }finally{root.unmount()}
  }
  if(typeof window.speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){
   const voice=window.speechSynthesis,oldSpeak=Object.getOwnPropertyDescriptor(voice,'speak'),oldCancel=Object.getOwnPropertyDescriptor(voice,'cancel');

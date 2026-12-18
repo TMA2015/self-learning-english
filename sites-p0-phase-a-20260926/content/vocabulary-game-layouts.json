@@ -1,0 +1,429 @@
+{
+  "VOC-A1-03": {
+    "crossword": {
+      "height": 8,
+      "width": 8,
+      "entries": [
+        {
+          "cardId": "VOC-A1-03-CARD-06",
+          "row": 0,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-11",
+          "row": 6,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-04",
+          "row": 0,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-02",
+          "row": 2,
+          "col": 5,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-05",
+          "row": 3,
+          "col": 0,
+          "direction": "across"
+        }
+      ]
+    },
+    "wordSearch": {
+      "grid": [
+        "BOOKSHOP",
+        "UGBJPYPQ",
+        "DSVPCRPX",
+        "GLJAIAOK",
+        "HLNRNRSN",
+        "WLGKIBIQ",
+        "BHTILITO",
+        "JVSTCLEP"
+      ],
+      "entries": [
+        {
+          "cardId": "VOC-A1-03-CARD-06",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-11",
+          "start": 6,
+          "end": 62
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-04",
+          "start": 61,
+          "end": 13
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-02",
+          "start": 60,
+          "end": 20
+        },
+        {
+          "cardId": "VOC-A1-03-CARD-05",
+          "start": 19,
+          "end": 43
+        }
+      ]
+    },
+    "memory": [
+      "VOC-A1-03-CARD-01",
+      "VOC-A1-03-CARD-02",
+      "VOC-A1-03-CARD-03",
+      "VOC-A1-03-CARD-04",
+      "VOC-A1-03-CARD-05",
+      "VOC-A1-03-CARD-06"
+    ]
+  },
+  "VOC-A1-04": {
+    "crossword": {
+      "height": 11,
+      "width": 7,
+      "entries": [
+        {
+          "cardId": "VOC-A1-04-CARD-09",
+          "row": 8,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-05",
+          "row": 3,
+          "col": 1,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-01",
+          "row": 6,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-03",
+          "row": 1,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-07",
+          "row": 10,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-06",
+          "row": 1,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-02",
+          "row": 0,
+          "col": 6,
+          "direction": "down"
+        }
+      ]
+    },
+    "wordSearch": {
+      "grid": [
+        "MOORDEBU",
+        "DCPILLOW",
+        "NOVNAJEW",
+        "HUXHSGBA",
+        "VSPTNUAS",
+        "KITCHENG",
+        "RNPKPNUQ",
+        "XRAELCNU"
+      ],
+      "entries": [
+        {
+          "cardId": "VOC-A1-04-CARD-06",
+          "start": 40,
+          "end": 46
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-07",
+          "start": 6,
+          "end": 0
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-03",
+          "start": 9,
+          "end": 49
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-09",
+          "start": 10,
+          "end": 15
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-02",
+          "start": 63,
+          "end": 59
+        },
+        {
+          "cardId": "VOC-A1-04-CARD-01",
+          "start": 38,
+          "end": 35
+        }
+      ]
+    },
+    "memory": [
+      "VOC-A1-04-CARD-01",
+      "VOC-A1-04-CARD-02",
+      "VOC-A1-04-CARD-03",
+      "VOC-A1-04-CARD-06",
+      "VOC-A1-04-CARD-07",
+      "VOC-A1-04-CARD-09"
+    ]
+  },
+  "VOC-B1-04": {
+    "crossword": {
+      "height": 6,
+      "width": 10,
+      "entries": [
+        {
+          "cardId": "VOC-B1-04-CARD-08",
+          "row": 5,
+          "col": 2,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-B1-04-CARD-03",
+          "row": 1,
+          "col": 9,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B1-04-CARD-10",
+          "row": 0,
+          "col": 3,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B1-04-CARD-09",
+          "row": 0,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-B1-04-CARD-05",
+          "row": 3,
+          "col": 2,
+          "direction": "across"
+        }
+      ]
+    }
+  },
+  "VOC-B2-03": {
+    "crossword": {
+      "height": 12,
+      "width": 9,
+      "entries": [
+        {
+          "cardId": "VOC-B2-03-CARD-11",
+          "row": 2,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-B2-03-CARD-04",
+          "row": 0,
+          "col": 2,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B2-03-CARD-02",
+          "row": 1,
+          "col": 0,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B2-03-CARD-01",
+          "row": 1,
+          "col": 8,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B2-03-CARD-08",
+          "row": 0,
+          "col": 1,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-B2-03-CARD-10",
+          "row": 2,
+          "col": 5,
+          "direction": "down"
+        }
+      ]
+    }
+  },
+  "VOC-B2-04": {
+    "crossword": {
+      "height": 10,
+      "width": 12,
+      "entries": [
+        {
+          "cardId": "VOC-B2-04-CARD-11",
+          "row": 4,
+          "col": 6,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B2-04-CARD-05",
+          "row": 4,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-B2-04-CARD-10",
+          "row": 9,
+          "col": 2,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-B2-04-CARD-08",
+          "row": 0,
+          "col": 4,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B2-04-CARD-02",
+          "row": 0,
+          "col": 11,
+          "direction": "down"
+        },
+        {
+          "cardId": "VOC-B2-04-CARD-12",
+          "row": 0,
+          "col": 0,
+          "direction": "across"
+        },
+        {
+          "cardId": "VOC-B2-04-CARD-01",
+          "row": 2,
+          "col": 1,
+          "direction": "across"
+        }
+      ]
+    }
+  },
+  "VOC-A1-01": {
+    "memory": [
+      "VOC-A1-01-CARD-01",
+      "VOC-A1-01-CARD-03",
+      "VOC-A1-01-CARD-05",
+      "VOC-A1-01-CARD-08",
+      "VOC-A1-01-CARD-09"
+    ]
+  },
+  "VOC-A1-02": {
+    "memory": [
+      "VOC-A1-02-CARD-01",
+      "VOC-A1-02-CARD-04",
+      "VOC-A1-02-CARD-05",
+      "VOC-A1-02-CARD-07",
+      "VOC-A1-02-CARD-08",
+      "VOC-A1-02-CARD-09"
+    ]
+  },
+  "VOC-A2-01": {
+    "memory": [
+      "VOC-A2-01-CARD-01",
+      "VOC-A2-01-CARD-02",
+      "VOC-A2-01-CARD-05",
+      "VOC-A2-01-CARD-07",
+      "VOC-A2-01-CARD-09",
+      "VOC-A2-01-CARD-10"
+    ]
+  },
+  "VOC-A2-02": {
+    "memory": [
+      "VOC-A2-02-CARD-01",
+      "VOC-A2-02-CARD-02",
+      "VOC-A2-02-CARD-03",
+      "VOC-A2-02-CARD-04",
+      "VOC-A2-02-CARD-07",
+      "VOC-A2-02-CARD-08"
+    ]
+  },
+  "VOC-A2-03": {
+    "memory": [
+      "VOC-A2-03-CARD-03",
+      "VOC-A2-03-CARD-04",
+      "VOC-A2-03-CARD-08",
+      "VOC-A2-03-CARD-10",
+      "VOC-A2-03-CARD-12"
+    ]
+  },
+  "VOC-A2-04": {
+    "memory": [
+      "VOC-A2-04-CARD-02",
+      "VOC-A2-04-CARD-03",
+      "VOC-A2-04-CARD-05",
+      "VOC-A2-04-CARD-06",
+      "VOC-A2-04-CARD-08",
+      "VOC-A2-04-CARD-11"
+    ]
+  },
+  "VOC-A2-05": {
+    "memory": [
+      "VOC-A2-05-CARD-01",
+      "VOC-A2-05-CARD-02",
+      "VOC-A2-05-CARD-03",
+      "VOC-A2-05-CARD-04",
+      "VOC-A2-05-CARD-10",
+      "VOC-A2-05-CARD-11"
+    ]
+  },
+  "VOC-B1-01": {
+    "memory": [
+      "VOC-B1-01-CARD-01",
+      "VOC-B1-01-CARD-02",
+      "VOC-B1-01-CARD-03",
+      "VOC-B1-01-CARD-04",
+      "VOC-B1-01-CARD-07",
+      "VOC-B1-01-CARD-09"
+    ]
+  },
+  "VOC-B1-03": {
+    "memory": [
+      "VOC-B1-03-CARD-01",
+      "VOC-B1-03-CARD-02",
+      "VOC-B1-03-CARD-04",
+      "VOC-B1-03-CARD-05",
+      "VOC-B1-03-CARD-06",
+      "VOC-B1-03-CARD-09"
+    ]
+  },
+  "VOC-B1-05": {
+    "memory": [
+      "VOC-B1-05-CARD-01",
+      "VOC-B1-05-CARD-03",
+      "VOC-B1-05-CARD-04",
+      "VOC-B1-05-CARD-06",
+      "VOC-B1-05-CARD-07",
+      "VOC-B1-05-CARD-10"
+    ]
+  },
+  "VOC-B1-07": {
+    "memory": [
+      "VOC-B1-07-CARD-02",
+      "VOC-B1-07-CARD-04",
+      "VOC-B1-07-CARD-05",
+      "VOC-B1-07-CARD-07",
+      "VOC-B1-07-CARD-10",
+      "VOC-B1-07-CARD-13"
+    ]
+  }
+}
