@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
-require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,f);
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2017,esModuleInterop:true}}).outputText,f);
 const {curriculum1Binding,matchesCurriculum1Package,hasCurriculum1Projection,routePlaybackComplete}=require('../domain/curriculum1-knowledge-projection.ts');
 const binding={version:'99.99.99',digest:'a'.repeat(64)},lesson={id:'GRA-A2-01',curriculum1Projection:binding.version};
 assert(!matchesCurriculum1Package(binding.version,binding.digest,null));

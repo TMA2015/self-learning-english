@@ -690,6 +690,7 @@ async function run(){
    check(JSON.stringify(await request())===before,'Phase2 notes and guided preview write nothing');
    await click('Start practice');await until(()=>!!button('Submit my work'),'Phase2 practice mounted');
    if(wrongBytes){
+    await until(()=>!!mount.querySelector('[aria-label="Pronunciation example practice"]'),'PRO rehearsal player rendered after navigation');
     const panel=mount.querySelector<HTMLElement>('[aria-label="Pronunciation example practice"]')!;
     await until(()=>tamperedPro&&panel.innerText.includes('Example replay unavailable'),'PRO changed bytes fail closed');
     const controls=[...panel.querySelectorAll<HTMLButtonElement>('button[aria-label^="Play example "],button[aria-label^="Repeat example "]')];
@@ -710,13 +711,13 @@ async function run(){
    const panel=mount.querySelector<HTMLDetailsElement>('details[aria-label="Vocabulary games"]')!;
    check(!panel.open&&!panel.querySelector('[aria-label="Memory game"]'),'Vocabulary games optional and unopened');
    panel.querySelector('summary')!.click();await until(()=>panel.open,'Open optional games');
-   await click('Memory game');
+   await click('Memory game');await until(()=>!!panel.querySelector('[aria-label="Memory game"]'),'Memory game opened');
    const memory=panel.querySelector<HTMLElement>('[aria-label="Memory game"]')!;
    const initialWords=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="word card "]')];
    check(initialWords.length===games.memory!.length,'Memory complete reviewed pair deck');
    initialWords[0].click();await until(()=>!!memory.querySelector('button[aria-label^="word: "]'),'Memory word revealed');
    initialWords[1].click();await until(()=>memory.innerText.includes('Not a pair'),'Memory mismatch feedback');
-   await click('Turn cards back');
+   await click('Turn cards back');await until(()=>memory.querySelectorAll('button[aria-label^="word card "]').length===games.memory!.length,'Memory mismatch cards hidden again');
    const first=memory.querySelector<HTMLButtonElement>('button[aria-label^="word card "]')!,firstLabel=first.getAttribute('aria-label')!;
    const meaningLabels=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="meaning card "]')].map(b=>b.getAttribute('aria-label')!);
    for(const label of meaningLabels){
@@ -725,11 +726,11 @@ async function run(){
     memory.querySelector<HTMLButtonElement>('button[aria-label="'+label+'"]')!.click();
     await until(()=>memory.innerText.includes('Matched:')||memory.innerText.includes('Not a pair'),'Memory pair checked');
     if(memory.innerText.includes('Matched:'))break;
-    await click('Turn cards back');
+    await click('Turn cards back');await until(()=>!!memory.querySelector('button[aria-label="'+firstLabel+'"]'),'Memory retry card hidden');
    }
    check(memory.innerText.includes('1 / '+games.memory!.length+' pairs matched'),'Memory valid pair');
    await click('New round');await until(()=>memory.innerText.includes('0 / '+games.memory!.length+' pairs matched'),'Memory redo');
-   await click('Word search');
+   await click('Word search');await until(()=>!!panel.querySelector('[aria-label="Word search game"]'),'Word search opened');
    const search=panel.querySelector<HTMLElement>('[aria-label="Word search game"]')!;
    const word=games.wordSearch!.words[0];
    const cell=(n:number)=>search.querySelectorAll<HTMLButtonElement>('button[aria-label^="Row "]')[n];
@@ -737,7 +738,7 @@ async function run(){
    cell(word.cells[0]).click();await until(()=>search.innerText.includes('1 / '+games.wordSearch!.words.length+' found'),'Word search reverse path');
    check(search.querySelectorAll('button[aria-label*="(found)"]').length===word.cells.length&&search.innerText.includes(word.card.meaningEn),'Word search found highlight and meaning');
    [...search.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent==='Try again')!.click();await until(()=>search.innerText.includes('0 / '+games.wordSearch!.words.length+' found'),'Word search reset');
-   await click('Crossword');
+   await click('Crossword');await until(()=>!!panel.querySelector('[aria-label="Crossword game"]'),'Crossword opened');
    const cross=panel.querySelector<HTMLElement>('[aria-label="Crossword game"]')!;
    const field=cross.querySelector<HTMLInputElement>('input')!;
    const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!;
