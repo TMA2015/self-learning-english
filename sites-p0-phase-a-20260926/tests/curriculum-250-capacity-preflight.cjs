@@ -15,7 +15,7 @@ execFileSync(process.execPath,[
 ],{cwd:root,stdio:'inherit'});
 fs.writeFileSync(path.join(root,target,'package.json'),'{"type":"commonjs"}\n');
 const academic=require(path.join(root,target,'domain/academic.js'));
-const {MAX_CURRICULUM_LESSONS,validateSeed,mapSeed}=academic;
+const {validateSeed,mapSeed}=academic;
 const {validateContent}=require(path.join(root,target,'domain/content-model.js'));
 const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}
  =require(path.join(root,target,'infrastructure/storage/browser-local-repositories.js'));
@@ -80,8 +80,7 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
   return s;
  };
  (async()=>{
-  assert.equal(MAX_CURRICULUM_LESSONS,250);
-  assert.equal(old.lessons.length,244);assert.equal(current.lessons.length,250);
+  assert.equal(old.lessons.length,244);assert.equal(current.lessons.length,300);
   assert.deepEqual(validateSeed(current),[]);assert.deepEqual(validateContent(mapSeed(current)),[]);
   assert.equal(await sourceDigest(old),oldBinding.packageDigest);
   assert.equal(await sourceDigest(current),binding.packageDigest);
@@ -110,20 +109,10 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
   const legacy=estimateEnglishLocalStorage(native);
   const exact=make(),errors=validateSeed(exact);
   if(runtimeExact)assert.equal(await sourceDigest(exact),require('../content/curriculum2-stage3-runtime.json').packageDigest);
-  assert(errors.some(x=>/250 lessons/.test(x)),'Existing importer must reject oversized fixture before storage');
-  if(stage3){
-   // Override only the compiled CommonJS export in this disposable test process.
-   // Never change the source or activate the cap or candidate release binding.
-   assert.deepEqual(errors,['Course sequence must list each imported lesson once.','Expected between 13 and 250 lessons.']);
-   try{
-    academic.MAX_CURRICULUM_LESSONS=targetCount;
-    assert.deepEqual(validateSeed(exact),[],'Full schema/contract validation at test-only ceiling');
-   }finally{academic.MAX_CURRICULUM_LESSONS=250}
-   assert.equal(academic.MAX_CURRICULUM_LESSONS,250);
-  }
-  assert((await svc.preview(exact)).errors.length>0);
+  assert.deepEqual(errors,[],'Full schema validation independent of lesson count');
+  assert.deepEqual((await svc.preview(exact)).errors,[]);
   const fixture=await packageRow(exact,3);
-  // Storage-only probe after explicit importer rejection; never call the production import.
+  // Storage-only probe of historical retention formats.
   const legacySim=new QuotaStorage();legacySim.map=new Map(native.map);
   const legacyRepo=new BrowserLocalAcademicRepository(englishLosslessStore(legacySim));
   const legacyBefore=new Map(legacySim.map);
@@ -214,13 +203,13 @@ if(process.argv.includes('--batch02-exact')||process.argv.includes('--stage3-exa
    assert(withRawSupportReserve.totalSimulatedUtf16<=sim.max);
    assert.deepEqual(await r.attempts(owner),history);assert.equal(wrapped.getItem(stateKey),state);
   }
-  console.log(JSON.stringify({gate:runtimeExact?'STAGE3_EXACT_RUNTIME_STORAGE_PREFLIGHT':stage3?'STAGE3_SOURCE_PROJECTION_STORAGE_PREFLIGHT':'EXACT_BATCH02_STORAGE_PREFLIGHT',targetCount,targetActivities,fullSchemaAtTestCeiling:stage3,result:'PASS_SCOPE_ONLY',legacy,retained,legacyTargetFits:legacy252Fits,legacyTarget:legacy252,legacyTargetUnbounded:legacy252Unbounded,retainedTarget:retained252,...(!stage3?{legacy252Fits,legacy252,legacy252Unbounded,retained252,importerRejected252:true}:{}),withRawSupportReserve,withRuntimeDeliveryReserve,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,importerRejectedOversize:true,realBrowser:'NOT_TESTED',capUnchanged:250,release:false}));
+  console.log(JSON.stringify({gate:runtimeExact?'STAGE3_EXACT_RUNTIME_STORAGE_PREFLIGHT':stage3?'STAGE3_SOURCE_PROJECTION_STORAGE_PREFLIGHT':'EXACT_BATCH02_STORAGE_PREFLIGHT',targetCount,targetActivities,fullSchemaAtTestCeiling:stage3,result:'PASS_SCOPE_ONLY',legacy,retained,legacyTargetFits:legacy252Fits,legacyTarget:legacy252,legacyTargetUnbounded:legacy252Unbounded,retainedTarget:retained252,...(!stage3?{legacy252Fits,legacy252,legacy252Unbounded,retained252,schemaAccepted252:true}:{}),withRawSupportReserve,withRuntimeDeliveryReserve,attempts:history.length,format,uniqueLessonPayloads,logicalLessonReferences,quotaFailureAtomic:true,schemaAccepted:true,realBrowser:'NOT_TESTED',lessonCountCap:false,release:false}));
  })().catch(e=>{console.error(e);process.exitCode=1});
  return;
 }
 
 const baseline=require('../content/curriculum-1.24.0-candidate.json');
-assert.equal(MAX_CURRICULUM_LESSONS,250,'Ceiling must remain explicitly bounded at 250');
+
 assert.equal(baseline.schema_version,'1.24.0');
 assert.deepEqual([baseline.lessons.length,baseline.lessons.flatMap(l=>l.activities).length],[142,1085]);
 assert.deepEqual(validateSeed(baseline),[],'Current released source must remain valid');
@@ -228,7 +217,7 @@ const originalIds=new Set(baseline.lessons.map(l=>l.id));
 const prototype=baseline.lessons.find(l=>l.id==='REA-A1-07');
 assert(prototype?.activities.length>=5);
 const make=(number)=>{
- assert(number>=142&&number<=251);
+ assert(number>=142&&number<=300);
  const next=structuredClone(baseline);
  next.schema_version='1.25.0';
  next.status='SYNTHETIC_CAPACITY_QA_ONLY_NOT_FOR_RELEASE';
@@ -260,15 +249,13 @@ class Storage{
 }
 (async()=>{
  const accepted={};
- for(const n of [150,151,200,250]){
+ for(const n of [150,151,200,250,251,265,300]){
   const seed=make(n);
   assert.deepEqual(validateSeed(seed),[],n+'-lesson source must satisfy all existing checks');
   assert.deepEqual(validateContent(mapSeed(seed)),[],n+'-lesson bundle must pass content-model validation');
   assert.deepEqual(seed.lessons.slice(0,142),baseline.lessons);
   accepted[n]={lessons:n,activities:seed.lessons.flatMap(l=>l.activities).length};
  }
- const rejected=make(251),invalid=validateSeed(rejected);
- assert(invalid.some(s=>/250 lessons|Course sequence/.test(s)), '251 must fail BEFORE storage');
  const corrupted=make(151);corrupted.lessons[150].activities[0].evidence_weight=2;
  assert(validateSeed(corrupted).length>0,'Invalid evidence weight must still fail');
  const duplicate=make(151);duplicate.lessons[150].id=duplicate.lessons[149].id;
@@ -296,13 +283,13 @@ class Storage{
  const stateKey='g-learning:english:v1:owner:local-family:learner:primary:state';
  store.setItem(stateKey,JSON.stringify({writing:'Keep original Writing draft for all releases'}));
  const originalState=store.getItem(stateKey),before=new Map(store.map),beforeSize=bytes(store);
- const candidate=make(250),svc=academicService(repo,new BrowserLocalLearningRepository(store),'local-family');
+ const candidate=make(300),svc=academicService(repo,new BrowserLocalLearningRepository(store),'local-family');
  const preview=await svc.preview(candidate);
  assert.deepEqual(preview.errors,[]);
- assert.deepEqual(preview.counts,{add:108,update:0,skip:142,conflict:0});
+ assert.deepEqual(preview.counts,{add:158,update:0,skip:142,conflict:0});
  const next=source(candidate,2,await sourceDigest(candidate));
  store.max=beforeSize+128;store.writes=[];
- await assert.rejects(repo.addPackage(next),/no storage space|quota/i);
+ await assert.rejects(svc.importPackage(candidate,preview.token,true),/no storage space|quota/i);
  assert.deepEqual([...store.map],[...before],'Quota failed transaction must be completely atomic');
  assert.deepEqual(store.writes,[],'Quota failure must make zero local writes');
  assert.deepEqual(await repo.attempts('local-family'),history);
@@ -312,7 +299,7 @@ class Storage{
  store.max=5*1024*1024;store.writes=[];
  let simulated5MiB='BLOCKED_BY_QUOTA';
  try{
-  await repo.addPackage(next);
+  await svc.importPackage(candidate,preview.token,true);
   simulated5MiB='FITS_SYNTHETIC_5MIB';
  }catch(e){
   assert.match(String(e),/no storage space|quota/i);
@@ -322,7 +309,7 @@ class Storage{
  const after5MiB=bytes(store);
  if(simulated5MiB==='BLOCKED_BY_QUOTA'){
   store.max=Infinity;
-  await repo.addPackage(next);
+  await svc.importPackage(candidate,preview.token,true);
  }
  assert.deepEqual((await repo.packages()).map(p=>p.version),['1.24.0','1.25.0']);
  assert.deepEqual(await repo.attempts('local-family'),history);
@@ -335,8 +322,8 @@ class Storage{
  assert(retention.retainedVersions.includes('1.25.0'));
  console.log(JSON.stringify({
   result:'PASS',gate:'CURRICULUM_250_CAP_NONDESTRUCTIVE_PREFLIGHT',
-  releasedBaseline:142,maxLessonBound:MAX_CURRICULUM_LESSONS,accepted,
-  rejects251:true,invalidEvidenceRejected:true,invalidLessonActivitiesRejected:true,
+  releasedBaseline:142,lessonCountCap:false,accepted,
+  accepts300:true,invalidEvidenceRejected:true,invalidLessonActivitiesRejected:true,
   duplicateIdRejected:true,learnerStateRejected:true,
   immutableOldLessons:true,syntheticAttemptCount:73,scoredPreserved:52,draftsPreserved:21,
   simulated5MiB,baselineBytes:beforeSize,after5MiBBytes:after5MiB,
