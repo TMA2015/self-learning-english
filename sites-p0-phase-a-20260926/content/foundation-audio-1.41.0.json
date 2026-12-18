@@ -1,0 +1,38 @@
+{
+  "LIS-A1-07": {
+    "source": "A: Hi! I'm Nora. What's your name?\nB: Hello, I'm Ben.\nA: Nice to meet you, Ben. Where are you from?\nB: I'm from Canada. And you?\nA: I'm from Australia. Do you like music?\nB: Yes, I do. I play the guitar.\nA: I like drawing. See you at the club!\nB: See you!",
+    "url": "/foundation-audio/LIS-A1-07-v1.mp3",
+    "duration": 17.952,
+    "sha256": "45af210e2f78a08e4c233a8d39c4698123e5b38c7ba096042a021ff1fb82a05f"
+  },
+  "LIS-A1-08": {
+    "source": "A: Are you free on Friday afternoon?\nB: No, I can't come on Friday. I'm free on Saturday.\nA: Do you want to go to the dance club?\nB: I like dancing, but I can't dance very well. Can we try the art club?\nA: Good idea! I like drawing. The club starts at two.\nB: Let's meet at half past one.\nA: OK. See you on Saturday!\nB: See you!",
+    "url": "/foundation-audio/LIS-A1-08-v1.mp3",
+    "duration": 22.896,
+    "sha256": "244ac2ad317c2ed53e027f047e2c48fc9c66f12fe467a36885dbaac3cd228360"
+  },
+  "LIS-A2-08": {
+    "source": "A: You usually have lunch in the school cafe, don't you?\nB: Yes, but this week I'm bringing sandwiches from home. The cafe is closed for repairs.\nA: What about your piano lessons? Are you still going on Tuesdays?\nB: Usually I go on Tuesdays, but my teacher is away this week. I'm practising at home instead.\nA: What are you doing now?\nB: I'm waiting for my sister. We're going to the library together.\nA: Will you go back to the cafe next week?\nB: Yes, if the repairs are finished.",
+    "url": "/foundation-audio/LIS-A2-08-v1.mp3",
+    "duration": 28.152,
+    "sha256": "a2f633e4d215f5ca97480a0727bfa54b9adf3b59869b7732334a1e81024f064d"
+  },
+  "LIS-A2-09": {
+    "source": "Last Sunday, my cousin and I went to the park for a picnic. We were putting our food on a table when it started to rain. We quickly put everything back in our bags and ran to a small shelter. While we were waiting there, we met a woman who was walking her dog. She told us there was a cafe near the lake. The rain stopped twenty minutes later. We walked to the cafe, bought hot drinks and ate our sandwiches outside. We didn't have the picnic we had planned, but we enjoyed the afternoon.",
+    "url": "/foundation-audio/LIS-A2-09-v1.mp3",
+    "duration": 31.176,
+    "sha256": "bcf745f04aab67e32662bb62bbb906c3c9cef3ef7125ab163e94451b095d4cb2"
+  },
+  "LIS-A2-10": {
+    "source": "A: Excuse me. Could you check my receipt, please?\nB: Of course. Is something wrong?\nA: I bought two water bottles at four pounds each, but the receipt says three.\nB: Let me see. You're right. It shows twelve pounds for the bottles.\nA: And I bought one pencil case for five pounds.\nB: Yes, that's correct. The total should be thirteen pounds, not seventeen.\nA: Can you give me back the difference?\nB: Certainly. I'll refund four pounds to your card.\nA: Thank you.",
+    "url": "/foundation-audio/LIS-A2-10-v1.mp3",
+    "duration": 31.248,
+    "sha256": "1600bb2df9aee2cfb726d6c519842e87cc18f30cc6c898dea38bdc3aabf1983d"
+  },
+  "LIS-A2-11": {
+    "source": "A: Have you ever taken a cooking class?\nB: Yes, I have. I took one last summer with my aunt.\nA: What did you learn to make?\nB: We made bread. I've made it three times at home since then.\nA: Have you tried making soup yet?\nB: Not yet. I've bought the vegetables, but I haven't made the soup.\nA: There's a short soup class on Sunday. Would you like to go?\nB: Yes, please. I've already checked the bus times, so I can get there.",
+    "url": "/foundation-audio/LIS-A2-11-v1.mp3",
+    "duration": 23.856,
+    "sha256": "b30dcb4eecdcbff13f676d34c4efab1593ef5dc383043e4dfe0b3fa40762bf59"
+  }
+}

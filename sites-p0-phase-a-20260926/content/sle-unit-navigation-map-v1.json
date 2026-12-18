@@ -266,5 +266,13 @@
     "WRI-C2-03": "C2-U08",
     "WRI-C2-04": "C2-U08",
     "WRI-C2-05": "C2-U10"
+  },
+  "confirmed_curriculum2_batch01": {
+    "LIS-A1-07": "A1-U01",
+    "LIS-A1-08": "A1-U07",
+    "LIS-A2-08": "A2-U01",
+    "LIS-A2-09": "A2-U02",
+    "LIS-A2-10": "A2-U03",
+    "LIS-A2-11": "A2-U07"
   }
 }

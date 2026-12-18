@@ -1,0 +1,34 @@
+{
+  "title": "C2-U07-TRANSFER-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "settings": {
+    "speed": 1,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Before that draft goes anywhere, could we be rather more precise about what matched? I watched the bench test. The audio was selected for the correct object in each case, but the wording wasn't being checked for whether it explained the raised diagram. In one example the description talked about colour, which was perfectly relevant to the object but didn't help someone identify the curved feature on the label. I'm not saying the description was inaccurate; I'm saying that accuracy, in that narrow sense, isn't the same thing as usefulness.\n\nB: That's a fair distinction. I also heard from one of the staff who tried the demonstration yesterday that a visitor asked to feel the diagram again before listening to the rest of the description. That's an individual observation, not evidence that everyone needs the same sequence. We haven't agreed what the visitor study will measure, let alone how we'd recruit people.\n\nA: Then I'd keep the demonstration as an opportunity to explore questions, rather than treat it as an accessibility assessment. I would like the study to compare whether people can connect particular raised features with what they hear, with and without a member of staff explaining the connection. That is a suggestion for the study, not a condition I've imposed on the current demonstration.\n\nB: Agreed as a question worth investigating, not as a confirmed study design. There is one change I can confirm today. The staff-led demonstration may also take place in the small gallery, provided a member of staff stays with the labels throughout the demonstration. The workshop arrangement can continue. This doesn't clear the labels for unattended use anywhere.\n\nA: So the visitor message can invite people to a demonstration in either location when staff are available. I'd avoid the word accessible as a blanket description of the prototypes. We can tell visitors what the labels contain and explain that we're still exploring how the combination works for different people.\n\nB: Exactly. We can describe the prototypes and the supervised arrangement now. We cannot announce a date for independent use or promise that the next study will validate the whole system.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-16T11:56:08.916Z"
+}

@@ -31,8 +31,8 @@ const versionParts=v=>v.split('.').map(Number);
 const oldParts=versionParts(candidate.schema_version),newParts=versionParts(active.version);
 const firstDifference=newParts.findIndex((n,i)=>n!==oldParts[i]);
 assert(firstDifference===-1||newParts[firstDifference]>oldParts[firstDifference],'Active release cannot downgrade the last reviewed baseline');
-if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1'].includes(active.version)){
- const q5=active.version==='1.40.1',phase2=active.version==='1.40.0'||q5,phase1=active.version==='1.39.0'||phase2,ux=active.version==='1.38.0'||phase1,spePro=active.version==='1.37.0'||ux,successor=active.version==='1.36.0'||spePro,pilot=active.version==='1.35.0'||successor;
+if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1','1.41.0','1.42.0'].includes(active.version)){
+ const q5=['1.40.1','1.41.0','1.42.0'].includes(active.version),phase2=active.version==='1.40.0'||q5,phase1=active.version==='1.39.0'||phase2,ux=active.version==='1.38.0'||phase1,spePro=active.version==='1.37.0'||ux,successor=active.version==='1.36.0'||spePro,pilot=active.version==='1.35.0'||successor;
  if(pilot)require('node:child_process').execFileSync(process.execPath,['scripts/compose-interactive-135.mjs',...(successor?['--historical']:[])],{cwd:root,stdio:'inherit'});
  if(successor)require('node:child_process').execFileSync(process.execPath,['scripts/compose-interactive-136.mjs'],{cwd:root,stdio:'inherit'});
  if(spePro)require('node:child_process').execFileSync(process.execPath,['scripts/compose-spe-pro-137.mjs'],{cwd:root,stdio:'inherit'});
@@ -68,9 +68,25 @@ if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1'].inc
  prior.lessons=prior.lessons.slice(0,predecessor.lessons.length);prior.course.sequence=prior.course.sequence.slice(0,predecessor.course.sequence.length);
  const newRubrics=Object.keys(prior.rubrics).filter(id=>!Object.hasOwn(predecessor.rubrics,id));assert.deepEqual(newRubrics,['RUBRIC-WRITING-C2']);delete prior.rubrics[newRubrics[0]];
  prior.schema_version=predecessor.schema_version;assert.deepEqual(prior,predecessor,'Only five reviewed C2 lessons and their rubric metadata appended');
- assert.deepEqual(source.lessons.slice(0,candidate.lessons.length).map(l=>l.id),candidate.lessons.map(l=>l.id),'Preserve historical lesson identity/order');
+ assert.deepEqual(source.lessons.filter(l=>candidate.lessons.some(c=>c.id===l.id)).map(l=>l.id),candidate.lessons.map(l=>l.id),'Preserve historical lesson identity/order');
 }else assert.deepEqual(source.lessons.slice(0,candidate.lessons.length),candidate.lessons,'Current accumulation milestone preserves released lessons; reviewed corrections require explicit change-specific gate');
-assert.deepEqual(source.course.sequence.slice(0,candidate.course.sequence.length),candidate.course.sequence,'Current milestone preserves released sequence');
+assert.deepEqual(source.course.sequence.filter(id=>candidate.course.sequence.includes(id)),candidate.course.sequence,'Current milestone preserves relative released sequence');
+if(['1.41.0','1.42.0'].includes(active.version)){
+ const prior=require('../content/curriculum-1.40.1-candidate.json'),batch01=require('../content/curriculum-1.41.0-candidate.json');
+ assert.deepEqual(batch01.lessons.filter(l=>prior.lessons.some(p=>p.id===l.id)),prior.lessons);
+ assert.deepEqual(batch01.course.sequence.filter(id=>prior.course.sequence.includes(id)),prior.course.sequence);
+ assert.deepEqual(batch01.rubrics,prior.rubrics);
+ assert.deepEqual(source.lessons.filter(l=>batch01.lessons.some(p=>p.id===l.id)),batch01.lessons);
+ assert.deepEqual(source.course.sequence.filter(id=>batch01.course.sequence.includes(id)),batch01.course.sequence);
+ assert.deepEqual(source.rubrics,batch01.rubrics);
+ if(active.version==='1.42.0'){
+  require('node:child_process').execFileSync(process.execPath,['scripts/compose-stage3-runtime.cjs'],{cwd:root,stdio:'inherit'});
+  const composed=fs.readFileSync(path.join(root,'.sites-runtime/curriculum2-stage3/runtime-candidate.json'));
+  assert(composed.equals(fs.readFileSync(path.join(root,active.sourcePath))),'Active bytes must exactly equal approved composition');
+  assert.equal(active.canonicalSha256,require('../content/interactive-1.42.0.json').packageDigest);
+  assert.equal(active.lessons,265);assert.equal(active.activities,1678);
+ }
+}
 for(const [id,rubric] of Object.entries(candidate.rubrics))assert.deepEqual(source.rubrics[id],rubric,'Historical rubric modified: '+id);
 const coreRunner=fs.readFileSync(path.join(root,'scripts/qa-free-first.mjs'),'utf8');
 assert(coreRunner.includes('"automatic-curriculum-v120.cjs"'),

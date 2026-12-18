@@ -60,13 +60,11 @@ assert(bytes<=5_000_000,'stress package must fit the new 5 MB package ceiling');
 execFileSync(process.execPath,['node_modules/typescript/bin/tsc','domain/content-model.ts','domain/academic.ts','application/learning-service.ts','application/academic-service.ts','--outDir','.sites-runtime/capacity-150-js','--module','commonjs','--target','es2022','--resolveJsonModule','--esModuleInterop','--skipLibCheck'],{cwd:root,stdio:'inherit'});
 fs.mkdirSync(path.join(root,'.sites-runtime/capacity-150-js'),{recursive:true});
 fs.writeFileSync(path.join(root,'.sites-runtime/capacity-150-js/package.json'),'{"type":"commonjs"}');
-const {validateSeed,mapSeed,MAX_CURRICULUM_LESSONS}=require('../.sites-runtime/capacity-150-js/domain/academic.js');
+const {validateSeed,mapSeed}=require('../.sites-runtime/capacity-150-js/domain/academic.js');
 const {validateContent}=require('../.sites-runtime/capacity-150-js/domain/content-model.js');
 const {academicService}=require('../.sites-runtime/capacity-150-js/application/academic-service.js');
 
-// This legacy regression still imports exactly 150 lessons; the separate
-// capacity preflight exercises 151, 200, 250 and rejects 251.
-assert.equal(MAX_CURRICULUM_LESSONS,250,'Bounded importer cap must be 250 on this QA branch');
+// Historical 150-lesson regression; larger fixtures use the capacity preflight.
 assert.deepEqual(validateSeed(candidate),[]);
 assert.deepEqual(validateContent(mapSeed(candidate)),[]);
 
@@ -109,7 +107,7 @@ class Repo{
     activities:candidate.lessons.flatMap(l=>l.activities).length,
     bytes,
     exceedsOld1MB:bytes>1_000_000,
-    maxLessons:MAX_CURRICULUM_LESSONS,
+    lessonCountCap:false,
     highestThreeDigitLesson:'GRA-B2-107',
     preview:p.counts,
     previewMs,

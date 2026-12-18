@@ -1,0 +1,34 @@
+{
+  "title": "LIS-A2-08",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: You usually have lunch in the school cafe, don't you?\nB: Yes, but this week I'm bringing sandwiches from home. The cafe is closed for repairs.\nA: What about your piano lessons? Are you still going on Tuesdays?\nB: Usually I go on Tuesdays, but my teacher is away this week. I'm practising at home instead.\nA: What are you doing now?\nB: I'm waiting for my sister. We're going to the library together.\nA: Will you go back to the cafe next week?\nB: Yes, if the repairs are finished.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-15T09:40:44.099Z"
+}

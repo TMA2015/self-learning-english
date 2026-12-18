@@ -1,0 +1,34 @@
+{
+  "title": "B2-U10-TRANSFER-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: The club recorded fewer moth sightings on the second evening. Some pupils wondered whether that meant there were fewer moths in the garden. How should we explain the difference to visitors?\nB: I'd start by explaining how the observations were made. The sheet shows only the moths that were noticed there during those short visits. It doesn't tell us how many were elsewhere in the garden. A change in the count might reflect the observation conditions, not just a change in the number of moths.\nA: Would you mention the wind? The pupils also started at a different time.\nB: Yes, both are worth noting, but we can't tell which, if either, affected the count. For a fairer comparison, I'd repeat the observations at the same time, for the same length of time, and record the conditions each evening. Even then, the results would describe sightings, not a complete count of the garden's moths.\nA: What could a family do during a normal daytime visit, when the club isn't using the sheet?\nB: They could look at the illustrated notebook and compare the wing patterns without trying to name species. If they notice insects in the garden, they should watch from the path, leave them where they are and avoid touching them. They can note the time and place on paper. The aim is careful observation, not collecting a large number of sightings.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-16T08:16:19.675Z"
+}

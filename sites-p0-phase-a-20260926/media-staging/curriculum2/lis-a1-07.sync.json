@@ -1,0 +1,426 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-A1-07",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "lis-a1-07.mp3",
+  "duration_sec": 17.912,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 15,
+    "parsed_sentence_count": 15
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Hi!",
+      "speechStartSec": 0,
+      "speechEndSec": 0.504,
+      "pauseEndSec": 0.904,
+      "words": [
+        {
+          "text": "Hi!",
+          "startSec": 0,
+          "endSec": 0.504
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "I'm Nora.",
+      "speechStartSec": 0.904,
+      "speechEndSec": 1.642,
+      "pauseEndSec": 2.042,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 0.904,
+          "endSec": 1.16968
+        },
+        {
+          "text": "Nora.",
+          "startSec": 1.16968,
+          "endSec": 1.642
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "What's your name?",
+      "speechStartSec": 2.042,
+      "speechEndSec": 2.834,
+      "pauseEndSec": 3.234,
+      "words": [
+        {
+          "text": "What's",
+          "startSec": 2.042,
+          "endSec": 2.323032258064516
+        },
+        {
+          "text": "your",
+          "startSec": 2.323032258064516,
+          "endSec": 2.561483870967742
+        },
+        {
+          "text": "name?",
+          "startSec": 2.561483870967742,
+          "endSec": 2.834
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "Hello, I'm Ben.",
+      "speechStartSec": 3.234,
+      "speechEndSec": 4.098,
+      "pauseEndSec": 4.498,
+      "words": [
+        {
+          "text": "Hello,",
+          "startSec": 3.234,
+          "endSec": 3.6405882352941177
+        },
+        {
+          "text": "I'm",
+          "startSec": 3.6405882352941177,
+          "endSec": 3.8235529411764704
+        },
+        {
+          "text": "Ben.",
+          "startSec": 3.8235529411764704,
+          "endSec": 4.098
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Nice to meet you, Ben.",
+      "speechStartSec": 4.498,
+      "speechEndSec": 5.722,
+      "pauseEndSec": 6.122,
+      "words": [
+        {
+          "text": "Nice",
+          "startSec": 4.498,
+          "endSec": 4.759618320610687
+        },
+        {
+          "text": "to",
+          "startSec": 4.759618320610687,
+          "endSec": 4.927801526717557
+        },
+        {
+          "text": "meet",
+          "startSec": 4.927801526717557,
+          "endSec": 5.189419847328244
+        },
+        {
+          "text": "you,",
+          "startSec": 5.189419847328244,
+          "endSec": 5.469725190839695
+        },
+        {
+          "text": "Ben.",
+          "startSec": 5.469725190839695,
+          "endSec": 5.722
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "A",
+      "text": "Where are you from?",
+      "speechStartSec": 6.122,
+      "speechEndSec": 7.004,
+      "pauseEndSec": 7.404,
+      "words": [
+        {
+          "text": "Where",
+          "startSec": 6.122,
+          "endSec": 6.384216216216216
+        },
+        {
+          "text": "are",
+          "startSec": 6.384216216216216,
+          "endSec": 6.566972972972972
+        },
+        {
+          "text": "you",
+          "startSec": 6.566972972972972,
+          "endSec": 6.7497297297297285
+        },
+        {
+          "text": "from?",
+          "startSec": 6.7497297297297285,
+          "endSec": 7.004
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "B",
+      "text": "I'm from Canada.",
+      "speechStartSec": 7.404,
+      "speechEndSec": 8.322,
+      "pauseEndSec": 8.722,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 7.404,
+          "endSec": 7.591772727272727
+        },
+        {
+          "text": "from",
+          "startSec": 7.591772727272727,
+          "endSec": 7.883863636363636
+        },
+        {
+          "text": "Canada.",
+          "startSec": 7.883863636363636,
+          "endSec": 8.322
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "B",
+      "text": "And you?",
+      "speechStartSec": 8.722,
+      "speechEndSec": 8.992,
+      "pauseEndSec": 9.392,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 8.722,
+          "endSec": 8.8462
+        },
+        {
+          "text": "you?",
+          "startSec": 8.8462,
+          "endSec": 8.992
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "speaker": "A",
+      "text": "I'm from Australia.",
+      "speechStartSec": 9.392,
+      "speechEndSec": 10.562,
+      "pauseEndSec": 10.962,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 9.392,
+          "endSec": 9.596466019417475
+        },
+        {
+          "text": "from",
+          "startSec": 9.596466019417475,
+          "endSec": 9.914524271844659
+        },
+        {
+          "text": "Australia.",
+          "startSec": 9.914524271844659,
+          "endSec": 10.562
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "speaker": "A",
+      "text": "Do you like music?",
+      "speechStartSec": 10.962,
+      "speechEndSec": 11.898,
+      "pauseEndSec": 12.298,
+      "words": [
+        {
+          "text": "Do",
+          "startSec": 10.962,
+          "endSec": 11.120943396226416
+        },
+        {
+          "text": "you",
+          "startSec": 11.120943396226416,
+          "endSec": 11.324037735849057
+        },
+        {
+          "text": "like",
+          "startSec": 11.324037735849057,
+          "endSec": 11.571283018867925
+        },
+        {
+          "text": "music?",
+          "startSec": 11.571283018867925,
+          "endSec": 11.898
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "speaker": "B",
+      "text": "Yes, I do.",
+      "speechStartSec": 12.298,
+      "speechEndSec": 13.018,
+      "pauseEndSec": 13.418,
+      "words": [
+        {
+          "text": "Yes,",
+          "startSec": 12.298,
+          "endSec": 12.625272727272728
+        },
+        {
+          "text": "I",
+          "startSec": 12.625272727272728,
+          "endSec": 12.778
+        },
+        {
+          "text": "do.",
+          "startSec": 12.778,
+          "endSec": 13.018
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "speaker": "B",
+      "text": "I play the guitar.",
+      "speechStartSec": 13.418,
+      "speechEndSec": 14.12,
+      "pauseEndSec": 14.52,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 13.418,
+          "endSec": 13.509850467289718
+        },
+        {
+          "text": "play",
+          "startSec": 13.509850467289718,
+          "endSec": 13.693551401869158
+        },
+        {
+          "text": "the",
+          "startSec": 13.693551401869158,
+          "endSec": 13.84444859813084
+        },
+        {
+          "text": "guitar.",
+          "startSec": 13.84444859813084,
+          "endSec": 14.12
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "speaker": "A",
+      "text": "I like drawing.",
+      "speechStartSec": 14.52,
+      "speechEndSec": 15.834,
+      "pauseEndSec": 16.234,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 14.52,
+          "endSec": 14.726696629213484
+        },
+        {
+          "text": "like",
+          "startSec": 14.726696629213484,
+          "endSec": 15.14008988764045
+        },
+        {
+          "text": "drawing.",
+          "startSec": 15.14008988764045,
+          "endSec": 15.834
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "speaker": "A",
+      "text": "See you at the club!",
+      "speechStartSec": 16.234,
+      "speechEndSec": 17.134,
+      "pauseEndSec": 17.534,
+      "words": [
+        {
+          "text": "See",
+          "startSec": 16.234,
+          "endSec": 16.407949579831936
+        },
+        {
+          "text": "you",
+          "startSec": 16.407949579831936,
+          "endSec": 16.58189915966387
+        },
+        {
+          "text": "at",
+          "startSec": 16.58189915966387,
+          "endSec": 16.71803361344538
+        },
+        {
+          "text": "the",
+          "startSec": 16.71803361344538,
+          "endSec": 16.891983193277316
+        },
+        {
+          "text": "club!",
+          "startSec": 16.891983193277316,
+          "endSec": 17.134
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "speaker": "B",
+      "text": "See you!",
+      "speechStartSec": 17.534,
+      "speechEndSec": 17.912,
+      "pauseEndSec": 17.912,
+      "words": [
+        {
+          "text": "See",
+          "startSec": 17.534,
+          "endSec": 17.70788
+        },
+        {
+          "text": "you!",
+          "startSec": 17.70788,
+          "endSec": 17.912
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-14T15:52:46.748Z"
+}

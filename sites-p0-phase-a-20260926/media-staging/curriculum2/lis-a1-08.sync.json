@@ -1,0 +1,486 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-A1-08",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "lis-a1-08.mp3",
+  "duration_sec": 22.872,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 13,
+    "parsed_sentence_count": 13
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Are you free on Friday afternoon?",
+      "speechStartSec": 0,
+      "speechEndSec": 2.448,
+      "pauseEndSec": 2.848,
+      "words": [
+        {
+          "text": "Are",
+          "startSec": 0,
+          "endSec": 0.3010909090909091
+        },
+        {
+          "text": "you",
+          "startSec": 0.3010909090909091,
+          "endSec": 0.6021818181818182
+        },
+        {
+          "text": "free",
+          "startSec": 0.6021818181818182,
+          "endSec": 0.9687272727272727
+        },
+        {
+          "text": "on",
+          "startSec": 0.9687272727272727,
+          "endSec": 1.2043636363636363
+        },
+        {
+          "text": "Friday",
+          "startSec": 1.2043636363636363,
+          "endSec": 1.7018181818181817
+        },
+        {
+          "text": "afternoon?",
+          "startSec": 1.7018181818181817,
+          "endSec": 2.448
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "No, I can't come on Friday.",
+      "speechStartSec": 2.848,
+      "speechEndSec": 4.486,
+      "pauseEndSec": 4.886,
+      "words": [
+        {
+          "text": "No,",
+          "startSec": 2.848,
+          "endSec": 3.1121935483870966
+        },
+        {
+          "text": "I",
+          "startSec": 3.1121935483870966,
+          "endSec": 3.2601419354838708
+        },
+        {
+          "text": "can't",
+          "startSec": 3.2601419354838708,
+          "endSec": 3.556038709677419
+        },
+        {
+          "text": "come",
+          "startSec": 3.556038709677419,
+          "endSec": 3.8519354838709674
+        },
+        {
+          "text": "on",
+          "startSec": 3.8519354838709674,
+          "endSec": 4.042154838709677
+        },
+        {
+          "text": "Friday.",
+          "startSec": 4.042154838709677,
+          "endSec": 4.486
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "B",
+      "text": "I'm free on Saturday.",
+      "speechStartSec": 4.886,
+      "speechEndSec": 5.894,
+      "pauseEndSec": 6.294,
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 4.886,
+          "endSec": 5.0424137931034485
+        },
+        {
+          "text": "free",
+          "startSec": 5.0424137931034485,
+          "endSec": 5.285724137931035
+        },
+        {
+          "text": "on",
+          "startSec": 5.285724137931035,
+          "endSec": 5.442137931034483
+        },
+        {
+          "text": "Saturday.",
+          "startSec": 5.442137931034483,
+          "endSec": 5.894
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Do you want to go to the dance club?",
+      "speechStartSec": 6.294,
+      "speechEndSec": 8.166,
+      "pauseEndSec": 8.566,
+      "words": [
+        {
+          "text": "Do",
+          "startSec": 6.294,
+          "endSec": 6.453696682464455
+        },
+        {
+          "text": "you",
+          "startSec": 6.453696682464455,
+          "endSec": 6.657753554502369
+        },
+        {
+          "text": "want",
+          "startSec": 6.657753554502369,
+          "endSec": 6.9061706161137435
+        },
+        {
+          "text": "to",
+          "startSec": 6.9061706161137435,
+          "endSec": 7.0658672985781985
+        },
+        {
+          "text": "go",
+          "startSec": 7.0658672985781985,
+          "endSec": 7.2255639810426535
+        },
+        {
+          "text": "to",
+          "startSec": 7.2255639810426535,
+          "endSec": 7.3852606635071085
+        },
+        {
+          "text": "the",
+          "startSec": 7.3852606635071085,
+          "endSec": 7.589317535545023
+        },
+        {
+          "text": "dance",
+          "startSec": 7.589317535545023,
+          "endSec": 7.882094786729857
+        },
+        {
+          "text": "club?",
+          "startSec": 7.882094786729857,
+          "endSec": 8.166
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "B",
+      "text": "I like dancing, but I can't dance very well.",
+      "speechStartSec": 8.566,
+      "speechEndSec": 11.266,
+      "pauseEndSec": 11.666,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 8.566,
+          "endSec": 8.7172
+        },
+        {
+          "text": "like",
+          "startSec": 8.7172,
+          "endSec": 9.0196
+        },
+        {
+          "text": "dancing,",
+          "startSec": 9.0196,
+          "endSec": 9.5596
+        },
+        {
+          "text": "but",
+          "startSec": 9.5596,
+          "endSec": 9.808
+        },
+        {
+          "text": "I",
+          "startSec": 9.808,
+          "endSec": 9.9592
+        },
+        {
+          "text": "can't",
+          "startSec": 9.9592,
+          "endSec": 10.2616
+        },
+        {
+          "text": "dance",
+          "startSec": 10.2616,
+          "endSec": 10.618
+        },
+        {
+          "text": "very",
+          "startSec": 10.618,
+          "endSec": 10.9204
+        },
+        {
+          "text": "well.",
+          "startSec": 10.9204,
+          "endSec": 11.266
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "Can we try the art club?",
+      "speechStartSec": 11.666,
+      "speechEndSec": 13.322,
+      "pauseEndSec": 13.722,
+      "words": [
+        {
+          "text": "Can",
+          "startSec": 11.666,
+          "endSec": 11.934225352112676
+        },
+        {
+          "text": "we",
+          "startSec": 11.934225352112676,
+          "endSec": 12.144140845070423
+        },
+        {
+          "text": "try",
+          "startSec": 12.144140845070423,
+          "endSec": 12.412366197183099
+        },
+        {
+          "text": "the",
+          "startSec": 12.412366197183099,
+          "endSec": 12.680591549295775
+        },
+        {
+          "text": "art",
+          "startSec": 12.680591549295775,
+          "endSec": 12.94881690140845
+        },
+        {
+          "text": "club?",
+          "startSec": 12.94881690140845,
+          "endSec": 13.322
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "A",
+      "text": "Good idea!",
+      "speechStartSec": 13.722,
+      "speechEndSec": 14.496,
+      "pauseEndSec": 14.896,
+      "words": [
+        {
+          "text": "Good",
+          "startSec": 13.722,
+          "endSec": 14.0832
+        },
+        {
+          "text": "idea!",
+          "startSec": 14.0832,
+          "endSec": 14.496
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "A",
+      "text": "I like drawing.",
+      "speechStartSec": 14.896,
+      "speechEndSec": 16.03,
+      "pauseEndSec": 16.43,
+      "words": [
+        {
+          "text": "I",
+          "startSec": 14.896,
+          "endSec": 15.07438202247191
+        },
+        {
+          "text": "like",
+          "startSec": 15.07438202247191,
+          "endSec": 15.431146067415732
+        },
+        {
+          "text": "drawing.",
+          "startSec": 15.431146067415732,
+          "endSec": 16.03
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "speaker": "A",
+      "text": "The club starts at two.",
+      "speechStartSec": 16.43,
+      "speechEndSec": 17.978,
+      "pauseEndSec": 18.378,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 16.43,
+          "endSec": 16.695701492537314
+        },
+        {
+          "text": "club",
+          "startSec": 16.695701492537314,
+          "endSec": 17.01916417910448
+        },
+        {
+          "text": "starts",
+          "startSec": 17.01916417910448,
+          "endSec": 17.458149253731346
+        },
+        {
+          "text": "at",
+          "startSec": 17.458149253731346,
+          "endSec": 17.66608955223881
+        },
+        {
+          "text": "two.",
+          "startSec": 17.66608955223881,
+          "endSec": 17.978
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "speaker": "B",
+      "text": "Let's meet at half past one.",
+      "speechStartSec": 18.378,
+      "speechEndSec": 19.638,
+      "pauseEndSec": 20.038,
+      "words": [
+        {
+          "text": "Let's",
+          "startSec": 18.378,
+          "endSec": 18.602713375796178
+        },
+        {
+          "text": "meet",
+          "startSec": 18.602713375796178,
+          "endSec": 18.827426751592355
+        },
+        {
+          "text": "at",
+          "startSec": 18.827426751592355,
+          "endSec": 18.97188535031847
+        },
+        {
+          "text": "half",
+          "startSec": 18.97188535031847,
+          "endSec": 19.196598726114647
+        },
+        {
+          "text": "past",
+          "startSec": 19.196598726114647,
+          "endSec": 19.421312101910825
+        },
+        {
+          "text": "one.",
+          "startSec": 19.421312101910825,
+          "endSec": 19.638
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "speaker": "A",
+      "text": "OK.",
+      "speechStartSec": 20.038,
+      "speechEndSec": 20.56,
+      "pauseEndSec": 20.96,
+      "words": [
+        {
+          "text": "OK.",
+          "startSec": 20.038,
+          "endSec": 20.56
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "speaker": "A",
+      "text": "See you on Saturday!",
+      "speechStartSec": 20.96,
+      "speechEndSec": 22.022,
+      "pauseEndSec": 22.422,
+      "words": [
+        {
+          "text": "See",
+          "startSec": 20.96,
+          "endSec": 21.17056896551724
+        },
+        {
+          "text": "you",
+          "startSec": 21.17056896551724,
+          "endSec": 21.38113793103448
+        },
+        {
+          "text": "on",
+          "startSec": 21.38113793103448,
+          "endSec": 21.545931034482756
+        },
+        {
+          "text": "Saturday!",
+          "startSec": 21.545931034482756,
+          "endSec": 22.022
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "speaker": "B",
+      "text": "See you!",
+      "speechStartSec": 22.422,
+      "speechEndSec": 22.872,
+      "pauseEndSec": 22.872,
+      "words": [
+        {
+          "text": "See",
+          "startSec": 22.422,
+          "endSec": 22.629
+        },
+        {
+          "text": "you!",
+          "startSec": 22.629,
+          "endSec": 22.872
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-15T08:55:50.249Z"
+}

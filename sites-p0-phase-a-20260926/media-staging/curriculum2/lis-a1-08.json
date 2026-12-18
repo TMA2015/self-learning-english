@@ -1,0 +1,34 @@
+{
+  "title": "LIS-A1-08",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Are you free on Friday afternoon?\nB: No, I can't come on Friday. I'm free on Saturday.\nA: Do you want to go to the dance club?\nB: I like dancing, but I can't dance very well. Can we try the art club?\nA: Good idea! I like drawing. The club starts at two.\nB: Let's meet at half past one.\nA: OK. See you on Saturday!\nB: See you!",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-15T08:55:50.249Z"
+}

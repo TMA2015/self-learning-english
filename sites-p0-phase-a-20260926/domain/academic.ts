@@ -40,10 +40,7 @@ export const tagMap:Record<string,string>={
 export const skillFor=(module:string)=>module[0].toUpperCase()+module.slice(1) as Skill;
 const nonempty=(s:unknown,max=12000)=>typeof s==='string'&&s.trim().length>0&&s.length<=max;
 const strings=(a:unknown,maxItems=100)=>Array.isArray(a)&&a.length<=maxItems&&a.every(x=>nonempty(x));
-// The published catalog currently has 142 lessons; bounded capacity expansion is
-// tested independently before any 10-20 lesson learning-content release.
-// This limit does not relax activity, ID, rubric or learner-data checks.
-export const MAX_CURRICULUM_LESSONS=250;
+// Capacity is governed by actual storage and request size, not lesson count.
 const moduleForPrefix:Record<string,string>={GRA:'grammar',VOC:'vocabulary',REA:'reading',LIS:'listening',WRI:'writing',SPE:'speaking',PRO:'pronunciation'};
 export function validateSeed(raw:unknown):string[]{try{return validateShape(raw)}catch{return ['Malformed nested content fields. No changes made.']}}
 function validateShape(raw:unknown):string[]{
@@ -59,8 +56,8 @@ function validateShape(raw:unknown):string[]{
  if(s.package_id!==seed.package_id)errors.push('This bounded importer accepts only the Foundation seed package ID.');
  if(!/^\d+\.\d+\.\d+$/.test(s.schema_version??''))errors.push('Use a numeric major.minor.patch content version.');
  if(s.language!=='en')errors.push('Default learning content must be English.');
- if(s.course?.id!==seed.course.id||!strings(s.course?.sequence,MAX_CURRICULUM_LESSONS)||s.course.sequence.length!==(s.lessons?.length??0))errors.push('Course sequence must list each imported lesson once.');
- if(!Array.isArray(s.lessons)||s.lessons.length<seed.lessons.length||s.lessons.length>MAX_CURRICULUM_LESSONS)return [...errors,`Expected between ${seed.lessons.length} and ${MAX_CURRICULUM_LESSONS} lessons.`];
+ if(s.course?.id!==seed.course.id||!Array.isArray(s.course?.sequence)||!s.course.sequence.every(id=>nonempty(id))||s.course.sequence.length!==(s.lessons?.length??0))errors.push('Course sequence must list each imported lesson once.');
+ if(!Array.isArray(s.lessons)||s.lessons.length<seed.lessons.length)return [...errors,`Expected at least ${seed.lessons.length} lessons.`];
  const ids=new Set<string>(),activityIds=new Set<string>();
  for(const l of s.lessons){
   if(!l||typeof l.id!=='string'||!/^(GRA|VOC|REA|LIS|WRI|SPE|PRO)-(A1|A2|B1|B2|C1|C2)-\d{2,3}$/.test(l.id)||moduleForPrefix[l.id.slice(0,3)]!==l.module||ids.has(l.id)){errors.push('Invalid/duplicate lesson ID or mismatched domain.');continue}ids.add(l.id);

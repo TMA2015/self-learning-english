@@ -1,0 +1,5039 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "C2-U07-TRANSFER-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "c2-u07-transfer-01.mp3",
+  "duration_sec": 124.977,
+  "settings": {
+    "speed": 1,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "spoken_content_hybrid",
+    "word_method": "estimated",
+    "word_aligner": "viterbi_phonetic",
+    "aligner_score": 0.806,
+    "confidence": "medium",
+    "word_confidence": "medium",
+    "highlight_granularity": "word",
+    "rms_segment_count": 23,
+    "detected_island_count": 50,
+    "rejected_noise_count": 0,
+    "parsed_sentence_count": 23,
+    "turn_count": 6,
+    "word_reliable_count": 11,
+    "sentence_fallback_count": 12,
+    "verified_sentence_count": 23,
+    "unverified_sentence_count": 0,
+    "audio_duration_source": "wav_processed",
+    "mean_abs_log_err": 0.086,
+    "subsplit_count": 0,
+    "cross_turn_share_verified": true
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Before that draft goes anywhere, could we be rather more precise about what matched? I watched the bench test. The audio was selected for the correct object in each case, but the wording wasn't being checked for whether it explained the raised diagram. In one example the description talked about colour, which was perfectly relevant to the object but didn't help someone identify the curved feature on the label. I'm not saying the description was inaccurate; I'm saying that accuracy, in that narrow sense, isn't the same thing as usefulness.",
+      "speechStartSec": 0,
+      "speechEndSec": 31.98,
+      "pauseEndSec": 32.415,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 0,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "Before that draft goes anywhere, could we be rather more precise about what matched?",
+          "speechStartSec": 0,
+          "speechEndSec": 5.385,
+          "pauseEndSec": 5.82,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Before",
+              "startSec": 0,
+              "endSec": 0.34,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 0.34,
+              "endSec": 0.59,
+              "estimated": true
+            },
+            {
+              "text": "draft",
+              "startSec": 0.59,
+              "endSec": 0.85,
+              "estimated": true
+            },
+            {
+              "text": "goes",
+              "startSec": 0.85,
+              "endSec": 1.08,
+              "estimated": true
+            },
+            {
+              "text": "anywhere,",
+              "startSec": 1.08,
+              "endSec": 1.64,
+              "estimated": true
+            },
+            {
+              "text": "could",
+              "startSec": 1.985,
+              "endSec": 2.195,
+              "estimated": true
+            },
+            {
+              "text": "we",
+              "startSec": 2.195,
+              "endSec": 2.394,
+              "estimated": true
+            },
+            {
+              "text": "be",
+              "startSec": 2.394,
+              "endSec": 2.674,
+              "estimated": true
+            },
+            {
+              "text": "rather",
+              "startSec": 2.674,
+              "endSec": 3.243,
+              "estimated": true
+            },
+            {
+              "text": "more",
+              "startSec": 3.243,
+              "endSec": 3.492,
+              "estimated": true
+            },
+            {
+              "text": "precise",
+              "startSec": 3.492,
+              "endSec": 3.991,
+              "estimated": true
+            },
+            {
+              "text": "about",
+              "startSec": 3.991,
+              "endSec": 4.74,
+              "estimated": true
+            },
+            {
+              "text": "what",
+              "startSec": 4.845,
+              "endSec": 5.075,
+              "estimated": true
+            },
+            {
+              "text": "matched?",
+              "startSec": 5.075,
+              "endSec": 5.385,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "I watched the bench test.",
+          "speechStartSec": 5.82,
+          "speechEndSec": 7.04,
+          "pauseEndSec": 7.47,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I",
+              "startSec": 5.82,
+              "endSec": 6.02,
+              "estimated": true
+            },
+            {
+              "text": "watched",
+              "startSec": 6.02,
+              "endSec": 6.31,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 6.31,
+              "endSec": 6.49,
+              "estimated": true
+            },
+            {
+              "text": "bench",
+              "startSec": 6.49,
+              "endSec": 6.71,
+              "estimated": true
+            },
+            {
+              "text": "test.",
+              "startSec": 6.71,
+              "endSec": 7.04,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "The audio was selected for the correct object in each case, but the wording wasn't being checked for whether it explained the raised diagram.",
+          "speechStartSec": 7.47,
+          "speechEndSec": 15.265,
+          "pauseEndSec": 15.7,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 7.47,
+              "endSec": 7.64,
+              "estimated": true
+            },
+            {
+              "text": "audio",
+              "startSec": 7.64,
+              "endSec": 7.949,
+              "estimated": true
+            },
+            {
+              "text": "was",
+              "startSec": 7.949,
+              "endSec": 8.139,
+              "estimated": true
+            },
+            {
+              "text": "selected",
+              "startSec": 8.139,
+              "endSec": 8.558,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 8.558,
+              "endSec": 8.798,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 8.798,
+              "endSec": 8.998,
+              "estimated": true
+            },
+            {
+              "text": "correct",
+              "startSec": 8.998,
+              "endSec": 9.527,
+              "estimated": true
+            },
+            {
+              "text": "object",
+              "startSec": 9.527,
+              "endSec": 9.896,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 9.896,
+              "endSec": 10.106,
+              "estimated": true
+            },
+            {
+              "text": "each",
+              "startSec": 10.106,
+              "endSec": 10.265,
+              "estimated": true
+            },
+            {
+              "text": "case,",
+              "startSec": 10.265,
+              "endSec": 10.555,
+              "estimated": true
+            },
+            {
+              "text": "but",
+              "startSec": 10.935,
+              "endSec": 11.195,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 11.195,
+              "endSec": 11.415,
+              "estimated": true
+            },
+            {
+              "text": "wording",
+              "startSec": 11.415,
+              "endSec": 11.855,
+              "estimated": true
+            },
+            {
+              "text": "wasn't",
+              "startSec": 11.855,
+              "endSec": 12.135,
+              "estimated": true
+            },
+            {
+              "text": "being",
+              "startSec": 12.135,
+              "endSec": 12.385,
+              "estimated": true
+            },
+            {
+              "text": "checked",
+              "startSec": 12.385,
+              "endSec": 12.805,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 12.805,
+              "endSec": 13.035,
+              "estimated": true
+            },
+            {
+              "text": "whether",
+              "startSec": 13.035,
+              "endSec": 13.525,
+              "estimated": true
+            },
+            {
+              "text": "it",
+              "startSec": 13.525,
+              "endSec": 13.765,
+              "estimated": true
+            },
+            {
+              "text": "explained",
+              "startSec": 13.765,
+              "endSec": 14.245,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 14.245,
+              "endSec": 14.475,
+              "estimated": true
+            },
+            {
+              "text": "raised",
+              "startSec": 14.475,
+              "endSec": 14.785,
+              "estimated": true
+            },
+            {
+              "text": "diagram.",
+              "startSec": 14.785,
+              "endSec": 15.265,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "In one example the description talked about colour, which was perfectly relevant to the object but didn't help someone identify the curved feature on the label.",
+          "speechStartSec": 15.7,
+          "speechEndSec": 24.195,
+          "pauseEndSec": 24.63,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "In",
+              "startSec": 15.7,
+              "endSec": 15.88,
+              "estimated": true
+            },
+            {
+              "text": "one",
+              "startSec": 15.88,
+              "endSec": 16.079,
+              "estimated": true
+            },
+            {
+              "text": "example",
+              "startSec": 16.079,
+              "endSec": 16.529,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 16.529,
+              "endSec": 16.748,
+              "estimated": true
+            },
+            {
+              "text": "description",
+              "startSec": 16.748,
+              "endSec": 17.417,
+              "estimated": true
+            },
+            {
+              "text": "talked",
+              "startSec": 17.417,
+              "endSec": 17.747,
+              "estimated": true
+            },
+            {
+              "text": "about",
+              "startSec": 17.747,
+              "endSec": 18.256,
+              "estimated": true
+            },
+            {
+              "text": "colour,",
+              "startSec": 18.256,
+              "endSec": 18.655,
+              "estimated": true
+            },
+            {
+              "text": "which",
+              "startSec": 18.76,
+              "endSec": 18.951,
+              "estimated": true
+            },
+            {
+              "text": "was",
+              "startSec": 18.951,
+              "endSec": 19.101,
+              "estimated": true
+            },
+            {
+              "text": "perfectly",
+              "startSec": 19.101,
+              "endSec": 19.653,
+              "estimated": true
+            },
+            {
+              "text": "relevant",
+              "startSec": 19.653,
+              "endSec": 20.084,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 20.084,
+              "endSec": 20.265,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 20.625,
+              "endSec": 20.795,
+              "estimated": true
+            },
+            {
+              "text": "object",
+              "startSec": 20.795,
+              "endSec": 21.125,
+              "estimated": true
+            },
+            {
+              "text": "but",
+              "startSec": 21.125,
+              "endSec": 21.295,
+              "estimated": true
+            },
+            {
+              "text": "didn't",
+              "startSec": 21.295,
+              "endSec": 21.515,
+              "estimated": true
+            },
+            {
+              "text": "help",
+              "startSec": 21.515,
+              "endSec": 21.675,
+              "estimated": true
+            },
+            {
+              "text": "someone",
+              "startSec": 21.675,
+              "endSec": 21.955,
+              "estimated": true
+            },
+            {
+              "text": "identify",
+              "startSec": 21.955,
+              "endSec": 22.645,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 22.645,
+              "endSec": 22.845,
+              "estimated": true
+            },
+            {
+              "text": "curved",
+              "startSec": 22.845,
+              "endSec": 23.255,
+              "estimated": true
+            },
+            {
+              "text": "feature",
+              "startSec": 23.255,
+              "endSec": 23.585,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 23.585,
+              "endSec": 23.775,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 23.775,
+              "endSec": 23.955,
+              "estimated": true
+            },
+            {
+              "text": "label.",
+              "startSec": 23.955,
+              "endSec": 24.195,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "I'm not saying the description was inaccurate; I'm saying that accuracy, in that narrow sense, isn't the same thing as usefulness.",
+          "speechStartSec": 24.63,
+          "speechEndSec": 31.98,
+          "pauseEndSec": 32.415,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I'm",
+              "startSec": 24.63,
+              "endSec": 24.859,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 24.859,
+              "endSec": 25.019,
+              "estimated": true
+            },
+            {
+              "text": "saying",
+              "startSec": 25.019,
+              "endSec": 25.268,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 25.268,
+              "endSec": 25.448,
+              "estimated": true
+            },
+            {
+              "text": "description",
+              "startSec": 25.448,
+              "endSec": 25.997,
+              "estimated": true
+            },
+            {
+              "text": "was",
+              "startSec": 25.997,
+              "endSec": 26.176,
+              "estimated": true
+            },
+            {
+              "text": "inaccurate;",
+              "startSec": 26.176,
+              "endSec": 26.745,
+              "estimated": true
+            },
+            {
+              "text": "I'm",
+              "startSec": 26.925,
+              "endSec": 27.107,
+              "estimated": true
+            },
+            {
+              "text": "saying",
+              "startSec": 27.107,
+              "endSec": 27.47,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 27.605,
+              "endSec": 27.795,
+              "estimated": true
+            },
+            {
+              "text": "accuracy,",
+              "startSec": 27.795,
+              "endSec": 28.405,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 28.56,
+              "endSec": 28.769,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 28.769,
+              "endSec": 28.978,
+              "estimated": true
+            },
+            {
+              "text": "narrow",
+              "startSec": 28.978,
+              "endSec": 29.256,
+              "estimated": true
+            },
+            {
+              "text": "sense,",
+              "startSec": 29.256,
+              "endSec": 29.545,
+              "estimated": true
+            },
+            {
+              "text": "isn't",
+              "startSec": 29.915,
+              "endSec": 30.194,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 30.194,
+              "endSec": 30.404,
+              "estimated": true
+            },
+            {
+              "text": "same",
+              "startSec": 30.404,
+              "endSec": 30.613,
+              "estimated": true
+            },
+            {
+              "text": "thing",
+              "startSec": 30.613,
+              "endSec": 30.863,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 30.863,
+              "endSec": 31.062,
+              "estimated": true
+            },
+            {
+              "text": "usefulness.",
+              "startSec": 31.062,
+              "endSec": 31.98,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "That's a fair distinction. I also heard from one of the staff who tried the demonstration yesterday that a visitor asked to feel the diagram again before listening to the rest of the description. That's an individual observation, not evidence that everyone needs the same sequence. We haven't agreed what the visitor study will measure, let alone how we'd recruit people.",
+      "speechStartSec": 32.415,
+      "speechEndSec": 51.27,
+      "pauseEndSec": 51.705,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 5,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "That's a fair distinction.",
+          "speechStartSec": 32.415,
+          "speechEndSec": 33.495,
+          "pauseEndSec": 33.93,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "That's",
+              "startSec": 32.415,
+              "endSec": 32.625,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 32.625,
+              "endSec": 32.795,
+              "estimated": true
+            },
+            {
+              "text": "fair",
+              "startSec": 32.795,
+              "endSec": 32.985,
+              "estimated": true
+            },
+            {
+              "text": "distinction.",
+              "startSec": 32.985,
+              "endSec": 33.495,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "I also heard from one of the staff who tried the demonstration yesterday that a visitor asked to feel the diagram again before listening to the rest of the description.",
+          "speechStartSec": 33.93,
+          "speechEndSec": 41.615,
+          "pauseEndSec": 42.055,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "I",
+              "startSec": 33.93,
+              "endSec": 34.17,
+              "estimated": true
+            },
+            {
+              "text": "also",
+              "startSec": 34.17,
+              "endSec": 34.48,
+              "estimated": true
+            },
+            {
+              "text": "heard",
+              "startSec": 34.48,
+              "endSec": 34.701,
+              "estimated": true
+            },
+            {
+              "text": "from",
+              "startSec": 34.701,
+              "endSec": 34.881,
+              "estimated": true
+            },
+            {
+              "text": "one",
+              "startSec": 34.881,
+              "endSec": 35.061,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 35.061,
+              "endSec": 35.411,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 35.411,
+              "endSec": 35.651,
+              "estimated": true
+            },
+            {
+              "text": "staff",
+              "startSec": 35.651,
+              "endSec": 35.922,
+              "estimated": true
+            },
+            {
+              "text": "who",
+              "startSec": 35.922,
+              "endSec": 36.082,
+              "estimated": true
+            },
+            {
+              "text": "tried",
+              "startSec": 36.082,
+              "endSec": 36.272,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 36.272,
+              "endSec": 36.432,
+              "estimated": true
+            },
+            {
+              "text": "demonstration",
+              "startSec": 36.432,
+              "endSec": 36.832,
+              "estimated": true
+            },
+            {
+              "text": "yesterday",
+              "startSec": 36.832,
+              "endSec": 37.143,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 37.143,
+              "endSec": 37.323,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 37.323,
+              "endSec": 37.473,
+              "estimated": true
+            },
+            {
+              "text": "visitor",
+              "startSec": 37.473,
+              "endSec": 37.953,
+              "estimated": true
+            },
+            {
+              "text": "asked",
+              "startSec": 37.953,
+              "endSec": 38.144,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 38.144,
+              "endSec": 38.384,
+              "estimated": true
+            },
+            {
+              "text": "feel",
+              "startSec": 38.384,
+              "endSec": 38.634,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 38.634,
+              "endSec": 38.794,
+              "estimated": true
+            },
+            {
+              "text": "diagram",
+              "startSec": 38.794,
+              "endSec": 39.104,
+              "estimated": true
+            },
+            {
+              "text": "again",
+              "startSec": 39.104,
+              "endSec": 39.405,
+              "estimated": true
+            },
+            {
+              "text": "before",
+              "startSec": 39.405,
+              "endSec": 39.745,
+              "estimated": true
+            },
+            {
+              "text": "listening",
+              "startSec": 39.87,
+              "endSec": 40.209,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 40.209,
+              "endSec": 40.359,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 40.359,
+              "endSec": 40.518,
+              "estimated": true
+            },
+            {
+              "text": "rest",
+              "startSec": 40.518,
+              "endSec": 40.728,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 40.728,
+              "endSec": 40.877,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 40.877,
+              "endSec": 41.077,
+              "estimated": true
+            },
+            {
+              "text": "description.",
+              "startSec": 41.077,
+              "endSec": 41.615,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "That's an individual observation, not evidence that everyone needs the same sequence.",
+          "speechStartSec": 42.055,
+          "speechEndSec": 46.44,
+          "pauseEndSec": 46.88,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "That's",
+              "startSec": 42.055,
+              "endSec": 42.258,
+              "estimated": true
+            },
+            {
+              "text": "an",
+              "startSec": 42.258,
+              "endSec": 42.41,
+              "estimated": true
+            },
+            {
+              "text": "individual",
+              "startSec": 42.58,
+              "endSec": 43.34,
+              "estimated": true
+            },
+            {
+              "text": "observation,",
+              "startSec": 43.34,
+              "endSec": 44.15,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 44.345,
+              "endSec": 44.505,
+              "estimated": true
+            },
+            {
+              "text": "evidence",
+              "startSec": 44.505,
+              "endSec": 44.926,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 44.926,
+              "endSec": 45.117,
+              "estimated": true
+            },
+            {
+              "text": "everyone",
+              "startSec": 45.117,
+              "endSec": 45.698,
+              "estimated": true
+            },
+            {
+              "text": "needs",
+              "startSec": 45.698,
+              "endSec": 45.869,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 45.869,
+              "endSec": 45.999,
+              "estimated": true
+            },
+            {
+              "text": "same",
+              "startSec": 45.999,
+              "endSec": 46.159,
+              "estimated": true
+            },
+            {
+              "text": "sequence.",
+              "startSec": 46.159,
+              "endSec": 46.44,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "We haven't agreed what the visitor study will measure, let alone how we'd recruit people.",
+          "speechStartSec": 46.88,
+          "speechEndSec": 51.27,
+          "pauseEndSec": 51.705,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 46.88,
+              "endSec": 47.02,
+              "estimated": true
+            },
+            {
+              "text": "haven't",
+              "startSec": 47.02,
+              "endSec": 47.41,
+              "estimated": true
+            },
+            {
+              "text": "agreed",
+              "startSec": 47.41,
+              "endSec": 47.7,
+              "estimated": true
+            },
+            {
+              "text": "what",
+              "startSec": 47.7,
+              "endSec": 47.96,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 47.96,
+              "endSec": 48.13,
+              "estimated": true
+            },
+            {
+              "text": "visitor",
+              "startSec": 48.13,
+              "endSec": 48.7,
+              "estimated": true
+            },
+            {
+              "text": "study",
+              "startSec": 48.7,
+              "endSec": 49.04,
+              "estimated": true
+            },
+            {
+              "text": "will",
+              "startSec": 49.04,
+              "endSec": 49.2,
+              "estimated": true
+            },
+            {
+              "text": "measure,",
+              "startSec": 49.2,
+              "endSec": 49.56,
+              "estimated": true
+            },
+            {
+              "text": "let",
+              "startSec": 49.56,
+              "endSec": 49.7,
+              "estimated": true
+            },
+            {
+              "text": "alone",
+              "startSec": 49.7,
+              "endSec": 50.03,
+              "estimated": true
+            },
+            {
+              "text": "how",
+              "startSec": 50.03,
+              "endSec": 50.28,
+              "estimated": true
+            },
+            {
+              "text": "we'd",
+              "startSec": 50.28,
+              "endSec": 50.52,
+              "estimated": true
+            },
+            {
+              "text": "recruit",
+              "startSec": 50.52,
+              "endSec": 50.89,
+              "estimated": true
+            },
+            {
+              "text": "people.",
+              "startSec": 50.995,
+              "endSec": 51.27,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Then I'd keep the demonstration as an opportunity to explore questions, rather than treat it as an accessibility assessment. I would like the study to compare whether people can connect particular raised features with what they hear, with and without a member of staff explaining the connection. That is a suggestion for the study, not a condition I've imposed on the current demonstration.",
+      "speechStartSec": 51.705,
+      "speechEndSec": 74.13,
+      "pauseEndSec": 74.57,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 9,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "Then I'd keep the demonstration as an opportunity to explore questions, rather than treat it as an accessibility assessment.",
+          "speechStartSec": 51.705,
+          "speechEndSec": 59.075,
+          "pauseEndSec": 59.51,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "Then",
+              "startSec": 51.705,
+              "endSec": 51.895,
+              "estimated": true
+            },
+            {
+              "text": "I'd",
+              "startSec": 51.895,
+              "endSec": 52.205,
+              "estimated": true
+            },
+            {
+              "text": "keep",
+              "startSec": 52.205,
+              "endSec": 52.445,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 52.445,
+              "endSec": 52.695,
+              "estimated": true
+            },
+            {
+              "text": "demonstration",
+              "startSec": 52.695,
+              "endSec": 53.425,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 53.425,
+              "endSec": 53.665,
+              "estimated": true
+            },
+            {
+              "text": "an",
+              "startSec": 53.665,
+              "endSec": 53.925,
+              "estimated": true
+            },
+            {
+              "text": "opportunity",
+              "startSec": 53.925,
+              "endSec": 54.895,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 54.895,
+              "endSec": 55.115,
+              "estimated": true
+            },
+            {
+              "text": "explore",
+              "startSec": 55.115,
+              "endSec": 55.695,
+              "estimated": true
+            },
+            {
+              "text": "questions,",
+              "startSec": 55.695,
+              "endSec": 56.285,
+              "estimated": true
+            },
+            {
+              "text": "rather",
+              "startSec": 56.395,
+              "endSec": 56.725,
+              "estimated": true
+            },
+            {
+              "text": "than",
+              "startSec": 56.725,
+              "endSec": 56.905,
+              "estimated": true
+            },
+            {
+              "text": "treat",
+              "startSec": 56.905,
+              "endSec": 57.095,
+              "estimated": true
+            },
+            {
+              "text": "it",
+              "startSec": 57.095,
+              "endSec": 57.275,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 57.275,
+              "endSec": 57.465,
+              "estimated": true
+            },
+            {
+              "text": "an",
+              "startSec": 57.465,
+              "endSec": 57.635,
+              "estimated": true
+            },
+            {
+              "text": "accessibility",
+              "startSec": 57.635,
+              "endSec": 58.545,
+              "estimated": true
+            },
+            {
+              "text": "assessment.",
+              "startSec": 58.545,
+              "endSec": 59.075,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "I would like the study to compare whether people can connect particular raised features with what they hear, with and without a member of staff explaining the connection.",
+          "speechStartSec": 59.51,
+          "speechEndSec": 69.02,
+          "pauseEndSec": 69.455,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "I",
+              "startSec": 59.51,
+              "endSec": 59.67,
+              "estimated": true
+            },
+            {
+              "text": "would",
+              "startSec": 59.67,
+              "endSec": 59.85,
+              "estimated": true
+            },
+            {
+              "text": "like",
+              "startSec": 59.85,
+              "endSec": 60.07,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 60.07,
+              "endSec": 60.25,
+              "estimated": true
+            },
+            {
+              "text": "study",
+              "startSec": 60.25,
+              "endSec": 60.6,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 60.6,
+              "endSec": 60.83,
+              "estimated": true
+            },
+            {
+              "text": "compare",
+              "startSec": 60.83,
+              "endSec": 61.37,
+              "estimated": true
+            },
+            {
+              "text": "whether",
+              "startSec": 61.48,
+              "endSec": 61.84,
+              "estimated": true
+            },
+            {
+              "text": "people",
+              "startSec": 61.84,
+              "endSec": 62.36,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 62.36,
+              "endSec": 62.62,
+              "estimated": true
+            },
+            {
+              "text": "connect",
+              "startSec": 62.62,
+              "endSec": 62.97,
+              "estimated": true
+            },
+            {
+              "text": "particular",
+              "startSec": 62.97,
+              "endSec": 63.5,
+              "estimated": true
+            },
+            {
+              "text": "raised",
+              "startSec": 63.5,
+              "endSec": 63.71,
+              "estimated": true
+            },
+            {
+              "text": "features",
+              "startSec": 63.84,
+              "endSec": 64.335,
+              "estimated": true
+            },
+            {
+              "text": "with",
+              "startSec": 64.595,
+              "endSec": 64.825,
+              "estimated": true
+            },
+            {
+              "text": "what",
+              "startSec": 64.825,
+              "endSec": 65.035,
+              "estimated": true
+            },
+            {
+              "text": "they",
+              "startSec": 65.035,
+              "endSec": 65.275,
+              "estimated": true
+            },
+            {
+              "text": "hear,",
+              "startSec": 65.275,
+              "endSec": 65.625,
+              "estimated": true
+            },
+            {
+              "text": "with",
+              "startSec": 66.04,
+              "endSec": 66.31,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 66.455,
+              "endSec": 66.645,
+              "estimated": true
+            },
+            {
+              "text": "without",
+              "startSec": 66.645,
+              "endSec": 66.996,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 66.996,
+              "endSec": 67.176,
+              "estimated": true
+            },
+            {
+              "text": "member",
+              "startSec": 67.176,
+              "endSec": 67.547,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 67.547,
+              "endSec": 67.727,
+              "estimated": true
+            },
+            {
+              "text": "staff",
+              "startSec": 67.727,
+              "endSec": 67.938,
+              "estimated": true
+            },
+            {
+              "text": "explaining",
+              "startSec": 67.938,
+              "endSec": 68.389,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 68.389,
+              "endSec": 68.549,
+              "estimated": true
+            },
+            {
+              "text": "connection.",
+              "startSec": 68.549,
+              "endSec": 69.02,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "That is a suggestion for the study, not a condition I've imposed on the current demonstration.",
+          "speechStartSec": 69.455,
+          "speechEndSec": 74.13,
+          "pauseEndSec": 74.57,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "That",
+              "startSec": 69.455,
+              "endSec": 69.695,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 69.695,
+              "endSec": 69.865,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 69.865,
+              "endSec": 70.046,
+              "estimated": true
+            },
+            {
+              "text": "suggestion",
+              "startSec": 70.046,
+              "endSec": 70.516,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 70.516,
+              "endSec": 70.686,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 70.686,
+              "endSec": 70.836,
+              "estimated": true
+            },
+            {
+              "text": "study,",
+              "startSec": 70.836,
+              "endSec": 71.227,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 71.227,
+              "endSec": 71.507,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 71.507,
+              "endSec": 71.727,
+              "estimated": true
+            },
+            {
+              "text": "condition",
+              "startSec": 71.727,
+              "endSec": 72.298,
+              "estimated": true
+            },
+            {
+              "text": "I've",
+              "startSec": 72.298,
+              "endSec": 72.478,
+              "estimated": true
+            },
+            {
+              "text": "imposed",
+              "startSec": 72.478,
+              "endSec": 72.779,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 72.779,
+              "endSec": 72.969,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 72.969,
+              "endSec": 73.159,
+              "estimated": true
+            },
+            {
+              "text": "current",
+              "startSec": 73.159,
+              "endSec": 73.529,
+              "estimated": true
+            },
+            {
+              "text": "demonstration.",
+              "startSec": 73.529,
+              "endSec": 74.13,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "Agreed as a question worth investigating, not as a confirmed study design. There is one change I can confirm today. The staff-led demonstration may also take place in the small gallery, provided a member of staff stays with the labels throughout the demonstration. The workshop arrangement can continue. This doesn't clear the labels for unattended use anywhere.",
+      "speechStartSec": 74.57,
+      "speechEndSec": 94.98,
+      "pauseEndSec": 95.42,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 12,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "Agreed as a question worth investigating, not as a confirmed study design.",
+          "speechStartSec": 74.57,
+          "speechEndSec": 78.93,
+          "pauseEndSec": 79.365,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Agreed",
+              "startSec": 74.57,
+              "endSec": 74.89,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 74.89,
+              "endSec": 75.05,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 75.05,
+              "endSec": 75.19,
+              "estimated": true
+            },
+            {
+              "text": "question",
+              "startSec": 75.19,
+              "endSec": 75.55,
+              "estimated": true
+            },
+            {
+              "text": "worth",
+              "startSec": 75.55,
+              "endSec": 75.84,
+              "estimated": true
+            },
+            {
+              "text": "investigating,",
+              "startSec": 75.84,
+              "endSec": 76.67,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 76.9,
+              "endSec": 77.13,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 77.13,
+              "endSec": 77.39,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 77.39,
+              "endSec": 77.69,
+              "estimated": true
+            },
+            {
+              "text": "confirmed",
+              "startSec": 77.69,
+              "endSec": 78.16,
+              "estimated": true
+            },
+            {
+              "text": "study",
+              "startSec": 78.16,
+              "endSec": 78.61,
+              "estimated": true
+            },
+            {
+              "text": "design.",
+              "startSec": 78.61,
+              "endSec": 78.93,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "There is one change I can confirm today.",
+          "speechStartSec": 79.365,
+          "speechEndSec": 81.445,
+          "pauseEndSec": 81.875,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "There",
+              "startSec": 79.365,
+              "endSec": 79.665,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 79.665,
+              "endSec": 79.875,
+              "estimated": true
+            },
+            {
+              "text": "one",
+              "startSec": 79.875,
+              "endSec": 80.105,
+              "estimated": true
+            },
+            {
+              "text": "change",
+              "startSec": 80.105,
+              "endSec": 80.305,
+              "estimated": true
+            },
+            {
+              "text": "I",
+              "startSec": 80.305,
+              "endSec": 80.465,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 80.465,
+              "endSec": 80.725,
+              "estimated": true
+            },
+            {
+              "text": "confirm",
+              "startSec": 80.725,
+              "endSec": 81.095,
+              "estimated": true
+            },
+            {
+              "text": "today.",
+              "startSec": 81.095,
+              "endSec": 81.445,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "The staff-led demonstration may also take place in the small gallery, provided a member of staff stays with the labels throughout the demonstration.",
+          "speechStartSec": 81.875,
+          "speechEndSec": 89.38,
+          "pauseEndSec": 89.815,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 81.875,
+              "endSec": 82.056,
+              "estimated": true
+            },
+            {
+              "text": "staff-led",
+              "startSec": 82.056,
+              "endSec": 82.327,
+              "estimated": true
+            },
+            {
+              "text": "demonstration",
+              "startSec": 82.327,
+              "endSec": 83.059,
+              "estimated": true
+            },
+            {
+              "text": "may",
+              "startSec": 83.059,
+              "endSec": 83.24,
+              "estimated": true
+            },
+            {
+              "text": "also",
+              "startSec": 83.515,
+              "endSec": 84.064,
+              "estimated": true
+            },
+            {
+              "text": "take",
+              "startSec": 84.064,
+              "endSec": 84.323,
+              "estimated": true
+            },
+            {
+              "text": "place",
+              "startSec": 84.323,
+              "endSec": 84.583,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 84.583,
+              "endSec": 84.792,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 84.792,
+              "endSec": 85.012,
+              "estimated": true
+            },
+            {
+              "text": "small",
+              "startSec": 85.012,
+              "endSec": 85.281,
+              "estimated": true
+            },
+            {
+              "text": "gallery,",
+              "startSec": 85.281,
+              "endSec": 85.79,
+              "estimated": true
+            },
+            {
+              "text": "provided",
+              "startSec": 86.02,
+              "endSec": 86.23,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 86.23,
+              "endSec": 86.41,
+              "estimated": true
+            },
+            {
+              "text": "member",
+              "startSec": 86.41,
+              "endSec": 86.78,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 86.78,
+              "endSec": 86.95,
+              "estimated": true
+            },
+            {
+              "text": "staff",
+              "startSec": 86.95,
+              "endSec": 87.17,
+              "estimated": true
+            },
+            {
+              "text": "stays",
+              "startSec": 87.17,
+              "endSec": 87.35,
+              "estimated": true
+            },
+            {
+              "text": "with",
+              "startSec": 87.35,
+              "endSec": 87.54,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 87.54,
+              "endSec": 87.71,
+              "estimated": true
+            },
+            {
+              "text": "labels",
+              "startSec": 87.71,
+              "endSec": 87.98,
+              "estimated": true
+            },
+            {
+              "text": "throughout",
+              "startSec": 87.98,
+              "endSec": 88.58,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 88.58,
+              "endSec": 88.76,
+              "estimated": true
+            },
+            {
+              "text": "demonstration.",
+              "startSec": 88.76,
+              "endSec": 89.38,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "The workshop arrangement can continue.",
+          "speechStartSec": 89.815,
+          "speechEndSec": 91.665,
+          "pauseEndSec": 92.1,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 89.815,
+              "endSec": 90.035,
+              "estimated": true
+            },
+            {
+              "text": "workshop",
+              "startSec": 90.035,
+              "endSec": 90.425,
+              "estimated": true
+            },
+            {
+              "text": "arrangement",
+              "startSec": 90.425,
+              "endSec": 91.145,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 91.145,
+              "endSec": 91.315,
+              "estimated": true
+            },
+            {
+              "text": "continue.",
+              "startSec": 91.315,
+              "endSec": 91.665,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "This doesn't clear the labels for unattended use anywhere.",
+          "speechStartSec": 92.1,
+          "speechEndSec": 94.98,
+          "pauseEndSec": 95.42,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "This",
+              "startSec": 92.1,
+              "endSec": 92.32,
+              "estimated": true
+            },
+            {
+              "text": "doesn't",
+              "startSec": 92.32,
+              "endSec": 92.59,
+              "estimated": true
+            },
+            {
+              "text": "clear",
+              "startSec": 92.59,
+              "endSec": 92.83,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 92.83,
+              "endSec": 93.02,
+              "estimated": true
+            },
+            {
+              "text": "labels",
+              "startSec": 93.02,
+              "endSec": 93.26,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 93.26,
+              "endSec": 93.49,
+              "estimated": true
+            },
+            {
+              "text": "unattended",
+              "startSec": 93.49,
+              "endSec": 94.13,
+              "estimated": true
+            },
+            {
+              "text": "use",
+              "startSec": 94.13,
+              "endSec": 94.32,
+              "estimated": true
+            },
+            {
+              "text": "anywhere.",
+              "startSec": 94.32,
+              "endSec": 94.98,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "So the visitor message can invite people to a demonstration in either location when staff are available. I'd avoid the word accessible as a blanket description of the prototypes. We can tell visitors what the labels contain and explain that we're still exploring how the combination works for different people.",
+      "speechStartSec": 95.42,
+      "speechEndSec": 112.065,
+      "pauseEndSec": 112.5,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 17,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "So the visitor message can invite people to a demonstration in either location when staff are available.",
+          "speechStartSec": 95.42,
+          "speechEndSec": 101,
+          "pauseEndSec": 101.43,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "So",
+              "startSec": 95.42,
+              "endSec": 95.71,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 95.71,
+              "endSec": 95.91,
+              "estimated": true
+            },
+            {
+              "text": "visitor",
+              "startSec": 95.91,
+              "endSec": 96.34,
+              "estimated": true
+            },
+            {
+              "text": "message",
+              "startSec": 96.34,
+              "endSec": 96.64,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 96.64,
+              "endSec": 96.8,
+              "estimated": true
+            },
+            {
+              "text": "invite",
+              "startSec": 96.8,
+              "endSec": 97.09,
+              "estimated": true
+            },
+            {
+              "text": "people",
+              "startSec": 97.09,
+              "endSec": 97.38,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 97.38,
+              "endSec": 97.55,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 97.55,
+              "endSec": 97.74,
+              "estimated": true
+            },
+            {
+              "text": "demonstration",
+              "startSec": 97.74,
+              "endSec": 98.78,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 98.78,
+              "endSec": 98.97,
+              "estimated": true
+            },
+            {
+              "text": "either",
+              "startSec": 98.97,
+              "endSec": 99.24,
+              "estimated": true
+            },
+            {
+              "text": "location",
+              "startSec": 99.24,
+              "endSec": 99.75,
+              "estimated": true
+            },
+            {
+              "text": "when",
+              "startSec": 99.855,
+              "endSec": 100.036,
+              "estimated": true
+            },
+            {
+              "text": "staff",
+              "startSec": 100.036,
+              "endSec": 100.237,
+              "estimated": true
+            },
+            {
+              "text": "are",
+              "startSec": 100.237,
+              "endSec": 100.438,
+              "estimated": true
+            },
+            {
+              "text": "available.",
+              "startSec": 100.438,
+              "endSec": 101,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "I'd avoid the word accessible as a blanket description of the prototypes.",
+          "speechStartSec": 101.43,
+          "speechEndSec": 105.23,
+          "pauseEndSec": 105.67,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "I'd",
+              "startSec": 101.43,
+              "endSec": 101.61,
+              "estimated": true
+            },
+            {
+              "text": "avoid",
+              "startSec": 101.61,
+              "endSec": 101.88,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 101.88,
+              "endSec": 102.04,
+              "estimated": true
+            },
+            {
+              "text": "word",
+              "startSec": 102.04,
+              "endSec": 102.22,
+              "estimated": true
+            },
+            {
+              "text": "accessible",
+              "startSec": 102.22,
+              "endSec": 102.8,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 102.8,
+              "endSec": 102.99,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 102.99,
+              "endSec": 103.18,
+              "estimated": true
+            },
+            {
+              "text": "blanket",
+              "startSec": 103.18,
+              "endSec": 103.72,
+              "estimated": true
+            },
+            {
+              "text": "description",
+              "startSec": 103.72,
+              "endSec": 104.31,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 104.31,
+              "endSec": 104.55,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 104.55,
+              "endSec": 104.75,
+              "estimated": true
+            },
+            {
+              "text": "prototypes.",
+              "startSec": 104.75,
+              "endSec": 105.23,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "We can tell visitors what the labels contain and explain that we're still exploring how the combination works for different people.",
+          "speechStartSec": 105.67,
+          "speechEndSec": 112.065,
+          "pauseEndSec": 112.5,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 105.67,
+              "endSec": 105.84,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 105.84,
+              "endSec": 106.07,
+              "estimated": true
+            },
+            {
+              "text": "tell",
+              "startSec": 106.07,
+              "endSec": 106.3,
+              "estimated": true
+            },
+            {
+              "text": "visitors",
+              "startSec": 106.3,
+              "endSec": 106.72,
+              "estimated": true
+            },
+            {
+              "text": "what",
+              "startSec": 106.72,
+              "endSec": 106.93,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 106.93,
+              "endSec": 107.1,
+              "estimated": true
+            },
+            {
+              "text": "labels",
+              "startSec": 107.1,
+              "endSec": 107.5,
+              "estimated": true
+            },
+            {
+              "text": "contain",
+              "startSec": 107.5,
+              "endSec": 107.99,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 108.305,
+              "endSec": 108.495,
+              "estimated": true
+            },
+            {
+              "text": "explain",
+              "startSec": 108.495,
+              "endSec": 108.815,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 108.815,
+              "endSec": 109.005,
+              "estimated": true
+            },
+            {
+              "text": "we're",
+              "startSec": 109.005,
+              "endSec": 109.215,
+              "estimated": true
+            },
+            {
+              "text": "still",
+              "startSec": 109.215,
+              "endSec": 109.395,
+              "estimated": true
+            },
+            {
+              "text": "exploring",
+              "startSec": 109.395,
+              "endSec": 109.885,
+              "estimated": true
+            },
+            {
+              "text": "how",
+              "startSec": 109.885,
+              "endSec": 110.095,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 110.095,
+              "endSec": 110.275,
+              "estimated": true
+            },
+            {
+              "text": "combination",
+              "startSec": 110.275,
+              "endSec": 110.935,
+              "estimated": true
+            },
+            {
+              "text": "works",
+              "startSec": 110.935,
+              "endSec": 111.105,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 111.105,
+              "endSec": 111.245,
+              "estimated": true
+            },
+            {
+              "text": "different",
+              "startSec": 111.245,
+              "endSec": 111.705,
+              "estimated": true
+            },
+            {
+              "text": "people.",
+              "startSec": 111.705,
+              "endSec": 112.065,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "Exactly. We can describe the prototypes and the supervised arrangement now. We cannot announce a date for independent use or promise that the next study will validate the whole system.",
+      "speechStartSec": 112.5,
+      "speechEndSec": 124.96,
+      "pauseEndSec": 124.977,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 20,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "Exactly.",
+          "speechStartSec": 112.5,
+          "speechEndSec": 113.06,
+          "pauseEndSec": 113.5,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Exactly.",
+              "startSec": 112.5,
+              "endSec": 113.06,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "We can describe the prototypes and the supervised arrangement now.",
+          "speechStartSec": 113.5,
+          "speechEndSec": 117.78,
+          "pauseEndSec": 118.215,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 113.5,
+              "endSec": 113.7,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 113.7,
+              "endSec": 113.95,
+              "estimated": true
+            },
+            {
+              "text": "describe",
+              "startSec": 113.95,
+              "endSec": 114.44,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 114.44,
+              "endSec": 114.73,
+              "estimated": true
+            },
+            {
+              "text": "prototypes",
+              "startSec": 114.73,
+              "endSec": 115.51,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 115.51,
+              "endSec": 115.76,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 115.76,
+              "endSec": 115.99,
+              "estimated": true
+            },
+            {
+              "text": "supervised",
+              "startSec": 115.99,
+              "endSec": 116.54,
+              "estimated": true
+            },
+            {
+              "text": "arrangement",
+              "startSec": 116.54,
+              "endSec": 117.46,
+              "estimated": true
+            },
+            {
+              "text": "now.",
+              "startSec": 117.46,
+              "endSec": 117.78,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "We cannot announce a date for independent use or promise that the next study will validate the whole system.",
+          "speechStartSec": 118.215,
+          "speechEndSec": 124.96,
+          "pauseEndSec": 124.977,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 118.215,
+              "endSec": 118.386,
+              "estimated": true
+            },
+            {
+              "text": "cannot",
+              "startSec": 118.386,
+              "endSec": 118.937,
+              "estimated": true
+            },
+            {
+              "text": "announce",
+              "startSec": 118.937,
+              "endSec": 119.368,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 119.368,
+              "endSec": 119.609,
+              "estimated": true
+            },
+            {
+              "text": "date",
+              "startSec": 119.609,
+              "endSec": 119.88,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 119.98,
+              "endSec": 120.19,
+              "estimated": true
+            },
+            {
+              "text": "independent",
+              "startSec": 120.19,
+              "endSec": 120.92,
+              "estimated": true
+            },
+            {
+              "text": "use",
+              "startSec": 120.92,
+              "endSec": 121.17,
+              "estimated": true
+            },
+            {
+              "text": "or",
+              "startSec": 121.445,
+              "endSec": 121.6,
+              "estimated": true
+            },
+            {
+              "text": "promise",
+              "startSec": 121.755,
+              "endSec": 122.156,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 122.156,
+              "endSec": 122.446,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 122.446,
+              "endSec": 122.656,
+              "estimated": true
+            },
+            {
+              "text": "next",
+              "startSec": 122.656,
+              "endSec": 122.907,
+              "estimated": true
+            },
+            {
+              "text": "study",
+              "startSec": 122.907,
+              "endSec": 123.237,
+              "estimated": true
+            },
+            {
+              "text": "will",
+              "startSec": 123.237,
+              "endSec": 123.458,
+              "estimated": true
+            },
+            {
+              "text": "validate",
+              "startSec": 123.458,
+              "endSec": 123.988,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 123.988,
+              "endSec": 124.229,
+              "estimated": true
+            },
+            {
+              "text": "whole",
+              "startSec": 124.229,
+              "endSec": 124.559,
+              "estimated": true
+            },
+            {
+              "text": "system.",
+              "startSec": 124.559,
+              "endSec": 124.96,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "Before that draft goes anywhere, could we be rather more precise about what matched?",
+      "speechStartSec": 0,
+      "speechEndSec": 5.385,
+      "pauseEndSec": 5.82,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Before",
+          "startSec": 0,
+          "endSec": 0.34,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 0.34,
+          "endSec": 0.59,
+          "estimated": true
+        },
+        {
+          "text": "draft",
+          "startSec": 0.59,
+          "endSec": 0.85,
+          "estimated": true
+        },
+        {
+          "text": "goes",
+          "startSec": 0.85,
+          "endSec": 1.08,
+          "estimated": true
+        },
+        {
+          "text": "anywhere,",
+          "startSec": 1.08,
+          "endSec": 1.64,
+          "estimated": true
+        },
+        {
+          "text": "could",
+          "startSec": 1.985,
+          "endSec": 2.195,
+          "estimated": true
+        },
+        {
+          "text": "we",
+          "startSec": 2.195,
+          "endSec": 2.394,
+          "estimated": true
+        },
+        {
+          "text": "be",
+          "startSec": 2.394,
+          "endSec": 2.674,
+          "estimated": true
+        },
+        {
+          "text": "rather",
+          "startSec": 2.674,
+          "endSec": 3.243,
+          "estimated": true
+        },
+        {
+          "text": "more",
+          "startSec": 3.243,
+          "endSec": 3.492,
+          "estimated": true
+        },
+        {
+          "text": "precise",
+          "startSec": 3.492,
+          "endSec": 3.991,
+          "estimated": true
+        },
+        {
+          "text": "about",
+          "startSec": 3.991,
+          "endSec": 4.74,
+          "estimated": true
+        },
+        {
+          "text": "what",
+          "startSec": 4.845,
+          "endSec": 5.075,
+          "estimated": true
+        },
+        {
+          "text": "matched?",
+          "startSec": 5.075,
+          "endSec": 5.385,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "I watched the bench test.",
+      "speechStartSec": 5.82,
+      "speechEndSec": 7.04,
+      "pauseEndSec": 7.47,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I",
+          "startSec": 5.82,
+          "endSec": 6.02,
+          "estimated": true
+        },
+        {
+          "text": "watched",
+          "startSec": 6.02,
+          "endSec": 6.31,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 6.31,
+          "endSec": 6.49,
+          "estimated": true
+        },
+        {
+          "text": "bench",
+          "startSec": 6.49,
+          "endSec": 6.71,
+          "estimated": true
+        },
+        {
+          "text": "test.",
+          "startSec": 6.71,
+          "endSec": 7.04,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "The audio was selected for the correct object in each case, but the wording wasn't being checked for whether it explained the raised diagram.",
+      "speechStartSec": 7.47,
+      "speechEndSec": 15.265,
+      "pauseEndSec": 15.7,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 7.47,
+          "endSec": 7.64,
+          "estimated": true
+        },
+        {
+          "text": "audio",
+          "startSec": 7.64,
+          "endSec": 7.949,
+          "estimated": true
+        },
+        {
+          "text": "was",
+          "startSec": 7.949,
+          "endSec": 8.139,
+          "estimated": true
+        },
+        {
+          "text": "selected",
+          "startSec": 8.139,
+          "endSec": 8.558,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 8.558,
+          "endSec": 8.798,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 8.798,
+          "endSec": 8.998,
+          "estimated": true
+        },
+        {
+          "text": "correct",
+          "startSec": 8.998,
+          "endSec": 9.527,
+          "estimated": true
+        },
+        {
+          "text": "object",
+          "startSec": 9.527,
+          "endSec": 9.896,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 9.896,
+          "endSec": 10.106,
+          "estimated": true
+        },
+        {
+          "text": "each",
+          "startSec": 10.106,
+          "endSec": 10.265,
+          "estimated": true
+        },
+        {
+          "text": "case,",
+          "startSec": 10.265,
+          "endSec": 10.555,
+          "estimated": true
+        },
+        {
+          "text": "but",
+          "startSec": 10.935,
+          "endSec": 11.195,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 11.195,
+          "endSec": 11.415,
+          "estimated": true
+        },
+        {
+          "text": "wording",
+          "startSec": 11.415,
+          "endSec": 11.855,
+          "estimated": true
+        },
+        {
+          "text": "wasn't",
+          "startSec": 11.855,
+          "endSec": 12.135,
+          "estimated": true
+        },
+        {
+          "text": "being",
+          "startSec": 12.135,
+          "endSec": 12.385,
+          "estimated": true
+        },
+        {
+          "text": "checked",
+          "startSec": 12.385,
+          "endSec": 12.805,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 12.805,
+          "endSec": 13.035,
+          "estimated": true
+        },
+        {
+          "text": "whether",
+          "startSec": 13.035,
+          "endSec": 13.525,
+          "estimated": true
+        },
+        {
+          "text": "it",
+          "startSec": 13.525,
+          "endSec": 13.765,
+          "estimated": true
+        },
+        {
+          "text": "explained",
+          "startSec": 13.765,
+          "endSec": 14.245,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 14.245,
+          "endSec": 14.475,
+          "estimated": true
+        },
+        {
+          "text": "raised",
+          "startSec": 14.475,
+          "endSec": 14.785,
+          "estimated": true
+        },
+        {
+          "text": "diagram.",
+          "startSec": 14.785,
+          "endSec": 15.265,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "In one example the description talked about colour, which was perfectly relevant to the object but didn't help someone identify the curved feature on the label.",
+      "speechStartSec": 15.7,
+      "speechEndSec": 24.195,
+      "pauseEndSec": 24.63,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "In",
+          "startSec": 15.7,
+          "endSec": 15.88,
+          "estimated": true
+        },
+        {
+          "text": "one",
+          "startSec": 15.88,
+          "endSec": 16.079,
+          "estimated": true
+        },
+        {
+          "text": "example",
+          "startSec": 16.079,
+          "endSec": 16.529,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 16.529,
+          "endSec": 16.748,
+          "estimated": true
+        },
+        {
+          "text": "description",
+          "startSec": 16.748,
+          "endSec": 17.417,
+          "estimated": true
+        },
+        {
+          "text": "talked",
+          "startSec": 17.417,
+          "endSec": 17.747,
+          "estimated": true
+        },
+        {
+          "text": "about",
+          "startSec": 17.747,
+          "endSec": 18.256,
+          "estimated": true
+        },
+        {
+          "text": "colour,",
+          "startSec": 18.256,
+          "endSec": 18.655,
+          "estimated": true
+        },
+        {
+          "text": "which",
+          "startSec": 18.76,
+          "endSec": 18.951,
+          "estimated": true
+        },
+        {
+          "text": "was",
+          "startSec": 18.951,
+          "endSec": 19.101,
+          "estimated": true
+        },
+        {
+          "text": "perfectly",
+          "startSec": 19.101,
+          "endSec": 19.653,
+          "estimated": true
+        },
+        {
+          "text": "relevant",
+          "startSec": 19.653,
+          "endSec": 20.084,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 20.084,
+          "endSec": 20.265,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 20.625,
+          "endSec": 20.795,
+          "estimated": true
+        },
+        {
+          "text": "object",
+          "startSec": 20.795,
+          "endSec": 21.125,
+          "estimated": true
+        },
+        {
+          "text": "but",
+          "startSec": 21.125,
+          "endSec": 21.295,
+          "estimated": true
+        },
+        {
+          "text": "didn't",
+          "startSec": 21.295,
+          "endSec": 21.515,
+          "estimated": true
+        },
+        {
+          "text": "help",
+          "startSec": 21.515,
+          "endSec": 21.675,
+          "estimated": true
+        },
+        {
+          "text": "someone",
+          "startSec": 21.675,
+          "endSec": 21.955,
+          "estimated": true
+        },
+        {
+          "text": "identify",
+          "startSec": 21.955,
+          "endSec": 22.645,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 22.645,
+          "endSec": 22.845,
+          "estimated": true
+        },
+        {
+          "text": "curved",
+          "startSec": 22.845,
+          "endSec": 23.255,
+          "estimated": true
+        },
+        {
+          "text": "feature",
+          "startSec": 23.255,
+          "endSec": 23.585,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 23.585,
+          "endSec": 23.775,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 23.775,
+          "endSec": 23.955,
+          "estimated": true
+        },
+        {
+          "text": "label.",
+          "startSec": 23.955,
+          "endSec": 24.195,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "I'm not saying the description was inaccurate; I'm saying that accuracy, in that narrow sense, isn't the same thing as usefulness.",
+      "speechStartSec": 24.63,
+      "speechEndSec": 31.98,
+      "pauseEndSec": 32.415,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I'm",
+          "startSec": 24.63,
+          "endSec": 24.859,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 24.859,
+          "endSec": 25.019,
+          "estimated": true
+        },
+        {
+          "text": "saying",
+          "startSec": 25.019,
+          "endSec": 25.268,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 25.268,
+          "endSec": 25.448,
+          "estimated": true
+        },
+        {
+          "text": "description",
+          "startSec": 25.448,
+          "endSec": 25.997,
+          "estimated": true
+        },
+        {
+          "text": "was",
+          "startSec": 25.997,
+          "endSec": 26.176,
+          "estimated": true
+        },
+        {
+          "text": "inaccurate;",
+          "startSec": 26.176,
+          "endSec": 26.745,
+          "estimated": true
+        },
+        {
+          "text": "I'm",
+          "startSec": 26.925,
+          "endSec": 27.107,
+          "estimated": true
+        },
+        {
+          "text": "saying",
+          "startSec": 27.107,
+          "endSec": 27.47,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 27.605,
+          "endSec": 27.795,
+          "estimated": true
+        },
+        {
+          "text": "accuracy,",
+          "startSec": 27.795,
+          "endSec": 28.405,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 28.56,
+          "endSec": 28.769,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 28.769,
+          "endSec": 28.978,
+          "estimated": true
+        },
+        {
+          "text": "narrow",
+          "startSec": 28.978,
+          "endSec": 29.256,
+          "estimated": true
+        },
+        {
+          "text": "sense,",
+          "startSec": 29.256,
+          "endSec": 29.545,
+          "estimated": true
+        },
+        {
+          "text": "isn't",
+          "startSec": 29.915,
+          "endSec": 30.194,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 30.194,
+          "endSec": 30.404,
+          "estimated": true
+        },
+        {
+          "text": "same",
+          "startSec": 30.404,
+          "endSec": 30.613,
+          "estimated": true
+        },
+        {
+          "text": "thing",
+          "startSec": 30.613,
+          "endSec": 30.863,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 30.863,
+          "endSec": 31.062,
+          "estimated": true
+        },
+        {
+          "text": "usefulness.",
+          "startSec": 31.062,
+          "endSec": 31.98,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "That's a fair distinction.",
+      "speechStartSec": 32.415,
+      "speechEndSec": 33.495,
+      "pauseEndSec": 33.93,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "That's",
+          "startSec": 32.415,
+          "endSec": 32.625,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 32.625,
+          "endSec": 32.795,
+          "estimated": true
+        },
+        {
+          "text": "fair",
+          "startSec": 32.795,
+          "endSec": 32.985,
+          "estimated": true
+        },
+        {
+          "text": "distinction.",
+          "startSec": 32.985,
+          "endSec": 33.495,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "I also heard from one of the staff who tried the demonstration yesterday that a visitor asked to feel the diagram again before listening to the rest of the description.",
+      "speechStartSec": 33.93,
+      "speechEndSec": 41.615,
+      "pauseEndSec": 42.055,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "I",
+          "startSec": 33.93,
+          "endSec": 34.17,
+          "estimated": true
+        },
+        {
+          "text": "also",
+          "startSec": 34.17,
+          "endSec": 34.48,
+          "estimated": true
+        },
+        {
+          "text": "heard",
+          "startSec": 34.48,
+          "endSec": 34.701,
+          "estimated": true
+        },
+        {
+          "text": "from",
+          "startSec": 34.701,
+          "endSec": 34.881,
+          "estimated": true
+        },
+        {
+          "text": "one",
+          "startSec": 34.881,
+          "endSec": 35.061,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 35.061,
+          "endSec": 35.411,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 35.411,
+          "endSec": 35.651,
+          "estimated": true
+        },
+        {
+          "text": "staff",
+          "startSec": 35.651,
+          "endSec": 35.922,
+          "estimated": true
+        },
+        {
+          "text": "who",
+          "startSec": 35.922,
+          "endSec": 36.082,
+          "estimated": true
+        },
+        {
+          "text": "tried",
+          "startSec": 36.082,
+          "endSec": 36.272,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 36.272,
+          "endSec": 36.432,
+          "estimated": true
+        },
+        {
+          "text": "demonstration",
+          "startSec": 36.432,
+          "endSec": 36.832,
+          "estimated": true
+        },
+        {
+          "text": "yesterday",
+          "startSec": 36.832,
+          "endSec": 37.143,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 37.143,
+          "endSec": 37.323,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 37.323,
+          "endSec": 37.473,
+          "estimated": true
+        },
+        {
+          "text": "visitor",
+          "startSec": 37.473,
+          "endSec": 37.953,
+          "estimated": true
+        },
+        {
+          "text": "asked",
+          "startSec": 37.953,
+          "endSec": 38.144,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 38.144,
+          "endSec": 38.384,
+          "estimated": true
+        },
+        {
+          "text": "feel",
+          "startSec": 38.384,
+          "endSec": 38.634,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 38.634,
+          "endSec": 38.794,
+          "estimated": true
+        },
+        {
+          "text": "diagram",
+          "startSec": 38.794,
+          "endSec": 39.104,
+          "estimated": true
+        },
+        {
+          "text": "again",
+          "startSec": 39.104,
+          "endSec": 39.405,
+          "estimated": true
+        },
+        {
+          "text": "before",
+          "startSec": 39.405,
+          "endSec": 39.745,
+          "estimated": true
+        },
+        {
+          "text": "listening",
+          "startSec": 39.87,
+          "endSec": 40.209,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 40.209,
+          "endSec": 40.359,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 40.359,
+          "endSec": 40.518,
+          "estimated": true
+        },
+        {
+          "text": "rest",
+          "startSec": 40.518,
+          "endSec": 40.728,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 40.728,
+          "endSec": 40.877,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 40.877,
+          "endSec": 41.077,
+          "estimated": true
+        },
+        {
+          "text": "description.",
+          "startSec": 41.077,
+          "endSec": 41.615,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "That's an individual observation, not evidence that everyone needs the same sequence.",
+      "speechStartSec": 42.055,
+      "speechEndSec": 46.44,
+      "pauseEndSec": 46.88,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "That's",
+          "startSec": 42.055,
+          "endSec": 42.258,
+          "estimated": true
+        },
+        {
+          "text": "an",
+          "startSec": 42.258,
+          "endSec": 42.41,
+          "estimated": true
+        },
+        {
+          "text": "individual",
+          "startSec": 42.58,
+          "endSec": 43.34,
+          "estimated": true
+        },
+        {
+          "text": "observation,",
+          "startSec": 43.34,
+          "endSec": 44.15,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 44.345,
+          "endSec": 44.505,
+          "estimated": true
+        },
+        {
+          "text": "evidence",
+          "startSec": 44.505,
+          "endSec": 44.926,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 44.926,
+          "endSec": 45.117,
+          "estimated": true
+        },
+        {
+          "text": "everyone",
+          "startSec": 45.117,
+          "endSec": 45.698,
+          "estimated": true
+        },
+        {
+          "text": "needs",
+          "startSec": 45.698,
+          "endSec": 45.869,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 45.869,
+          "endSec": 45.999,
+          "estimated": true
+        },
+        {
+          "text": "same",
+          "startSec": 45.999,
+          "endSec": 46.159,
+          "estimated": true
+        },
+        {
+          "text": "sequence.",
+          "startSec": 46.159,
+          "endSec": 46.44,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "We haven't agreed what the visitor study will measure, let alone how we'd recruit people.",
+      "speechStartSec": 46.88,
+      "speechEndSec": 51.27,
+      "pauseEndSec": 51.705,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 46.88,
+          "endSec": 47.02,
+          "estimated": true
+        },
+        {
+          "text": "haven't",
+          "startSec": 47.02,
+          "endSec": 47.41,
+          "estimated": true
+        },
+        {
+          "text": "agreed",
+          "startSec": 47.41,
+          "endSec": 47.7,
+          "estimated": true
+        },
+        {
+          "text": "what",
+          "startSec": 47.7,
+          "endSec": 47.96,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 47.96,
+          "endSec": 48.13,
+          "estimated": true
+        },
+        {
+          "text": "visitor",
+          "startSec": 48.13,
+          "endSec": 48.7,
+          "estimated": true
+        },
+        {
+          "text": "study",
+          "startSec": 48.7,
+          "endSec": 49.04,
+          "estimated": true
+        },
+        {
+          "text": "will",
+          "startSec": 49.04,
+          "endSec": 49.2,
+          "estimated": true
+        },
+        {
+          "text": "measure,",
+          "startSec": 49.2,
+          "endSec": 49.56,
+          "estimated": true
+        },
+        {
+          "text": "let",
+          "startSec": 49.56,
+          "endSec": 49.7,
+          "estimated": true
+        },
+        {
+          "text": "alone",
+          "startSec": 49.7,
+          "endSec": 50.03,
+          "estimated": true
+        },
+        {
+          "text": "how",
+          "startSec": 50.03,
+          "endSec": 50.28,
+          "estimated": true
+        },
+        {
+          "text": "we'd",
+          "startSec": 50.28,
+          "endSec": 50.52,
+          "estimated": true
+        },
+        {
+          "text": "recruit",
+          "startSec": 50.52,
+          "endSec": 50.89,
+          "estimated": true
+        },
+        {
+          "text": "people.",
+          "startSec": 50.995,
+          "endSec": 51.27,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "Then I'd keep the demonstration as an opportunity to explore questions, rather than treat it as an accessibility assessment.",
+      "speechStartSec": 51.705,
+      "speechEndSec": 59.075,
+      "pauseEndSec": 59.51,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "Then",
+          "startSec": 51.705,
+          "endSec": 51.895,
+          "estimated": true
+        },
+        {
+          "text": "I'd",
+          "startSec": 51.895,
+          "endSec": 52.205,
+          "estimated": true
+        },
+        {
+          "text": "keep",
+          "startSec": 52.205,
+          "endSec": 52.445,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 52.445,
+          "endSec": 52.695,
+          "estimated": true
+        },
+        {
+          "text": "demonstration",
+          "startSec": 52.695,
+          "endSec": 53.425,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 53.425,
+          "endSec": 53.665,
+          "estimated": true
+        },
+        {
+          "text": "an",
+          "startSec": 53.665,
+          "endSec": 53.925,
+          "estimated": true
+        },
+        {
+          "text": "opportunity",
+          "startSec": 53.925,
+          "endSec": 54.895,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 54.895,
+          "endSec": 55.115,
+          "estimated": true
+        },
+        {
+          "text": "explore",
+          "startSec": 55.115,
+          "endSec": 55.695,
+          "estimated": true
+        },
+        {
+          "text": "questions,",
+          "startSec": 55.695,
+          "endSec": 56.285,
+          "estimated": true
+        },
+        {
+          "text": "rather",
+          "startSec": 56.395,
+          "endSec": 56.725,
+          "estimated": true
+        },
+        {
+          "text": "than",
+          "startSec": 56.725,
+          "endSec": 56.905,
+          "estimated": true
+        },
+        {
+          "text": "treat",
+          "startSec": 56.905,
+          "endSec": 57.095,
+          "estimated": true
+        },
+        {
+          "text": "it",
+          "startSec": 57.095,
+          "endSec": 57.275,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 57.275,
+          "endSec": 57.465,
+          "estimated": true
+        },
+        {
+          "text": "an",
+          "startSec": 57.465,
+          "endSec": 57.635,
+          "estimated": true
+        },
+        {
+          "text": "accessibility",
+          "startSec": 57.635,
+          "endSec": 58.545,
+          "estimated": true
+        },
+        {
+          "text": "assessment.",
+          "startSec": 58.545,
+          "endSec": 59.075,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "I would like the study to compare whether people can connect particular raised features with what they hear, with and without a member of staff explaining the connection.",
+      "speechStartSec": 59.51,
+      "speechEndSec": 69.02,
+      "pauseEndSec": 69.455,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "I",
+          "startSec": 59.51,
+          "endSec": 59.67,
+          "estimated": true
+        },
+        {
+          "text": "would",
+          "startSec": 59.67,
+          "endSec": 59.85,
+          "estimated": true
+        },
+        {
+          "text": "like",
+          "startSec": 59.85,
+          "endSec": 60.07,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 60.07,
+          "endSec": 60.25,
+          "estimated": true
+        },
+        {
+          "text": "study",
+          "startSec": 60.25,
+          "endSec": 60.6,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 60.6,
+          "endSec": 60.83,
+          "estimated": true
+        },
+        {
+          "text": "compare",
+          "startSec": 60.83,
+          "endSec": 61.37,
+          "estimated": true
+        },
+        {
+          "text": "whether",
+          "startSec": 61.48,
+          "endSec": 61.84,
+          "estimated": true
+        },
+        {
+          "text": "people",
+          "startSec": 61.84,
+          "endSec": 62.36,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 62.36,
+          "endSec": 62.62,
+          "estimated": true
+        },
+        {
+          "text": "connect",
+          "startSec": 62.62,
+          "endSec": 62.97,
+          "estimated": true
+        },
+        {
+          "text": "particular",
+          "startSec": 62.97,
+          "endSec": 63.5,
+          "estimated": true
+        },
+        {
+          "text": "raised",
+          "startSec": 63.5,
+          "endSec": 63.71,
+          "estimated": true
+        },
+        {
+          "text": "features",
+          "startSec": 63.84,
+          "endSec": 64.335,
+          "estimated": true
+        },
+        {
+          "text": "with",
+          "startSec": 64.595,
+          "endSec": 64.825,
+          "estimated": true
+        },
+        {
+          "text": "what",
+          "startSec": 64.825,
+          "endSec": 65.035,
+          "estimated": true
+        },
+        {
+          "text": "they",
+          "startSec": 65.035,
+          "endSec": 65.275,
+          "estimated": true
+        },
+        {
+          "text": "hear,",
+          "startSec": 65.275,
+          "endSec": 65.625,
+          "estimated": true
+        },
+        {
+          "text": "with",
+          "startSec": 66.04,
+          "endSec": 66.31,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 66.455,
+          "endSec": 66.645,
+          "estimated": true
+        },
+        {
+          "text": "without",
+          "startSec": 66.645,
+          "endSec": 66.996,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 66.996,
+          "endSec": 67.176,
+          "estimated": true
+        },
+        {
+          "text": "member",
+          "startSec": 67.176,
+          "endSec": 67.547,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 67.547,
+          "endSec": 67.727,
+          "estimated": true
+        },
+        {
+          "text": "staff",
+          "startSec": 67.727,
+          "endSec": 67.938,
+          "estimated": true
+        },
+        {
+          "text": "explaining",
+          "startSec": 67.938,
+          "endSec": 68.389,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 68.389,
+          "endSec": 68.549,
+          "estimated": true
+        },
+        {
+          "text": "connection.",
+          "startSec": 68.549,
+          "endSec": 69.02,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "That is a suggestion for the study, not a condition I've imposed on the current demonstration.",
+      "speechStartSec": 69.455,
+      "speechEndSec": 74.13,
+      "pauseEndSec": 74.57,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "That",
+          "startSec": 69.455,
+          "endSec": 69.695,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 69.695,
+          "endSec": 69.865,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 69.865,
+          "endSec": 70.046,
+          "estimated": true
+        },
+        {
+          "text": "suggestion",
+          "startSec": 70.046,
+          "endSec": 70.516,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 70.516,
+          "endSec": 70.686,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 70.686,
+          "endSec": 70.836,
+          "estimated": true
+        },
+        {
+          "text": "study,",
+          "startSec": 70.836,
+          "endSec": 71.227,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 71.227,
+          "endSec": 71.507,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 71.507,
+          "endSec": 71.727,
+          "estimated": true
+        },
+        {
+          "text": "condition",
+          "startSec": 71.727,
+          "endSec": 72.298,
+          "estimated": true
+        },
+        {
+          "text": "I've",
+          "startSec": 72.298,
+          "endSec": 72.478,
+          "estimated": true
+        },
+        {
+          "text": "imposed",
+          "startSec": 72.478,
+          "endSec": 72.779,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 72.779,
+          "endSec": 72.969,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 72.969,
+          "endSec": 73.159,
+          "estimated": true
+        },
+        {
+          "text": "current",
+          "startSec": 73.159,
+          "endSec": 73.529,
+          "estimated": true
+        },
+        {
+          "text": "demonstration.",
+          "startSec": 73.529,
+          "endSec": 74.13,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "Agreed as a question worth investigating, not as a confirmed study design.",
+      "speechStartSec": 74.57,
+      "speechEndSec": 78.93,
+      "pauseEndSec": 79.365,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Agreed",
+          "startSec": 74.57,
+          "endSec": 74.89,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 74.89,
+          "endSec": 75.05,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 75.05,
+          "endSec": 75.19,
+          "estimated": true
+        },
+        {
+          "text": "question",
+          "startSec": 75.19,
+          "endSec": 75.55,
+          "estimated": true
+        },
+        {
+          "text": "worth",
+          "startSec": 75.55,
+          "endSec": 75.84,
+          "estimated": true
+        },
+        {
+          "text": "investigating,",
+          "startSec": 75.84,
+          "endSec": 76.67,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 76.9,
+          "endSec": 77.13,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 77.13,
+          "endSec": 77.39,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 77.39,
+          "endSec": 77.69,
+          "estimated": true
+        },
+        {
+          "text": "confirmed",
+          "startSec": 77.69,
+          "endSec": 78.16,
+          "estimated": true
+        },
+        {
+          "text": "study",
+          "startSec": 78.16,
+          "endSec": 78.61,
+          "estimated": true
+        },
+        {
+          "text": "design.",
+          "startSec": 78.61,
+          "endSec": 78.93,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "There is one change I can confirm today.",
+      "speechStartSec": 79.365,
+      "speechEndSec": 81.445,
+      "pauseEndSec": 81.875,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "There",
+          "startSec": 79.365,
+          "endSec": 79.665,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 79.665,
+          "endSec": 79.875,
+          "estimated": true
+        },
+        {
+          "text": "one",
+          "startSec": 79.875,
+          "endSec": 80.105,
+          "estimated": true
+        },
+        {
+          "text": "change",
+          "startSec": 80.105,
+          "endSec": 80.305,
+          "estimated": true
+        },
+        {
+          "text": "I",
+          "startSec": 80.305,
+          "endSec": 80.465,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 80.465,
+          "endSec": 80.725,
+          "estimated": true
+        },
+        {
+          "text": "confirm",
+          "startSec": 80.725,
+          "endSec": 81.095,
+          "estimated": true
+        },
+        {
+          "text": "today.",
+          "startSec": 81.095,
+          "endSec": 81.445,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "The staff-led demonstration may also take place in the small gallery, provided a member of staff stays with the labels throughout the demonstration.",
+      "speechStartSec": 81.875,
+      "speechEndSec": 89.38,
+      "pauseEndSec": 89.815,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 81.875,
+          "endSec": 82.056,
+          "estimated": true
+        },
+        {
+          "text": "staff-led",
+          "startSec": 82.056,
+          "endSec": 82.327,
+          "estimated": true
+        },
+        {
+          "text": "demonstration",
+          "startSec": 82.327,
+          "endSec": 83.059,
+          "estimated": true
+        },
+        {
+          "text": "may",
+          "startSec": 83.059,
+          "endSec": 83.24,
+          "estimated": true
+        },
+        {
+          "text": "also",
+          "startSec": 83.515,
+          "endSec": 84.064,
+          "estimated": true
+        },
+        {
+          "text": "take",
+          "startSec": 84.064,
+          "endSec": 84.323,
+          "estimated": true
+        },
+        {
+          "text": "place",
+          "startSec": 84.323,
+          "endSec": 84.583,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 84.583,
+          "endSec": 84.792,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 84.792,
+          "endSec": 85.012,
+          "estimated": true
+        },
+        {
+          "text": "small",
+          "startSec": 85.012,
+          "endSec": 85.281,
+          "estimated": true
+        },
+        {
+          "text": "gallery,",
+          "startSec": 85.281,
+          "endSec": 85.79,
+          "estimated": true
+        },
+        {
+          "text": "provided",
+          "startSec": 86.02,
+          "endSec": 86.23,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 86.23,
+          "endSec": 86.41,
+          "estimated": true
+        },
+        {
+          "text": "member",
+          "startSec": 86.41,
+          "endSec": 86.78,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 86.78,
+          "endSec": 86.95,
+          "estimated": true
+        },
+        {
+          "text": "staff",
+          "startSec": 86.95,
+          "endSec": 87.17,
+          "estimated": true
+        },
+        {
+          "text": "stays",
+          "startSec": 87.17,
+          "endSec": 87.35,
+          "estimated": true
+        },
+        {
+          "text": "with",
+          "startSec": 87.35,
+          "endSec": 87.54,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 87.54,
+          "endSec": 87.71,
+          "estimated": true
+        },
+        {
+          "text": "labels",
+          "startSec": 87.71,
+          "endSec": 87.98,
+          "estimated": true
+        },
+        {
+          "text": "throughout",
+          "startSec": 87.98,
+          "endSec": 88.58,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 88.58,
+          "endSec": 88.76,
+          "estimated": true
+        },
+        {
+          "text": "demonstration.",
+          "startSec": 88.76,
+          "endSec": 89.38,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "The workshop arrangement can continue.",
+      "speechStartSec": 89.815,
+      "speechEndSec": 91.665,
+      "pauseEndSec": 92.1,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 89.815,
+          "endSec": 90.035,
+          "estimated": true
+        },
+        {
+          "text": "workshop",
+          "startSec": 90.035,
+          "endSec": 90.425,
+          "estimated": true
+        },
+        {
+          "text": "arrangement",
+          "startSec": 90.425,
+          "endSec": 91.145,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 91.145,
+          "endSec": 91.315,
+          "estimated": true
+        },
+        {
+          "text": "continue.",
+          "startSec": 91.315,
+          "endSec": 91.665,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "This doesn't clear the labels for unattended use anywhere.",
+      "speechStartSec": 92.1,
+      "speechEndSec": 94.98,
+      "pauseEndSec": 95.42,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "This",
+          "startSec": 92.1,
+          "endSec": 92.32,
+          "estimated": true
+        },
+        {
+          "text": "doesn't",
+          "startSec": 92.32,
+          "endSec": 92.59,
+          "estimated": true
+        },
+        {
+          "text": "clear",
+          "startSec": 92.59,
+          "endSec": 92.83,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 92.83,
+          "endSec": 93.02,
+          "estimated": true
+        },
+        {
+          "text": "labels",
+          "startSec": 93.02,
+          "endSec": 93.26,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 93.26,
+          "endSec": 93.49,
+          "estimated": true
+        },
+        {
+          "text": "unattended",
+          "startSec": 93.49,
+          "endSec": 94.13,
+          "estimated": true
+        },
+        {
+          "text": "use",
+          "startSec": 94.13,
+          "endSec": 94.32,
+          "estimated": true
+        },
+        {
+          "text": "anywhere.",
+          "startSec": 94.32,
+          "endSec": 94.98,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "So the visitor message can invite people to a demonstration in either location when staff are available.",
+      "speechStartSec": 95.42,
+      "speechEndSec": 101,
+      "pauseEndSec": 101.43,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "So",
+          "startSec": 95.42,
+          "endSec": 95.71,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 95.71,
+          "endSec": 95.91,
+          "estimated": true
+        },
+        {
+          "text": "visitor",
+          "startSec": 95.91,
+          "endSec": 96.34,
+          "estimated": true
+        },
+        {
+          "text": "message",
+          "startSec": 96.34,
+          "endSec": 96.64,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 96.64,
+          "endSec": 96.8,
+          "estimated": true
+        },
+        {
+          "text": "invite",
+          "startSec": 96.8,
+          "endSec": 97.09,
+          "estimated": true
+        },
+        {
+          "text": "people",
+          "startSec": 97.09,
+          "endSec": 97.38,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 97.38,
+          "endSec": 97.55,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 97.55,
+          "endSec": 97.74,
+          "estimated": true
+        },
+        {
+          "text": "demonstration",
+          "startSec": 97.74,
+          "endSec": 98.78,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 98.78,
+          "endSec": 98.97,
+          "estimated": true
+        },
+        {
+          "text": "either",
+          "startSec": 98.97,
+          "endSec": 99.24,
+          "estimated": true
+        },
+        {
+          "text": "location",
+          "startSec": 99.24,
+          "endSec": 99.75,
+          "estimated": true
+        },
+        {
+          "text": "when",
+          "startSec": 99.855,
+          "endSec": 100.036,
+          "estimated": true
+        },
+        {
+          "text": "staff",
+          "startSec": 100.036,
+          "endSec": 100.237,
+          "estimated": true
+        },
+        {
+          "text": "are",
+          "startSec": 100.237,
+          "endSec": 100.438,
+          "estimated": true
+        },
+        {
+          "text": "available.",
+          "startSec": 100.438,
+          "endSec": 101,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "I'd avoid the word accessible as a blanket description of the prototypes.",
+      "speechStartSec": 101.43,
+      "speechEndSec": 105.23,
+      "pauseEndSec": 105.67,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "I'd",
+          "startSec": 101.43,
+          "endSec": 101.61,
+          "estimated": true
+        },
+        {
+          "text": "avoid",
+          "startSec": 101.61,
+          "endSec": 101.88,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 101.88,
+          "endSec": 102.04,
+          "estimated": true
+        },
+        {
+          "text": "word",
+          "startSec": 102.04,
+          "endSec": 102.22,
+          "estimated": true
+        },
+        {
+          "text": "accessible",
+          "startSec": 102.22,
+          "endSec": 102.8,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 102.8,
+          "endSec": 102.99,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 102.99,
+          "endSec": 103.18,
+          "estimated": true
+        },
+        {
+          "text": "blanket",
+          "startSec": 103.18,
+          "endSec": 103.72,
+          "estimated": true
+        },
+        {
+          "text": "description",
+          "startSec": 103.72,
+          "endSec": 104.31,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 104.31,
+          "endSec": 104.55,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 104.55,
+          "endSec": 104.75,
+          "estimated": true
+        },
+        {
+          "text": "prototypes.",
+          "startSec": 104.75,
+          "endSec": 105.23,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "We can tell visitors what the labels contain and explain that we're still exploring how the combination works for different people.",
+      "speechStartSec": 105.67,
+      "speechEndSec": 112.065,
+      "pauseEndSec": 112.5,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 105.67,
+          "endSec": 105.84,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 105.84,
+          "endSec": 106.07,
+          "estimated": true
+        },
+        {
+          "text": "tell",
+          "startSec": 106.07,
+          "endSec": 106.3,
+          "estimated": true
+        },
+        {
+          "text": "visitors",
+          "startSec": 106.3,
+          "endSec": 106.72,
+          "estimated": true
+        },
+        {
+          "text": "what",
+          "startSec": 106.72,
+          "endSec": 106.93,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 106.93,
+          "endSec": 107.1,
+          "estimated": true
+        },
+        {
+          "text": "labels",
+          "startSec": 107.1,
+          "endSec": 107.5,
+          "estimated": true
+        },
+        {
+          "text": "contain",
+          "startSec": 107.5,
+          "endSec": 107.99,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 108.305,
+          "endSec": 108.495,
+          "estimated": true
+        },
+        {
+          "text": "explain",
+          "startSec": 108.495,
+          "endSec": 108.815,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 108.815,
+          "endSec": 109.005,
+          "estimated": true
+        },
+        {
+          "text": "we're",
+          "startSec": 109.005,
+          "endSec": 109.215,
+          "estimated": true
+        },
+        {
+          "text": "still",
+          "startSec": 109.215,
+          "endSec": 109.395,
+          "estimated": true
+        },
+        {
+          "text": "exploring",
+          "startSec": 109.395,
+          "endSec": 109.885,
+          "estimated": true
+        },
+        {
+          "text": "how",
+          "startSec": 109.885,
+          "endSec": 110.095,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 110.095,
+          "endSec": 110.275,
+          "estimated": true
+        },
+        {
+          "text": "combination",
+          "startSec": 110.275,
+          "endSec": 110.935,
+          "estimated": true
+        },
+        {
+          "text": "works",
+          "startSec": 110.935,
+          "endSec": 111.105,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 111.105,
+          "endSec": 111.245,
+          "estimated": true
+        },
+        {
+          "text": "different",
+          "startSec": 111.245,
+          "endSec": 111.705,
+          "estimated": true
+        },
+        {
+          "text": "people.",
+          "startSec": 111.705,
+          "endSec": 112.065,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "Exactly.",
+      "speechStartSec": 112.5,
+      "speechEndSec": 113.06,
+      "pauseEndSec": 113.5,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Exactly.",
+          "startSec": 112.5,
+          "endSec": 113.06,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "We can describe the prototypes and the supervised arrangement now.",
+      "speechStartSec": 113.5,
+      "speechEndSec": 117.78,
+      "pauseEndSec": 118.215,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 113.5,
+          "endSec": 113.7,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 113.7,
+          "endSec": 113.95,
+          "estimated": true
+        },
+        {
+          "text": "describe",
+          "startSec": 113.95,
+          "endSec": 114.44,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 114.44,
+          "endSec": 114.73,
+          "estimated": true
+        },
+        {
+          "text": "prototypes",
+          "startSec": 114.73,
+          "endSec": 115.51,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 115.51,
+          "endSec": 115.76,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 115.76,
+          "endSec": 115.99,
+          "estimated": true
+        },
+        {
+          "text": "supervised",
+          "startSec": 115.99,
+          "endSec": 116.54,
+          "estimated": true
+        },
+        {
+          "text": "arrangement",
+          "startSec": 116.54,
+          "endSec": 117.46,
+          "estimated": true
+        },
+        {
+          "text": "now.",
+          "startSec": 117.46,
+          "endSec": 117.78,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "We cannot announce a date for independent use or promise that the next study will validate the whole system.",
+      "speechStartSec": 118.215,
+      "speechEndSec": 124.96,
+      "pauseEndSec": 124.977,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 118.215,
+          "endSec": 118.386,
+          "estimated": true
+        },
+        {
+          "text": "cannot",
+          "startSec": 118.386,
+          "endSec": 118.937,
+          "estimated": true
+        },
+        {
+          "text": "announce",
+          "startSec": 118.937,
+          "endSec": 119.368,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 119.368,
+          "endSec": 119.609,
+          "estimated": true
+        },
+        {
+          "text": "date",
+          "startSec": 119.609,
+          "endSec": 119.88,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 119.98,
+          "endSec": 120.19,
+          "estimated": true
+        },
+        {
+          "text": "independent",
+          "startSec": 120.19,
+          "endSec": 120.92,
+          "estimated": true
+        },
+        {
+          "text": "use",
+          "startSec": 120.92,
+          "endSec": 121.17,
+          "estimated": true
+        },
+        {
+          "text": "or",
+          "startSec": 121.445,
+          "endSec": 121.6,
+          "estimated": true
+        },
+        {
+          "text": "promise",
+          "startSec": 121.755,
+          "endSec": 122.156,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 122.156,
+          "endSec": 122.446,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 122.446,
+          "endSec": 122.656,
+          "estimated": true
+        },
+        {
+          "text": "next",
+          "startSec": 122.656,
+          "endSec": 122.907,
+          "estimated": true
+        },
+        {
+          "text": "study",
+          "startSec": 122.907,
+          "endSec": 123.237,
+          "estimated": true
+        },
+        {
+          "text": "will",
+          "startSec": 123.237,
+          "endSec": 123.458,
+          "estimated": true
+        },
+        {
+          "text": "validate",
+          "startSec": 123.458,
+          "endSec": 123.988,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 123.988,
+          "endSec": 124.229,
+          "estimated": true
+        },
+        {
+          "text": "whole",
+          "startSec": 124.229,
+          "endSec": 124.559,
+          "estimated": true
+        },
+        {
+          "text": "system.",
+          "startSec": 124.559,
+          "endSec": 124.96,
+          "estimated": true
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-16T11:56:08.916Z"
+}

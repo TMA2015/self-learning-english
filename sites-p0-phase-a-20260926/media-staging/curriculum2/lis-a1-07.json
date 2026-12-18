@@ -1,0 +1,34 @@
+{
+  "title": "LIS-A1-07",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Hi! I'm Nora. What's your name?\nB: Hello, I'm Ben.\nA: Nice to meet you, Ben. Where are you from?\nB: I'm from Canada. And you?\nA: I'm from Australia. Do you like music?\nB: Yes, I do. I play the guitar.\nA: I like drawing. See you at the club!\nB: See you!",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-14T15:52:46.748Z"
+}

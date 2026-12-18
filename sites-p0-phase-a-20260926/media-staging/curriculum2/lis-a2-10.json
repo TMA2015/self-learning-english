@@ -1,0 +1,34 @@
+{
+  "title": "LIS-A2-10",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Excuse me. Could you check my receipt, please?\nB: Of course. Is something wrong?\nA: I bought two water bottles at four pounds each, but the receipt says three.\nB: Let me see. You're right. It shows twelve pounds for the bottles.\nA: And I bought one pencil case for five pounds.\nB: Yes, that's correct. The total should be thirteen pounds, not seventeen.\nA: Can you give me back the difference?\nB: Certainly. I'll refund four pounds to your card.\nA: Thank you.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-15T12:42:36.079Z"
+}

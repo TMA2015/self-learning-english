@@ -1,6 +1,11 @@
 import {foundationRequest} from '../infrastructure/browser/client-services';
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 import {FoundationDemo} from '../app/foundation';
+import activeRelease from '../content/active-release.json';
+import activeSource from '../content/active-curriculum.json';
+import {Stage3Recall,Stage3TransferPractice} from '../app/curriculum2-stage3-practice';
+import {stage3TransferForUnit} from '../domain/curriculum2-stage3-delivery';
+import stage3Media from '../content/foundation-audio-1.42.0.json';
 import {ListeningDictationPractice} from '../app/listening-dictation';
 import {buildTurnDictationSheet,dictationDialogueExtension,dictationWholeTrackExtension} from '../domain/listening-dictation';
 import {matchesCurriculum1Package,hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
@@ -336,7 +341,8 @@ async function run(){
  window.fetch=async()=>{throw Error('No network in pilot QA')};
  const request=(data?:unknown)=>foundationRequest('/api/foundation',data);
  const live=await request();
- check(live.version===q5Version.schema_version&&live.curriculum1Projection===live.version,'active Q5 bundle');
+ check(live.version===activeRelease.version&&live.curriculum1Projection===live.version,'exact active bundle');
+ check(live.lessons.length===activeRelease.lessons,'active catalog count');
  // A practice preview and audio-only activity must not create persisted work.
  const previewId='autosave-listening-preview';
  const beforePreview=JSON.stringify(await request());
@@ -777,6 +783,90 @@ async function run(){
   check(!mount.querySelector('input.sle-turn-gap')&&!mount.querySelector('audio'),'R2 drift no stale practice or media');
   check(JSON.stringify(await request())===r2Before,'R2 fallback mutated learner state');
  }finally{r2Root.unmount()}
+ // Activation must reach the actual learner renderer, media and service.
+ if(live.version==='1.42.0'){
+  const waitFor=async(predicate:()=>boolean,message:string,ms=15000)=>{const deadline=Date.now()+ms;while(!predicate()){if(Date.now()>deadline)throw Error(message+' '+mount.innerText.slice(-250));await pause(50)}};
+  const setText=(input:HTMLTextAreaElement,value:string)=>{Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(input,value);input.dispatchEvent(new Event('input',{bubbles:true}))};
+  const exactMedia=async(player:HTMLAudioElement,meta:{url:string;duration:number;sha256:string})=>{
+   await waitFor(()=>player.readyState>=1||!!player.error,'Stage3 native metadata');
+   check(!player.error&&player.getAttribute('src')===meta.url&&Math.abs(player.duration-meta.duration)<.25,'Stage3 exact native recording');
+   const response=await originalFetch(player.src);check(response.ok&&response.headers.get('content-type')==='audio/mpeg','Stage3 served exact MP3');
+   const bytes=await response.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
+   check(hash===meta.sha256,'Stage3 media bytes');
+  };
+  qaStage('Stage3 native listening full playback, submission, history');
+  const active=activeSource as unknown as Seed;
+  function ListeningRoute({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill="listening" requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
+  for(const id of ['LIS-B1-09','LIS-B2-05'] as const){
+   const root=createRoot(mount);
+   try{
+    root.render(<ListeningRoute lesson={id}/>);
+    await click('Go to practice');
+    await waitFor(()=>!!mount.querySelector('audio'),'Stage3 listening player');
+    const player=mount.querySelector<HTMLAudioElement>('audio')!,meta=stage3Media[id],lesson=active.lessons.find(l=>l.id===id)!;
+    await exactMedia(player,meta);
+    check(!mount.innerText.includes(lesson.audio_asset!.source_text.slice(0,80)),'Stage3 transcript leaked before submit');
+    for(const q of lesson.activities){const option=[...mount.querySelectorAll<HTMLInputElement>('input[type=radio]')].find(i=>i.name===q.id&&i.value===q.answer?.correct_option_id);check(option,'Stage3 missing option '+q.id);option!.click();await pause(30)}
+    await click('Submit my work');
+    await waitFor(()=>mount.innerText.includes('Play the full audio for this attempt before submitting'),'Stage3 incomplete audio must prevent submit');
+    await click('Play full audio');
+    await waitFor(()=>!player.paused&&player.currentTime>.2,'Stage3 real media started');
+    if(id==='LIS-B2-05'){
+     player.currentTime=player.duration-1;
+     await waitFor(()=>mount.innerText.includes('Audio was interrupted or skipped'),'Stage3 seek cannot verify playback',10000);
+     check(!mount.innerText.includes('Ready to submit this attempt.'),'Stage3 skipped recording marked ready');
+    }else{
+     await waitFor(()=>mount.innerText.includes('Ready to submit this attempt.'),'Stage3 real full listening verification',Math.ceil(meta.duration*1000)+12000);
+     await click('Submit my work');
+     await waitFor(()=>mount.innerText.includes('Your results are saved.'),'Stage3 scored result');
+     const row=(await request()).attempts.find((a:AcademicAttempt)=>a.lessonId===id&&a.status==='scored');
+     check(row?.version===live.version&&row.playbackCompleted&&row.results?.length===lesson.activities.length&&row.results.every((r:{correct?:boolean})=>r.correct===true),'Stage3 correct score and exact version');
+    }
+   }finally{root.unmount()}
+  }
+  qaStage('Stage3 recall and all six formative transfer interaction modes');
+  const before=JSON.stringify(await request());
+  const recallRoot=createRoot(mount);
+  try{
+   recallRoot.render(<Stage3Recall lessonId="VOC-A1-05" projectionVersion={live.version} showVi={false}/>);
+   await waitFor(()=>!!mount.querySelector('textarea'),'Stage3 recall shown');
+   check(!button('Compare after trying')&&!mount.querySelector('.sle-voc-feedback'),'Stage3 recall model hidden');
+   setText(mount.querySelector('textarea')!,'Synthetic practice response');
+   await click('Compare after trying');await waitFor(()=>!!mount.querySelector('.sle-voc-feedback'),'Stage3 recall feedback after attempt');
+   await click('Try again');await waitFor(()=>!mount.querySelector('.sle-voc-feedback'),'Stage3 recall reset');
+  }finally{recallRoot.unmount()}
+  for(const unit of ['B2-U08','B2-U10','C1-U09','C2-U09','C2-U07','B1-U05']){
+   const task=stage3TransferForUnit(unit,live.version)!;check(task,'Stage3 transfer missing '+unit);
+   const root=createRoot(mount);
+   try{
+    root.render(<Stage3TransferPractice task={task}/>);
+    await waitFor(()=>!!mount.querySelector('[data-unit-transfer]'),'Stage3 transfer mount '+unit);
+    check(!mount.querySelector('.sle-voc-feedback'),'Stage3 premature model '+unit);
+    if(task.audio){
+     const player=mount.querySelector<HTMLAudioElement>('audio')!;
+     await exactMedia(player,task.audio);
+     check(!button('Finish response'),'Stage3 transfer audio guard');
+     // Formative player has no scoring clock; accelerated *native* playback retains real played ranges.
+     player.defaultPlaybackRate=4;await click('Play full audio');player.playbackRate=4;
+     await waitFor(()=>mount.innerText.includes('Full audio played.'),'Stage3 exact transfer full playback '+unit,Math.ceil(task.audio.duration*1000)+10000);
+    }
+    for(let i=0;i<task.steps.length;i++){
+     const labelText=task.steps[i].fields;
+     for(const field of labelText){
+      const label=[...mount.querySelectorAll<HTMLLabelElement>('label')].filter(l=>l.textContent===field).at(-1);
+      const textarea=label&&document.getElementById(label.htmlFor) as HTMLTextAreaElement|null;
+      check(textarea&&!textarea.readOnly,'Stage3 editable response '+unit+' '+field);
+      setText(textarea!,'Synthetic response '+i);await pause(40)
+     }
+     await click(i===task.steps.length-1?'Finish response':'Continue to next supplied message');
+    }
+    check(!mount.querySelector('.sle-voc-feedback'),'Stage3 compare still closed');
+    await click('Compare and repair');await waitFor(()=>!!mount.querySelector('.sle-voc-feedback'),'Stage3 compare after response '+unit);
+    await click('Revise response');await waitFor(()=>!mount.querySelector('.sle-voc-feedback'),'Stage3 revise closes feedback');
+   }finally{root.unmount()}
+  }
+  check(JSON.stringify(await request())===before,'Stage3 formative practice changed persisted catalog/attempts');
+ }
  const backup=await exportLocalRecoveryV2();
  await verifyLocalRecoveryV2(backup.text);
  mount.remove();window.fetch=originalFetch;

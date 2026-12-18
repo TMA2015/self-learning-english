@@ -1,6 +1,6 @@
 import {mapSeed,type AcademicAttempt,type AcademicPackage,type AcademicRepository,type FormativeReviewRecord} from '../../domain/academic';
 import {englishNativeBrowserStore} from '../browser/lossless-browser-storage';
-import {retainReferencedLessons,stripBundle,decodePackageDocument,type StoredAcademicPackage,type RetentionSnapshot} from '../../domain/storage-retention';
+import {retainReferencedLessons,stripBundle,decodePackageDocument,encodeRetainedPackages,verifyRetainedPackageDigests,type StoredAcademicPackage,type RetentionSnapshot} from '../../domain/storage-retention';
 import type {LearningRepository,LearnerState,Scope,Snapshot} from '../../domain/repository';
 import type {DiagnosticV2,Evidence} from '../../domain/learning-model';
 import {emptySelection,WRITING_COURSE_ID,type CourseSelection} from '../../domain/course-p1';
@@ -142,11 +142,12 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
       this.storage=englishNativeBrowserStore(window.localStorage);
   }
   private readonly derivedBundles=new Map<string,ReturnType<typeof mapSeed>>();
+  private verifiedV3Input:string|null=null;
 
   private packagesKey(){return `${this.prefix}:academic:packages`}
   private attemptsKey(owner:string){return ownerKey(this.prefix,owner,'academic-attempts')}
 
-  private storedDocument():{retention:boolean;records:StoredAcademicPackage[]}{
+  private storedDocument(){
     const raw=readJSON<unknown>(this.storage,this.packagesKey(),[]);
     return decodePackageDocument(raw);
   }
@@ -171,38 +172,55 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
     return attempts;
   }
 
-  private async retentionCandidate(){
-    const rows=this.storedDocument().records;
-    const attempts=this.allBrowserAttempts();
-    const snapshot=retainReferencedLessons(rows,attempts);
+  private async retentionCandidate(format:2|3){
     const input=this.storage.getItem(this.packagesKey());
-    const tokenData=JSON.stringify({input,attempts});
+    const raw=input===null?[]:JSON.parse(input);
+    const attempts=this.allBrowserAttempts();
+    const decoded=decodePackageDocument(raw);
+    const snapshot=retainReferencedLessons(decoded.records,attempts);
+    await verifyRetainedPackageDigests(raw);
+    const document=format===3||decoded.schema===3?await encodeRetainedPackages(snapshot.records):{schema:2,retention:true,records:snapshot.records};
+    snapshot.estimatedBeforeBytes=(input??'').length*2;
+    snapshot.estimatedAfterBytes=JSON.stringify(document).length*2;
+    const tokenData=JSON.stringify({input,attempts,format});
     const bytes=new TextEncoder().encode(tokenData);
     const digest=await crypto.subtle.digest('SHA-256',bytes);
     const token=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-    return {snapshot,token};
+    if(input!==this.storage.getItem(this.packagesKey())||JSON.stringify(attempts)!==JSON.stringify(this.allBrowserAttempts()))
+      throw Error('Local attempts or curriculum changed. Preview again before compacting.');
+    return {snapshot,token,document,input,attempts};
   }
 
-  async previewRetention():Promise<Omit<RetentionSnapshot,'records'>&{token:string}>{
-    const {snapshot,token}=await this.retentionCandidate();
+  async previewRetention(format:2|3=2):Promise<Omit<RetentionSnapshot,'records'>&{token:string}>{
+    const {snapshot,token}=await this.retentionCandidate(format);
     const {records:_records,...summary}=snapshot;
     return {...summary,token};
   }
 
-  async compactRetention(token:string,confirmed:boolean):Promise<void>{
+  async compactRetention(token:string,confirmed:boolean,format:2|3=2):Promise<void>{
     if(!confirmed||!token)throw new Error('Explicit confirmation and current storage preview are required.');
-    const current=await this.retentionCandidate();
+    const current=await this.retentionCandidate(format);
     if(current.token!==token)throw new Error('Local attempts or curriculum changed. Preview again before compacting.');
     // One atomic replacement of only the curriculum key. No attempt data, owner
     // state or browser key is deleted; QuotaExceededError keeps the old value.
-    writeJSON(this.storage,this.packagesKey(),{
-      schema:2 as const,retention:true as const,records:current.snapshot.records
-    });
+    if(current.input!==this.storage.getItem(this.packagesKey())||JSON.stringify(current.attempts)!==JSON.stringify(this.allBrowserAttempts()))
+      throw Error('Local attempts or curriculum changed. Preview again before compacting.');
+    writeJSON(this.storage,this.packagesKey(),current.document);
     this.derivedBundles.clear();
   }
 
   async packages():Promise<AcademicPackage[]>{
-    const rows=this.storedDocument().records as (StoredAcademicPackage & {bundle?:AcademicPackage['bundle']})[];
+    const input=this.storage.getItem(this.packagesKey());
+    let raw:unknown;
+    try{raw=input===null?[]:JSON.parse(input)}
+    catch{throw Error('Local curriculum data is corrupted. Preserve browser data; do not clear it.')}
+    const doc=decodePackageDocument(raw);
+    if(doc.schema===3&&input!==this.verifiedV3Input){
+      await verifyRetainedPackageDigests(raw);
+      if(input!==this.storage.getItem(this.packagesKey()))throw Error('Local curriculum changed; retry reading saved work.');
+      this.verifiedV3Input=input;
+    }
+    const rows=doc.records as (StoredAcademicPackage & {bundle?:AcademicPackage['bundle']})[];
     // Older profiles may still contain full packages. Compact records retain the
     // immutable source/digest/version and reconstruct only the derived bundle.
     return rows.map((row):AcademicPackage=>{
@@ -218,6 +236,7 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
   }
 
   async addPackage(value:AcademicPackage):Promise<void>{
+    const input=this.storage.getItem(this.packagesKey());
     const stored=this.storedDocument();
     const rows=await this.packages();
     const same=rows.find(row=>row.version===value.version);
@@ -235,12 +254,18 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
     if(stored.retention){
       // After a learner has explicitly enabled retention, all future imports
       // preserve the same rule. Every attempt owner is inventoried first.
-      const compact=retainReferencedLessons(serializable,this.allBrowserAttempts());
-      writeJSON(this.storage,this.packagesKey(),{schema:2,retention:true,records:compact.records});
+      const attempts=this.allBrowserAttempts();
+      const compact=retainReferencedLessons(serializable,attempts);
+      const document=stored.schema===3?await encodeRetainedPackages(compact.records):{schema:2,retention:true,records:compact.records};
+      if(input!==this.storage.getItem(this.packagesKey())||JSON.stringify(attempts)!==JSON.stringify(this.allBrowserAttempts()))
+        throw Error('Local attempts or curriculum changed. Preview again before importing.');
+      writeJSON(this.storage,this.packagesKey(),document);
       this.derivedBundles.clear();
     }else{
       // Legacy profiles remain untouched until the user explicitly confirms
       // compaction. The derived bundle is not persisted twice.
+      if(input!==this.storage.getItem(this.packagesKey()))
+        throw Error('Local curriculum changed. Preview again before importing.');
       writeJSON(this.storage,this.packagesKey(),serializable);
     }
   }

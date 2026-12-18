@@ -1,0 +1,34 @@
+{
+  "title": "LIS-B1-09",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: We need to tell the volunteers where to meet for the book swap on Saturday. I'd like to use the garden because there's plenty of room for people to look through the books.\nB: I'd prefer the hall. The forecast says there may be showers, and we don't have covers for all the tables.\nA: The hall could be crowded, though. The dance class finishes there at ten. We planned to open the swap at half past ten.\nB: We can ask the volunteers to meet at ten fifteen and open at eleven instead. That gives us forty-five minutes to set up.\nA: All right, let's use the hall and open at eleven. But can we keep a small table near the entrance for people who only want to drop off books?\nB: Good idea, as long as it doesn't block the door. I'll ask the caretaker this afternoon. We don't know yet whether we can put a table there.\nA: Please let me know before I send the final message. I'll tell everyone about the new meeting time now, but I'll leave out the drop-off table until you've checked.\nB: Fine. And remind the volunteers to bring labels. We have enough boxes already.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-15T15:16:01.663Z"
+}

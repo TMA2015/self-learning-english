@@ -1,0 +1,583 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-A2-09",
+  "accent": "UK",
+  "mode": "single",
+  "audio_filename": "lis-a2-09.mp3",
+  "duration_sec": 31.15,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "rms_segment_detection",
+    "word_method": "estimated",
+    "rms_segment_count": 8,
+    "parsed_sentence_count": 8
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "text": "Last Sunday, my cousin and I went to the park for a picnic.",
+      "speechStartSec": 0,
+      "speechEndSec": 3.384,
+      "pauseEndSec": 3.784,
+      "words": [
+        {
+          "text": "Last",
+          "startSec": 0,
+          "endSec": 0.2770526315789473
+        },
+        {
+          "text": "Sunday,",
+          "startSec": 0.2770526315789473,
+          "endSec": 0.722315789473684
+        },
+        {
+          "text": "my",
+          "startSec": 0.722315789473684,
+          "endSec": 0.9004210526315788
+        },
+        {
+          "text": "cousin",
+          "startSec": 0.9004210526315788,
+          "endSec": 1.2764210526315787
+        },
+        {
+          "text": "and",
+          "startSec": 1.2764210526315787,
+          "endSec": 1.5039999999999996
+        },
+        {
+          "text": "I",
+          "startSec": 1.5039999999999996,
+          "endSec": 1.6425263157894732
+        },
+        {
+          "text": "went",
+          "startSec": 1.6425263157894732,
+          "endSec": 1.9195789473684204
+        },
+        {
+          "text": "to",
+          "startSec": 1.9195789473684204,
+          "endSec": 2.097684210526315
+        },
+        {
+          "text": "the",
+          "startSec": 2.097684210526315,
+          "endSec": 2.325263157894736
+        },
+        {
+          "text": "park",
+          "startSec": 2.325263157894736,
+          "endSec": 2.6023157894736832
+        },
+        {
+          "text": "for",
+          "startSec": 2.6023157894736832,
+          "endSec": 2.829894736842104
+        },
+        {
+          "text": "a",
+          "startSec": 2.829894736842104,
+          "endSec": 2.968421052631578
+        },
+        {
+          "text": "picnic.",
+          "startSec": 2.968421052631578,
+          "endSec": 3.384
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "text": "We were putting our food on a table when it started to rain.",
+      "speechStartSec": 3.784,
+      "speechEndSec": 7.528,
+      "pauseEndSec": 7.928,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 3.784,
+          "endSec": 3.9799069767441857
+        },
+        {
+          "text": "were",
+          "startSec": 3.9799069767441857,
+          "endSec": 4.284651162790698
+        },
+        {
+          "text": "putting",
+          "startSec": 4.284651162790698,
+          "endSec": 4.7526511627906975
+        },
+        {
+          "text": "our",
+          "startSec": 4.7526511627906975,
+          "endSec": 5.002976744186046
+        },
+        {
+          "text": "food",
+          "startSec": 5.002976744186046,
+          "endSec": 5.307720930232558
+        },
+        {
+          "text": "on",
+          "startSec": 5.307720930232558,
+          "endSec": 5.503627906976744
+        },
+        {
+          "text": "a",
+          "startSec": 5.503627906976744,
+          "endSec": 5.656
+        },
+        {
+          "text": "table",
+          "startSec": 5.656,
+          "endSec": 6.015162790697674
+        },
+        {
+          "text": "when",
+          "startSec": 6.015162790697674,
+          "endSec": 6.319906976744186
+        },
+        {
+          "text": "it",
+          "startSec": 6.319906976744186,
+          "endSec": 6.5158139534883714
+        },
+        {
+          "text": "started",
+          "startSec": 6.5158139534883714,
+          "endSec": 6.983813953488371
+        },
+        {
+          "text": "to",
+          "startSec": 6.983813953488371,
+          "endSec": 7.179720930232557
+        },
+        {
+          "text": "rain.",
+          "startSec": 7.179720930232557,
+          "endSec": 7.528
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "text": "We quickly put everything back in our bags and ran to a small shelter.",
+      "speechStartSec": 7.928,
+      "speechEndSec": 11.978,
+      "pauseEndSec": 12.378,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 7.928,
+          "endSec": 8.111627204030226
+        },
+        {
+          "text": "quickly",
+          "startSec": 8.111627204030226,
+          "endSec": 8.550292191435767
+        },
+        {
+          "text": "put",
+          "startSec": 8.550292191435767,
+          "endSec": 8.784926952141056
+        },
+        {
+          "text": "everything",
+          "startSec": 8.784926952141056,
+          "endSec": 9.376614609571787
+        },
+        {
+          "text": "back",
+          "startSec": 9.376614609571787,
+          "endSec": 9.66225692695214
+        },
+        {
+          "text": "in",
+          "startSec": 9.66225692695214,
+          "endSec": 9.845884130982366
+        },
+        {
+          "text": "our",
+          "startSec": 9.845884130982366,
+          "endSec": 10.080518891687655
+        },
+        {
+          "text": "bags",
+          "startSec": 10.080518891687655,
+          "endSec": 10.366161209068007
+        },
+        {
+          "text": "and",
+          "startSec": 10.366161209068007,
+          "endSec": 10.600795969773296
+        },
+        {
+          "text": "ran",
+          "startSec": 10.600795969773296,
+          "endSec": 10.835430730478585
+        },
+        {
+          "text": "to",
+          "startSec": 10.835430730478585,
+          "endSec": 11.019057934508812
+        },
+        {
+          "text": "a",
+          "startSec": 11.019057934508812,
+          "endSec": 11.161879093198989
+        },
+        {
+          "text": "small",
+          "startSec": 11.161879093198989,
+          "endSec": 11.498528967254405
+        },
+        {
+          "text": "shelter.",
+          "startSec": 11.498528967254405,
+          "endSec": 11.978
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "text": "While we were waiting there, we met a woman who was walking her dog.",
+      "speechStartSec": 12.378,
+      "speechEndSec": 16.086,
+      "pauseEndSec": 16.486,
+      "words": [
+        {
+          "text": "While",
+          "startSec": 12.378,
+          "endSec": 12.692560411311053
+        },
+        {
+          "text": "we",
+          "startSec": 12.692560411311053,
+          "endSec": 12.864138817480718
+        },
+        {
+          "text": "were",
+          "startSec": 12.864138817480718,
+          "endSec": 13.131038560411309
+        },
+        {
+          "text": "waiting",
+          "startSec": 13.131038560411309,
+          "endSec": 13.540920308483289
+        },
+        {
+          "text": "there,",
+          "startSec": 13.540920308483289,
+          "endSec": 13.92220565552699
+        },
+        {
+          "text": "we",
+          "startSec": 13.92220565552699,
+          "endSec": 14.093784061696656
+        },
+        {
+          "text": "met",
+          "startSec": 14.093784061696656,
+          "endSec": 14.313023136246784
+        },
+        {
+          "text": "a",
+          "startSec": 14.313023136246784,
+          "endSec": 14.446473007712079
+        },
+        {
+          "text": "woman",
+          "startSec": 14.446473007712079,
+          "endSec": 14.761033419023132
+        },
+        {
+          "text": "who",
+          "startSec": 14.761033419023132,
+          "endSec": 14.98027249357326
+        },
+        {
+          "text": "was",
+          "startSec": 14.98027249357326,
+          "endSec": 15.199511568123388
+        },
+        {
+          "text": "walking",
+          "startSec": 15.199511568123388,
+          "endSec": 15.609393316195368
+        },
+        {
+          "text": "her",
+          "startSec": 15.609393316195368,
+          "endSec": 15.828632390745495
+        },
+        {
+          "text": "dog.",
+          "startSec": 15.828632390745495,
+          "endSec": 16.086
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "text": "She told us there was a cafe near the lake.",
+      "speechStartSec": 16.486,
+      "speechEndSec": 18.79,
+      "pauseEndSec": 19.19,
+      "words": [
+        {
+          "text": "She",
+          "startSec": 16.486,
+          "endSec": 16.697968
+        },
+        {
+          "text": "told",
+          "startSec": 16.697968,
+          "endSec": 16.956015999999998
+        },
+        {
+          "text": "us",
+          "startSec": 16.956015999999998,
+          "endSec": 17.121903999999997
+        },
+        {
+          "text": "there",
+          "startSec": 17.121903999999997,
+          "endSec": 17.426031999999996
+        },
+        {
+          "text": "was",
+          "startSec": 17.426031999999996,
+          "endSec": 17.637999999999995
+        },
+        {
+          "text": "a",
+          "startSec": 17.637999999999995,
+          "endSec": 17.767023999999996
+        },
+        {
+          "text": "cafe",
+          "startSec": 17.767023999999996,
+          "endSec": 18.025071999999994
+        },
+        {
+          "text": "near",
+          "startSec": 18.025071999999994,
+          "endSec": 18.283119999999993
+        },
+        {
+          "text": "the",
+          "startSec": 18.283119999999993,
+          "endSec": 18.495087999999992
+        },
+        {
+          "text": "lake.",
+          "startSec": 18.495087999999992,
+          "endSec": 18.79
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "text": "The rain stopped twenty minutes later.",
+      "speechStartSec": 19.19,
+      "speechEndSec": 21.278,
+      "pauseEndSec": 21.678,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 19.19,
+          "endSec": 19.416528301886792
+        },
+        {
+          "text": "rain",
+          "startSec": 19.416528301886792,
+          "endSec": 19.692301886792453
+        },
+        {
+          "text": "stopped",
+          "startSec": 19.692301886792453,
+          "endSec": 20.115811320754716
+        },
+        {
+          "text": "twenty",
+          "startSec": 20.115811320754716,
+          "endSec": 20.490075471698113
+        },
+        {
+          "text": "minutes",
+          "startSec": 20.490075471698113,
+          "endSec": 20.913584905660375
+        },
+        {
+          "text": "later.",
+          "startSec": 20.913584905660375,
+          "endSec": 21.278
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "text": "We walked to the cafe, bought hot drinks and ate our sandwiches outside.",
+      "speechStartSec": 21.678,
+      "speechEndSec": 26.376,
+      "pauseEndSec": 26.776,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 21.678,
+          "endSec": 21.8868
+        },
+        {
+          "text": "walked",
+          "startSec": 21.8868,
+          "endSec": 22.3276
+        },
+        {
+          "text": "to",
+          "startSec": 22.3276,
+          "endSec": 22.5364
+        },
+        {
+          "text": "the",
+          "startSec": 22.5364,
+          "endSec": 22.8032
+        },
+        {
+          "text": "cafe,",
+          "startSec": 22.8032,
+          "endSec": 23.2092
+        },
+        {
+          "text": "bought",
+          "startSec": 23.2092,
+          "endSec": 23.65
+        },
+        {
+          "text": "hot",
+          "startSec": 23.65,
+          "endSec": 23.9168
+        },
+        {
+          "text": "drinks",
+          "startSec": 23.9168,
+          "endSec": 24.357599999999998
+        },
+        {
+          "text": "and",
+          "startSec": 24.357599999999998,
+          "endSec": 24.624399999999998
+        },
+        {
+          "text": "ate",
+          "startSec": 24.624399999999998,
+          "endSec": 24.891199999999998
+        },
+        {
+          "text": "our",
+          "startSec": 24.891199999999998,
+          "endSec": 25.157999999999998
+        },
+        {
+          "text": "sandwiches",
+          "startSec": 25.157999999999998,
+          "endSec": 25.830799999999996
+        },
+        {
+          "text": "outside.",
+          "startSec": 25.830799999999996,
+          "endSec": 26.376
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "text": "We didn't have the picnic we had planned, but we enjoyed the afternoon.",
+      "speechStartSec": 26.776,
+      "speechEndSec": 31.15,
+      "pauseEndSec": 31.15,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 26.776,
+          "endSec": 26.975321518987343
+        },
+        {
+          "text": "didn't",
+          "startSec": 26.975321518987343,
+          "endSec": 27.340744303797468
+        },
+        {
+          "text": "have",
+          "startSec": 27.340744303797468,
+          "endSec": 27.6508
+        },
+        {
+          "text": "the",
+          "startSec": 27.6508,
+          "endSec": 27.905488607594936
+        },
+        {
+          "text": "picnic",
+          "startSec": 27.905488607594936,
+          "endSec": 28.326278481012658
+        },
+        {
+          "text": "we",
+          "startSec": 28.326278481012658,
+          "endSec": 28.5256
+        },
+        {
+          "text": "had",
+          "startSec": 28.5256,
+          "endSec": 28.780288607594937
+        },
+        {
+          "text": "planned,",
+          "startSec": 28.780288607594937,
+          "endSec": 29.333959493670886
+        },
+        {
+          "text": "but",
+          "startSec": 29.333959493670886,
+          "endSec": 29.58864810126582
+        },
+        {
+          "text": "we",
+          "startSec": 29.58864810126582,
+          "endSec": 29.787969620253165
+        },
+        {
+          "text": "enjoyed",
+          "startSec": 29.787969620253165,
+          "endSec": 30.264126582278482
+        },
+        {
+          "text": "the",
+          "startSec": 30.264126582278482,
+          "endSec": 30.51881518987342
+        },
+        {
+          "text": "afternoon.",
+          "startSec": 30.51881518987342,
+          "endSec": 31.15
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-15T09:04:18.354Z"
+}

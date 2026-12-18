@@ -1,0 +1,491 @@
+{
+  "status": "INTEGRATION_STAGING_ONLY_NOT_IMPORTABLE",
+  "baseCandidateVersion": "1.41.0",
+  "baseCommit": "9afae98f7a755869a639451bc8ac21623a8a85c9",
+  "baseLessons": 250,
+  "projectedLessons": 252,
+  "baseActivities": 1586,
+  "projectedActivities": 1598,
+  "reviewedSource": {
+    "commit": "7a5662db17492abc76cbac23ec6080e049eb061d",
+    "blob": "a5bb27882b9a353a1ad0172da4322954e7d81691",
+    "receipt": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7739088695"
+  },
+  "importAuthorized": false,
+  "releaseAuthorized": false,
+  "capacity": {
+    "currentLimit": 250,
+    "projected": 252,
+    "status": "HOLD_PENDING_REAL_IMPORTER_AND_STORAGE_QA"
+  },
+  "insertions": [
+    {
+      "id": "LIS-B1-09",
+      "unit": "B1-U04",
+      "secondaryUnit": "B1-U08",
+      "after": "LIS-B1-04"
+    },
+    {
+      "id": "REA-B1-11",
+      "unit": "B1-U07",
+      "after": "REA-B1-03"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "LIS-B1-09",
+      "module": "listening",
+      "cefr_target": "B1",
+      "title": "Relay a changed plan",
+      "estimated_minutes": 22,
+      "objectives": [
+        "distinguish two speakers' preferences and reasons, final plan, condition and unresolved question",
+        "communicate relevant details to someone who missed the conversation"
+      ],
+      "explanation": {
+        "en": "When two people plan something, the first suggestion may not become the final decision. Listen first for the shared goal. On a second listen, make short notes under four headings: options, reasons, decision, and what is still uncertain. Words like \"I'd prefer\", \"but\", \"as long as\" and \"we still need to check\" show different stages in the discussion. To relay the plan, give the listener what they need to do, not every sentence you heard.",
+        "vi": "ghi chú phương án, lý do, quyết định và điều chưa xác nhận; không biến điều kiện thành sự thật."
+      },
+      "examples": [
+        "Jo wants to show a film outside because there is more space. Ali prefers a room because the weather may change. They agree to book a room for Friday, provided the projector works. Ali will check it tomorrow. A useful message is: \"They've agreed to book a room for Friday if the projector works. Ali will check it tomorrow.\" Saying \"The projector works\" would be an unsupported claim."
+      ],
+      "audio_asset": {
+        "id": "AUD-LIS-B1-09",
+        "language": "en",
+        "requires_real_playback": true,
+        "roles": [
+          "A",
+          "B"
+        ],
+        "source_text": "A: We need to tell the volunteers where to meet for the book swap on Saturday. I'd like to use the garden because there's plenty of room for people to look through the books.\nB: I'd prefer the hall. The forecast says there may be showers, and we don't have covers for all the tables.\nA: The hall could be crowded, though. The dance class finishes there at ten. We planned to open the swap at half past ten.\nB: We can ask the volunteers to meet at ten fifteen and open at eleven instead. That gives us forty-five minutes to set up.\nA: All right, let's use the hall and open at eleven. But can we keep a small table near the entrance for people who only want to drop off books?\nB: Good idea, as long as it doesn't block the door. I'll ask the caretaker this afternoon. We don't know yet whether we can put a table there.\nA: Please let me know before I send the final message. I'll tell everyone about the new meeting time now, but I'll leave out the drop-off table until you've checked.\nB: Fine. And remind the volunteers to bring labels. We have enough boxes already.",
+        "transcript_reveal": "after_submission",
+        "fallback": "If real audio playback is unavailable or incomplete, do not score Listening or reveal the transcript."
+      },
+      "activities": [
+        {
+          "id": "LIS-B1-09-Q1",
+          "type": "single_choice",
+          "prompt": "What are the speakers mainly deciding?",
+          "options": [
+            {
+              "id": "A",
+              "text": "How to change the book swap arrangements"
+            },
+            {
+              "id": "B",
+              "text": "Which books volunteers should read"
+            },
+            {
+              "id": "C",
+              "text": "How to organise the dance class"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "They discuss venue, meeting and opening times. The dance class is a constraint, not the event they are organising."
+          },
+          "skill_tags": [
+            "listening.gist"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "LIS-B1-09-Q2",
+          "type": "single_choice",
+          "prompt": "Why does B prefer the hall?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The garden is too small"
+            },
+            {
+              "id": "B",
+              "text": "Showers are possible and not all tables have covers"
+            },
+            {
+              "id": "C",
+              "text": "The dance teacher has requested it"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "B mentions possible showers and lack of covers. A describes the garden as spacious; no dance teacher request is mentioned. Rain is possible, not certain."
+          },
+          "skill_tags": [
+            "listening.detail"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "LIS-B1-09-Q3",
+          "type": "single_choice",
+          "prompt": "Why does the original opening time cause a problem in the hall?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The volunteers must leave at ten"
+            },
+            {
+              "id": "B",
+              "text": "Another class finishes shortly before it"
+            },
+            {
+              "id": "C",
+              "text": "The caretaker will not arrive before eleven"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "The class ends at ten and the planned opening was 10:30; moving the opening gives more setup time. Nothing says volunteers must leave or that the caretaker arrives at eleven."
+          },
+          "skill_tags": [
+            "listening.inference"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "LIS-B1-09-Q4",
+          "type": "single_choice",
+          "prompt": "What time should volunteers now arrive?",
+          "options": [
+            {
+              "id": "A",
+              "text": "11:00"
+            },
+            {
+              "id": "B",
+              "text": "10:30"
+            },
+            {
+              "id": "C",
+              "text": "10:15"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "10:15 is the volunteer meeting time; 10:30 is the old public opening and 11:00 is the new public opening. Keep arrival and opening separate."
+          },
+          "skill_tags": [
+            "listening.detail"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "LIS-B1-09-Q5",
+          "type": "single_choice",
+          "prompt": "What still needs to be confirmed?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Whether a table can be placed near the entrance"
+            },
+            {
+              "id": "B",
+              "text": "Whether there are enough boxes"
+            },
+            {
+              "id": "C",
+              "text": "Whether the book swap will happen on Saturday"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "B must ask the caretaker about the entrance table. Boxes are sufficient and Saturday remains the plan."
+          },
+          "skill_tags": [
+            "listening.detail"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "LIS-B1-09-Q6",
+          "type": "single_choice",
+          "prompt": "Why will A leave the drop-off table out of the first message?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A no longer wants a drop-off point"
+            },
+            {
+              "id": "B",
+              "text": "Volunteers have already been told about it"
+            },
+            {
+              "id": "C",
+              "text": "A wants to avoid announcing an arrangement before it is checked"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "A asks for confirmation before including the table. A has not rejected it and no completed announcement about the table is mentioned."
+          },
+          "skill_tags": [
+            "listening.speaker_intention"
+          ],
+          "evidence_weight": 1
+        }
+      ]
+    },
+    {
+      "id": "REA-B1-11",
+      "module": "reading",
+      "cefr_target": "B1",
+      "title": "Check an update before sharing",
+      "estimated_minutes": 20,
+      "objectives": [
+        "distinguish a stated claim, a current source detail, and an unsupported inference",
+        "write a useful correction/next check"
+      ],
+      "explanation": {
+        "en": "A message can sound certain even when it is based on little information. A claim is something someone says is true. A verified detail, for this exercise, is a detail supported by the supplied current source. An inference is a conclusion drawn from information; it may be reasonable or unsupported. Compare the date, the source's role and its exact words. A later official update may clarify an earlier message, but it cannot prove facts it does not mention. Use \"The notice confirms...\", \"It does not say...\" and \"We still need to check...\" to avoid spreading guesses.",
+        "vi": "kiểm tra ngày, nguồn và phạm vi; thông tin chưa được xác nhận không đồng nghĩa chắc chắn sai."
+      },
+      "examples": [
+        "A group message says \"The pool is closing for a month.\" The pool's dated update says \"The small pool is closed on Tuesday morning for cleaning; other sessions are unchanged.\" It confirms a limited closure, not a month-long closure. The earlier claim is not supported by this update."
+      ],
+      "reading_asset": {
+        "id": "TXT-REA-B1-11",
+        "title": "Check an update before sharing",
+        "display_to_learner": true,
+        "body": "Source A — message in a neighbourhood group, 7 May, 08:20\n\"Don't bother taking your bike to the community repair day on Saturday. My friend heard that the volunteers have cancelled all the repairs because they have run out of spare parts. I think the whole event will be closed. Please tell everyone.\"\n\nSource B — update from the repair day organisers, 7 May, 12:00\n\"Saturday's community repair day will go ahead from 10:00 to 14:00 at the community centre. Our supply of bicycle brake cables has not arrived, so we cannot replace brake cables during this session. Volunteers can still check tyres and adjust gears, and the clothing and small furniture repair tables will operate as planned. If your bike needs a new brake cable, please contact the organisers before travelling. We will post an update when we know the delivery date.\""
+      },
+      "activities": [
+        {
+          "id": "REA-B1-11-Q1",
+          "type": "single_choice",
+          "prompt": "What does Source B mainly do?",
+          "options": [
+            {
+              "id": "A",
+              "text": "It confirms the whole event is cancelled"
+            },
+            {
+              "id": "B",
+              "text": "It explains how to replace a brake cable"
+            },
+            {
+              "id": "C",
+              "text": "It gives updated information about one repair limitation"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "the later update confirms the event and narrows the problem to brake cables; it is not a repair manual."
+          },
+          "skill_tags": [
+            "reading.author_purpose"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-11-Q2",
+          "type": "single_choice",
+          "prompt": "Which detail is supported by the organisers' update?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Volunteers can still adjust gears"
+            },
+            {
+              "id": "B",
+              "text": "Every bicycle repair is cancelled"
+            },
+            {
+              "id": "C",
+              "text": "The parts will arrive on Friday"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "gear adjustment is explicitly available; no delivery date is known and some bike repairs remain possible."
+          },
+          "skill_tags": [
+            "reading.detail"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-11-Q3",
+          "type": "single_choice",
+          "prompt": "Which claim in Source A is contradicted by Source B?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Someone heard a message from a friend"
+            },
+            {
+              "id": "B",
+              "text": "The whole event will be closed"
+            },
+            {
+              "id": "C",
+              "text": "The event is on Saturday"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "B says the event will go ahead; it does not establish whether the friend really spoke, and both sources refer to Saturday."
+          },
+          "skill_tags": [
+            "reading.inference"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-11-Q4",
+          "type": "single_choice",
+          "prompt": "What does the update NOT establish?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Where the event takes place"
+            },
+            {
+              "id": "B",
+              "text": "When the brake cables will arrive"
+            },
+            {
+              "id": "C",
+              "text": "Whether the clothing table will operate"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "a future update is promised once the delivery date is known, not a known date now."
+          },
+          "skill_tags": [
+            "reading.detail"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-11-Q5",
+          "type": "single_choice",
+          "prompt": "A visitor needs a brake cable replacement. What is the best next step based on Source B?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Travel there expecting the replacement"
+            },
+            {
+              "id": "B",
+              "text": "Assume no repair will ever be possible"
+            },
+            {
+              "id": "C",
+              "text": "Contact the organisers before travelling"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "this is the exact practical advice in B; do not infer permanent closure or promise a repair."
+          },
+          "skill_tags": [
+            "reading.detail"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-11-Q6",
+          "type": "single_choice",
+          "prompt": "Which short message is most faithful to both sources?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The event is on, but brake-cable replacement is unavailable this session; check with organisers if needed."
+            },
+            {
+              "id": "B",
+              "text": "The event is off because every spare part is missing."
+            },
+            {
+              "id": "C",
+              "text": "All bike repairs will be available once the doors open."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "preserves what is confirmed and the limited restriction. B exaggerates the problem and C removes the limitation."
+          },
+          "skill_tags": [
+            "reading.gist"
+          ],
+          "evidence_weight": 1
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "id": "GRA-A2-11-TR01",
+      "lessonId": "GRA-A2-11",
+      "unit": "A2-U05",
+      "weight": 0,
+      "mode": "guided_self_check",
+      "source": "When plans change, first ask what has already been decided. We often use the present continuous for an arrangement with another person or a booked time. We often use going to for an intention we already have, or for a prediction based on something we can see now. Will is common for a decision made while speaking. These forms can overlap; the context matters.\nExample: \"I've booked a table for six. I'm meeting Ana at six.\" This describes an arrangement. \"We haven't booked anything, but we're going to try the new café.\" This is an intention. \"Oh, you need a pen? I'll lend you mine.\" The speaker decides now.\nYour turn: You are helping with a school plant sale. You booked a table with Kim for 10 on Saturday. You have already decided to bring two small plants from home. Kim writes: \"I've forgotten the price labels. Can anyone make some?\" Write a short reply confirming the arrangement, explaining your intention and offering to make labels. Add a prediction based on this detail: dark clouds are gathering over the outdoor tables. Explain why two of your chosen forms fit.\nAfter your attempt: compare one possible response — \"I'm meeting you at ten on Saturday. I'm going to bring two small plants. I'll make the labels. Look at those clouds. It's going to rain.\" The booked time supports the arrangement; the plants were already planned; the offer is a new decision; the clouds provide present evidence. Other grammatical, contextually appropriate forms may be valid. Repair a sentence if it changes the intended timing/commitment. Optional Vietnamese help: phân biệt lịch đã sắp xếp, ý định có trước, quyết định lúc nói và dự đoán có dấu hiệu hiện tại.",
+      "contract": "Model hidden until attempt or explicit help; no automatic semantic grade."
+    },
+    {
+      "id": "LIS-B1-09-TR01",
+      "lessonId": "LIS-B1-09",
+      "unit": "B1-U08",
+      "weight": 0,
+      "mode": "independent_before_reveal_or_explicit_guided_after_submit",
+      "source": "Before seeing the transcript or objective feedback, write 45–70 words explaining the contrasting preferences and their reasons, the confirmed plan and what is not yet confirmed. Include the practical request for volunteers. No need to reproduce exact words. Then answer the follow-up: \"Can I tell people to leave books at the entrance?\" Use a polite clarification if needed. The learner may write or rehearse aloud; this does not assess oral performance.\nPost-attempt example: \"A preferred the garden because it has more space, but B was worried about rain and uncovered tables. They've agreed to use the hall on Saturday. Volunteers should meet at 10:15, bring labels, and open the swap at 11. B still needs to check whether a drop-off table can go near the entrance.\" Follow-up: \"Not yet. Could you wait until the caretaker confirms it?\"\nSelf-check: both preferences/reasons; correct venue and times; table conditional; relevant request, no invented fact; message understandable. A concise different wording is equally valid. Repair missing reasons or certainty, then try the follow-up again. Open output is not objective listening score; weight 0 for self-check. If existing UI cannot collect this response before reveal, provide it only as explicitly guided post-submit practice and keep independent summary/mediation outcome pending. No claim of semantic grading without appropriate verified review contract.",
+      "contract": "Before transcript/objective feedback if supported; otherwise label guided and independent outcome remains pending; no oral score."
+    },
+    {
+      "id": "REA-B1-11-TR01",
+      "lessonId": "REA-B1-11",
+      "unit": "B1-U07",
+      "weight": 0,
+      "mode": "guided_self_check",
+      "source": "New mini-sources: (1) Student group message, Monday 09:00: \"Our art exhibition is postponed because the lift is broken.\" (2) School office update, Monday 11:00: \"The exhibition opens on Wednesday at 15:30 as planned. The lift is under repair. The exhibition will take place on the ground floor instead of the first floor. We do not yet know when the lift will reopen.\"\nWrite a 35–60 word correction to a classmate. State what is confirmed, correct the unsupported postponement claim, and mention one thing not yet known. Do not post online. After the attempt: \"The exhibition is still on Wednesday at 15:30, but it's now on the ground floor. The school office says the lift is under repair. We don't know when it will reopen, so the earlier claim that the exhibition is postponed is incorrect.\" Different clear wording is acceptable. Check that the correction preserves the time/place and uncertainty; if you omitted the move, add it. Guided self-review weight 0; not an automated writing score. Keep the new mini-sources distinct from teaching and assessed reading. If delivered after model exposure, label guided; no claim of independent proficiency.",
+      "contract": "Fresh source, model after attempt; no automatic writing score."
+    }
+  ],
+  "plannedListeningManifest": {
+    "LIS-B1-09": {
+      "source": "A: We need to tell the volunteers where to meet for the book swap on Saturday. I'd like to use the garden because there's plenty of room for people to look through the books.\nB: I'd prefer the hall. The forecast says there may be showers, and we don't have covers for all the tables.\nA: The hall could be crowded, though. The dance class finishes there at ten. We planned to open the swap at half past ten.\nB: We can ask the volunteers to meet at ten fifteen and open at eleven instead. That gives us forty-five minutes to set up.\nA: All right, let's use the hall and open at eleven. But can we keep a small table near the entrance for people who only want to drop off books?\nB: Good idea, as long as it doesn't block the door. I'll ask the caretaker this afternoon. We don't know yet whether we can put a table there.\nA: Please let me know before I send the final message. I'll tell everyone about the new meeting time now, but I'll leave out the drop-off table until you've checked.\nB: Fine. And remind the volunteers to bring labels. We have enough boxes already.",
+      "url": "/foundation-audio/LIS-B1-09-v1.mp3",
+      "duration": 62.112,
+      "sha256": "d0c11c72030978ce4e89f08f4f1413cf189c33e53ff7759492b385d4ab11a268",
+      "staging_path": "media-staging/curriculum2/lis-b1-09.mp3",
+      "git_blob_sha1": "bdb01882eccef213e0145ffaf668e609e5f99338",
+      "producer_blob": "b703473b7f5bf25aef2049abb6d1bcedb9d17e1c",
+      "sync_blob": "3ad14152d499c8bc842b9b979128c608badd0f8e",
+      "sync_sha256": "7ddb06869e02aa93c12d9fd1ca22e3213fe73a4dc15fe9a4edf894fe646a34dd",
+      "rights_status": "APPROVED_EXACT_SLE_WEBSITE_USE",
+      "karaoke_qa": "PASS_OWNER_AND_FILE_CHECK_SCOPE",
+      "media_receipt": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7761442215",
+      "owner_audio_qa": "PASS",
+      "rights_decision_ref": "https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-7761620947"
+    }
+  },
+  "unmodifiedBatch01Pronunciation": "HOLD_WEIGHT_ZERO",
+  "runtimeStatus": "NOT_TESTED"
+}

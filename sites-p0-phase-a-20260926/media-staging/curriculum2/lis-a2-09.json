@@ -1,0 +1,24 @@
+{
+  "title": "LIS-A2-09",
+  "accent": "UK",
+  "mode": "single",
+  "speakers": [
+    {
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "Last Sunday, my cousin and I went to the park for a picnic. We were putting our food on a table when it started to rain. We quickly put everything back in our bags and ran to a small shelter. While we were waiting there, we met a woman who was walking her dog. She told us there was a cafe near the lake. The rain stopped twenty minutes later. We walked to the cafe, bought hot drinks and ate our sandwiches outside. We didn't have the picnic we had planned, but we enjoyed the afternoon.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-15T09:04:18.354Z"
+}

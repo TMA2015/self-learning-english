@@ -11,7 +11,7 @@ function verifyActiveRelease(){
  assert.equal(m.sourcePath,'content/curriculum-'+m.version+'-candidate.json');
  for(const p of [m.reviewedPath,m.reviewReceiptPath])assert(typeof p==='string'&&/^content\/review-packets\/[A-Za-z0-9_.-]+$/.test(p)&&!p.endsWith('/..')&&!p.endsWith('/.'),'Invalid reviewed source path');
  for(const hash of [m.rawSha256,m.canonicalSha256,m.reviewReceiptSha256])assert(typeof hash==='string'&&/^[0-9a-f]{64}$/.test(hash),'Missing release digest');
- assert(Number.isSafeInteger(m.lessons)&&m.lessons>0&&m.lessons<=250);
+ assert(Number.isSafeInteger(m.lessons)&&m.lessons>0);
  assert(Number.isSafeInteger(m.activities)&&m.activities>0&&m.activities<=m.lessons*24);
  assert.equal(new Date(m.bundledAt).toISOString(),m.bundledAt);
  const read=p=>fs.readFileSync(path.join(root,p));

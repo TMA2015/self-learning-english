@@ -1,4 +1,4 @@
-import {compareVersions,type AcademicAttempt,type AcademicPackage} from './academic';
+import {compareVersions,type AcademicAttempt,type AcademicPackage,type SeedLesson} from './academic';
 
 /**
  * Content retention V2 is a local browser optimization, not a CEFR assessment.
@@ -10,6 +10,53 @@ export type StoredAcademicPackage=Omit<AcademicPackage,'bundle'>&{archive?:'refe
 export type AcademicPackageDocumentV2={
  schema:2;retention:true;records:StoredAcademicPackage[];
 };
+// The storage document is versioned independently of curriculum versions.
+type DigestRecord=Omit<StoredAcademicPackage,'source'>&{
+ source:Omit<StoredAcademicPackage['source'],'lessons'>&{lessons:string[]};
+};
+export type AcademicPackageDocumentV3={
+ schema:3;retention:true;records:DigestRecord[];lessonsByDigest:Record<string,SeedLesson>;
+};
+const digestPattern=/^[0-9a-f]{64}$/;
+const canonical=(v:unknown):unknown=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'
+ ?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([k,x])=>[k,canonical(x)])):v;
+async function lessonDigest(lesson:SeedLesson):Promise<string>{
+ const bytes=new TextEncoder().encode(JSON.stringify(canonical(lesson)));
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+/** Preserve version metadata, source order, keys and rubric dependencies; only
+ * byte-equivalent canonical lesson payloads share a content address. */
+export async function encodeRetainedPackages(records:readonly StoredAcademicPackage[]):Promise<AcademicPackageDocumentV3>{
+ const pool:Record<string,SeedLesson>={};
+ const canonicalByDigest=new Map<string,string>();
+ const encoded:DigestRecord[]=[];
+ for(const row of records){
+  const links:string[]=[];
+  for(const lesson of row.source.lessons){
+   const content=JSON.stringify(canonical(lesson));
+   const digest=await lessonDigest(lesson);
+   const previous=canonicalByDigest.get(digest);
+   if(previous!==undefined&&previous!==content)throw Error('Curriculum lesson digest collision; storage unchanged.');
+   if(previous===undefined){canonicalByDigest.set(digest,content);pool[digest]=JSON.parse(JSON.stringify(lesson));}
+   links.push(digest);
+  }
+  encoded.push({...stripBundle(row),source:{...row.source,lessons:links}});
+ }
+ const doc:AcademicPackageDocumentV3={schema:3,retention:true,records:encoded,lessonsByDigest:pool};
+ const decoded=decodePackageDocument(doc).records;
+ if(JSON.stringify(canonical(decoded))!==JSON.stringify(canonical(records.map(stripBundle))))
+  throw Error('Curriculum retention round-trip failed; storage unchanged.');
+ return doc;
+}
+/** Independent hash verification for backup/restore and explicit migration.
+ * Normal local reads also retain the lossless storage envelope checksum. */
+export async function verifyRetainedPackageDigests(raw:unknown):Promise<void>{
+ if(!raw||typeof raw!=='object'||(raw as AcademicPackageDocumentV3).schema!==3)return;
+ decodePackageDocument(raw);
+ const doc=raw as AcademicPackageDocumentV3;
+ for(const [digest,lesson] of Object.entries(doc.lessonsByDigest))
+  if(await lessonDigest(lesson)!==digest)throw Error('Stored curriculum lesson digest mismatch. Preserve browser data.');
+}
 export type RetentionSnapshot={
  activeVersion:string;beforeVersions:string[];retainedVersions:string[];
  protectedLessonCount:number;discardedUnreferencedVersions:number;
@@ -20,12 +67,34 @@ export function stripBundle(packageValue:AcademicPackage|StoredAcademicPackage):
  const {bundle:_derived,...row}=packageValue as AcademicPackage;
  return JSON.parse(JSON.stringify(row)) as StoredAcademicPackage;
 }
-export function decodePackageDocument(raw:unknown):{retention:boolean;records:StoredAcademicPackage[]}{
- if(Array.isArray(raw))return {retention:false,records:raw as StoredAcademicPackage[]};
+export function decodePackageDocument(raw:unknown):{retention:boolean;schema:1|2|3;records:StoredAcademicPackage[]}{
+ if(Array.isArray(raw))return {retention:false,schema:1,records:raw as StoredAcademicPackage[]};
  if(raw&&typeof raw==='object'&&(raw as AcademicPackageDocumentV2).schema===2
     &&(raw as AcademicPackageDocumentV2).retention===true
     &&Array.isArray((raw as AcademicPackageDocumentV2).records))
-   return {retention:true,records:(raw as AcademicPackageDocumentV2).records};
+   return {retention:true,schema:2,records:(raw as AcademicPackageDocumentV2).records};
+ if(raw&&typeof raw==='object'&&(raw as AcademicPackageDocumentV3).schema===3){
+  const doc=raw as AcademicPackageDocumentV3;
+  const fail=()=>{throw Error('Invalid retained curriculum lesson references. Preserve browser data.');};
+  if(doc.retention!==true||!Array.isArray(doc.records)||!doc.lessonsByDigest||typeof doc.lessonsByDigest!=='object'||Array.isArray(doc.lessonsByDigest))return fail();
+  const used=new Set<string>();
+  const versions=new Set<string>();
+  const records=doc.records.map(row=>{
+   if(!row||typeof row.version!=='string'||versions.has(row.version)||!Array.isArray(row.source?.lessons))return fail();
+   versions.add(row.version);
+   const ids=new Set<string>();
+   const lessons=row.source.lessons.map(digest=>{
+    if(typeof digest!=='string'||!digestPattern.test(digest)||!Object.hasOwn(doc.lessonsByDigest,digest))return fail();
+    const lesson=doc.lessonsByDigest[digest];
+    if(!lesson||typeof lesson.id!=='string'||!Array.isArray(lesson.activities)||ids.has(lesson.id))return fail();
+    ids.add(lesson.id);used.add(digest);
+    return JSON.parse(JSON.stringify(lesson)) as SeedLesson;
+   });
+   return {...row,source:{...row.source,lessons}};
+  });
+  if(used.size!==Object.keys(doc.lessonsByDigest).length)return fail();
+  return {retention:true,schema:3,records};
+ }
  throw new Error('Unknown local curriculum storage format. Do not clear browser data.');
 }
 export function retainReferencedLessons(

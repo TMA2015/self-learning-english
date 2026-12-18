@@ -1,0 +1,1465 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-A2-11",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "lis-a2-11.mp3",
+  "duration_sec": 23.856,
+  "settings": {
+    "speed": 0.9,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "acoustic_island_dp",
+    "word_method": "estimated",
+    "confidence": "high",
+    "highlight_granularity": "word",
+    "rms_segment_count": 13,
+    "detected_island_count": 14,
+    "rejected_noise_count": 0,
+    "parsed_sentence_count": 13,
+    "turn_count": 8,
+    "audio_duration_source": "mp3_decoded"
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Have you ever taken a cooking class?",
+      "speechStartSec": 0.02,
+      "speechEndSec": 2.27,
+      "pauseEndSec": 2.69,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 0,
+          "turnIndex": 0,
+          "speaker": "A",
+          "text": "Have you ever taken a cooking class?",
+          "speechStartSec": 0.02,
+          "speechEndSec": 2.27,
+          "pauseEndSec": 2.69,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Have",
+              "startSec": 0.02,
+              "endSec": 0.3258252427184466,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 0.3258252427184466,
+              "endSec": 0.5770388349514564,
+              "estimated": true
+            },
+            {
+              "text": "ever",
+              "startSec": 0.5770388349514564,
+              "endSec": 0.8828640776699029,
+              "estimated": true
+            },
+            {
+              "text": "taken",
+              "startSec": 0.8828640776699029,
+              "endSec": 1.2433009708737863,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 1.2433009708737863,
+              "endSec": 1.3962135922330097,
+              "estimated": true
+            },
+            {
+              "text": "cooking",
+              "startSec": 1.3962135922330097,
+              "endSec": 1.865873786407767,
+              "estimated": true
+            },
+            {
+              "text": "class?",
+              "startSec": 1.865873786407767,
+              "endSec": 2.27,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "speaker": "B",
+      "text": "Yes, I have. I took one last summer with my aunt.",
+      "speechStartSec": 2.69,
+      "speechEndSec": 5.23,
+      "pauseEndSec": 5.67,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 1,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "Yes, I have.",
+          "speechStartSec": 2.69,
+          "speechEndSec": 3.26,
+          "pauseEndSec": 3.685,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Yes,",
+              "startSec": 2.69,
+              "endSec": 2.915,
+              "estimated": true
+            },
+            {
+              "text": "I",
+              "startSec": 2.915,
+              "endSec": 3.02,
+              "estimated": true
+            },
+            {
+              "text": "have.",
+              "startSec": 3.02,
+              "endSec": 3.26,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "turnIndex": 1,
+          "speaker": "B",
+          "text": "I took one last summer with my aunt.",
+          "speechStartSec": 3.685,
+          "speechEndSec": 5.23,
+          "pauseEndSec": 5.67,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I",
+              "startSec": 3.685,
+              "endSec": 3.788492822966507,
+              "estimated": true
+            },
+            {
+              "text": "took",
+              "startSec": 3.788492822966507,
+              "endSec": 3.9954784688995217,
+              "estimated": true
+            },
+            {
+              "text": "one",
+              "startSec": 3.9954784688995217,
+              "endSec": 4.165502392344498,
+              "estimated": true
+            },
+            {
+              "text": "last",
+              "startSec": 4.165502392344498,
+              "endSec": 4.372488038277512,
+              "estimated": true
+            },
+            {
+              "text": "summer",
+              "startSec": 4.372488038277512,
+              "endSec": 4.653397129186604,
+              "estimated": true
+            },
+            {
+              "text": "with",
+              "startSec": 4.653397129186604,
+              "endSec": 4.860382775119618,
+              "estimated": true
+            },
+            {
+              "text": "my",
+              "startSec": 4.860382775119618,
+              "endSec": 4.993444976076556,
+              "estimated": true
+            },
+            {
+              "text": "aunt.",
+              "startSec": 4.993444976076556,
+              "endSec": 5.23,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "What did you learn to make?",
+      "speechStartSec": 5.67,
+      "speechEndSec": 6.95,
+      "pauseEndSec": 7.38,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 3,
+          "turnIndex": 2,
+          "speaker": "A",
+          "text": "What did you learn to make?",
+          "speechStartSec": 5.67,
+          "speechEndSec": 6.95,
+          "pauseEndSec": 7.38,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "What",
+              "startSec": 5.67,
+              "endSec": 5.89828025477707,
+              "estimated": true
+            },
+            {
+              "text": "did",
+              "startSec": 5.89828025477707,
+              "endSec": 6.08579617834395,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 6.08579617834395,
+              "endSec": 6.273312101910829,
+              "estimated": true
+            },
+            {
+              "text": "learn",
+              "startSec": 6.273312101910829,
+              "endSec": 6.54235668789809,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 6.54235668789809,
+              "endSec": 6.6891082802547785,
+              "estimated": true
+            },
+            {
+              "text": "make?",
+              "startSec": 6.6891082802547785,
+              "endSec": 6.95,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "speaker": "B",
+      "text": "We made bread. I've made it three times at home since then.",
+      "speechStartSec": 7.38,
+      "speechEndSec": 10.485000000000001,
+      "pauseEndSec": 10.92,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 4,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "We made bread.",
+          "speechStartSec": 7.38,
+          "speechEndSec": 8.325000000000001,
+          "pauseEndSec": 8.775,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "We",
+              "startSec": 7.38,
+              "endSec": 7.5849397590361445,
+              "estimated": true
+            },
+            {
+              "text": "made",
+              "startSec": 7.5849397590361445,
+              "endSec": 7.903734939759037,
+              "estimated": true
+            },
+            {
+              "text": "bread.",
+              "startSec": 7.903734939759037,
+              "endSec": 8.325000000000001,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "turnIndex": 3,
+          "speaker": "B",
+          "text": "I've made it three times at home since then.",
+          "speechStartSec": 8.775,
+          "speechEndSec": 10.485000000000001,
+          "pauseEndSec": 10.92,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I've",
+              "startSec": 8.775,
+              "endSec": 8.934878048780488,
+              "estimated": true
+            },
+            {
+              "text": "made",
+              "startSec": 8.934878048780488,
+              "endSec": 9.129512195121952,
+              "estimated": true
+            },
+            {
+              "text": "it",
+              "startSec": 9.129512195121952,
+              "endSec": 9.254634146341465,
+              "estimated": true
+            },
+            {
+              "text": "three",
+              "startSec": 9.254634146341465,
+              "endSec": 9.484024390243903,
+              "estimated": true
+            },
+            {
+              "text": "times",
+              "startSec": 9.484024390243903,
+              "endSec": 9.713414634146343,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 9.713414634146343,
+              "endSec": 9.838536585365855,
+              "estimated": true
+            },
+            {
+              "text": "home",
+              "startSec": 9.838536585365855,
+              "endSec": 10.033170731707319,
+              "estimated": true
+            },
+            {
+              "text": "since",
+              "startSec": 10.033170731707319,
+              "endSec": 10.262560975609759,
+              "estimated": true
+            },
+            {
+              "text": "then.",
+              "startSec": 10.262560975609759,
+              "endSec": 10.485000000000001,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Have you tried making soup yet?",
+      "speechStartSec": 10.92,
+      "speechEndSec": 12.660000000000002,
+      "pauseEndSec": 13.085,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 6,
+          "turnIndex": 4,
+          "speaker": "A",
+          "text": "Have you tried making soup yet?",
+          "speechStartSec": 10.92,
+          "speechEndSec": 12.660000000000002,
+          "pauseEndSec": 13.085,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Have",
+              "startSec": 10.92,
+              "endSec": 11.195254237288136,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 11.195254237288136,
+              "endSec": 11.42135593220339,
+              "estimated": true
+            },
+            {
+              "text": "tried",
+              "startSec": 11.42135593220339,
+              "endSec": 11.745762711864408,
+              "estimated": true
+            },
+            {
+              "text": "making",
+              "startSec": 11.745762711864408,
+              "endSec": 12.119322033898307,
+              "estimated": true
+            },
+            {
+              "text": "soup",
+              "startSec": 12.119322033898307,
+              "endSec": 12.394576271186443,
+              "estimated": true
+            },
+            {
+              "text": "yet?",
+              "startSec": 12.394576271186443,
+              "endSec": 12.660000000000002,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "speaker": "B",
+      "text": "Not yet. I've bought the vegetables, but I haven't made the soup.",
+      "speechStartSec": 13.085,
+      "speechEndSec": 16.085,
+      "pauseEndSec": 16.51,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 7,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "Not yet.",
+          "speechStartSec": 13.085,
+          "speechEndSec": 13.535000000000002,
+          "pauseEndSec": 13.97,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Not",
+              "startSec": 13.085,
+              "endSec": 13.292000000000002,
+              "estimated": true
+            },
+            {
+              "text": "yet.",
+              "startSec": 13.292000000000002,
+              "endSec": 13.535000000000002,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "turnIndex": 5,
+          "speaker": "B",
+          "text": "I've bought the vegetables, but I haven't made the soup.",
+          "speechStartSec": 13.97,
+          "speechEndSec": 16.085,
+          "pauseEndSec": 16.51,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I've",
+              "startSec": 13.97,
+              "endSec": 14.128452768729643,
+              "estimated": true
+            },
+            {
+              "text": "bought",
+              "startSec": 14.128452768729643,
+              "endSec": 14.390244299674269,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 14.390244299674269,
+              "endSec": 14.54869706840391,
+              "estimated": true
+            },
+            {
+              "text": "vegetables,",
+              "startSec": 14.54869706840391,
+              "endSec": 14.996498371335507,
+              "estimated": true
+            },
+            {
+              "text": "but",
+              "startSec": 14.996498371335507,
+              "endSec": 15.15495114006515,
+              "estimated": true
+            },
+            {
+              "text": "I",
+              "startSec": 15.15495114006515,
+              "endSec": 15.2514006514658,
+              "estimated": true
+            },
+            {
+              "text": "haven't",
+              "startSec": 15.2514006514658,
+              "endSec": 15.513192182410426,
+              "estimated": true
+            },
+            {
+              "text": "made",
+              "startSec": 15.513192182410426,
+              "endSec": 15.70609120521173,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 15.70609120521173,
+              "endSec": 15.864543973941371,
+              "estimated": true
+            },
+            {
+              "text": "soup.",
+              "startSec": 15.864543973941371,
+              "endSec": 16.085,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "speaker": "A",
+      "text": "There's a short soup class on Sunday. Would you like to go?",
+      "speechStartSec": 16.51,
+      "speechEndSec": 20.044999999999998,
+      "pauseEndSec": 20.48,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 9,
+          "turnIndex": 6,
+          "speaker": "A",
+          "text": "There's a short soup class on Sunday.",
+          "speechStartSec": 16.51,
+          "speechEndSec": 18.77,
+          "pauseEndSec": 19.2,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "There's",
+              "startSec": 16.51,
+              "endSec": 16.926893203883495,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 16.926893203883495,
+              "endSec": 17.080485436893202,
+              "estimated": true
+            },
+            {
+              "text": "short",
+              "startSec": 17.080485436893202,
+              "endSec": 17.442524271844658,
+              "estimated": true
+            },
+            {
+              "text": "soup",
+              "startSec": 17.442524271844658,
+              "endSec": 17.749708737864076,
+              "estimated": true
+            },
+            {
+              "text": "class",
+              "startSec": 17.749708737864076,
+              "endSec": 18.11174757281553,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 18.11174757281553,
+              "endSec": 18.30922330097087,
+              "estimated": true
+            },
+            {
+              "text": "Sunday.",
+              "startSec": 18.30922330097087,
+              "endSec": 18.77,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "turnIndex": 6,
+          "speaker": "A",
+          "text": "Would you like to go?",
+          "speechStartSec": 19.2,
+          "speechEndSec": 20.044999999999998,
+          "pauseEndSec": 20.48,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Would",
+              "startSec": 19.2,
+              "endSec": 19.424879032258062,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 19.424879032258062,
+              "endSec": 19.581612903225803,
+              "estimated": true
+            },
+            {
+              "text": "like",
+              "startSec": 19.581612903225803,
+              "endSec": 19.772419354838707,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 19.772419354838707,
+              "endSec": 19.895080645161286,
+              "estimated": true
+            },
+            {
+              "text": "go?",
+              "startSec": 19.895080645161286,
+              "endSec": 20.044999999999998,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "speaker": "B",
+      "text": "Yes, please. I've already checked the bus times, so I can get there.",
+      "speechStartSec": 20.48,
+      "speechEndSec": 23.825,
+      "pauseEndSec": 23.856,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 11,
+          "turnIndex": 7,
+          "speaker": "B",
+          "text": "Yes, please.",
+          "speechStartSec": 20.48,
+          "speechEndSec": 21.39,
+          "pauseEndSec": 21.835,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Yes,",
+              "startSec": 20.48,
+              "endSec": 20.859166666666667,
+              "estimated": true
+            },
+            {
+              "text": "please.",
+              "startSec": 20.859166666666667,
+              "endSec": 21.39,
+              "estimated": true
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "turnIndex": 7,
+          "speaker": "B",
+          "text": "I've already checked the bus times, so I can get there.",
+          "speechStartSec": 21.835,
+          "speechEndSec": 23.825,
+          "pauseEndSec": 23.856,
+          "timingConfidence": "high",
+          "timingMethod": "acoustic_island_dp",
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "I've",
+              "startSec": 21.835,
+              "endSec": 21.982645161290325,
+              "estimated": true
+            },
+            {
+              "text": "already",
+              "startSec": 21.982645161290325,
+              "endSec": 22.25867741935484,
+              "estimated": true
+            },
+            {
+              "text": "checked",
+              "startSec": 22.25867741935484,
+              "endSec": 22.534709677419354,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 22.534709677419354,
+              "endSec": 22.682354838709678,
+              "estimated": true
+            },
+            {
+              "text": "bus",
+              "startSec": 22.682354838709678,
+              "endSec": 22.830000000000002,
+              "estimated": true
+            },
+            {
+              "text": "times,",
+              "startSec": 22.830000000000002,
+              "endSec": 23.08677419354839,
+              "estimated": true
+            },
+            {
+              "text": "so",
+              "startSec": 23.08677419354839,
+              "endSec": 23.202322580645163,
+              "estimated": true
+            },
+            {
+              "text": "I",
+              "startSec": 23.202322580645163,
+              "endSec": 23.292193548387097,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 23.292193548387097,
+              "endSec": 23.43983870967742,
+              "estimated": true
+            },
+            {
+              "text": "get",
+              "startSec": 23.43983870967742,
+              "endSec": 23.587483870967745,
+              "estimated": true
+            },
+            {
+              "text": "there.",
+              "startSec": 23.587483870967745,
+              "endSec": 23.825,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "turnIndex": 0,
+      "speaker": "A",
+      "text": "Have you ever taken a cooking class?",
+      "speechStartSec": 0.02,
+      "speechEndSec": 2.27,
+      "pauseEndSec": 2.69,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Have",
+          "startSec": 0.02,
+          "endSec": 0.3258252427184466,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 0.3258252427184466,
+          "endSec": 0.5770388349514564,
+          "estimated": true
+        },
+        {
+          "text": "ever",
+          "startSec": 0.5770388349514564,
+          "endSec": 0.8828640776699029,
+          "estimated": true
+        },
+        {
+          "text": "taken",
+          "startSec": 0.8828640776699029,
+          "endSec": 1.2433009708737863,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 1.2433009708737863,
+          "endSec": 1.3962135922330097,
+          "estimated": true
+        },
+        {
+          "text": "cooking",
+          "startSec": 1.3962135922330097,
+          "endSec": 1.865873786407767,
+          "estimated": true
+        },
+        {
+          "text": "class?",
+          "startSec": 1.865873786407767,
+          "endSec": 2.27,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "Yes, I have.",
+      "speechStartSec": 2.69,
+      "speechEndSec": 3.26,
+      "pauseEndSec": 3.685,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Yes,",
+          "startSec": 2.69,
+          "endSec": 2.915,
+          "estimated": true
+        },
+        {
+          "text": "I",
+          "startSec": 2.915,
+          "endSec": 3.02,
+          "estimated": true
+        },
+        {
+          "text": "have.",
+          "startSec": 3.02,
+          "endSec": 3.26,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "turnIndex": 1,
+      "speaker": "B",
+      "text": "I took one last summer with my aunt.",
+      "speechStartSec": 3.685,
+      "speechEndSec": 5.23,
+      "pauseEndSec": 5.67,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I",
+          "startSec": 3.685,
+          "endSec": 3.788492822966507,
+          "estimated": true
+        },
+        {
+          "text": "took",
+          "startSec": 3.788492822966507,
+          "endSec": 3.9954784688995217,
+          "estimated": true
+        },
+        {
+          "text": "one",
+          "startSec": 3.9954784688995217,
+          "endSec": 4.165502392344498,
+          "estimated": true
+        },
+        {
+          "text": "last",
+          "startSec": 4.165502392344498,
+          "endSec": 4.372488038277512,
+          "estimated": true
+        },
+        {
+          "text": "summer",
+          "startSec": 4.372488038277512,
+          "endSec": 4.653397129186604,
+          "estimated": true
+        },
+        {
+          "text": "with",
+          "startSec": 4.653397129186604,
+          "endSec": 4.860382775119618,
+          "estimated": true
+        },
+        {
+          "text": "my",
+          "startSec": 4.860382775119618,
+          "endSec": 4.993444976076556,
+          "estimated": true
+        },
+        {
+          "text": "aunt.",
+          "startSec": 4.993444976076556,
+          "endSec": 5.23,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "turnIndex": 2,
+      "speaker": "A",
+      "text": "What did you learn to make?",
+      "speechStartSec": 5.67,
+      "speechEndSec": 6.95,
+      "pauseEndSec": 7.38,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "What",
+          "startSec": 5.67,
+          "endSec": 5.89828025477707,
+          "estimated": true
+        },
+        {
+          "text": "did",
+          "startSec": 5.89828025477707,
+          "endSec": 6.08579617834395,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 6.08579617834395,
+          "endSec": 6.273312101910829,
+          "estimated": true
+        },
+        {
+          "text": "learn",
+          "startSec": 6.273312101910829,
+          "endSec": 6.54235668789809,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 6.54235668789809,
+          "endSec": 6.6891082802547785,
+          "estimated": true
+        },
+        {
+          "text": "make?",
+          "startSec": 6.6891082802547785,
+          "endSec": 6.95,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "We made bread.",
+      "speechStartSec": 7.38,
+      "speechEndSec": 8.325000000000001,
+      "pauseEndSec": 8.775,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "We",
+          "startSec": 7.38,
+          "endSec": 7.5849397590361445,
+          "estimated": true
+        },
+        {
+          "text": "made",
+          "startSec": 7.5849397590361445,
+          "endSec": 7.903734939759037,
+          "estimated": true
+        },
+        {
+          "text": "bread.",
+          "startSec": 7.903734939759037,
+          "endSec": 8.325000000000001,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "turnIndex": 3,
+      "speaker": "B",
+      "text": "I've made it three times at home since then.",
+      "speechStartSec": 8.775,
+      "speechEndSec": 10.485000000000001,
+      "pauseEndSec": 10.92,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I've",
+          "startSec": 8.775,
+          "endSec": 8.934878048780488,
+          "estimated": true
+        },
+        {
+          "text": "made",
+          "startSec": 8.934878048780488,
+          "endSec": 9.129512195121952,
+          "estimated": true
+        },
+        {
+          "text": "it",
+          "startSec": 9.129512195121952,
+          "endSec": 9.254634146341465,
+          "estimated": true
+        },
+        {
+          "text": "three",
+          "startSec": 9.254634146341465,
+          "endSec": 9.484024390243903,
+          "estimated": true
+        },
+        {
+          "text": "times",
+          "startSec": 9.484024390243903,
+          "endSec": 9.713414634146343,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 9.713414634146343,
+          "endSec": 9.838536585365855,
+          "estimated": true
+        },
+        {
+          "text": "home",
+          "startSec": 9.838536585365855,
+          "endSec": 10.033170731707319,
+          "estimated": true
+        },
+        {
+          "text": "since",
+          "startSec": 10.033170731707319,
+          "endSec": 10.262560975609759,
+          "estimated": true
+        },
+        {
+          "text": "then.",
+          "startSec": 10.262560975609759,
+          "endSec": 10.485000000000001,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "turnIndex": 4,
+      "speaker": "A",
+      "text": "Have you tried making soup yet?",
+      "speechStartSec": 10.92,
+      "speechEndSec": 12.660000000000002,
+      "pauseEndSec": 13.085,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Have",
+          "startSec": 10.92,
+          "endSec": 11.195254237288136,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 11.195254237288136,
+          "endSec": 11.42135593220339,
+          "estimated": true
+        },
+        {
+          "text": "tried",
+          "startSec": 11.42135593220339,
+          "endSec": 11.745762711864408,
+          "estimated": true
+        },
+        {
+          "text": "making",
+          "startSec": 11.745762711864408,
+          "endSec": 12.119322033898307,
+          "estimated": true
+        },
+        {
+          "text": "soup",
+          "startSec": 12.119322033898307,
+          "endSec": 12.394576271186443,
+          "estimated": true
+        },
+        {
+          "text": "yet?",
+          "startSec": 12.394576271186443,
+          "endSec": 12.660000000000002,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "Not yet.",
+      "speechStartSec": 13.085,
+      "speechEndSec": 13.535000000000002,
+      "pauseEndSec": 13.97,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Not",
+          "startSec": 13.085,
+          "endSec": 13.292000000000002,
+          "estimated": true
+        },
+        {
+          "text": "yet.",
+          "startSec": 13.292000000000002,
+          "endSec": 13.535000000000002,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "turnIndex": 5,
+      "speaker": "B",
+      "text": "I've bought the vegetables, but I haven't made the soup.",
+      "speechStartSec": 13.97,
+      "speechEndSec": 16.085,
+      "pauseEndSec": 16.51,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I've",
+          "startSec": 13.97,
+          "endSec": 14.128452768729643,
+          "estimated": true
+        },
+        {
+          "text": "bought",
+          "startSec": 14.128452768729643,
+          "endSec": 14.390244299674269,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 14.390244299674269,
+          "endSec": 14.54869706840391,
+          "estimated": true
+        },
+        {
+          "text": "vegetables,",
+          "startSec": 14.54869706840391,
+          "endSec": 14.996498371335507,
+          "estimated": true
+        },
+        {
+          "text": "but",
+          "startSec": 14.996498371335507,
+          "endSec": 15.15495114006515,
+          "estimated": true
+        },
+        {
+          "text": "I",
+          "startSec": 15.15495114006515,
+          "endSec": 15.2514006514658,
+          "estimated": true
+        },
+        {
+          "text": "haven't",
+          "startSec": 15.2514006514658,
+          "endSec": 15.513192182410426,
+          "estimated": true
+        },
+        {
+          "text": "made",
+          "startSec": 15.513192182410426,
+          "endSec": 15.70609120521173,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 15.70609120521173,
+          "endSec": 15.864543973941371,
+          "estimated": true
+        },
+        {
+          "text": "soup.",
+          "startSec": 15.864543973941371,
+          "endSec": 16.085,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "turnIndex": 6,
+      "speaker": "A",
+      "text": "There's a short soup class on Sunday.",
+      "speechStartSec": 16.51,
+      "speechEndSec": 18.77,
+      "pauseEndSec": 19.2,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "There's",
+          "startSec": 16.51,
+          "endSec": 16.926893203883495,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 16.926893203883495,
+          "endSec": 17.080485436893202,
+          "estimated": true
+        },
+        {
+          "text": "short",
+          "startSec": 17.080485436893202,
+          "endSec": 17.442524271844658,
+          "estimated": true
+        },
+        {
+          "text": "soup",
+          "startSec": 17.442524271844658,
+          "endSec": 17.749708737864076,
+          "estimated": true
+        },
+        {
+          "text": "class",
+          "startSec": 17.749708737864076,
+          "endSec": 18.11174757281553,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 18.11174757281553,
+          "endSec": 18.30922330097087,
+          "estimated": true
+        },
+        {
+          "text": "Sunday.",
+          "startSec": 18.30922330097087,
+          "endSec": 18.77,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "turnIndex": 6,
+      "speaker": "A",
+      "text": "Would you like to go?",
+      "speechStartSec": 19.2,
+      "speechEndSec": 20.044999999999998,
+      "pauseEndSec": 20.48,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Would",
+          "startSec": 19.2,
+          "endSec": 19.424879032258062,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 19.424879032258062,
+          "endSec": 19.581612903225803,
+          "estimated": true
+        },
+        {
+          "text": "like",
+          "startSec": 19.581612903225803,
+          "endSec": 19.772419354838707,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 19.772419354838707,
+          "endSec": 19.895080645161286,
+          "estimated": true
+        },
+        {
+          "text": "go?",
+          "startSec": 19.895080645161286,
+          "endSec": 20.044999999999998,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "turnIndex": 7,
+      "speaker": "B",
+      "text": "Yes, please.",
+      "speechStartSec": 20.48,
+      "speechEndSec": 21.39,
+      "pauseEndSec": 21.835,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Yes,",
+          "startSec": 20.48,
+          "endSec": 20.859166666666667,
+          "estimated": true
+        },
+        {
+          "text": "please.",
+          "startSec": 20.859166666666667,
+          "endSec": 21.39,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "turnIndex": 7,
+      "speaker": "B",
+      "text": "I've already checked the bus times, so I can get there.",
+      "speechStartSec": 21.835,
+      "speechEndSec": 23.825,
+      "pauseEndSec": 23.856,
+      "timingConfidence": "high",
+      "timingMethod": "acoustic_island_dp",
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "I've",
+          "startSec": 21.835,
+          "endSec": 21.982645161290325,
+          "estimated": true
+        },
+        {
+          "text": "already",
+          "startSec": 21.982645161290325,
+          "endSec": 22.25867741935484,
+          "estimated": true
+        },
+        {
+          "text": "checked",
+          "startSec": 22.25867741935484,
+          "endSec": 22.534709677419354,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 22.534709677419354,
+          "endSec": 22.682354838709678,
+          "estimated": true
+        },
+        {
+          "text": "bus",
+          "startSec": 22.682354838709678,
+          "endSec": 22.830000000000002,
+          "estimated": true
+        },
+        {
+          "text": "times,",
+          "startSec": 22.830000000000002,
+          "endSec": 23.08677419354839,
+          "estimated": true
+        },
+        {
+          "text": "so",
+          "startSec": 23.08677419354839,
+          "endSec": 23.202322580645163,
+          "estimated": true
+        },
+        {
+          "text": "I",
+          "startSec": 23.202322580645163,
+          "endSec": 23.292193548387097,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 23.292193548387097,
+          "endSec": 23.43983870967742,
+          "estimated": true
+        },
+        {
+          "text": "get",
+          "startSec": 23.43983870967742,
+          "endSec": 23.587483870967745,
+          "estimated": true
+        },
+        {
+          "text": "there.",
+          "startSec": 23.587483870967745,
+          "endSec": 23.825,
+          "estimated": true
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-15T12:45:07.758Z"
+}

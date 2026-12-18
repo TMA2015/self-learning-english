@@ -1,0 +1,4317 @@
+{
+  "schema": "lexivoice-sync-v1",
+  "title": "LIS-B2-05",
+  "accent": "UK",
+  "mode": "single",
+  "audio_filename": "lis-b2-05.mp3",
+  "duration_sec": 107.932,
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "speakers": [
+    {
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "timing_source": {
+    "sentence_method": "spoken_content_hybrid",
+    "word_method": "estimated",
+    "word_aligner": "viterbi_phonetic",
+    "aligner_score": 0.777,
+    "confidence": "medium",
+    "word_confidence": "medium",
+    "highlight_granularity": "word",
+    "rms_segment_count": 20,
+    "detected_island_count": 43,
+    "rejected_noise_count": 0,
+    "parsed_sentence_count": 20,
+    "turn_count": 20,
+    "word_reliable_count": 15,
+    "sentence_fallback_count": 5,
+    "verified_sentence_count": 20,
+    "unverified_sentence_count": 0,
+    "audio_duration_source": "wav_processed",
+    "mean_abs_log_err": 0.103,
+    "subsplit_count": 0,
+    "cross_turn_share_verified": true
+  },
+  "turns": [
+    {
+      "index": 0,
+      "text": "At a map-reading workshop, I use two drawings of an imaginary park.",
+      "speechStartSec": 0,
+      "speechEndSec": 4.875,
+      "pauseEndSec": 5.31,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 0,
+          "turnIndex": 0,
+          "text": "At a map-reading workshop, I use two drawings of an imaginary park.",
+          "speechStartSec": 0,
+          "speechEndSec": 4.875,
+          "pauseEndSec": 5.31,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "At",
+              "startSec": 0,
+              "endSec": 0.2,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 0.2,
+              "endSec": 0.37,
+              "estimated": true
+            },
+            {
+              "text": "map-reading",
+              "startSec": 0.37,
+              "endSec": 1.1,
+              "estimated": true
+            },
+            {
+              "text": "workshop,",
+              "startSec": 1.1,
+              "endSec": 1.6,
+              "estimated": true
+            },
+            {
+              "text": "I",
+              "startSec": 2,
+              "endSec": 2.24,
+              "estimated": true
+            },
+            {
+              "text": "use",
+              "startSec": 2.24,
+              "endSec": 2.519,
+              "estimated": true
+            },
+            {
+              "text": "two",
+              "startSec": 2.519,
+              "endSec": 2.809,
+              "estimated": true
+            },
+            {
+              "text": "drawings",
+              "startSec": 2.809,
+              "endSec": 3.088,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 3.088,
+              "endSec": 3.348,
+              "estimated": true
+            },
+            {
+              "text": "an",
+              "startSec": 3.348,
+              "endSec": 3.587,
+              "estimated": true
+            },
+            {
+              "text": "imaginary",
+              "startSec": 3.587,
+              "endSec": 4.446,
+              "estimated": true
+            },
+            {
+              "text": "park.",
+              "startSec": 4.446,
+              "endSec": 4.875,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Both are based on the same layout, and both fit on a sheet of the same size.",
+      "speechStartSec": 5.31,
+      "speechEndSec": 10.34,
+      "pauseEndSec": 10.77,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 1,
+          "turnIndex": 1,
+          "text": "Both are based on the same layout, and both fit on a sheet of the same size.",
+          "speechStartSec": 5.31,
+          "speechEndSec": 10.34,
+          "pauseEndSec": 10.77,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Both",
+              "startSec": 5.31,
+              "endSec": 5.49,
+              "estimated": true
+            },
+            {
+              "text": "are",
+              "startSec": 5.49,
+              "endSec": 5.84,
+              "estimated": true
+            },
+            {
+              "text": "based",
+              "startSec": 5.84,
+              "endSec": 6.12,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 6.12,
+              "endSec": 6.33,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 6.33,
+              "endSec": 6.56,
+              "estimated": true
+            },
+            {
+              "text": "same",
+              "startSec": 6.56,
+              "endSec": 6.78,
+              "estimated": true
+            },
+            {
+              "text": "layout,",
+              "startSec": 6.78,
+              "endSec": 7.32,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 7.615,
+              "endSec": 7.835,
+              "estimated": true
+            },
+            {
+              "text": "both",
+              "startSec": 7.835,
+              "endSec": 8.126,
+              "estimated": true
+            },
+            {
+              "text": "fit",
+              "startSec": 8.126,
+              "endSec": 8.356,
+              "estimated": true
+            },
+            {
+              "text": "on",
+              "startSec": 8.356,
+              "endSec": 8.587,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 8.587,
+              "endSec": 8.877,
+              "estimated": true
+            },
+            {
+              "text": "sheet",
+              "startSec": 8.877,
+              "endSec": 9.218,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 9.218,
+              "endSec": 9.468,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 9.468,
+              "endSec": 9.719,
+              "estimated": true
+            },
+            {
+              "text": "same",
+              "startSec": 9.719,
+              "endSec": 10.009,
+              "estimated": true
+            },
+            {
+              "text": "size.",
+              "startSec": 10.009,
+              "endSec": 10.34,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The first helps visitors walk from the east entrance to a small gallery.",
+      "speechStartSec": 10.77,
+      "speechEndSec": 15.535,
+      "pauseEndSec": 15.96,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 2,
+          "turnIndex": 2,
+          "text": "The first helps visitors walk from the east entrance to a small gallery.",
+          "speechStartSec": 10.77,
+          "speechEndSec": 15.535,
+          "pauseEndSec": 15.96,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 10.77,
+              "endSec": 11.09,
+              "estimated": true
+            },
+            {
+              "text": "first",
+              "startSec": 11.09,
+              "endSec": 11.42,
+              "estimated": true
+            },
+            {
+              "text": "helps",
+              "startSec": 11.73,
+              "endSec": 12.09,
+              "estimated": true
+            },
+            {
+              "text": "visitors",
+              "startSec": 12.09,
+              "endSec": 12.731,
+              "estimated": true
+            },
+            {
+              "text": "walk",
+              "startSec": 12.731,
+              "endSec": 13.022,
+              "estimated": true
+            },
+            {
+              "text": "from",
+              "startSec": 13.022,
+              "endSec": 13.362,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 13.362,
+              "endSec": 13.643,
+              "estimated": true
+            },
+            {
+              "text": "east",
+              "startSec": 13.643,
+              "endSec": 13.943,
+              "estimated": true
+            },
+            {
+              "text": "entrance",
+              "startSec": 13.943,
+              "endSec": 14.313,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 14.313,
+              "endSec": 14.524,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 14.524,
+              "endSec": 14.734,
+              "estimated": true
+            },
+            {
+              "text": "small",
+              "startSec": 14.734,
+              "endSec": 15.014,
+              "estimated": true
+            },
+            {
+              "text": "gallery.",
+              "startSec": 15.014,
+              "endSec": 15.535,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "text": "It marks the junctions where paths divide and the footbridge that visitors need to cross.",
+      "speechStartSec": 15.96,
+      "speechEndSec": 21.115,
+      "pauseEndSec": 21.545,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 3,
+          "turnIndex": 3,
+          "text": "It marks the junctions where paths divide and the footbridge that visitors need to cross.",
+          "speechStartSec": 15.96,
+          "speechEndSec": 21.115,
+          "pauseEndSec": 21.545,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "It",
+              "startSec": 15.96,
+              "endSec": 16.22,
+              "estimated": true
+            },
+            {
+              "text": "marks",
+              "startSec": 16.22,
+              "endSec": 16.481,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 16.481,
+              "endSec": 16.681,
+              "estimated": true
+            },
+            {
+              "text": "junctions",
+              "startSec": 16.681,
+              "endSec": 17.142,
+              "estimated": true
+            },
+            {
+              "text": "where",
+              "startSec": 17.142,
+              "endSec": 17.543,
+              "estimated": true
+            },
+            {
+              "text": "paths",
+              "startSec": 17.543,
+              "endSec": 17.924,
+              "estimated": true
+            },
+            {
+              "text": "divide",
+              "startSec": 17.924,
+              "endSec": 18.575,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 18.725,
+              "endSec": 18.855,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 18.855,
+              "endSec": 19.075,
+              "estimated": true
+            },
+            {
+              "text": "footbridge",
+              "startSec": 19.075,
+              "endSec": 19.595,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 19.595,
+              "endSec": 19.815,
+              "estimated": true
+            },
+            {
+              "text": "visitors",
+              "startSec": 19.815,
+              "endSec": 20.385,
+              "estimated": true
+            },
+            {
+              "text": "need",
+              "startSec": 20.385,
+              "endSec": 20.595,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 20.595,
+              "endSec": 20.805,
+              "estimated": true
+            },
+            {
+              "text": "cross.",
+              "startSec": 20.805,
+              "endSec": 21.115,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "text": "Benches and flower beds are left out.",
+      "speechStartSec": 21.545,
+      "speechEndSec": 23.815,
+      "pauseEndSec": 24.23,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 4,
+          "turnIndex": 4,
+          "text": "Benches and flower beds are left out.",
+          "speechStartSec": 21.545,
+          "speechEndSec": 23.815,
+          "pauseEndSec": 24.23,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Benches",
+              "startSec": 21.545,
+              "endSec": 21.825,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 21.825,
+              "endSec": 22.055,
+              "estimated": true
+            },
+            {
+              "text": "flower",
+              "startSec": 22.055,
+              "endSec": 22.615,
+              "estimated": true
+            },
+            {
+              "text": "beds",
+              "startSec": 22.615,
+              "endSec": 23.005,
+              "estimated": true
+            },
+            {
+              "text": "are",
+              "startSec": 23.005,
+              "endSec": 23.285,
+              "estimated": true
+            },
+            {
+              "text": "left",
+              "startSec": 23.285,
+              "endSec": 23.565,
+              "estimated": true
+            },
+            {
+              "text": "out.",
+              "startSec": 23.565,
+              "endSec": 23.815,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "text": "The second drawing is for visitors who want somewhere to rest.",
+      "speechStartSec": 24.23,
+      "speechEndSec": 27.735,
+      "pauseEndSec": 28.175,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 5,
+          "turnIndex": 5,
+          "text": "The second drawing is for visitors who want somewhere to rest.",
+          "speechStartSec": 24.23,
+          "speechEndSec": 27.735,
+          "pauseEndSec": 28.175,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 24.23,
+              "endSec": 24.47,
+              "estimated": true
+            },
+            {
+              "text": "second",
+              "startSec": 24.47,
+              "endSec": 24.851,
+              "estimated": true
+            },
+            {
+              "text": "drawing",
+              "startSec": 24.851,
+              "endSec": 25.241,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 25.241,
+              "endSec": 25.422,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 25.422,
+              "endSec": 25.572,
+              "estimated": true
+            },
+            {
+              "text": "visitors",
+              "startSec": 25.572,
+              "endSec": 26.173,
+              "estimated": true
+            },
+            {
+              "text": "who",
+              "startSec": 26.173,
+              "endSec": 26.423,
+              "estimated": true
+            },
+            {
+              "text": "want",
+              "startSec": 26.423,
+              "endSec": 26.694,
+              "estimated": true
+            },
+            {
+              "text": "somewhere",
+              "startSec": 26.694,
+              "endSec": 27.254,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 27.254,
+              "endSec": 27.455,
+              "estimated": true
+            },
+            {
+              "text": "rest.",
+              "startSec": 27.455,
+              "endSec": 27.735,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "text": "It shows the entrances, benches and sheltered seats, but it doesn't mark every minor junction.",
+      "speechStartSec": 28.175,
+      "speechEndSec": 34.295,
+      "pauseEndSec": 34.71,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 6,
+          "turnIndex": 6,
+          "text": "It shows the entrances, benches and sheltered seats, but it doesn't mark every minor junction.",
+          "speechStartSec": 28.175,
+          "speechEndSec": 34.295,
+          "pauseEndSec": 34.71,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "It",
+              "startSec": 28.175,
+              "endSec": 28.434,
+              "estimated": true
+            },
+            {
+              "text": "shows",
+              "startSec": 28.434,
+              "endSec": 28.653,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 28.653,
+              "endSec": 28.863,
+              "estimated": true
+            },
+            {
+              "text": "entrances,",
+              "startSec": 28.863,
+              "endSec": 29.55,
+              "estimated": true
+            },
+            {
+              "text": "benches",
+              "startSec": 29.87,
+              "endSec": 30.38,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 30.38,
+              "endSec": 30.66,
+              "estimated": true
+            },
+            {
+              "text": "sheltered",
+              "startSec": 30.66,
+              "endSec": 31.19,
+              "estimated": true
+            },
+            {
+              "text": "seats,",
+              "startSec": 31.19,
+              "endSec": 31.55,
+              "estimated": true
+            },
+            {
+              "text": "but",
+              "startSec": 31.945,
+              "endSec": 32.175,
+              "estimated": true
+            },
+            {
+              "text": "it",
+              "startSec": 32.175,
+              "endSec": 32.395,
+              "estimated": true
+            },
+            {
+              "text": "doesn't",
+              "startSec": 32.395,
+              "endSec": 32.605,
+              "estimated": true
+            },
+            {
+              "text": "mark",
+              "startSec": 32.605,
+              "endSec": 32.905,
+              "estimated": true
+            },
+            {
+              "text": "every",
+              "startSec": 32.905,
+              "endSec": 33.475,
+              "estimated": true
+            },
+            {
+              "text": "minor",
+              "startSec": 33.475,
+              "endSec": 33.895,
+              "estimated": true
+            },
+            {
+              "text": "junction.",
+              "startSec": 33.895,
+              "endSec": 34.295,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "text": "The difference between these drawings is not simply the amount of information.",
+      "speechStartSec": 34.71,
+      "speechEndSec": 39.025,
+      "pauseEndSec": 39.45,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 7,
+          "turnIndex": 7,
+          "text": "The difference between these drawings is not simply the amount of information.",
+          "speechStartSec": 34.71,
+          "speechEndSec": 39.025,
+          "pauseEndSec": 39.45,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 34.71,
+              "endSec": 34.9,
+              "estimated": true
+            },
+            {
+              "text": "difference",
+              "startSec": 34.9,
+              "endSec": 35.52,
+              "estimated": true
+            },
+            {
+              "text": "between",
+              "startSec": 35.52,
+              "endSec": 35.8,
+              "estimated": true
+            },
+            {
+              "text": "these",
+              "startSec": 35.8,
+              "endSec": 36.01,
+              "estimated": true
+            },
+            {
+              "text": "drawings",
+              "startSec": 36.01,
+              "endSec": 36.45,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 36.72,
+              "endSec": 36.86,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 36.86,
+              "endSec": 37.141,
+              "estimated": true
+            },
+            {
+              "text": "simply",
+              "startSec": 37.141,
+              "endSec": 37.462,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 37.462,
+              "endSec": 37.652,
+              "estimated": true
+            },
+            {
+              "text": "amount",
+              "startSec": 37.652,
+              "endSec": 37.983,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 37.983,
+              "endSec": 38.163,
+              "estimated": true
+            },
+            {
+              "text": "information.",
+              "startSec": 38.163,
+              "endSec": 39.025,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "text": "It's the kind of information each visitor needs.",
+      "speechStartSec": 39.45,
+      "speechEndSec": 42.54,
+      "pauseEndSec": 42.97,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 8,
+          "turnIndex": 8,
+          "text": "It's the kind of information each visitor needs.",
+          "speechStartSec": 39.45,
+          "speechEndSec": 42.54,
+          "pauseEndSec": 42.97,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "It's",
+              "startSec": 39.45,
+              "endSec": 39.89,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 39.89,
+              "endSec": 40.14,
+              "estimated": true
+            },
+            {
+              "text": "kind",
+              "startSec": 40.14,
+              "endSec": 40.44,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 40.44,
+              "endSec": 40.67,
+              "estimated": true
+            },
+            {
+              "text": "information",
+              "startSec": 40.67,
+              "endSec": 41.31,
+              "estimated": true
+            },
+            {
+              "text": "each",
+              "startSec": 41.31,
+              "endSec": 41.61,
+              "estimated": true
+            },
+            {
+              "text": "visitor",
+              "startSec": 41.61,
+              "endSec": 42.34,
+              "estimated": true
+            },
+            {
+              "text": "needs.",
+              "startSec": 42.34,
+              "endSec": 42.54,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "text": "I also show a deliberately simplified sketch of the route to the gallery.",
+      "speechStartSec": 42.97,
+      "speechEndSec": 46.955,
+      "pauseEndSec": 47.38,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 9,
+          "turnIndex": 9,
+          "text": "I also show a deliberately simplified sketch of the route to the gallery.",
+          "speechStartSec": 42.97,
+          "speechEndSec": 46.955,
+          "pauseEndSec": 47.38,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "I",
+              "startSec": 42.97,
+              "endSec": 43.15,
+              "estimated": true
+            },
+            {
+              "text": "also",
+              "startSec": 43.15,
+              "endSec": 43.431,
+              "estimated": true
+            },
+            {
+              "text": "show",
+              "startSec": 43.431,
+              "endSec": 43.611,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 43.611,
+              "endSec": 43.771,
+              "estimated": true
+            },
+            {
+              "text": "deliberately",
+              "startSec": 43.771,
+              "endSec": 44.592,
+              "estimated": true
+            },
+            {
+              "text": "simplified",
+              "startSec": 44.592,
+              "endSec": 45.083,
+              "estimated": true
+            },
+            {
+              "text": "sketch",
+              "startSec": 45.083,
+              "endSec": 45.413,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 45.413,
+              "endSec": 45.623,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 45.623,
+              "endSec": 45.804,
+              "estimated": true
+            },
+            {
+              "text": "route",
+              "startSec": 45.804,
+              "endSec": 46.054,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 46.054,
+              "endSec": 46.254,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 46.254,
+              "endSec": 46.474,
+              "estimated": true
+            },
+            {
+              "text": "gallery.",
+              "startSec": 46.474,
+              "endSec": 46.955,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "text": "In this version, a curved section of the path is shown as a straight line.",
+      "speechStartSec": 47.38,
+      "speechEndSec": 52.435,
+      "pauseEndSec": 53,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 10,
+          "turnIndex": 10,
+          "text": "In this version, a curved section of the path is shown as a straight line.",
+          "speechStartSec": 47.38,
+          "speechEndSec": 52.435,
+          "pauseEndSec": 53,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "In",
+              "startSec": 47.38,
+              "endSec": 47.601,
+              "estimated": true
+            },
+            {
+              "text": "this",
+              "startSec": 47.601,
+              "endSec": 47.852,
+              "estimated": true
+            },
+            {
+              "text": "version,",
+              "startSec": 47.852,
+              "endSec": 48.335,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 48.675,
+              "endSec": 48.875,
+              "estimated": true
+            },
+            {
+              "text": "curved",
+              "startSec": 48.875,
+              "endSec": 49.165,
+              "estimated": true
+            },
+            {
+              "text": "section",
+              "startSec": 49.165,
+              "endSec": 49.695,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 49.695,
+              "endSec": 49.895,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 49.895,
+              "endSec": 50.105,
+              "estimated": true
+            },
+            {
+              "text": "path",
+              "startSec": 50.105,
+              "endSec": 50.365,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 50.79,
+              "endSec": 51.059,
+              "estimated": true
+            },
+            {
+              "text": "shown",
+              "startSec": 51.059,
+              "endSec": 51.308,
+              "estimated": true
+            },
+            {
+              "text": "as",
+              "startSec": 51.308,
+              "endSec": 51.508,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 51.508,
+              "endSec": 51.707,
+              "estimated": true
+            },
+            {
+              "text": "straight",
+              "startSec": 51.707,
+              "endSec": 52.106,
+              "estimated": true
+            },
+            {
+              "text": "line.",
+              "startSec": 52.106,
+              "endSec": 52.435,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "text": "The order is still clear: first the fork in the path, then the bridge, and finally the gallery.",
+      "speechStartSec": 53,
+      "speechEndSec": 59.205,
+      "pauseEndSec": 59.63,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 11,
+          "turnIndex": 11,
+          "text": "The order is still clear: first the fork in the path, then the bridge, and finally the gallery.",
+          "speechStartSec": 53,
+          "speechEndSec": 59.205,
+          "pauseEndSec": 59.63,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "The",
+              "startSec": 53,
+              "endSec": 53.201,
+              "estimated": true
+            },
+            {
+              "text": "order",
+              "startSec": 53.201,
+              "endSec": 53.542,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 53.542,
+              "endSec": 53.753,
+              "estimated": true
+            },
+            {
+              "text": "still",
+              "startSec": 53.753,
+              "endSec": 54.044,
+              "estimated": true
+            },
+            {
+              "text": "clear:",
+              "startSec": 54.044,
+              "endSec": 54.385,
+              "estimated": true
+            },
+            {
+              "text": "first",
+              "startSec": 54.885,
+              "endSec": 55.185,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 55.185,
+              "endSec": 55.395,
+              "estimated": true
+            },
+            {
+              "text": "fork",
+              "startSec": 55.395,
+              "endSec": 55.655,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 55.655,
+              "endSec": 55.865,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 55.865,
+              "endSec": 56.025,
+              "estimated": true
+            },
+            {
+              "text": "path,",
+              "startSec": 56.025,
+              "endSec": 56.275,
+              "estimated": true
+            },
+            {
+              "text": "then",
+              "startSec": 56.74,
+              "endSec": 57,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 57,
+              "endSec": 57.18,
+              "estimated": true
+            },
+            {
+              "text": "bridge,",
+              "startSec": 57.18,
+              "endSec": 57.47,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 57.745,
+              "endSec": 57.995,
+              "estimated": true
+            },
+            {
+              "text": "finally",
+              "startSec": 57.995,
+              "endSec": 58.505,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 58.505,
+              "endSec": 58.715,
+              "estimated": true
+            },
+            {
+              "text": "gallery.",
+              "startSec": 58.715,
+              "endSec": 59.205,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "text": "This makes the sketch useful for remembering the sequence of landmarks, not for estimating the distance between them.",
+      "speechStartSec": 59.63,
+      "speechEndSec": 66.205,
+      "pauseEndSec": 66.635,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 12,
+          "turnIndex": 12,
+          "text": "This makes the sketch useful for remembering the sequence of landmarks, not for estimating the distance between them.",
+          "speechStartSec": 59.63,
+          "speechEndSec": 66.205,
+          "pauseEndSec": 66.635,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "This",
+              "startSec": 59.63,
+              "endSec": 59.9,
+              "estimated": true
+            },
+            {
+              "text": "makes",
+              "startSec": 59.9,
+              "endSec": 60.131,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 60.131,
+              "endSec": 60.311,
+              "estimated": true
+            },
+            {
+              "text": "sketch",
+              "startSec": 60.311,
+              "endSec": 60.581,
+              "estimated": true
+            },
+            {
+              "text": "useful",
+              "startSec": 60.581,
+              "endSec": 61.202,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 61.202,
+              "endSec": 61.412,
+              "estimated": true
+            },
+            {
+              "text": "remembering",
+              "startSec": 61.412,
+              "endSec": 62.103,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 62.103,
+              "endSec": 62.284,
+              "estimated": true
+            },
+            {
+              "text": "sequence",
+              "startSec": 62.284,
+              "endSec": 62.704,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 62.704,
+              "endSec": 62.924,
+              "estimated": true
+            },
+            {
+              "text": "landmarks,",
+              "startSec": 62.924,
+              "endSec": 63.385,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 63.75,
+              "endSec": 64.011,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 64.011,
+              "endSec": 64.221,
+              "estimated": true
+            },
+            {
+              "text": "estimating",
+              "startSec": 64.221,
+              "endSec": 64.872,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 64.872,
+              "endSec": 65.143,
+              "estimated": true
+            },
+            {
+              "text": "distance",
+              "startSec": 65.143,
+              "endSec": 65.524,
+              "estimated": true
+            },
+            {
+              "text": "between",
+              "startSec": 65.524,
+              "endSec": 65.975,
+              "estimated": true
+            },
+            {
+              "text": "them.",
+              "startSec": 65.975,
+              "endSec": 66.205,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "text": "Of course, selecting details doesn't give a mapmaker permission to be inaccurate.",
+      "speechStartSec": 66.635,
+      "speechEndSec": 71.335,
+      "pauseEndSec": 71.765,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 13,
+          "turnIndex": 13,
+          "text": "Of course, selecting details doesn't give a mapmaker permission to be inaccurate.",
+          "speechStartSec": 66.635,
+          "speechEndSec": 71.335,
+          "pauseEndSec": 71.765,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "Of",
+              "startSec": 66.635,
+              "endSec": 66.815,
+              "estimated": true
+            },
+            {
+              "text": "course,",
+              "startSec": 66.815,
+              "endSec": 67.195,
+              "estimated": true
+            },
+            {
+              "text": "selecting",
+              "startSec": 67.195,
+              "endSec": 67.905,
+              "estimated": true
+            },
+            {
+              "text": "details",
+              "startSec": 67.905,
+              "endSec": 68.355,
+              "estimated": true
+            },
+            {
+              "text": "doesn't",
+              "startSec": 68.355,
+              "endSec": 68.665,
+              "estimated": true
+            },
+            {
+              "text": "give",
+              "startSec": 68.665,
+              "endSec": 68.905,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 68.905,
+              "endSec": 69.085,
+              "estimated": true
+            },
+            {
+              "text": "mapmaker",
+              "startSec": 69.085,
+              "endSec": 69.435,
+              "estimated": true
+            },
+            {
+              "text": "permission",
+              "startSec": 69.435,
+              "endSec": 70.115,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 70.115,
+              "endSec": 70.375,
+              "estimated": true
+            },
+            {
+              "text": "be",
+              "startSec": 70.375,
+              "endSec": 70.625,
+              "estimated": true
+            },
+            {
+              "text": "inaccurate.",
+              "startSec": 70.625,
+              "endSec": 71.335,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "text": "If the walking map tells visitors to cross a bridge that is closed, it fails at an important part of its job.",
+      "speechStartSec": 71.765,
+      "speechEndSec": 78.55,
+      "pauseEndSec": 78.975,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 14,
+          "turnIndex": 14,
+          "text": "If the walking map tells visitors to cross a bridge that is closed, it fails at an important part of its job.",
+          "speechStartSec": 71.765,
+          "speechEndSec": 78.55,
+          "pauseEndSec": 78.975,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "If",
+              "startSec": 71.765,
+              "endSec": 71.975,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 71.975,
+              "endSec": 72.295,
+              "estimated": true
+            },
+            {
+              "text": "walking",
+              "startSec": 72.295,
+              "endSec": 72.775,
+              "estimated": true
+            },
+            {
+              "text": "map",
+              "startSec": 72.775,
+              "endSec": 73.025,
+              "estimated": true
+            },
+            {
+              "text": "tells",
+              "startSec": 73.025,
+              "endSec": 73.335,
+              "estimated": true
+            },
+            {
+              "text": "visitors",
+              "startSec": 73.335,
+              "endSec": 74.075,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 74.075,
+              "endSec": 74.235,
+              "estimated": true
+            },
+            {
+              "text": "cross",
+              "startSec": 74.235,
+              "endSec": 74.455,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 74.455,
+              "endSec": 74.625,
+              "estimated": true
+            },
+            {
+              "text": "bridge",
+              "startSec": 74.625,
+              "endSec": 74.865,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 74.865,
+              "endSec": 75.075,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 75.075,
+              "endSec": 75.295,
+              "estimated": true
+            },
+            {
+              "text": "closed,",
+              "startSec": 75.295,
+              "endSec": 75.655,
+              "estimated": true
+            },
+            {
+              "text": "it",
+              "startSec": 76.025,
+              "endSec": 76.18,
+              "estimated": true
+            },
+            {
+              "text": "fails",
+              "startSec": 76.33,
+              "endSec": 76.54,
+              "estimated": true
+            },
+            {
+              "text": "at",
+              "startSec": 76.54,
+              "endSec": 76.81,
+              "estimated": true
+            },
+            {
+              "text": "an",
+              "startSec": 76.81,
+              "endSec": 77.11,
+              "estimated": true
+            },
+            {
+              "text": "important",
+              "startSec": 77.11,
+              "endSec": 77.7,
+              "estimated": true
+            },
+            {
+              "text": "part",
+              "startSec": 77.7,
+              "endSec": 77.95,
+              "estimated": true
+            },
+            {
+              "text": "of",
+              "startSec": 77.95,
+              "endSec": 78.15,
+              "estimated": true
+            },
+            {
+              "text": "its",
+              "startSec": 78.15,
+              "endSec": 78.32,
+              "estimated": true
+            },
+            {
+              "text": "job.",
+              "startSec": 78.32,
+              "endSec": 78.55,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "text": "Similarly, a seating map that shows a bench which has been removed gives misleading information.",
+      "speechStartSec": 78.975,
+      "speechEndSec": 84.77,
+      "pauseEndSec": 85.19,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 15,
+          "turnIndex": 15,
+          "text": "Similarly, a seating map that shows a bench which has been removed gives misleading information.",
+          "speechStartSec": 78.975,
+          "speechEndSec": 84.77,
+          "pauseEndSec": 85.19,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "Similarly,",
+              "startSec": 78.975,
+              "endSec": 79.61,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 79.945,
+              "endSec": 80.264,
+              "estimated": true
+            },
+            {
+              "text": "seating",
+              "startSec": 80.264,
+              "endSec": 80.694,
+              "estimated": true
+            },
+            {
+              "text": "map",
+              "startSec": 80.694,
+              "endSec": 80.943,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 80.943,
+              "endSec": 81.163,
+              "estimated": true
+            },
+            {
+              "text": "shows",
+              "startSec": 81.163,
+              "endSec": 81.382,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 81.382,
+              "endSec": 81.572,
+              "estimated": true
+            },
+            {
+              "text": "bench",
+              "startSec": 81.572,
+              "endSec": 81.752,
+              "estimated": true
+            },
+            {
+              "text": "which",
+              "startSec": 81.752,
+              "endSec": 81.961,
+              "estimated": true
+            },
+            {
+              "text": "has",
+              "startSec": 81.961,
+              "endSec": 82.201,
+              "estimated": true
+            },
+            {
+              "text": "been",
+              "startSec": 82.201,
+              "endSec": 82.441,
+              "estimated": true
+            },
+            {
+              "text": "removed",
+              "startSec": 82.441,
+              "endSec": 82.8,
+              "estimated": true
+            },
+            {
+              "text": "gives",
+              "startSec": 83.1,
+              "endSec": 83.44,
+              "estimated": true
+            },
+            {
+              "text": "misleading",
+              "startSec": 83.44,
+              "endSec": 84.02,
+              "estimated": true
+            },
+            {
+              "text": "information.",
+              "startSec": 84.02,
+              "endSec": 84.77,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "text": "On the other hand, a bench missing from the walking map does not establish that there is no bench in the park.",
+      "speechStartSec": 85.19,
+      "speechEndSec": 91.58,
+      "pauseEndSec": 91.995,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 16,
+          "turnIndex": 16,
+          "text": "On the other hand, a bench missing from the walking map does not establish that there is no bench in the park.",
+          "speechStartSec": 85.19,
+          "speechEndSec": 91.58,
+          "pauseEndSec": 91.995,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "On",
+              "startSec": 85.19,
+              "endSec": 85.37,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 85.37,
+              "endSec": 85.55,
+              "estimated": true
+            },
+            {
+              "text": "other",
+              "startSec": 85.55,
+              "endSec": 85.85,
+              "estimated": true
+            },
+            {
+              "text": "hand,",
+              "startSec": 85.85,
+              "endSec": 86.13,
+              "estimated": true
+            },
+            {
+              "text": "a",
+              "startSec": 86.31,
+              "endSec": 86.52,
+              "estimated": true
+            },
+            {
+              "text": "bench",
+              "startSec": 86.52,
+              "endSec": 86.82,
+              "estimated": true
+            },
+            {
+              "text": "missing",
+              "startSec": 86.82,
+              "endSec": 87.23,
+              "estimated": true
+            },
+            {
+              "text": "from",
+              "startSec": 87.23,
+              "endSec": 87.43,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 87.43,
+              "endSec": 87.57,
+              "estimated": true
+            },
+            {
+              "text": "walking",
+              "startSec": 87.57,
+              "endSec": 88,
+              "estimated": true
+            },
+            {
+              "text": "map",
+              "startSec": 88,
+              "endSec": 88.26,
+              "estimated": true
+            },
+            {
+              "text": "does",
+              "startSec": 88.535,
+              "endSec": 88.715,
+              "estimated": true
+            },
+            {
+              "text": "not",
+              "startSec": 88.715,
+              "endSec": 88.864,
+              "estimated": true
+            },
+            {
+              "text": "establish",
+              "startSec": 88.864,
+              "endSec": 89.503,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 89.503,
+              "endSec": 89.763,
+              "estimated": true
+            },
+            {
+              "text": "there",
+              "startSec": 89.763,
+              "endSec": 90.062,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 90.062,
+              "endSec": 90.332,
+              "estimated": true
+            },
+            {
+              "text": "no",
+              "startSec": 90.332,
+              "endSec": 90.562,
+              "estimated": true
+            },
+            {
+              "text": "bench",
+              "startSec": 90.562,
+              "endSec": 90.841,
+              "estimated": true
+            },
+            {
+              "text": "in",
+              "startSec": 90.841,
+              "endSec": 91.071,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 91.071,
+              "endSec": 91.31,
+              "estimated": true
+            },
+            {
+              "text": "park.",
+              "startSec": 91.31,
+              "endSec": 91.58,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "text": "So when you compare maps, don't begin by counting the details.",
+      "speechStartSec": 91.995,
+      "speechEndSec": 95.885,
+      "pauseEndSec": 96.315,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 17,
+          "turnIndex": 17,
+          "text": "So when you compare maps, don't begin by counting the details.",
+          "speechStartSec": 91.995,
+          "speechEndSec": 95.885,
+          "pauseEndSec": 96.315,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "So",
+              "startSec": 91.995,
+              "endSec": 92.225,
+              "estimated": true
+            },
+            {
+              "text": "when",
+              "startSec": 92.225,
+              "endSec": 92.515,
+              "estimated": true
+            },
+            {
+              "text": "you",
+              "startSec": 92.515,
+              "endSec": 92.745,
+              "estimated": true
+            },
+            {
+              "text": "compare",
+              "startSec": 92.745,
+              "endSec": 93.195,
+              "estimated": true
+            },
+            {
+              "text": "maps,",
+              "startSec": 93.195,
+              "endSec": 93.705,
+              "estimated": true
+            },
+            {
+              "text": "don't",
+              "startSec": 93.81,
+              "endSec": 94.079,
+              "estimated": true
+            },
+            {
+              "text": "begin",
+              "startSec": 94.079,
+              "endSec": 94.638,
+              "estimated": true
+            },
+            {
+              "text": "by",
+              "startSec": 94.638,
+              "endSec": 94.907,
+              "estimated": true
+            },
+            {
+              "text": "counting",
+              "startSec": 94.907,
+              "endSec": 95.266,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 95.266,
+              "endSec": 95.456,
+              "estimated": true
+            },
+            {
+              "text": "details.",
+              "startSec": 95.456,
+              "endSec": 95.885,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "text": "Ask what job each map is meant to do, whether it shows the information needed for that job, and whether that information is correct.",
+      "speechStartSec": 96.315,
+      "speechEndSec": 104.41,
+      "pauseEndSec": 104.84,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "sentence",
+      "sentences": [
+        {
+          "index": 18,
+          "turnIndex": 18,
+          "text": "Ask what job each map is meant to do, whether it shows the information needed for that job, and whether that information is correct.",
+          "speechStartSec": 96.315,
+          "speechEndSec": 104.41,
+          "pauseEndSec": 104.84,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "sentence",
+          "words": [
+            {
+              "text": "Ask",
+              "startSec": 96.315,
+              "endSec": 96.656,
+              "estimated": true
+            },
+            {
+              "text": "what",
+              "startSec": 96.656,
+              "endSec": 96.966,
+              "estimated": true
+            },
+            {
+              "text": "job",
+              "startSec": 96.966,
+              "endSec": 97.237,
+              "estimated": true
+            },
+            {
+              "text": "each",
+              "startSec": 97.237,
+              "endSec": 97.537,
+              "estimated": true
+            },
+            {
+              "text": "map",
+              "startSec": 97.537,
+              "endSec": 97.808,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 97.808,
+              "endSec": 98.048,
+              "estimated": true
+            },
+            {
+              "text": "meant",
+              "startSec": 98.048,
+              "endSec": 98.329,
+              "estimated": true
+            },
+            {
+              "text": "to",
+              "startSec": 98.329,
+              "endSec": 98.559,
+              "estimated": true
+            },
+            {
+              "text": "do,",
+              "startSec": 98.559,
+              "endSec": 98.82,
+              "estimated": true
+            },
+            {
+              "text": "whether",
+              "startSec": 99.24,
+              "endSec": 99.529,
+              "estimated": true
+            },
+            {
+              "text": "it",
+              "startSec": 99.529,
+              "endSec": 99.679,
+              "estimated": true
+            },
+            {
+              "text": "shows",
+              "startSec": 99.679,
+              "endSec": 99.919,
+              "estimated": true
+            },
+            {
+              "text": "the",
+              "startSec": 99.919,
+              "endSec": 100.128,
+              "estimated": true
+            },
+            {
+              "text": "information",
+              "startSec": 100.128,
+              "endSec": 100.937,
+              "estimated": true
+            },
+            {
+              "text": "needed",
+              "startSec": 100.937,
+              "endSec": 101.156,
+              "estimated": true
+            },
+            {
+              "text": "for",
+              "startSec": 101.156,
+              "endSec": 101.306,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 101.306,
+              "endSec": 101.465,
+              "estimated": true
+            },
+            {
+              "text": "job,",
+              "startSec": 101.465,
+              "endSec": 101.685,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 102.085,
+              "endSec": 102.295,
+              "estimated": true
+            },
+            {
+              "text": "whether",
+              "startSec": 102.295,
+              "endSec": 102.774,
+              "estimated": true
+            },
+            {
+              "text": "that",
+              "startSec": 102.774,
+              "endSec": 103.073,
+              "estimated": true
+            },
+            {
+              "text": "information",
+              "startSec": 103.073,
+              "endSec": 103.721,
+              "estimated": true
+            },
+            {
+              "text": "is",
+              "startSec": 103.721,
+              "endSec": 103.881,
+              "estimated": true
+            },
+            {
+              "text": "correct.",
+              "startSec": 103.881,
+              "endSec": 104.41,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "text": "A map can be selective and still be accurate.",
+      "speechStartSec": 104.84,
+      "speechEndSec": 107.93,
+      "pauseEndSec": 107.932,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "highlightGranularity": "word",
+      "sentences": [
+        {
+          "index": 19,
+          "turnIndex": 19,
+          "text": "A map can be selective and still be accurate.",
+          "speechStartSec": 104.84,
+          "speechEndSec": 107.93,
+          "pauseEndSec": 107.932,
+          "timingConfidence": "medium",
+          "timingMethod": "spoken_content_hybrid",
+          "sentenceVerified": true,
+          "highlightGranularity": "word",
+          "words": [
+            {
+              "text": "A",
+              "startSec": 104.84,
+              "endSec": 104.991,
+              "estimated": true
+            },
+            {
+              "text": "map",
+              "startSec": 104.991,
+              "endSec": 105.161,
+              "estimated": true
+            },
+            {
+              "text": "can",
+              "startSec": 105.161,
+              "endSec": 105.302,
+              "estimated": true
+            },
+            {
+              "text": "be",
+              "startSec": 105.302,
+              "endSec": 105.512,
+              "estimated": true
+            },
+            {
+              "text": "selective",
+              "startSec": 105.512,
+              "endSec": 106.345,
+              "estimated": true
+            },
+            {
+              "text": "and",
+              "startSec": 106.695,
+              "endSec": 106.844,
+              "estimated": true
+            },
+            {
+              "text": "still",
+              "startSec": 106.844,
+              "endSec": 107.113,
+              "estimated": true
+            },
+            {
+              "text": "be",
+              "startSec": 107.113,
+              "endSec": 107.322,
+              "estimated": true
+            },
+            {
+              "text": "accurate.",
+              "startSec": 107.322,
+              "endSec": 107.93,
+              "estimated": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "turnIndex": 0,
+      "text": "At a map-reading workshop, I use two drawings of an imaginary park.",
+      "speechStartSec": 0,
+      "speechEndSec": 4.875,
+      "pauseEndSec": 5.31,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "At",
+          "startSec": 0,
+          "endSec": 0.2,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 0.2,
+          "endSec": 0.37,
+          "estimated": true
+        },
+        {
+          "text": "map-reading",
+          "startSec": 0.37,
+          "endSec": 1.1,
+          "estimated": true
+        },
+        {
+          "text": "workshop,",
+          "startSec": 1.1,
+          "endSec": 1.6,
+          "estimated": true
+        },
+        {
+          "text": "I",
+          "startSec": 2,
+          "endSec": 2.24,
+          "estimated": true
+        },
+        {
+          "text": "use",
+          "startSec": 2.24,
+          "endSec": 2.519,
+          "estimated": true
+        },
+        {
+          "text": "two",
+          "startSec": 2.519,
+          "endSec": 2.809,
+          "estimated": true
+        },
+        {
+          "text": "drawings",
+          "startSec": 2.809,
+          "endSec": 3.088,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 3.088,
+          "endSec": 3.348,
+          "estimated": true
+        },
+        {
+          "text": "an",
+          "startSec": 3.348,
+          "endSec": 3.587,
+          "estimated": true
+        },
+        {
+          "text": "imaginary",
+          "startSec": 3.587,
+          "endSec": 4.446,
+          "estimated": true
+        },
+        {
+          "text": "park.",
+          "startSec": 4.446,
+          "endSec": 4.875,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "turnIndex": 1,
+      "text": "Both are based on the same layout, and both fit on a sheet of the same size.",
+      "speechStartSec": 5.31,
+      "speechEndSec": 10.34,
+      "pauseEndSec": 10.77,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Both",
+          "startSec": 5.31,
+          "endSec": 5.49,
+          "estimated": true
+        },
+        {
+          "text": "are",
+          "startSec": 5.49,
+          "endSec": 5.84,
+          "estimated": true
+        },
+        {
+          "text": "based",
+          "startSec": 5.84,
+          "endSec": 6.12,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 6.12,
+          "endSec": 6.33,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 6.33,
+          "endSec": 6.56,
+          "estimated": true
+        },
+        {
+          "text": "same",
+          "startSec": 6.56,
+          "endSec": 6.78,
+          "estimated": true
+        },
+        {
+          "text": "layout,",
+          "startSec": 6.78,
+          "endSec": 7.32,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 7.615,
+          "endSec": 7.835,
+          "estimated": true
+        },
+        {
+          "text": "both",
+          "startSec": 7.835,
+          "endSec": 8.126,
+          "estimated": true
+        },
+        {
+          "text": "fit",
+          "startSec": 8.126,
+          "endSec": 8.356,
+          "estimated": true
+        },
+        {
+          "text": "on",
+          "startSec": 8.356,
+          "endSec": 8.587,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 8.587,
+          "endSec": 8.877,
+          "estimated": true
+        },
+        {
+          "text": "sheet",
+          "startSec": 8.877,
+          "endSec": 9.218,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 9.218,
+          "endSec": 9.468,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 9.468,
+          "endSec": 9.719,
+          "estimated": true
+        },
+        {
+          "text": "same",
+          "startSec": 9.719,
+          "endSec": 10.009,
+          "estimated": true
+        },
+        {
+          "text": "size.",
+          "startSec": 10.009,
+          "endSec": 10.34,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "turnIndex": 2,
+      "text": "The first helps visitors walk from the east entrance to a small gallery.",
+      "speechStartSec": 10.77,
+      "speechEndSec": 15.535,
+      "pauseEndSec": 15.96,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 10.77,
+          "endSec": 11.09,
+          "estimated": true
+        },
+        {
+          "text": "first",
+          "startSec": 11.09,
+          "endSec": 11.42,
+          "estimated": true
+        },
+        {
+          "text": "helps",
+          "startSec": 11.73,
+          "endSec": 12.09,
+          "estimated": true
+        },
+        {
+          "text": "visitors",
+          "startSec": 12.09,
+          "endSec": 12.731,
+          "estimated": true
+        },
+        {
+          "text": "walk",
+          "startSec": 12.731,
+          "endSec": 13.022,
+          "estimated": true
+        },
+        {
+          "text": "from",
+          "startSec": 13.022,
+          "endSec": 13.362,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 13.362,
+          "endSec": 13.643,
+          "estimated": true
+        },
+        {
+          "text": "east",
+          "startSec": 13.643,
+          "endSec": 13.943,
+          "estimated": true
+        },
+        {
+          "text": "entrance",
+          "startSec": 13.943,
+          "endSec": 14.313,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 14.313,
+          "endSec": 14.524,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 14.524,
+          "endSec": 14.734,
+          "estimated": true
+        },
+        {
+          "text": "small",
+          "startSec": 14.734,
+          "endSec": 15.014,
+          "estimated": true
+        },
+        {
+          "text": "gallery.",
+          "startSec": 15.014,
+          "endSec": 15.535,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "turnIndex": 3,
+      "text": "It marks the junctions where paths divide and the footbridge that visitors need to cross.",
+      "speechStartSec": 15.96,
+      "speechEndSec": 21.115,
+      "pauseEndSec": 21.545,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "It",
+          "startSec": 15.96,
+          "endSec": 16.22,
+          "estimated": true
+        },
+        {
+          "text": "marks",
+          "startSec": 16.22,
+          "endSec": 16.481,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 16.481,
+          "endSec": 16.681,
+          "estimated": true
+        },
+        {
+          "text": "junctions",
+          "startSec": 16.681,
+          "endSec": 17.142,
+          "estimated": true
+        },
+        {
+          "text": "where",
+          "startSec": 17.142,
+          "endSec": 17.543,
+          "estimated": true
+        },
+        {
+          "text": "paths",
+          "startSec": 17.543,
+          "endSec": 17.924,
+          "estimated": true
+        },
+        {
+          "text": "divide",
+          "startSec": 17.924,
+          "endSec": 18.575,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 18.725,
+          "endSec": 18.855,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 18.855,
+          "endSec": 19.075,
+          "estimated": true
+        },
+        {
+          "text": "footbridge",
+          "startSec": 19.075,
+          "endSec": 19.595,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 19.595,
+          "endSec": 19.815,
+          "estimated": true
+        },
+        {
+          "text": "visitors",
+          "startSec": 19.815,
+          "endSec": 20.385,
+          "estimated": true
+        },
+        {
+          "text": "need",
+          "startSec": 20.385,
+          "endSec": 20.595,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 20.595,
+          "endSec": 20.805,
+          "estimated": true
+        },
+        {
+          "text": "cross.",
+          "startSec": 20.805,
+          "endSec": 21.115,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "turnIndex": 4,
+      "text": "Benches and flower beds are left out.",
+      "speechStartSec": 21.545,
+      "speechEndSec": 23.815,
+      "pauseEndSec": 24.23,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Benches",
+          "startSec": 21.545,
+          "endSec": 21.825,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 21.825,
+          "endSec": 22.055,
+          "estimated": true
+        },
+        {
+          "text": "flower",
+          "startSec": 22.055,
+          "endSec": 22.615,
+          "estimated": true
+        },
+        {
+          "text": "beds",
+          "startSec": 22.615,
+          "endSec": 23.005,
+          "estimated": true
+        },
+        {
+          "text": "are",
+          "startSec": 23.005,
+          "endSec": 23.285,
+          "estimated": true
+        },
+        {
+          "text": "left",
+          "startSec": 23.285,
+          "endSec": 23.565,
+          "estimated": true
+        },
+        {
+          "text": "out.",
+          "startSec": 23.565,
+          "endSec": 23.815,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "turnIndex": 5,
+      "text": "The second drawing is for visitors who want somewhere to rest.",
+      "speechStartSec": 24.23,
+      "speechEndSec": 27.735,
+      "pauseEndSec": 28.175,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 24.23,
+          "endSec": 24.47,
+          "estimated": true
+        },
+        {
+          "text": "second",
+          "startSec": 24.47,
+          "endSec": 24.851,
+          "estimated": true
+        },
+        {
+          "text": "drawing",
+          "startSec": 24.851,
+          "endSec": 25.241,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 25.241,
+          "endSec": 25.422,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 25.422,
+          "endSec": 25.572,
+          "estimated": true
+        },
+        {
+          "text": "visitors",
+          "startSec": 25.572,
+          "endSec": 26.173,
+          "estimated": true
+        },
+        {
+          "text": "who",
+          "startSec": 26.173,
+          "endSec": 26.423,
+          "estimated": true
+        },
+        {
+          "text": "want",
+          "startSec": 26.423,
+          "endSec": 26.694,
+          "estimated": true
+        },
+        {
+          "text": "somewhere",
+          "startSec": 26.694,
+          "endSec": 27.254,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 27.254,
+          "endSec": 27.455,
+          "estimated": true
+        },
+        {
+          "text": "rest.",
+          "startSec": 27.455,
+          "endSec": 27.735,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "turnIndex": 6,
+      "text": "It shows the entrances, benches and sheltered seats, but it doesn't mark every minor junction.",
+      "speechStartSec": 28.175,
+      "speechEndSec": 34.295,
+      "pauseEndSec": 34.71,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "It",
+          "startSec": 28.175,
+          "endSec": 28.434,
+          "estimated": true
+        },
+        {
+          "text": "shows",
+          "startSec": 28.434,
+          "endSec": 28.653,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 28.653,
+          "endSec": 28.863,
+          "estimated": true
+        },
+        {
+          "text": "entrances,",
+          "startSec": 28.863,
+          "endSec": 29.55,
+          "estimated": true
+        },
+        {
+          "text": "benches",
+          "startSec": 29.87,
+          "endSec": 30.38,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 30.38,
+          "endSec": 30.66,
+          "estimated": true
+        },
+        {
+          "text": "sheltered",
+          "startSec": 30.66,
+          "endSec": 31.19,
+          "estimated": true
+        },
+        {
+          "text": "seats,",
+          "startSec": 31.19,
+          "endSec": 31.55,
+          "estimated": true
+        },
+        {
+          "text": "but",
+          "startSec": 31.945,
+          "endSec": 32.175,
+          "estimated": true
+        },
+        {
+          "text": "it",
+          "startSec": 32.175,
+          "endSec": 32.395,
+          "estimated": true
+        },
+        {
+          "text": "doesn't",
+          "startSec": 32.395,
+          "endSec": 32.605,
+          "estimated": true
+        },
+        {
+          "text": "mark",
+          "startSec": 32.605,
+          "endSec": 32.905,
+          "estimated": true
+        },
+        {
+          "text": "every",
+          "startSec": 32.905,
+          "endSec": 33.475,
+          "estimated": true
+        },
+        {
+          "text": "minor",
+          "startSec": 33.475,
+          "endSec": 33.895,
+          "estimated": true
+        },
+        {
+          "text": "junction.",
+          "startSec": 33.895,
+          "endSec": 34.295,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "turnIndex": 7,
+      "text": "The difference between these drawings is not simply the amount of information.",
+      "speechStartSec": 34.71,
+      "speechEndSec": 39.025,
+      "pauseEndSec": 39.45,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 34.71,
+          "endSec": 34.9,
+          "estimated": true
+        },
+        {
+          "text": "difference",
+          "startSec": 34.9,
+          "endSec": 35.52,
+          "estimated": true
+        },
+        {
+          "text": "between",
+          "startSec": 35.52,
+          "endSec": 35.8,
+          "estimated": true
+        },
+        {
+          "text": "these",
+          "startSec": 35.8,
+          "endSec": 36.01,
+          "estimated": true
+        },
+        {
+          "text": "drawings",
+          "startSec": 36.01,
+          "endSec": 36.45,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 36.72,
+          "endSec": 36.86,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 36.86,
+          "endSec": 37.141,
+          "estimated": true
+        },
+        {
+          "text": "simply",
+          "startSec": 37.141,
+          "endSec": 37.462,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 37.462,
+          "endSec": 37.652,
+          "estimated": true
+        },
+        {
+          "text": "amount",
+          "startSec": 37.652,
+          "endSec": 37.983,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 37.983,
+          "endSec": 38.163,
+          "estimated": true
+        },
+        {
+          "text": "information.",
+          "startSec": 38.163,
+          "endSec": 39.025,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "turnIndex": 8,
+      "text": "It's the kind of information each visitor needs.",
+      "speechStartSec": 39.45,
+      "speechEndSec": 42.54,
+      "pauseEndSec": 42.97,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "It's",
+          "startSec": 39.45,
+          "endSec": 39.89,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 39.89,
+          "endSec": 40.14,
+          "estimated": true
+        },
+        {
+          "text": "kind",
+          "startSec": 40.14,
+          "endSec": 40.44,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 40.44,
+          "endSec": 40.67,
+          "estimated": true
+        },
+        {
+          "text": "information",
+          "startSec": 40.67,
+          "endSec": 41.31,
+          "estimated": true
+        },
+        {
+          "text": "each",
+          "startSec": 41.31,
+          "endSec": 41.61,
+          "estimated": true
+        },
+        {
+          "text": "visitor",
+          "startSec": 41.61,
+          "endSec": 42.34,
+          "estimated": true
+        },
+        {
+          "text": "needs.",
+          "startSec": 42.34,
+          "endSec": 42.54,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "turnIndex": 9,
+      "text": "I also show a deliberately simplified sketch of the route to the gallery.",
+      "speechStartSec": 42.97,
+      "speechEndSec": 46.955,
+      "pauseEndSec": 47.38,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "I",
+          "startSec": 42.97,
+          "endSec": 43.15,
+          "estimated": true
+        },
+        {
+          "text": "also",
+          "startSec": 43.15,
+          "endSec": 43.431,
+          "estimated": true
+        },
+        {
+          "text": "show",
+          "startSec": 43.431,
+          "endSec": 43.611,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 43.611,
+          "endSec": 43.771,
+          "estimated": true
+        },
+        {
+          "text": "deliberately",
+          "startSec": 43.771,
+          "endSec": 44.592,
+          "estimated": true
+        },
+        {
+          "text": "simplified",
+          "startSec": 44.592,
+          "endSec": 45.083,
+          "estimated": true
+        },
+        {
+          "text": "sketch",
+          "startSec": 45.083,
+          "endSec": 45.413,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 45.413,
+          "endSec": 45.623,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 45.623,
+          "endSec": 45.804,
+          "estimated": true
+        },
+        {
+          "text": "route",
+          "startSec": 45.804,
+          "endSec": 46.054,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 46.054,
+          "endSec": 46.254,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 46.254,
+          "endSec": 46.474,
+          "estimated": true
+        },
+        {
+          "text": "gallery.",
+          "startSec": 46.474,
+          "endSec": 46.955,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "turnIndex": 10,
+      "text": "In this version, a curved section of the path is shown as a straight line.",
+      "speechStartSec": 47.38,
+      "speechEndSec": 52.435,
+      "pauseEndSec": 53,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "In",
+          "startSec": 47.38,
+          "endSec": 47.601,
+          "estimated": true
+        },
+        {
+          "text": "this",
+          "startSec": 47.601,
+          "endSec": 47.852,
+          "estimated": true
+        },
+        {
+          "text": "version,",
+          "startSec": 47.852,
+          "endSec": 48.335,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 48.675,
+          "endSec": 48.875,
+          "estimated": true
+        },
+        {
+          "text": "curved",
+          "startSec": 48.875,
+          "endSec": 49.165,
+          "estimated": true
+        },
+        {
+          "text": "section",
+          "startSec": 49.165,
+          "endSec": 49.695,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 49.695,
+          "endSec": 49.895,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 49.895,
+          "endSec": 50.105,
+          "estimated": true
+        },
+        {
+          "text": "path",
+          "startSec": 50.105,
+          "endSec": 50.365,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 50.79,
+          "endSec": 51.059,
+          "estimated": true
+        },
+        {
+          "text": "shown",
+          "startSec": 51.059,
+          "endSec": 51.308,
+          "estimated": true
+        },
+        {
+          "text": "as",
+          "startSec": 51.308,
+          "endSec": 51.508,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 51.508,
+          "endSec": 51.707,
+          "estimated": true
+        },
+        {
+          "text": "straight",
+          "startSec": 51.707,
+          "endSec": 52.106,
+          "estimated": true
+        },
+        {
+          "text": "line.",
+          "startSec": 52.106,
+          "endSec": 52.435,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "turnIndex": 11,
+      "text": "The order is still clear: first the fork in the path, then the bridge, and finally the gallery.",
+      "speechStartSec": 53,
+      "speechEndSec": 59.205,
+      "pauseEndSec": 59.63,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "The",
+          "startSec": 53,
+          "endSec": 53.201,
+          "estimated": true
+        },
+        {
+          "text": "order",
+          "startSec": 53.201,
+          "endSec": 53.542,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 53.542,
+          "endSec": 53.753,
+          "estimated": true
+        },
+        {
+          "text": "still",
+          "startSec": 53.753,
+          "endSec": 54.044,
+          "estimated": true
+        },
+        {
+          "text": "clear:",
+          "startSec": 54.044,
+          "endSec": 54.385,
+          "estimated": true
+        },
+        {
+          "text": "first",
+          "startSec": 54.885,
+          "endSec": 55.185,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 55.185,
+          "endSec": 55.395,
+          "estimated": true
+        },
+        {
+          "text": "fork",
+          "startSec": 55.395,
+          "endSec": 55.655,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 55.655,
+          "endSec": 55.865,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 55.865,
+          "endSec": 56.025,
+          "estimated": true
+        },
+        {
+          "text": "path,",
+          "startSec": 56.025,
+          "endSec": 56.275,
+          "estimated": true
+        },
+        {
+          "text": "then",
+          "startSec": 56.74,
+          "endSec": 57,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 57,
+          "endSec": 57.18,
+          "estimated": true
+        },
+        {
+          "text": "bridge,",
+          "startSec": 57.18,
+          "endSec": 57.47,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 57.745,
+          "endSec": 57.995,
+          "estimated": true
+        },
+        {
+          "text": "finally",
+          "startSec": 57.995,
+          "endSec": 58.505,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 58.505,
+          "endSec": 58.715,
+          "estimated": true
+        },
+        {
+          "text": "gallery.",
+          "startSec": 58.715,
+          "endSec": 59.205,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "turnIndex": 12,
+      "text": "This makes the sketch useful for remembering the sequence of landmarks, not for estimating the distance between them.",
+      "speechStartSec": 59.63,
+      "speechEndSec": 66.205,
+      "pauseEndSec": 66.635,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "This",
+          "startSec": 59.63,
+          "endSec": 59.9,
+          "estimated": true
+        },
+        {
+          "text": "makes",
+          "startSec": 59.9,
+          "endSec": 60.131,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 60.131,
+          "endSec": 60.311,
+          "estimated": true
+        },
+        {
+          "text": "sketch",
+          "startSec": 60.311,
+          "endSec": 60.581,
+          "estimated": true
+        },
+        {
+          "text": "useful",
+          "startSec": 60.581,
+          "endSec": 61.202,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 61.202,
+          "endSec": 61.412,
+          "estimated": true
+        },
+        {
+          "text": "remembering",
+          "startSec": 61.412,
+          "endSec": 62.103,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 62.103,
+          "endSec": 62.284,
+          "estimated": true
+        },
+        {
+          "text": "sequence",
+          "startSec": 62.284,
+          "endSec": 62.704,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 62.704,
+          "endSec": 62.924,
+          "estimated": true
+        },
+        {
+          "text": "landmarks,",
+          "startSec": 62.924,
+          "endSec": 63.385,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 63.75,
+          "endSec": 64.011,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 64.011,
+          "endSec": 64.221,
+          "estimated": true
+        },
+        {
+          "text": "estimating",
+          "startSec": 64.221,
+          "endSec": 64.872,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 64.872,
+          "endSec": 65.143,
+          "estimated": true
+        },
+        {
+          "text": "distance",
+          "startSec": 65.143,
+          "endSec": 65.524,
+          "estimated": true
+        },
+        {
+          "text": "between",
+          "startSec": 65.524,
+          "endSec": 65.975,
+          "estimated": true
+        },
+        {
+          "text": "them.",
+          "startSec": 65.975,
+          "endSec": 66.205,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "turnIndex": 13,
+      "text": "Of course, selecting details doesn't give a mapmaker permission to be inaccurate.",
+      "speechStartSec": 66.635,
+      "speechEndSec": 71.335,
+      "pauseEndSec": 71.765,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "Of",
+          "startSec": 66.635,
+          "endSec": 66.815,
+          "estimated": true
+        },
+        {
+          "text": "course,",
+          "startSec": 66.815,
+          "endSec": 67.195,
+          "estimated": true
+        },
+        {
+          "text": "selecting",
+          "startSec": 67.195,
+          "endSec": 67.905,
+          "estimated": true
+        },
+        {
+          "text": "details",
+          "startSec": 67.905,
+          "endSec": 68.355,
+          "estimated": true
+        },
+        {
+          "text": "doesn't",
+          "startSec": 68.355,
+          "endSec": 68.665,
+          "estimated": true
+        },
+        {
+          "text": "give",
+          "startSec": 68.665,
+          "endSec": 68.905,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 68.905,
+          "endSec": 69.085,
+          "estimated": true
+        },
+        {
+          "text": "mapmaker",
+          "startSec": 69.085,
+          "endSec": 69.435,
+          "estimated": true
+        },
+        {
+          "text": "permission",
+          "startSec": 69.435,
+          "endSec": 70.115,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 70.115,
+          "endSec": 70.375,
+          "estimated": true
+        },
+        {
+          "text": "be",
+          "startSec": 70.375,
+          "endSec": 70.625,
+          "estimated": true
+        },
+        {
+          "text": "inaccurate.",
+          "startSec": 70.625,
+          "endSec": 71.335,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "turnIndex": 14,
+      "text": "If the walking map tells visitors to cross a bridge that is closed, it fails at an important part of its job.",
+      "speechStartSec": 71.765,
+      "speechEndSec": 78.55,
+      "pauseEndSec": 78.975,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "If",
+          "startSec": 71.765,
+          "endSec": 71.975,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 71.975,
+          "endSec": 72.295,
+          "estimated": true
+        },
+        {
+          "text": "walking",
+          "startSec": 72.295,
+          "endSec": 72.775,
+          "estimated": true
+        },
+        {
+          "text": "map",
+          "startSec": 72.775,
+          "endSec": 73.025,
+          "estimated": true
+        },
+        {
+          "text": "tells",
+          "startSec": 73.025,
+          "endSec": 73.335,
+          "estimated": true
+        },
+        {
+          "text": "visitors",
+          "startSec": 73.335,
+          "endSec": 74.075,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 74.075,
+          "endSec": 74.235,
+          "estimated": true
+        },
+        {
+          "text": "cross",
+          "startSec": 74.235,
+          "endSec": 74.455,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 74.455,
+          "endSec": 74.625,
+          "estimated": true
+        },
+        {
+          "text": "bridge",
+          "startSec": 74.625,
+          "endSec": 74.865,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 74.865,
+          "endSec": 75.075,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 75.075,
+          "endSec": 75.295,
+          "estimated": true
+        },
+        {
+          "text": "closed,",
+          "startSec": 75.295,
+          "endSec": 75.655,
+          "estimated": true
+        },
+        {
+          "text": "it",
+          "startSec": 76.025,
+          "endSec": 76.18,
+          "estimated": true
+        },
+        {
+          "text": "fails",
+          "startSec": 76.33,
+          "endSec": 76.54,
+          "estimated": true
+        },
+        {
+          "text": "at",
+          "startSec": 76.54,
+          "endSec": 76.81,
+          "estimated": true
+        },
+        {
+          "text": "an",
+          "startSec": 76.81,
+          "endSec": 77.11,
+          "estimated": true
+        },
+        {
+          "text": "important",
+          "startSec": 77.11,
+          "endSec": 77.7,
+          "estimated": true
+        },
+        {
+          "text": "part",
+          "startSec": 77.7,
+          "endSec": 77.95,
+          "estimated": true
+        },
+        {
+          "text": "of",
+          "startSec": 77.95,
+          "endSec": 78.15,
+          "estimated": true
+        },
+        {
+          "text": "its",
+          "startSec": 78.15,
+          "endSec": 78.32,
+          "estimated": true
+        },
+        {
+          "text": "job.",
+          "startSec": 78.32,
+          "endSec": 78.55,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "turnIndex": 15,
+      "text": "Similarly, a seating map that shows a bench which has been removed gives misleading information.",
+      "speechStartSec": 78.975,
+      "speechEndSec": 84.77,
+      "pauseEndSec": 85.19,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "Similarly,",
+          "startSec": 78.975,
+          "endSec": 79.61,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 79.945,
+          "endSec": 80.264,
+          "estimated": true
+        },
+        {
+          "text": "seating",
+          "startSec": 80.264,
+          "endSec": 80.694,
+          "estimated": true
+        },
+        {
+          "text": "map",
+          "startSec": 80.694,
+          "endSec": 80.943,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 80.943,
+          "endSec": 81.163,
+          "estimated": true
+        },
+        {
+          "text": "shows",
+          "startSec": 81.163,
+          "endSec": 81.382,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 81.382,
+          "endSec": 81.572,
+          "estimated": true
+        },
+        {
+          "text": "bench",
+          "startSec": 81.572,
+          "endSec": 81.752,
+          "estimated": true
+        },
+        {
+          "text": "which",
+          "startSec": 81.752,
+          "endSec": 81.961,
+          "estimated": true
+        },
+        {
+          "text": "has",
+          "startSec": 81.961,
+          "endSec": 82.201,
+          "estimated": true
+        },
+        {
+          "text": "been",
+          "startSec": 82.201,
+          "endSec": 82.441,
+          "estimated": true
+        },
+        {
+          "text": "removed",
+          "startSec": 82.441,
+          "endSec": 82.8,
+          "estimated": true
+        },
+        {
+          "text": "gives",
+          "startSec": 83.1,
+          "endSec": 83.44,
+          "estimated": true
+        },
+        {
+          "text": "misleading",
+          "startSec": 83.44,
+          "endSec": 84.02,
+          "estimated": true
+        },
+        {
+          "text": "information.",
+          "startSec": 84.02,
+          "endSec": 84.77,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "turnIndex": 16,
+      "text": "On the other hand, a bench missing from the walking map does not establish that there is no bench in the park.",
+      "speechStartSec": 85.19,
+      "speechEndSec": 91.58,
+      "pauseEndSec": 91.995,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "On",
+          "startSec": 85.19,
+          "endSec": 85.37,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 85.37,
+          "endSec": 85.55,
+          "estimated": true
+        },
+        {
+          "text": "other",
+          "startSec": 85.55,
+          "endSec": 85.85,
+          "estimated": true
+        },
+        {
+          "text": "hand,",
+          "startSec": 85.85,
+          "endSec": 86.13,
+          "estimated": true
+        },
+        {
+          "text": "a",
+          "startSec": 86.31,
+          "endSec": 86.52,
+          "estimated": true
+        },
+        {
+          "text": "bench",
+          "startSec": 86.52,
+          "endSec": 86.82,
+          "estimated": true
+        },
+        {
+          "text": "missing",
+          "startSec": 86.82,
+          "endSec": 87.23,
+          "estimated": true
+        },
+        {
+          "text": "from",
+          "startSec": 87.23,
+          "endSec": 87.43,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 87.43,
+          "endSec": 87.57,
+          "estimated": true
+        },
+        {
+          "text": "walking",
+          "startSec": 87.57,
+          "endSec": 88,
+          "estimated": true
+        },
+        {
+          "text": "map",
+          "startSec": 88,
+          "endSec": 88.26,
+          "estimated": true
+        },
+        {
+          "text": "does",
+          "startSec": 88.535,
+          "endSec": 88.715,
+          "estimated": true
+        },
+        {
+          "text": "not",
+          "startSec": 88.715,
+          "endSec": 88.864,
+          "estimated": true
+        },
+        {
+          "text": "establish",
+          "startSec": 88.864,
+          "endSec": 89.503,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 89.503,
+          "endSec": 89.763,
+          "estimated": true
+        },
+        {
+          "text": "there",
+          "startSec": 89.763,
+          "endSec": 90.062,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 90.062,
+          "endSec": 90.332,
+          "estimated": true
+        },
+        {
+          "text": "no",
+          "startSec": 90.332,
+          "endSec": 90.562,
+          "estimated": true
+        },
+        {
+          "text": "bench",
+          "startSec": 90.562,
+          "endSec": 90.841,
+          "estimated": true
+        },
+        {
+          "text": "in",
+          "startSec": 90.841,
+          "endSec": 91.071,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 91.071,
+          "endSec": 91.31,
+          "estimated": true
+        },
+        {
+          "text": "park.",
+          "startSec": 91.31,
+          "endSec": 91.58,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "turnIndex": 17,
+      "text": "So when you compare maps, don't begin by counting the details.",
+      "speechStartSec": 91.995,
+      "speechEndSec": 95.885,
+      "pauseEndSec": 96.315,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "So",
+          "startSec": 91.995,
+          "endSec": 92.225,
+          "estimated": true
+        },
+        {
+          "text": "when",
+          "startSec": 92.225,
+          "endSec": 92.515,
+          "estimated": true
+        },
+        {
+          "text": "you",
+          "startSec": 92.515,
+          "endSec": 92.745,
+          "estimated": true
+        },
+        {
+          "text": "compare",
+          "startSec": 92.745,
+          "endSec": 93.195,
+          "estimated": true
+        },
+        {
+          "text": "maps,",
+          "startSec": 93.195,
+          "endSec": 93.705,
+          "estimated": true
+        },
+        {
+          "text": "don't",
+          "startSec": 93.81,
+          "endSec": 94.079,
+          "estimated": true
+        },
+        {
+          "text": "begin",
+          "startSec": 94.079,
+          "endSec": 94.638,
+          "estimated": true
+        },
+        {
+          "text": "by",
+          "startSec": 94.638,
+          "endSec": 94.907,
+          "estimated": true
+        },
+        {
+          "text": "counting",
+          "startSec": 94.907,
+          "endSec": 95.266,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 95.266,
+          "endSec": 95.456,
+          "estimated": true
+        },
+        {
+          "text": "details.",
+          "startSec": 95.456,
+          "endSec": 95.885,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "turnIndex": 18,
+      "text": "Ask what job each map is meant to do, whether it shows the information needed for that job, and whether that information is correct.",
+      "speechStartSec": 96.315,
+      "speechEndSec": 104.41,
+      "pauseEndSec": 104.84,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "sentence",
+      "words": [
+        {
+          "text": "Ask",
+          "startSec": 96.315,
+          "endSec": 96.656,
+          "estimated": true
+        },
+        {
+          "text": "what",
+          "startSec": 96.656,
+          "endSec": 96.966,
+          "estimated": true
+        },
+        {
+          "text": "job",
+          "startSec": 96.966,
+          "endSec": 97.237,
+          "estimated": true
+        },
+        {
+          "text": "each",
+          "startSec": 97.237,
+          "endSec": 97.537,
+          "estimated": true
+        },
+        {
+          "text": "map",
+          "startSec": 97.537,
+          "endSec": 97.808,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 97.808,
+          "endSec": 98.048,
+          "estimated": true
+        },
+        {
+          "text": "meant",
+          "startSec": 98.048,
+          "endSec": 98.329,
+          "estimated": true
+        },
+        {
+          "text": "to",
+          "startSec": 98.329,
+          "endSec": 98.559,
+          "estimated": true
+        },
+        {
+          "text": "do,",
+          "startSec": 98.559,
+          "endSec": 98.82,
+          "estimated": true
+        },
+        {
+          "text": "whether",
+          "startSec": 99.24,
+          "endSec": 99.529,
+          "estimated": true
+        },
+        {
+          "text": "it",
+          "startSec": 99.529,
+          "endSec": 99.679,
+          "estimated": true
+        },
+        {
+          "text": "shows",
+          "startSec": 99.679,
+          "endSec": 99.919,
+          "estimated": true
+        },
+        {
+          "text": "the",
+          "startSec": 99.919,
+          "endSec": 100.128,
+          "estimated": true
+        },
+        {
+          "text": "information",
+          "startSec": 100.128,
+          "endSec": 100.937,
+          "estimated": true
+        },
+        {
+          "text": "needed",
+          "startSec": 100.937,
+          "endSec": 101.156,
+          "estimated": true
+        },
+        {
+          "text": "for",
+          "startSec": 101.156,
+          "endSec": 101.306,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 101.306,
+          "endSec": 101.465,
+          "estimated": true
+        },
+        {
+          "text": "job,",
+          "startSec": 101.465,
+          "endSec": 101.685,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 102.085,
+          "endSec": 102.295,
+          "estimated": true
+        },
+        {
+          "text": "whether",
+          "startSec": 102.295,
+          "endSec": 102.774,
+          "estimated": true
+        },
+        {
+          "text": "that",
+          "startSec": 102.774,
+          "endSec": 103.073,
+          "estimated": true
+        },
+        {
+          "text": "information",
+          "startSec": 103.073,
+          "endSec": 103.721,
+          "estimated": true
+        },
+        {
+          "text": "is",
+          "startSec": 103.721,
+          "endSec": 103.881,
+          "estimated": true
+        },
+        {
+          "text": "correct.",
+          "startSec": 103.881,
+          "endSec": 104.41,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "turnIndex": 19,
+      "text": "A map can be selective and still be accurate.",
+      "speechStartSec": 104.84,
+      "speechEndSec": 107.93,
+      "pauseEndSec": 107.932,
+      "timingConfidence": "medium",
+      "timingMethod": "spoken_content_hybrid",
+      "sentenceVerified": true,
+      "highlightGranularity": "word",
+      "words": [
+        {
+          "text": "A",
+          "startSec": 104.84,
+          "endSec": 104.991,
+          "estimated": true
+        },
+        {
+          "text": "map",
+          "startSec": 104.991,
+          "endSec": 105.161,
+          "estimated": true
+        },
+        {
+          "text": "can",
+          "startSec": 105.161,
+          "endSec": 105.302,
+          "estimated": true
+        },
+        {
+          "text": "be",
+          "startSec": 105.302,
+          "endSec": 105.512,
+          "estimated": true
+        },
+        {
+          "text": "selective",
+          "startSec": 105.512,
+          "endSec": 106.345,
+          "estimated": true
+        },
+        {
+          "text": "and",
+          "startSec": 106.695,
+          "endSec": 106.844,
+          "estimated": true
+        },
+        {
+          "text": "still",
+          "startSec": 106.844,
+          "endSec": 107.113,
+          "estimated": true
+        },
+        {
+          "text": "be",
+          "startSec": 107.113,
+          "endSec": 107.322,
+          "estimated": true
+        },
+        {
+          "text": "accurate.",
+          "startSec": 107.322,
+          "endSec": 107.93,
+          "estimated": true
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-17T09:36:01.994Z"
+}
