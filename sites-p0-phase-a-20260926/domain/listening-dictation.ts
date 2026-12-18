@@ -3,6 +3,7 @@
  * Pass in ONLY an authorized, already-revealed transcript from the existing
  * gated attempt transcript API. Never import transcript strings into a bundle.
  */
+import replayMetadata from '../content/listening-dictation-verified-replay.json';
 export const DICTATION_PILOT_IDS=['LIS-A1-03','LIS-A2-01','LIS-B1-01'] as const;
 export const dictationPilotEligible=(id:string,audioUrl?:string):boolean=>
  (DICTATION_PILOT_IDS as readonly string[]).includes(id)||
@@ -390,6 +391,27 @@ const wholeTrackExtensions:Readonly<Record<string,WholeTrackExtension>>=Object.f
 export function dictationWholeTrackExtension(id:string):WholeTrackExtension|undefined{
  return Object.prototype.hasOwnProperty.call(wholeTrackExtensions,id)?wholeTrackExtensions[id]:undefined;
 }
+/** Exact original-media evidence only; no transcript or answer text is bundled. */
+export type VerifiedWholeTrackReplay={
+ url:string;sha256:string;duration:number;sourceLength:number;sourceFingerprint:number;
+ mode:'turn';textOffsets:readonly number[];rangesMs:readonly (readonly number[])[];
+};
+export function verifiedWholeTrackReplay(id:string,source:string,audioUrl?:string):VerifiedWholeTrackReplay|undefined{
+ const records=replayMetadata as Readonly<Record<string,VerifiedWholeTrackReplay>>;
+ const spec=dictationWholeTrackExtension(id);
+ const replay=Object.prototype.hasOwnProperty.call(records,id)?records[id]:undefined;
+ if(!replay||!spec||replay.mode!=='turn'||replay.url!==spec.url||
+  (audioUrl!==undefined&&audioUrl!==replay.url)||replay.sha256!==spec.sha256||
+  replay.duration!==spec.duration||replay.sourceLength!==source.length||
+  replay.sourceFingerprint!==stableRank(source)||replay.sourceFingerprint!==spec.sourceFingerprint)return;
+ const offsets=replay.textOffsets,ranges=replay.rangesMs;
+ if(offsets.length<2||offsets[0]!==0||offsets[offsets.length-1]!==source.length||
+  ranges.length!==offsets.length-1||offsets.some((x,i)=>!Number.isSafeInteger(x)||(i>0&&x<=offsets[i-1])))return;
+ if(ranges.some((r,i)=>r.length!==2||!r.every(Number.isSafeInteger)||r[0]!==(i===0?0:ranges[i-1][1])||r[1]-r[0]<300)||
+  Math.abs(ranges[ranges.length-1][1]-spec.duration*1000)>150)return;
+ if(spec.gaps.some(([start,length])=>offsets.some(o=>o>start&&o<start+length)))return;
+ return replay;
+}
 export function buildWholeTrackDictationSheet(source:string,id:string,mode:TurnPracticeMode):TurnDictationSheet{
  const spec=dictationWholeTrackExtension(id);
  if(!spec||!['light','focus'].includes(mode)||source.length!==spec.sourceLength||stableRank(source)!==spec.sourceFingerprint)
@@ -397,7 +419,7 @@ export function buildWholeTrackDictationSheet(source:string,id:string,mode:TurnP
  const gaps:DictationGap[]=[],lines:DictationLine[]=[];
  // Display-only sentence/paragraph boundaries; preserve all original characters.
  // These are NOT replay ranges or speaker-turn timing.
- const edges=[0,...Array.from(source.matchAll(/(?:[.!?]\s+|\n+)/g),m=>(m.index??0)+m[0].length).filter(n=>n<source.length),source.length];
+ const edges=verifiedWholeTrackReplay(id,source)?.textOffsets??[0,...Array.from(source.matchAll(/(?:[.!?]\s+|\n+)/g),m=>(m.index??0)+m[0].length).filter(n=>n<source.length),source.length];
  for(let i=0;i<edges.length-1;i++){
   const start=edges[i],end=edges[i+1],lineId='L'+(i+1),parts:DictationPart[]=[];
   let cursor=start;
@@ -423,3 +445,4 @@ export function wholeTrackSeekTarget(current:number,duration:number,delta:number
  if(!Number.isFinite(current)||!Number.isFinite(duration)||duration<=0||!Number.isFinite(delta))return null;
  return Math.max(0,Math.min(duration,current+delta));
 }
+

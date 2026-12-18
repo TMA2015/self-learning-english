@@ -31,7 +31,56 @@
       "artifact": "byte-identical approved complete sample"
     },
     "owner_final_qa_basis": "Inherited from owner-approved complete review file: byte-identical SHA-256",
-    "owner_approved_review_sha256": "4047089c8461ed41d7ff0cd57632940ad57e9ce64713304a55b67d49ec4d9e00"
+    "owner_approved_review_sha256": "4047089c8461ed41d7ff0cd57632940ad57e9ce64713304a55b67d49ec4d9e00",
+    "replay": {
+      "sha256": "4047089c8461ed41d7ff0cd57632940ad57e9ce64713304a55b67d49ec4d9e00",
+      "source_text": [
+        "worked",
+        "played",
+        "wanted",
+        "needed",
+        "worked late",
+        "played outside",
+        "wanted help",
+        "needed time"
+      ],
+      "ranges_ms": [
+        [
+          0,
+          1182
+        ],
+        [
+          1182,
+          2511
+        ],
+        [
+          2511,
+          3992
+        ],
+        [
+          3992,
+          5522
+        ],
+        [
+          5522,
+          7295
+        ],
+        [
+          7295,
+          9522
+        ],
+        [
+          9522,
+          11483
+        ],
+        [
+          11483,
+          13475
+        ]
+      ],
+      "boundary_method": "exact decoded MP3 inter-example silence midpoint; central 120 ms PCM peak 0",
+      "minimum_internal_pause_ms": 791
+    }
   },
   "PRO-B1-02": {
     "lesson_id": "PRO-B1-02",
@@ -91,7 +140,31 @@
       2.0099500884
     ],
     "owner_final_qa_basis": "Inherited from owner-approved complete review file: byte-identical SHA-256",
-    "owner_approved_review_sha256": "f5c75299bb8772fa0240e5b218a1110e7eb8192f3bb8acb8eeb5a1c324656c7c"
+    "owner_approved_review_sha256": "f5c75299bb8772fa0240e5b218a1110e7eb8192f3bb8acb8eeb5a1c324656c7c",
+    "replay": {
+      "sha256": "f5c75299bb8772fa0240e5b218a1110e7eb8192f3bb8acb8eeb5a1c324656c7c",
+      "source_text": [
+        "Where is the meeting room?",
+        "Is the meeting at three?",
+        "Room fourteen?"
+      ],
+      "ranges_ms": [
+        [
+          0,
+          1587
+        ],
+        [
+          1587,
+          3302
+        ],
+        [
+          3302,
+          4562
+        ]
+      ],
+      "boundary_method": "exact decoded MP3 inter-example silence midpoint; central 120 ms PCM peak 0",
+      "minimum_internal_pause_ms": 417
+    }
   },
   "PRO-A2-01": {
     "lesson_id": "PRO-A2-01",
@@ -111,7 +184,46 @@
     "owner_sample_qa": "PASS_LISTENING_REPORTED",
     "owner_final_qa": "PASS_LISTENING_REPORTED",
     "rights_clearance": "PENDING",
-    "producer_metadata_source": "metadata-owner-original/PRO-A2-01-v1.json"
+    "producer_metadata_source": "metadata-owner-original/PRO-A2-01-v1.json",
+    "replay": {
+      "sha256": "d1da4f1793c2bd13df72072fc22c035be8c309003bc05b0f3490b0bdb58a389a",
+      "source_text": [
+        "sheep",
+        "ship",
+        "leave",
+        "live",
+        "I see a sheep.",
+        "I see a ship."
+      ],
+      "ranges_ms": [
+        [
+          0,
+          1618
+        ],
+        [
+          1618,
+          3624
+        ],
+        [
+          3624,
+          5870
+        ],
+        [
+          5870,
+          8098
+        ],
+        [
+          8098,
+          10864
+        ],
+        [
+          10864,
+          13510
+        ]
+      ],
+      "boundary_method": "exact decoded MP3 inter-example silence midpoint; central 120 ms PCM peak 0",
+      "minimum_internal_pause_ms": 1273
+    }
   },
   "PRO-A2-02": {
     "lesson_id": "PRO-A2-02",
@@ -133,7 +245,56 @@
     "owner_sample_qa": "PASS_LISTENING_REPORTED",
     "owner_final_qa": "PASS_LISTENING_REPORTED",
     "rights_clearance": "PENDING",
-    "producer_metadata_source": "metadata-owner-original/PRO-A2-02-v1.json"
+    "producer_metadata_source": "metadata-owner-original/PRO-A2-02-v1.json",
+    "replay": {
+      "sha256": "f0f13ae2d7343966d2eb94b0c86fc6f39db16fca7c7bfd5bafafb76fd4aaee19",
+      "source_text": [
+        "table",
+        "window",
+        "hotel",
+        "relax",
+        "a small table",
+        "open the window",
+        "a quiet hotel",
+        "relax after school"
+      ],
+      "ranges_ms": [
+        [
+          0,
+          1835
+        ],
+        [
+          1835,
+          4147
+        ],
+        [
+          4147,
+          6567
+        ],
+        [
+          6567,
+          8967
+        ],
+        [
+          8967,
+          11881
+        ],
+        [
+          11881,
+          14827
+        ],
+        [
+          14827,
+          17949
+        ],
+        [
+          17949,
+          21005
+        ]
+      ],
+      "boundary_method": "exact decoded MP3 inter-example silence midpoint; central 120 ms PCM peak 0",
+      "minimum_internal_pause_ms": 1391
+    }
   },
   "PRO-B1-01": {
     "lesson_id": "PRO-B1-01",
@@ -151,6 +312,35 @@
     "owner_sample_qa": "PASS_LISTENING_REPORTED",
     "owner_final_qa": "PASS_LISTENING_REPORTED",
     "rights_clearance": "PENDING",
-    "producer_metadata_source": "metadata-owner-original/PRO-B1-01-v1.json"
+    "producer_metadata_source": "metadata-owner-original/PRO-B1-01-v1.json",
+    "replay": {
+      "sha256": "f32c5c2fee17707acf216bdad7af69a455d98137ce9210ed2e0afcb44935ab08",
+      "source_text": [
+        "We need the blue folder today.",
+        "WE need the blue folder today.",
+        "We need the BLUE folder today.",
+        "We need the blue folder TODAY."
+      ],
+      "ranges_ms": [
+        [
+          0,
+          3012
+        ],
+        [
+          3012,
+          6685
+        ],
+        [
+          6685,
+          10276
+        ],
+        [
+          10276,
+          13716
+        ]
+      ],
+      "boundary_method": "exact decoded MP3 inter-example silence midpoint; central 120 ms PCM peak 0",
+      "minimum_internal_pause_ms": 1653
+    }
   }
 }

@@ -7,7 +7,7 @@ import {Stage3Recall,Stage3TransferPractice} from '../app/curriculum2-stage3-pra
 import {stage3TransferForUnit} from '../domain/curriculum2-stage3-delivery';
 import stage3Media from '../content/foundation-audio-1.42.0.json';
 import {ListeningDictationPractice} from '../app/listening-dictation';
-import {buildTurnDictationSheet,dictationDialogueExtension,dictationWholeTrackExtension} from '../domain/listening-dictation';
+import {buildTurnDictationSheet,dictationDialogueExtension,dictationWholeTrackExtension,verifiedWholeTrackReplay} from '../domain/listening-dictation';
 import {matchesCurriculum1Package,hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
 import {unitGuideForCatalog} from '../domain/unit-guide-60';
 import React,{useState} from 'react';
@@ -33,6 +33,9 @@ import phase2Media from '../content/spe-pro-phase2-media.json';
 import {phase2Guide} from '../domain/spe-pro-phase2';
 import {Phase2GuidedListen} from '../app/spe-pro-phase2';
 import {modelSync,activeModelSentence,activeModelWord,validateModelSync,sentenceStop} from '../domain/lexivoice-model-sync';
+import {pronunciationModelReplay} from '../domain/pronunciation-model-replay';
+import {resolveVocabularyGames} from '../domain/vocabulary-games';
+import vocabularyGamesSource from '../content/vocabulary-knowledge-v23.json';
 import {interactiveReleases} from '../domain/interactive-release';
 import fixture from './fixtures/interactive-practice-pilot.json';
 import '../app/globals.css';
@@ -390,7 +393,7 @@ async function run(){
   check(scored.results?.every((r:{correct?:boolean})=>r.correct)&&guided.groups.length===1&&guided.groups[0].evidence_weight===0&&!!guided.groups[0].transfer,'new guided browser route');
  }
  const mount=document.createElement('div');document.body.appendChild(mount);
- function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
+ function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':lesson.startsWith('VOC-')?'vocabulary':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
  const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text&&!b.disabled);
  async function click(text:string){
   await until(()=>!!button(text),'Foundation: '+text+' '+mount.innerText.slice(-160));button(text)!.click();
@@ -597,9 +600,20 @@ async function run(){
  }
  check(syncSentences===39&&syncWords===269,'LexiVoice exact counts');
  console.log('PASS_LEXIVOICE_SYNC_5_MODELS_39_SENTENCES_269_ESTIMATED_WORDS');
- // Representative real route for new SPE, A2 PRO and B1 fallback; all source rows checked above.
+ // Representative actual route for SPE and Pronunciation A2/B1. Only isolated original audio URLs allowed.
+ const phase2BlockedFetch=window.fetch;
  for(const lessonId of ['SPE-A1-01','PRO-A2-01','PRO-B1-02']){
-  const before=JSON.stringify(await request());const root=createRoot(mount);root.render(<Route lesson={lessonId}/>);
+  const before=JSON.stringify(await request());const root=createRoot(mount);
+  let wrongBytes=false,tamperedPro=false;
+  if(lessonId.startsWith('PRO-'))window.fetch=async(input,init)=>{
+   const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href);
+   if(url.origin!==location.origin||url.pathname!=='/pronunciation-audio/'+lessonId+'-v1.mp3')return phase2BlockedFetch(input,init);
+   const response=await originalFetch(input,init);
+   if(!wrongBytes||!response.ok)return response;
+   const bytes=new Uint8Array(await response.arrayBuffer());check(bytes.length>=10000,'PRO exact recording bytes before fault injection');
+   bytes[bytes.length-1]^=1;tamperedPro=true;return new Response(bytes,{status:200,headers:response.headers});
+  };
+  root.render(<Route lesson={lessonId}/>);
   try{
    await until(()=>!!mount.querySelector('[aria-label="Lesson notes"]'),'Phase2 notes '+lessonId);
    if(lessonId.startsWith('SPE-')){
@@ -638,11 +652,104 @@ async function run(){
     const accepted=[...dlg.querySelectorAll<HTMLButtonElement>('fieldset button')][0];accepted.click();await click('Continue conversation');
     await until(()=>dlg.innerText.includes('What do you like reading?'),'Phase2 route branch');
    }
+   if(lessonId.startsWith('PRO-')){
+    qaStage('Pronunciation exact example replay '+lessonId);
+    const panel=mount.querySelector<HTMLElement>('[aria-label="Pronunciation example practice"]')!;
+    check(!!panel,'PRO original example controls in actual notes');
+    const player=panel.querySelector<HTMLAudioElement>('audio')!;
+    const prepared=await compatible.lesson(lessonId,'1.40.0');
+    const replay=pronunciationModelReplay(prepared.pronunciationAudio)!;
+    check(!!replay&&player.getAttribute('src')===replay.url&&player.controls,'PRO original model bound');
+    const play=[...panel.querySelectorAll<HTMLButtonElement>('button[aria-label^="Play example "]')];
+    const repeat=[...panel.querySelectorAll<HTMLButtonElement>('button[aria-label^="Repeat example "]')];
+    const waitPro=async(predicate:()=>boolean,message:string)=>{const end=Date.now()+12000;while(!predicate()){if(Date.now()>end)throw Error(message+' '+panel.innerText.slice(0,250));await pause(20)}};
+    await waitPro(()=>play.length>0&&play.every(b=>!b.disabled)&&repeat.every(b=>!b.disabled),'PRO exact verified MP3 and native seek readiness');
+    check(play.length===replay.examples.length&&repeat.length===play.length&&play.every((b,i)=>b.textContent?.includes(replay.examples[i])),'PRO all exact labelled examples');
+    check(!panel.querySelector('[data-model-active-word]')&&!panel.innerText.includes('Approximate highlighting'),'PRO no invented word timing');
+    const [startMs,endMs]=replay.rangesMs[1],start=startMs/1000,end=endMs/1000;
+    play[1].click();
+    await waitPro(()=>!player.paused&&!player.seeking&&player.currentTime>start+.05&&player.currentTime<end,'PRO actual selected example playing');
+    player.currentTime=end-.18;
+    await waitPro(()=>player.paused,'PRO stops at verified pause');
+    check(player.currentTime<=end+.15,'PRO no spill into following example');
+    repeat[1].click();
+    await waitPro(()=>!player.paused&&!player.seeking&&player.currentTime>start+.05&&player.currentTime<end,'PRO repeat starts');
+    player.currentTime=end-.18;
+    await waitPro(()=>!player.paused&&!player.seeking&&player.currentTime>=start&&player.currentTime<start+.6,'PRO repeat loops same example');
+    repeat[1].click();await waitPro(()=>player.paused&&repeat[1].getAttribute('aria-pressed')==='false','PRO repeat stops');
+    if(lessonId==='PRO-A2-01'){
+     await click('Listen and repeat');
+     await waitPro(()=>!player.paused&&!player.seeking,'PRO listen and repeat begins');
+     player.currentTime=replay.rangesMs[0][1]/1000-.18;
+     await waitPro(()=>player.paused&&panel.innerText.includes('Your turn'),'PRO pause for own voice');
+     await click('Stop shadowing');await pause(100);
+     check(player.paused&&!panel.innerText.includes('Your turn'),'PRO stop cancels pending advance');
+    }
+    wrongBytes=lessonId==='PRO-B1-02';
+   }
    check(JSON.stringify(await request())===before,'Phase2 notes and guided preview write nothing');
    await click('Start practice');await until(()=>!!button('Submit my work'),'Phase2 practice mounted');
+   if(wrongBytes){
+    await until(()=>!!mount.querySelector('[aria-label="Pronunciation example practice"]'),'PRO rehearsal player rendered after navigation');
+    const panel=mount.querySelector<HTMLElement>('[aria-label="Pronunciation example practice"]')!;
+    await until(()=>tamperedPro&&panel.innerText.includes('Example replay unavailable'),'PRO changed bytes fail closed');
+    const controls=[...panel.querySelectorAll<HTMLButtonElement>('button[aria-label^="Play example "],button[aria-label^="Repeat example "]')];
+    check(controls.length===6&&controls.every(b=>b.disabled)&&!!panel.querySelector('audio[controls]'),'PRO full recording fallback with disabled segmented controls');
+   }
    if(lessonId==='PRO-A2-01')check(!!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'A2 guided listening real route');
    if(lessonId==='PRO-B1-02')check(!!mount.querySelector('[aria-label="Listen and notice (optional)"]')&&!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'B1 no artificial segmented quiz');
    await pause(1150);check(JSON.stringify(await request())===before,'Phase2 view and no-op practice create no saved attempt');
+  }finally{root.unmount();window.fetch=phase2BlockedFetch}
+ }
+ qaStage('Vocabulary optional games real lesson route');
+ {
+  const before=JSON.stringify(await request()),root=createRoot(mount);
+  try{
+   const id='VOC-A1-03',games=resolveVocabularyGames(id,vocabularyGamesSource.lessons[id].cards);
+   root.render(<Route lesson={id}/>);
+   await until(()=>!!mount.querySelector('details[aria-label="Vocabulary games"]'),'Vocabulary games mounted in actual notes');
+   const panel=mount.querySelector<HTMLDetailsElement>('details[aria-label="Vocabulary games"]')!;
+   check(!panel.open&&!panel.querySelector('[aria-label="Memory game"]'),'Vocabulary games optional and unopened');
+   panel.querySelector('summary')!.click();await until(()=>panel.open,'Open optional games');
+   await click('Memory game');await until(()=>!!panel.querySelector('[aria-label="Memory game"]'),'Memory game opened');
+   const memory=panel.querySelector<HTMLElement>('[aria-label="Memory game"]')!;
+   const initialWords=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="word card "]')];
+   check(initialWords.length===games.memory!.length,'Memory complete reviewed pair deck');
+   initialWords[0].click();await until(()=>!!memory.querySelector('button[aria-label^="word: "]'),'Memory word revealed');
+   initialWords[1].click();await until(()=>memory.innerText.includes('Not a pair'),'Memory mismatch feedback');
+   await click('Turn cards back');await until(()=>memory.querySelectorAll('button[aria-label^="word card "]').length===games.memory!.length,'Memory mismatch cards hidden again');
+   const first=memory.querySelector<HTMLButtonElement>('button[aria-label^="word card "]')!,firstLabel=first.getAttribute('aria-label')!;
+   const meaningLabels=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="meaning card "]')].map(b=>b.getAttribute('aria-label')!);
+   for(const label of meaningLabels){
+    memory.querySelector<HTMLButtonElement>('button[aria-label="'+firstLabel+'"]')!.click();
+    await until(()=>!!memory.querySelector('button[aria-label^="word: "]'),'Memory first card flipped');
+    memory.querySelector<HTMLButtonElement>('button[aria-label="'+label+'"]')!.click();
+    await until(()=>memory.innerText.includes('Matched:')||memory.innerText.includes('Not a pair'),'Memory pair checked');
+    if(memory.innerText.includes('Matched:'))break;
+    await click('Turn cards back');await until(()=>!!memory.querySelector('button[aria-label="'+firstLabel+'"]'),'Memory retry card hidden');
+   }
+   check(memory.innerText.includes('1 / '+games.memory!.length+' pairs matched'),'Memory valid pair');
+   await click('New round');await until(()=>memory.innerText.includes('0 / '+games.memory!.length+' pairs matched'),'Memory redo');
+   await click('Word search');await until(()=>!!panel.querySelector('[aria-label="Word search game"]'),'Word search opened');
+   const search=panel.querySelector<HTMLElement>('[aria-label="Word search game"]')!;
+   const word=games.wordSearch!.words[0];
+   const cell=(n:number)=>search.querySelectorAll<HTMLButtonElement>('button[aria-label^="Row "]')[n];
+   cell(word.cells.at(-1)!).click();await until(()=>cell(word.cells.at(-1)!).getAttribute('aria-pressed')==='true','Word search reverse start');
+   cell(word.cells[0]).click();await until(()=>search.innerText.includes('1 / '+games.wordSearch!.words.length+' found'),'Word search reverse path');
+   check(search.querySelectorAll('button[aria-label*="(found)"]').length===word.cells.length&&search.innerText.includes(word.card.meaningEn),'Word search found highlight and meaning');
+   [...search.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent==='Try again')!.click();await until(()=>search.innerText.includes('0 / '+games.wordSearch!.words.length+' found'),'Word search reset');
+   await click('Crossword');await until(()=>!!panel.querySelector('[aria-label="Crossword game"]'),'Crossword opened');
+   const cross=panel.querySelector<HTMLElement>('[aria-label="Crossword game"]')!;
+   const field=cross.querySelector<HTMLInputElement>('input')!;
+   const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!;
+   setter.call(field,'wrong');field.dispatchEvent(new Event('input',{bubbles:true}));
+   await click('Check word');await until(()=>cross.innerText.includes('Not the target word'),'Crossword wrong answer feedback');
+   setter.call(field,games.crossword!.words[0].card.term);field.dispatchEvent(new Event('input',{bubbles:true}));
+   await click('Check word');await until(()=>cross.innerText.includes('1 / '+games.crossword!.words.length+' filled'),'Crossword exact reviewed answer');
+   const clue=[...cross.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')][1];clue.click();await until(()=>clue.getAttribute('aria-pressed')==='true','Crossword select second clue');
+   await click('Reveal word');await until(()=>cross.innerText.includes('(1 revealed)'),'Crossword reveal separately identified');
+   check(JSON.stringify(await request())===before,'Vocabulary games never create a learner attempt, score or evidence');
+   panel.querySelector('summary')!.click();await until(()=>!panel.open&&!panel.querySelector('[aria-label="Crossword game"]'),'Closing optional practice clears game session');
   }finally{root.unmount()}
  }
  if(typeof window.speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined'){
@@ -765,16 +872,81 @@ async function run(){
   await click('✓ Check exact words');
   await until(()=>widget.innerText.includes('0/11 correct words'),'R2 Extra exact feedback');
   check(JSON.stringify(await request())===r2Before,'R2 practice mutated learner state');
+  qaStage('R2 verified original dialogue, native playback and repeat');
+  const readyId='LIS-A2-02',readyMeta=dictationWholeTrackExtension(readyId)!;
+  const readySource=(q5Source as unknown as Seed).lessons.find(l=>l.id===readyId)!.audio_asset!.source_text;
+  const readyReplay=verifiedWholeTrackReplay(readyId,readySource,readyMeta.url)!;
+  const badId='LIS-B1-03',badMeta=dictationWholeTrackExtension(badId)!;
+  const badSource=(q5Source as unknown as Seed).lessons.find(l=>l.id===badId)!.audio_asset!.source_text;
+  const badReplay=verifiedWholeTrackReplay(badId,badSource,badMeta.url)!;
+  const missingMetaUrl=dictationWholeTrackExtension('LIS-B1-02')!.url;
+  let tampered=false;
+  window.fetch=async(input,init)=>{
+   const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href);
+   if(url.origin!==location.origin||![readyMeta.url,badMeta.url,missingMetaUrl].includes(url.pathname))return blockedFetch(input,init);
+   const response=await originalFetch(input,init);
+   if(url.pathname!==badMeta.url||!response.ok)return response;
+   const bytes=new Uint8Array(await response.arrayBuffer());
+   check(bytes.length>=10000,'R2 full original bytes before fault injection');
+   bytes[bytes.length-1]^=1;tampered=true;
+   return new Response(bytes,{status:200,headers:response.headers});
+  };
+  const waitReplay=async(predicate:()=>boolean,message:string)=>{
+   const deadline=Date.now()+12000;
+   while(!predicate()){if(Date.now()>deadline)throw Error(message+' '+mount.innerText.slice(0,300));await pause(20)}
+  };
+  r2Root.render(<ListeningDictationPractice key={readyId} attemptId="synthetic-r2-verified" lessonId={readyId}
+   transcript={readySource} audioUrl={readyMeta.url} durationSeconds={readyMeta.duration}/>);
+  await waitReplay(()=>mount.innerText.includes('Speaker turns ready'),'R2 exact verified MP3 enables turn replay');
+  const readyWidget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
+  const readyPlayer=readyWidget.querySelector<HTMLAudioElement>('audio')!;
+  const play=[...readyWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-speaker-btn')];
+  const repeats=[...readyWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-repeat-btn')];
+  check(readyPlayer.controls&&play.length===7&&play.length===readyReplay.rangesMs.length&&repeats.length===play.length&&[...play,...repeats].every(b=>!b.disabled),
+   'R2 exact seven enabled speaker turns with native full recording');
+  const [startMs,endMs]=readyReplay.rangesMs[1],start=startMs/1000,end=endMs/1000;
+  play[1].click();
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking&&readyPlayer.currentTime>start+.05&&readyPlayer.currentTime<end,'R2 selected turn advances');
+  check(readyPlayer.currentTime<start+2,'R2 starts at selected turn rather than recording start');
+  readyPlayer.currentTime=end-.18;
+  await waitReplay(()=>readyPlayer.paused&&!readyWidget.querySelector('.sle-turn-line.playing'),'R2 stops at verified end');
+  check(readyPlayer.currentTime<=end+.15,'R2 no spill into next turn');
+  repeats[1].click();
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking&&readyPlayer.currentTime>start+.05&&readyPlayer.currentTime<end,'R2 repeat starts');
+  readyPlayer.currentTime=end-.18;
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking&&readyPlayer.currentTime>=start&&readyPlayer.currentTime<start+1.5,'R2 repeat loops to same turn');
+  check(repeats[1].getAttribute('aria-pressed')==='true','R2 repeat status');
+  repeats[1].click();
+  await waitReplay(()=>readyPlayer.paused&&repeats[1].getAttribute('aria-pressed')==='false','R2 repeat toggles off');
+  const readyModes=readyWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button');
+  play[1].click();
+  await waitReplay(()=>!readyPlayer.paused&&!readyPlayer.seeking,'R2 replay restarts');
+  readyModes[1].click();
+  await waitReplay(()=>readyPlayer.paused&&readyModes[1].getAttribute('aria-pressed')==='true','R2 mode change stops playback');
+  qaStage('R2 wrong bytes disable replay and retain original whole-track player');
+  r2Root.render(<ListeningDictationPractice key={badId} attemptId="synthetic-r2-wrong-sha" lessonId={badId}
+   transcript={badSource} audioUrl={badMeta.url} durationSeconds={badMeta.duration}/>);
+  await waitReplay(()=>tampered&&mount.innerText.includes('Turn replay unavailable'),'R2 altered verification bytes rejected');
+  const badWidget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
+  const badButtons=[...badWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-line-controls button')];
+  check(badButtons.length===2*badReplay.rangesMs.length&&badButtons.every(b=>b.disabled),'R2 wrong SHA disables turn controls');
+  const badPlayer=badWidget.querySelector<HTMLAudioElement>('audio')!;
+  await waitReplay(()=>!!badPlayer.seekable.length&&!badPlayer.error,'R2 original native full-track fallback ready');
+  check(badPlayer.controls,'R2 native whole-track controls retained');
+  check(JSON.stringify(await request())===r2Before,'R2 verified replay or failed verification mutated learner state');
   qaStage('R2 inline dialogue, media fallback and transcript drift');
   const missingId='LIS-B1-02',missingMeta=dictationWholeTrackExtension(missingId)!;
   const missingSource=(q5Source as unknown as Seed).lessons.find(l=>l.id===missingId)!.audio_asset!.source_text;
   r2Root.render(<ListeningDictationPractice key={missingId} attemptId="synthetic-r2-missing" lessonId={missingId}
    transcript={missingSource} audioUrl={missingMeta.url} durationSeconds={missingMeta.duration}/>);
-  await until(()=>mount.innerText.includes(missingId)&&mount.innerText.includes('cannot be loaded'),'R2 explicit missing-media feedback');
+  await waitReplay(()=>mount.innerText.includes(missingId)&&!!mount.querySelector<HTMLAudioElement>('audio')?.error
+   &&mount.innerText.includes('Full recording only')&&[...mount.querySelectorAll('button')].some(b=>b.textContent==='Try again'),'R2 missing-media and verification failure');
   const missingWidget=mount.querySelector<HTMLElement>('[data-learning-interaction="ListeningDictation"]')!;
   check(missingWidget.querySelectorAll('input.sle-turn-gap').length===5,'R2 inline dialogue Light count');
-  check(!missingWidget.querySelector('.sle-turn-line-controls'),'R2 inline dialogue has no unverified segments');
-  const skipButtons=[...missingWidget.querySelectorAll<HTMLButtonElement>('.sle-whole-tools button')];
+  const missingReplay=verifiedWholeTrackReplay(missingId,missingSource,missingMeta.url)!;
+  const missingButtons=[...missingWidget.querySelectorAll<HTMLButtonElement>('.sle-turn-line-controls button')];
+  check(missingButtons.length===2*missingReplay.rangesMs.length&&missingButtons.every(b=>b.disabled),'R2 verified metadata never enables controls without exact media');
+  const skipButtons=[...missingWidget.querySelectorAll<HTMLButtonElement>('[aria-label="Back 5 seconds"],[aria-label="Forward 5 seconds"]')];
   check(skipButtons.length===2&&skipButtons.every(b=>b.disabled),'R2 seek disabled on missing media');
   check(!![...missingWidget.querySelectorAll('button')].find(b=>b.textContent==='Retry audio'),'R2 explicit retry');
   r2Root.render(<ListeningDictationPractice key="r2-drift" attemptId="synthetic-r2-drift" lessonId={missingId}
@@ -782,7 +954,7 @@ async function run(){
   await until(()=>mount.innerText.includes('practice is unavailable'),'R2 changed transcript rejected');
   check(!mount.querySelector('input.sle-turn-gap')&&!mount.querySelector('audio'),'R2 drift no stale practice or media');
   check(JSON.stringify(await request())===r2Before,'R2 fallback mutated learner state');
- }finally{r2Root.unmount()}
+ }finally{r2Root.unmount();window.fetch=blockedFetch}
  // Activation must reach the actual learner renderer, media and service.
  if(live.version==='1.42.0'){
   const waitFor=async(predicate:()=>boolean,message:string,ms=15000)=>{const deadline=Date.now()+ms;while(!predicate()){if(Date.now()>deadline)throw Error(message+' '+mount.innerText.slice(-250));await pause(50)}};

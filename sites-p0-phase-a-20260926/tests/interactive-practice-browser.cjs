@@ -39,7 +39,7 @@ const root=path.resolve(__dirname,'..');
   if(url.pathname==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(bundle)}
   if(url.pathname==='/interaction.css'){res.writeHead(200,{'Content-Type':'text/css'});return res.end(css)}
   if(serviceMode&&url.pathname==='/foundation-audio/LIS-B1-02-v2.mp3'){res.writeHead(404,{'Content-Type':'audio/mpeg'});return res.end()}
-  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3',...require('../content/spe-pro-phase2-media.json').assets.map(a=>a.url),...Object.values(require('../content/pronunciation-audio.json')).map(a=>a.url),'/foundation-audio/LIS-A1-05-v1.mp3','/foundation-audio/LIS-B2-02-v1.mp3',...Object.values(require('../content/foundation-audio-1.42.0.json')).map(a=>a.url),...Object.values(require('../content/curriculum2-stage3-delivery.json').transfers).filter(t=>t.audio).map(t=>t.audio.url)].includes(url.pathname)){
+  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3',...require('../content/spe-pro-phase2-media.json').assets.map(a=>a.url),...Object.values(require('../content/pronunciation-audio.json')).map(a=>a.url),'/foundation-audio/LIS-A1-05-v1.mp3','/foundation-audio/LIS-B2-02-v1.mp3','/foundation-audio/LIS-A2-02-v2.mp3','/foundation-audio/LIS-B1-03-v1.mp3',...Object.values(require('../content/foundation-audio-1.42.0.json')).map(a=>a.url),...Object.values(require('../content/curriculum2-stage3-delivery.json').transfers).filter(t=>t.audio).map(t=>t.audio.url)].includes(url.pathname)){
    const bytes=fs.readFileSync(path.join(root,'public',url.pathname.slice(1)));
    const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
    if(range){

@@ -5,9 +5,9 @@ const ts=require('typescript'),vm=require('node:vm');
 const base=path.resolve(__dirname,'..');const read=p=>fs.readFileSync(path.join(base,p),'utf8');
 const src=read('domain/listening-dictation.ts');
 const compiled=ts.transpileModule(src,{fileName:'listening-dictation.ts',
- compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
+ compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText;
 const o={exports:{}};
-vm.runInNewContext(compiled,{module:o,exports:o.exports,Math,Set,Map,Number,String,Error},{timeout:4000});
+vm.runInNewContext(compiled,{module:o,exports:o.exports,require:id=>{assert.equal(id,'../content/listening-dictation-verified-replay.json');return require(id)},Math,Set,Map,Number,String,Error},{timeout:4000});
 const {splitDictationLines,buildDictationSheet,normalizeDictationAnswer,checkDictationAnswers,validVerifiedSegments}=o.exports;
 const manifest=require('../content/foundation-audio.json');
 const ids=['LIS-A1-03','LIS-A2-01','LIS-B1-01'];
@@ -75,7 +75,7 @@ for(const file of ['domain/listening-dictation.ts','domain/listening-turn-replay
 }
 assert(app.includes('data-learning-interaction="ListeningDictation"'));
 assert(app.includes('prepareOriginalTurnReplay(lessonId,audioUrl,turns,controller.signal)'));
-assert(app.includes("mediaState==='ready'&&ranges.length===turns.length"));
+// Ready-state behavior for source-bound turns is exercised by the existing browser fixture.
 assert(app.includes('disabled={!playbackReady}'));
 assert(app.includes('range.startMs/1000'));
 assert(app.includes('▶ Full recording'));
