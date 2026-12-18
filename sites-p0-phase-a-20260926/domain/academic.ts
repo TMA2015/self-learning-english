@@ -44,6 +44,9 @@ const strings=(a:unknown,maxItems=100)=>Array.isArray(a)&&a.length<=maxItems&&a.
 // tested independently before any 10-20 lesson learning-content release.
 // This limit does not relax activity, ID, rubric or learner-data checks.
 export const MAX_CURRICULUM_LESSONS=250;
+// Only the exact reviewed 1.42.0 package may use the measured larger capacity.
+// The service independently enforces its pinned digest before any write.
+export const curriculumLessonLimit=(version:unknown)=>version==='1.42.0'?265:MAX_CURRICULUM_LESSONS;
 const moduleForPrefix:Record<string,string>={GRA:'grammar',VOC:'vocabulary',REA:'reading',LIS:'listening',WRI:'writing',SPE:'speaking',PRO:'pronunciation'};
 export function validateSeed(raw:unknown):string[]{try{return validateShape(raw)}catch{return ['Malformed nested content fields. No changes made.']}}
 function validateShape(raw:unknown):string[]{
@@ -55,12 +58,13 @@ function validateShape(raw:unknown):string[]{
   else if(value&&typeof value==='object'){for(const [key,child] of Object.entries(value)){const explicit=matching.filter(x=>Object.hasOwn(x,key)).map(x=>x[key]);const candidates=explicit.length?explicit:path==='source.rubrics'&&/^RUBRIC-(WRITING|SPEAKING|PRONUNCIATION)-[A-Z0-9]+$/.test(key)?Object.values(seed.rubrics):[];if(!candidates.length)errors.push(`${path}.${key}: unknown field; content-only import.`);else shape(child,candidates,path+'.'+key)}}
  };
  shape(raw,[seed]);const s=raw as Seed;if(!s||typeof s!=='object'||Array.isArray(s))return ['Expected a JSON object.'];
+ const lessonLimit=curriculumLessonLimit(s.schema_version);
  const rootKeys=new Set(Object.keys(seed));for(const k of Object.keys(s))if(!rootKeys.has(k))errors.push(`Unknown top-level field: ${k}. Learner state is never imported.`);
  if(s.package_id!==seed.package_id)errors.push('This bounded importer accepts only the Foundation seed package ID.');
  if(!/^\d+\.\d+\.\d+$/.test(s.schema_version??''))errors.push('Use a numeric major.minor.patch content version.');
  if(s.language!=='en')errors.push('Default learning content must be English.');
- if(s.course?.id!==seed.course.id||!strings(s.course?.sequence,MAX_CURRICULUM_LESSONS)||s.course.sequence.length!==(s.lessons?.length??0))errors.push('Course sequence must list each imported lesson once.');
- if(!Array.isArray(s.lessons)||s.lessons.length<seed.lessons.length||s.lessons.length>MAX_CURRICULUM_LESSONS)return [...errors,`Expected between ${seed.lessons.length} and ${MAX_CURRICULUM_LESSONS} lessons.`];
+ if(s.course?.id!==seed.course.id||!strings(s.course?.sequence,lessonLimit)||s.course.sequence.length!==(s.lessons?.length??0))errors.push('Course sequence must list each imported lesson once.');
+ if(!Array.isArray(s.lessons)||s.lessons.length<seed.lessons.length||s.lessons.length>lessonLimit)return [...errors,`Expected between ${seed.lessons.length} and ${lessonLimit} lessons.`];
  const ids=new Set<string>(),activityIds=new Set<string>();
  for(const l of s.lessons){
   if(!l||typeof l.id!=='string'||!/^(GRA|VOC|REA|LIS|WRI|SPE|PRO)-(A1|A2|B1|B2|C1|C2)-\d{2,3}$/.test(l.id)||moduleForPrefix[l.id.slice(0,3)]!==l.module||ids.has(l.id)){errors.push('Invalid/duplicate lesson ID or mismatched domain.');continue}ids.add(l.id);
