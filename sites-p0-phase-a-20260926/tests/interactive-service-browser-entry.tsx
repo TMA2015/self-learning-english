@@ -717,7 +717,12 @@ async function run(){
    check(initialWords.length===games.memory!.length,'Memory complete reviewed pair deck');
    initialWords[0].click();await until(()=>!!memory.querySelector('button[aria-label^="word: "]'),'Memory word revealed');
    initialWords[1].click();await until(()=>memory.innerText.includes('Not a pair'),'Memory mismatch feedback');
-   await click('Turn cards back');await until(()=>memory.querySelectorAll('button[aria-label^="word card "]').length===games.memory!.length,'Memory mismatch cards hidden again');
+   check(initialWords[0].disabled&&initialWords[1].disabled,'Memory mismatched cards remain visible and locked temporarily');
+   check(initialWords.slice(2).every(b=>b.disabled),'Memory third card locked while mismatch visible');
+   check(![...memory.querySelectorAll('button')].some(b=>b.textContent==='Turn cards back'),'No manual closing step');
+   initialWords[2].click();check(memory.querySelectorAll('button[aria-label^="word: "]').length===2,'No third tile can turn during mismatch');
+   await until(()=>memory.querySelectorAll('button[aria-label^="word card "]').length===games.memory!.length,'Memory wrong pair automatically turns back');
+   check(initialWords.every(b=>!b.disabled),'Memory available again after automatic close');
    const first=memory.querySelector<HTMLButtonElement>('button[aria-label^="word card "]')!,firstLabel=first.getAttribute('aria-label')!;
    const meaningLabels=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="meaning card "]')].map(b=>b.getAttribute('aria-label')!);
    for(const label of meaningLabels){
@@ -726,10 +731,19 @@ async function run(){
     memory.querySelector<HTMLButtonElement>('button[aria-label="'+label+'"]')!.click();
     await until(()=>memory.innerText.includes('Matched:')||memory.innerText.includes('Not a pair'),'Memory pair checked');
     if(memory.innerText.includes('Matched:'))break;
-    await click('Turn cards back');await until(()=>!!memory.querySelector('button[aria-label="'+firstLabel+'"]'),'Memory retry card hidden');
+    await until(()=>!!memory.querySelector('button[aria-label="'+firstLabel+'"]'),'Memory wrong pair automatically hidden for retry');
    }
    check(memory.innerText.includes('1 / '+games.memory!.length+' pairs matched'),'Memory valid pair');
+   check(memory.querySelectorAll('button[aria-label$="(matched)"]').length===2,'Memory correct pair remains visible');
    await click('New round');await until(()=>memory.innerText.includes('0 / '+games.memory!.length+' pairs matched'),'Memory redo');
+   const resetWords=[...memory.querySelectorAll<HTMLButtonElement>('button[aria-label^="word card "]')];
+   resetWords[0].click();await until(()=>memory.querySelectorAll('button[aria-label^="word: "]').length===1,'Memory reset race first card');
+   resetWords[1].click();await until(()=>memory.innerText.includes('Not a pair'),'Memory reset during pending mismatch');
+   await click('New round');await until(()=>memory.querySelectorAll('button[aria-label^="word card "]').length===games.memory!.length,'Memory reset clears pending mismatch');
+   const nextWord=memory.querySelector<HTMLButtonElement>('button[aria-label^="word card "]')!;
+   nextWord.click();await until(()=>memory.querySelectorAll('button[aria-label^="word: "]').length===1,'Memory select in new round');
+   await pause(1800);
+   check(memory.querySelectorAll('button[aria-label^="word: "]').length===1,'Previous round timeout cannot hide new selection');
    await click('Word search');await until(()=>!!panel.querySelector('[aria-label="Word search game"]'),'Word search opened');
    const search=panel.querySelector<HTMLElement>('[aria-label="Word search game"]')!;
    const word=games.wordSearch!.words[0];

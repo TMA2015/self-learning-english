@@ -1,5 +1,5 @@
 'use client';
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {normalizeGameWord,resolveVocabularyGames,wordPath,type GameCard,type Crossword,type WordSearch} from '../domain/vocabulary-games';
 const cardStyle={minHeight:76,width:'100%',whiteSpace:'normal',overflowWrap:'anywhere',fontSize:'inherit'} as const;
 type Mode='memory'|'wordSearch'|'crossword';
@@ -9,28 +9,35 @@ function shuffled(cards:GameCard[]):MemoryTile[]{
  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
  return deck;
 }
+type MemoryRound={open:MemoryTile[];matched:string[];feedback:string};
+const emptyRound=():MemoryRound=>({open:[],matched:[],feedback:''});
+function pickMemoryTile(round:MemoryRound,tile:MemoryTile):MemoryRound{
+ if(round.matched.includes(tile.card.id)||round.open.some(t=>t.id===tile.id)||round.open.length===2)return round;
+ if(!round.open.length)return {...round,open:[tile],feedback:''};
+ const first=round.open[0];
+ if(first.card.id===tile.card.id&&first.kind!==tile.kind)return {matched:[...round.matched,tile.card.id],open:[],feedback:'Matched: '+tile.card.term+' — '+tile.card.meaningEn};
+ return {...round,open:[first,tile],feedback:'Not a pair. Turning the cards back…'};
+}
 function Memory({cards}:{cards:GameCard[]}){
- const [deck,setDeck]=useState(()=>shuffled(cards)),[open,setOpen]=useState<string[]>([]),[matched,setMatched]=useState<string[]>([]),[feedback,setFeedback]=useState('');
- function pick(tile:MemoryTile){
-  if(matched.includes(tile.card.id)||open.includes(tile.id)||open.length===2)return;
-  if(!open.length){setOpen([tile.id]);setFeedback('');return}
-  const first=deck.find(t=>t.id===open[0])!;
-  if(first.card.id===tile.card.id&&first.kind!==tile.kind){setMatched(m=>[...m,tile.card.id]);setOpen([]);setFeedback('Matched: '+tile.card.term+' — '+tile.card.meaningEn);}
-  else{setOpen([first.id,tile.id]);setFeedback('Not a pair. Read both cards, then turn them back.')}
- }
- function reset(){setDeck(shuffled(cards));setOpen([]);setMatched([]);setFeedback('')}
- return <div aria-label="Memory game"><p>Turn over a word and its meaning. Find each pair.</p>
-  <p role="status">{matched.length} / {cards.length} pairs matched. {feedback}</p>
-  <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8}}>{deck.map((tile,i)=>{
-   const done=matched.includes(tile.card.id),visible=done||open.includes(tile.id);
+ const [deck,setDeck]=useState(()=>shuffled(cards)),[round,setRound]=useState(emptyRound);
+ const {open,matched,feedback}=round;
+ useEffect(()=>{
+  if(open.length!==2)return;
+  const timer=window.setTimeout(()=>setRound(current=>current.open===open?{...current,open:[],feedback:'Try another pair.'}:current),1600);
+  return ()=>window.clearTimeout(timer);
+ },[open]);
+ function reset(){setDeck(shuffled(cards));setRound(emptyRound())}
+ return <div aria-label="Memory game"><p>Tap two cards to match a word with its meaning. Wrong pairs turn back automatically.</p>
+  <p role="status">{matched.length} / {cards.length} pairs matched. {matched.length===cards.length?'All pairs matched!':feedback}</p>
+  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,112px),1fr))',gap:8}}>{deck.map((tile,i)=>{
+   const done=matched.includes(tile.card.id),visible=done||open.some(t=>t.id===tile.id);
    return <button key={tile.id} type="button" className="secondary-button" aria-label={visible?tile.kind+': '+(tile.kind==='word'?tile.card.term:tile.card.meaningEn)+(done?' (matched)':''):tile.kind+' card '+(i+1)}
-    disabled={done||open.includes(tile.id)||open.length===2} onClick={()=>pick(tile)}
-    style={{...cardStyle,background:done?'#e3f3e8':visible?'#eef5fb':undefined,color:done?'#176837':undefined,borderColor:done?'#83bc98':undefined}}>
-    {visible?(tile.kind==='word'?tile.card.term:tile.card.meaningEn):tile.kind==='word'?'Word':'Meaning'}{done?' ✓':''}
+    disabled={done||visible||open.length===2} onClick={()=>setRound(current=>pickMemoryTile(current,tile))}
+    style={{...cardStyle,background:done?'#e3f3e8':visible?'#eef5fb':'#f0f5fb',color:done?'#176837':visible?'#172c42':'#245b9b',borderColor:done?'#83bc98':visible?'#93b6d5':'#b4c9de',display:'grid',alignContent:'center',justifyItems:'center',gap:3}}>
+    {visible?<><span>{tile.kind==='word'?tile.card.term:tile.card.meaningEn}</span>{done&&<span aria-hidden="true">✓</span>}</>:<><span aria-hidden="true" style={{fontSize:24,lineHeight:1}}>?</span><span style={{fontSize:12}}>{tile.kind==='word'?'Word':'Meaning'}</span></>}
    </button>
   })}</div>
-  <div className="sle-ms-controls">{open.length===2&&<button type="button" onClick={()=>{setOpen([]);setFeedback('')}}>Turn cards back</button>}
-   <button type="button" onClick={reset}>New round</button></div>
+  <div className="sle-ms-controls"><button type="button" onClick={reset}>New round</button></div>
  </div>;
 }
 function Search({puzzle}:{puzzle:WordSearch}){
