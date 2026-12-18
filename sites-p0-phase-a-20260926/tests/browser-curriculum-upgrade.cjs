@@ -44,7 +44,7 @@ class MemoryStorage{
  const before=new Map(storage.map),oldAttempts=await academic.attempts(runtime.LOCAL_OWNER_ID),oldView=await service.lesson(grammar.id,'1.11.0');storage.writes=[];
  const upgraded=await runtime.localAcademicRuntime();const catalog=await upgraded.service.catalog();
  assert.equal(catalog.version,active.version);assert.equal(catalog.lessons.length,active.lessons);
- assert.deepEqual(current.lessons.slice(0,baseline1250.lessons.length).map(l=>l.id),baseline1250.lessons.map(l=>l.id),'Historical lesson IDs and order retained; old bytes checked in the preserved package below, not the new reviewed source');
+ assert.deepEqual(current.lessons.filter(l=>baseline1250.lessons.some(b=>b.id===l.id)).map(l=>l.id),baseline1250.lessons.map(l=>l.id),'Historical lesson IDs and order retained; old bytes checked in the preserved package below, not the new reviewed source');
  assert.equal(current.lessons.reduce((n,l)=>n+l.activities.length,0),active.activities);
  assert.deepEqual(catalog.lessons.reduce((m,l)=>(m[l.module]=(m[l.module]??0)+1,m),{}),current.lessons.reduce((m,l)=>(m[l.module]=(m[l.module]??0)+1,m),{}));
  const packages=await upgraded.academic.packages();assert.equal(packages.length,4);assert.deepEqual(packages.find(p=>p.version==='1.11.0'),persistedOldPackage);assert.deepEqual(packages.find(p=>p.version==='1.18.0').source,baseline1180);assert.deepEqual(packages.find(p=>p.version==='1.25.0').source,baseline1250);assert.deepEqual(packages.find(p=>p.version===active.version).source,current);

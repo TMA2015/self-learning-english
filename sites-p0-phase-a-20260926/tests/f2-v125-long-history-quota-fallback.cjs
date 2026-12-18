@@ -57,12 +57,13 @@ class Storage{
   '1.38.0':'caeae3024a46c9c2dfacce0924e67a13f4fccbfb661fbe5f953a7f76cb32ad10',
   '1.39.0':'506bb28fcc311cf3c602ee7c4939cc8c6fdf05dd3d3dec7b083c5ff64b52001c',
   '1.40.0':'ae439d12c6262182c374b5a677f03d9757b545b80be02f7a80d0d7b7111b3729',
-  '1.40.1':'eb32d5aefb3caafdce54eb6386ee933b5364b5727d3db3ca28f296cc7beaa400'
+  '1.40.1':'eb32d5aefb3caafdce54eb6386ee933b5364b5727d3db3ca28f296cc7beaa400',
+  '1.42.0':'0c8f0ec0d752b625017c19d71249e8cba535f8455e7e24d0af77f92e17c0e3da'
  };
  if(Object.hasOwn(reviewedRawDigests,release.version)){
   assert.equal(release.rawSha256,reviewedRawDigests[release.version]);
-  assert.deepEqual(active.lessons.slice(0,142).map(l=>l.id),old[2].lessons.map(l=>l.id));
-  assert.deepEqual(active.course.sequence.slice(0,old[2].course.sequence.length),old[2].course.sequence);
+  assert.deepEqual(active.lessons.filter(l=>old[2].lessons.some(b=>b.id===l.id)).map(l=>l.id),old[2].lessons.map(l=>l.id));
+  assert.deepEqual(active.course.sequence.filter(id=>old[2].course.sequence.includes(id)),old[2].course.sequence);
  }else assert.deepEqual(active.lessons.slice(0,142),old[2].lessons);
  const store=new Storage(),repo=new BrowserLocalAcademicRepository(store);
  for(let i=0;i<old.length;i++){

@@ -66,10 +66,9 @@ if(process.argv[2]==='--curriculum2-batch01'){
  assert.equal(new Set(candidate.course.sequence).size,250);
  assert(Buffer.byteLength(JSON.stringify(candidate),'utf8')<5_000_000);
  require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
- const {validateSeed,mapSeed,MAX_CURRICULUM_LESSONS}=require('../domain/academic.ts');
+ const {validateSeed,mapSeed}=require('../domain/academic.ts');
  const {validateContent}=require('../domain/content-model.ts');
  const {resolveListeningAudio}=require('../domain/foundation-audio.ts');
- assert.equal(MAX_CURRICULUM_LESSONS,250);
  assert.deepEqual(validateSeed(candidate),[]);
  const bundle=mapSeed(candidate);assert.deepEqual(validateContent(bundle),[]);
  assert.equal(bundle.lessons.length,250);assert.equal(bundle.exercises.length,1586);
@@ -358,7 +357,7 @@ for(const l of source.lessons){assert(!lessons.has(l.id));lessons.add(l.id);
 assert.equal(lessons.size,manifest.lessons);assert.equal(items.size,manifest.activities);
 const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
 const {matchesCurriculum1Package}=require('../domain/curriculum1-knowledge-projection.ts');
-if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1'].includes(manifest.version)){
+if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1','1.41.0','1.42.0'].includes(manifest.version)){
  assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256),'Exact package projection must be active');
  const catalog=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
  const guide=unitGuideForCatalog(catalog,source.course.sequence,manifest.version);

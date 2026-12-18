@@ -39,7 +39,7 @@ const root=path.resolve(__dirname,'..');
   if(url.pathname==='/bundle.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(bundle)}
   if(url.pathname==='/interaction.css'){res.writeHead(200,{'Content-Type':'text/css'});return res.end(css)}
   if(serviceMode&&url.pathname==='/foundation-audio/LIS-B1-02-v2.mp3'){res.writeHead(404,{'Content-Type':'audio/mpeg'});return res.end()}
-  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3',...require('../content/spe-pro-phase2-media.json').assets.map(a=>a.url),...Object.values(require('../content/pronunciation-audio.json')).map(a=>a.url),'/foundation-audio/LIS-A1-05-v1.mp3','/foundation-audio/LIS-B2-02-v1.mp3'].includes(url.pathname)){
+  if(serviceMode&&['/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3','/pronunciation-audio/PRO-A2-03-v1.mp3',...require('../content/spe-pro-phase2-media.json').assets.map(a=>a.url),...Object.values(require('../content/pronunciation-audio.json')).map(a=>a.url),'/foundation-audio/LIS-A1-05-v1.mp3','/foundation-audio/LIS-B2-02-v1.mp3',...Object.values(require('../content/foundation-audio-1.42.0.json')).map(a=>a.url),...Object.values(require('../content/curriculum2-stage3-delivery.json').transfers).filter(t=>t.audio).map(t=>t.audio.url)].includes(url.pathname)){
    const bytes=fs.readFileSync(path.join(root,'public',url.pathname.slice(1)));
    const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
    if(range){
@@ -69,10 +69,10 @@ const root=path.resolve(__dirname,'..');
   const target=new URL(url);target.searchParams.set('receipt',receipt.token);
   const dir=path.join(profile,'profile-'+width);fs.mkdirSync(dir,{recursive:true});
   const child=cp.spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage',
-   '--disable-extensions','--disable-background-networking','--no-first-run',
+   '--disable-extensions','--disable-background-networking','--no-first-run','--autoplay-policy=no-user-gesture-required',
    '--window-size='+width+',900','--user-data-dir='+dir,target.href],{stdio:['ignore','ignore','pipe']});
   let stderr='',spawnError=null;child.stderr.on('data',d=>{stderr=(stderr+String(d)).slice(-2000)});child.on('error',e=>{spawnError=e});
-  const deadline=Date.now()+120000;
+  const deadline=Date.now()+240000; // Includes native full-track Stage 3 playback, not a synthetic end event.
   try{
    while(!receipt.terminal){
     if(spawnError)throw spawnError;

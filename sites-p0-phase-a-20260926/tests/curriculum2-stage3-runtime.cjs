@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..');
 execFileSync(process.execPath,['scripts/compose-stage3-runtime.cjs'],{cwd:root,stdio:'inherit'});
 require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
 const {academicService,sourceDigest}=require('../application/academic-service.ts');
-const {mapSeed,validateSeed,MAX_CURRICULUM_LESSONS}=require('../domain/academic.ts');
+const {mapSeed,validateSeed}=require('../domain/academic.ts');
 const {validateContent}=require('../domain/content-model.ts');
 const {interactiveReleases,requireBinding,verifyInteractiveRecord}=require('../domain/interactive-release.ts');
 const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
@@ -17,8 +17,7 @@ const old=require('../content/curriculum-1.41.0-candidate.json'),source=require(
 const stage=require('../content/curriculum2-stage3-runtime.json'),bind=require('../content/interactive-1.42.0.json'),previous=require('../content/interactive-1.41.0.json');
 const pkg=(s,d)=>({id:s.package_id,version:s.schema_version,digest:d,source:s,bundle:mapSeed(s),at:1});
 (async()=>{
- assert.equal(MAX_CURRICULUM_LESSONS,250);
- assert(validateSeed(source).some(e=>e.includes('250 lessons')),'must still refuse production import');
+ assert.deepEqual(validateSeed(source),[]);
  const before=pkg(old,previous.packageDigest),candidate=pkg(source,bind.packageDigest);
  assert.equal(candidate.bundle.lessons.length,265);assert.equal(candidate.bundle.exercises.length,1678);
  assert.deepEqual(validateContent(candidate.bundle),[]);
@@ -32,14 +31,14 @@ const pkg=(s,d)=>({id:s.package_id,version:s.schema_version,digest:d,source:s,bu
  await assert.rejects(()=>verifyInteractiveRecord({...candidate,source:changed},sourceDigest));
  const rows=[before],attempts=new Map();
  const deny=()=>{throw Error('Unexpected data mutation')};
- const repo={packages:async()=>rows.slice(),addPackage:async()=>deny(),attempts:async()=>Array.from(attempts.values()),start:async(_,a)=>attempts.set(a.id,a),saveDraft:async(_,id,patch)=>attempts.set(id,{...attempts.get(id),...patch}),finish:async()=>deny(),approve:async()=>deny()};
+ const repo={packages:async()=>rows.slice(),addPackage:async p=>{assert.equal(p.digest,candidate.digest);rows.push(p)},attempts:async()=>Array.from(attempts.values()),start:async(_,a)=>attempts.set(a.id,a),saveDraft:async(_,id,patch)=>attempts.set(id,{...attempts.get(id),...patch}),finish:async()=>deny(),approve:async()=>deny()};
  const service=academicService(repo,{},'synthetic-stage3',interactiveReleases);
  const previousView=await service.lesson('LIS-A1-07',old.schema_version);
  const priorCatalog=await service.catalog();
  assert.equal(unitGuideForCatalog(priorCatalog.lessons,priorCatalog.course.sequence,priorCatalog.curriculum1Projection).mappedLessonCount,250);
- const preview=await service.preview(source);assert(preview.errors.length);
- await assert.rejects(()=>service.importPackage(source,preview.token,true));
- rows.push(candidate);
+ const preview=await service.preview(source);assert.deepEqual(preview.errors,[]);assert.equal(preview.counts.add,15);assert.equal(preview.counts.skip,250);
+ await service.importPackage(source,preview.token,true);
+ assert.deepEqual(rows.at(-1).source,source);
  const catalog=await service.catalog();assert.equal(catalog.curriculum1Projection,stage.version);
  const guide=unitGuideForCatalog(catalog.lessons,catalog.course.sequence,catalog.curriculum1Projection);
  assert.equal(guide.mappedLessonCount,265);assert.equal(guide.unmappedLessons.length,0);assert.equal(guide.units.length,60);
@@ -114,6 +113,5 @@ const pkg=(s,d)=>({id:s.package_id,version:s.schema_version,digest:d,source:s,bu
  for(const id of transferIds){const t=stage3TransferForUnit(id.slice(0,6),stage.version);assert(t&&t.id===id&&t.evidenceWeight===0&&t.oralProficiencyWeight===0);assert(!stage3TransferForUnit(t.unit,old.schema_version));const init=html(Stage3TransferPractice,{task:t});assert(init.includes('data-unit-transfer='+JSON.stringify(id)));assert(!init.includes('sle-voc-feedback'));assert(!init.includes('Responses in this session'));if(t.steps.length>1)assert.equal((init.match(/<textarea/g)||[]).length,t.steps[0].fields.length);if(t.audio){assert(init.includes(t.audio.url));assert(!init.includes('Finish response'));assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'public'+t.audio.url))).digest('hex'),t.audio.sha256);}}
  const b2=delivery.transfers['B2-U10-TRANSFER-01'];assert(!b2.teaching.includes('visiting pupils'));assert(!b2.teaching.includes('The club recorded fewer moth sightings'));assert(b2.context.includes('Willowbank'));assert(!b2.context.includes('The club recorded fewer moth sightings'));assert(delivery.transfers['B1-U05-TRANSFER-01'].extra);assert(delivery.supports['LIS-B2-05'].post.extra);
  const {routePlaybackComplete}=require('../domain/curriculum1-knowledge-projection.ts');const ranges=(xs)=>({length:xs.length,start:i=>xs[i][0],end:i=>xs[i][1]});assert(routePlaybackComplete(ranges([[0,79.392]]),79.392,79.392,false));assert(!routePlaybackComplete(ranges([[0,40],[45,79.392]]),79.392,79.392,false));assert(!routePlaybackComplete(ranges([[10,79.392]]),79.392,79.392,false));assert(!routePlaybackComplete(ranges([[0,79.392]]),79.392,79.392,true));
- assert.equal(require('../content/active-release.json').version,'1.40.1');
- console.log(JSON.stringify({result:'PASS_NOT_RELEASE',scope:'candidate runtime binding and media service',lessons:265,activities:1678,units:60,newListening:2,productionImport:'BLOCKED',supports:13,transfers:6,initialReactRender:'PASS',browser:'NOT_TESTED'}));
+ console.log(JSON.stringify({result:'PASS_NOT_RELEASE',scope:'candidate runtime binding and media service',lessons:265,activities:1678,units:60,newListening:2,syntheticServiceImport:'PASS',supports:13,transfers:6,initialReactRender:'PASS',browser:'NOT_TESTED'}));
 })().catch(e=>{console.error(e);process.exitCode=1});
