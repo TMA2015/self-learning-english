@@ -2,9 +2,9 @@
 import {useEffect,useState} from 'react';
 import {createBrowserVoiceSession,type BrowserVoiceState} from '../domain/browser-voice-session';
 // Supplementary, user-initiated browser voice. Never call with private learner text.
-export function useBrowserSpeech(){
+export function useBrowserSpeech(localOnly=false){
  const [state,setState]=useState<BrowserVoiceState>({status:'idle',message:''});
- const [session]=useState(()=>createBrowserVoiceSession(setState));
+ const [session]=useState(()=>createBrowserVoiceSession(setState,localOnly));
  useEffect(()=>()=>session.dispose(),[session]);
  return {...state,speak:session.speak,stop:session.stop};
 }

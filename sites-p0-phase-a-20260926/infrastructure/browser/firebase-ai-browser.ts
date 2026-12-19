@@ -1,3 +1,4 @@
+import {createPilotProvider,type PilotRequest,type PilotReply} from '../../domain/speaking-conversation-pilot';
 import {getApps,initializeApp} from 'firebase/app';
 import {FirebaseRequestLifecycle} from '../ai/firebase-request-lifecycle';
 import {detectTutorQuestionLanguage} from '../../domain/tutor-question-language';
@@ -129,6 +130,14 @@ class FirebaseBrowserAILogicTransport implements FirebaseAILogicTransport{
 let studioTransport:FirebaseBrowserAILogicTransport|null=null;
 function sharedStudioTransport(config:FirebasePublicAIConfig){
  return studioTransport??=new FirebaseBrowserAILogicTransport(config);
+}
+
+/** Optional fictional roleplay; no grades or saved learner record. Uses the same
+ * configured model, App Check and shared lifecycle as the existing tutor. */
+export async function requestSpeakingConversation(request:PilotRequest):Promise<PilotReply|null>{
+ const config=readFirebasePublicAIConfig();
+ if(!config||typeof window==='undefined')return null;
+ return createPilotProvider(sharedStudioTransport(config))(request);
 }
 
 /** Called only on an explicit Studio planning request. No saved notes or drafts. */
