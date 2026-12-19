@@ -32,6 +32,28 @@ assert(!routePlaybackComplete(ranges([[0,8]]),8,6.048,false));
 assert(!routePlaybackComplete(ranges([[0,6.048]]),NaN,6.048,false));
 const {focusedGrammarTransfers,focusedB2,focusedB2Task,focusedTransferComplete}=require('../domain/curriculum1-focused-transfer.ts');
 const voc=require('../content/vocabulary-knowledge-v23.json');
+// Vocabulary academic repair: reviewed self-practice only, never use an unrelated worked example.
+const allRecalls=Object.values(voc.lessons).flatMap(d=>d.recalls);
+assert.equal(Object.keys(voc.lessons).length,22);
+assert.equal(allRecalls.length,44);
+assert.equal(allRecalls.filter(t=>t.mode==='OPEN_UNSCORED').length,21);
+for(const [id,d] of Object.entries(voc.lessons)){
+ for(const t of d.recalls){
+  assert(t.model.en.trim(),t.id+' must have a direct model');
+  if(t.mode==='OPEN_UNSCORED')assert.equal(t.accepted,null,t.id+' remains open, unscored');
+ }
+ assert(d.transfer.prompt.en.trim()&&d.transfer.model.en.trim()&&d.transfer.criteria.trim(),id+' transfer must have usable guidance');
+}
+for(const id of ["VOC-B1-01-RECALL-02","VOC-B1-03-RECALL-02","VOC-B1-04-RECALL-02","VOC-B1-05-RECALL-02","VOC-B1-06-RECALL-02","VOC-B1-07-RECALL-02","VOC-B2-01-RECALL-02","VOC-B2-02-RECALL-02","VOC-B2-03-RECALL-02","VOC-B2-04-RECALL-02"]){
+ const lesson=voc.lessons[id.replace(/-RECALL-02$/,'')],task=lesson.recalls.find(t=>t.id===id);
+ assert(task&&task.mode==='OPEN_UNSCORED'&&task.model.vi.trim()&&task.criteria.trim()&&task.vi.trim(),id+' reviewed direct model and self-check');
+ assert.notEqual(task.model.en,lesson.worked.en,id+' must not substitute the teaching example');
+}
+for(const id of ["VOC-A1-01","VOC-A1-03","VOC-A2-01","VOC-A2-03","VOC-A2-06","VOC-B1-01","VOC-B1-02","VOC-B1-03","VOC-B1-04","VOC-B1-05","VOC-B1-06","VOC-B1-07","VOC-B2-02","VOC-B2-03","VOC-B2-04","VOC-C2-01"]){
+ const t=voc.lessons[id].transfer;
+ assert(t.prompt.vi.trim()&&t.model.vi.trim(),id+' reviewed bilingual transfer');
+}
+
 const {resolveVocabularyGames,wordPath,normalizeGameWord,wordSearchCellAt}=require('../domain/vocabulary-games.ts');
 const layouts=require('../content/vocabulary-game-layouts.json');
 let memory=0,crossword=0,wordSearch=0,sprint=0,eligible=0;
