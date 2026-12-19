@@ -15,7 +15,7 @@ import {type DiagnosticV2,type Evidence,type LearnerModel,type LearningPlanModel
 import {DeveloperView,type LearningChoice} from "./core-panels";
 import {Progress} from "@/components/ui/progress";
 import {createNavigationGate} from "../domain/navigation-gate";
-import {browserRouteHash,browserHistoryState,readBrowserRoute,equalBrowserRoutes,type BrowserRoute,type AppView} from "../domain/browser-route";
+import {browserRouteHash,browserHistoryState,readBrowserRoute,equalBrowserRoutes,FOUNDATION_VIEWS,type BrowserRoute,type AppView} from "../domain/browser-route";
 import {loadLearnerState,saveLearnerState,loadPracticeProgress,loadMyCourses,selectMyCourse,loadCapabilities,finishDiagnosticAssessment,evaluateWritingProcess,saveGardenRelevantIdea,browserLearningEnabled,foundationRequest} from "../infrastructure/browser/client-services";
 import {MyCourses,type MyCoursesData} from './my-courses';
 import {FoundationWritingCourse} from './foundation-writing-course';
@@ -274,7 +274,9 @@ export default function Home(){
  function updateProfile(profile:Profile){const learnerModel=state.learnerModel?{...state.learnerModel,goals:profile.goal,updatedAt:Date.now()}:undefined;const learningPlan=learnerModel?derivePlan(learnerModel):state.learningPlan;update({profile,learnerModel,learningPlan})}
  async function confirmLeave(target:View):Promise<boolean>{
    setNavigating(true);
-   try{if(!await (foundationNavigationGuard.current?.(target)??Promise.resolve(true)))return false;
+   try{// A player guard owns only its mounted Foundation route. A recently unmounted
+    // guard must not veto a new route from Dashboard/Progress.
+    if(FOUNDATION_VIEWS.has(routeRef.current.view)&&!await (foundationNavigationGuard.current?.(target)??Promise.resolve(true)))return false;
     if(dirty.current){let snapshot:State;do{snapshot=latestState.current;if(!await saveNow(snapshot)){setCourseError('Writing changes could not be saved. Stay here and retry.');return false}}while(snapshot!==latestState.current)}
     return true
    }finally{setNavigating(false)}
@@ -288,6 +290,7 @@ export default function Home(){
     window.history.replaceState(browserHistoryState(next,historyIndex.current,window.history.state),'',browserRouteHash(next));
    }
   }
+  if(!FOUNDATION_VIEWS.has(next.view))foundationNavigationGuard.current=null;
   routeRef.current=next;setBrowserRoute(next);setView(next.view);setMenu(false);
   if(next.view==='writing-week'&&next.writingWeek&&next.writingStep){setBlockWeek(next.writingWeek as WritingWeek);setBlockScreen(next.writingStep)}
   else if(next.view==='writing-later-week'&&next.writingWeek&&next.writingStep){setLaterWeek(next.writingWeek as LaterWeek);setLaterScreen(next.writingStep)}
@@ -379,10 +382,10 @@ export default function Home(){
   // A recommendation is never a route to a non-imported or mismatched lesson.
   const supported=['grammar','vocabulary','reading','listening','writing','speaking','pronunciation'];
   if(!supported.includes(skill)||!foundationCatalog?.imported||!
-     foundationCatalog.lessons.some(lesson=>lesson.id===id&&lesson.module===skill))return;
+     foundationCatalog.lessons.some(lesson=>lesson.id===id&&lesson.module===skill))return false;
   // Reuse the existing guarded navigation and version-preserving lesson loader.
-  if(attemptId&&!foundationCatalog.attempts.some(a=>a.id===attemptId&&a.lessonId===id))return;
-  await navigateRoute({view:skill as View,lessonId:id,screen:attemptId?'practice':'overview',...(attemptId?{attemptId}:{})});
+  if(attemptId&&!foundationCatalog.attempts.some(a=>a.id===attemptId&&a.lessonId===id))return false;
+  return await navigateRoute({view:skill as View,lessonId:id,screen:attemptId?'practice':'overview',...(attemptId?{attemptId}:{})});
  }
  function saveReferenceForReview(referenceId:string){
   try{
@@ -403,7 +406,7 @@ export default function Home(){
  const current=state.week;const lessonDone=state.completed.filter(x=>x<4).length;const percent=Math.min(100,Math.round(lessonDone/4*100));
  return <div className="app-shell"><header className="topbar"><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Open menu">{menu?<X/>:<Menu/>}</button><div className="brand"><img className="brand-icon" src={publicPath('/branding/english-app-icon.svg')} alt="" width={42} height={42}/><div><strong>Self-Learning English</strong><small>Learn English, step by step.</small></div></div><div className="header-right"><label className="support-toggle"><input type="checkbox" checked={!!state.vietnameseSupport} onChange={e=>update({vietnameseSupport:e.target.checked})}/><span>Vietnamese Support</span></label><span className="demo-pill" title="Optional AI Writing">✦ AI Writing · optional</span><span className="save-status"><Save size={15}/>{saving}</span>{loaded&&(saving.includes("failed")||saving.includes("not loaded"))&&<button className="retry-save" onClick={()=>storageReady.current?void saveNow(state):window.location.reload()}>{storageReady.current?"Retry save":"Reload saved progress"}</button>}</div></header>
  <div className="layout"><aside className={'sidebar '+(menu?'open':'')}><nav aria-label="Main navigation">{navGroups.map(group=><div className="nav-group" key={group.heading}><div className="side-label">{group.heading}</div>{group.items.map(n=><button key={n.key} className={'nav-item '+((view===n.key||(n.key==="tutor"&&view==="writing-any-topic"))?'active':'')} disabled={navigating} onClick={()=>void navigate(n.key)}><n.icon size={18}/>{n.label}{(view===n.key||(n.key==="tutor"&&view==="writing-any-topic"))&&<span className="nav-active"/>}</button>)}</div>)}</nav>{navigating&&<p className="notice" role="status">Saving your draft before navigating…</p>}<div className="side-bottom"><div className="side-label">YOUR JOURNEY</div>{courseData?.activeCourse?<><strong>{courseData.activeCourse.title}</strong><div className="side-progress"><span>{courseData.activeCourse.progressLabel}</span><strong>{Math.round(courseData.activeCourse.completedRequired/courseData.activeCourse.availableRequired*100)}%</strong></div><Progress value={courseData.activeCourse.completedRequired/courseData.activeCourse.availableRequired*100} className="h-2 mt-3"/><p>Next unit to explore: {courseData.activeCourse.nextActivity}</p><p>Saved-unit count only; not a proficiency score.</p><button className="text-button" onClick={()=>void navigate("courses")}>My Courses</button></>:<><p>{courseData?'Choose a course to show your journey.':'Loading your courses…'}</p><button className="text-button" onClick={()=>void navigate("courses")}>Choose a course</button></>}</div></aside>
- <main className="main-content">{view==="debug"&&isAdmin&&<DeveloperView/>}{view==="dashboard"&&<Dashboard name={state.profile?.name} startingLevel={state.learnerModel?.displayLevel??state.learnerModel?.level} catalog={foundationCatalog} catalogLoading={planFoundationLoading} catalogError={planFoundationError} course={courseData?.activeCourse} data={practiceData} error={practiceError} onNavigate={v=>void navigate(v as View)} onLesson={(id,skill,attemptId)=>void openCatalogLesson(id,skill,attemptId)} onRefresh={()=>void refreshPractice()}/>}
+ <main className="main-content">{view==="debug"&&isAdmin&&<DeveloperView/>}{view==="dashboard"&&<Dashboard name={state.profile?.name} startingLevel={state.learnerModel?.displayLevel??state.learnerModel?.level} catalog={foundationCatalog} catalogLoading={planFoundationLoading} catalogError={planFoundationError} course={courseData?.activeCourse} data={practiceData} error={practiceError} onNavigate={v=>void navigate(v as View)} navigating={navigating} onLesson={openCatalogLesson} onRefresh={()=>void refreshPractice()}/>}
 
   {(["units","foundation","grammar","vocabulary","reading","listening","speaking","pronunciation","writing"] as View[]).includes(view)&&<FoundationDemo onNavigationGuard={registerFoundationNavigationGuard} sharedCatalog={foundationCatalog} onCatalog={setFoundationCatalog} onSelectSkill={next=>navigate(next as View)} skill={view==="foundation"||view==="units"?undefined:view} entryMode={view==="units"?"units":"lessons"} browserRoute={browserRoute} onBrowserRoute={updateFoundationRoute} writingIntro={view==="writing"?<div className="learning-choices" role="group" aria-label="Writing learning paths"><button type="button" className="secondary-button" onClick={()=>void navigate("writing-any-topic")}>Writing Studio</button><button type="button" className="primary-button foundation-writing-course-cta" onClick={()=>void navigate("writing-course")}>Foundation Writing</button></div>:undefined} showVi={!!state.vietnameseSupport} onEvidence={()=>{void refreshPractice();void fetch("/api/state").then(r=>r.json()).then((v:any)=>{if(v.state)setState(s=>({...s,evidence:v.state.evidence,learnerModel:v.state.learnerModel,learningPlan:v.state.learningPlan}))})}}/>}
  {(view==="writing-any-topic"||view==="tutor")&&<WritingStudio showVi={!!state.vietnameseSupport}/>}

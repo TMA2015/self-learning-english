@@ -10,7 +10,7 @@ const pause=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms));
 const text=(e:Element|null)=>e?.textContent?.trim().replace(/\s+/g,' ')??'';
 const wait=async(p:()=>boolean,why:string,limit=25000)=>{
  for(let i=0;i<limit/60;i++){if(p())return;await pause(60)}
- throw Error('Timeout: '+why+' current='+text(document.querySelector('main')).slice(0,220));
+ throw Error('Timeout: '+why+' current='+text(document.querySelector('main')).slice(0,220)+' route='+location.hash+' alerts='+[...document.querySelectorAll('[role=alert]')].map(text).join(' | ').slice(0,350)+' browserErrors='+__FW_BROWS_ERRORS.slice(-2).join(' | ').slice(0,400));
 };
 const button=(s:string,selector='button')=>[...document.querySelectorAll<HTMLButtonElement>(selector)].find(e=>text(e)===s||e.getAttribute('aria-label')===s);
 const click=async(s:string,selector='button')=>{
@@ -487,9 +487,10 @@ const simplifiedLesson=async()=>{
  ensure(text(bundle).includes('does not complete or grade'),'reference audio never credits Listening');
  fit();
  await navTo('Dashboard');
- const recent=()=>[...document.querySelectorAll<HTMLButtonElement>('.sle-dashboard-recent')].find(b=>text(b.querySelector('strong'))===source.title);
- await wait(()=>!!recent(),'Dashboard contains exact recently submitted lesson');
+ const recent=()=>[...document.querySelectorAll<HTMLButtonElement>('.sle-dashboard-recent')].find(b=>b.dataset.lessonId===lessonId&&b.dataset.attemptId===exact&&text(b.querySelector('strong'))===source.title&&!b.disabled);
+ await wait(()=>!!recent(),'Dashboard contains exact recently submitted attempt with settled catalog and navigation');
  recent()!.click();
+ await wait(()=>location.hash===practiceHash&&history.state?.__sleAttemptId===exact,'Dashboard navigation commit to exact attempt');
  await wait(()=>history.state?.__sleAttemptId===exact&&text(visible()?.querySelector('.foundation-result-summary')??null).includes('9/10'),'Dashboard opens exact saved result');
  return {phase:'simplifiedLesson',attemptId:exact,historyRestored:true,viewport:innerWidth,score:'9/10',errorFirst:true,allExplanations:true,guidedBeforeReview:true,sourceIdentity:true,saveConfirmed:true,overflow:document.documentElement.scrollWidth-innerWidth};
 };
