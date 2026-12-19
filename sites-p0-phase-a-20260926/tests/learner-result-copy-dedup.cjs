@@ -6,22 +6,25 @@ const root=path.resolve(__dirname,'..');
 const read=x=>fs.readFileSync(path.join(root,x),'utf8');
 const home=read('app/home-client.tsx');
 const foundation=read('app/foundation.tsx');
+const progress=read('app/practice-progress.tsx');
+const dashboard=read('app/dashboard.tsx');
 const offline=read('app/offline-lesson-review.tsx');
 const domain=read('domain/post-lesson-review.ts');
 const tips=read('domain/foundation-recovery-tip.ts');
 const css=read('app/globals.css');
 const pilot=read('app/vocabulary-pilot.tsx');
-assert.equal((home.match(/Understanding your results/g)||[]).length,1,
- 'Score guidance heading appears exactly once on Dashboard');
-assert.match(home,/Lesson scores reflect your submitted answers and help you track improvement/);
-assert.match(home,/CEFR labels show each lesson's target level/);
-assert(home.includes("Lesson scores reflect your submitted answers and help you track improvement. CEFR labels show each lesson's target level; any broader level estimate is approximate and depends on available evidence across skills."),
+assert.equal((progress.match(/Understanding your results/g)||[]).length,1,
+ 'Score guidance moved to detailed Progress, exactly once');
+assert.match(progress,/Lesson scores reflect your submitted answers and help you track improvement/);
+assert.match(progress,/CEFR labels show each lesson's target level/);
+assert(progress.includes("Lesson scores reflect your submitted answers and help you track improvement. CEFR labels show each lesson's target level; any broader level estimate is approximate and depends on available evidence across skills."),
  'NotebookLM R2 COR-DASH-01 exact copy must remain unchanged');
+assert(!dashboard.includes('Understanding your results')&&dashboard.includes('including retakes.'),'Dashboard keeps a compact, correctly labeled summary');
 assert(!home.includes("your overall level is estimated from evidence across skills"),
  'Original overconfident Dashboard copy must be absent');
 for(const [name,src] of [
  ['Foundation',foundation],['OfflineLessonReview',offline],['PostLessonDomain',domain],
- ['VocabularyPilot',pilot],['Dashboard',home]
+ ['VocabularyPilot',pilot],['Dashboard',dashboard]
 ]){
  for(const phrase of [
   'This is not a measure of proficiency',
@@ -48,6 +51,6 @@ assert.match(css,/\.foundation-offline-review p,.foundation-offline-review li,.f
 assert.match(css,/\.dashboard-progress-guidance p\{margin:5px 0 0;font-size:16px/);
 assert(!pilot.includes('No writing-quality or CEFR score is awarded'));
 console.log(JSON.stringify({result:'PASS',gate:'LEARNER_RESULT_SINGLE_GUIDANCE_AND_NEXT_STEP',
- originalScoringUnchanged:true,dashboardScoreExplanationCount:1,
+ originalScoringUnchanged:true,progressScoreExplanationCount:1,
  fullFeedbackAfterSubmit:true,reviewedVocabularyActions:ids.length,
  typographyPx:16,productionWrites:0}));

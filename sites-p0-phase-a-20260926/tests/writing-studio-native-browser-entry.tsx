@@ -95,6 +95,11 @@ async function run(){
   selectFeedbackVersion(doc,2);
   (doc.getElementById('nativeStudioReview') as HTMLButtonElement).click();
   await wait(()=>document.body.textContent?.includes('Writing score: 24/30'),'restore actual React reviewer');
+  const feedback=[...document.querySelectorAll('.criterion-feedback')];
+  assert(feedback.length===6,'All six saved criteria remain visible');
+  assert(feedback.filter(c=>c.textContent?.includes('From your writing:')).length===5,'Only five grounded quotations are shown');
+  assert(feedback[0].textContent?.includes(text2),'Stored quotation matches submitted V2 text');
+  assert(document.body.textContent?.includes('Only excerpts verified against your original text are shown.'),'Missing quotation is explained');
   assert(qa.sleQARequests!.length===0,'Restore without provider request');
   result.textContent='PASS_RESTORE';
  }else throw Error('Unknown phase');

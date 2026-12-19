@@ -11,15 +11,15 @@ assert.match(plan,/onOpenLesson\?:\(lessonId:string,module:string\)=>void/);
 assert.match(plan,/onOpenLesson\?\.\(item\.lessonId,item\.module\)/);
 assert.match(plan,/Review this lesson \(\{item\.lessonId\}\)/);
 assert.match(plan,/Browse \{item.skill\} Library/,'Existing broad skill navigation remains available');
-assert.match(home,/async function openCatalogLesson\(id:string,skill:string\)/);
+assert.match(home,/async function openCatalogLesson\(id:string,skill:string,attemptId\?:string\)/);
 assert.match(home,/foundationCatalog\.lessons\.some\(lesson=>lesson\.id===id&&lesson\.module===skill\)/,
  'Only exact live-catalog lesson may be requested');
-assert.match(home,/if\(await navigate\(skill as View\)\)setRequestedLessonId\(id\)/,
+assert.match(home,/await navigateRoute\(\{view:skill as View,lessonId:id,screen:attemptId\?'practice':'overview'/,
  'Always pass the canonical unsaved-work navigation guard');
 assert.match(home,/onOpenLesson=\{\(id,module\)=>void openCatalogLesson\(id,module\)\}/,
  'Plan must wire the actual reviewed lesson deep-link');
-assert.match(home,/requestedLessonId=\{requestedLessonId\}/);
-assert.match(home,/onRequestedLessonHandled=/);
+assert.match(home,/browserRoute=\{browserRoute\}/);
+assert.match(home,/navigationGate.current\(next.view,confirmLeave/);
 assert.match(domain,/attempt\.status!=='scored'&&attempt\.status!=='approved'/,
  'No unassessed/pending/draft evidence used for new mistake recommendations');
 assert.match(domain,/if\(result\.outcome==='format-only'/,

@@ -93,8 +93,8 @@ const root=path.join(__dirname,'..');
    assert(v.touch>=1,'Touch emulation not installed');
    assert.equal(v.media375,width<=375);
   }
-  async function run(mode){
-   const e='window.__SLE_FOUNDATION_HOME_QA.'+mode+'()'+
+  async function run(mode,arg){
+   const e='window.__SLE_FOUNDATION_HOME_QA.'+mode+'('+(arg===undefined?'':JSON.stringify(arg))+')'+
       '.then(x=>JSON.stringify({ok:true,result:x,external:window.__OUTSIDE_REQUESTS}))'+
       '.catch(e=>JSON.stringify({ok:false,error:String(e),stack:String(e?.stack).slice(0,1500),external:window.__OUTSIDE_REQUESTS}))';
    const answer=await command('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});
@@ -144,7 +144,21 @@ const root=path.join(__dirname,'..');
    console.log('FOUNDATION_HOME_SCREENSHOT '+JSON.stringify({width,bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')}));
   }
   // Current shared learner layout: actual practice, feedback, guided and linked Writing.
-  for(const width of [375,768,1280]){await load(width);const result=await run('simplifiedLesson');results.push(result);console.log('SLE_SIMPLIFIED_LESSON '+JSON.stringify(result));}
+  for(const width of [375,768,1280]){await load(width);const result=await run('simplifiedLesson');results.push(result);console.log('SLE_SIMPLIFIED_LESSON '+JSON.stringify(result));
+   if(width===1280){
+    const originBefore=(await command('Runtime.evaluate',{expression:'performance.timeOrigin',returnByValue:true})).result.value;
+    await command('Page.reload');
+    for(let i=0;i<400;i++){
+     await pause(50);
+     try{
+      const ready=await command('Runtime.evaluate',{expression:'performance.timeOrigin!=='+originBefore+'&&typeof window.__SLE_FOUNDATION_HOME_QA==="object"',returnByValue:true});
+      if(ready.result.value===true)break;
+     }catch(e){if(i===399)throw e;}
+     if(i===399)throw Error('Reload did not mount a new Home');
+    }
+    results.push(await run('routeReload',result.attemptId));
+   }
+  }
   // Real authoring source + real HomeClient navigation/save/reload for full course.
   await load(1280);results.push(await run('foundationTwelve'));
   await load(320);results.push(await run('foundationRestore'));

@@ -1,0 +1,39 @@
+'use client';
+import type {Catalog} from './foundation';
+import type {PracticeProgress} from '../domain/practice-progress';
+import {attemptStatusLabel,recentSkillWork,summarizeLessonProgress} from '../domain/attempt-navigation';
+import {todayLearningPath} from '../domain/today-learning-path';
+const skills=['grammar','vocabulary','reading','listening','writing','speaking','pronunciation'];
+const title=(skill:string)=>skill.charAt(0).toUpperCase()+skill.slice(1);
+type Props={
+ name?:string;startingLevel?:string;catalog:Catalog|null;catalogLoading:boolean;catalogError:string;
+ course?:{title:string;nextActivity:string;progressLabel:string}|null;data:PracticeProgress|null;error:string;
+ onNavigate:(view:string)=>void;onLesson:(id:string,skill:string,attemptId?:string)=>void;onRefresh:()=>void;
+};
+export function Dashboard({name,startingLevel,catalog,catalogLoading,catalogError,course,data,error,onNavigate,onLesson,onRefresh}:Props){
+ const current=catalog?.imported?catalog:null;
+ const plan=current?todayLearningPath(current):null;
+ const resume=plan?.resume,learn=plan?.learn;
+ const recent=current?recentSkillWork(current.attempts,current.lessons,undefined,3):[];
+ const available=(id:string|null|undefined,skill:string)=>!!id&&!!current?.lessons.some(l=>l.id===id&&l.module===skill.toLowerCase());
+ const pending=data?(data.writing.foundation.pending+data.writing.legacy.pending):0;
+ return <div className="sle-dashboard">
+  <header className="sle-dashboard-heading"><h1>{name?'Welcome, '+name:'Your learning journey'}</h1><button type="button" className="text-button" onClick={()=>onNavigate('diagnostic')}>{startingLevel?'Starting level: '+startingLevel:'Diagnostic assessment'}{startingLevel?' · estimate':''}</button></header>
+  <section className="panel sle-dashboard-continue" aria-label="Continue learning">
+   <div><h2>Continue learning</h2>{resume?<><strong>{resume.lesson.title}</strong><p>{title(resume.lesson.module)} · Saved draft</p></>:course?<><strong>{course.title} · {course.nextActivity}</strong><p>{course.progressLabel}</p></>:learn?<><strong>{learn.lesson.title}</strong><p>{title(learn.lesson.module)}{learn.unit?' · '+learn.unit:''}</p></>:<p>Choose a lesson or a course.</p>}</div>
+   <div className="sle-dashboard-actions">{resume?<button className="primary-button" onClick={()=>onLesson(resume.lesson.id,resume.lesson.module,resume.attempt?.id)}>Resume saved draft</button>:course?<button className="primary-button" onClick={()=>onNavigate('writing-course')}>Continue course</button>:learn?<button className="primary-button" onClick={()=>onLesson(learn.lesson.id,learn.lesson.module)}>Open lesson</button>:<button className="primary-button" onClick={()=>onNavigate('foundation')}>Browse lessons</button>}<button className="secondary-button" onClick={()=>onNavigate('units')}>Browse units</button>{resume&&course&&<button className="text-button" onClick={()=>onNavigate('writing-course')}>My active course</button>}</div>
+  </section>
+  <section className="panel" aria-label="Learning progress">
+   <div className="sle-dashboard-section"><h2>Learning progress</h2>{current&&<span>{current.lessons.length} lessons available</span>}</div>
+   {catalogError?<p role="alert">{catalogError}</p>:catalogLoading&&!current?<p>Loading lesson progress…</p>:!current?<p>Lesson progress is not available.</p>:<div className="sle-dashboard-skills">{skills.map(skill=>{
+      const progress=summarizeLessonProgress(current.lessons.filter(l=>l.module===skill),current.attempts);
+      return <button className="sle-dashboard-skill" key={skill} onClick={()=>onNavigate(skill)}><span><strong>{title(skill)}</strong><small>{progress.submitted}/{progress.total} submitted</small></span><progress max={Math.max(1,progress.total)} value={progress.submitted} aria-label={title(skill)+' lessons submitted'}/><small>{progress.draft} in progress · {progress.unassessed} saved, unassessed · {progress.notStarted} not started</small></button>
+    })}</div>}
+  </section>
+  <div className="sle-dashboard-grid">
+   <section className="panel" aria-label="Suggested practice"><h2>Suggested practice</h2>{error?<p role="alert">{error}</p>:data?.suggestions.length?<div className="sle-dashboard-list">{data.suggestions.slice(0,3).map(row=><div key={row.skill+':'+row.tag}><div><strong>{row.lessonTitle??title(row.skill)}</strong><p>{row.correct}/{row.total} correct on saved answers in this topic.</p></div><button className="secondary-button" onClick={()=>available(row.lessonId,row.skill)?onLesson(row.lessonId!,row.skill.toLowerCase()):onNavigate(skills.includes(row.skill.toLowerCase())?row.skill.toLowerCase():'foundation')}>{available(row.lessonId,row.skill)?'Open lesson':'Browse lessons'}</button></div>)}</div>:<p>{data?'No specific recommendation yet. Choose any available lesson.':'Loading saved results…'}</p>}{!!data?.repeatedMistakes.length&&<button className="text-button" onClick={()=>onNavigate('progress')}>Review repeated mistakes ({data.repeatedMistakes.length})</button>}</section>
+   <section className="panel" aria-label="Practice performance"><h2>Saved practice accuracy</h2>{error?<><p role="alert">{error}</p><button className="secondary-button" onClick={onRefresh}>Retry</button></>:data?.overall.total?<><strong className="sle-dashboard-score">{data.overall.accuracyPercent}%</strong><p>{data.overall.correct}/{data.overall.total} scored answers, including retakes.</p></>:<p>{data?'No scored objective answers yet.':'Loading saved answers…'}</p>}<button className="text-button" onClick={()=>onNavigate('progress')}>View detailed progress</button>{pending>0&&<p><button className="text-button" onClick={()=>onNavigate('parent')}>{pending} Writing submissions awaiting review</button></p>}</section>
+  </div>
+  {recent.length>0&&<section className="panel" aria-label="Recent work"><h2>Recent work</h2><div className="sle-dashboard-list">{recent.map(({lesson,attempt})=><button key={attempt.id} className="sle-dashboard-recent" onClick={()=>onLesson(lesson.id,lesson.module,attempt.id)}><strong>{lesson.title}</strong><span>{attemptStatusLabel(attempt)} · {new Date(attempt.createdAt).toLocaleDateString()}</span></button>)}</div></section>}
+ </div>
+}

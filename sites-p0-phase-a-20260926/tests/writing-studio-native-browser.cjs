@@ -25,7 +25,7 @@ const root=path.resolve(__dirname,'..');
     if(window.sleQAUnavailable)return {status:'unavailable',reason:'Synthetic provider unavailable'};
     const text=fields.draft,score=text.includes('because')?4:3;
     const ids=['task-response','ideas-and-support','organization','vocabulary','grammar-and-mechanics','register-and-tone'];
-    const criteria=ids.map(criterion=>({criterion,score,observation:'Synthetic observation',evidence:text,nextStep:'Add a detail'}));
+    const criteria=ids.map((criterion,index)=>({criterion,score,observation:'Synthetic observation',evidence:index===ids.length-1?'':text,nextStep:'Add a detail'}));
     return {status:'validated',feedback:{provider:'firebase-ai-logic',model:'synthetic',reviewedAt:Date.now(),kind:'draft',framework:'cefr',targetCEFR:target,rubricVersion:'cefr-written-production-2020-scored-v2',level:null,summary:'Synthetic review',exercise:'Practise a new sentence',strengths:[],improvements:[],corrections:[],criteria,scores:Object.fromEntries(ids.map(id=>[id,score])),totalScore:score*6,maxScore:30}};
    }`;
   }
