@@ -2,10 +2,11 @@
 import {useEffect,useRef,useState} from 'react';
 import clips from '../content/batch01-replay.json';
 import stage3 from '../content/curriculum2-stage3-runtime.json';
+import {isStage3Projection} from '../domain/curriculum1-knowledge-projection';
 
 // Mounted only in the scored Listening view. Never share the graded audio element.
 export function BatchReplay({lessonId,url,version='1.41.0'}:{lessonId:string;url:string;version?:string}){
- const clip=version===stage3.version?((stage3.replay as Record<string,{url:string;dialogue:boolean;ranges:number[][]}>)[lessonId]??clips[lessonId as keyof typeof clips]):version==='1.41.0'?clips[lessonId as keyof typeof clips]:undefined;
+ const clip=isStage3Projection(version)?((stage3.replay as Record<string,{url:string;dialogue:boolean;ranges:number[][]}>)[lessonId]??clips[lessonId as keyof typeof clips]):version==='1.41.0'?clips[lessonId as keyof typeof clips]:undefined;
  const player=useRef<HTMLAudioElement>(null);
  const [active,setActive]=useState(-1);
  const [failed,setFailed]=useState(false);

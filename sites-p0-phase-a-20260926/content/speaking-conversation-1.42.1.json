@@ -1,0 +1,858 @@
+{
+  "version": "1.42.1",
+  "academicPackets": [
+    "SLE-SPE-AI-CONVERSATION-6-20261219-R0",
+    "SLE-SPE-AI-CONVERSATION-18-20261219-R0",
+    "SLE-1.0-AUTHENTICITY-20261219-R0"
+  ],
+  "evidence_weight": 0,
+  "oral_proficiency_weight": 0,
+  "scenarios": [
+    {
+      "id": "SPE-A1-01/AI-CONVERSATION",
+      "lessonId": "SPE-A1-01",
+      "level": "A1",
+      "title": "First meeting at a photography club",
+      "shared": [
+        "You are waiting for the first meeting of a local photography club to start. Two new members sit next to each other. Neither has met the other before.",
+        "The meeting has not started. Both people are new. Use imaginary first names and interests; do not ask for an address, contact details, age or real identity."
+      ],
+      "roles": [
+        {
+          "id": "member-a",
+          "label": "New member A",
+          "card": "Use the fictional name Alex. You like taking pictures of flowers. Find out what the other member likes photographing.",
+          "opening": "Hi! I'm Alex. I'm new here.",
+          "criteria": [
+            "Greet and introduce yourself with your chosen fictional first name.",
+            "Share a simple interest.",
+            "Ask a clear everyday question about the other member's interest.",
+            "Respond naturally and close the introduction."
+          ]
+        },
+        {
+          "id": "member-b",
+          "label": "New member B",
+          "card": "Use the fictional name Sam. You enjoy taking pictures of buildings. Find out what the other member likes photographing.",
+          "opening": "Hello! I'm Sam. Is this your first meeting, too?",
+          "criteria": [
+            "Greet and introduce yourself with your chosen fictional first name.",
+            "Share a simple interest.",
+            "Ask a clear everyday question about the other member's interest.",
+            "Respond naturally and close the introduction."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-01/AI-CONVERSATION",
+      "lessonId": "SPE-A2-01",
+      "level": "A2",
+      "title": "Find a time to meet",
+      "shared": [
+        "Two friends want to meet for a walk on a Saturday. They need to find a time that fits their usual routines. They do not yet know each other's schedules.",
+        "The walk takes about 30 minutes. The aim is to find a possible meeting time that fits both fictional routines. Either person may offer alternatives."
+      ],
+      "roles": [
+        {
+          "id": "friend-a",
+          "label": "Friend A",
+          "card": "On Saturdays you usually shop for groceries at nine and have lunch at twelve. You are free after ten until eleven thirty; you also enjoy reading in the afternoon.",
+          "opening": "Hi! Shall we go for a walk on Saturday? What do you usually do in the morning?",
+          "criteria": [
+            "Describe two habitual activities in a sensible order with time expressions.",
+            "Use habitual/frequency language naturally.",
+            "Give a useful detail about availability or a reason for a preference.",
+            "Respond to the other person's routine and agree on a workable time."
+          ]
+        },
+        {
+          "id": "friend-b",
+          "label": "Friend B",
+          "card": "On Saturdays you usually have breakfast at eight, then go swimming until ten. You're free between ten thirty and noon. You enjoy walking because it helps you relax.",
+          "opening": "Hi! Shall we meet for a walk on Saturday? I usually go swimming in the morning. What time are you free?",
+          "criteria": [
+            "Describe two habitual activities in a sensible order with time expressions.",
+            "Use habitual/frequency language naturally.",
+            "Give a useful detail about availability or a reason for a preference.",
+            "Respond to the other person's routine and agree on a workable time."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-02/AI-CONVERSATION",
+      "lessonId": "SPE-A2-02",
+      "level": "A2",
+      "title": "Find the art workshop at the school fair",
+      "shared": [
+        "A visitor at a fictional school fair cannot find the art workshop and asks a staff member for help. Preserve the previously reviewed visitor problem and polite request; extend the reciprocal staff role and add realistic facts.",
+        "The workshop is in room 12 on the first floor (UK usage: one floor above ground level). The old notice near the entrance points to room 8. Staff know the workshop moved. Its start time is 11:00; it is now 10:50. Do not invent another room, timetable or unavailable service."
+      ],
+      "roles": [
+        {
+          "id": "visitor",
+          "label": "Visitor",
+          "card": "You want to join the art workshop. The sign near the entrance says room 8, but you cannot find it. Staff can tell you where to go.",
+          "opening": "Excuse me, could you help me? I'm looking for the art workshop.",
+          "criteria": [
+            "Explain the problem clearly.",
+            "Give a useful detail, such as what the old sign says.",
+            "Ask politely for specific help.",
+            "Respond appropriately to directions or clarification."
+          ]
+        },
+        {
+          "id": "staff",
+          "label": "Staff member",
+          "card": "The art workshop moved from room 8 to room 12, on the first floor. It starts at eleven. Find out whether the visitor needs directions, then help them.",
+          "opening": "Hello! Can I help you?",
+          "criteria": [
+            "Find out what the visitor needs with a relevant question if not already clear.",
+            "Explain the room change simply and accurately.",
+            "Give useful directions or a detail that resolves the problem.",
+            "Respond appropriately to a follow-up or closing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-01/AI-CONVERSATION",
+      "lessonId": "SPE-B1-01",
+      "level": "B1",
+      "title": "Choose an activity for a neighbourhood event",
+      "shared": [
+        "Two volunteers are discussing what activity to run at a neighbourhood get-together. They want an activity people can enjoy, rather than an argument with a predetermined winner.",
+        "The community room is available for one hour. Volunteers can organise either a board-game session (small groups, several games already available) or a quiz (one group, someone must prepare the questions). Both are feasible. There is no voting result yet."
+      ],
+      "roles": [
+        {
+          "id": "games",
+          "label": "Volunteer A",
+          "card": "You lean towards board games because newcomers can join small groups at their own pace. Listen to the other view; you can alter your position if the reason is convincing.",
+          "opening": "I'd like to suggest board games for the get-together. What do you think?",
+          "criteria": [
+            "State a clear opinion about the activity.",
+            "Support it with a concrete reason and example.",
+            "Respond directly to the other person's point or question.",
+            "Acknowledge an advantage or relevant limitation without repeating an unsupported opinion."
+          ]
+        },
+        {
+          "id": "quiz",
+          "label": "Volunteer B",
+          "card": "You lean towards a quiz because everyone can join the same activity and teams can mix. Volunteers would have to prepare questions. Listen to the other view; change your mind if appropriate.",
+          "opening": "A quiz could be fun because everyone could take part at the same time. What do you think?",
+          "criteria": [
+            "State a clear opinion about the activity.",
+            "Support it with a concrete reason and example.",
+            "Respond directly to the other person's point or question.",
+            "Acknowledge an advantage or relevant limitation without repeating an unsupported opinion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-02/AI-CONVERSATION",
+      "lessonId": "SPE-B1-02",
+      "level": "B1",
+      "title": "Compare two ways to get to a weekend event",
+      "shared": [
+        "Two friends are deciding how to travel to a fictional weekend event. They have a simple travel card and different priorities.",
+        "Bus: £4 per person, roughly 60 minutes, one departure at 9:00. Train: £12 per person, roughly 30 minutes, one departure at 9:15. The event starts at 10:30 and both arrive in time. Assume similar walk from each arrival point. These are fictional practice facts, not travel advice."
+      ],
+      "roles": [
+        {
+          "id": "budget",
+          "label": "Friend A",
+          "card": "You prefer the cheaper bus because you want to save money. Consider travel time and whether a later departure matters.",
+          "opening": "We could take the bus for four pounds. Which would you prefer?",
+          "criteria": [
+            "Compare the two options using shared criteria such as price and time.",
+            "Give a supported preference.",
+            "Acknowledge a real advantage of the other option.",
+            "Answer a relevant follow-up or change of condition without contradicting the travel card."
+          ]
+        },
+        {
+          "id": "time",
+          "label": "Friend B",
+          "card": "You lean towards the train: it takes less time and leaves a little later. Consider the price difference and the other person's budget.",
+          "opening": "The train is quicker, but it costs more. What matters most to you?",
+          "criteria": [
+            "Compare the two options using shared criteria such as price and time.",
+            "Give a supported preference.",
+            "Acknowledge a real advantage of the other option.",
+            "Answer a relevant follow-up or change of condition without contradicting the travel card."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-03/AI-CONVERSATION",
+      "lessonId": "SPE-B1-03",
+      "level": "B1",
+      "title": "Solve a problem with shared recycling bins",
+      "shared": [
+        "Two neighbours discuss a recurring problem in the shared recycling area of their building. They want one improvement they can realistically suggest to management.",
+        "People sometimes put cardboard in the wrong bin because the labels are small and unclear. There are already separate paper/cardboard and general-waste bins. Management can consider replacing labels; neither neighbour has authority to approve spending or change collection rules. No measured reduction in contamination yet."
+      ],
+      "roles": [
+        {
+          "id": "resident-a",
+          "label": "Neighbour A",
+          "card": "You noticed cardboard in the general-waste bin. You think clearer labels with pictures could help. Explain the problem and discuss a practical next step.",
+          "opening": "Have you noticed how often cardboard ends up in the wrong bin?",
+          "criteria": [
+            "Describe the specific problem and why it matters.",
+            "Propose a realistic action within the neighbours' influence.",
+            "Give a concrete reason why it may help.",
+            "Address the other person's concern or follow-up without guaranteeing the outcome."
+          ]
+        },
+        {
+          "id": "resident-b",
+          "label": "Neighbour B",
+          "card": "You agree that sorting is confusing. You worry that replacing labels alone may not help everyone. Suggest a practical way to make the instruction clearer or to test the idea.",
+          "opening": "The labels on these bins are hard to read. Have you noticed any problems?",
+          "criteria": [
+            "Describe or acknowledge the specific problem and effect.",
+            "Propose or adapt a realistic solution.",
+            "Explain how the proposal could help and acknowledge uncertainty.",
+            "Respond constructively to the other person's concern or proposal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A1-01/AI-CONVERSATION-NEIGHBOURS",
+      "lessonId": "SPE-A1-01",
+      "level": "A1",
+      "title": "Meet a new neighbour",
+      "shared": [
+        "Two neighbours meet in the entrance hall of their fictional apartment building. One has just moved in. Both can use made-up names. No flat numbers, addresses or contact details."
+      ],
+      "roles": [
+        {
+          "id": "new-neighbour",
+          "label": "New neighbour",
+          "card": "You're Maya. You have just moved in. You enjoy walking in the park. Find out one thing the other neighbour enjoys doing.",
+          "opening": "Hello! I'm Maya. I've just moved in.",
+          "criteria": [
+            "Greet and introduce yourself with a fictional name.",
+            "Share one simple detail about yourself.",
+            "Ask a short everyday question about the other person.",
+            "Respond naturally and close politely."
+          ]
+        },
+        {
+          "id": "resident",
+          "label": "Neighbour already living here",
+          "card": "You're Ben. You like cycling. Welcome the new neighbour and ask about an interest.",
+          "opening": "Hi! I'm Ben. Nice to meet you.",
+          "criteria": [
+            "Greet and introduce yourself with a fictional name.",
+            "Share a simple everyday interest.",
+            "Ask one relevant simple question.",
+            "Acknowledge the reply or say goodbye politely."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A1-01/AI-CONVERSATION-CLASS",
+      "lessonId": "SPE-A1-01",
+      "level": "A1",
+      "title": "Meet a classmate before an English class",
+      "shared": [
+        "Two people are waiting for an introductory English class. It is their first class. Use fictional names and simple interests. No real school, contact, age or identity required."
+      ],
+      "roles": [
+        {
+          "id": "learner-a",
+          "label": "New classmate A",
+          "card": "You're Kim. You like music and want to practise English. Ask about a classmate's interest.",
+          "opening": "Hi! I'm Kim. Is this your first class?",
+          "criteria": [
+            "Greet and introduce yourself.",
+            "Give a short simple interest or reason for attending.",
+            "Ask a simple relevant question.",
+            "Answer or acknowledge a classmate's reply."
+          ]
+        },
+        {
+          "id": "learner-b",
+          "label": "New classmate B",
+          "card": "You're Lee. You enjoy films and want to understand English films. Get to know the other student.",
+          "opening": "Hello! I'm Lee. I'm new here.",
+          "criteria": [
+            "Introduce yourself with a fictional name.",
+            "Say a simple interest or reason for learning.",
+            "Ask one clear everyday question.",
+            "Respond appropriately and close the introduction."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A1-01/AI-CONVERSATION-COWORKER",
+      "lessonId": "SPE-A1-01",
+      "level": "A1",
+      "title": "Meet a colleague during a break",
+      "shared": [
+        "A new employee and an existing colleague meet in the staff break room at a fictional office. They can introduce themselves and chat about simple interests; do not ask for real workplace or personal information."
+      ],
+      "roles": [
+        {
+          "id": "new-colleague",
+          "label": "New colleague",
+          "card": "You're Jo, joining the office support team. You like tea. Introduce yourself and ask one simple question.",
+          "opening": "Hi! I'm Jo. It's my first day.",
+          "criteria": [
+            "Greet and introduce yourself.",
+            "Say one simple detail about work or an interest.",
+            "Ask a relevant simple question.",
+            "Respond or close politely."
+          ]
+        },
+        {
+          "id": "host-colleague",
+          "label": "Existing colleague",
+          "card": "You're Pat from reception. You like coffee. Welcome the new person and show conversational interest.",
+          "opening": "Hello! I'm Pat. Are you new here?",
+          "criteria": [
+            "Greet and introduce yourself.",
+            "Give a short detail about your role or an interest.",
+            "Ask a clear everyday question.",
+            "Reply or welcome the colleague naturally."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-01/AI-CONVERSATION-APPOINTMENT",
+      "lessonId": "SPE-A2-01",
+      "level": "A2",
+      "title": "Arrange a routine appointment by phone",
+      "shared": [
+        "Fictional clinic booking call for a routine appointment, not a medical consultation. Two available slots are Tuesday 10:00 and Thursday 15:00. Booking discussion uses fictional first names only; no actual registration, medical symptoms, phone number or date of birth. The receptionist can discuss availability and confirm a tentative selected slot in the roleplay."
+      ],
+      "roles": [
+        {
+          "id": "caller",
+          "label": "Caller",
+          "card": "You usually work mornings from 8 to 12. On Thursday you finish at 2 pm. Find an appointment time that fits your routine.",
+          "opening": "Hello. I'd like to arrange a routine appointment, please.",
+          "criteria": [
+            "Describe the relevant routine using clear time expressions.",
+            "Explain when you are or are not available.",
+            "Ask about a suitable slot or respond to offered options.",
+            "Confirm the selected day and time accurately."
+          ]
+        },
+        {
+          "id": "receptionist",
+          "label": "Clinic receptionist",
+          "card": "You can offer Tuesday at 10 am or Thursday at 3 pm. Find a suitable time without asking for private details or giving medical advice.",
+          "opening": "Good morning. How can I help you?",
+          "criteria": [
+            "Use clear day and time expressions for the available slots.",
+            "Ask a relevant availability question when needed.",
+            "Respond to the caller's stated routine or constraints.",
+            "Repeat the agreed day and time clearly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-01/AI-CONVERSATION-HANDOVER",
+      "lessonId": "SPE-A2-01",
+      "level": "A2",
+      "title": "Arrange a work handover",
+      "shared": [
+        "Two colleagues need 15 minutes together on a weekday to discuss a fictional internal handover. They may compare routines and agree a time; no actual employer schedules, personal details or authority changes."
+      ],
+      "roles": [
+        {
+          "id": "colleague-a",
+          "label": "Colleague A",
+          "card": "On weekdays you usually check orders at 9, take lunch at 12:30 and finish at 4. You're free from 2 to 2:30. Find a time to talk about the handover.",
+          "opening": "Hi! Can we find fifteen minutes for the handover tomorrow?",
+          "criteria": [
+            "Describe relevant habitual actions in sequence with time expressions.",
+            "Give a clear period of availability.",
+            "Ask or respond to the colleague's schedule.",
+            "Confirm a workable time."
+          ]
+        },
+        {
+          "id": "colleague-b",
+          "label": "Colleague B",
+          "card": "You usually attend a morning meeting at 10 and answer emails after lunch. You're free from 2:15 to 3. Find a time together.",
+          "opening": "Sure. What time are you usually free in the afternoon?",
+          "criteria": [
+            "Describe relevant habitual actions and times.",
+            "State your availability clearly.",
+            "Respond to the other colleague's proposed time.",
+            "Agree or suggest a workable alternative."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-01/AI-CONVERSATION-CHORES",
+      "lessonId": "SPE-A2-01",
+      "level": "A2",
+      "title": "Coordinate shared household chores",
+      "shared": [
+        "Two people sharing a fictional home want to coordinate Saturday household chores so they do not both need the washing machine at the same time. Each normally needs the machine for one hour."
+      ],
+      "roles": [
+        {
+          "id": "housemate-a",
+          "label": "Housemate A",
+          "card": "You usually go to the market at 9 and return at 10. You want to wash clothes from 10 to 11, before going for lunch at noon.",
+          "opening": "Can we sort out when to do the washing on Saturday?",
+          "criteria": [
+            "Describe relevant routine activities with time expressions.",
+            "Explain when you need the shared machine.",
+            "Ask about or respond to the other housemate's plans.",
+            "Agree compatible times."
+          ]
+        },
+        {
+          "id": "housemate-b",
+          "label": "Housemate B",
+          "card": "You usually have breakfast at 8 and clean the kitchen at 9. You can wash clothes from 11 to 12 or from 8 to 9. Ask when the other person plans to use the machine.",
+          "opening": "Sure. I normally clean the kitchen at nine. When do you need the washing machine?",
+          "criteria": [
+            "Describe relevant routine activities with time expressions.",
+            "State a suitable alternative time.",
+            "Respond to the other person's needs.",
+            "Confirm non-overlapping arrangements."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-02/AI-CONVERSATION-HOTEL",
+      "lessonId": "SPE-A2-02",
+      "level": "A2",
+      "title": "Ask hotel reception about a missing towel",
+      "shared": [
+        "Fictional hotel guest has checked in. The room should have two bath towels, but only one is there. Reception has spare towels and can ask housekeeping to bring another; no guaranteed delivery time unless staff explicitly proposes an uncertain estimate. Room identifier is a fictional Room 21, not a real address."
+      ],
+      "roles": [
+        {
+          "id": "guest",
+          "label": "Hotel guest",
+          "card": "You're in fictional Room 21. There is only one bath towel for two guests. Ask reception for another towel.",
+          "opening": "Excuse me. Could I ask about something in my room?",
+          "criteria": [
+            "Explain the missing item clearly.",
+            "Give a relevant detail such as the fictional room or number of towels.",
+            "Ask politely for a useful solution.",
+            "Respond appropriately to the offer or clarification."
+          ]
+        },
+        {
+          "id": "hotel-staff",
+          "label": "Hotel receptionist",
+          "card": "You can ask housekeeping to bring a spare bath towel. Clarify the room only if it isn't given; don't promise an exact arrival time.",
+          "opening": "Good evening. How can I help you?",
+          "criteria": [
+            "Understand the problem without asking redundant questions.",
+            "Give a relevant detail or explanation.",
+            "Offer a feasible solution politely.",
+            "Confirm the fictional room/next step or respond to a follow-up."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-02/AI-CONVERSATION-EXCHANGE",
+      "lessonId": "SPE-A2-02",
+      "level": "A2",
+      "title": "Exchange a shirt for the right size",
+      "shared": [
+        "Fictional clothing shop: a shirt bought yesterday is unworn, with its tag and receipt. Store's fictional policy allows size exchanges within 14 days with those conditions. Same style and colour available in size L. No personal data, real prices or payment details required."
+      ],
+      "roles": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "card": "You bought a medium shirt yesterday. It is too small. You have the receipt and it still has its tag. Ask to exchange it for a large.",
+          "opening": "Hello. Could I exchange this shirt, please?",
+          "criteria": [
+            "Explain the problem with the shirt.",
+            "Provide useful details such as size, receipt or condition.",
+            "Ask politely for a specific exchange.",
+            "Respond to the staff's answer or next step."
+          ]
+        },
+        {
+          "id": "shop-assistant",
+          "label": "Shop assistant",
+          "card": "The fictional exchange policy is 14 days with receipt, unworn and tagged. A large shirt in the same style is available. Help the customer exchange it.",
+          "opening": "Hello. What can I help you with?",
+          "criteria": [
+            "Understand the size problem.",
+            "Ask only for genuinely missing information needed for the stated policy.",
+            "Offer the available size and explain the next step politely.",
+            "Respond to the customer's confirmation or follow-up."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-A2-02/AI-CONVERSATION-RESTAURANT",
+      "lessonId": "SPE-A2-02",
+      "level": "A2",
+      "title": "Order a suitable meal after checking an ingredient",
+      "shared": [
+        "Fictional restaurant menu visible to the customer: tomato soup £5, vegetable pasta £10, tea £2. Staff knows the soup is made with chicken stock; the vegetable pasta has no meat or chicken stock. These are menu facts for this roleplay, not dietary or medical advice. No allergy or safety guarantees required."
+      ],
+      "roles": [
+        {
+          "id": "diner",
+          "label": "Diner",
+          "card": "You don't eat meat and are interested in the tomato soup. The menu does not list the stock. Ask whether it contains meat or chicken stock and choose a suitable alternative if needed. You may order a drink.",
+          "opening": "Excuse me. Could I ask about the tomato soup?",
+          "criteria": [
+            "Explain the relevant food preference simply.",
+            "Ask a genuine ingredient question that the menu does not answer.",
+            "Request or order a suitable alternative politely.",
+            "Respond to the waiter's confirmation."
+          ]
+        },
+        {
+          "id": "waiter",
+          "label": "Waiter",
+          "card": "The soup is made with chicken stock; the vegetable pasta contains no meat or chicken stock in this fictional recipe. The customer can see the printed prices. Help them decide and confirm their order.",
+          "opening": "Hello! Are you ready to order, or do you have a question about the menu?",
+          "criteria": [
+            "Understand the diner's question or preference.",
+            "Answer the ingredient question accurately using known menu facts.",
+            "Offer a suitable available alternative if needed.",
+            "Confirm the chosen item naturally."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-01/AI-CONVERSATION-STUDY-NOTES",
+      "lessonId": "SPE-B1-01",
+      "level": "B1",
+      "title": "Discuss printed or digital notes for a study group",
+      "shared": [
+        "A fictional study group can share either printed notes (easy to annotate without a device, require printing) or digital notes (easy to update and share, require a device). Both are available. No evidence one method is universally better."
+      ],
+      "roles": [
+        {
+          "id": "paper",
+          "label": "Group member A",
+          "card": "You prefer printed notes because you can annotate without looking at a screen. Explain why that matters and listen to the other view.",
+          "opening": "I think printed notes might work better for our group. What do you think?",
+          "criteria": [
+            "State a clear position.",
+            "Support it with a concrete reason/example.",
+            "Respond directly to a relevant follow-up.",
+            "Acknowledge a valid advantage of the other approach."
+          ]
+        },
+        {
+          "id": "digital",
+          "label": "Group member B",
+          "card": "You prefer digital notes because one shared copy is easy to update. Consider the benefits of printed notes if raised.",
+          "opening": "I'd lean towards digital notes because we could all see the latest version. What's your view?",
+          "criteria": [
+            "State a clear position.",
+            "Support it with a concrete reason/example.",
+            "Respond directly to a relevant follow-up.",
+            "Acknowledge a valid advantage of the other approach."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-01/AI-CONVERSATION-FAMILY-MEAL",
+      "lessonId": "SPE-B1-01",
+      "level": "B1",
+      "title": "Discuss plans for a family meal",
+      "shared": [
+        "Two fictional family members are planning a Sunday meal. Cooking at home allows them to choose dishes but takes preparation and cleaning. Takeaway saves preparation time but might cost more. No real prices or nutritional claims."
+      ],
+      "roles": [
+        {
+          "id": "cook",
+          "label": "Family member A",
+          "card": "You prefer cooking at home because everyone can choose a dish and help. Explain your view and consider whether time matters.",
+          "opening": "I'd like us to cook at home on Sunday. How do you feel about that?",
+          "criteria": [
+            "State a clear preference.",
+            "Explain why it matters with a concrete example.",
+            "Respond to a concern or follow-up.",
+            "Acknowledge one genuine advantage of the alternative."
+          ]
+        },
+        {
+          "id": "takeaway",
+          "label": "Family member B",
+          "card": "You prefer picking up a takeaway because Sunday is busy and it reduces preparation time. Listen to the other preference.",
+          "opening": "I've got a busy Sunday, so I was thinking of getting a takeaway. What do you think?",
+          "criteria": [
+            "State a clear preference.",
+            "Support it with a concrete reason/example.",
+            "Respond to the other person's reason or concern.",
+            "Acknowledge a genuine advantage of cooking at home."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-01/AI-CONVERSATION-WORK-UPDATE",
+      "lessonId": "SPE-B1-01",
+      "level": "B1",
+      "title": "Discuss how a team should share weekly updates",
+      "shared": [
+        "A fictional small office team is choosing between a 15-minute weekly meeting and a short written update. Meeting allows immediate questions but everyone must attend together. Written update can be read flexibly but may need follow-up messages. Both feasible; no decision yet."
+      ],
+      "roles": [
+        {
+          "id": "meeting",
+          "label": "Colleague who prefers a meeting",
+          "card": "You prefer a short meeting because questions can be answered immediately. Consider the scheduling inconvenience.",
+          "opening": "I think a short weekly meeting could help us stay on the same page. What's your view?",
+          "criteria": [
+            "State your position clearly.",
+            "Give a practical reason and example.",
+            "Respond directly to the other person's point.",
+            "Acknowledge a relevant drawback or benefit of the other option."
+          ]
+        },
+        {
+          "id": "written",
+          "label": "Colleague who prefers a written update",
+          "card": "You prefer written updates because colleagues can read them at a convenient time. Consider when face-to-face questions might help.",
+          "opening": "I'd prefer a short written update so people can read it when they're free. What do you think?",
+          "criteria": [
+            "State your position clearly.",
+            "Give a practical reason and example.",
+            "Respond directly to a follow-up or contrasting reason.",
+            "Acknowledge a valid advantage or limitation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-02/AI-CONVERSATION-HOTEL-CHOICE",
+      "lessonId": "SPE-B1-02",
+      "level": "B1",
+      "title": "Compare two places to stay",
+      "shared": [
+        "Fictional one-night trip. Hotel A costs £65 and is a 15-minute walk from the event venue. Hotel B costs £95 and is a 3-minute walk. Both have a private room and breakfast included; both are available. Shared facts are visible, do not ask already-known prices merely to practise them."
+      ],
+      "roles": [
+        {
+          "id": "save",
+          "label": "Traveller A",
+          "card": "You lean towards the cheaper hotel to leave more money for the trip. Walking 15 minutes is normally fine. Discuss whether proximity might matter.",
+          "opening": "Hotel A is thirty pounds cheaper. Which one would you choose?",
+          "criteria": [
+            "Compare cost and location using the listed facts.",
+            "State a preference and why the criteria matter.",
+            "Acknowledge an advantage of the other booking.",
+            "Respond to a changed condition or relevant concern."
+          ]
+        },
+        {
+          "id": "near",
+          "label": "Traveller B",
+          "card": "You lean towards the closer hotel because you expect to return late after the event. Consider the £30 difference.",
+          "opening": "I'd prefer the one nearer the venue, but it is more expensive. What matters most to you?",
+          "criteria": [
+            "Compare cost and location using the listed facts.",
+            "Support a preference with a relevant reason.",
+            "Acknowledge the cheaper hotel's advantage.",
+            "Respond to a relevant condition or follow-up."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-02/AI-CONVERSATION-LAPTOP-CHOICE",
+      "lessonId": "SPE-B1-02",
+      "level": "B1",
+      "title": "Compare two laptops for everyday study",
+      "shared": [
+        "Fictional store comparison card: Laptop A costs £400, weighs 1.6 kg, listed battery life up to 7 hours. Laptop B costs £550, weighs 1.2 kg, listed battery life up to 10 hours. Both meet the fictional learner's basic study needs. Listed battery figures are estimates, not guaranteed actual performance. No brands or buying advice."
+      ],
+      "roles": [
+        {
+          "id": "price",
+          "label": "Friend A",
+          "card": "You lean towards Laptop A because it covers your basic needs and costs less. Consider whether carrying it every day changes the choice.",
+          "opening": "Both laptops meet the basic requirements, but A is cheaper. What would you pick?",
+          "criteria": [
+            "Compare price and practical portability/battery information.",
+            "Give a supported preference.",
+            "Acknowledge an advantage of the other model.",
+            "Respond to a relevant question or condition without claiming guaranteed battery life."
+          ]
+        },
+        {
+          "id": "portable",
+          "label": "Friend B",
+          "card": "You lean towards Laptop B because you carry a laptop between classes. Acknowledge its higher price and uncertainty of stated battery figures.",
+          "opening": "B is lighter, which could be useful for carrying to class. Is the extra cost worth it?",
+          "criteria": [
+            "Compare price and at least one practical feature.",
+            "Support a preference in context.",
+            "Acknowledge the cheaper option's advantage.",
+            "Respond to a changed condition or concern using the listed information cautiously."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-02/AI-CONVERSATION-COURSE-CHOICE",
+      "lessonId": "SPE-B1-02",
+      "level": "B1",
+      "title": "Compare two evening language courses",
+      "shared": [
+        "Fictional course card: online course on Tuesdays 18:30–19:30, £60 for six sessions, no travel, live teacher. In-person course on Thursdays 18:30–19:30, £90 for six sessions, 20-minute journey, live teacher and in-room pair practice. Both match the target level. Prices and formats known."
+      ],
+      "roles": [
+        {
+          "id": "online",
+          "label": "Learner A",
+          "card": "You lean towards online because you want to save time after work. Consider whether in-room pair practice is important.",
+          "opening": "The online course would save us some travel time. Which course appeals to you?",
+          "criteria": [
+            "Compare both courses by cost, time or format.",
+            "Give a preference supported by a relevant reason.",
+            "Acknowledge a useful advantage of the other course.",
+            "Respond to a relevant changed condition or follow-up."
+          ]
+        },
+        {
+          "id": "classroom",
+          "label": "Learner B",
+          "card": "You lean towards the classroom course because you enjoy practising directly with others. Consider cost, journey and schedule.",
+          "opening": "I like the idea of practising with people in the classroom. How do you feel about the extra cost?",
+          "criteria": [
+            "Compare both courses by cost, time or format.",
+            "Support a preference with a practical reason.",
+            "Acknowledge the online course's benefit.",
+            "Respond to a relevant follow-up or changed condition."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-03/AI-CONVERSATION-WRONG-DELIVERY",
+      "lessonId": "SPE-B1-03",
+      "level": "B1",
+      "title": "Resolve a wrong delivery by phone",
+      "shared": [
+        "Fictional order reference DEMO-17: customer ordered two boxes of tea, received two boxes of coffee. The unopened goods can be exchanged; support may offer a replacement after checking the demo order and arrange return instructions. No real addresses, order codes, payment details or actual logistics."
+      ],
+      "roles": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "card": "You need the tea you ordered, but coffee arrived. It is unopened. Explain the problem and ask for a practical next step; fictional reference DEMO-17 if necessary.",
+          "opening": "Hello. I'm calling because I've received the wrong items.",
+          "criteria": [
+            "Explain the mismatch precisely.",
+            "Explain why it matters or what outcome you need.",
+            "Suggest or request a feasible resolution with a reason.",
+            "Respond to support's relevant question or return instructions."
+          ]
+        },
+        {
+          "id": "support",
+          "label": "Customer-support agent",
+          "card": "DEMO-17 shows two boxes of tea ordered. The received coffee can be returned unopened; offer a replacement and explain the next step without promising a real delivery time.",
+          "opening": "Hello. Thanks for calling. What seems to be the problem with your order?",
+          "criteria": [
+            "Clarify and acknowledge the mismatch using communicated facts.",
+            "Explain any relevant requirement for resolving it.",
+            "Offer a realistic exchange/return action and next step.",
+            "Respond to the customer's concern without inventing a guarantee."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-03/AI-CONVERSATION-WASHER-REPAIR",
+      "lessonId": "SPE-B1-03",
+      "level": "B1",
+      "title": "Arrange help for a washing machine that will not start",
+      "shared": [
+        "Fictional rental home. Washing machine does not start when the normal start button is pressed; no warning lights or technical diagnosis supplied. Building maintenance can inspect tomorrow morning or Friday afternoon, but cannot promise repair until inspected. Do not give DIY electrical/repair instructions."
+      ],
+      "roles": [
+        {
+          "id": "resident",
+          "label": "Resident",
+          "card": "The washing machine will not start. You normally wash clothes today and need to arrange an inspection. You're home tomorrow from 9 to 12 and Friday after 4.",
+          "opening": "Hello. I'd like to report a problem with the washing machine.",
+          "criteria": [
+            "Describe the symptom specifically without guessing the cause.",
+            "Explain the practical effect or constraint.",
+            "Request a feasible inspection with a reason.",
+            "Respond to a relevant scheduling or service question."
+          ]
+        },
+        {
+          "id": "maintenance",
+          "label": "Maintenance coordinator",
+          "card": "The inspection windows are tomorrow morning or Friday afternoon. You can offer an inspection and not guarantee a diagnosis or repair. Ask availability only if needed.",
+          "opening": "Hello. How can I help with the maintenance request?",
+          "criteria": [
+            "Clarify the symptom and practical constraint if needed.",
+            "Distinguish an inspection from a confirmed repair.",
+            "Offer a feasible appointment or next step.",
+            "Answer the resident's concern honestly, without inventing a diagnosis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPE-B1-03/AI-CONVERSATION-WORK-HANDOFF",
+      "lessonId": "SPE-B1-03",
+      "level": "B1",
+      "title": "Improve a missed work handover",
+      "shared": [
+        "Two fictional colleagues noticed a weekly handover was incomplete because tasks were described in separate messages. The new shift spent time finding updates. They may propose a small shared checklist or a clear named handover responsibility; neither can approve company-wide policy. No real company or confidential details."
+      ],
+      "roles": [
+        {
+          "id": "colleague-a",
+          "label": "Colleague starting the next shift",
+          "card": "You spent extra time looking through messages for task updates. You think a shared checklist might help. Discuss a realistic next step.",
+          "opening": "I had trouble finding all the updates at the start of my shift. Can we work out a better way to hand things over?",
+          "criteria": [
+            "Describe the problem specifically and its effect.",
+            "Propose a realistic small change.",
+            "Give a reason why the change might help.",
+            "Respond to a concern about time or extra work."
+          ]
+        },
+        {
+          "id": "colleague-b",
+          "label": "Colleague finishing the previous shift",
+          "card": "You agree the messages were hard to follow. You are concerned a long checklist would take too much time. Suggest a short list of essential items and a trial.",
+          "opening": "I noticed the handover was a bit scattered, too. What do you think would help?",
+          "criteria": [
+            "Acknowledge or clarify the practical problem and effect.",
+            "Propose or adapt a feasible change.",
+            "Explain why it might work without promising results.",
+            "Respond constructively to a stated concern or suggestion."
+          ]
+        }
+      ]
+    }
+  ]
+}

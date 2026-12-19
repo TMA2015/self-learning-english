@@ -143,7 +143,7 @@ const {source:curriculum,manifest:activeRelease}=require('../scripts/active-rele
 const rights=require('../content/audio-rights-register.json');
 const rightsByPath=new Map(rights.entries.map(e=>[e.asset_path,e]));
 const listeningManifest = {...require('../content/foundation-audio.json')};
-for(const version of (activeRelease.version==='1.42.0'?['1.41.0','1.42.0']:activeRelease.version==='1.41.0'?['1.41.0']:[])){
+for(const version of (['1.42.0','1.42.1'].includes(activeRelease.version)?['1.41.0','1.42.0']:activeRelease.version==='1.41.0'?['1.41.0']:[])){
  for(const [id,recording] of Object.entries(require('../content/foundation-audio-'+version+'.json'))){
   assert(!Object.hasOwn(listeningManifest,id),'Audio overlay must not overwrite a historical recording: '+id);
   listeningManifest[id]=recording;

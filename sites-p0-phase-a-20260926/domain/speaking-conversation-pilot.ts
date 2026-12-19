@@ -1,11 +1,12 @@
-import source from '../content/speaking-conversation-r1.json';
+import previousSource from '../content/speaking-conversation-r1.json';
+import source from '../content/speaking-conversation-1.42.1.json';
 import type {FirebaseAILogicGenerateInput,FirebaseAILogicTransport} from '../infrastructure/ai/firebase-ai-logic-provider';
 
 export type ConversationRole={id:string;label:string;card:string;opening:string;criteria:readonly string[]};
 export type ConversationScenario={id:string;lessonId:string;level:string;title:string;shared:readonly string[];roles:readonly ConversationRole[]};
 export const conversationScenarios:readonly ConversationScenario[]=source.scenarios;
 export const MAX_LEARNER_TURNS=6,MAX_REPLY=300;
-export function conversationsFor(lessonId:string,version:string){return version===source.version?conversationScenarios.filter(s=>s.lessonId===lessonId):[]}
+export function conversationsFor(lessonId:string,version:string){return (version===source.version||version===previousSource.version)?conversationScenarios.filter(s=>s.lessonId===lessonId):[]}
 export type PilotTurn={learner:string;partner:string};
 export type PilotCriterion={criterion:number;status:'observed'|'not-yet'|'not-observable';evidence:string;tip:string};
 export type PilotCorrection={original:string;revised:string;why:string};

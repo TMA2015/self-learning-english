@@ -1,0 +1,545 @@
+{
+  "packet": "SLE-1.0-AUTHENTICITY-20261219-R0",
+  "baseMain": "7d0c977e32691a96cf81dfa33c268881a40aa54c",
+  "baseTree": "5c3ee6df888e0a8e6a3a391f02742e99b7361073",
+  "baseCurriculum": "1.42.0",
+  "operations": [
+    {
+      "path": [
+        "lessons",
+        "VOC-A1-02",
+        "activities",
+        3,
+        "prompt"
+      ],
+      "before": "If you never walk to school, you walk there ___.",
+      "after": "Ben says, “I never walk to school.” How often does Ben walk to school?"
+    },
+    {
+      "path": [
+        "lessons",
+        "VOC-A1-02",
+        "activities",
+        3,
+        "options",
+        2,
+        "text"
+      ],
+      "before": "on no days",
+      "after": "Not at all."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-A2-02",
+        "activities",
+        0,
+        "options",
+        0,
+        "text"
+      ],
+      "before": "They wanted the event to be free to share stories.",
+      "after": "They wanted everyone to share stories without spending money."
+    },
+    {
+      "path": [
+        "lessons",
+        "VOC-A1-06",
+        "activities",
+        2,
+        "prompt"
+      ],
+      "before": "At a picnic, Dan uses a camera to make pictures of the trees. What does Dan do?",
+      "after": "At a picnic, Dan points his camera at some trees and presses the button. Which phrase describes this activity?"
+    },
+    {
+      "path": [
+        "lessons",
+        "VOC-A1-06",
+        "activities",
+        2,
+        "feedback",
+        "explanation_en"
+      ],
+      "before": "Take photos means make photographs with a camera; draw pictures uses a different method. B and C describe different activities. Repair: think camera → take photos, pencil → draw pictures.",
+      "after": "You take photos with a camera. You draw pictures with a pencil or pen. Reading comics and playing football are different activities."
+    },
+    {
+      "path": [
+        "lessons",
+        "VOC-A2-03",
+        "activities",
+        0,
+        "prompt"
+      ],
+      "before": "At a shop, which question asks for the price?",
+      "after": "You want to buy a notebook, but it has no price label. What would you ask the shop assistant?"
+    },
+    {
+      "path": [
+        "lessons",
+        "GRA-A2-12",
+        "activities",
+        9,
+        "prompt"
+      ],
+      "before": "A friend says, “I keep forgetting my homework.” Which response is the best advice?",
+      "after": "A friend says, “I keep leaving my homework at home.” Which response gives correctly formed advice?"
+    },
+    {
+      "path": [
+        "lessons",
+        "GRA-A2-12",
+        "activities",
+        9,
+        "options",
+        0,
+        "text"
+      ],
+      "before": "You should put a reminder in your school bag.",
+      "after": "You should put it in your school bag the night before."
+    },
+    {
+      "path": [
+        "lessons",
+        "GRA-A2-12",
+        "activities",
+        9,
+        "options",
+        1,
+        "text"
+      ],
+      "before": "You should forgetting it again.",
+      "after": "You should putting it in your school bag the night before."
+    },
+    {
+      "path": [
+        "lessons",
+        "GRA-A2-12",
+        "activities",
+        9,
+        "options",
+        2,
+        "text"
+      ],
+      "before": "You must forgot it.",
+      "after": "You should puts it in your school bag the night before."
+    },
+    {
+      "path": [
+        "lessons",
+        "GRA-A2-12",
+        "activities",
+        9,
+        "options",
+        3,
+        "text"
+      ],
+      "before": "You should to put a reminder.",
+      "after": "You should to put it in your school bag the night before."
+    },
+    {
+      "path": [
+        "lessons",
+        "GRA-B1-05",
+        "activities",
+        9,
+        "prompt"
+      ],
+      "before": "The roads are wet, but I didn't see the weather earlier. It ___ be raining somewhere nearby.",
+      "after": "Dark clouds are covering the hills, but I can’t see the valley from here. It ___ be raining there."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-B1-03",
+        "reading_asset",
+        "body"
+      ],
+      "before": "Study apps can make it easier to organise homework. A learner can record a deadline, divide a large task into smaller steps and receive reminders before work is due. Some apps also show how much time has been spent on different subjects. These features can be useful, especially when several assignments have to be managed at once. However, an app cannot always decide what a learner should do next. A difficult maths problem may need more time than the original plan allowed, while a familiar vocabulary exercise may take less. Learners also differ: one person may work well with frequent reminders, while another may find them distracting. For this reason, a study plan should be treated as a guide rather than a set of fixed instructions. Checking progress is still valuable, but learners need to adjust the plan when the evidence changes. An app can support that process by making deadlines and study patterns visible. The final decision, though, still belongs to the learner.",
+      "after": "Study apps can make it easier to organise homework. A learner can record a deadline, divide a large task into smaller steps and receive reminders before work is due. Some apps also show how much time has been spent on different subjects. These features can be useful, especially when several assignments have to be managed at once.\n\nHowever, an app cannot always decide what a learner should do next. A difficult maths problem may need more time than the original plan allowed, while a familiar vocabulary exercise may take less. Learners also differ: one person may work well with frequent reminders, while another may find them distracting.\n\nFor this reason, a study plan should be treated as a guide rather than a set of fixed instructions. Checking progress is still valuable, but learners need to adjust the plan when the evidence changes. An app can support that process by making deadlines and study patterns visible. The final decision, though, still belongs to the learner."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-B1-08",
+        "examples",
+        0
+      ],
+      "before": "DIFFERENT ISSUE — WATER STATION: Position → written evidence → spoken qualification → practical evaluation plan.",
+      "after": "DIFFERENT ISSUE — WATER STATION (independent teaching example, not the assessed room pilot). Written note: 28 of 40 survey respondents said they were interested in a refill station. Water jugs would be cheaper to set up. Printed sample of a spoken comment from the caretaker: “A refill station would need daily cleaning, so we need to know who would do that.”"
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-B1-08",
+        "examples",
+        1
+      ],
+      "before": "MODEL: I recommend a trial because many surveyed students showed interest. However, the survey cannot prove how regularly it will be used. Check maintenance needs and evaluate usage before full rollout.",
+      "after": "MODEL: I would trial a refill station because 28 of 40 survey respondents showed interest. Water jugs would be cheaper, and the caretaker pointed out that the station would need daily cleaning. Interest does not prove regular use. I would count refills and record cleaning time before making a permanent decision."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-B1-08",
+        "examples",
+        2
+      ],
+      "before": "SELF-CHECK: Quote evidence accurately, represent alternatives fairly, include a limitation and propose a realistic follow-up.",
+      "after": "SELF-CHECK: Compare the two options, attribute the written and spoken points separately, acknowledge a limitation and suggest a realistic follow-up. The printed teaching comment does not count as Listening evidence; use the actual audio for the assessed task."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-06",
+        "explanation",
+        "en"
+      ],
+      "before": "Topic: a fictional Sports Day snack table. Task: ask a helper politely for one or two menu items. Must include an item, the correct quantity, a courteous request and a friendly thanks. Boundary: about 25–40 words with no real names, addresses or contact details. Brainstorm the items and quantities from the menu in REA-A1-06; outline the greeting, request and thanks; draft and self-check. The independent museum map example below is not a model answer to this assessment. Your original Writing answer remains pending trusted review and has zero automatic semantic or CEFR assessment weight.",
+      "after": "Topic: a fictional Sports Day snack table. Task: send a short written pre-order to a snack-table helper for one or two menu lines. Must include an item, the correct quantity, a courteous request and a friendly thanks. Boundary: about 10–25 words as flexible planning guidance with no real names, addresses or contact details. Brainstorm the items and quantities from the menu in REA-A1-06; outline the greeting, request and thanks; draft and self-check. The independent museum map example below is not a model answer to this assessment. Your original Writing answer remains pending trusted review and has zero automatic semantic or CEFR assessment weight."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-06",
+        "activities",
+        0,
+        "prompt"
+      ],
+      "before": "Write 25–40 words to a fictional helper at the Sports Day Snack Table. Ask politely for items shown on the menu, state the quantities and thank the helper. Do not use real personal details.",
+      "after": "The Sports Day snack table is taking written orders before Saturday. Write a short note to the helper. Ask politely for one or two menu lines, state the quantities and thank the helper. About 10–25 words is a guide, not a target you must fill. Do not use real personal details."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-06",
+        "activities",
+        0,
+        "word_range_guidance",
+        "min"
+      ],
+      "before": 25,
+      "after": 10
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-06",
+        "activities",
+        0,
+        "word_range_guidance",
+        "max"
+      ],
+      "before": 40,
+      "after": 25
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-A2-09",
+        "reading_asset",
+        "body"
+      ],
+      "before": "SOURCE 1 — HARBOUR MARKET: CLUB PICNIC RECEIPT\n\n1 carton of juice — $4 each — $4\n2 bags of rice — $3 each — $6\n3 packs of paper cups — $2 each — $6\nTOTAL PAID: $16\n\nSOURCE 2 — CUSTOMER MESSAGE\n\nHello. I ordered two packs of paper cups, and I received two, but my receipt lists three. We have some rice for the picnic, but we don't have any spare cup packs. We don't need much more juice. Could you check how many cup packs you charged us for, please? I think the total should be lower. Thank you.",
+      "after": "SOURCE 1 — HARBOUR MARKET: CLUB PICNIC RECEIPT\n\n1 carton of juice — $4 each — $4\n2 bags of rice — $3 each — $6\n3 packs of paper cups — $2 each — $6\nTOTAL PAID: $16\n\nSOURCE 2 — MESSAGE FROM THE CUSTOMER TO THE PICNIC ORGANISER\n\nHi! I picked up our order from Harbour Market. I ordered two packs of paper cups and received two, but the receipt lists three. We have some rice for the picnic, but we don't have any spare cup packs. We don't need much more juice. Could you ask the shop to check the cup charge, please? I think the total should be lower. Thanks!"
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-A2-09",
+        "activities",
+        3,
+        "options",
+        1,
+        "text"
+      ],
+      "before": "Add another bag of rice to the bill.",
+      "after": "Change the cup line to two packs but keep the total at $16."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-A2-09",
+        "activities",
+        3,
+        "options",
+        2,
+        "text"
+      ],
+      "before": "Increase the juice price because the customer has some rice.",
+      "after": "Remove one bag of rice from the receipt instead."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-A2-09",
+        "activities",
+        3,
+        "options",
+        3,
+        "text"
+      ],
+      "before": "Request a different shirt size.",
+      "after": "Ask for a refund for all three cup packs."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-A2-09",
+        "activities",
+        3,
+        "feedback",
+        "explanation_en"
+      ],
+      "before": "The receipt overstates the number of cup packs by one at $2 per pack. The supported correction is narrowly limited to the cup quantity. Other actions introduce unrelated purchases. Next step: Name the item, mismatch and correction in one sentence.",
+      "after": "The receipt includes one extra cup pack at $2. Correct the quantity to two and reduce the total by $2; do not change the rice line or refund cups that were received."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-08",
+        "explanation",
+        "en"
+      ],
+      "before": "Topic: a fictional club purchase with a billing error. Task: write a courteous message requesting a corrected receipt. Must include what the receipt shows, what was ordered and received, the requested correction and an appropriate closing. Boundary: about 55–80 words; do not include real order numbers, payment details or personal information. Before drafting, reread the receipt and message in REA-A2-09, then brainstorm and outline evidence-supported points. Compare your draft with an unrelated ticket-desk example below, not an answer to the picnic task. Keep the response pending trusted review; word count alone is not a score, and no automatic CEFR proficiency claim is earned.",
+      "after": "Topic: a fictional club purchase with a billing error. Task: as the picnic organiser, use the customer’s message to write a courteous request to the shop for a corrected receipt. Must include what the receipt shows, what was ordered and received, the requested correction and an appropriate closing. Boundary: about 30–55 words; do not include real order numbers, payment details or personal information. Before drafting, reread the receipt and message in REA-A2-09, then brainstorm and outline evidence-supported points. Compare your draft with an unrelated ticket-desk example below, not an answer to the picnic task. Keep the response pending trusted review; word count alone is not a score, and no automatic CEFR proficiency claim is earned."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-08",
+        "activities",
+        0,
+        "prompt"
+      ],
+      "before": "Write 55–80 words to Harbour Market about the club's picnic order. Explain the difference between the cup packs on the receipt and the packs ordered/received; request a clear correction and finish politely. Do not include real personal information.",
+      "after": "You are the picnic organiser and have received the customer’s message in REA-A2-09. Write to Harbour Market about the club’s order. Explain the difference between the cup packs on the receipt and the packs ordered and received, request a clear correction, and close politely. About 30–55 words is a guide, not a grade. Do not include real personal information."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-08",
+        "activities",
+        0,
+        "word_range_guidance",
+        "min"
+      ],
+      "before": 55,
+      "after": 30
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-08",
+        "activities",
+        0,
+        "word_range_guidance",
+        "max"
+      ],
+      "before": 80,
+      "after": 55
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-07",
+        "activities",
+        0,
+        "prompt"
+      ],
+      "before": "Write 35–50 words to a fictional City Museum helper. Ask politely (1) where to return the audio guide and (2) what languages the guide offers. Include one correct instruction from the museum cards and thank the helper. Do not invent the missing answers or use real personal information.",
+      "after": "You are planning a visit to City Museum and want to use an audio guide. Write a short message to the museum help desk. Ask politely (1) where to return the audio guide and (2) what languages it offers. Mention one instruction you understand and will follow, and thank the helper. About 20–40 words is a guide. Do not invent the missing answers or use real personal information."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-07",
+        "activities",
+        0,
+        "word_range_guidance",
+        "min"
+      ],
+      "before": 35,
+      "after": 20
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-07",
+        "activities",
+        0,
+        "word_range_guidance",
+        "max"
+      ],
+      "before": 50,
+      "after": 40
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-07",
+        "explanation",
+        "en"
+      ],
+      "before": "CORE-1 — Goal and context: **TOPIC:** a fictional visitor at City Museum wants to borrow an audio guide. **TASK:** write a polite short message to a museum helper. **MUST INCLUDE:** greeting, TWO distinct questions about the missing exact return place and available guide languages, ONE accurate instruction you will follow, and thanks. **BOUNDARY:** approximately 35–50 words, no real name, email address, contact number, payment information or invented return location/language list. The number of words is planning guidance only.\n\nCORE-2 — Independent worked model: **Different situation, not scored:** A local chess club website says practice is on Saturday, but it does not give the finishing time or whether visitors need their own board. **Independent worked message:** ‘Hello! I want to visit the Saturday chess club. What time does practice finish? Do I need to bring my own board? I will arrive on Saturday. Thank you for your help!’ **THINKING:** The writer asks two real missing facts without guessing and uses a polite request; the club example does not supply museum answers.\n\nCORE-3 — Independent practice: Read the actual Museum SOURCE A/B in REA-A1-07. Brainstorm exactly what is missing, write a greeting and two different questions, add one accurate guide rule, and close politely. Do not put a guessed answer in your own message.\n\nCORE-4 — Feedback and next action: Self-check the 4-part task boundary and the two information gaps. This original Writing task is SAVED / PENDING TRUSTED REVIEW, not automatically awarded a Writing-quality or CEFR proficiency score; revise only after trusted feedback.",
+      "after": "CORE-1 — Goal and context: **TOPIC:** a fictional visitor is planning a visit to City Museum and wants to borrow an audio guide. **TASK:** write a polite short message to a museum helper. **MUST INCLUDE:** greeting, TWO distinct questions about the missing exact return place and available guide languages, ONE accurate instruction you will follow, and thanks. **BOUNDARY:** approximately 20–40 words, no real name, email address, contact number, payment information or invented return location/language list. The number of words is planning guidance only.\n\nCORE-2 — Independent worked model: **Different situation, not scored:** A local chess club website says practice is on Saturday, but it does not give the finishing time or whether visitors need their own board. **Independent worked message:** ‘Hello! I want to visit the Saturday chess club. What time does practice finish? Do I need to bring my own board? I will arrive on Saturday. Thank you for your help!’ **THINKING:** The writer asks two real missing facts without guessing and uses a polite request; the club example does not supply museum answers.\n\nCORE-3 — Independent practice: Read the actual Museum SOURCE A/B in REA-A1-07. Brainstorm exactly what is missing, write a greeting and two different questions, add one accurate guide rule, and close politely. Do not put a guessed answer in your own message.\n\nCORE-4 — Feedback and next action: Self-check the 4-part task boundary and the two information gaps. This original Writing task is SAVED / PENDING TRUSTED REVIEW, not automatically awarded a Writing-quality or CEFR proficiency score; revise only after trusted feedback."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-09",
+        "objectives",
+        2
+      ],
+      "before": "Write a clear and respectful organiser message using evidence from the two sources; avoid inventing completion.",
+      "after": "Write a clear and friendly catch-up message to a teammate using evidence from the two sources; avoid inventing completion."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-09",
+        "activities",
+        0,
+        "prompt"
+      ],
+      "before": "Write 70–95 words to the fictional photo club organiser. Use the chat and update in REA-A2-10. Include one true experience (ever/never), one completed action at a stated past time, one just/already completed task, one not-yet-completed task, and a realistic next action with the supplied deadline. Be clear about who did what; do not invent facts or use real personal information.",
+      "after": "A new photo club teammate missed Thursday’s chat and the organiser’s update. Write a 70–95 word catch-up so the teammate understands the members’ experience and exhibition preparation. Use the two sources in REA-A2-10. Include one true experience (ever/never), one completed action at a stated past time, one just/already completed task, one not-yet-completed task, and a realistic next action with the supplied deadline. Be clear about who did what; do not invent facts or use real personal information."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-09",
+        "explanation",
+        "en"
+      ],
+      "before": "CORE-1 — Goal and context: **TOPIC:** fictional photography club preparing for an exhibition. **TASK:** send an accurate progress message to the organiser. **MUST INCLUDE:** ONE correctly attributed experience about Tara or Sam, ONE finished event with its supplied past-time reference, ONE recently completed action with just/already, ONE action still pending with yet/not yet, and ONE feasible next action/deadline. **BOUNDARY:** approximately 70–95 words in a friendly but clear register. Do not claim the captions are already done or write real student details; word count alone is not a grade.\n\nCORE-2 — Independent worked model: **Different situation, not scored:** A community sports centre is replacing the floor signs. ‘The caretaker replaced the first sign last Friday. Staff have just checked the entrance lights, but they have not put up the new timetable yet. They plan to do that by Sunday.’ **THINKING:** last Friday is a completed dated event; just checked is a recent result; timetable not yet posted is unfinished. This is not a photo club, poster or caption task and does not leak the scored response.\n\nCORE-3 — Independent practice: Read both Photography Club sources. Brainstorm the supported experiences, past dates and statuses. Outline an opening, accurate completed work, pending work and one next action. Write an original 70–95 word message to the fictional organiser; do not add an invented task completion or personal profile.\n\nCORE-4 — Feedback and next action: After drafting, check dated past versus current relevance, already/just/yet and the fact that Tara has never joined an organised club photo walk rather than never taken outdoor photos. Save for human or independently verified optional AI review; original Writing semantic evidence weight stays ZERO pending trusted review.",
+      "after": "CORE-1 — Goal and context: **TOPIC:** fictional photography club preparing for an exhibition. **TASK:** send an accurate catch-up to a new teammate who missed the chat and organiser’s update, so they know the members’ experience and exhibition preparations. **MUST INCLUDE:** ONE correctly attributed experience about Tara or Sam, ONE finished event with its supplied past-time reference, ONE recently completed action with just/already, ONE action still pending with yet/not yet, and ONE feasible next action/deadline. **BOUNDARY:** approximately 70–95 words in a friendly but clear register. Do not claim the captions are already done or write real student details; word count alone is not a grade.\n\nCORE-2 — Independent worked model: **Different situation, not scored:** A community sports centre is replacing the floor signs. ‘The caretaker replaced the first sign last Friday. Staff have just checked the entrance lights, but they have not put up the new timetable yet. They plan to do that by Sunday.’ **THINKING:** last Friday is a completed dated event; just checked is a recent result; timetable not yet posted is unfinished. This is not a photo club, poster or caption task and does not leak the scored response.\n\nCORE-3 — Independent practice: Read both Photography Club sources. Brainstorm the supported experiences, past dates and statuses. Outline an opening, accurate completed work, pending work and one next action. Write an original 70–95 word catch-up to the fictional teammate; do not add an invented task completion or personal profile.\n\nCORE-4 — Feedback and next action: After drafting, check dated past versus current relevance, already/just/yet and the fact that Tara has never joined an organised club photo walk rather than never taken outdoor photos. Save for human or independently verified optional AI review; original Writing semantic evidence weight stays ZERO pending trusted review."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A2-09",
+        "examples",
+        1
+      ],
+      "before": "TRANSFER STRATEGY — Read both Photography Club sources. Brainstorm the supported experiences, past dates and statuses. Outline an opening, accurate completed work, pending work and one next action. Write an original 70–95 word message to the fictional organiser; do not add an invented task completion or personal profile.",
+      "after": "TRANSFER STRATEGY — Read both Photography Club sources. Brainstorm the supported experiences, past dates and statuses. Outline an opening, accurate completed work, pending work and one next action. Write an original 70–95 word catch-up to the fictional teammate; do not add an invented task completion or personal profile."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-08",
+        "objectives",
+        1
+      ],
+      "before": "Write a short friendly message with one useful question about missing information.",
+      "after": "Write a friendly message with confirmed information and one separate polite question for the person who can answer it."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-08",
+        "activities",
+        0,
+        "prompt"
+      ],
+      "before": "Write 35–50 words to a fictional new student. Use SOURCE A and SOURCE B: say when and where Monday Reading starts; say when and where Wednesday Art Club starts; explain that Art Club is different from Monday Art; and ask one polite question about a finishing time not given in the notices. Do not invent the answer or include real student names or contact details.",
+      "after": "A new student asks you about Monday Reading and Wednesday Art Club. Write a short message giving the correct start times and rooms, and explaining that Art Club is different from Monday Art. Then write one separate polite question to the teacher about the Art Club finishing time. Use SOURCE A and SOURCE B; do not invent the answer or give real personal details. About 35–50 words in total is a guide."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-08",
+        "explanation",
+        "en"
+      ],
+      "before": "CORE-1 — TOPIC: the school timetable and club notice. TASK: explain two confirmed details to a new student and ask one question. MUST INCLUDE: correct Monday Reading fact, correct Wednesday Art Club fact, the class-versus-club distinction and one missing-finish-time question. BOUNDARY: 35–50 words, friendly tone, no invented time or personal information. Word range is planning guidance, never a quality score.\n\nCORE-2 — INDEPENDENT MODEL — A town library poster says the children’s reading group begins on Saturday at 10 a.m. in the upstairs room but does not give an ending time. A useful message might say: “The reading group starts at ten on Saturday in the upstairs room. Could you tell me when it finishes?” This model does not use the school timetable.\n\nCORE-3 — Write: greeting → two accurate day/time/place details → clarify club versus class → one question. Check the day names before submitting; a friendly ending is optional.\n\nAssessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):\nSOURCE A — School morning timetable\n\nMONDAY\n8:00 a.m. — Maths — Room 2\n9:00 a.m. — Reading — Room 5\n10:15 a.m. — Art — Room 3\n\nWEDNESDAY\n8:00 a.m. — Science — Lab 1\n9:00 a.m. — Music — Room 4\n10:15 a.m. — PE — Playground\n\nAll times on this card are START times.\n\nSOURCE B — After-school club note\n\nArt Club meets on Wednesday at 3:30 p.m. in Room 3. You do not need to bring your own paint. Ask the teacher if you want to know when the club finishes. The club is separate from Monday's Art lesson.\n\nCORE-4 — Check that the message has no unsupported finishing time. Await trusted review and revise a linked copy if feedback arrives; Save/Resume must retain the original attempt and no automatic Writing CEFR claim is generated.",
+      "after": "CORE-1 — TOPIC: the school timetable and club notice. TASK: explain two confirmed details to a new student, then write one separate question to the teacher. MUST INCLUDE: correct Monday Reading fact, correct Wednesday Art Club fact, the class-versus-club distinction and one missing-finish-time question. BOUNDARY: 35–50 words in total, friendly tone, no invented time or personal information. Word range is planning guidance, never a quality score.\n\nCORE-2 — INDEPENDENT MODEL — A town library poster says the children’s reading group begins on Saturday at 10 a.m. in the upstairs room but does not give an ending time. Message to a friend: “The reading group starts at ten on Saturday in the upstairs room.” Separate question to the library: “Could you tell me when the reading group finishes, please?” This model does not use the school timetable.\n\nCORE-3 — Write: message to the new student: greeting → two accurate day/time/place details → clarify club versus class. Separate question to the teacher: ask when Art Club finishes. Check the day names before submitting; a friendly ending is optional.\n\nAssessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):\nSOURCE A — School morning timetable\n\nMONDAY\n8:00 a.m. — Maths — Room 2\n9:00 a.m. — Reading — Room 5\n10:15 a.m. — Art — Room 3\n\nWEDNESDAY\n8:00 a.m. — Science — Lab 1\n9:00 a.m. — Music — Room 4\n10:15 a.m. — PE — Playground\n\nAll times on this card are START times.\n\nSOURCE B — After-school club note\n\nArt Club meets on Wednesday at 3:30 p.m. in Room 3. You do not need to bring your own paint. Ask the teacher if you want to know when the club finishes. The club is separate from Monday's Art lesson.\n\nCORE-4 — Check that the message has no unsupported finishing time. Await trusted review and revise a linked copy if feedback arrives; Save/Resume must retain the original attempt and no automatic Writing CEFR claim is generated."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-08",
+        "examples",
+        0
+      ],
+      "before": "INDEPENDENT MODEL — A town library poster says the children’s reading group begins on Saturday at 10 a.m. in the upstairs room but does not give an ending time. A useful message might say: “The reading group starts at ten on Saturday in the upstairs room. Could you tell me when it finishes?” This model does not use the school timetable.",
+      "after": "INDEPENDENT MODEL — A town library poster says the children’s reading group begins on Saturday at 10 a.m. in the upstairs room but does not give an ending time. Message to a friend: “The reading group starts at ten on Saturday in the upstairs room.” Separate question to the library: “Could you tell me when the reading group finishes, please?” This model does not use the school timetable."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-A1-08",
+        "examples",
+        1
+      ],
+      "before": "TRANSFER STRATEGY — Write: greeting → two accurate day/time/place details → clarify club versus class → one question. Check the day names before submitting; a friendly ending is optional.",
+      "after": "TRANSFER STRATEGY — Write: message to the new student: greeting → two accurate day/time/place details → clarify club versus class. Separate question to the teacher: ask when Art Club finishes. Check the day names before submitting; a friendly ending is optional."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-B1-09",
+        "reading_asset",
+        "body"
+      ],
+      "before": "SOURCE A — Alex’s exhibition diary\n\nOn Friday afternoon, I printed the exhibition labels and put them in an envelope. That evening, I checked the guest list, but I left the envelope on the kitchen table.\nOn Saturday, I arrived at the community hall at 8:00 a.m. and discovered the labels were missing. I realised I had left the envelope at home. While I was calling my sister at 8:10, she found it on the kitchen table. She brought the envelope to the hall at 8:45. We put the labels beside the displays before visitors arrived at 9:00.\nWhen I was younger, I used to keep all exhibition materials in one folder. This year I had separated the labels from the other papers.\n\nSOURCE B — Organiser’s short report\n\nThe Saturday exhibition opened on time at 9:00 a.m. The labels were in place before the visitors came in. Alex printed the labels on Friday; his sister delivered the envelope on Saturday morning. The report does not say that Alex’s sister printed the labels or that visitors saw the temporary problem.",
+      "after": "SOURCE A — Alex’s exhibition diary\n\nOn Friday afternoon, I printed the exhibition labels and put them in an envelope. That evening, I checked the guest list, but I left the envelope on the kitchen table.\nOn Saturday, I arrived at the community hall at 8:00 a.m. and discovered the labels were missing. I realised I had left the envelope at home. While I was calling my sister at 8:10, she found it on the kitchen table. She brought the envelope to the hall at 8:45. We put the labels beside the displays before visitors arrived at 9:00.\nWhen I was younger, I used to keep all exhibition materials in one folder. This year I had separated the labels from the other papers.\n\nSOURCE B — Organiser’s short report\n\nThe Saturday exhibition opened on time at 9:00 a.m. The labels were in place before the visitors came in. Alex printed the labels on Friday; his sister delivered the envelope on Saturday morning."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-B1-10",
+        "explanation",
+        "en"
+      ],
+      "before": "CORE-1 — TOPIC: a community exhibition. TASK: give a reliable connected event account. MUST INCLUDE: Friday printing, earlier forgotten envelope, Saturday discovery, while-calling episode, 8:45 delivery and 9:00 opening. BOUNDARY: 120–160 words, clear chronological evidence with no unsupported consequences or personal data.\n\nCORE-2 — INDEPENDENT MODEL — For a charity bike ride, organisers had filled water bottles on Friday. On Saturday morning, a volunteer was checking signs when the bottles were found in a storage cupboard. The team delivered them before riders arrived. This shows earlier past and later resolution without providing wording about exhibition labels.\n\nCORE-3 — Plan four paragraphs or clear stages: prior preparation → problem discovered → explanation and response → outcome. Use past perfect only for truly earlier events; do not add a visitor reaction absent from both sources.\n\nAssessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):\nSOURCE A — Alex’s exhibition diary\n\nOn Friday afternoon, I printed the exhibition labels and put them in an envelope. That evening, I checked the guest list, but I left the envelope on the kitchen table.\nOn Saturday, I arrived at the community hall at 8:00 a.m. and discovered the labels were missing. I realised I had left the envelope at home. While I was calling my sister at 8:10, she found it on the kitchen table. She brought the envelope to the hall at 8:45. We put the labels beside the displays before visitors arrived at 9:00.\nWhen I was younger, I used to keep all exhibition materials in one folder. This year I had separated the labels from the other papers.\n\nSOURCE B — Organiser’s short report\n\nThe Saturday exhibition opened on time at 9:00 a.m. The labels were in place before the visitors came in. Alex printed the labels on Friday; his sister delivered the envelope on Saturday morning. The report does not say that Alex’s sister printed the labels or that visitors saw the temporary problem.\n\nCORE-4 — After trusted review, highlight one misleading time relation or unsupported inference and improve a revised draft; original attempt and source version remain preserved.",
+      "after": "CORE-1 — TOPIC: a community exhibition. TASK: give a reliable connected event account. MUST INCLUDE: Friday printing, earlier forgotten envelope, Saturday discovery, while-calling episode, 8:45 delivery and 9:00 opening. BOUNDARY: 120–160 words, clear chronological evidence with no unsupported consequences or personal data.\n\nCORE-2 — INDEPENDENT MODEL — For a charity bike ride, organisers had filled water bottles on Friday. On Saturday morning, a volunteer was checking signs when the bottles were found in a storage cupboard. The team delivered them before riders arrived. This shows earlier past and later resolution without providing wording about exhibition labels.\n\nCORE-3 — Plan four paragraphs or clear stages: prior preparation → problem discovered → explanation and response → outcome. Use past perfect only for truly earlier events; do not add a visitor reaction absent from both sources.\n\nAssessed source material (read before drafting; reproduced verbatim from the paired Reading lesson):\nSOURCE A — Alex’s exhibition diary\n\nOn Friday afternoon, I printed the exhibition labels and put them in an envelope. That evening, I checked the guest list, but I left the envelope on the kitchen table.\nOn Saturday, I arrived at the community hall at 8:00 a.m. and discovered the labels were missing. I realised I had left the envelope at home. While I was calling my sister at 8:10, she found it on the kitchen table. She brought the envelope to the hall at 8:45. We put the labels beside the displays before visitors arrived at 9:00.\nWhen I was younger, I used to keep all exhibition materials in one folder. This year I had separated the labels from the other papers.\n\nSOURCE B — Organiser’s short report\n\nThe Saturday exhibition opened on time at 9:00 a.m. The labels were in place before the visitors came in. Alex printed the labels on Friday; his sister delivered the envelope on Saturday morning.\n\nCORE-4 — After trusted review, highlight one misleading time relation or unsupported inference and improve a revised draft; original attempt and source version remain preserved."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-B2-04",
+        "activities",
+        5,
+        "options",
+        0,
+        "text"
+      ],
+      "before": "Shade could improve comfort; school plans further tests.",
+      "after": "Shade could improve comfort; longer trials proposed."
+    },
+    {
+      "path": [
+        "lessons",
+        "REA-B2-06",
+        "reading_asset",
+        "body"
+      ],
+      "before": "Text A — Bicycle parking trial: site count note.  \nFor four weeks, volunteers counted bicycles parked at the school's main entrance at 8:00 a.m. on each Wednesday. The average was 42 bicycles before a trial of additional parking stands and 65 during the trial. Volunteers used the same entrance and counting time, but did not record the weather, the number of students attending, or how the cyclists travelled to the school gate. The note says the counts increased while the trial was running. It does not claim that the stands alone caused the increase or that road accidents became less common.\n\nText B — Parent travel questionnaire: summary.  \nA parent association invited families to answer an optional online questionnaire about journeys to school. Ninety parents responded. Of those respondents, 54 selected “a safer crossing near the gate” as their top improvement, while 23 selected “more bicycle stands”; the others selected different ideas. This was a preference questionnaire, not a count of bicycles or a study of accidents. Families who did not answer might have different views. The association recommended examining crossing safety before making another large spending decision.\n\nQuestion format: Choose one best answer for each. Questions use only the two texts above. Options will be shuffled in the website; explanatory feedback must refer to *meaning*, not an option letter.",
+      "after": "Text A — Bicycle parking trial: site count note.  \nFor four weeks, volunteers counted bicycles parked at the school's main entrance at 8:00 a.m. on each Wednesday. The average was 42 bicycles before a trial of additional parking stands and 65 during the trial. Volunteers used the same entrance and counting time, but did not record the weather, the number of students attending, or how the cyclists travelled to the school gate. The note says the counts increased while the trial was running. It does not claim that the stands alone caused the increase or that road accidents became less common.\n\nText B — Parent travel questionnaire: summary.  \nA parent association invited families to answer an optional online questionnaire about journeys to school. Ninety parents responded. Of those respondents, 54 selected “a safer crossing near the gate” as their top improvement, while 23 selected “more bicycle stands”; the others selected different ideas. This was a preference questionnaire, not a count of bicycles or a study of accidents. Families who did not answer might have different views. The association recommended examining crossing safety before making another large spending decision."
+    },
+    {
+      "path": [
+        "lessons",
+        "WRI-B2-04",
+        "explanation",
+        "en"
+      ],
+      "before": "CORE-1 — I can tell the difference between a measured observation, a survey preference and an unsupported conclusion. I can combine two sources without claiming they prove more than they do.\n\nContext: A student council needs a fair summary before deciding how to make journeys to school easier.\n\nCORE-2 — When you compare two sources, create a four-column note: **source → what was measured or reported → the exact result → what remains unknown**. First find agreement and difference. Then write one sentence that clearly attributes each finding. An observation of more people doing something is not automatically proof that the new policy caused it; a survey of preferences does not measure actual behaviour.\n\n**Independent demonstration — classroom plants, NOT part of scored practice.**\n\n- Notice A: “In week three, five of the eight classroom plants had new leaves.” This records an observation; it does not prove which change caused the growth.\n- Notice B: “In an optional class poll, 18 of 25 respondents preferred plants near the windows.” This reports the preferences of respondents, not growth outcomes.\n- **Model thinking:** “The notices concern the same classroom but measure different things: plant growth and student preference. It would be inaccurate to write, ‘Students proved window placement makes plants grow faster.’”\n- **Typical mistake:** Treating preference as causal evidence. **Repair:** State the method and the limit alongside each claim.\n\nOriginal source evidence:\nText A — Bicycle parking trial: site count note.  \nFor four weeks, volunteers counted bicycles parked at the school's main entrance at 8:00 a.m. on each Wednesday. The average was 42 bicycles before a trial of additional parking stands and 65 during the trial. Volunteers used the same entrance and counting time, but did not record the weather, the number of students attending, or how the cyclists travelled to the school gate. The note says the counts increased while the trial was running. It does not claim that the stands alone caused the increase or that road accidents became less common.\n\nText B — Parent travel questionnaire: summary.  \nA parent association invited families to answer an optional online questionnaire about journeys to school. Ninety parents responded. Of those respondents, 54 selected “a safer crossing near the gate” as their top improvement, while 23 selected “more bicycle stands”; the others selected different ideas. This was a preference questionnaire, not a count of bicycles or a study of accidents. Families who did not answer might have different views. The association recommended examining crossing safety before making another large spending decision.\n\nQuestion format: Choose one best answer for each. Questions use only the two texts above. Options will be shuffled in the website; explanatory feedback must refer to *meaning*, not an option letter.\n\nCORE-3 — Compose an original response following the task. This is unscored pending trusted review.\n\nCORE-4 — After the five MCQs, explain each choice with the feedback above. For Writing, show an unscored checklist: (1) A observation attributed accurately; (2) B questionnaire attributed accurately; (3) non-respondent/safety or causal limit stated; (4) no invented accident claim; (5) readable synthesis. Suggest reviewing the worked example if the learner confuses *preference* with *measured outcome*. An unreviewed paragraph remains **pending review**, not “mastered.”\n\n---",
+      "after": "CORE-1 — I can tell the difference between a measured observation, a survey preference and an unsupported conclusion. I can combine two sources without claiming they prove more than they do.\n\nContext: A student council needs a fair summary before deciding how to make journeys to school easier.\n\nCORE-2 — When you compare two sources, create a four-column note: **source → what was measured or reported → the exact result → what remains unknown**. First find agreement and difference. Then write one sentence that clearly attributes each finding. An observation of more people doing something is not automatically proof that the new policy caused it; a survey of preferences does not measure actual behaviour.\n\n**Independent demonstration — classroom plants, NOT part of scored practice.**\n\n- Notice A: “In week three, five of the eight classroom plants had new leaves.” This records an observation; it does not prove which change caused the growth.\n- Notice B: “In an optional class poll, 18 of 25 respondents preferred plants near the windows.” This reports the preferences of respondents, not growth outcomes.\n- **Model thinking:** “The notices concern the same classroom but measure different things: plant growth and student preference. It would be inaccurate to write, ‘Students proved window placement makes plants grow faster.’”\n- **Typical mistake:** Treating preference as causal evidence. **Repair:** State the method and the limit alongside each claim.\n\nOriginal source evidence:\nText A — Bicycle parking trial: site count note.  \nFor four weeks, volunteers counted bicycles parked at the school's main entrance at 8:00 a.m. on each Wednesday. The average was 42 bicycles before a trial of additional parking stands and 65 during the trial. Volunteers used the same entrance and counting time, but did not record the weather, the number of students attending, or how the cyclists travelled to the school gate. The note says the counts increased while the trial was running. It does not claim that the stands alone caused the increase or that road accidents became less common.\n\nText B — Parent travel questionnaire: summary.  \nA parent association invited families to answer an optional online questionnaire about journeys to school. Ninety parents responded. Of those respondents, 54 selected “a safer crossing near the gate” as their top improvement, while 23 selected “more bicycle stands”; the others selected different ideas. This was a preference questionnaire, not a count of bicycles or a study of accidents. Families who did not answer might have different views. The association recommended examining crossing safety before making another large spending decision.\n\nCORE-3 — Compose an original response following the task. This is unscored pending trusted review.\n\nCORE-4 — Self-check your Writing with this unscored checklist: (1) A observation attributed accurately; (2) B questionnaire attributed accurately; (3) non-respondent/safety or causal limit stated; (4) no invented accident claim; (5) readable synthesis. Suggest reviewing the worked example if the learner confuses *preference* with *measured outcome*. An unreviewed paragraph remains **pending review**, not “mastered.”\n\n---"
+    },
+    {
+      "path": [
+        "scenarios",
+        "SPE-A1-01/AI-CONVERSATION-COWORKER",
+        "roles",
+        0,
+        "card"
+      ],
+      "before": "You're Jo, joining the office support team. You like tea. Introduce yourself and make one simple question.",
+      "after": "You're Jo, joining the office support team. You like tea. Introduce yourself and ask one simple question."
+    }
+  ]
+}
