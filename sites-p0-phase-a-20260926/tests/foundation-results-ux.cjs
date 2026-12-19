@@ -31,6 +31,9 @@ assert(ui.includes('!editable&&attempt&&(attempt.results?.length??0)>0'),'Do not
 assert(ui.includes('resultSummary.correct}/{resultSummary.total} · {resultSummary.percent}%'),'Visible correct/total and percent');
 assert(ui.includes('not included in the objective score'),'Open responses are excluded');
 assert(!ui.includes('These are results for this attempt, not a CEFR level.'),'Avoid repeating generic caveats on scored results');
-assert(page.includes('Understanding your results'),'A single positive score interpretation belongs on Dashboard');
+const dashboard=fs.readFileSync(path.join(root,'app/dashboard.tsx'),'utf8');
+const progress=fs.readFileSync(path.join(root,'app/practice-progress.tsx'),'utf8');
+assert(dashboard.includes('Saved practice accuracy')&&dashboard.includes('scored answers, including retakes.')&&dashboard.includes("onNavigate('progress')"),'Dashboard shows saved objective accuracy and links to detailed progress');
+assert(page.includes('view==="progress"')&&page.includes('<PracticeSummary')&&progress.includes('Understanding your results')&&progress.includes('any broader level estimate is approximate'),'Score interpretation is accessible in the current Progress view');
 assert(css.includes('.foundation-result-summary')&&css.includes('@media(max-width:600px){.foundation-result-summary'),'Result panel is responsive');
 console.log(JSON.stringify({result:'PASS',objectiveScores:['8/10 80%','10/10 100%','0/10 0%','3/4 75% + pending'],unassessedNoScore:true,persistentSkillPlayer:true,draftSaveGuard:true,browserQA:'OWNER PENDING'}));
