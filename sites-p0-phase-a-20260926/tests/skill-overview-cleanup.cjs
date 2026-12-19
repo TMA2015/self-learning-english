@@ -23,12 +23,13 @@ assert(home.includes('onNavigationGuard={registerFoundationNavigationGuard}'),
  'Existing guarded navigation must remain in place');
 
 const tab=foundation.indexOf('<div className="foundation-path" aria-label="Skill navigation">');
-const title=foundation.indexOf('className="page-heading"');
+const title=foundation.indexOf('className="page-heading foundation-skill-heading"');
 const writingAction=foundation.indexOf('className="foundation-writing-action"');
 const today=foundation.indexOf('className="panel foundation-today"');
-const recent=foundation.indexOf('foundation-recent"');
+const recent=foundation.indexOf('foundation-recent foundation-recent-compact"');
 assert(tab>=0&&tab<title&&title<writingAction&&writingAction<today&&today<recent,
  'Keep current skill page layout; move skill tabs above title, without moving the learning panels');
+assert(foundation.includes('<details className="panel foundation-recent foundation-recent-compact"'),'Recent work is available without pushing the lesson catalog down');
 assert.equal((foundation.match(/className="foundation-path"/g)||[]).length,1,
  'Do not duplicate skill tabs');
 assert(foundation.includes("entryMode!=='units'&&screen==='catalog'&&catalog?.imported"),

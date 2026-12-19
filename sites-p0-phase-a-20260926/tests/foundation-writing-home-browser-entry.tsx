@@ -10,7 +10,7 @@ const pause=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms));
 const text=(e:Element|null)=>e?.textContent?.trim().replace(/\s+/g,' ')??'';
 const wait=async(p:()=>boolean,why:string,limit=25000)=>{
  for(let i=0;i<limit/60;i++){if(p())return;await pause(60)}
- throw Error('Timeout: '+why+' current='+text(document.querySelector('main')).slice(0,220));
+ throw Error('Timeout: '+why+' current='+text(document.querySelector('main')).slice(0,220)+' route='+location.hash+' alerts='+[...document.querySelectorAll('[role=alert]')].map(text).join(' | ').slice(0,350)+' browserErrors='+__FW_BROWS_ERRORS.slice(-2).join(' | ').slice(0,400));
 };
 const button=(s:string,selector='button')=>[...document.querySelectorAll<HTMLButtonElement>(selector)].find(e=>text(e)===s||e.getAttribute('aria-label')===s);
 const click=async(s:string,selector='button')=>{
@@ -425,6 +425,8 @@ const simplifiedLesson=async()=>{
  const visible=()=>document.querySelector<HTMLElement>('.foundation-focus')!;
  const fit=()=>ensure(document.documentElement.scrollWidth<=innerWidth+3,'horizontal overflow');
  await wait(()=>text(document.querySelector('.save-status')).includes('Saved on this device'),'local browser runtime');
+ await wait(()=>document.querySelectorAll('.sle-dashboard-skill').length===7,'Dashboard has seven real skill summaries');
+ fit();
  await openLesson('Grammar',lessonId);
  const shortcut=visible().querySelector<HTMLButtonElement>('[aria-label="Practice shortcut"] button')!;
  const notes=visible().querySelector('.sle-lesson-header')!;
@@ -457,6 +459,13 @@ const simplifiedLesson=async()=>{
  }
  await click('Save draft','main button');
  await wait(()=>text(visible().querySelector('.foundation-draft-feedback')).includes('All changes saved'),'confirmed draft save');
+ const exact=history.state?.__sleAttemptId,practiceHash=location.hash;
+ ensure(typeof exact==='string'&&practiceHash.endsWith('/practice'),'practice route pins exact attempt');
+ history.back();
+ await wait(()=>history.state?.__sleAttemptId!==exact||location.hash!==practiceHash,'history moves to preceding entry');
+ await wait(()=>!button('Submit my work','main button'),'preceding lesson overview or result restored');
+ history.forward();
+ await wait(()=>history.state?.__sleAttemptId===exact&&location.hash===practiceHash&&!!button('Submit my work','main button')&&!button('Submit my work','main button')!.disabled,'Forward restores exact saved draft');
  await click('Submit my work','main button');
  await wait(()=>!!visible().querySelector('.foundation-result-summary'),'result summary');
  ensure(text(visible().querySelector('.foundation-result-summary')).includes('9/10'),'same grading result for one wrong answer');
@@ -477,6 +486,17 @@ const simplifiedLesson=async()=>{
  await wait(()=>!!bundle.querySelector('audio[src*="LIS-A2-07"]'),'canonical listening reference available');
  ensure(text(bundle).includes('does not complete or grade'),'reference audio never credits Listening');
  fit();
- return {phase:'simplifiedLesson',viewport:innerWidth,score:'9/10',errorFirst:true,allExplanations:true,guidedBeforeReview:true,sourceIdentity:true,saveConfirmed:true,overflow:document.documentElement.scrollWidth-innerWidth};
+ await navTo('Dashboard');
+ const recent=()=>[...document.querySelectorAll<HTMLButtonElement>('.sle-dashboard-recent')].find(b=>b.dataset.lessonId===lessonId&&b.dataset.attemptId===exact&&text(b.querySelector('strong'))===source.title&&!b.disabled);
+ await wait(()=>!!recent(),'Dashboard contains exact recently submitted attempt with settled catalog and navigation');
+ recent()!.click();
+ await wait(()=>location.hash===practiceHash&&history.state?.__sleAttemptId===exact,'Dashboard navigation commit to exact attempt');
+ await wait(()=>history.state?.__sleAttemptId===exact&&text(visible()?.querySelector('.foundation-result-summary')??null).includes('9/10'),'Dashboard opens exact saved result');
+ return {phase:'simplifiedLesson',attemptId:exact,historyRestored:true,viewport:innerWidth,score:'9/10',errorFirst:true,allExplanations:true,guidedBeforeReview:true,sourceIdentity:true,saveConfirmed:true,overflow:document.documentElement.scrollWidth-innerWidth};
 };
-(window as any).__SLE_FOUNDATION_HOME_QA={full,restore,responsive,skillOverview,foundationTwelve,foundationRestore,studio,studioPointerTarget,studioPointerVerify,simplifiedLesson};
+const routeReload=async(expected:string)=>{
+ await wait(()=>history.state?.__sleAttemptId===expected&&text(document.querySelector('.foundation-result-summary')).includes('9/10'),'Reload restores the exact submitted attempt');
+ if(!location.hash.endsWith('/practice'))throw Error('Reload lost practice route');
+ return {phase:'routeReload',sameAttempt:true,score:'9/10'};
+};
+(window as any).__SLE_FOUNDATION_HOME_QA={full,restore,responsive,skillOverview,foundationTwelve,foundationRestore,studio,studioPointerTarget,studioPointerVerify,simplifiedLesson,routeReload};

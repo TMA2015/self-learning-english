@@ -4,9 +4,23 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
-execFileSync(process.execPath,['node_modules/typescript/bin/tsc','domain/navigation-gate.ts','--outDir','.sites-runtime/v20-route-test','--module','commonjs','--target','es2022','--skipLibCheck'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['node_modules/typescript/bin/tsc','domain/navigation-gate.ts','domain/browser-route.ts','--outDir','.sites-runtime/v20-route-test','--module','commonjs','--target','es2022','--skipLibCheck'],{cwd:root,stdio:'inherit'});
 fs.writeFileSync(path.join(root,'.sites-runtime/v20-route-test/package.json'),'{'+'"type":"commonjs"'+'}');
 const {createNavigationGate,confirmLatestDraft}=require('../.sites-runtime/v20-route-test/navigation-gate.js');
+const {APP_VIEWS,FOUNDATION_VIEWS,browserRouteHash,parseBrowserRoute,readBrowserRoute,browserHistoryState,equalBrowserRoutes}=require('../.sites-runtime/v20-route-test/browser-route.js');
+for(const view of APP_VIEWS)assert.deepEqual(parseBrowserRoute(browserRouteHash({view})),{view});
+const route={view:'listening',lessonId:'LIS-A2-02',screen:'practice',attemptId:'saved-exact-1'};
+const hash=browserRouteHash(route),history=browserHistoryState(route,3,{});
+assert.equal(hash,'#/listening/lesson/LIS-A2-02/practice');
+assert.deepEqual(readBrowserRoute(hash,history),route);
+assert.equal(readBrowserRoute(hash,{}).attemptId,undefined);
+assert.equal(readBrowserRoute('#/listening/lesson/LIS-A2-03/practice',history).attemptId,undefined);
+assert(!equalBrowserRoutes(route,{...route,attemptId:'different-attempt'}),'Exact attempt identity must survive history');
+assert.equal(parseBrowserRoute('#/%E0%A4%A').view,'dashboard');
+assert.deepEqual(parseBrowserRoute('#/units/A2/A2-U02/lesson/LIS-A2-02/overview'),{view:'units',level:'A2',unitId:'A2-U02',lessonId:'LIS-A2-02',screen:'overview'});
+assert.deepEqual(parseBrowserRoute('#/writing-week/4/guided'),{view:'writing-week',writingWeek:4,writingStep:'guided'});
+assert(!hash.includes(route.attemptId),'No attempt identity or answer in shareable URL');
+
 const routePage=fs.readFileSync(path.join(root,'app/page.tsx'),'utf8');
 const clientPath=path.join(root,'app/home-client.tsx');
 const page=fs.readFileSync(fs.existsSync(clientPath)?clientPath:path.join(root,'app/page.tsx'),'utf8');
@@ -31,6 +45,30 @@ assert.ok(guard&&guard.indexOf('await confirmLatestDraft(')<guard.indexOf('prepa
 assert.ok(guard.includes('setError(\'Draft save failed. Stay on this lesson and retry.'),'failed saves have visible failure feedback');
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve}};
 (async()=>{
+ // Execute the actual Home guard against a stale player ref, not a reimplemented mock.
+ const body=page.split('async function confirmLeave(target:View):Promise<boolean>{')[1].split(' function applyRoute(')[0].replace('let snapshot:State','let snapshot');
+ const routeRef={current:{view:'dashboard'}},foundationNavigationGuard={current:null},dirty={current:false},latestState={current:{}};
+ let guardCalls=0,saveCalls=0;
+ foundationNavigationGuard.current=async()=>{guardCalls++;return false;};
+ const confirm=new Function('FOUNDATION_VIEWS','routeRef','foundationNavigationGuard','dirty','latestState','saveNow','setNavigating','setCourseError','return async target=>{'+body)(FOUNDATION_VIEWS,routeRef,foundationNavigationGuard,dirty,latestState,async()=>{saveCalls++;return true},()=>{},()=>{});
+ assert.equal(await confirm('grammar'),true,'A stale unmounted player must never veto Dashboard recent-work navigation');
+ assert.equal(guardCalls,0,'Do not invoke a departed player guard');
+ routeRef.current={view:'grammar'};
+ assert.equal(await confirm('dashboard'),false,'An active player that cannot save must still block navigation');
+ assert.equal(guardCalls,1);
+ dirty.current=true;routeRef.current={view:'dashboard'};
+ assert.equal(await confirm('grammar'),true,'Independent unsaved home state still saves');
+ assert.equal(saveCalls,1);
+ assert(page.includes('if(!FOUNDATION_VIEWS.has(next.view))foundationNavigationGuard.current=null'),'Clear departed guard synchronously after the accepted transition');
+ // Exact attempt identity, including an older legitimate result, remains mandatory.
+ const openBody=page.split('async function openCatalogLesson(id:string,skill:string,attemptId?:string){')[1].split(' function saveReferenceForReview(')[0].replace('skill as View','skill');
+ const foundationCatalog={imported:true,lessons:[{id:'GRA-A1-04',module:'grammar'}],attempts:[{id:'old-result',lessonId:'GRA-A1-04'},{id:'new-result',lessonId:'GRA-A1-04'}]};
+ const opened=[];const open=new Function('foundationCatalog','navigateRoute','return async (id,skill,attemptId)=>{'+openBody)(foundationCatalog,async r=>{opened.push(r);return true});
+ assert.equal(await open('GRA-A1-04','grammar','old-result'),true);
+ assert.deepEqual(opened,[{view:'grammar',lessonId:'GRA-A1-04',screen:'practice',attemptId:'old-result'}]);
+ assert.equal(await open('GRA-A1-04','grammar','missing'),false);
+ assert.equal(await open('GRA-A1-04','writing','old-result'),false);
+ assert.equal(opened.length,1,'Invalid or mismatched attempts may not navigate');
  const pendingEdit=deferred();let revision=1,writes=[];
  const latest=confirmLatestDraft(()=>revision,async()=>{writes.push(revision);if(writes.length===1)await pendingEdit.promise});
  revision=2;pendingEdit.resolve();await latest;
@@ -51,5 +89,5 @@ const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {
   const retry=await gate('other',async()=>true,value=>committed.push(value));
   assert.equal(retry,true);assert.deepEqual(committed,[route,'other'],'retry did not navigate after confirmation');
  }
- console.log('PASS: '+routes.length+' sidebar destinations wait for a save; rapid routes and failed saves stay put; retry succeeds.');
+ console.log('PASS: '+routes.length+' sidebar destinations wait for a save; stale departed guard cannot block Dashboard; exact saved result route; invalid attempts rejected; rapid routes and failed saves stay put; retry succeeds.');
 })().catch(e=>{console.error(e);process.exitCode=1});
