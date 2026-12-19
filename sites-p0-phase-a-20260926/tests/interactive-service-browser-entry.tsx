@@ -1053,7 +1053,7 @@ async function run(){
   check(JSON.stringify(await request())===r2Before,'R2 fallback mutated learner state');
  }finally{r2Root.unmount();window.fetch=blockedFetch}
  // Activation must reach the actual learner renderer, media and service.
- if(live.version==='1.42.0'){
+ if(['1.42.0','1.42.1'].includes(live.version)){
   const waitFor=async(predicate:()=>boolean,message:string,ms=15000)=>{const deadline=Date.now()+ms;while(!predicate()){if(Date.now()>deadline)throw Error(message+' '+mount.innerText.slice(-250));await pause(50)}};
   const setText=(input:HTMLTextAreaElement,value:string)=>{Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(input,value);input.dispatchEvent(new Event('input',{bubbles:true}))};
   const exactMedia=async(player:HTMLAudioElement,meta:{url:string;duration:number;sha256:string})=>{

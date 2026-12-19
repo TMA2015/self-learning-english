@@ -1,7 +1,7 @@
 import stage3 from '../content/curriculum2-stage3-runtime.json';
 import authoredUnits from '../content/sle-unit-catalog-v1.json';
 import primaryAssignments from '../content/sle-unit-navigation-map-v1.json';
-import {curriculum1BindingFor,matchesCurriculum1Package,type Curriculum1Binding} from './curriculum1-knowledge-projection';
+import {curriculum1BindingFor,matchesCurriculum1Package,matchesStage3Package,type Curriculum1Binding} from './curriculum1-knowledge-projection';
 
 /**
  * Unit navigation is a read-only index over the CURRENT course catalog.
@@ -38,7 +38,7 @@ export const UNIT_DEFINITIONS=authoredUnits.units;
 // digest. Keep the two previously unmapped historical pilot IDs unmapped for
 // older packages, and never display lessons absent from the available catalog.
 function assignmentsForProjection(projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)):Record<string,string>{
- if(projectionVersion===stage3.version&&binding?.digest===stage3.packageDigest&&matchesCurriculum1Package(projectionVersion,binding.digest,binding))return stage3.navigation;
+ if(projectionVersion&&binding&&projectionVersion===binding.version&&matchesStage3Package(projectionVersion,binding.digest))return stage3.navigation;
  return binding&&projectionVersion===binding.version&&matchesCurriculum1Package(projectionVersion,binding.digest,binding)
   ?{...assignments,...primaryAssignments.confirmed_curriculum1,...(projectionVersion==='1.41.0'?primaryAssignments.confirmed_curriculum2_batch01:{})}:assignments;
 }
