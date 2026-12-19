@@ -1,3 +1,4 @@
+import {checkSpeakingConversation} from './speaking-conversation-checks';
 import {foundationRequest} from '../infrastructure/browser/client-services';
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 import {FoundationDemo} from '../app/foundation';
@@ -700,6 +701,24 @@ async function run(){
    if(lessonId==='PRO-B1-02')check(!!mount.querySelector('[aria-label="Listen and notice (optional)"]')&&!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'B1 no artificial segmented quiz');
    await pause(1150);check(JSON.stringify(await request())===before,'Phase2 view and no-op practice create no saved attempt');
   }finally{root.unmount();window.fetch=phase2BlockedFetch}
+ }
+ qaStage('AI Conversation role contract and actual route');
+ {
+  const before=JSON.stringify(await request());
+  for(const id of ['SPE-A1-01','SPE-A2-01','SPE-A2-02','SPE-B1-01','SPE-B1-02','SPE-B1-03']){
+   const root=createRoot(mount);
+   try{
+    root.render(<Route lesson={id}/>);
+    await until(()=>!!mount.querySelector('details[aria-label="AI Conversation"]'),'AI Conversation exists on '+id);
+    const panel=mount.querySelector<HTMLDetailsElement>('details[aria-label="AI Conversation"]')!;
+    check(!panel.open&&!panel.querySelector('textarea'),'optional AI Conversation initially closed');
+    panel.querySelector('summary')!.click();
+    await until(()=>panel.querySelectorAll('select option').length===4,'four scenarios in '+id);
+    check(!panel.querySelector('textarea'),'no request or conversation starts automatically');
+   }finally{root.unmount()}
+  }
+  await checkSpeakingConversation(mount);
+  check(JSON.stringify(await request())===before,'AI Conversation has no scored/persisted evidence');
  }
  qaStage('Vocabulary direct recall and focused transfer real lesson route');
  {

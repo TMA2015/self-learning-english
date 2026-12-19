@@ -216,3 +216,26 @@
 .foundation-focus .sle-speaking-challenge .sle-speaking-self-check label {min-height:44px;align-items:center;}
 .foundation-focus .sle-speaking-challenge .sle-speaking-self-check input {margin:0;}
 .foundation-focus .sle-speaking-challenge .sle-speaking-self-check summary:focus-visible {outline:2px solid #3e7bca;outline-offset:2px;}
+
+/* Optional AI Conversation — separate from assessment and saved work. */
+.sle-conversation-launch { margin: 16px 0; border: 1px solid #dce6f1; border-radius: 12px; background: #f4f8fc; padding: 12px 14px; min-width: 0; }
+.sle-conversation-launch > summary { cursor: pointer; font-weight: 700; color: #193b61; padding: 7px 0; }
+.sle-speaking-pilot { display: grid; gap: 10px; min-width: 0; padding: 8px 0; font-size: 15px; overflow-wrap: anywhere; }
+.sle-speaking-pilot p, .sle-speaking-pilot h4 { margin: 0; }
+.sle-speaking-pilot .field { display: grid; gap: 6px; min-width: 0; }
+.sle-speaking-pilot textarea, .sle-speaking-pilot select { width: 100%; min-width: 0; box-sizing: border-box; }
+.sle-conversation-roles { display: flex; flex-wrap: wrap; gap: 10px 20px; min-width: 0; border: 0; padding: 0; }
+.sle-conversation-roles label, .sle-conversation-consent { display: flex; align-items: flex-start; gap: 8px; }
+.sle-conversation-consent input, .sle-conversation-roles input { flex: 0 0 auto; margin-top: 4px; }
+.sle-conversation-card, .sle-conversation-feedback { background: white; border: 1px solid #dce6f1; border-radius: 9px; padding: 12px; min-width: 0; }
+.sle-conversation-card summary { cursor: pointer; font-weight: 600; }
+.sle-conversation-card p, .sle-conversation-feedback p { margin: 6px 0; }
+.sle-conversation-card ul { padding-inline-start: 22px; margin: 6px 0; }
+.sle-conversation-messages { display: grid; gap: 8px; }
+.sle-conversation-messages div { display: grid; gap: 8px; }
+.sle-conversation-messages p { display: grid; gap: 3px; padding: 10px 12px; border-radius: 10px; max-width: 90%; }
+.sle-conversation-messages strong { font-size: 13px; }
+.sle-conversation-partner { justify-self: start; background: #fff; border: 1px solid #dce6f1; }
+.sle-conversation-you { justify-self: end; background: #e5f0fb; color: #193b61; }
+.sle-conversation-feedback > div { border-top: 1px solid #dce6f1; padding: 7px 0; }
+.sle-conversation-feedback blockquote { margin: 5px 0; border-left: 3px solid #5c88b7; padding: 4px 8px; }
