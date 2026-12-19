@@ -32,6 +32,25 @@ assert.equal(normalizeVocabularyRecall('  ON   BALANCE! '),'on balance');
 assert.notEqual(normalizeVocabularyRecall('on balances'),'on balance');
 const code=fs.readFileSync('app/vocabulary-knowledge-v23.tsx','utf8'),foundation=fs.readFileSync('app/foundation.tsx','utf8');
 assert(!/fetch\(|localStorage|sessionStorage|foundationRequest\(|\.getVoices\(|\.voice\s*=/.test(code));
-assert(code.includes("utterance.lang='en-GB'")&&code.includes('utterance.rate=0.92')&&code.includes('speechSynthesis.cancel()'));
+// Speech moved from this view to the shared browser-voice session. Keep
+// testing the actual behavior, not the pre-refactor component spelling.
+assert(code.includes('useBrowserSpeech()')&&code.includes('speak(c.speech[i])'));
+const {createBrowserVoiceSession}=require('../domain/browser-voice-session.ts');
+const spoken=[],states=[];let cancelled=0;
+const localVoice={lang:'en-GB',localService:true};
+global.window={speechSynthesis:{getVoices:()=>[localVoice],cancel:()=>cancelled++,speak:u=>spoken.push(u)}};
+global.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};
+try{
+ const session=createBrowserVoiceSession(state=>states.push(state)),card=data.lessons[expected[0]].cards[0];
+ session.speak(card.speech[0]);
+ assert.equal(spoken.length,1);assert.equal(spoken[0].text,card.speech[0]);
+ assert.equal(spoken[0].lang,'en-GB');assert.equal(spoken[0].rate,0.92);assert.equal(spoken[0].voice,localVoice);
+ assert.equal(states.at(-1).status,'playing');assert.equal(cancelled,1);
+ session.speak(card.speech[1]);assert.equal(spoken.length,2);assert.equal(spoken[1].text,card.speech[1]);assert(cancelled>1);
+ spoken[0].onend();assert.equal(states.at(-1).status,'playing','stale speech completion cannot stop the new utterance');
+ spoken[1].onend();assert.equal(states.at(-1).status,'finished');session.dispose();
+ delete global.window.speechSynthesis;
+ session.speak(card.speech[0]);assert.equal(states.at(-1).status,'unavailable');
+}finally{delete global.window;delete global.SpeechSynthesisUtterance}
 assert(foundation.includes('vocabularyKnowledgeV23Available(lesson,loadedLessonVersion.current)?<VocabularyKnowledgeV23'));
 console.log(JSON.stringify({gate:'VOCABULARY_V23_SOURCE_SSR',result:'PASS',lessons:22,cards,recall,quick,deterministic,open,renders,scope:'unscored version pinned'}));

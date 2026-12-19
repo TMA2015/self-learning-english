@@ -49,7 +49,8 @@ jobs:
           // Canonical governance identity and consumer audit run in verify-actions-policy.cjs below.
           console.log('ENGLISH_RELEASE_SCOPE_PASS: '+manifest.version+' / English LIVE only');
           NODE
-          node tests/stage3-release-activation-gate.cjs
+          # Dependency-free source verification; full activation/runtime QA remains mandatory after install.
+          node tests/stage3-release-activation-gate.cjs --source-only
           node ../scripts/verify-actions-policy.cjs
           node tests/nov-2026-content-preflight.cjs
           node tests/audio-rights-release-gate.cjs --require-clearance

@@ -17,7 +17,7 @@ assert.ok(source.includes("name={q.id} value={o.id} checked={answers[q.id]===o.i
   'radio choice is still bound to the original answer field');
 assert.ok(source.includes("onChange={()=>{setSubmitError('');markDraftChanged();setAnswers(s=>({...s,[q.id]:o.id}))}}"),
   'choice interaction still updates the draft and retains autosave');
-assert.ok(source.includes("textarea rows={q.type==='short_answer'?2:7}"),
+assert.ok(/<textarea[^>]*rows=\{q\.type==='short_answer'\?2:7\}/.test(source),
   'two-row short and seven-row extended response semantics remain');
 assert.ok(source.includes("const result=attempt.results?.find(r=>r.id===q.id)"),
   'result-to-question association is unchanged');
