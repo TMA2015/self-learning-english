@@ -1,6 +1,8 @@
 'use strict';
 // Exact independent-review delta AND service compatibility: no new scope, no real learner data.
-const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),ts=require('typescript');
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const args=process.argv.slice(2);
+assert(args.length===0||(args.length===1&&args[0]==='--source-only'),'Invalid authenticity QA mode');
 const {source,manifest}=require('../scripts/active-release.cjs').verifyActiveRelease();
 const base=require('../content/curriculum-1.42.0-candidate.json'), oldConv=require('../content/speaking-conversation-r1.json');
 const deltaPath=require.resolve('../content/review-packets/SLE_1.0_AUTHENTICITY_20261219_R0_delta.json');
@@ -27,6 +29,14 @@ for(const [i,l] of source.lessons.entries()){
 const prevBinding=require('../content/interactive-1.42.0.json'),binding=require('../content/interactive-1.42.1.json');
 assert.deepEqual(binding.manifest,{...prevBinding.manifest,baseVersion:'1.42.0',baseDigest:prevBinding.packageDigest,version:'1.42.1'});
 assert.equal(binding.packageDigest,manifest.canonicalSha256);
+// The production authorization preflight precedes the frozen dependency
+// install. Verify the whole reviewed source delta there, then require the
+// runtime contract in the unflagged post-install L3/scoped activation gate.
+if(args[0]==='--source-only'){
+ console.log(JSON.stringify({gate:'AUTHENTICITY_SOURCE_DELTA',result:'PASS',fields:48,lessonsUpdated:19,roleCards:1,runtime:'REQUIRED_AFTER_INSTALL'}));
+ process.exit(0);
+}
+const ts=require('typescript');
 require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
 const {academicService,sourceDigest}=require('../application/academic-service.ts');
 const {mapSeed,validateSeed}=require('../domain/academic.ts');

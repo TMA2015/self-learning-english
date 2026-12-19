@@ -6,6 +6,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
+const args=process.argv.slice(2);
+assert(args.length===0||(args.length===1&&args[0]==='--source-only'),'Invalid activation QA mode');
 const candidate=require('../content/curriculum-1.28.1-candidate.json');
 const released=require('../content/curriculum-1.25.0-candidate.json');
 const crypto=require('node:crypto');
@@ -85,7 +87,7 @@ if(['1.41.0','1.42.0','1.42.1'].includes(active.version)){
   const composed=fs.readFileSync(path.join(root,'.sites-runtime/curriculum2-stage3/runtime-candidate.json'));
   assert(composed.equals(fs.readFileSync(path.join(root,'content/curriculum-1.42.0-candidate.json'))),'Stage 3 base must exactly equal approved composition');
   if(active.version==='1.42.0')assert.equal(active.canonicalSha256,require('../content/interactive-1.42.0.json').packageDigest);
-  else require('node:child_process').execFileSync(process.execPath,['tests/authenticity-delta-gate.cjs'],{cwd:root,stdio:'inherit'});
+  else require('node:child_process').execFileSync(process.execPath,['tests/authenticity-delta-gate.cjs',...args],{cwd:root,stdio:'inherit'});
   assert.equal(active.lessons,265);assert.equal(active.activities,1678);
  }
 }
@@ -95,4 +97,4 @@ assert(coreRunner.includes('"automatic-curriculum-v120.cjs"'),
  'RELEASE NO-GO: automatic on-device 1.20 update and no-data-loss quota tests must run.');
 assert(coreRunner.includes('"stage3-import-preview.cjs"'),
  'STAGE3 NO-GO: real importer regression test must remain registered in qa:core.');
-console.log(JSON.stringify({result:'PASS',gate:'stage3-bundled-curriculum-activation',target:active.version,requiresFullQa:true}));
+console.log(JSON.stringify({result:'PASS',gate:'stage3-bundled-curriculum-activation',target:active.version,mode:args[0]==='--source-only'?'source-only':'full',requiresFullQa:true}));
