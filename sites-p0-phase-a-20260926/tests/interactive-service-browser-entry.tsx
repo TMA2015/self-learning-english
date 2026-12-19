@@ -701,6 +701,37 @@ async function run(){
    await pause(1150);check(JSON.stringify(await request())===before,'Phase2 view and no-op practice create no saved attempt');
   }finally{root.unmount();window.fetch=phase2BlockedFetch}
  }
+ qaStage('Vocabulary direct recall and focused transfer real lesson route');
+ {
+  const before=JSON.stringify(await request()),root=createRoot(mount);
+  try{
+   const id='VOC-B2-02',source=vocabularyGamesSource.lessons[id],task=source.recalls.find(t=>t.id===id+'-RECALL-02')!;
+   root.render(<Route lesson={id}/>);
+   await until(()=>!!mount.querySelector('#'+task.id),'Vocabulary B2 direct recall mounts on actual lesson');
+   const field=mount.querySelector<HTMLTextAreaElement>('#'+task.id)!,panel=field.closest<HTMLElement>('article')!;
+   const action=(scope:HTMLElement,text:string)=>[...scope.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.trim()===text)!;
+   const setText=(input:HTMLTextAreaElement,value:string)=>{Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(input,value);input.dispatchEvent(new Event('input',{bubbles:true}))};
+   check(!panel.querySelector('.sle-voc-feedback')&&action(panel,'Compare with model').disabled,'Vocabulary model concealed before response');
+   setText(field,'A recommendation is not yet an action.');
+   await until(()=>!action(panel,'Compare with model').disabled,'Vocabulary recall response enables comparison');
+   action(panel,'Compare with model').click();
+   await until(()=>panel.querySelector('.sle-voc-feedback')?.textContent?.includes(task.model.en)===true,'Vocabulary exact reviewed prompt-specific model revealed');
+   const feedback=panel.querySelector('.sle-voc-feedback')!;
+   check(feedback.textContent?.includes(task.criteria)&&feedback.textContent?.includes('Self-comparison · no automatic grading')&&!feedback.textContent?.includes(source.worked.en),'Vocabulary specific self-check, not teaching-example fallback or semantic grade');
+   action(panel,'Try again').click();
+   await until(()=>!field.value&&!panel.querySelector('.sle-voc-feedback')&&action(panel,'Compare with model').disabled,'Vocabulary recall reset conceals model');
+   const transfer=mount.querySelector<HTMLTextAreaElement>('#sle-voc-transfer')!,transferPanel=transfer.closest<HTMLElement>('article')!;
+   check(transferPanel.textContent?.includes(source.transfer.prompt.en)&&transferPanel.textContent?.includes(source.transfer.criteria)&&!transferPanel.textContent?.includes(source.transfer.model.en),'Vocabulary revised contextual transfer and hidden model');
+   setText(transfer,'assessment, recommendation, implemented');
+   await until(()=>transfer.value==='assessment, recommendation, implemented','Vocabulary transfer input updates');
+   action(transferPanel,'Show model').click();
+   await until(()=>transferPanel.textContent?.includes(source.transfer.model.en)===true,'Vocabulary revised transfer exact reviewed model');
+   setText(transfer,'assessment, recommendation, implemented measure');
+   await until(()=>!transferPanel.textContent?.includes(source.transfer.model.en)&&!!action(transferPanel,'Show model'),'Vocabulary transfer edit conceals prior model');
+   await pause(1150);
+   check(JSON.stringify(await request())===before,'Vocabulary open recall and transfer never create attempts or proficiency evidence');
+  }finally{root.unmount()}
+ }
  qaStage('Vocabulary optional games real lesson route');
  {
   const before=JSON.stringify(await request()),root=createRoot(mount);

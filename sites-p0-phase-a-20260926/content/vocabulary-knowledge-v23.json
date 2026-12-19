@@ -21,13 +21,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Imagine a new classmate wants to join an art club. Say one sentence about a school place and one polite question asking for help.",
-          "vi": ""
+          "en": "You have forgotten your ruler at art club. Complete the two sentences: “Can I ___ a ruler from you?” “Of course. I can ___ mine to you.”",
+          "vi": "Bạn quên thước ở câu lạc bộ mỹ thuật. Điền vào hai câu: “Can I ___ a ruler from you?” “Of course. I can ___ mine to you.”"
         },
-        "criteria": "Check: Is the place suitable? Is the question polite and clear? Your own sentences may differ.",
+        "criteria": "Use the verb for receiving something temporarily in the first sentence and the verb for giving it temporarily in the second.",
         "model": {
-          "en": "The music room is next to the hall. Could you tell me where the club meets?",
-          "vi": ""
+          "en": "Can I borrow a ruler from you? Of course. I can lend mine to you.",
+          "vi": "Mình có thể mượn thước của bạn không? Được chứ. Mình có thể cho bạn mượn thước của mình."
         }
       },
       "diagram": {
@@ -661,13 +661,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Imagine a visitor asks where a museum is. Write a polite question, one sentence describing a location and one route instruction. You may invent the street layout.",
-          "vi": "Tưởng tượng khách hỏi đường đến bảo tàng. Viết một câu hỏi lịch sự, một câu mô tả vị trí và một chỉ dẫn đường đi. Có thể tự đặt bố cục đường phố."
+          "en": "The museum faces the library across the street. Tell a visitor where the museum is using a location phrase from this lesson. Then ask politely where the clinic is.",
+          "vi": "Bảo tàng nằm đối diện thư viện qua bên kia đường. Dùng một cụm chỉ vị trí đã học để chỉ cho khách nơi có bảo tàng. Sau đó hỏi lịch sự phòng khám ở đâu."
         },
-        "criteria": "- Include a polite question.\n- Use a location phrase with a landmark.\n- Give a movement instruction consistent with your imagined layout.",
+        "criteria": "Use the correct location phrase and a natural polite question. Other equivalent wording is fine.",
         "model": {
-          "en": "Excuse me, where is the museum? It is next to the café. Go past the fountain to reach it.",
-          "vi": ""
+          "en": "The museum is opposite the library. Excuse me, where is the clinic?",
+          "vi": "Bảo tàng ở đối diện thư viện. Xin lỗi, phòng khám ở đâu vậy?"
         }
       },
       "groups": [
@@ -1303,13 +1303,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Plan a Saturday club event. Write two new sentences using different routine chunks, one before the event and one after.",
-          "vi": ""
+          "en": "Guests are coming for lunch. Before eating, you need to put plates and cutlery on the table; afterwards, you need to clean the dirty plates. Write a short sentence for each action using routine chunks from the lesson.",
+          "vi": "Có khách đến ăn trưa. Trước khi ăn, bạn cần bày đĩa và dao dĩa lên bàn; sau đó cần rửa đĩa bẩn. Viết một câu ngắn cho mỗi hành động, dùng cụm từ sinh hoạt đã học."
         },
-        "criteria": "Check: Does the verb fit its noun? Do the two sentences form a sensible order?",
+        "criteria": "Use a natural verb–noun combination for each action. Both set/lay the table and wash/do the dishes are acceptable.",
         "model": {
-          "en": "Before the event, I make a list of supplies. After the event, we tidy the room.",
-          "vi": ""
+          "en": "Before lunch, I'll set the table. After lunch, I'll do the dishes.",
+          "vi": "Trước bữa trưa, tôi sẽ bày bàn ăn. Sau bữa trưa, tôi sẽ rửa bát đĩa."
         }
       },
       "groups": [
@@ -1941,13 +1941,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Write a short conversation at a gift shop: ask about a scarf price, ask politely for a bag and say how you will pay.",
-          "vi": "Viết đoạn hội thoại ngắn tại cửa hàng quà: hỏi giá khăn, xin túi lịch sự và nói cách thanh toán."
+          "en": "A scarf in a shop has no price tag. You want to know the price and pay without cash. Write the question you would ask and a sentence saying how you will pay.",
+          "vi": "Một chiếc khăn trong cửa hàng không có nhãn giá. Bạn muốn biết giá và thanh toán không dùng tiền mặt. Viết câu hỏi và một câu nói cách thanh toán."
         },
-        "criteria": "- Use a natural price question.\n- Use a polite request.\n- Use a natural payment phrase.",
+        "criteria": "Use a natural price question and the correct payment phrase for a card.",
         "model": {
-          "en": "Customer: How much is this scarf? Seller: Ten pounds. Customer: Could I have a paper bag, please? I will pay in cash.",
-          "vi": ""
+          "en": "How much is this scarf? I'll pay by card.",
+          "vi": "Chiếc khăn này giá bao nhiêu? Tôi sẽ thanh toán bằng thẻ."
         }
       },
       "groups": [
@@ -2877,13 +2877,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Your gardening club often forgets to water plants. Write three sentences: explain a problem and reason, propose a manageable step, and describe a possible benefit.",
-          "vi": "Câu lạc bộ làm vườn hay quên tưới cây. Viết ba câu: vấn đề và lý do, bước khả thi, lợi ích có thể có."
+          "en": "Your club keeps missing messages because chat notifications are off. Explain the problem in one sentence. Then suggest a small change and say how it might help.",
+          "vi": "Câu lạc bộ thường bỏ lỡ tin nhắn vì thông báo trò chuyện đang tắt. Giải thích vấn đề bằng một câu. Sau đó gợi ý một thay đổi nhỏ và nêu lợi ích có thể có."
         },
-        "criteria": "- Use because or so accurately.\n- Suggest a small action that addresses the problem.\n- Use could or might for a possible benefit.",
+        "criteria": "Use because to give the reason, a suggestion phrase such as We could, and might or could for a possible benefit.",
         "model": {
-          "en": "Some plants dry out because we forget to water them. We could make a watering rota. This might help us remember each day.",
-          "vi": ""
+          "en": "We keep missing messages because our notifications are off. We could turn them on; this might help us see new messages sooner.",
+          "vi": "Chúng ta thường bỏ lỡ tin nhắn vì thông báo đang tắt. Có thể bật lại thông báo; việc đó có thể giúp chúng ta thấy tin nhắn mới sớm hơn."
         }
       },
       "groups": [
@@ -3182,13 +3182,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A campsite wants to avoid wasting supplies. Write two actions and one cautious possible effect.",
-          "vi": ""
+          "en": "At home, the television is sometimes left on when no one is watching. Suggest an action and explain one possible benefit using two environmental chunks from the lesson.",
+          "vi": "Ở nhà, đôi khi ti vi vẫn bật khi không ai xem. Gợi ý một hành động và giải thích một lợi ích có thể có bằng hai cụm từ môi trường đã học."
         },
-        "criteria": "Use two natural chunks, explain one possible effect, and avoid a guaranteed claim.",
+        "criteria": "Use natural collocations for the action and possible effect; do not claim that energy savings have already been measured.",
         "model": {
-          "en": "We could lend cups and buy fruit without unnecessary packaging. These steps might reduce the amount of rubbish.",
-          "vi": "Chúng ta có thể cho mượn cốc và mua trái cây không có bao bì thừa. Những việc này có thể giảm lượng rác."
+          "en": "We could turn off the television when no one is watching. This might help us save energy.",
+          "vi": "Chúng ta có thể tắt ti vi khi không ai xem. Việc này có thể giúp tiết kiệm năng lượng."
         }
       },
       "groups": [
@@ -3405,11 +3405,11 @@
           "prompt": "Name one action at a guesthouse and say why it might help.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "At a guesthouse, visitors could refill a container instead of buying another plastic bottle. This might reduce waste.",
+            "vi": "Ở nhà nghỉ, khách có thể châm đầy lại bình đựng thay vì mua thêm chai nhựa. Việc này có thể giảm rác thải."
           },
-          "criteria": "choose the relevant chunk, make the situation clear and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, diễn đạt tình huống rõ và tự đối chiếu với ví dụ hướng dẫn."
+          "criteria": "Use a natural environmental chunk and explain a possible benefit without promising the result.",
+          "vi": "Dùng một cụm từ về môi trường tự nhiên và giải thích lợi ích có thể có, không khẳng định chắc chắn kết quả."
         }
       ],
       "quickChecks": [
@@ -3486,13 +3486,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Write two sentences about a school project using two forms from one word family. Underline the words mentally and explain their different roles.",
-          "vi": ""
+          "en": "A team is finishing a poster. Complete both sentences with forms of improve: “We need to ___ the design.” “The larger heading is an ___.” Explain why the forms differ.",
+          "vi": "Một nhóm đang hoàn thiện áp phích. Điền hai dạng của improve: “We need to ___ the design.” “The larger heading is an ___.” Giải thích vì sao hai dạng khác nhau."
         },
-        "criteria": "Check: Do the forms fit the sentence? Do both sentences preserve the intended meaning? Several answers are possible.",
+        "criteria": "Choose the verb after need to and the noun after an; both must express making something better.",
         "model": {
-          "en": "Our club values creativity (noun). We use creative (adjective) ideas in our posters.",
-          "vi": ""
+          "en": "We need to improve the design. The larger heading is an improvement. Improve is a verb here; improvement is a noun.",
+          "vi": "Chúng ta cần cải thiện thiết kế. Tiêu đề lớn hơn là một cải tiến. Improve ở đây là động từ; improvement là danh từ."
         }
       },
       "groups": [
@@ -3775,13 +3775,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Your music club has two rehearsal locations. Explain how to compare them and organise a next step.",
-          "vi": ""
+          "en": "Your group must choose between a cheap room that is far away and a more expensive room nearby. Write one short sentence about comparing the options and one about making the choice. Use two planning collocations from the lesson.",
+          "vi": "Nhóm phải chọn giữa một phòng giá rẻ nhưng xa và một phòng gần nhưng đắt hơn. Viết một câu ngắn về việc so sánh hai phương án và một câu về việc quyết định. Dùng hai cụm từ về lập kế hoạch đã học."
         },
-        "criteria": "Use at least two natural planning chunks and make the actions realistic.",
+        "criteria": "Choose natural collocations for weighing options and deciding; do not invent a booking or agreement already reached.",
         "model": {
-          "en": "We should weigh the advantages and disadvantages of both rooms. Then we can draw up a plan and take responsibility for booking a room.",
-          "vi": "Chúng ta nên cân nhắc ưu và nhược điểm của hai phòng, sau đó lập kế hoạch và chịu trách nhiệm đặt phòng."
+          "en": "We should weigh the advantages and disadvantages of both rooms. Then we can make a decision together.",
+          "vi": "Chúng ta nên cân nhắc ưu và nhược điểm của hai phòng. Sau đó có thể cùng nhau quyết định."
         }
       },
       "groups": [
@@ -4016,11 +4016,11 @@
           "prompt": "Describe how a club can organise an event when members disagree.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "The members could consider both options, then try to reach an agreement on which event to hold.",
+            "vi": "Các thành viên có thể xem xét cả hai phương án, rồi cố gắng đạt đồng thuận về sự kiện sẽ tổ chức."
           },
-          "criteria": "choose the relevant chunk, make the situation clear and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, diễn đạt tình huống rõ và tự đối chiếu với ví dụ hướng dẫn."
+          "criteria": "Use a natural decision-making collocation and show how members could deal with disagreement.",
+          "vi": "Dùng cụm từ chỉ việc ra quyết định tự nhiên và nêu cách các thành viên có thể xử lý bất đồng."
         }
       ],
       "quickChecks": [
@@ -4097,13 +4097,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A plant club records that two seedlings grow at different speeds. Write one supported observation, one possible explanation and one way to check it.",
-          "vi": ""
+          "en": "A café sold 10 sandwiches on Monday and 18 on Tuesday, after putting a sign outside. Write one sentence reporting the observation and one describing a possible explanation. Choose reporting verbs that match the evidence.",
+          "vi": "Quán cà phê bán 10 chiếc bánh mì kẹp vào thứ Hai và 18 chiếc vào thứ Ba, sau khi đặt biển quảng cáo bên ngoài. Viết một câu nêu quan sát và một câu nêu cách giải thích có thể đúng. Chọn động từ báo cáo phù hợp bằng chứng."
         },
-        "criteria": "Separate observation from explanation, use a suitable evidence verb and suggest a check.",
+        "criteria": "Use a firm reporting verb for the recorded change and a cautious expression for the possible cause. The figures do not prove the sign caused the rise.",
         "model": {
-          "en": "Our notes show that plant A grew more than plant B this week. Different light levels might explain the difference. We should compare results from repeated observations with controlled watering.",
-          "vi": "Ghi chép cho thấy cây A lớn hơn cây B trong tuần này. Mức ánh sáng khác nhau có thể giải thích sự khác biệt. Chúng ta nên so sánh các quan sát lặp lại với lượng nước được kiểm soát."
+          "en": "The sales records show that more sandwiches were sold on Tuesday. The figures suggest that the sign may have helped, but they do not prove it.",
+          "vi": "Sổ bán hàng cho thấy thứ Ba bán được nhiều bánh mì kẹp hơn. Số liệu gợi ý biển quảng cáo có thể đã giúp tăng doanh số, nhưng chưa chứng minh điều đó."
         }
       },
       "groups": [
@@ -4338,11 +4338,11 @@
           "prompt": "Describe one observation and one possible explanation from a simple experiment.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "The notes show that the ice in the sunny spot melted faster. This suggests that sunlight may have affected the melting time; it does not prove the cause.",
+            "vi": "Ghi chép cho thấy viên đá ở chỗ có nắng tan nhanh hơn. Điều này gợi ý rằng ánh nắng có thể đã ảnh hưởng đến thời gian tan, nhưng chưa chứng minh được nguyên nhân."
           },
-          "criteria": "choose the relevant chunk, make the situation clear and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, diễn đạt tình huống rõ và tự đối chiếu với ví dụ hướng dẫn."
+          "criteria": "Use show for an observation and suggest for a possible explanation; do not present the explanation as proven.",
+          "vi": "Dùng show cho điều quan sát được và suggest cho cách giải thích có thể đúng; không coi cách giải thích là đã được chứng minh."
         }
       ],
       "quickChecks": [
@@ -4419,13 +4419,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A learner is preparing a short talk about a hobby. Explain how to notice a weakness, revise and check improvement.",
-          "vi": ""
+          "en": "You keep forgetting new English words between lessons. Write two short sentences: one identifying the weakness and one saying what you will do to improve. Use two learning collocations from the lesson.",
+          "vi": "Bạn hay quên từ tiếng Anh mới giữa các buổi học. Viết hai câu ngắn: một câu xác định điểm yếu và một câu nêu việc sẽ làm để cải thiện. Dùng hai cụm từ học tập đã học."
         },
-        "criteria": "Use two learning chunks and name a concrete way to check improvement.",
+        "criteria": "Use natural learning collocations and link the action directly to the weakness.",
         "model": {
-          "en": "I will identify a weakness by reading my outline aloud. I will act on feedback by adding a clear example, then compare my new version with the old one.",
-          "vi": "Tôi sẽ xác định điểm yếu bằng cách đọc to dàn ý. Tôi sẽ áp dụng phản hồi bằng cách thêm ví dụ rõ ràng rồi so sánh phiên bản mới với bản cũ."
+          "en": "I have identified a weakness: I forget new words after a few days. I'll review my notes regularly and keep track of my progress.",
+          "vi": "Tôi đã xác định một điểm yếu: tôi quên từ mới sau vài ngày. Tôi sẽ thường xuyên xem lại ghi chép và theo dõi tiến bộ."
         }
       },
       "groups": [
@@ -4660,11 +4660,11 @@
           "prompt": "Describe one weakness you can identify and one action you could take.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "I may identify a weakness in my spelling when I review my notes. I could practise the words I often misspell.",
+            "vi": "Tôi có thể nhận ra điểm yếu về chính tả khi xem lại ghi chép. Tôi có thể luyện các từ mình thường viết sai."
           },
-          "criteria": "choose the relevant chunk, make the situation clear and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, diễn đạt tình huống rõ và tự đối chiếu với ví dụ hướng dẫn."
+          "criteria": "Name a specific weakness and a realistic action that addresses it; use a natural learning collocation.",
+          "vi": "Nêu một điểm yếu cụ thể và hành động khả thi để cải thiện, sử dụng cụm từ tự nhiên về việc học."
         }
       ],
       "quickChecks": [
@@ -4741,13 +4741,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A museum considers offering a free sketching table. Write a balanced recommendation with a limitation, a necessary condition and a way to examine the result.",
-          "vi": ""
+          "en": "Your building is considering a parcel collection shelf. It could save residents time, but the hallway is narrow. Complete a brief suggestion using although and provided that, with a real condition.",
+          "vi": "Tòa nhà đang cân nhắc đặt kệ nhận bưu kiện. Nó có thể giúp cư dân tiết kiệm thời gian nhưng hành lang hẹp. Hoàn thành gợi ý ngắn dùng although và provided that, với điều kiện thực tế."
         },
-        "criteria": "Use a concession or contrast, a real condition, a bounded trial and no universal claim.",
+        "criteria": "Although should acknowledge the drawback; provided that should introduce a necessary condition. Do not guarantee the benefit.",
         "model": {
-          "en": "A possible benefit is that visitors can study the objects more closely. However, the table takes up space. A trial could work, provided that the exit stays clear. We should review the outcome afterwards.",
-          "vi": "Một lợi ích có thể có là khách quan sát hiện vật kỹ hơn. Tuy nhiên, bàn chiếm chỗ. Có thể thử nghiệm với điều kiện lối ra thông thoáng. Sau đó cần xem xét kết quả."
+          "en": "Although the hallway is narrow, a parcel shelf might save residents time. We could run a short trial, provided that the shelf does not block access.",
+          "vi": "Mặc dù hành lang hẹp, kệ nhận bưu kiện có thể giúp cư dân tiết kiệm thời gian. Chúng ta có thể thử nghiệm ngắn hạn với điều kiện kệ không cản lối đi."
         }
       },
       "groups": [
@@ -4982,11 +4982,11 @@
           "prompt": "Give a possible benefit, a genuine drawback and a condition for a small event.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "A possible benefit of a swap event is that people can reuse books. One limitation is that the room is small. We could run a short trial, provided that there is enough space for safe access.",
+            "vi": "Một lợi ích có thể có của buổi đổi sách là mọi người tái sử dụng sách. Một hạn chế là phòng nhỏ. Có thể tổ chức thử với điều kiện đủ chỗ để ra vào an toàn."
           },
-          "criteria": "choose the relevant chunk, make the situation clear and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, diễn đạt tình huống rõ và tự đối chiếu với ví dụ hướng dẫn."
+          "criteria": "State a possible benefit and a real drawback, then use provided that to express a necessary condition.",
+          "vi": "Nêu lợi ích có thể có, một hạn chế thực tế rồi dùng provided that để diễn đạt điều kiện cần thiết."
         }
       ],
       "quickChecks": [
@@ -5063,13 +5063,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A community sewing group wants to avoid wasting thread and cloth. Suggest two practical actions and one repeated observation to check a possible effect.",
-          "vi": ""
+          "en": "A school uniform repair group receives uniforms with loose buttons that could still be used. Suggest one practical change using two environmental chunks. Then name one thing the group could count each month to check a possible effect.",
+          "vi": "Một nhóm sửa đồng phục trường nhận các bộ đồng phục bị lỏng cúc nhưng vẫn có thể sử dụng. Gợi ý một thay đổi khả thi dùng hai cụm từ môi trường đã học. Sau đó nêu thứ nhóm có thể đếm mỗi tháng để kiểm tra tác động có thể có."
         },
-        "criteria": "Use at least two environmental chunks, distinguish a possibility from an established result, and name an observation relevant to the proposed effect.",
+        "criteria": "Use two natural chunks and name a relevant observation; do not claim a reduction has already happened.",
         "model": {
-          "en": "We could sort leftover cloth and repair suitable items rather than replace them. These steps might reduce waste. We could record unused cloth by weight each month to see whether the change lasts.",
-          "vi": "Chúng ta có thể phân loại vải thừa và sửa đồ phù hợp thay vì thay mới. Các bước này có thể giảm rác thải. Có thể ghi khối lượng vải chưa dùng mỗi tháng để xem thay đổi có kéo dài không."
+          "en": "The group could repair uniforms rather than replace them, which might reduce waste. It could count the uniforms discarded each month to see whether the number falls.",
+          "vi": "Nhóm có thể sửa đồng phục thay vì thay mới, điều này có thể giảm rác thải. Nhóm có thể đếm số đồng phục bị vứt mỗi tháng để xem con số có giảm hay không."
         }
       },
       "groups": [
@@ -5358,11 +5358,11 @@
           "prompt": "Describe an action and one relevant record that could help evaluate its effect over time.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "We could cut down on single-use packaging by bringing reusable containers. Recording the number of takeaway containers we throw away each week would help us check whether waste decreases.",
+            "vi": "Chúng ta có thể giảm bao bì dùng một lần bằng cách mang hộp tái sử dụng. Ghi lại số hộp thức ăn mang đi bị vứt mỗi tuần sẽ giúp kiểm tra lượng rác có giảm hay không."
           },
-          "criteria": "choose the relevant chunk, make the situation clear and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, diễn đạt tình huống rõ và tự đối chiếu với ví dụ hướng dẫn."
+          "criteria": "Use a natural environmental chunk and identify a record that is directly relevant to the action; a record alone does not prove cause.",
+          "vi": "Dùng cụm từ môi trường tự nhiên và nêu số liệu theo dõi liên quan trực tiếp tới hành động; riêng số liệu chưa chứng minh nguyên nhân."
         }
       ],
       "quickChecks": [
@@ -5698,11 +5698,11 @@
           "prompt": "Describe a plausible alternative explanation for a rise in library use after a change in opening hours.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "An alternative explanation is that a new term has started, so more students need the library. The rise in use does not necessarily imply that the new opening hours caused it.",
+            "vi": "Một cách giải thích khác là học kỳ mới bắt đầu nên nhiều sinh viên cần đến thư viện hơn. Lượt sử dụng tăng không nhất thiết có nghĩa là giờ mở cửa mới đã gây ra sự tăng đó."
           },
-          "criteria": "choose a suitable chunk, distinguish the roles or limits in the situation and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, phân biệt vai trò hoặc giới hạn trong tình huống rồi tự đối chiếu với ví dụ."
+          "criteria": "Name a plausible alternative explanation distinct from the change in opening hours; avoid claiming causation without evidence.",
+          "vi": "Nêu cách giải thích hợp lý khác với việc đổi giờ mở cửa; không khẳng định quan hệ nhân quả khi chưa có bằng chứng."
         }
       ],
       "quickChecks": [
@@ -5779,13 +5779,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A community cooking centre wants to improve access to shared kitchen equipment. Draft a short formal plan that separates assessment, recommendation and implementation.",
-          "vi": ""
+          "en": "A building caretaker checks the available bike-storage space. Residents suggest adding a rack. Management has now installed it. Complete the three statements with words from this lesson: (1) The caretaker carried out an ___. (2) The residents made a ___. (3) Management has ___ the agreed measure.",
+          "vi": "Người quản lý tòa nhà kiểm tra diện tích để xe đạp. Cư dân đề xuất thêm giá để xe. Ban quản lý đã lắp giá. Điền từ đã học: (1) The caretaker carried out an ___. (2) The residents made a ___. (3) Management has ___ the agreed measure."
         },
-        "criteria": "Use at least three formal chunks, a correct assess word form, and clearly distinguish stages without claiming an unmeasured outcome.",
+        "criteria": "Choose the correct word form and collocations; distinguish evaluating, suggesting and actually putting an agreed action into effect.",
         "model": {
-          "en": "We should assess equipment availability first. The assessment may identify a shortage at busy times. The group can then make a recommendation to add a booking list. If approved, staff can implement the measure and review its effect.",
-          "vi": "Trước tiên cần đánh giá mức độ sẵn có của thiết bị. Bản đánh giá có thể phát hiện thiếu hụt vào giờ đông. Nhóm có thể khuyến nghị thêm danh sách đặt lịch. Nếu được duyệt, nhân viên có thể triển khai biện pháp và xem xét tác động."
+          "en": "(1) assessment — evaluating the available space. (2) recommendation — suggesting what should be done. (3) implemented — putting the agreed measure into practice.",
+          "vi": "(1) assessment — việc đánh giá diện tích có sẵn. (2) recommendation — khuyến nghị điều nên làm. (3) implemented — đã thực hiện biện pháp được thống nhất."
         }
       },
       "groups": [
@@ -6038,11 +6038,11 @@
           "prompt": "Describe the difference between a committee's recommendation and an implemented measure.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "A recommendation suggests what should be done. An implemented measure is an action that has actually been put into practice. For example, recommending water refill stations at a school is advice; installing the stations is implementation.",
+            "vi": "Khuyến nghị gợi ý điều nên làm. Biện pháp đã triển khai là hành động đã thực sự được thực hiện. Ví dụ, đề xuất thêm trạm lấy nước tại trường là khuyến nghị; lắp đặt các trạm đó là triển khai."
           },
-          "criteria": "choose a suitable chunk, distinguish the roles or limits in the situation and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, phân biệt vai trò hoặc giới hạn trong tình huống rồi tự đối chiếu với ví dụ."
+          "criteria": "Distinguish a proposed action from an action already put into effect. Do not treat a recommendation as an approved or completed measure.",
+          "vi": "Phân biệt hành động được đề xuất với hành động đã được thực hiện. Không coi khuyến nghị là biện pháp đã duyệt hoặc hoàn thành."
         }
       ],
       "quickChecks": [
@@ -6119,13 +6119,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Write two versions of a message about a community art class: one for a friend and one for the organisers. The new time is not confirmed and the group needs more information about room capacity.",
-          "vi": ""
+          "en": "A colleague texts, “We might move the meeting to seven, but it isn't confirmed.” Rewrite this as one neutral sentence for the meeting organisers using a suitable adjective from the lesson. Explain why confirmed would change the meaning.",
+          "vi": "Đồng nghiệp nhắn: “Có thể chuyển cuộc họp sang bảy giờ, nhưng chưa xác nhận.” Viết lại thành một câu trung tính cho ban tổ chức, dùng tính từ thích hợp đã học. Giải thích vì sao confirmed sẽ làm thay đổi nghĩa."
         },
-        "criteria": "Adapt register, retain both facts, avoid exaggeration and maintain the unconfirmed status of the plan.",
+        "criteria": "Use neutral wording that preserves the new time and its unconfirmed status; distinguish tentative from confirmed.",
         "model": {
-          "en": "Friend: We're thinking of changing the time, but it's not settled yet. We still need to check how many people the room can hold. Organisers: The proposed time remains tentative pending confirmation. We also need an assessment of room capacity.",
-          "vi": "Bạn bè: Chúng mình đang tính đổi giờ, nhưng chưa chốt. Vẫn cần kiểm tra phòng chứa được bao nhiêu người. Ban tổ chức: Giờ đề xuất vẫn tạm thời trong khi chờ xác nhận. Cũng cần đánh giá sức chứa phòng."
+          "en": "The proposed meeting time of seven remains tentative. Tentative means not yet final; confirmed would wrongly imply that the time has been settled.",
+          "vi": "Giờ họp đề xuất là bảy giờ, vẫn chưa chốt. Tentative nghĩa là chưa cuối cùng; confirmed sẽ hàm ý sai rằng giờ đã được xác nhận."
         }
       },
       "groups": [
@@ -6378,11 +6378,11 @@
           "prompt": "Explain how two different audiences might interpret the same evaluative adjective.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "A friend might call a hotel room cheap simply because it costs little. A hotel manager might hear the same adjective as suggesting poor quality. Inexpensive is a more neutral choice when price alone is meant.",
+            "vi": "Một người bạn có thể gọi phòng khách sạn là cheap chỉ vì giá thấp. Người quản lý khách sạn có thể hiểu tính từ đó là hàm ý chất lượng kém. Inexpensive trung tính hơn khi chỉ nói về giá."
           },
-          "criteria": "choose a suitable chunk, distinguish the roles or limits in the situation and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, phân biệt vai trò hoặc giới hạn trong tình huống rồi tự đối chiếu với ví dụ."
+          "criteria": "Identify the same adjective, two plausible interpretations and the difference in connotation; do not assume that every audience interprets it in the same way.",
+          "vi": "Nêu cùng một tính từ, hai cách hiểu hợp lý và sự khác biệt về sắc thái; không mặc định mọi người thuộc một nhóm đều hiểu như nhau."
         }
       ],
       "quickChecks": [
@@ -6459,13 +6459,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A community workshop proposes lending tools because buying extra equipment is expensive. Write one premise, one tentative conclusion, one qualification and one counterclaim or concern. Explain what evidence would help decide.",
-          "vi": ""
+          "en": "Two colleagues say, “Buying a second office printer is expensive, so sharing the existing printer may be more economical, provided that it can handle everyone's workload.” Label the premise, conclusion and qualification. Add one possible concern without treating it as a refutation.",
+          "vi": "Hai đồng nghiệp nói: “Mua máy in văn phòng thứ hai rất tốn kém, vì vậy dùng chung máy hiện có có thể tiết kiệm hơn, với điều kiện máy đáp ứng được khối lượng in của mọi người.” Xác định tiền đề, kết luận và điều kiện giới hạn. Bổ sung một mối lo có thể có mà không coi đó là bác bỏ lập luận."
         },
-        "criteria": "Label each role accurately, keep assumptions distinct from observations, and avoid treating a concern as logical disproof.",
+        "criteria": "Label each role by its function in the argument; a possible concern is not evidence that the conclusion is false.",
         "model": {
-          "en": "Premise: Extra equipment would require a sizeable initial purchase. Conclusion: Lending may be a more affordable option. Qualification: This depends on maintenance and transport costs. Concern: Frequent repairs may reduce availability. Cost and maintenance records would help evaluate the proposal.",
-          "vi": "Tiền đề: Mua thêm thiết bị đòi hỏi khoản đầu tư ban đầu đáng kể. Kết luận: Cho mượn có thể là phương án dễ chi trả hơn. Giới hạn: Điều này phụ thuộc chi phí bảo trì và vận chuyển. Mối lo: Sửa chữa thường xuyên có thể giảm mức độ sẵn có. Hồ sơ chi phí và bảo trì sẽ giúp đánh giá đề xuất."
+          "en": "Premise: Buying a second printer is expensive. Conclusion: Sharing the existing printer may be more economical. Qualification: It must handle everyone's workload. Concern: People may have to wait at busy times; that possibility alone does not refute the conclusion.",
+          "vi": "Tiền đề: Mua máy in thứ hai tốn kém. Kết luận: Dùng chung máy hiện có có thể tiết kiệm hơn. Điều kiện giới hạn: Máy phải đáp ứng khối lượng in của mọi người. Mối lo: Có thể phải chờ vào lúc đông; riêng khả năng đó chưa bác bỏ kết luận."
         }
       },
       "groups": [
@@ -6718,11 +6718,11 @@
           "prompt": "Write a short argument with a premise and conclusion, then identify one assumption that needs checking.",
           "hint": "",
           "model": {
-            "en": "",
-            "vi": ""
+            "en": "Premise: Two friends would each pay a £6 delivery fee if they ordered separately. Conclusion: Combining their orders could save money. Assumption to check: the shop allows both items to be sent in a single delivery for one fee.",
+            "vi": "Tiền đề: Hai người bạn mỗi người phải trả 6 bảng phí giao hàng nếu đặt riêng. Kết luận: Gộp đơn có thể tiết kiệm tiền. Giả định cần kiểm tra: cửa hàng cho phép gửi cả hai món trong một lần giao với một khoản phí."
           },
-          "criteria": "choose a suitable chunk, distinguish the roles or limits in the situation and compare with the worked model.",
-          "vi": "chọn cụm phù hợp, phân biệt vai trò hoặc giới hạn trong tình huống rồi tự đối chiếu với ví dụ."
+          "criteria": "Identify a premise, a supported tentative conclusion and a distinct assumption that needs checking.",
+          "vi": "Chỉ ra tiền đề, kết luận có cơ sở nhưng còn điều kiện, và một giả định riêng cần kiểm tra."
         }
       ],
       "quickChecks": [
@@ -6799,13 +6799,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "A neighbourhood newsletter committee is considering a longer monthly edition. A member sees benefits in the extra space but remains concerned about proofreading time. Write a faithful overall judgment with a qualification, a tactful response to the concern, and a direct revision of that response suitable if a deadline has been firmly confirmed. Explain which meaning stays constant and which tone changes.",
-          "vi": ""
+          "en": "A colleague suggests a shorter training session. You can see the value of saving time but are unsure whether attendees will get enough practice. Reply in one or two sentences using two stance expressions from the lesson. Explain why your reply acknowledges value without fully agreeing.",
+          "vi": "Đồng nghiệp đề xuất buổi đào tạo ngắn hơn. Bạn thấy lợi ích tiết kiệm thời gian nhưng chưa chắc người tham dự có đủ thời gian thực hành. Trả lời bằng một hoặc hai câu dùng hai cụm thể hiện lập trường đã học. Giải thích vì sao câu trả lời thừa nhận lợi ích nhưng chưa hoàn toàn đồng ý."
         },
-        "criteria": "Use at least two stance or interpersonal chunks accurately; preserve the qualified overall judgment; avoid turning a concern into a proven failure; explain what tone changes and what meaning remains. Compare manually with the hidden model; no semantic scoring.",
+        "criteria": "Preserve the potential benefit and remaining uncertainty. Use appropriately qualified wording, not unconditional endorsement or total rejection.",
         "model": {
-          "en": "On balance, the longer edition seems worthwhile, with some reservations about proofreading time. I take your point about the extra pages; we still need to make sure the checking stage fits the schedule. Direct version: We must allow sufficient proofreading time before the confirmed publication deadline. Both responses preserve the need for adequate checking, but the second states the constraint explicitly.",
-          "vi": "Xét tổng thể, số báo dài hơn có vẻ đáng làm, tuy vẫn còn một số băn khoăn về thời gian soát lỗi. Tôi hiểu ý bạn về số trang tăng thêm; vẫn cần bảo đảm khâu kiểm tra phù hợp lịch trình. Cách nói trực tiếp: Chúng ta phải dành đủ thời gian soát lỗi trước hạn xuất bản đã xác nhận. Cả hai giữ nguyên yêu cầu kiểm tra đầy đủ, nhưng câu thứ hai nêu ràng buộc trực tiếp."
+          "en": "The idea is not without merit, but I'm not entirely convinced that we'll have enough time for practice. The first expression acknowledges some value; the second expresses reservations without rejecting the proposal outright.",
+          "vi": "Ý tưởng có những điểm đáng cân nhắc, nhưng tôi chưa hoàn toàn tin rằng chúng ta sẽ có đủ thời gian thực hành. Cụm đầu thừa nhận một phần giá trị; cụm sau thể hiện băn khoăn mà không bác bỏ hoàn toàn đề xuất."
         }
       },
       "groups": [

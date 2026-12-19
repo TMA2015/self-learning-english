@@ -25,7 +25,7 @@ function Text({value,showVi}:{value:Pair;showVi:boolean}){
 function Header({n,en,vi,showVi}:{n:number;en:string;vi:string;showVi:boolean}){
  return <div className="sle-ms-head"><span aria-hidden="true">{n}</span><div><h3>{en}</h3>{showVi&&<p lang="vi">{vi}</p>}</div></div>;
 }
-function RecallTask({task,showVi,worked}:{task:Recall;showVi:boolean;worked:Pair}){
+function RecallTask({task,showVi}:{task:Recall;showVi:boolean}){
  const [answer,setAnswer]=useState(''),[revealed,setRevealed]=useState(false),[hint,setHint]=useState(false);
  const match=!!task.accepted?.some(k=>normalizeVocabularyRecall(k)===normalizeVocabularyRecall(answer));
  return <article className="sle-ms-panel sle-voc-task"><label htmlFor={task.id}><strong>{task.prompt}</strong></label>
@@ -34,7 +34,7 @@ function RecallTask({task,showVi,worked}:{task:Recall;showVi:boolean;worked:Pair
  <button type="button" onClick={()=>setRevealed(true)} disabled={!answer.trim()||revealed}>{task.accepted?'Check phrase':'Compare with model'}</button>
  <button type="button" onClick={()=>{setAnswer('');setHint(false);setRevealed(false)}}>Try again</button></div>
  {hint&&<p>{task.hint}</p>}{revealed&&<div role="status" className="sle-voc-feedback">
- {task.accepted?<><strong>{match?'Matches the target phrase':'Compare with the target phrase'}</strong><Text value={task.model} showVi={showVi}/></>:<><strong>Self-comparison · no automatic grading</strong>{task.criteria&&<p>{task.criteria}</p>}<Text value={task.model.en?task.model:worked} showVi={showVi}/></>}
+ {task.accepted?<><strong>{match?'Matches the target phrase':'Compare with the target phrase'}</strong><Text value={task.model} showVi={showVi}/></>:<><strong>Self-comparison · no automatic grading</strong>{task.criteria&&<p>{task.criteria}</p>}{task.model.en.trim()?<Text value={task.model} showVi={showVi}/>:<><p>Model answer unavailable for this item.</p>{showVi&&<p lang="vi">Chưa có đáp án mẫu cho câu này.</p>}</>}</>}
  {showVi&&task.vi&&<p lang="vi">{task.vi}</p>}</div>}</article>;
 }
 function QuickTask({task,showVi}:{task:Quick;showVi:boolean}){
@@ -64,7 +64,7 @@ function VocabularyBody({lesson,showVi,focusedTransfer=false}:{lesson:SeedLesson
  <section className="sle-ms-section"><Header n={3} en="Mini flashcards" vi="Thẻ ôn từ" showVi={showVi}/>
  <div className="sle-ms-panel"><p className="sle-ms-kicker">Card {index+1} / {d.deck.length}</p><button className="sle-voc-flip" type="button" aria-pressed={flipped} onClick={()=>setFlipped(v=>!v)}>{flipped?<>{card.meaningEn}<br/>{card.exampleEn}{showVi&&<><br/>{card.meaningVi}{card.exampleVi&&<><br/>{card.exampleVi}</>}</>}</>:deck.front}<small>{flipped?'Show phrase':'Reveal meaning and example'}</small></button>
  <div className="sle-ms-controls"><button type="button" onClick={()=>move(-1)}>Previous</button>{speaker(card,0)}{flipped&&speaker(card,1)}<button type="button" onClick={()=>move(1)}>Next</button></div></div></section>
- <section className="sle-ms-section"><Header n={4} en="Active recall" vi="Tự nhớ không nhìn đáp án" showVi={showVi}/>{d.recalls.map(t=><RecallTask key={t.id} task={t} showVi={showVi} worked={d.worked}/>)}</section>
+ <section className="sle-ms-section"><Header n={4} en="Active recall" vi="Tự nhớ không nhìn đáp án" showVi={showVi}/>{d.recalls.map(t=><RecallTask key={t.id} task={t} showVi={showVi}/>)}</section>
  <section className="sle-ms-section"><Header n={5} en="Quick self-check" vi="Tự kiểm tra nhanh" showVi={showVi}/>{d.quickChecks.map(t=><QuickTask key={t.id} task={t} showVi={showVi}/>)}</section>
  <section className="sle-ms-section"><Header n={6} en="Use it in a new situation" vi="Vận dụng vào ngữ cảnh mới" showVi={showVi}/>{focused?<FocusedTransferPractice task={focused} showVi={showVi} modelVi={d.transfer.model.vi} originalCriteria={d.transfer.criteria}/>:focusedTransfer&&lesson.id==='VOC-B2-01'?<p role="status">This transfer is unavailable because its reviewed source does not match. No score has been assigned.</p>:<article className="sle-ms-panel"><Text value={d.transfer.prompt} showVi={showVi}/><label htmlFor="sle-voc-transfer">Your response · optional</label><textarea id="sle-voc-transfer" rows={4} value={draft} onChange={e=>{setDraft(e.target.value);setShowModel(false)}}/><strong>Self-check criteria</strong><p className="sle-voc-copy">{d.transfer.criteria}</p><button type="button" className="secondary-button" onClick={()=>setShowModel(x=>!x)} aria-expanded={showModel}>{showModel?'Hide model':'Show model'}</button>{showModel&&<Text value={d.transfer.model} showVi={showVi}/>}</article>}</section>
  <VocabularyGames lessonId={lesson.id} cards={d.cards}/>
