@@ -1,5 +1,11 @@
 import {verifyInteractiveRecord} from '../../domain/interactive-release';
-import {decodePackageDocument,retainReferencedLessons,verifyRetainedPackageDigests} from '../../domain/storage-retention';
+import {decodePackageDocument,retainReferencedLessons,verifyRetainedPackageDigests,encodeRetainedPackages} from '../../domain/storage-retention';
+import {planSingleVersionHistory,validateHistoricalResults,mergeHistoricalResults} from '../../domain/single-version-history';
+import type {AcademicAttempt,Seed} from '../../domain/academic';
+import {validateSeed} from '../../domain/academic';
+import activeCurriculum from '../../content/active-curriculum.json';
+import activeRelease from '../../content/active-release.json';
+import {sourceDigest} from '../../application/academic-service';
 import {emptyLessonDrafts} from '../../domain/empty-lesson-drafts';
 import {englishNativeBrowserStore} from './lossless-browser-storage';
 
@@ -18,7 +24,7 @@ function acceptableKey(key:string){
  if(!key.startsWith(PREFIX+':'))return false;
  const suffix=key.slice(PREFIX.length+1);
  return suffix==='academic:packages'
-  ||/^owner:[^:]+:(academic-attempts|course-selection|learner:[^:]+:(state|evidence|assessments|snapshots|legacy-imported))$/.test(suffix);
+  ||/^owner:[^:]+:(academic-attempts|historical-results|course-selection|learner:[^:]+:(state|evidence|assessments|snapshots|legacy-imported))$/.test(suffix);
 }
 function assertNoUnknownEnglishKeys(storage:Store){
  const unexpected:string[]=[];
@@ -59,6 +65,7 @@ function assertSourceAvailable(entries:Entry[]){
   if(versions.has(p.version))throw Error('Duplicate curriculum version in recovery.');
   versions.add(p.version);
  }
+ for(const e of entries.filter(x=>x.key.endsWith(':historical-results')))validateHistoricalResults(JSON.parse(e.value));
  let count=0;
  for(const e of entries.filter(x=>x.key.endsWith(':academic-attempts'))){
   let rows:unknown;
@@ -75,6 +82,17 @@ function assertSourceAvailable(entries:Entry[]){
  }
  return {versions:packages.length,attempts:count,latest:packages[packages.length-1]?.version};
 }
+async function portableEntries(entries:Entry[]):Promise<Entry[]>{
+ const portable=await Promise.all(entries.map(async e=>{
+  if(e.key!==PREFIX+':academic:packages')return e;
+  const raw=JSON.parse(e.value);
+  await verifyRetainedPackageDigests(raw);
+  const decoded=decodePackageDocument(raw);
+  return decoded.schema===3?{...e,value:JSON.stringify({schema:2,retention:true,records:decoded.records})}:e;
+ }));
+ return portable;
+}
+async function verifiedSnapshotHash(entries:Entry[]){return sha256(JSON.stringify(await portableEntries(entries)))}
 export async function exportLocalRecoveryV2():Promise<{
  filename:string;text:string;bytes:number;versions:number;attempts:number;
 }>{
@@ -88,13 +106,7 @@ export async function exportLocalRecoveryV2():Promise<{
  if(JSON.stringify(entries)!==JSON.stringify(again))
   throw Error('Learning data changed during export. Close other learning tabs and export again.');
  const validation=assertSourceAvailable(entries);
- const portable=await Promise.all(entries.map(async e=>{
-  if(e.key!==PREFIX+':academic:packages')return e;
-  const raw=JSON.parse(e.value);
-  await verifyRetainedPackageDigests(raw);
-  const decoded=decodePackageDocument(raw);
-  return decoded.schema===3?{...e,value:JSON.stringify({schema:2,retention:true,records:decoded.records})}:e;
- }));
+ const portable=await portableEntries(entries);
  const checksum=await sha256(JSON.stringify(portable));
  assertNoUnknownEnglishKeys(storage);
  if(JSON.stringify(entriesIn(storage))!==JSON.stringify(entries))
@@ -200,17 +212,23 @@ export async function restoreLocalRecoveryV2(text:string,token:string,confirmed:
  const initialMarker=store.getItem(RECOVERY_MARKER);
  const previous=new Map<string,string|null>();
  for(const e of prepared.entries)previous.set(e.key,store.getItem(e.key));
+ const extra=initialMarker?entriesIn(store).filter(e=>!previous.has(e.key)):[];
+ for(const e of extra)previous.set(e.key,e.value);
  let markerWritten=false;
  const changed:Entry[]=[];
  try{
   store.setItem(RECOVERY_MARKER,file.sha256);markerWritten=true;
+  // For interrupted conversion, any summary newly created after this backup
+  // is not part of its original profile; do not leave it to double-count.
+  for(const e of extra){changed.push(e);store.removeItem(e.key);}
   for(const e of prepared.entries){
    if(store.getItem(e.key)===e.value)continue;
-   store.setItem(e.key,e.value);
    changed.push(e);
+   store.setItem(e.key,e.value);
   }
   for(const e of prepared.entries)if(store.getItem(e.key)!==e.value)
    throw Error('Recovery verification mismatch.');
+  if(extra.some(e=>store.getItem(e.key)!==null))throw Error('Recovery extra-key verification mismatch.');
   store.removeItem(RECOVERY_MARKER);markerWritten=false;
   return {restoredKeys:prepared.entries.length,attempts:scope.attempts,
    versions:prepared.versions};
@@ -256,7 +274,7 @@ export async function clearLocalEnglishProgress(verifiedBackupSha256:string,conf
  const original=entriesIn(store);
  if(!original.length)throw Error('There is no stored English progress to clear.');
  const scope=assertSourceAvailable(original);
- if(await sha256(JSON.stringify(original))!==verifiedBackupSha256)
+ if(await verifiedSnapshotHash(original)!==verifiedBackupSha256)
   throw Error('English data changed since the verified backup. Download and verify a new Recovery V2 before clearing.');
  // No async gap between this last snapshot check and the actual removals.
  assertNoUnknownEnglishKeys(store);
@@ -303,14 +321,14 @@ function assertSameEmptyDraftSnapshot(store:Store,entries:Entry[]){
 }
 export async function previewEmptyFoundationDrafts(){
  const store=currentStore(),inventory=emptyDraftInventory(store);
- const token=await sha256(JSON.stringify(inventory.entries));
+ const token=await verifiedSnapshotHash(inventory.entries);
  assertSameEmptyDraftSnapshot(store,inventory.entries);
  return {token,count:inventory.eligible.length,rows:inventory.eligible};
 }
 export async function removeEmptyFoundationDrafts(token:string,verifiedBackupSha256:string,confirmed:boolean):Promise<{removed:number}>{
  if(!confirmed||!token||!verifiedBackupSha256)throw Error('Preview, verified Recovery V2 backup and explicit confirmation are required.');
  const store=currentStore(),inventory=emptyDraftInventory(store);
- const actual=await sha256(JSON.stringify(inventory.entries));
+ const actual=await verifiedSnapshotHash(inventory.entries);
  if(token!==actual||verifiedBackupSha256!==actual)throw Error('Learning data changed since preview or backup. Preview and verify a new backup; no drafts were removed.');
  assertSameEmptyDraftSnapshot(store,inventory.entries);
  if(!inventory.eligible.length)return {removed:0};
@@ -329,4 +347,138 @@ export async function removeEmptyFoundationDrafts(token:string,verifiedBackupSha
   throw Error('Empty draft cleanup stopped; original attempts were preserved.');
  }
  return {removed:inventory.eligible.length};
+}
+
+/** Explicit single-version conversion, separate from lossless compaction.
+ * A complete externally verified V2 remains the rollback/recovery source.
+ * No network, automatic deletion or alteration of the current lesson attempts.
+ */
+const PACKAGE_KEY=PREFIX+':academic:packages';
+const ownerSuffix=(owner:string,suffix:string)=>PREFIX+':owner:'+owner+':'+suffix;
+async function singleVersionCandidate(store:Store){
+ if(store.getItem(RECOVERY_MARKER))throw Error('Interrupted Recovery V2 detected. Complete recovery first.');
+ assertNoUnknownEnglishKeys(store);
+ const entries=entriesIn(store);
+ assertSourceAvailable(entries);
+ const raw=JSON.parse(entries.find(e=>e.key===PACKAGE_KEY)!.value);
+ await verifyRetainedPackageDigests(raw);
+ const packages=decodePackageDocument(raw).records;
+ const source=activeCurriculum as unknown as Seed;
+ const digest=await sourceDigest(source);
+ if(validateSeed(source).length||source.schema_version!==activeRelease.version||digest!==activeRelease.canonicalSha256)
+  throw Error('Published active curriculum could not be verified.');
+ const existing=packages.find(p=>p.version===source.schema_version);
+ if(existing&&(existing.archive||existing.digest!==digest||await sourceDigest(existing.source)!==digest))
+  throw Error('Active local source conflicts with the published curriculum.');
+ // Also support the device that could not import the current curriculum due
+ // to quota: plan the replacement directly, without a temporary large write.
+ const active=existing??{id:source.package_id,version:source.schema_version,digest,source,at:Date.parse(activeRelease.bundledAt)};
+ if(!existing)packages.push(active);
+ await verifyInteractiveRecord(active,sourceDigest);
+ const owners=entries.filter(e=>e.key.endsWith(':academic-attempts')).map(e=>({
+  owner:e.key.slice((PREFIX+':owner:').length,-':academic-attempts'.length),
+  attempts:JSON.parse(e.value) as AcademicAttempt[],
+ }));
+ const plan=planSingleVersionHistory(packages,active,owners);
+ const next=new Map(entries.map(e=>[e.key,e.value]));
+ const summaries=plan.histories;
+ for(const h of summaries){
+  const removed=owners.find(o=>o.owner===h.owner)!.attempts.filter(a=>a.version!==active.version);
+  if(!removed.length)continue;
+  const removedIds=new Set(removed.map(a=>a.id));
+  const evidenceIds=new Set(removed.flatMap(a=>a.evidence.filter(e=>e.source==='exercise').map(e=>e.id)));
+  const oldEvidence=(e:unknown)=>{
+   if(!e||typeof e!=='object')return false;
+   const id=(e as {id?:string}).id;
+   if(typeof id!=='string')return false;
+   // Explicit owner-scoped canonical IDs, never match unrelated diagnostic rows.
+   return (evidenceIds.has(id)&&(e as {source?:string}).source==='exercise')||[...removedIds].some(a=>id.startsWith('foundation:'+a+':')||id.startsWith('foundation-review:'+a+':'));
+  };
+  let removedEvidence=false;
+  const scopePrefix=ownerSuffix(h.owner,'learner:');
+  for(const e of entries.filter(e=>e.key.startsWith(scopePrefix)&&e.key.endsWith(':evidence'))){
+   const list=JSON.parse(e.value);
+   if(!Array.isArray(list))throw Error('Invalid learner evidence. Conversion blocked.');
+   const kept=list.filter(r=>!oldEvidence(r));
+   if(kept.length!==list.length){next.set(e.key,JSON.stringify(kept));removedEvidence=true;}
+  }
+  for(const e of entries.filter(e=>e.key.startsWith(scopePrefix)&&e.key.endsWith(':state'))){
+   const state=JSON.parse(e.value);
+   if(!state||typeof state!=='object'||Array.isArray(state))throw Error('Invalid learner state. Conversion blocked.');
+   let changed=false;
+   if(state.evidence!==undefined){
+    if(!Array.isArray(state.evidence))throw Error('Invalid state evidence. Conversion blocked.');
+    const kept=state.evidence.filter((r:unknown)=>!oldEvidence(r));
+    if(kept.length!==state.evidence.length){state.evidence=kept;changed=true;}
+   }
+   // Derived caches only; diagnostic source, Writing Studio and all other
+   // state stay untouched. loadLearnerState rebuilds from remaining evidence.
+   if(changed||removedEvidence){delete state.learnerModel;delete state.learningPlan;next.set(e.key,JSON.stringify(state));}
+  }
+  // Unknown references must not be silently orphaned. This includes retained
+  // attempts and independent learner/diagnostic/coach records.
+  const attemptKey=ownerSuffix(h.owner,'academic-attempts');
+  next.set(attemptKey,JSON.stringify(h.retained));
+  for(const [key,value] of next){
+   if(key===PACKAGE_KEY||!key.startsWith(ownerSuffix(h.owner,'')))continue;
+   if([...removedIds].some(id=>value.includes(JSON.stringify(id))||value.includes('foundation:'+id+':')||value.includes('foundation-review:'+id+':')))
+    throw Error('An independent record still references a historical attempt. No data changed.');
+  }
+  const historyKey=ownerSuffix(h.owner,'historical-results');
+  const previous=next.has(historyKey)?JSON.parse(next.get(historyKey)!):[];
+  const merged=mergeHistoricalResults(previous,h.historical);
+  if(merged.length)next.set(historyKey,JSON.stringify(merged));
+ }
+ // One current package; encode using existing verified content codec.
+ const hasChanges=plan.removedVersions.length>0||!existing;
+ if(hasChanges)next.set(PACKAGE_KEY,JSON.stringify(await encodeRetainedPackages(plan.retainedPackages)));
+ const proposed=[...next.entries()].map(([key,value])=>({key,value})).sort((a,b)=>a.key.localeCompare(b.key));
+ const check=assertSourceAvailable(proposed);
+ if(check.versions!==1||check.attempts!==summaries.reduce((n,h)=>n+h.retained.length,0))
+  throw Error('Single-version source verification failed.');
+ const token=await verifiedSnapshotHash(entries);
+ assertSameEmptyDraftSnapshot(store,entries);
+ const size=(rows:Entry[])=>rows.reduce((n,e)=>n+2*(e.key.length+e.value.length),0);
+ return {entries,proposed,token,hasChanges,activeVersion:active.version,oldVersions:plan.removedVersions,
+  drafts:summaries.reduce((n,h)=>n+h.discardedDrafts,0),submissions:summaries.reduce((n,h)=>n+h.discardedSubmitted,0),
+  retainedAttempts:check.attempts,estimatedBeforeBytes:size(entries),estimatedAfterBytes:size(proposed)};
+}
+export async function previewSingleVersion(){
+ const {entries:_entries,proposed:_proposed,...view}=await singleVersionCandidate(currentStore());
+ return view;
+}
+export async function applySingleVersion(token:string,backupSha256:string,confirmed:boolean){
+ if(!confirmed||!token||!/^[0-9a-f]{64}$/.test(backupSha256))throw Error('Preview, verified Recovery V2 and explicit confirmation are required.');
+ const store=currentStore(),candidate=await singleVersionCandidate(store);
+ if(candidate.token!==token||candidate.token!==backupSha256)throw Error('Data changed since preview or backup. Download and verify a new Recovery V2.');
+ if(!candidate.hasChanges)return {removedVersions:0,drafts:0,submissions:0};
+ assertSameEmptyDraftSnapshot(store,candidate.entries);
+ const before=new Map(candidate.entries.map(e=>[e.key,e.value]));
+ // Shrinking values first reduces quota risk before adding the summary.
+ const changes=candidate.proposed.filter(e=>before.get(e.key)!==e.value)
+  .sort((a,b)=>(a.value.length-(before.get(a.key)?.length??0))-(b.value.length-(before.get(b.key)?.length??0)));
+ const touched:Entry[]=[];
+ let marked=false;
+ try{
+  store.setItem(RECOVERY_MARKER,backupSha256);marked=true;
+  for(const e of changes){touched.push(e);store.setItem(e.key,e.value);}
+  if(JSON.stringify(entriesIn(store))!==JSON.stringify(candidate.proposed))throw Error('Conversion read-back mismatch.');
+  store.removeItem(RECOVERY_MARKER);
+  if(store.getItem(RECOVERY_MARKER)!==null)throw Error('Conversion marker could not be cleared.');
+ }catch{
+  let restored=true;
+  for(const e of touched.reverse()){
+   try{const v=before.get(e.key);if(v===undefined)store.removeItem(e.key);else store.setItem(e.key,v);}
+   catch{restored=false;}
+  }
+  try{if(JSON.stringify(entriesIn(store))!==JSON.stringify(candidate.entries))restored=false;}catch{restored=false;}
+  if(marked&&restored){try{store.removeItem(RECOVERY_MARKER);}catch{restored=false;}}
+  throw Error(restored?'Conversion stopped; original data has been restored. Keep the verified Recovery V2.':'Conversion interrupted. Keep the verified Recovery V2 and restore using that exact file before saving.');
+ }
+ return {removedVersions:candidate.oldVersions.length,drafts:candidate.drafts,submissions:candidate.submissions};
+}
+export function readHistoricalResults(owner:string){
+ const store=currentStore();
+ if(store.getItem(RECOVERY_MARKER))throw Error('Interrupted Recovery V2 detected.');
+ return validateHistoricalResults(JSON.parse(store.getItem(ownerSuffix(owner,'historical-results'))??'[]'));
 }

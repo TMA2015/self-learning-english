@@ -6,7 +6,7 @@ type Bucket={correct:number;total:number;questions:Set<string>};
 const bucket=():Bucket=>({correct:0,total:0,questions:new Set()});
 const view=(b:Bucket):Tally=>({correct:b.correct,total:b.total,uniqueQuestions:b.questions.size,accuracyPercent:b.total?Math.round(b.correct/b.total*100):null});
 const identity=(a:AcademicAttempt,qid:string)=>`${a.packageId}\u001f${a.version}\u001f${qid}`;
-export type PracticeProgress=ReturnType<typeof derivePracticeProgress>;
+export type PracticeProgress=ReturnType<typeof derivePracticeProgress>&{historical?:import('./single-version-history').HistoricalLessonResult[]};
 
 /** Read-only projection of saved results; no answer keys, regrading, or evidence inserts. */
 export function derivePracticeProgress(attempts:AcademicAttempt[],packages:AcademicPackage[],submissions:WritingSubmission[]=[],evaluations:WritingEvaluation[]=[]){
