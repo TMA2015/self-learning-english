@@ -48,5 +48,19 @@ assert.deepEqual(planSingleVersionHistory([b],b,[{owner:'x',attempts:[currentDra
  const totalBefore=size(before)+size(owners.map(o=>o.attempts));
  const totalAfter=size(after)+size(plan.histories.map(o=>({retained:o.retained,historical:o.historical})));
  assert(totalAfter<totalBefore);
- console.log(JSON.stringify({status:'PASS',syntheticOwners:2,sourceVersions:[a.version,b.version],currentLessons:b.source.lessons.length,retainedVersions:after.records.length,estimatedBeforeUTF16Bytes:totalBefore,estimatedAfterUTF16Bytes:totalAfter,estimatedSavedUTF16Bytes:totalBefore-totalAfter}));
+ // Scale fixture similar to the reported device shape: 11 versions and
+ // 78 historical lesson references, but never actual learner answers.
+ const versions=['1.18.0','1.20.0','1.23.0','1.25.0','1.28.1','1.33.0','1.35.0','1.38.0','1.40.0','1.42.0'];
+ const packages=versions.map(v=>pkg(require('../content/curriculum-'+v+'-candidate.json')));
+ const attempts=packages.flatMap((p,index)=>p.source.lessons.slice(index*3,index*3+(index<8?8:7)).map((l,i)=>attempt(p,'legacy-'+index+'-'+i,'scored',{lessonId:l.id,results:[result(l.activities[0].id,i%2===0)]})));
+ assert.equal(attempts.length,78);
+ const historicalRecords=retainReferencedLessons([...packages,b],attempts).records;
+ const scale=planSingleVersionHistory(historicalRecords,b,[{owner:'scale-fixture',attempts}]);
+ assert.equal(historicalRecords.length,11);assert.equal(scale.removedVersions.length,10);
+ assert.equal(scale.histories[0].discardedSubmitted,78);
+ assert.equal(scale.histories[0].historical.reduce((n,r)=>n+r.objectiveTotal,0),78);
+ const scaleBefore=size(await encodeRetainedPackages(historicalRecords))+size(attempts);
+ const scaleAfter=size(after)+size(scale.histories[0].historical);
+ assert(scaleBefore>scaleAfter);
+ console.log(JSON.stringify({scaleFixture:{versions:11,historicalReferences:78,estimatedBeforeUTF16Bytes:scaleBefore,estimatedAfterUTF16Bytes:scaleAfter},status:'PASS',syntheticOwners:2,sourceVersions:[a.version,b.version],currentLessons:b.source.lessons.length,retainedVersions:after.records.length,estimatedBeforeUTF16Bytes:totalBefore,estimatedAfterUTF16Bytes:totalAfter,estimatedSavedUTF16Bytes:totalBefore-totalAfter}));
 })().catch(e=>{console.error(e);process.exitCode=1});

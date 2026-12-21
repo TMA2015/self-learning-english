@@ -29,6 +29,8 @@ function readJSON<T>(storage:BrowserKeyValueStorage,key:string,fallback:T):T {
 }
 
 function writeJSON(storage:BrowserKeyValueStorage,key:string,value:unknown){
+  if(key.startsWith(DEFAULT_PREFIX+':')&&storage.getItem(DEFAULT_PREFIX+':recovery-pending-v2'))
+    throw Error('Interrupted local recovery detected. Do not save until the original recovery is completed.');
   try{storage.setItem(key,JSON.stringify(value))}
   catch(error){
     if(error instanceof Error&&error.name==='QuotaExceededError')throw new Error('Could not save: this browser has no storage space available. This write did not complete. Keep your current work open and copy it before leaving.');
@@ -108,6 +110,7 @@ export class BrowserLocalLearningRepository implements LearningRepository {
   }
 
   async markLegacyImported(scope:Scope):Promise<void>{
+    if(this.storage.getItem(this.prefix+':recovery-pending-v2'))throw Error('Interrupted local recovery detected.');
     this.storage.setItem(scopeKey(this.prefix,scope,'legacy-imported'),'1');
   }
 
@@ -276,7 +279,10 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
 
   async start(owner:string,value:AcademicAttempt):Promise<void>{
     this.assertNoRecording(value);
-    const rows=await this.attempts(owner);
+    const doc=this.storedDocument();
+    if(doc.retention&&!doc.records.some(p=>p.id===value.packageId&&p.version===value.version&&p.source.lessons.some(l=>l.id===value.lessonId)))
+      throw Error('Original curriculum is no longer present. Reload and start current practice.');
+    const rows=readJSON<AcademicAttempt[]>(this.storage,this.attemptsKey(owner),[]);
     const same=rows.find(row=>row.id===value.id);
     if(same){
       if(same.lessonId!==value.lessonId||same.version!==value.version||same.parentId!==value.parentId)
@@ -289,7 +295,7 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
 
   async saveDraft(owner:string,id:string,patch:Partial<AcademicAttempt>):Promise<void>{
     this.assertNoRecording(patch);
-    const rows=await this.attempts(owner);
+    const rows=readJSON<AcademicAttempt[]>(this.storage,this.attemptsKey(owner),[]);
     const index=rows.findIndex(row=>row.id===id);
     if(index<0)throw new Error('Attempt not found in local storage.');
     const safe=clone(patch);
@@ -331,7 +337,7 @@ export class BrowserLocalAcademicRepository implements AcademicRepository {
 
   private async replace(owner:string,value:AcademicAttempt):Promise<AcademicAttempt>{
     this.assertNoRecording(value);
-    const rows=await this.attempts(owner);
+    const rows=readJSON<AcademicAttempt[]>(this.storage,this.attemptsKey(owner),[]);
     const index=rows.findIndex(row=>row.id===value.id);
     if(index<0)throw new Error('Attempt not found in local storage.');
     const next=clone(value);

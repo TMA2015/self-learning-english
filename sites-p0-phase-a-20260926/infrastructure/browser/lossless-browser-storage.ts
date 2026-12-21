@@ -17,7 +17,7 @@ function compressible(key:string){
  if(!key.startsWith(ENGLISH))return false;
  const suffix=key.slice(ENGLISH.length);
  return suffix==='academic:packages'
-  ||/^owner:[^:]+:(academic-attempts|learner:[^:]+:(state|evidence|assessments|snapshots))$/.test(suffix);
+  ||/^owner:[^:]+:(academic-attempts|historical-results|learner:[^:]+:(state|evidence|assessments|snapshots))$/.test(suffix);
 }
 function hash32(bytes:Uint8Array){
  let n=0x811c9dc5;

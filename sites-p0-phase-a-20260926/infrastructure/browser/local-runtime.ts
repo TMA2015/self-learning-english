@@ -6,6 +6,7 @@ import {academicService,sourceDigest} from '../../application/academic-service';
 import {learningService} from '../../application/learning-service';
 import {mapSeed,validateSeed,compareVersions,type Seed} from '../../domain/academic';
 import {derivePracticeProgress} from '../../domain/practice-progress';
+import {readHistoricalResults} from './local-recovery';
 import {myCourses} from '../../domain/course-p1';
 import {deferredAcademicRepository} from '../storage/deferred-academic-repository';
 import {BrowserLocalAcademicRepository,BrowserLocalCourseSelectionRepository,BrowserLocalLearningRepository,type BrowserKeyValueStorage} from '../storage/browser-local-repositories';
@@ -124,7 +125,7 @@ export async function localPracticeProgress(){
     academic.attempts(LOCAL_OWNER_ID),
     academic.packages(),
   ]);
-  return derivePracticeProgress(attempts,packages);
+  return {...derivePracticeProgress(attempts,packages),historical:readHistoricalResults(LOCAL_OWNER_ID)};
 }
 
 export async function localCourseRuntime(){

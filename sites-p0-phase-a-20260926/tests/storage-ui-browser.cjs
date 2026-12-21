@@ -91,13 +91,15 @@ const root=path.resolve(__dirname,'..');
   const first=await open(host+'/?phase=backup');
   const second=await open(host+'/?phase=recovery');
   const third=await open(host+'/?phase=no-savings');
+  const fourth=await open(host+'/?phase=single-version');
+  assert.match(fourth,/^PASS_SINGLE_VERSION_PANEL/);
   assert.match(first,/^PASS_BACKUP_PANEL/);
   assert.match(second,/^PASS_RESTORE_PANEL/);
   assert.match(third,/^PASS_NO_SAVINGS_PANEL/);
   console.log(JSON.stringify({result:'PASS',gate:'storage-react-panel-chromium',
    realReactUI:true,visibleFilePickerButtons:true,realFileInput:true,
    downloadAndVerify:true,threeStepCompactClick:true,zeroSavingsExplained:true,
-   obsoleteReferenceButtonRemoved:true,realChromeProcesses:3,
+   obsoleteReferenceButtonRemoved:true,realChromeProcesses:4,singleVersionActualReload:true,
    freshProfileRestore:true,duplicateRestoreBlocked:true,
    liveSiteTouched:false,realLearnerDataTouched:false}));
  }finally{server.close();fs.rmSync(profile,{recursive:true,force:true})}

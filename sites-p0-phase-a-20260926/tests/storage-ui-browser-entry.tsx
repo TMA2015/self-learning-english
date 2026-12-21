@@ -62,14 +62,28 @@ const pkg=async(version:string)=>{
  HTMLAnchorElement.prototype.click=function(){};
  try{
   const repo=new BrowserLocalAcademicRepository(localStorage);
-  if(mode==='backup'){
+  if(mode==='single-version'&&sessionStorage.getItem('sle-qa-converted')==='yes'){
+   const rows=await repo.attempts(owner),packages=await repo.packages();
+   assert(packages.length===1&&packages[0].version===activeRelease.version,'Only current version after reload');
+   assert(rows.length===1&&rows[0].id==='ui-current-draft-001','Current draft survives reload');
+   const summary=JSON.parse(englishLosslessStore(localStorage).getItem(PREFIX+':owner:'+owner+':historical-results')??'[]');
+   assert(summary.length===1&&summary[0].objectiveCorrect===1&&summary[0].objectiveTotal===1,'Old score separately summarized');
+   assert(!localStorage.getItem(PREFIX+':recovery-pending-v2'),'No interrupted marker');
+   report('PASS_SINGLE_VERSION_PANEL',{versions:1,currentDraft:true,oldSummary:true,actualReload:true});return;
+  }
+  if(mode==='backup'||mode==='single-version'){
    localStorage.clear(); // LOCALHOST ONLY + unique Chrome QA temporary profile
    await repo.addPackage(await pkg('1.18.0'));
    const attempt={id:'ui-backup-historical-001',rootId:'ui-backup-historical-001',
      packageId:(curriculum as Seed).package_id,version:'1.18.0',lessonId,
      status:'started' as const,answers:{},createdAt:Date.now(),evidence:[]};
    await repo.start(owner,attempt);
+   if(mode==='single-version'){
+    const saved={...attempt,status:'scored' as const,submittedAt:Date.now(),results:[{id:(curriculum as Seed).lessons[0].activities[0].id,correct:true,tags:[],explanation:'old feedback'}]};
+    await repo.finish(owner,saved);
+   }
    await localAcademicRuntime();
+   if(mode==='single-version')await repo.start(owner,{...attempt,id:'ui-current-draft-001',rootId:'ui-current-draft-001',version:activeRelease.version,answers:{}});
    assert((await repo.packages()).some(p=>p.version===activeRelease.version),'Current bundled curriculum must fit this two-version fixture');
   }else if(mode==='recovery'){
    const response=await fetch('/__qa_backup',{cache:'no-store'});
@@ -161,6 +175,25 @@ const pkg=async(version:string)=>{
    await upload('sle-v2-recovery-file',content,'test-downloaded-recovery-v2.json');
    await wait(()=>status().includes('already contains learner data'),'restore duplicate blocked');
    report('PASS_RESTORE_PANEL',{attempts:1,versions:lessons.length,duplicateBlocked:true,visibleFileButton:true});
+  }else if(mode==='single-version'){
+   await action('Chỉ giữ phiên bản hiện hành');
+   await wait(()=>!!findButton('3. Xác nhận chỉ giữ bản hiện hành'),'single-version preview');
+   assert(findButton('3. Xác nhận chỉ giữ bản hiện hành')?.disabled,'No conversion without verified backup');
+   await action('1. Tải bản sao lưu');
+   await wait(()=>status().includes('Complete V2 recovery JSON prepared'),'single-version backup');
+   assert(downloadBlob,'Single-version backup downloaded');
+   await upload('sle-v2-single-verify',await downloadBlob!.text(),'single-version-recovery.json');
+   await wait(()=>status().includes('Saved recovery file verified'),'single-version backup verified');
+   assert(!findButton('3. Xác nhận chỉ giữ bản hiện hành')?.disabled,'Conversion enabled only after verification');
+   const before=englishLosslessStore(localStorage).getItem(key);
+   window.confirm=()=>false;
+   await action('3. Xác nhận chỉ giữ bản hiện hành');
+   assert(englishLosslessStore(localStorage).getItem(key)===before,'Cancel must not alter data');
+   window.confirm=()=>true;
+   sessionStorage.setItem('sle-qa-converted','yes');
+   await action('3. Xác nhận chỉ giữ bản hiện hành');
+   // Component reloads the actual browser; the entrypoint verifies persisted
+   // data and reports PASS only in the next document.
   }else if(mode==='no-savings'){
    const before=localStorage.getItem(key);
    await action('Preview storage cleanup');
