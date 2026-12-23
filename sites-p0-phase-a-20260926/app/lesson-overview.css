@@ -57,3 +57,7 @@
 /* Compact navigation above knowledge; retain teaching notes. */
 .foundation-focus .foundation-player-nav{margin-bottom:10px}
 .foundation-focus .sle-lesson-header{padding-bottom:10px;margin-bottom:12px}
+
+/* Reviewed Listening preparation uses existing cards and typography; retain real bullets under the reset. */
+.sle-overview [data-listening-prelisten] .gdp-items{list-style:disc;padding-inline-start:20px;margin:0 0 8px;font-size:14px;line-height:1.7}
+.sle-overview [data-listening-prelisten] .gdp-items:last-child{margin-bottom:0}

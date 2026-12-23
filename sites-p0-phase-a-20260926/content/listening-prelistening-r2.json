@@ -1,0 +1,317 @@
+{
+  "packet_id": "SLE-LIS-PRELISTEN-41-20261223-R2",
+  "baseline_curriculum": "1.42.1",
+  "baseline_commit": "594c056fbad4e76ac53e9286720ab8bb4b9fa3e2",
+  "academic_review": {
+    "verdict": "ACADEMIC PASS",
+    "source": "Owner-supplied independent NotebookLM R2 report",
+    "approved_lessons": 41,
+    "retained_R1_pass": 39,
+    "delta_pass": [
+      "LIS-A1-05",
+      "LIS-A2-10"
+    ],
+    "must_fix": [],
+    "packet_sha256": "f4157f0a69f680cf62359def410917084ec44036ff90584fa8a8cb024ebe67f8",
+    "review_sha256": "a470563e1d482764f56055a35a54f96578dbe7d13c866751c5d20694a3865f60",
+    "engineering_status": "NOT TESTED / OUT OF SCOPE"
+  },
+  "integration_scope": {
+    "lesson_count": 265,
+    "unit_count": 60,
+    "activity_count": 1678,
+    "listening_lesson_count": 41,
+    "listening_scored_items": 271,
+    "change": "Replace pre-listening learner-facing preparation only, reuse existing renderer and appropriate canonical content path; map by stable lesson ID. Four content keys are handoff keys, not assumed runtime schema. Preserve all learner records, IDs, assessments, keys, feedback, rubrics, evidence, media, synchronization, playback and transcript visibility rules. Never display assessment sources before submission. Do not add activities. Optional Vietnamese help follows existing toggle and remains compact/collapsed by default; preserve bullet layout and English-first. Version handling follows current canonical rules. Do not remove old data or change storage policy.",
+    "qa": "Verify exact 41 mappings, content fidelity and no unrelated delta; test all 41 through data/render assertions, representative A1–C2 desktop/mobile Chromium/WebKit, pre-submit transcript gate, playback, saved draft resume and post-submit feedback. Use current AGENTS.md release gates; no release without owner authorization."
+  },
+  "lessons": [
+    {
+      "lesson_id": "LIS-A1-01",
+      "how_to_listen_en": "When listening to a school announcement, first identify the main event. On the second listen, pay attention to specific details like the day, room number, time, and items to bring.",
+      "what_to_listen_for_en": "Useful words to notice:\n- place and day: room, hall, weekday, weekend\n- time and materials: o'clock, bring, provide\n- instructions: new students, early, check",
+      "optional_support_vi": "Khi nghe thông báo ở trường, trước tiên xác định sự kiện chính. Lần nghe thứ hai, tập trung vào chi tiết như ngày, số phòng, thời gian và vật dụng cần mang.",
+      "independent_example_en": "Announcement: The chess club meets this Friday in Room 5 at three o'clock. Please bring a notebook.\nStrategy check: The main event is the chess club. Room 5 tells you where, Friday tells you when, and three o'clock tells you the start time."
+    },
+    {
+      "lesson_id": "LIS-A1-02",
+      "how_to_listen_en": "When an announcement explains a change, listen for what was originally planned and what is new. Signal words like now, instead, or changed help you spot the new information.",
+      "what_to_listen_for_en": "Language signals:\n- instead / now / changed: points to the new room or time\n- usually / original: describes the old plan\n- remember / bring: key items for the session",
+      "optional_support_vi": "Khi thông báo về sự thay đổi, chú ý phân biệt kế hoạch ban đầu và thông tin mới. Từ tín hiệu như instead, now, changed giúp bạn nhận ra điểm thay đổi.",
+      "independent_example_en": "Announcement: The cooking club usually meets in Kitchen A, but today go to Kitchen B instead. It still starts at two o'clock.\nStrategy check: Kitchen A was the old location, while Kitchen B is the new location. The start time remains two o'clock."
+    },
+    {
+      "lesson_id": "LIS-A1-03",
+      "how_to_listen_en": "When listening to someone ordering food, remember that people often change their mind or ask for an alternative. Listen to the entire conversation before deciding what is finally ordered.",
+      "what_to_listen_for_en": "Useful vocabulary:\n- customer: a person buying items\n- order: the food or drink requested\n- instead / only left: signals a change or limited choice",
+      "optional_support_vi": "Khi nghe người khác gọi đồ ăn, người mua có thể đổi ý hoặc chọn món thay thế. Nghe hết cuộc trò chuyện để xác định món cuối cùng được chọn.",
+      "independent_example_en": "Customer: A blue notebook, please.\nServer: Sorry, we only have green ones left.\nCustomer: Okay, I'll take a green one.\nStrategy check: The first choice was blue, but the final purchase is green. Listen for the final decision."
+    },
+    {
+      "lesson_id": "LIS-A1-04",
+      "how_to_listen_en": "When listening to a description of people, attach each detail to the correct person. Focus on names, ages, hobbies, and planned activities without mixing up different people.",
+      "what_to_listen_for_en": "Useful signals:\n- personal details: name, age, lives in/above/next door\n- preferences: likes, enjoys, doesn't like\n- timing: last week, on Tuesday, this Friday",
+      "optional_support_vi": "Khi nghe đoạn mô tả cá nhân, hãy gắn từng chi tiết với đúng người được nói tới. Chú ý tên, tuổi, sở thích và dự định mà không bị nhầm lẫn.",
+      "independent_example_en": "Description: Leo likes chess. His cousin Sam likes singing.\nStrategy check: Chess belongs to Leo, while singing belongs to Sam. Make sure you link each hobby to the right person."
+    },
+    {
+      "lesson_id": "LIS-A1-05",
+      "how_to_listen_en": "When someone is looking for a lost object, pay close attention to descriptive words like colors, patterns, and features. Listen carefully to confirm which features match the missing item.",
+      "what_to_listen_for_en": "Descriptive language:\n- colour and shade: the colour; whether it is light or dark\n- patterns and details: shapes, marks or pictures\n- questions: Have you seen...? Is it...?",
+      "optional_support_vi": "Khi nghe về vật bị thất lạc, chú ý các từ mô tả như màu sắc, họa tiết và đặc điểm. So sánh cẩn thận để xác định đúng vật cần tìm.",
+      "independent_example_en": "A: Is this your striped bag?\nB: No, mine has circles.\nA: Here is a bag with circles!\nStrategy check: Striped was rejected; circles matched the owner's description."
+    },
+    {
+      "lesson_id": "LIS-A1-06",
+      "how_to_listen_en": "When comparing a spoken announcement with written notes, listen once for the event details (room, time, items needed). On replay, check for any differences between spoken instructions and written reminders.",
+      "what_to_listen_for_en": "Key details to check:\n- location: Room number, Main Studio, Hall\n- time and day: start time, weekday\n- requirements: items to bring, provided tools, clothing",
+      "optional_support_vi": "Khi so sánh thông báo nói với ghi chú viết, nghe lần một để nắm chi tiết (phòng, giờ, đồ dùng). Lần nghe sau, đối chiếu sự khác biệt giữa hai nguồn.",
+      "independent_example_en": "Announcement: The pottery workshop starts at three in Art Room 5. Please wear an old shirt.\nStrategy check: Note the venue (Art Room 5), start time (three o'clock), and requirement (old shirt)."
+    },
+    {
+      "lesson_id": "LIS-A1-07",
+      "how_to_listen_en": "When listening to two people meeting for the first time, listen for greetings, names, origin, and simple hobbies. Match each piece of information to the correct speaker.",
+      "what_to_listen_for_en": "Common conversation phrases:\n- introductions: I'm..., My name is...\n- origin: Where are you from? I'm from...\n- interests: I like..., Do you like...?",
+      "optional_support_vi": "Khi nghe hai người gặp nhau lần đầu, chú ý lời chào, tên, quê quán và sở thích. Ghép đúng thông tin với từng người nói.",
+      "independent_example_en": "Ivy: Hi, I'm Ivy. Where are you from?\nAlex: I'm from New Zealand. And you?\nIvy: I'm from Japan. I like swimming.\nStrategy check: Alex is from New Zealand; Ivy is from Japan and likes swimming."
+    },
+    {
+      "lesson_id": "LIS-A1-08",
+      "how_to_listen_en": "When listening to people planning an afternoon activity, distinguish between what someone likes doing and when they are actually free. Listen to the final agreement, not just initial ideas.",
+      "what_to_listen_for_en": "Key expressions:\n- ability and availability: can, can't, free on, busy\n- preferences: like, enjoy, prefer\n- agreement: Let me see, that works, see you then",
+      "optional_support_vi": "Khi nghe xếp lịch hoạt động, phân biệt giữa sở thích và thời gian rảnh thực tế. Lắng nghe thỏa thuận cuối cùng thay vì ý tưởng ban đầu.",
+      "independent_example_en": "Jo likes playing chess but is busy on Monday. Jo is free on Tuesday afternoon.\nStrategy check: Jo enjoys chess, but Tuesday is the available day, not Monday."
+    },
+    {
+      "lesson_id": "LIS-A2-01",
+      "how_to_listen_en": "When listening to a talk about a workshop or community event, listen first for the main topic. On replay, note specific details such as time, location, cost, and required equipment.",
+      "what_to_listen_for_en": "Event details to track:\n- scheduling: day, start time, duration\n- venue: Room number, building area\n- equipment: bring, provided, free of charge",
+      "optional_support_vi": "Khi nghe thông báo về buổi hội thảo hay sự kiện cộng đồng, nghe ý chính trước. Lần nghe sau, ghi nhận giờ giấc, địa điểm, chi phí và dụng cụ.",
+      "independent_example_en": "Announcement: The sewing session begins at seven in the evening in the craft room. Sewing kits are provided, but bring your own cloth.\nStrategy check: Seven p.m. is the time, craft room is the place, kits are provided, and cloth must be brought."
+    },
+    {
+      "lesson_id": "LIS-A2-02",
+      "how_to_listen_en": "When listening to people changing a weekend plan, pay attention to contrast words that signal a shift from the old plan to the new one. Separate meeting times from departure or start times.",
+      "what_to_listen_for_en": "Contrast and time signals:\n- shift markers: originally, instead, change of plan, actually\n- time distinctions: meet at, depart at, arrive by\n- reasons: weather, transport, venue availability",
+      "optional_support_vi": "Khi nghe thay đổi kế hoạch cuối tuần, chú ý các từ nối thể hiện sự chuyển hướng từ kế hoạch cũ sang mới. Phân biệt giờ tập trung với giờ xuất phát.",
+      "independent_example_en": "A: We planned to rehearse outside at one, but the ground is wet.\nB: Let's meet in the hall at two instead.\nStrategy check: Outdoor rehearsal at one was the old plan; indoor rehearsal at two is the new plan."
+    },
+    {
+      "lesson_id": "LIS-A2-03",
+      "how_to_listen_en": "When listening to people choosing a sports or fitness class, focus on how they compare options based on time, difficulty, and cost. Listen for which option is finally selected.",
+      "what_to_listen_for_en": "Comparison vocabulary:\n- options: beginner, advanced, morning, evening\n- criteria: price, schedule, difficulty, location\n- decision: I'd prefer, let me sign up for, that suits me",
+      "optional_support_vi": "Khi nghe lựa chọn lớp thể thao, chú ý cách so sánh các lựa chọn theo giờ giấc, độ khó và chi phí. Tìm ra quyết định cuối cùng.",
+      "independent_example_en": "A: Shall we take the morning yoga class or the evening swimming class?\nB: Evening swimming is better for me after work.\nStrategy check: Evening swimming is chosen because it fits after work."
+    },
+    {
+      "lesson_id": "LIS-A2-04",
+      "how_to_listen_en": "When listening to travel announcements during delays, listen for original train times, platform changes, and connecting services. Focus on updated instructions for passengers.",
+      "what_to_listen_for_en": "Travel terms:\n- status: delayed, cancelled, on time\n- locations: Platform 3, change at, connection\n- advice: passengers for..., please proceed to...",
+      "optional_support_vi": "Khi nghe thông báo chuyến tàu bị trễ, chú ý giờ ban đầu, sự thay đổi sân ga và các chuyến chuyển tiếp. Tập trung vào hướng dẫn mới cho hành khách.",
+      "independent_example_en": "Announcement: The 10:15 train to Oxford is delayed by ten minutes. Passengers should now go to Platform 4.\nStrategy check: 10:15 is the scheduled time, 10 minutes is the delay, and Platform 4 is the new location."
+    },
+    {
+      "lesson_id": "LIS-A2-05",
+      "how_to_listen_en": "When listening to a reminder about an art exhibition or museum visit, focus on key facts: dates, ticket requirements, opening hours, and special guidelines.",
+      "what_to_listen_for_en": "Reminder language:\n- schedules: open daily from, last entry at, closes on\n- admission: free entry, ticket required, book online\n- rules: photography allowed, no food in galleries",
+      "optional_support_vi": "Khi nghe lời nhắc về triển lãm nghệ thuật, chú ý các thông tin quan trọng: ngày tháng, vé vào cửa, giờ mở cửa và quy định đặc biệt.",
+      "independent_example_en": "Reminder: The photo exhibition is open until Sunday. Entry is free, but you must reserve a time slot online.\nStrategy check: Sunday is the final day, admission cost is free, and online reservation is required."
+    },
+    {
+      "lesson_id": "LIS-A2-06",
+      "how_to_listen_en": "When listening to someone explaining how to fix or maintain equipment, track the sequence of steps and specific tools or parts mentioned.",
+      "what_to_listen_for_en": "Instructional language:\n- sequence: first, next, then, finally\n- actions: check, tighten, replace, pump, loosen\n- parts & tools: tyre, chain, brake, spanner, pump",
+      "optional_support_vi": "Khi nghe hướng dẫn sửa chữa thiết bị, theo dõi thứ tự các bước và các dụng cụ hoặc phụ tùng được đề cập.",
+      "independent_example_en": "Advice: First, check the tyre pressure. If it feels soft, use the hand pump before riding.\nStrategy check: Step 1 is checking pressure; Step 2 is pumping the tyre if soft."
+    },
+    {
+      "lesson_id": "LIS-A2-07",
+      "how_to_listen_en": "When listening to someone balancing multiple needs or errands over the weekend, track which tasks are urgent and which depend on weather, time, or other people.",
+      "what_to_listen_for_en": "Decision signals:\n- priorities: need to, must first, prefer to\n- conditions: if it rains, as long as, provided that\n- scheduling: Saturday morning, before midday",
+      "optional_support_vi": "Khi nghe việc sắp xếp nhiều nhu cầu vào cuối tuần, theo dõi việc nào ưu tiên và việc nào phụ thuộc vào thời tiết, thời gian hoặc người khác.",
+      "independent_example_en": "Erran: I need to buy groceries on Saturday morning, but if it rains, I'll visit the library first.\nStrategy check: Buying groceries is the main plan, but rain will change the order to visiting the library."
+    },
+    {
+      "lesson_id": "LIS-A2-08",
+      "how_to_listen_en": "When listening to a description of a non-routine week, distinguish between what usually happens and what is happening exceptionally this week.",
+      "what_to_listen_for_en": "Routine vs exception language:\n- usual habits: normally, usually, every week\n- exceptions: this week, exceptionally, instead of, taking time off",
+      "optional_support_vi": "Khi nghe về một tuần làm việc khác thường, phân biệt giữa thói quen hàng tuần và các sự kiện ngoại lệ chỉ xảy ra tuần này.",
+      "independent_example_en": "Description: I normally work from Monday to Friday, but this week I'm taking Thursday off to visit my doctor.\nStrategy check: Monday to Friday is the normal routine; taking Thursday off is this week's exception."
+    },
+    {
+      "lesson_id": "LIS-A2-09",
+      "how_to_listen_en": "When listening to a conversation about weather affecting outdoor plans, listen for how weather changes alter specific activities or meeting locations.",
+      "what_to_listen_for_en": "Weather and impact words:\n- conditions: heavy rain, shower, clear skies, windy\n- consequences: cancel, move indoors, postpone, shelter under",
+      "optional_support_vi": "Khi nghe đoạn hội thoại về thời tiết ảnh hưởng đến kế hoạch ngoài trời, chú ý cách thời tiết thay đổi địa điểm hoặc thời gian hoạt động.",
+      "independent_example_en": "Conversation: The picnic was planned for the park, but when the shower started, everyone moved to the community hall.\nStrategy check: Park was the original outdoor site; community hall became the indoor alternative due to rain."
+    },
+    {
+      "lesson_id": "LIS-A2-10",
+      "how_to_listen_en": "When listening to someone checking a shop receipt, compare the items and prices mentioned in conversation with the figures listed on the receipt.",
+      "what_to_listen_for_en": "Receipt and pricing terms:\n- items & quantities: charged for, listed, total, per item\n- discrepancies: overcharged, wrong item, refund, extra charge",
+      "optional_support_vi": "Khi nghe kiểm tra hóa đơn, đối chiếu số lượng và giá tiền được nói tới với các con số trên hóa đơn.",
+      "independent_example_en": "A: My receipt says eight pens, but I only bought six.\nB: You're right. The pens are £3 each, so I'll refund £6.\nStrategy check: The receipt lists eight pens, the customer bought six, and the refund is £6."
+    },
+    {
+      "lesson_id": "LIS-A2-11",
+      "how_to_listen_en": "When listening to people discussing life experiences or trying new activities, distinguish between things done in the past, things never tried, and ongoing experience.",
+      "what_to_listen_for_en": "Experience structures:\n- experience: Have you ever...? I've tried..., I've never...\n- past events: I went last year, I did it yesterday\n- opinions: amazing, challenging, worth trying",
+      "optional_support_vi": "Khi nghe thảo luận về trải nghiệm hay thử hoạt động mới, phân biệt giữa việc đã làm trước đây, việc chưa bao giờ làm và cảm nhận.",
+      "independent_example_en": "A: Have you ever tried kayaking?\nB: No, I've never tried it, but I went canoeing two years ago.\nStrategy check: Kayaking is untried; the canoeing trip happened two years ago."
+    },
+    {
+      "lesson_id": "LIS-B1-01",
+      "how_to_listen_en": "When people discuss travel, they often compare more than one feature. Listen for the main point of each speaker before focusing on individual examples. On replay, distinguish a reason, an exception and an overall opinion.",
+      "what_to_listen_for_en": "Useful language:\n- commute: travel regularly between home and work or school\n- route: the way from one place to another\n- factor: something that influences a decision\n\nListen for contrasts and limits: although, on the other hand, in certain circumstances.",
+      "optional_support_vi": "Khi bàn về việc đi lại, người nói thường so sánh nhiều yếu tố. Nghe ý chính trước khi tập trung vào chi tiết. Lần nghe lại, phân biệt lý do, ngoại lệ và ý kiến tổng thể.",
+      "independent_example_en": "The town library has more books, although the community centre is easier to reach. For a short study session, the community centre may suit some students better.\nStrategy check: The speaker acknowledges an advantage of the library before giving a more limited recommendation."
+    },
+    {
+      "lesson_id": "LIS-B1-02",
+      "how_to_listen_en": "When listening to a discussion about a project difficulty, distinguish the core problem from its causes and proposed solutions. Pay attention to how speakers respond to each other's suggestions.",
+      "what_to_listen_for_en": "Discussion signals:\n- problem framing: the issue is, what concerns me, bottleneck\n- proposals: why don't we, one approach is, alternatively\n- evaluation: that could work, however, on the condition that",
+      "optional_support_vi": "Khi nghe thảo luận về khó khăn trong dự án, phân biệt vấn đề cốt lõi với nguyên nhân và giải pháp. Chú ý cách người nói phản hồi ý kiến của nhau.",
+      "independent_example_en": "A: We're behind schedule because editing the video is taking longer than expected.\nB: We could split the editing tasks between two people to finish on time.\nStrategy check: Video editing delay is the problem; dividing tasks is the proposed solution."
+    },
+    {
+      "lesson_id": "LIS-B1-03",
+      "how_to_listen_en": "When listening to students planning a study session, track how they assign topics, allocate time, and select revision methods. Note where they agree or adjust their initial schedule.",
+      "what_to_listen_for_en": "Planning language:\n- allocation: spend 20 minutes on, cover first, review later\n- techniques: flashcards, practice questions, summary notes\n- consensus: sounds like a plan, agreed, let me double-check",
+      "optional_support_vi": "Khi nghe học sinh lập kế hoạch học tập, theo dõi cách phân công chủ đề, phân bổ thời gian và phương pháp ôn tập. Chú ý điểm thống nhất.",
+      "independent_example_en": "A: Let's spend 30 minutes on grammar review before trying the mock exam questions.\nB: Good idea, that gives us enough time for both.\nStrategy check: 30 minutes is allocated to grammar first, followed by mock exam practice."
+    },
+    {
+      "lesson_id": "LIS-B1-04",
+      "how_to_listen_en": "When listening to collaborators planning a podcast episode, distinguish between topic ideas, interview structures, and technical or timing constraints.",
+      "what_to_listen_for_en": "Media production terms:\n- episode components: intro, guest interview, Q&A segment, outro\n- roles: host, interviewer, audio editor\n- constraints: time limit, sound quality, deadline",
+      "optional_support_vi": "Khi nghe lập kế hoạch cho tập podcast, phân biệt giữa ý tưởng nội dung, cấu trúc phỏng vấn và các giới hạn kỹ thuật hay thời lượng.",
+      "independent_example_en": "A: We should keep the interview to ten minutes so we have time for listener questions at the end.\nB: Agreed, that keeps the total episode under twenty minutes.\nStrategy check: Ten minutes for the interview leaves remaining time for listener Q&A."
+    },
+    {
+      "lesson_id": "LIS-B1-05",
+      "how_to_listen_en": "When listening to an explanation of a community resource like a Library of Things, identify how borrowing works, the benefits described, and any usage rules or limitations.",
+      "what_to_listen_for_en": "Community lending concepts:\n- borrowing terms: loan period, deposit, return date, membership\n- items: household tools, camping gear, appliances\n- benefits: save money, reduce clutter, sustainability",
+      "optional_support_vi": "Khi nghe giới thiệu về mô hình chia sẻ đồ dùng cộng đồng, xác định cách mượn đồ, lợi ích và các quy định sử dụng.",
+      "independent_example_en": "Presentation: Members can borrow lawnmowers for up to three days. A small deposit is required upon pickup.\nStrategy check: Three days is the maximum loan period; a deposit is needed when picking up."
+    },
+    {
+      "lesson_id": "LIS-B1-06",
+      "how_to_listen_en": "When listening to a review of a pop-up sale or temporary event, track what worked well, what unexpected challenges arose, and what recommendations are made for future events.",
+      "what_to_listen_for_en": "Evaluation language:\n- performance: turnout, sales volume, peak hours\n- findings: popular items, pricing feedback, space constraints\n- recommendations: next time we should, increase stock, change venue",
+      "optional_support_vi": "Khi nghe đánh giá sự kiện bán hàng ngắn hạn, theo dõi những điểm thành công, thách thức ngoài dự kiến và đề xuất cho lần sau.",
+      "independent_example_en": "Report: Handmade crafts sold out quickly, but we ran out of change within the first hour.\nStrategy check: High demand for crafts was a success; lack of cash change was a operational challenge."
+    },
+    {
+      "lesson_id": "LIS-B1-07",
+      "how_to_listen_en": "When listening to a discussion about verifying a photo before publishing or sharing online, distinguish between checking factual accuracy, image permissions, and context.",
+      "what_to_listen_for_en": "Verification vocabulary:\n- image checks: date, location, copyright, consent, editing\n- concerns: misleading caption, out of date, uncredited\n- actions: double-check source, crop, request permission",
+      "optional_support_vi": "Khi nghe thảo luận về việc kiểm tra bức ảnh trước khi đăng, phân biệt giữa kiểm tra tính xác thực, bản quyền hình ảnh và ngữ cảnh.",
+      "independent_example_en": "A: This picture shows the park renovation, but it was taken two years ago.\nB: We shouldn't use it for today's news update then.\nStrategy check: The photo is authentic, but its date makes it misleading for current news."
+    },
+    {
+      "lesson_id": "LIS-B1-08",
+      "how_to_listen_en": "When listening to a student council presentation or proposal, evaluate how the speaker supports their viewpoint. Distinguish between survey findings, personal opinions, and practical next steps.",
+      "what_to_listen_for_en": "Policy analysis terms:\n- evidence types: survey results, student feedback, budget estimates\n- arguments: primary benefit, potential drawback, alternative option\n- proposals: run a pilot trial, collect further data, phased rollout",
+      "optional_support_vi": "Khi nghe trình bày đề xuất của hội học sinh, đánh giá cách người nói bảo vệ quan điểm. Phân biệt giữa kết quả khảo sát, ý kiến cá nhân và bước thực hiện.",
+      "independent_example_en": "Proposal: 60% of students favored quiet study space, but running a trial in the library annex is safer before buying new furniture.\nStrategy check: Survey shows high demand, but a short trial is recommended before committing funds."
+    },
+    {
+      "lesson_id": "LIS-B1-09",
+      "how_to_listen_en": "When listening to a conversation in order to relay the information to someone else, focus on four key elements: options discussed, main reasons, final decision, and any unconfirmed points.",
+      "what_to_listen_for_en": "Relay structure:\n- confirmed plan: we've agreed on, the venue will be\n- conditions & uncertainty: as long as, we still need to check\n- practical instructions: volunteers should bring, arrive by",
+      "optional_support_vi": "Khi nghe cuộc trò chuyện để truyền đạt lại thông tin cho người khác, tập trung vào 4 yếu tố: các phương án, lý do, quyết định cuối cùng và điều chưa chốt.",
+      "independent_example_en": "Relay: They've agreed to hold the workshop in the main hall on Friday, provided the projector works. Ali will check the projector tomorrow.\nStrategy check: Main hall on Friday is agreed; projector functionality is the unconfirmed condition."
+    },
+    {
+      "lesson_id": "LIS-B2-01",
+      "how_to_listen_en": "In complex discussions, speakers often qualify their stance rather than giving absolute agreement or rejection. Track how speakers use conditional statements, scope limits, and concessions to position their views.",
+      "what_to_listen_for_en": "Qualification signals:\n- nuanced stance: to a certain extent, with some reservations, in principle\n- scope limits: this applies specifically to, we cannot assume\n- concessions: while I accept that, despite the initial findings",
+      "optional_support_vi": "Trong thảo luận phức tạp, người nói thường đưa ra ý kiến có điều kiện thay vì đồng ý hay bác bỏ tuyệt đối. Theo dõi cách họ giới hạn phạm vi và nhượng bộ.",
+      "independent_example_en": "A committee member states: 'I support expanding the recycling scheme in principle, but I hesitate to make it mandatory until we verify collection costs.'\nStrategy check: The speaker supports the goal in principle, but conditions policy rollout on verified costs."
+    },
+    {
+      "lesson_id": "LIS-B2-02",
+      "how_to_listen_en": "When following an extended explanation or lecture, map the main argument structure. Distinguish between the central thesis, supporting technical evidence, illustrative examples, and explicit limitations.",
+      "what_to_listen_for_en": "Discourse structure signals:\n- thesis & setup: the main problem we face, our focus today\n- evidence vs illustration: data indicate, for instance, to illustrate\n- boundaries: this does not imply, our findings are limited to",
+      "optional_support_vi": "Khi nghe bài giải thích hay bài giảng kéo dài, lập sơ đồ cấu trúc lập luận. Phân biệt luận điểm chính, bằng chứng kỹ thuật, ví dụ minh họa và giới hạn.",
+      "independent_example_en": "Lecturer: 'Solar panels significantly reduce daytime grid reliance; however, this trial was conducted exclusively during summer months.'\nStrategy check: Reduced grid reliance is the finding; summer-only testing is the explicit boundary."
+    },
+    {
+      "lesson_id": "LIS-B2-03",
+      "how_to_listen_en": "When taking notes on an evaluative presentation, ensure your notes preserve the exact degree of evidence and stated limitations. Avoid overgeneralizing pilot results into universal claims.",
+      "what_to_listen_for_en": "Precision markers:\n- sample scope: among the 40 participants, within the pilot group\n- evidence strength: correlates with, points toward, does not prove\n- caveats: subject to further testing, pending long-term evaluation",
+      "optional_support_vi": "Khi ghi chép một bài báo cáo đánh giá, đảm bảo ghi chép giữ nguyên mức độ bằng chứng và các giới hạn được nêu. Tránh tổng quát hóa kết quả thử nghiệm.",
+      "independent_example_en": "Report: '80% of surveyed trial users reported improved focus using the app; however, non-respondents were not tracked.'\nStrategy check: 80% applies only to survey respondents, not all potential app users."
+    },
+    {
+      "lesson_id": "LIS-B2-04",
+      "how_to_listen_en": "When listening to a multi-speaker committee meeting, track how individual positions shift during discussion. Distinguish initial proposals from revised compromises and formal consensus.",
+      "what_to_listen_for_en": "Position tracking signals:\n- initial stance: initially I proposed, my main priority is\n- shift markers: having heard your concerns, I'm willing to adjust\n- final consensus: we can agree to proceed with, our joint recommendation is",
+      "optional_support_vi": "Khi nghe cuộc họp ủy ban nhiều người, theo dõi sự thay đổi lập trường của từng người. Phân biệt đề xuất ban đầu với sự thỏa hiệp và đồng thuận cuối cùng.",
+      "independent_example_en": "Speaker: 'I initially advocated for a total ban on vehicles, but I can agree to restricting access to peak morning hours.'\nStrategy check: Total ban was the initial position; peak-hour restriction is the accepted compromise."
+    },
+    {
+      "lesson_id": "LIS-B2-05",
+      "how_to_listen_en": "When listening to an explanatory talk, categorize details by their specific function: core definition, practical application, or counterexample. Use this structure to synthesize clear notes afterwards.",
+      "what_to_listen_for_en": "Explanatory categories:\n- definition & scope: is defined as, refers specifically to\n- application: in practice this means, to apply this principle\n- exceptions: a notable exception is, this principle breaks down when",
+      "optional_support_vi": "Khi nghe một bài giải thích, phân loại chi tiết theo chức năng: định nghĩa cốt lõi, ứng dụng thực tế hoặc ví dụ phản chứng để tổng hợp lại ghi chép.",
+      "independent_example_en": "Talk: 'Thermal insulation reduces heat transfer. For example, double glazing traps air; however, it does not stop radiation heat loss entirely.'\nStrategy check: Insulation is defined; double glazing is the application; radiation loss is the limitation."
+    },
+    {
+      "lesson_id": "LIS-C1-01",
+      "how_to_listen_en": "In advanced academic lectures, speakers often build complex arguments without relying on obvious signpost words. Track subtle shifts in perspective, implicit underlying assumptions, and reframed conclusions.",
+      "what_to_listen_for_en": "Advanced discourse signals:\n- implicit shift: turning now to the broader implications, underlying this claim\n- reframing: what appears to be X is more accurately understood as Y\n- synthesis: reconciling these competing models requires",
+      "optional_support_vi": "Trong các bài giảng hàn lâm nâng cao, người nói thường xây dựng lập luận phức tạp mà không dùng từ nối lộ liễu. Theo dõi sự thay đổi góc nhìn và giả định ngầm.",
+      "independent_example_en": "Lecturer: 'While urban density is frequently cited as an environmental hazard, closer examination reveals it significantly lowers per-capita energy consumption.'\nStrategy check: The lecturer introduces a common view only to reframe urban density through per-capita metrics."
+    },
+    {
+      "lesson_id": "LIS-C1-02",
+      "how_to_listen_en": "When listening to a high-level formal debate, analyze how speakers construct challenges and strategic concessions. Distinguish between conceding a minor factual point and surrendering a core thesis.",
+      "what_to_listen_for_en": "Debate rhetoric:\n- strategic concession: I grant that X, even if we accept Y\n- counter-challenge: that observation overlooks the critical factor of\n- core assertion: the fundamental issue nevertheless remains",
+      "optional_support_vi": "Khi nghe tranh luận chính thức cấp độ cao, phân tích cách diễn giả đưa ra lời thách thức và nhượng bộ chiến lược. Phân biệt nhượng bộ điểm phụ với bỏ luận điểm chính.",
+      "independent_example_en": "Debater: 'I concede that initial setup costs are high; however, the long-term operational savings far outweigh the upfront expenditure.'\nStrategy check: High setup cost is conceded, but the central thesis on long-term savings is maintained."
+    },
+    {
+      "lesson_id": "LIS-C1-03",
+      "how_to_listen_en": "In formal interviews or panels, speakers often use indirect language to challenge a premise or qualify an answer. Listen for subtle resistance, pragmatic understatement, and hedged conclusions.",
+      "what_to_listen_for_en": "Indirect stance markers:\n- premise challenge: that question assumes, it is misleading to frame this as\n- hedged position: one might suggest, the evidence is at best ambiguous\n- qualified uptake: subject to rigorous external audit",
+      "optional_support_vi": "Trong phỏng vấn chính thức, người nói thường dùng ngôn ngữ gián tiếp để thách thức tiền đề hoặc đưa ra câu trả lời dè dặt. Chú ý sự kháng cự ngầm và câu từ cẩn trọng.",
+      "independent_example_en": "Interviewer: 'So the policy failed?' Respondent: 'That depends on whether you evaluate short-term disruption or five-year systemic stability.'\nStrategy check: The respondent rejects the binary framing of 'failure' by introducing a temporal framework."
+    },
+    {
+      "lesson_id": "LIS-C1-04",
+      "how_to_listen_en": "When listening to an extended technical discussion where evidence evolves, track how speakers revise their initial hypotheses. Distinguish between abandoning a model and modifying specific parameters.",
+      "what_to_listen_for_en": "Revision language:\n- initial stance: previously we posited, our initial working model\n- evidence shift: recent data force us to reconsider, contrary to expectations\n- revised stance: we now propose a modified framework where",
+      "optional_support_vi": "Khi nghe thảo luận kỹ thuật mà bằng chứng liên tục phát triển, theo dõi cách diễn giả điều chỉnh giả thuyết ban đầu. Phân biệt thay đổi tham số với bỏ hẳn mô hình.",
+      "independent_example_en": "Researcher: 'We initially attributed the anomaly to sensor error; however, secondary testing confirms it reflects actual material degradation.'\nStrategy check: Sensor error was the initial hypothesis; material degradation is the revised conclusion based on new testing."
+    },
+    {
+      "lesson_id": "LIS-C2-01",
+      "how_to_listen_en": "In complex scholarly lectures, speakers weave together quoted scholarship, historical accounts, and their own thesis. Carefully attribute every claim to its true source and track how quoted views are reframed.",
+      "what_to_listen_for_en": "Layered attribution markers:\n- reporting views: Scholars traditionally argue, As X famously posited\n- distancing/reframing: While this narrative persists, it obscures\n- lecturer stance: My contention, conversely, is that",
+      "optional_support_vi": "Trong bài giảng học thuật phức tạp, diễn giả kết hợp trích dẫn khoa học, tư liệu lịch sử và luận điểm cá nhân. Xác định đúng nguồn của từng phát ngôn.",
+      "independent_example_en": "Lecturer: 'Early historians characterized the treaty as a total capitulation; recent archival discoveries, however, demonstrate it was a calculated strategic stall.'\nStrategy check: 'Total capitulation' is attributed to early historians; 'strategic stall' is the lecturer's updated synthesis."
+    },
+    {
+      "lesson_id": "LIS-C2-02",
+      "how_to_listen_en": "In fast-paced expert negotiations, speakers use highly elliptical phrasing, local repairs, and subtle pragmatic cues. Focus on the actual operational commitments established rather than superficial assent.",
+      "what_to_listen_for_en": "Pragmatic force indicators:\n- elliptical agreement: In principle, yes—subject to budget\n- pragmatic repair: Or rather, let me rephrase that\n- scope reduction: We can approve the outline, not the financial commitment",
+      "optional_support_vi": "Trong đàm phán chuyên gia tốc độ nhanh, người nói dùng câu rút gọn và tín hiệu ngữ dụng tinh tế. Tập trung vào cam kết vận hành thực tế thay vì sự đồng ý bề ngoài.",
+      "independent_example_en": "Speaker A: 'Shall we authorize the publication?' Speaker B: 'The draft text, certainly—the financial appendix needs legal review first.'\nStrategy check: B approves the draft text, but explicitly withholds authorization for the financial appendix."
+    },
+    {
+      "lesson_id": "LIS-C2-03",
+      "how_to_listen_en": "In multi-speaker panel discussions, participants may use identical terminology while applying fundamentally different criteria. Synthesize the competing perspectives accurately without imposing false consensus.",
+      "what_to_listen_for_en": "Multi-perspective signals:\n- semantic divergence: While we both use 'efficiency', X means cost while Y means speed\n- asymmetric debate: Participant A addresses safety, whereas Participant B focuses on equity\n- limited joint stance: The sole point of convergence is",
+      "optional_support_vi": "Trong thảo luận đa bên, các diễn giả có thể dùng cùng thuật ngữ nhưng áp dụng tiêu chí khác nhau. Tổng hợp các góc nhìn mà không tạo ra sự đồng thuận giả tạo.",
+      "independent_example_en": "Panelist A evaluates a transit proposal purely by rider capacity, while Panelist B evaluates it by accessibility for disabled residents.\nStrategy check: The two panelists are using different criteria; do not report them as agreeing on overall proposal merit."
+    },
+    {
+      "lesson_id": "LIS-C2-04",
+      "how_to_listen_en": "In a committee discussion, a speaker may report someone else's view, reformulate it, or agree only to part of a proposal. Track the distinction between the speaker's own stance and the view being reported. On replay, ask whether agreement concerns an action, a rationale or a wider principle, and whether the decision is final.",
+      "what_to_listen_for_en": "Useful language:\n- remit: the scope of responsibility assigned to a person or body\n- provisional: subject to change or confirmation\n- endorsement: an expression of support or approval",
+      "optional_support_vi": "Trong thảo luận, người nói có thể thuật lại ý kiến khác, diễn đạt lại hoặc chỉ đồng ý một phần. Phân biệt lập trường của người nói với ý kiến được thuật lại. Kiểm tra xem sự đồng ý hướng vào hành động, lý do hay nguyên tắc chung.",
+      "independent_example_en": "A department head is quoted as favouring compulsory attendance at a training session. The coordinator responds, “I would be willing to circulate the plan for comments; that is not to say I support compulsory attendance.”\nStrategy check: The coordinator accepts a procedural action, not the reported policy. Notice how a qualification changes the scope of agreement without necessarily changing a speaker's underlying view."
+    }
+  ]
+}

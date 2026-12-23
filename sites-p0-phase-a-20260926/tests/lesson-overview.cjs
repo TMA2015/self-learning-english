@@ -34,6 +34,45 @@ for(const lesson of lessons)for(const showVi of [false,true]){
  }
  renders++;
 }
+
+// R2 is a reviewed teaching projection, bound to the exact active immutable
+// package. The source/assessment package itself must still pass active-release.
+const r2=require('../content/listening-prelistening-r2.json');
+const {TeachingBlocks}=require('../app/teaching-blocks.tsx');
+const r2Baseline=require('../content/curriculum-1.42.1-candidate.json');
+if(source.schema_version===r2.baseline_curriculum)assert.deepEqual(source,r2Baseline,'active package must remain identical to the reviewed baseline');
+const listening=r2Baseline.lessons.filter(l=>l.module==='listening');
+const crypto=require('node:crypto');
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync('content/listening-prelistening-r2.json')).digest('hex'),'d499f33a7871a6b0ea5c0e2f93a9d4ced5419abb0e5bcb128929a5fc2f35ed23','exact Owner handoff');
+assert.equal(r2.academic_review.verdict,'ACADEMIC PASS');
+assert.equal(r2.academic_review.approved_lessons,41);
+assert.equal(r2.baseline_curriculum,'1.42.1');
+assert.equal(r2.lessons.length,41);
+assert.equal(listening.length,41);
+assert.equal(listening.reduce((n,l)=>n+l.activities.length,0),271);
+const r2ById=new Map(r2.lessons.map(row=>[row.lesson_id,row]));
+assert.equal(r2ById.size,41);
+assert.deepEqual([...r2ById.keys()].sort(),listening.map(l=>l.id).sort());
+const block=text=>renderToStaticMarkup(React.createElement(TeachingBlocks,{text}));
+const render=(lesson,showVi,version)=>renderToStaticMarkup(React.createElement(LessonOverviewNotes,{lesson,showVi,version}));
+for(const lesson of listening){
+ const row=r2ById.get(lesson.id),projected={...lesson,curriculum1Projection:r2.baseline_curriculum};
+ for(const key of ['how_to_listen_en','what_to_listen_for_en','optional_support_vi','independent_example_en'])assert(typeof row[key]==='string'&&row[key].trim(),lesson.id+' '+key);
+ for(const showVi of [false,true]){
+  const html=render(projected,showVi,r2.baseline_curriculum);
+  assert.equal((html.match(/data-listening-prelisten="r2"/g)||[]).length,1,lesson.id);
+  for(const title of ['Learning goals','How to listen','What to listen for','Independent example'])assert.equal((html.match(new RegExp('>'+title+'<','g'))||[]).length,1,lesson.id+' '+title);
+  for(const key of ['how_to_listen_en','what_to_listen_for_en','independent_example_en'])assert(html.includes(block(row[key])),lesson.id+' exact '+key);
+  assert.equal(html.includes(renderToStaticMarkup(React.createElement('div',{className:'sle-overview-vi',lang:'vi'},row.optional_support_vi))),showVi,lesson.id+' VN toggle');
+  assert(html.includes('The transcript is available after submission only')&&html.includes('Listening remains unassessed'),lesson.id+' safeguards');
+  assert(!html.includes('correct_option_id')&&!html.includes('accepted_answers')&&!html.includes('<audio'),lesson.id+' no alternate assessment/player');
+  assert(!html.includes('>Example 1<'),lesson.id+' no old example block');
+ }
+ assert(!render(projected,false,'1.42.0').includes('data-listening-prelisten'));
+ assert(!render(lesson,false,r2.baseline_curriculum).includes('data-listening-prelisten'),'missing verified version marker');
+}
+console.log(JSON.stringify({gate:'SLE_LISTENING_PRELISTEN_R2',result:'PASS',lessonCount:listening.length,scoredItems:271,renders:82,scope:'Exact reviewed data and actual renderer in both languages; version rejection; active assessment source unchanged'}));
+
 // Historical fixed demos are valid only for their unchanged source fixture.
 const historical=require('../content/curriculum-1.28.1-candidate.json');
 for(const id of ['WRI-A2-03','LIS-A1-02','PRO-A2-03'])for(const showVi of [false,true]){
