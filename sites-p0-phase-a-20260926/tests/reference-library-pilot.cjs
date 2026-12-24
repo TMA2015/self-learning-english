@@ -93,9 +93,9 @@ const catalog=[{id:'VOC-A2-03',title:'School vocabulary',module:'vocabulary',cef
  {id:'GRA-A1-01',title:'Be in the present',module:'grammar',cefr:'A1'},
  {id:'REA-A2-08',title:'Community events',module:'reading',cefr:'A2'}];
 assert.deepEqual(availableRelatedLessons(raw.entries.find(x=>x.id==='REF-COL-02'),catalog).map(x=>x.id),
- ['VOC-A2-03'],'No invented or unavailable links');
+ [],'No links without exact topic mapping');
 assert.deepEqual(availableRelatedLessons(raw.entries.find(x=>x.id==='REF-IRR-02'),catalog).map(x=>x.id),
- ['GRA-A1-01'],'Use the real imported skill catalog, not hard-coded scope');
+ [],'Do not map an unrelated grammar lesson by skill alone');
 assert.deepEqual(availableRelatedLessons(raw.entries.find(x=>x.id==='REF-TIP-04'),catalog),[],
  'No writing course in current imported catalog means no false link');
 assert.equal(JSON.stringify(raw),frozen,'Filtering must not mutate reference data');
@@ -103,9 +103,9 @@ const ui=read('app/reference-library.tsx');
 const home=read('app/home-client.tsx');
 const player=read('app/foundation.tsx');
 const css=read('app/globals.css');
-assert(ui.includes("foundationRequest('/api/foundation')")&&ui.includes('catalog?.imported'),
+assert(ui.includes("foundationRequest<Catalog>('/api/foundation')")&&ui.includes('catalog?.imported'),
  'Links grounded in live/local imported catalog, not optimistic hardcoded data');
-assert(ui.includes('onOpenLesson(linked.id,entry.skill)'),'Linked lesson IDs must come from real catalog');
+assert(ui.includes('openLesson(linked.id,e.skill)'),'Linked lesson IDs must come from real catalog');
 assert(home.includes('key:"reference",label:"Reference Library"'),'Existing sidebar integration');
 assert(home.includes('await navigateRoute({view:skill as View,lessonId:id')&&home.includes('navigationGate.current(next.view,confirmLeave'),
  'Full navigation guard before any canonical lesson jump');
@@ -124,8 +124,8 @@ for(const s of [ui,tsSource]){
  assert.doesNotMatch(s,/\bfetch\s*\(.*(query|search)|requestWritingAI|evaluateWritingProcess|Gemini|localStorage\.setItem/);
 }
 assert(ui.includes('Choose a topic or level to find forms, meaning and examples.'),'Reference guidance must direct learners to meaning and real examples, not misleading lesson matches');
-assert(ui.includes('26/26 entries academically reviewed'),'UI should no longer claim verdict pending');
-assert(ui.includes('aria-pressed={kind===group.id}')&&ui.includes('onClick={()=>{setKind(group.id);setVerbPage(1)}}'),
+assert(!ui.includes('26/26 entries academically reviewed'),'Management metadata excluded from learner UI');
+assert(ui.includes('aria-label="Reference type"')&&ui.includes('filter({kind:'),
  'Text-labelled category chips must be interactive and stateful');
 for(const kind of Object.keys(kinds))
  assert(css.includes('.sle-reference .is-'+kind),

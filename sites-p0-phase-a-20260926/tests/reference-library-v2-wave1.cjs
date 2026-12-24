@@ -103,11 +103,11 @@ assert(ui.includes('reference-library-v2-irregular-candidate.json'),
  'The 185 reviewed full-corpus entries should be included in this DRAFT main Reference UI');
 assert(ui.includes("...waveOne.entries.filter(x=>x.kind!=='irregular_verbs')"),
  'Do not double-count 15 overlapping Wave 1 verbs');
-assert(ui.includes('pagedVerbs=verbFiltered.slice('),'Render at most 25 verbs per page');
+assert(ui.includes('tagged.slice(0,s.limit)'),'Bounded results, initially 12; exact untagged matches remain visible.');
 assert(ui.includes('aria-label="Filter irregular verbs by initial letter"'));
 assert(ui.includes('aria-label="Verb tier"'));
-assert(ui.includes('className="sle-ref-frequency-ladder"'));
-assert(ui.includes('className="sle-ref-connector-group"'));
+assert(ui.includes('Approximate, context-dependent frequency (not a fixed percentage).'));
+assert(ui.includes('e.grammatical_type')&&ui.includes('e.construction'));
 assert(css.includes('.sle-reference .sle-reference-scroll-cue'));
 assert(css.includes('.sle-reference .sle-reference-table-scroll thead th'));
 assert(!/\blocalStorage\.setItem\s*\(|\bindexedDB\.open\s*\(/.test(ui+domain));

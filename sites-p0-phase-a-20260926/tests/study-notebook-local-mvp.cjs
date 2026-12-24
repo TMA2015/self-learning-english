@@ -119,6 +119,24 @@ assert.equal(quota.map.get(io.STUDY_NOTEBOOK_KEY),original);
 // Wrong document/duplicate note/card IDs must not be treated as a valid record.
 assert(!model.isStudyNotebook({...a,cards:[a.cards[0],a.cards[0]]}));
 assert(!model.isStudyNotebook({...a,notes:[{id:'nota-note-01',referenceId:null,text:'x',updatedAt:'nonsense'}]}));
+// B04 exact canonical placements and existing storage contract.
+const b04=JSON.parse(fs.readFileSync(path.join(root,'content/reference-library-b04.json'),'utf8'));
+assert.equal(b04.groups.length,36);assert.equal(b04.groups.filter(g=>g.scope==='shared').length,11);
+assert.equal(b04.groups.filter(g=>g.scope.startsWith('ielts')).length,12);
+assert.equal(b04.groups.filter(g=>g.scope==='toefl_ibt_2026').length,13);
+const placements=b04.groups.flatMap(g=>g.entries),newRefs=placements.filter(e=>e.decision==='NEW'),reused=placements.filter(e=>e.decision==='REUSE');
+assert.equal(placements.length,454);assert.equal(new Set(placements.map(x=>x.entry_id)).size,454);
+assert.equal(newRefs.length,408);assert.equal(reused.length,46);
+assert(newRefs.every(e=>model.isReferenceId(e.entry_id)&&!ids.has(e.entry_id)&&e.content&&e.evidence_weight===0&&e.oral_proficiency_weight===0));
+assert(reused.every(e=>e.existing_ref_ids.length===1&&ids.has(e.existing_ref_ids[0])&&e.content===null));
+assert.equal(new Set(newRefs.map(e=>e.concept_key)).size,408);
+const allIds=new Set([...ids,...newRefs.map(e=>e.entry_id)]);
+// Use fresh isolated store (do not modify historical fixture).
+const newStore=fakeStore();const newId=newRefs[0].entry_id;
+const b04Initial=io.loadStudyNotebook(newStore);const savedNew=io.persistStudyNotebook(newStore,model.saveReviewedReference(b04Initial,newId,allIds));
+assert.equal(io.loadStudyNotebook(newStore).cards[0].referenceId,newId);
+assert.equal(model.saveReviewedReference(savedNew,newId,allIds),savedNew);
+assert.throws(()=>model.saveReviewedReference(savedNew,reused[0].entry_id,allIds),/Only an existing/);
 // The new UI must not change existing release or learning data.
 const ui=fs.readFileSync(path.join(root,'app/study-notebook.tsx'),'utf8');
 const home=fs.readFileSync(path.join(root,'app/home-client.tsx'),'utf8');
@@ -126,9 +144,8 @@ const ref=fs.readFileSync(path.join(root,'app/reference-library.tsx'),'utf8');
 assert(ui.includes('Study Notebook')&&ui.includes('Reveal explanation'));
 assert(ui.includes('Again')&&ui.includes('Practised')&&ui.includes('Save note'));
 assert(ui.includes('not synced between your iPad and desktop')&&ui.includes('Import/restore is not yet supported'));
-assert(ref.includes('export {ENTRIES as REFERENCE_ENTRIES}')&&ref.includes('onSaveForReview'));
-assert((ref.match(/<SaveForReview entry=\{entry\}\/>/g)||[]).length===9,
- 'All nine families of reference renderers must surface a save button');
+assert(ref.includes('export const REFERENCE_ENTRIES')&&ref.includes('onSaveForReview'));
+assert(ref.includes('saveButton(e)')&&ref.includes('saveButton(entry,true)'), 'Every category uses the same canonical save action in results and details');
 assert(home.includes('study-notebook')&&home.includes('saveReferenceForReview'));
 assert(!/await saveLearnerState|setLearnerState|saveAcademicAttempt|updateEvidence/.test(ui),
  'Study Notebook may never touch graded/learner save paths');
