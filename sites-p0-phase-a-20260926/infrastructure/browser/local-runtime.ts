@@ -48,7 +48,19 @@ function repositories(){
   return cached;
 }
 
-async function ensureCurriculum(){
+// Dashboard, practice progress and the catalog bootstrap concurrently on a new
+// browser. Share the in-flight import so a second caller cannot race addPackage.
+let curriculumInFlight:{storage:BrowserKeyValueStorage;promise:Promise<void>}|null=null;
+function ensureCurriculum():Promise<void>{
+ const {storage}=repositories();
+ if(curriculumInFlight?.storage===storage)return curriculumInFlight.promise;
+ const promise=ensureCurriculumOnce();
+ curriculumInFlight={storage,promise};
+ const done=()=>{if(curriculumInFlight?.promise===promise)curriculumInFlight=null};
+ void promise.then(done,done);
+ return promise;
+}
+async function ensureCurriculumOnce(){
   const {academic,storage}=repositories();
   if(storage.getItem('g-learning:english:v1:recovery-pending-v2'))
     throw new Error('An interrupted local recovery was detected. Do not edit or clear learning data; contact the project owner.');

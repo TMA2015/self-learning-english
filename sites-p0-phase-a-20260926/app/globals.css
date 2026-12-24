@@ -1023,3 +1023,9 @@ body {
 .study-notebook .notebook-tabs button[aria-selected=true]{color:#245bb1;border-bottom-color:#245bb1;background:#eef5ff}
 .study-notebook .notebook-progress{display:flex;align-items:center;gap:12px;margin:8px 0 12px}.study-notebook .notebook-progress progress{height:10px;min-width:80px;flex:1;accent-color:#245bb1;appearance:none;border:0;border-radius:5px;overflow:hidden;background:#dae4ef}.study-notebook .notebook-progress progress::-webkit-progress-bar{background:#dae4ef;border-radius:5px}.study-notebook .notebook-progress progress::-webkit-progress-value{background:#245bb1;border-radius:5px}.study-notebook .notebook-progress progress::-moz-progress-bar{background:#245bb1;border-radius:5px}
 @media(max-width:750px){.ref2 .ref2-grid{grid-template-columns:1fr;gap:8px}.ref2 .search-panel{padding:14px 15px}.ref2 .result{padding:13px 15px}.ref2 .ref2-open{min-height:42px}.verb-grid>div{padding:9px 8px}.verb-grid b{font-size:16px}.ref2 .filter-toggle{display:flex;justify-content:space-between;background:transparent;color:#275899;font-weight:700;border:0;min-height:42px;width:100%}.ref2 .filterbar:not(.is-open) .filters{display:none}.ref2 .filters label{flex:1 1 40%}.study-notebook .entry-group{display:block}.study-notebook .notebook-tabs button{flex:1;padding:8px}.ref2 .detail .core-section>p{font-size:16px}}
+
+/* Maintenance: keep the existing skill navigation readable between breakpoints. */
+@media (min-width:1101px) and (max-width:1320px){.foundation-path{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.demo-pill svg{display:inline-block;vertical-align:-.16em;flex-shrink:0}
+.study-notebook .study-notebook-actions>label{min-width:0;max-width:100%}
+.study-notebook input[type=file]{min-width:0;max-width:100%}

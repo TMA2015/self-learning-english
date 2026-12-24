@@ -121,11 +121,24 @@ const catalog={
  clickText('Save changes');
  await wait(()=>loadStudyNotebook(window.localStorage).notes.some(n=>n.text==='Linked note edited after card removal'&&n.referenceId==='REF4-DEG-001'),
   'Editing the note does not silently unlink its original vetted reference');
+ // Import the existing export format through its real file input and confirmation.
+ const beforeImport=loadStudyNotebook(window.localStorage);
+ const importedNote={id:'fixture-imported-note',referenceId:'REF2-IRR-013',text:'Imported example',updatedAt:'2026-12-24T09:00:00.000Z'};
+ const incoming={...beforeImport,notes:[...beforeImport.notes,importedNote]};
+ const transfer=new DataTransfer();transfer.items.add(new File([JSON.stringify(incoming)],'notebook.json',{type:'application/json'}));
+ const fileInput=document.querySelector('input[aria-label="Import Study Notebook JSON"]') as HTMLInputElement;
+ assert(fileInput,'Compatible Notebook import input');fileInput.files=transfer.files;fileInput.dispatchEvent(new Event('change',{bubbles:true}));
+ await wait(()=>!!find('[aria-label="Study Notebook import preview"]'),'Read-only import preview');
+ assert(loadStudyNotebook(window.localStorage).notes.length===beforeImport.notes.length,'Preview does not write');
+ clickText('Confirm import');
+ await wait(()=>loadStudyNotebook(window.localStorage).notes.some(n=>n.id===importedNote.id),'Import adds exact stable note');
+ assert(loadStudyNotebook(window.localStorage).cards.length===beforeImport.cards.length,'Import deduplicates saved cards');
+ assert(window.localStorage.getItem(old)==='{"immutable":"yes"}','Import does not touch academic storage');
  // Both narrow-mobile and tablet layouts: no horizontal overflow of new note editor/actions.
  for(const width of [320,768]){
   document.documentElement.style.width=width+'px';document.body.style.width=width+'px';app.style.width=width+'px';
   await new Promise(r=>setTimeout(r,50));
-  for(const selector of ['textarea[aria-label="Your study note"]','.study-note','.notebook-tabs']){
+  for(const selector of ['textarea[aria-label="Your study note"]','.study-note','.notebook-tabs','input[aria-label="Import Study Notebook JSON"]']){
    const el=find(selector);assert(el,'Missing '+selector);
    const rect=el!.getBoundingClientRect();
    assert(rect.left>=-2&&rect.right<=width+3,selector+' overflows '+width+'px');

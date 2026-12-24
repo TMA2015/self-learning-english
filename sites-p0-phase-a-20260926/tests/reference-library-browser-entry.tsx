@@ -31,6 +31,17 @@ let selection='';
   await select('CEFR level','all');await search('DECLINE');await wait(()=>first()==='turn down','synonym');
   await select('Reference type','idioms');assert(document.querySelector('.result-summary')?.textContent?.startsWith('0 '),'Filter constrains alias');
   await search('this-never-matches-any-entry');assert(document.querySelector('.ref2')?.textContent?.includes('No matching references'),'empty state');
+  await select('Reference type','all');await search('swum');
+  await wait(()=>first()==='swim','Inflection isolated');
+  assert(document.querySelector('.result-summary')?.textContent?.trim()==='1 matching reference','Singular result count');
+  [...document.querySelectorAll('button')].find(b=>b.textContent?.includes('‹ Reference Library'))!.click();
+  await wait(()=>!![...document.querySelectorAll('.entry-group')].find(b=>b.textContent?.startsWith('IELTS')),'Exam topics home');
+  ([...document.querySelectorAll('.entry-group')].find(b=>b.textContent?.startsWith('IELTS')) as HTMLButtonElement).click();
+  await wait(()=>input().placeholder.includes('Task 1'),'IELTS search cue');
+  [...document.querySelectorAll('button')].find(b=>b.textContent?.includes('‹ Reference Library'))!.click();
+  await wait(()=>!![...document.querySelectorAll('.entry-group')].find(b=>b.textContent?.startsWith('TOEFL iBT')),'Exam topics home');
+  ([...document.querySelectorAll('.entry-group')].find(b=>b.textContent?.startsWith('TOEFL iBT')) as HTMLButtonElement).click();
+  await wait(()=>input().placeholder.includes('email'),'TOEFL search cue');
   out.textContent='PASS_SEARCH_FILTERS';
  }else if(phase==='v2'){
   assert(count('irregular_verbs')===191&&count('writing_connectors')===42&&count('frequency_expressions')===11,'Preserve corpus');

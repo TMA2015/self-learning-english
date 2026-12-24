@@ -9,9 +9,9 @@ const title=(skill:string)=>skill.charAt(0).toUpperCase()+skill.slice(1);
 type Props={
  name?:string;startingLevel?:string;catalog:Catalog|null;catalogLoading:boolean;catalogError:string;
  course?:{title:string;nextActivity:string;progressLabel:string}|null;data:PracticeProgress|null;error:string;
- navigating:boolean;onNavigate:(view:string)=>void;onLesson:(id:string,skill:string,attemptId?:string)=>Promise<boolean>;onRefresh:()=>void;
+ navigating:boolean;onNavigate:(view:string)=>void;onLesson:(id:string,skill:string,attemptId?:string)=>Promise<boolean>;onRefresh:()=>void;onRetryCatalog?:()=>void;
 };
-export function Dashboard({name,startingLevel,catalog,catalogLoading,catalogError,course,data,error,navigating,onNavigate,onLesson,onRefresh}:Props){
+export function Dashboard({name,startingLevel,catalog,catalogLoading,catalogError,course,data,error,navigating,onNavigate,onLesson,onRefresh,onRetryCatalog}:Props){
  const opening=useRef(false);const [openingLesson,setOpeningLesson]=useState(false),[openError,setOpenError]=useState('');
  const catalogBusy=catalogLoading||navigating||openingLesson;
  async function openLesson(id:string,skill:string,attemptId?:string){
@@ -34,8 +34,8 @@ export function Dashboard({name,startingLevel,catalog,catalogLoading,catalogErro
    <div className="sle-dashboard-actions">{resume?<button className="primary-button" disabled={catalogBusy} onClick={()=>void openLesson(resume.lesson.id,resume.lesson.module,resume.attempt?.id)}>Resume saved draft</button>:course?<button className="primary-button" onClick={()=>onNavigate('writing-course')}>Continue course</button>:learn?<button className="primary-button" disabled={catalogBusy} onClick={()=>void openLesson(learn.lesson.id,learn.lesson.module)}>Open lesson</button>:<button className="primary-button" onClick={()=>onNavigate('foundation')}>Browse lessons</button>}<button className="secondary-button" onClick={()=>onNavigate('units')}>Browse units</button>{resume&&course&&<button className="text-button" onClick={()=>onNavigate('writing-course')}>My active course</button>}</div>
   </section>
   <section className="panel" aria-label="Learning progress">
-   <div className="sle-dashboard-section"><h2>Learning progress</h2>{current&&<span>{current.lessons.length} lessons available</span>}</div>
-   {catalogError?<p role="alert">{catalogError}</p>:catalogLoading&&!current?<p>Loading lesson progress…</p>:!current?<p>Lesson progress is not available.</p>:<div className="sle-dashboard-skills">{skills.map(skill=>{
+   <div className="sle-dashboard-section"><h2>Learning progress</h2>{current&&<span>{current.lessons.length} {current.lessons.length===1?"lesson":"lessons"} available</span>}</div>
+   {catalogError?<><p role="alert">{catalogError}</p>{onRetryCatalog&&<button className="secondary-button" onClick={onRetryCatalog}>Retry lesson progress</button>}</>:catalogLoading&&!current?<p>Loading lesson progress…</p>:!current?<p>Lesson progress is not available.</p>:<div className="sle-dashboard-skills">{skills.map(skill=>{
       const progress=summarizeLessonProgress(current.lessons.filter(l=>l.module===skill),current.attempts);
       return <button className="sle-dashboard-skill" key={skill} onClick={()=>onNavigate(skill)}><span><strong>{title(skill)}</strong><small>{progress.submitted}/{progress.total} submitted</small></span><progress max={Math.max(1,progress.total)} value={progress.submitted} aria-label={title(skill)+' lessons submitted'}/><small>{progress.draft} in progress · {progress.unassessed} saved, unassessed · {progress.notStarted} not started</small></button>
     })}</div>}

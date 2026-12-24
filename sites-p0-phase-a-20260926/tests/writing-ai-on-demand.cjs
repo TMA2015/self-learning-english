@@ -51,7 +51,9 @@ assert(read('infrastructure/ai/firebase-request-lifecycle.ts').includes('timeout
 assert(browser.includes("SafeProviderError('app-check-permission')"));
 assert(browser.includes('input.writingStudioStructured?3200:2400')&&browser.includes('responseSchema:writingStudioOutputSchema')&&browser.includes('...(input.writingFormative?{temperature:input.temperature}:{})'));
 assert(!home.includes('>Private preview</span>'));
-assert(home.includes('✦ AI Writing · optional'));
+// The optional-AI boundary is unchanged; the maintenance batch replaces the unreliable text glyph with the shared SVG icon.
+assert(home.includes('<span className="demo-pill" title="Optional AI Writing"><Sparkles size={15} aria-hidden="true"/> AI Writing · optional</span>'));
+assert(!home.includes('✦ AI Writing · optional'),'Do not regress to an unsupported text glyph');
 
 /** The shared reviewer must never show a cached answer when the saved attempt
  * becomes ineligible. This runs its actual React hooks with a local-only store. */

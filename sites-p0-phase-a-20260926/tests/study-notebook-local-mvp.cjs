@@ -137,13 +137,36 @@ const b04Initial=io.loadStudyNotebook(newStore);const savedNew=io.persistStudyNo
 assert.equal(io.loadStudyNotebook(newStore).cards[0].referenceId,newId);
 assert.equal(model.saveReviewedReference(savedNew,newId,allIds),savedNew);
 assert.throws(()=>model.saveReviewedReference(savedNew,reused[0].entry_id,allIds),/Only an existing/);
+// Standalone legacy Export Notebook import is additive, exact and idempotent.
+const importTarget=fakeStore();
+const incoming={...savedNew,notes:[{id:'import-note-001',referenceId:newId,text:'Synthetic imported note',updatedAt:t}],cards:[{...savedNew.cards[0],reviews:2,againCount:1,lastChoice:'practised',lastReviewedAt:t2}]};
+const incomingText=JSON.stringify(incoming,null,2);
+const plan=io.previewStudyNotebookImport(importTarget,incomingText);
+assert.equal(plan.addedCards,1);assert.equal(plan.addedNotes,1);assert.equal(importTarget.writes.length,0);
+assert.throws(()=>io.importStudyNotebookJSON(importTarget,incomingText,plan.current,false),/Confirm/);
+let imported=io.importStudyNotebookJSON(importTarget,incomingText,plan.current,true);
+assert.deepEqual(imported.cards,incoming.cards);assert.deepEqual(imported.notes,incoming.notes);
+const duplicate=io.previewStudyNotebookImport(importTarget,incomingText);
+assert.equal(duplicate.addedCards+duplicate.addedNotes,0);
+const countBefore=importTarget.writes.length;
+assert.deepEqual(io.importStudyNotebookJSON(importTarget,incomingText,duplicate.current,true),imported);
+assert.equal(importTarget.writes.length,countBefore);
+assert.throws(()=>io.previewStudyNotebookImport(importTarget,JSON.stringify({...incoming,notes:[{...incoming.notes[0],text:'Conflict'}]})),/conflicting/);
+assert.throws(()=>io.importStudyNotebookJSON(importTarget,incomingText,plan.current,true),/changed since preview/);
+assert.deepEqual(io.loadStudyNotebook(importTarget),imported);
+assert.throws(()=>io.previewStudyNotebookImport(importTarget,'{"schemaVersion":2}'),/invalid Study Notebook/);
+assert.throws(()=>io.previewStudyNotebookImport(recovering,incomingText),/Recovery pending/);
+const qImport=fakeStore(),qPlan=io.previewStudyNotebookImport(qImport,incomingText);
+qImport.setItem=()=>{throw Error('quota')};
+assert.throws(()=>io.importStudyNotebookJSON(qImport,incomingText,qPlan.current,true),/NOT saved/);
+assert.deepEqual(io.loadStudyNotebook(qImport),model.emptyStudyNotebook());
 // The new UI must not change existing release or learning data.
 const ui=fs.readFileSync(path.join(root,'app/study-notebook.tsx'),'utf8');
 const home=fs.readFileSync(path.join(root,'app/home-client.tsx'),'utf8');
 const ref=fs.readFileSync(path.join(root,'app/reference-library.tsx'),'utf8');
 assert(ui.includes('Study Notebook')&&ui.includes('Reveal explanation'));
 assert(ui.includes('Again')&&ui.includes('Practised')&&ui.includes('Save note'));
-assert(ui.includes('not synced between your iPad and desktop')&&ui.includes('Import/restore is not yet supported'));
+assert(ui.includes('not synced between your iPad and desktop')&&ui.includes('Complete Recovery V2')&&ui.includes('Confirm import'));
 assert(ref.includes('export const REFERENCE_ENTRIES')&&ref.includes('onSaveForReview'));
 assert(ref.includes('saveButton(e)')&&ref.includes('saveButton(entry,true)'), 'Every category uses the same canonical save action in results and details');
 assert(home.includes('study-notebook')&&home.includes('saveReferenceForReview'));

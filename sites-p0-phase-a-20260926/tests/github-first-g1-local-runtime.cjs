@@ -43,8 +43,15 @@ global.window={localStorage:storage,location:{origin:'https://example.test'}};
   const saved=await learner.service.readState();
   assert.equal(saved.writing,'local draft');
 
-  const academic=await runtime.localAcademicRuntime();
+  // Fresh Dashboard requests catalog and practice concurrently. Exactly one
+  // curriculum bootstrap may write; empty attempts are a real successful state.
+  const [academic,emptyProgress,concurrentCatalog]=await Promise.all([
+   runtime.localAcademicRuntime(),runtime.localPracticeProgress(),runtime.localAcademicRuntime().then(r=>r.service.catalog())
+  ]);
   const catalog=await academic.service.catalog();
+  assert.equal(concurrentCatalog.lessons.length,active.lessons);
+  assert.deepEqual(concurrentCatalog.attempts,[]);
+  assert.equal(emptyProgress.overall.total,0);
   assert.equal(catalog.version,active.version);
   assert.equal(catalog.lessons.length,active.lessons,'bundled GitHub-first curriculum must match reviewed active manifest');
   assert(catalog.lessons.some(l=>l.id==='REA-C1-01'));
