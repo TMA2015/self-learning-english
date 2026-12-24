@@ -1,8 +1,9 @@
 {
   "package_id": "SLE-EXAM-REFERENCE-B04-CORRECTED",
   "source_zip_sha256": "721815ad1549eac622c289c3d5dbff3a12324f8cc15e78dbde8a336198439251",
-  "academic_release_status": "PENDING_FINAL_RECEIPT",
-  "legacy_academic_delta": {"id":"REF2-IRR-016","field":"meaning","status":"PENDING_INDEPENDENT_DELTA_REVIEW","previous":"continue or tolerate","candidate":"abide by: obey or follow a rule, decision or agreement","source":"https://dictionary.cambridge.org/dictionary/english/abide-by"},
+  "academic_release_status": "PASS",
+  "academic_receipt": {"packet_id": "SLE-B04-FINAL-COM-20261224", "reviewed_head": "71c8634cbae2e9e6e345d15f4dd8bb044e166681", "source_zip_sha256": "721815ad1549eac622c289c3d5dbff3a12324f8cc15e78dbde8a336198439251", "receipt_url": "https://github.com/TMA2015/self-learning-english/pull/295#issuecomment-8035694484", "com_review": {"pass": 367, "fix": 1, "hold": 0, "exact_fix_applied": "EXR-COM-01-scholarship-financial-aid.content.meaning_or_purpose_en"}, "ielts_toefl": "PRIOR_PASS_RETAINED_UNCHANGED", "legacy_deltas": "6_PASS", "q2_q4": "PASS", "source_provenance": "Original B04 group metadata retained as historical source receipts; final acceptance supersedes earlier pending status."},
+  "legacy_academic_delta": {"id":"REF2-IRR-016","field":"meaning","status":"PASS","previous":"continue or tolerate","candidate":"abide by: obey or follow a rule, decision or agreement","source":"https://dictionary.cambridge.org/dictionary/english/abide-by"},
   "legacy_vi_support": {"REF-MIS-02": "Since: mốc bắt đầu; for: khoảng thời gian.", "REF2-GRM-002": "Quá khứ đơn: thời điểm đã kết thúc; hiện tại hoàn thành: có liên hệ với hiện tại.", "REF2-IRR-013": "ăn; eat – ate – eaten", "REF2-IRR-161": "bơi; swim – swam – swum", "REF4-DEG-001": "Very: rất; too: quá mức cần thiết hoặc phù hợp."},
   "groups": [
     {
@@ -1549,7 +1550,7 @@
           ],
           "candidate_links": [],
           "content": {
-            "meaning_or_purpose_en": "Money given to students based on achievement (scholarship) or financial need (financial aid).",
+            "meaning_or_purpose_en": "A scholarship is an award that helps pay for study, often based on merit, financial need or other criteria. Financial aid is a broader term for help with education costs, including scholarships, grants and loans.",
             "usage_or_strategy_en": "Distinguish merit-based scholarships from repayable student loans.",
             "examples_en": [
               "She received a partial scholarship that covered half her tuition."
