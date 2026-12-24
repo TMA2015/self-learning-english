@@ -115,6 +115,46 @@ const scored={id:'saved-real-attempt',packageId:old.package_id,version:old.schem
  assert.equal(verified.sha256,file.sha256);
  assert.equal(verified.attempts,1);
  assert.equal(file.entries.find(e=>e.key===key).value.includes('referenced-lessons'),true);
+ // Study Notebook is a stable, separately stored key inside the SAME complete V2 file.
+ const notebookKey='g-learning:english:study-notebook:v1';
+ const notebook={format:'g-learning-english.study-notebook',schemaVersion:1,revision:4,cards:[{referenceId:'EXR-COM-01-scholarship-financial-aid',reviews:2,againCount:1,lastChoice:'practised',lastReviewedAt:'2026-12-24T09:00:00.000Z'}],notes:[{id:'fixture-note-001',referenceId:'REF2-IRR-013',text:'Synthetic note',updatedAt:'2026-12-24T09:01:00.000Z'}]};
+ source.setItem(notebookKey,JSON.stringify(notebook));const withNotebook=await recovery.exportLocalRecoveryV2();
+ assert.deepEqual(JSON.parse(JSON.parse(withNotebook.text).entries.find(e=>e.key===notebookKey).value),notebook);
+ assert.deepEqual((await recovery.verifyLocalRecoveryV2(withNotebook.text)).notebook,{cards:1,notes:1});
+ assert.equal((await recovery.verifyLocalRecoveryV2(data.text)).notebook,null);
+ const damaged=JSON.parse(withNotebook.text);damaged.entries.find(e=>e.key===notebookKey).value='bad';
+ damaged.sha256=require('node:crypto').createHash('sha256').update(JSON.stringify(damaged.entries)).digest('hex');
+ await assert.rejects(()=>recovery.verifyLocalRecoveryV2(JSON.stringify(damaged)),/Study Notebook data is unreadable/);
+ source.setItem(notebookKey,'bad');await assert.rejects(()=>recovery.exportLocalRecoveryV2(),/Study Notebook data is unreadable/);
+ source.removeItem(notebookKey);
+ const freshNotebook=new Store();use(freshNotebook);
+ const nPreview=await recovery.previewLocalRecoveryV2(withNotebook.text);assert(nPreview.valid);
+ await recovery.restoreLocalRecoveryV2(withNotebook.text,nPreview.token,true);
+ assert.deepEqual(JSON.parse(freshNotebook.getItem(notebookKey)),notebook);
+ assert.equal((await recovery.previewLocalRecoveryV2(data.text)).valid,false);
+ const notebookOnly=new Store();use(notebookOnly);notebookOnly.setItem(notebookKey,JSON.stringify(notebook));
+ assert.equal((await recovery.previewLocalRecoveryV2(withNotebook.text)).valid,false,'Notebook-only profile is occupied');
+ const nFail=new Store();use(nFail);await new BrowserLocalAcademicRepository(nFail).addPackage(asPackage(next));
+ const nBefore=new Map(nFail.items);const nRecovery=await recovery.previewLocalRecoveryV2(withNotebook.text);
+ nFail.failedKey=notebookKey;nFail.failOnce=true;
+ await assert.rejects(()=>recovery.restoreLocalRecoveryV2(withNotebook.text,nRecovery.token,true),/Recovery failed/);
+ assert.deepEqual(nFail.items,nBefore);
+ // An interrupted legacy V2 cannot authorize removal of an independent Notebook key.
+ const nLegacy=new Store();use(nLegacy);nLegacy.setItem(notebookKey,JSON.stringify(notebook));
+ nLegacy.setItem(recovery.RECOVERY_MARKER,file.sha256);
+ const nLegacyPreview=await recovery.previewLocalRecoveryV2(data.text);
+ await recovery.restoreLocalRecoveryV2(data.text,nLegacyPreview.token,true);
+ assert.deepEqual(JSON.parse(nLegacy.getItem(notebookKey)),notebook);
+ // Reset requires a freshly verified complete backup including the Notebook.
+ use(freshNotebook);const verifiedNotebook=await recovery.exportLocalRecoveryV2();
+ const snap=JSON.parse(verifiedNotebook.text).sha256;
+ freshNotebook.setItem(notebookKey,JSON.stringify({...notebook,revision:5}));
+ await assert.rejects(()=>recovery.clearLocalEnglishProgress(snap,'XOA SLE'),/changed since/);
+ const latest=await recovery.exportLocalRecoveryV2();
+ freshNotebook.setItem('g-learning:math:test','preserve');
+ await recovery.clearLocalEnglishProgress(JSON.parse(latest.text).sha256,'XOA SLE');
+ assert.equal(freshNotebook.getItem(notebookKey),null);
+ assert.equal(freshNotebook.getItem('g-learning:math:test'),'preserve');
  // Recovery into an unoccupied device that has already bootstrapped current lessons.
  const target=new Store();use(target);
  const freshRepo=new BrowserLocalAcademicRepository(target);

@@ -36,6 +36,7 @@ export function LocalBackupPanel(){
  const restoreInput=useRef<HTMLInputElement>(null);
  const potentialSavings=retention?Math.max(0,retention.estimatedBeforeBytes-retention.estimatedAfterBytes):0;
  const cleanupUseful=potentialSavings>=1024;
+ const notebookSummary=(n:{cards:number;notes:number}|null)=>n?' · Study Notebook: '+n.cards+' saved '+(n.cards===1?'reference':'references')+', '+n.notes+' '+(n.notes===1?'note':'notes'):' · No Study Notebook records in this file';
  if(!browserLearningEnabled())return null;
  async function run(action:()=>Promise<void>){
   setBusy(true);setStatus('');
@@ -49,7 +50,7 @@ export function LocalBackupPanel(){
    setBackupExpected((JSON.parse(file.text) as {sha256:string}).sha256);
    setFullBackupExported(false);
    setVerifiedBackupName('');setClearPhrase('');
-   setStatus('Complete V2 recovery JSON prepared ('+file.versions+' content versions, '+file.attempts+' attempts). Verify the saved file below before cleanup. Nothing was uploaded.');
+   setStatus('Complete V2 recovery JSON prepared ('+file.versions+' content versions, '+file.attempts+' attempts'+notebookSummary(file.notebook)+'). Verify the saved file below before cleanup. Nothing was uploaded.');
   });
  }
  async function verifyDownloaded(file:File|undefined){
@@ -144,7 +145,7 @@ export function LocalBackupPanel(){
   if(!recoveryText||!restorePreview?.valid)return;
   await run(async()=>{
    const result=await restoreLocalRecoveryV2(recoveryText,restorePreview.token,true);
-   setStatus('Recovery verified: '+result.attempts+' attempts. Reload the page to see restored lessons.');
+   setStatus('Recovery verified: '+result.attempts+' attempts'+notebookSummary(result.notebook)+'. Reload the page to see restored lessons.');
    setRestorePreview(null);setRecoveryText('');
   });
  }
@@ -167,7 +168,7 @@ export function LocalBackupPanel(){
   <div className="sle-storage-section" aria-label="Full progress backup">
    <div className="sle-storage-action-row">
     <button type="button" className="secondary-button" disabled={busy} onClick={()=>void exportComplete()}>Download complete recovery JSON</button>
-    <p><strong>1. Sao lưu đầy đủ.</strong> Tải về tệp V2 chứa tiến độ, bài làm, điểm, bản nháp và nội dung bài học lịch sử để có thể khôi phục. Cất giữ tệp ở nơi an toàn; không cần làm lại mỗi khi website thêm bài.</p>
+    <p><strong>1. Sao lưu đầy đủ.</strong> Tải về tệp V2 chứa tiến độ, bài làm, điểm, bản nháp, Study Notebook (Saved, My Notes, lịch sử ôn thẻ) và nội dung bài học lịch sử để có thể khôi phục. Cất giữ tệp ở nơi an toàn; không cần làm lại mỗi khi website thêm bài.</p>
    </div>
   </div>
 
@@ -257,7 +258,7 @@ export function LocalBackupPanel(){
    <div className="sle-storage-action-row">
     <button type="button" className="secondary-button" disabled={busy}
      onClick={()=>restoreInput.current?.click()}>Choose recovery JSON file</button>
-    <p><strong>3. Khôi phục dữ liệu (Restore).</strong> Chỉ dùng khi cần đưa bản sao lưu đầy đủ V2 vào <strong>hồ sơ học viên trống</strong>, ví dụ trên thiết bị mới. Không dùng Restore để cập nhật bài học; không được ghi đè bài làm đang có.</p>
+    <p><strong>3. Khôi phục dữ liệu (Restore).</strong> Chỉ dùng khi cần đưa bản sao lưu đầy đủ V2 vào <strong>hồ sơ học viên trống</strong>, ví dụ trên thiết bị mới. Không dùng Restore để cập nhật bài học; không được ghi đè bài làm hoặc Study Notebook đang có. Bản V2 cũ không chứa Notebook; có thể nhập file Export Notebook từ Study Notebook.</p>
    </div>
    <input ref={restoreInput} id="sle-v2-recovery-file" className="sle-storage-hidden-file" tabIndex={-1}
     aria-label="Choose a complete V2 recovery JSON for an empty learner profile"
@@ -265,7 +266,7 @@ export function LocalBackupPanel(){
     onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void chooseRestore(file)}}/>
    {selectedRestoreName&&<p className="sle-storage-filename">Tệp đã chọn: {selectedRestoreName}</p>}
    {restorePreview?.valid&&<div className="foundation-storage-inspection sle-restore-confirmation">
-    <p>Đã kiểm tra bản sao lưu ngày {restorePreview.exportedAt}: {restorePreview.attempts} lượt làm bài, {restorePreview.versions} phiên bản học liệu.</p>
+    <p>Đã kiểm tra bản sao lưu ngày {restorePreview.exportedAt}: {restorePreview.attempts} lượt làm bài, {restorePreview.versions} phiên bản học liệu{notebookSummary(restorePreview.notebook)}.</p>
     <button type="button" className="secondary-button" disabled={busy}
      onClick={()=>void restore()}>Confirm recovery into this empty profile</button>
    </div>}
@@ -276,7 +277,7 @@ export function LocalBackupPanel(){
     <button type="button" className="secondary-button" disabled={busy}
      aria-expanded={resetOpen} aria-controls="sle-reset-confirmation"
      onClick={()=>{setClearPhrase('');setResetOpen(open=>!open)}}>Xóa tiến độ SLE</button>
-    <p><strong>4. Xóa riêng tiến độ Self-Learning English.</strong> Chỉ xóa bài làm, điểm và bản nháp English trên trình duyệt này; không xóa dữ liệu Self-Learning Math, các website khác, lịch sử Safari hoặc file Recovery V2 đã lưu. Cần xác minh bản sao lưu trước khi xóa.</p>
+    <p><strong>4. Xóa riêng tiến độ Self-Learning English.</strong> Chỉ xóa bài làm, điểm, bản nháp và Study Notebook English trên trình duyệt này; không xóa dữ liệu Self-Learning Math, các website khác, lịch sử Safari hoặc file Recovery V2 đã lưu. Cần xác minh bản sao lưu trước khi xóa.</p>
    </div>
    {resetOpen&&<div id="sle-reset-confirmation" className="foundation-storage-inspection sle-restore-confirmation" aria-label="Confirm English-only progress reset">
     <p><strong>Xác nhận xóa tiến độ English trên thiết bị này.</strong> Trước tiên hãy nhấn nút <strong>Download complete recovery JSON</strong> ở bước 1, lưu tệp vào Files rồi chọn lại đúng tệp vừa tải. Đóng các tab SLE khác trước khi xóa.</p>

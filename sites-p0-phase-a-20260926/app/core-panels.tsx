@@ -94,9 +94,9 @@ export function LearningPlan({
     </div>}
   </section>
   :<section className="panel">
-   <h2>IELTS / TOEFL · future specialization</h2>
-   <p>Exam-preparation courses are not available yet. The CEFR Unit path and Skill Library remain accessible.</p>
-   <button className="secondary-button" type="button" onClick={()=>onNavigate?.('specialization')}>View specialization roadmap</button>
+   <h2>IELTS / TOEFL Reference</h2>
+   <p>Exam Reference guides are available. Full exam-preparation courses are planned separately.</p>
+   <button className="secondary-button" type="button" onClick={()=>onNavigate?.('specialization')}>Open exam reference</button>
   </section>}
  </>;
 }

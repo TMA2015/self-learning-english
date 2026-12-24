@@ -6,7 +6,7 @@ import {
  upsertStudyNote,deleteStudyNote,markReview,removeReviewCard
 } from '../domain/study-notebook';
 import {
- loadStudyNotebook,persistStudyNotebook,exportStudyNotebookJSON
+ loadStudyNotebook,persistStudyNotebook,exportStudyNotebookJSON,previewStudyNotebookImport,importStudyNotebookJSON
 } from '../infrastructure/browser/study-notebook-storage';
 
 const approvedIds=new Set(REFERENCE_ENTRIES.map(e=>e.id));
@@ -27,6 +27,7 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
  const [noteLink,setNoteLink]=useState('');
  const [editingId,setEditingId]=useState<string|null>(null);
  const [exportError,setExportError]=useState('');
+ const [pendingImport,setPendingImport]=useState<{text:string;current:string;addedCards:number;addedNotes:number}|null>(null);
  useEffect(()=>{
   try{setData(loadStudyNotebook(window.localStorage));setError('')}
   catch(err){setData(null);setError(friendly(err))}
@@ -80,9 +81,26 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
    const link=document.createElement('a');
    link.href=object;link.download='g-learning-english-study-notebook-v1.json';
    document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(object);
-   setMessage('Study Notebook backup downloaded. Keep the file safe; importing is not available yet.');
+   setMessage('Study Notebook backup downloaded. Keep the file safe.');
   }catch(err){setExportError(friendly(err))}
  };
+ async function chooseImport(file:File|undefined){
+  setPendingImport(null);setExportError('');setMessage('');
+  if(!file)return;
+  try{
+   if(file.size>1_000_000)throw Error('Study Notebook file exceeds the supported limit.');
+   const text=await file.text(),plan=previewStudyNotebookImport(window.localStorage,text);
+   setPendingImport({text,current:plan.current,addedCards:plan.addedCards,addedNotes:plan.addedNotes});
+  }catch(err){setExportError(friendly(err))}
+ }
+ function confirmImport(){
+  if(!pendingImport)return;
+  try{
+   const saved=importStudyNotebookJSON(window.localStorage,pendingImport.text,pendingImport.current,true);
+   setData(saved);setSelectedId('');setShowBack(false);setPendingImport(null);setError('');setExportError('');
+   setMessage('Study Notebook import verified. Existing saved references and notes were preserved.');
+  }catch(err){setPendingImport(null);setExportError(friendly(err))}
+ }
  return <div className="study-notebook" aria-label="Study Notebook">
   <div className="eyebrow">YOUR LEARNING TOOLS</div>
   <div className="page-heading"><div><h1>Study Notebook</h1>
@@ -90,8 +108,7 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
   </div></div>
   <section className="panel study-notebook-info">
    <strong>Stored only on this browser</strong>
-   <p>Notes and review choices are not synced between your iPad and desktop, are not included in the usual learner backup,
-    and are not proficiency scores. Export a separate JSON copy. Import/restore is not yet supported. Do not clear browser data.</p>
+   <p>Notes and review choices are not synced between your iPad and desktop and are not proficiency scores. Complete Recovery V2 in Parent Center now includes Study Notebook. You can also export or import a compatible Notebook JSON file. Do not clear browser data without a verified backup.</p>
   </section>
   {error&&<p className="notice" role="alert">{error}</p>}
   {message&&<p role="status" className="study-notebook-saved">{message}</p>}
@@ -99,7 +116,11 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
    {(['saved','cards','notes'] as const).map((tab,i)=><button key={tab} type="button" role="tab" id={'notebook-tab-'+tab} aria-controls={'notebook-panel-'+tab} aria-selected={section===tab} tabIndex={section===tab?0:-1} onClick={()=>changeSection(tab)} onKeyDown={e=>{const tabs=['saved','cards','notes'] as const;const next=e.key==='Home'?0:e.key==='End'?2:e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:-1;if(next>=0){e.preventDefault();changeSection(tabs[next]);document.getElementById('notebook-tab-'+tabs[next])?.focus()}}}>{tab==='saved'?'Saved ('+cards.length+')':tab==='cards'?'Flashcards ('+cards.length+')':'My Notes ('+notes.length+')'}</button>)}
   </div>
   {(['saved','cards','notes'] as const).filter(tab=>tab!==section).map(tab=><div key={tab} hidden role="tabpanel" id={'notebook-panel-'+tab} aria-labelledby={'notebook-tab-'+tab}/>)}
-  <button className="secondary-button" type="button" onClick={exportData} disabled={!data}>Export my Study Notebook</button>
+  <div className="study-notebook-actions">
+   <button className="secondary-button" type="button" onClick={exportData} disabled={!data}>Export my Study Notebook</button>
+   <label className="field">Import Study Notebook JSON<input type="file" aria-label="Import Study Notebook JSON" accept=".json,application/json" disabled={!data} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void chooseImport(file)}}/></label>
+  </div>
+  {pendingImport&&<section className="panel" aria-label="Study Notebook import preview"><p>Add {pendingImport.addedCards} saved {pendingImport.addedCards===1?'reference':'references'} and {pendingImport.addedNotes} {pendingImport.addedNotes===1?'note':'notes'}. Identical records are kept once; conflicting records are not overwritten.</p><div className="study-notebook-actions"><button type="button" onClick={confirmImport}>Confirm import</button><button className="secondary-button" type="button" onClick={()=>setPendingImport(null)}>Cancel import</button></div></section>}
   {exportError&&<p className="notice" role="alert">{exportError}</p>}
   {section==='saved'&&<section className="panel" role="tabpanel" id="notebook-panel-saved" aria-labelledby="notebook-tab-saved"><h2>Saved references</h2>{filterControl}<p>{filtered.length} of {cards.length} saved</p><div className="ref2-results">{filtered.map(c=><article key={c.referenceId} className="entry-group"><span><strong>{referenceById.get(c.referenceId)?.term??c.referenceId}</strong></span><div className="study-notebook-actions">{referenceById.has(c.referenceId)&&onOpenReference&&<button className="secondary-button" onClick={()=>onOpenReference(c.referenceId)}>View</button>}<button className="secondary-button" onClick={()=>{changeCard(c.referenceId);changeSection('cards')}}>Review</button><button className="secondary-button" onClick={()=>{if(apply(d=>removeReviewCard(d,c.referenceId),'Flashcard removed; linked notes retained.'))setShowBack(false)}}>Remove</button></div></article>)}</div>{!filtered.length&&<p>No saved references in this group.</p>}</section>}
   {section==='cards'&&<section className="panel" role="tabpanel" id="notebook-panel-cards" aria-labelledby="notebook-tab-cards" aria-label="Unscored flashcard review">

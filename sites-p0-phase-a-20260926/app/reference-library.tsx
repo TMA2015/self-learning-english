@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import b04 from '../content/reference-library-b04.json';
 import {loadStudyNotebook} from '../infrastructure/browser/study-notebook-storage';
@@ -115,6 +115,7 @@ type Placement={entry_id:string;title_or_term:string;entry_type:'lexical'|'strat
 type Group={group_id:string;title:string;scope:string;subtopics:{subtopic_id:string;title:string}[];entries:Placement[]};
 export const REFERENCE_GROUPS=b04.groups as unknown as Group[];
 const groupScope=(g:Group):Scope=>g.scope==='shared'?'General English':g.scope.startsWith('ielts')?'IELTS':'TOEFL iBT';
+const referenceCount=(n:number)=>n+' '+(n===1?'reference':'references');
 const canonicalId=(p:Placement)=>p.decision==='REUSE'?p.existing_ref_ids[0]:p.entry_id;
 // Explicit topic matches, validated again against the imported catalog before navigation.
 const lessonMap:Record<string,string[]>={
@@ -144,7 +145,7 @@ const categories=[
 ] as const;
 const categoryFor=(e:ReferenceEntry)=>categories.find(c=>(c[2] as readonly string[]).includes(e.kind))?.[0]??(e.skill==='writing'?'Writing':e.skill==='reading'?'Reading':e.skill==='listening'?'Listening':e.skill==='grammar'?'Grammar & Usage':'Words & Phrases');
 type Browse={scope:Scope;category:string;group:string;subtopic:string;query:string;kind:ReferenceFilters['kind'];level:ReferenceFilters['level'];register:ReferenceFilters['register'];limit:number;page:'home'|'category'|'browse'};
-export type ReferenceNavigationMemory={browse:Browse;entryId:string|null;scroll:number};
+export type ReferenceNavigationMemory={browse:Browse;entryId:string|null;scroll:number;origin?:{y:number;id:string}|null};
 const initial:Browse={scope:'General English',category:'',group:'',subtopic:'',query:'',kind:'all',level:'all',register:'all',limit:12,page:'home'};
 function scoped(s:Browse){
  const aliases=new Map<string,string[]>();const ids=new Set<string>();
@@ -206,8 +207,14 @@ export function ReferenceLibrary({catalog,onCatalog,onOpenLesson,onSaveForReview
  const [entry,setEntry]=useState<ReferenceEntry|null>(()=>byId.get(initialSearch||navigationMemory?.current?.entryId||'')??null);const [saved,setSaved]=useState<Set<string>>(new Set());const [error,setError]=useState('');
  const initialQuery=useRef(s.query);const [filtersOpen,setFiltersOpen]=useState(false);
  const [verbTier,setVerbTier]=useState("all"),[verbInitial,setVerbInitial]=useState("all");
- useEffect(()=>{if(navigationMemory)navigationMemory.current={browse:s,entryId:entry?.id??null,scroll:window.scrollY}},[navigationMemory,s,entry]);
- const composing=useRef(false),input=useRef<HTMLInputElement>(null),origin=useRef<{y:number;control:HTMLElement|null;id:string}|null>(null);
+ const composing=useRef(false),input=useRef<HTMLInputElement>(null),origin=useRef<{y:number;id:string}|null>(initialSearch?null:navigationMemory?.current?.origin??null);
+ const savedScroll=useRef(initialSearch?0:navigationMemory?.current?.scroll??0);
+ useLayoutEffect(()=>{window.scrollTo({top:savedScroll.current,behavior:'instant'})},[]);
+ useLayoutEffect(()=>{
+  if(!navigationMemory)return;
+  const remember=()=>{navigationMemory.current={browse:s,entryId:entry?.id??null,scroll:window.scrollY,origin:origin.current}};
+  remember();window.addEventListener('scroll',remember,{passive:true});return()=>window.removeEventListener('scroll',remember);
+ },[navigationMemory,s,entry]);
  const scope=useMemo(()=>scoped(s),[s.scope,s.category,s.group,s.subtopic]);
  const results=useMemo(()=>filterReferenceEntries(scope.entries,{...s,level:'all'},scope.aliases).filter(e=>(s.level==='all'||(s.level==='not_tagged'?!referenceLevels(e).length:!referenceLevels(e).length||referenceLevels(e).includes(s.level)))&&(e.kind!=='irregular_verbs'||((verbTier==='all'||(e.verb_priority??'core')===verbTier)&&(verbInitial==='all'||e.term.toUpperCase().startsWith(verbInitial))))).sort((a,b)=>referenceRank(a,s.query,scope.aliases.get(a.id))-referenceRank(b,s.query,scope.aliases.get(b.id))||a.term.localeCompare(b.term,'en')),[scope,s,verbTier,verbInitial]);
  const specific=s.level!=='all'&&s.level!=='not_tagged';
@@ -220,34 +227,34 @@ export function ReferenceLibrary({catalog,onCatalog,onOpenLesson,onSaveForReview
  useEffect(()=>{readSaved();window.addEventListener('storage',readSaved);return()=>window.removeEventListener('storage',readSaved)},[]);
  useEffect(()=>{readSaved()},[saveStatus]);
  useEffect(()=>{if(catalog)return;let active=true;void foundationRequest<Catalog>('/api/foundation').then(r=>{if(active)onCatalog(r)}).catch(()=>{});return()=>{active=false}},[catalog,onCatalog]);
- const choose=(next:Partial<Browse>)=>{setEntry(null);setS({...initial,...next});if(input.current)input.current.value=next.query??'';setFiltersOpen(false);setVerbTier("all");setVerbInitial("all")};
+ const choose=(next:Partial<Browse>)=>{setEntry(null);setS({...initial,...next});if(input.current)input.current.value=next.query??'';setFiltersOpen(false);setVerbTier("all");setVerbInitial("all");origin.current=null;requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))};
  const search=(v:string)=>{setS(old=>({...old,query:v,page:'browse',limit:12}))};
  const filter=(next:Partial<Browse>)=>{if(next.kind!==undefined&&next.kind!==s.kind){setVerbTier("all");setVerbInitial("all")}setS(old=>({...old,...next,page:'browse',limit:12}))};
- const open=(id:string)=>{const next=byId.get(id);if(!next)return;if(!entry)origin.current={y:window.scrollY,control:document.activeElement as HTMLElement,id};setEntry(next);requestAnimationFrame(()=>{window.scrollTo(0,0);document.getElementById('reference-heading')?.focus({preventScroll:true})})};
- const back=()=>{if(initialSearch&&byId.has(initialSearch)&&!origin.current&&onNotebook){onNotebook();return}setEntry(null);requestAnimationFrame(()=>{const o=origin.current;window.scrollTo(0,o?.y??0);document.getElementById('reference-open-'+o?.id)?.focus({preventScroll:true})})};
+ const open=(id:string)=>{const next=byId.get(id);if(!next)return;if(!entry)origin.current={y:window.scrollY,id};setEntry(next);requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:"instant"});document.getElementById('reference-heading')?.focus({preventScroll:true})})};
+ const back=()=>{if(initialSearch&&byId.has(initialSearch)&&!origin.current&&onNotebook){onNotebook();return}setEntry(null);requestAnimationFrame(()=>{const o=origin.current;window.scrollTo({top:o?.y??0,behavior:"instant"});document.getElementById('reference-open-'+o?.id)?.focus({preventScroll:true});origin.current=null})};
  const save=(e:ReferenceEntry)=>{onSaveForReview?.(e.id);readSaved()};
  const saveButton=(e:ReferenceEntry,detail=false)=><button className={detail&&!saved.has(e.id)?'primary-button':'secondary-button'} type="button" disabled={!onSaveForReview} aria-pressed={saved.has(e.id)} aria-label={(saved.has(e.id)?'Remove '+e.term+' from Study Notebook':'Save '+e.term+' to review')} onClick={()=>save(e)}>{saved.has(e.id)?'Saved · Remove':detail?'Save to review':'Save'}</button>;
  const title=entry?entry.term:s.query.trim()?'Search results':group?.subtopics.find(t=>t.subtopic_id===s.subtopic)?.title||group?.title||s.category||(s.page==='home'?'English Reference Library':s.scope);
  const tile=(label:string,desc:string,action:()=>void)=><button className="entry-group" key={label} type="button" onClick={action}><span><strong>{label}</strong><small>{desc}</small></span><span aria-hidden="true">›</span></button>;
- const groupTiles=(gs:Group[])=>gs.map(g=>tile(g.title,new Set(g.entries.map(canonicalId)).size+' references',()=>choose({scope:groupScope(g),category:g.scope==='shared'?'Words & Phrases':'',group:g.group_id,page:'browse'})));
+ const groupTiles=(gs:Group[])=>gs.map(g=>tile(g.title,referenceCount(new Set(g.entries.map(canonicalId)).size),()=>choose({scope:groupScope(g),category:g.scope==='shared'?'Words & Phrases':'',group:g.group_id,page:'browse'})));
  const list=(rows:ReferenceEntry[])=><div className="ref2-results">{rows.map(e=><article className="result" key={e.id}><div className="result-head"><button id={'reference-open-'+e.id} className="ref2-open" type="button" onClick={()=>open(e.id)}><Highlight value={e.term} query={s.query}/></button>{saveButton(e)}</div><p className="meta">{referenceKindLabel(e.kind)} · {levelLabel(e)}{e.register!=='not_tagged'?' · '+e.register:''}</p><VerbForms entry={e} query={s.query}/><p className="meaning"><Highlight value={e.meaning} query={s.query}/></p>{showVi&&e.vi&&<p className="vi-help" lang="vi"><Highlight value={e.vi} query={s.query}/></p>}<button className="text-button" onClick={()=>open(e.id)}>View details</button></article>)}</div>;
  const levels=(['A1','A2','B1','B2','C1','C2'] as const).filter(l=>l===s.level||scope.entries.some(e=>referenceLevels(e).includes(l)));
  return <div className="sle-reference ref2" aria-label="Reference Library">
  <div className="eyebrow">LEARN · QUICK REFERENCE</div><div className="page-heading"><div><h1 id="reference-heading" tabIndex={-1}>{title}</h1><p>{entry?'Reference details':s.page==='home'?'Look up words, grammar and strategies. Save useful references to review later.':s.query?'Results for “'+s.query+'”':'Choose a topic or level to find forms, meaning and examples.'}</p></div></div>
- <section className="panel search-panel" hidden={!!entry}><form className="search-form" onSubmit={e=>{e.preventDefault();if(!composing.current)search(input.current?.value??s.query)}}><label className="search-field"><span>Search {group?.title||s.category||s.scope}</span><input type="search" ref={input} aria-label="Search references" defaultValue={initialQuery.current} placeholder="e.g. eaten, too, since vs for" autoComplete="off" onCompositionStart={()=>{composing.current=true}} onCompositionEnd={e=>{composing.current=false;search(e.currentTarget.value)}} onChange={e=>{if(!composing.current)search(e.currentTarget.value)}}/></label><button className="primary-button" type="submit">Search</button></form><p className="search-hint">Search a word, phrase or grammar point.</p></section>
+ <section className="panel search-panel" hidden={!!entry}><form className="search-form" onSubmit={e=>{e.preventDefault();if(!composing.current)search(input.current?.value??s.query)}}><label className="search-field"><span>Search {group?.title||s.category||s.scope}</span><input type="search" ref={input} aria-label="Search references" defaultValue={initialQuery.current} placeholder={s.scope==="IELTS"?"e.g. Task 1, overview, paraphrase":s.scope==="TOEFL iBT"?"e.g. email, lecture, academic discussion":"e.g. eaten, too, since vs for"} autoComplete="off" onCompositionStart={()=>{composing.current=true}} onCompositionEnd={e=>{composing.current=false;search(e.currentTarget.value)}} onChange={e=>{if(!composing.current)search(e.currentTarget.value)}}/></label><button className="primary-button" type="submit">Search</button></form><p className="search-hint">Search a word, phrase or grammar point.</p></section>
  {saveStatus&&<p className="study-notebook-saved" role="status">{saveStatus}</p>}{error&&<p className="notice" role="alert">{error}</p>}
  {entry?<><div className="return-bar"><button className="text-button" onClick={back}>{initialSearch&&byId.has(initialSearch)&&!origin.current?'‹ Back to Study Notebook':'‹ Back to results'}</button></div><article className="panel detail"><div className="detail-top"><p className="meta">{referenceKindLabel(entry.kind)} · {levelLabel(entry)}</p>{saveButton(entry,true)}</div><Detail key={entry.id} entry={entry} showVi={showVi} catalog={catalog} openLesson={onOpenLesson} openRef={open}/></article></>:
  s.page==='home'?<>
- <section className="panel section"><h2>General English</h2><div className="ref2-grid">{categories.map(([name,desc])=>tile(name,desc+' · '+scoped({...initial,category:name}).entries.length+' references',()=>choose({category:name,page:'category'})))}</div></section>
- <section className="panel section"><h2>Exam Reference</h2><p className="muted">Preparation guides for international English tests.</p><div className="ref2-grid">{(['IELTS','TOEFL iBT'] as const).map(name=>tile(name,(name==='IELTS'?'Academic & General Training':'Current test format')+' · '+REFERENCE_GROUPS.filter(g=>groupScope(g)===name).length+' topics · '+scoped({...initial,scope:name}).entries.length+' references',()=>choose({scope:name,page:'category'})))}</div></section>
+ <section className="panel section"><h2>General English</h2><div className="ref2-grid">{categories.map(([name,desc])=>tile(name,desc+' · '+referenceCount(scoped({...initial,category:name}).entries.length),()=>choose({category:name,page:'category'})))}</div></section>
+ <section className="panel section"><h2>Exam Reference</h2><p className="muted">Preparation guides for international English tests.</p><div className="ref2-grid">{(['IELTS','TOEFL iBT'] as const).map(name=>tile(name,(name==='IELTS'?'Academic & General Training':'Current test format')+' · '+REFERENCE_GROUPS.filter(g=>groupScope(g)===name).length+' topics · '+referenceCount(scoped({...initial,scope:name}).entries.length),()=>choose({scope:name,page:'category'})))}</div></section>
  {onNotebook&&<section className="notebook-link"><span><strong>Study Notebook</strong><small>{saved.size} saved references · Practise recall with flashcards.</small></span><button className="secondary-button" onClick={onNotebook}>Open notebook</button></section>}
  </>:<>
  <div className="return-bar"><button className="text-button" onClick={()=>choose({})}>‹ Reference Library</button>{s.group&&<button className="text-button" onClick={()=>choose({scope:s.scope,category:s.category,page:'category'})}>{s.category||s.scope}</button>}</div>
  {s.page==='category'&&<section className="panel section"><h2>{group?'Subtopics':s.scope==='General English'?'Reference types':'Reference topics'}</h2><div className="ref2-grid">
- {group?group.subtopics.map(t=>tile(t.title,new Set(group.entries.filter(p=>p.subtopic_id===t.subtopic_id).map(canonicalId)).size+' references',()=>filter({subtopic:t.subtopic_id}))):
+ {group?group.subtopics.map(t=>tile(t.title,referenceCount(new Set(group.entries.filter(p=>p.subtopic_id===t.subtopic_id).map(canonicalId)).size),()=>filter({subtopic:t.subtopic_id}))):
  s.scope!=='General English'?groupTiles(REFERENCE_GROUPS.filter(g=>groupScope(g)===s.scope)):
- [...new Set(scope.entries.filter(e=>OLD_ENTRIES.some(x=>x.id===e.id)).map(e=>e.kind))].map(k=>tile(referenceKindLabel(k),scope.entries.filter(e=>e.kind===k).length+' references',()=>filter({kind:k})))}
- {tile('Browse all',scope.entries.length+' references',()=>filter({}))}</div>
+ [...new Set(scope.entries.filter(e=>OLD_ENTRIES.some(x=>x.id===e.id)).map(e=>e.kind))].map(k=>tile(referenceKindLabel(k),referenceCount(scope.entries.filter(e=>e.kind===k).length),()=>filter({kind:k})))}
+ {tile('Browse all',referenceCount(scope.entries.length),()=>filter({}))}</div>
  {s.category==='Words & Phrases'&&!s.group&&<><h2>Vocabulary by Topic</h2><div className="ref2-grid">{groupTiles(REFERENCE_GROUPS.filter(g=>g.scope==='shared'))}</div></>}
  </section>}
  {s.page==='browse'&&<><section className={'panel filterbar '+(filtersOpen?'is-open':'')}><button type="button" className="filter-toggle" aria-expanded={filtersOpen} aria-controls="reference-filters" onClick={()=>setFiltersOpen(v=>!v)}>Filters {s.kind!=='all'||s.level!=='all'||s.register!=='all'?'· active':''}</button><div className="filters" id="reference-filters">
@@ -257,7 +264,7 @@ export function ReferenceLibrary({catalog,onCatalog,onOpenLesson,onSaveForReview
  <label>Register<select aria-label="Register" value={s.register} onChange={e=>filter({register:e.target.value as Browse['register']})}>{['all','neutral','formal','informal','neutral to formal','not_tagged'].map(r=><option key={r} value={r}>{r==='all'?'All registers':r==='not_tagged'?'Not tagged':r}</option>)}</select></label>
  {s.kind==='irregular_verbs'&&<><label>Verb tier<select aria-label="Verb tier" value={verbTier} onChange={e=>{setVerbTier(e.target.value);filter({})}}><option value="all">All verbs</option><option value="core">Core</option><option value="extended">Extended</option></select></label><label>Initial letter<select aria-label="Filter irregular verbs by initial letter" value={verbInitial} onChange={e=>{setVerbInitial(e.target.value);filter({})}}><option value="all">A–Z</option>{'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(x=><option key={x}>{x}</option>)}</select></label></>}
  <button className="text-button" onClick={()=>{setVerbTier("all");setVerbInitial("all");filter({kind:'all',level:'all',register:'all',subtopic:''})}}>Clear filters</button></div></section>
- <p className="result-summary" role="status">{results.length} matching references{specific?" · "+tagged.length+" tagged "+s.level+" · "+(pinned.length+untagged.length)+" not tagged":""}</p>
+ <p className="result-summary" role="status">{results.length} matching {results.length===1?'reference':'references'}{specific?" · "+tagged.length+" tagged "+s.level+" · "+(pinned.length+untagged.length)+" not tagged":""}</p>
  {!!pinned.length&&<section className="result-group"><h2>Exact matches without a CEFR tag</h2><p className="muted">These match your search but have no assigned level.</p>{list(pinned)}</section>}
  {list(tagged.slice(0,s.limit))}
  {specific&&untagged.length>0&&s.limit>tagged.length&&<section className="result-group"><h2>Other references without a CEFR tag</h2><p className="muted">These have no assigned level.</p>{list(untagged.slice(0,Math.max(0,s.limit-tagged.length)))}</section>}

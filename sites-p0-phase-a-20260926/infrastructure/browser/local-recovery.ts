@@ -8,6 +8,7 @@ import activeRelease from '../../content/active-release.json';
 import {sourceDigest} from '../../application/academic-service';
 import {emptyLessonDrafts} from '../../domain/empty-lesson-drafts';
 import {englishNativeBrowserStore} from './lossless-browser-storage';
+import {STUDY_NOTEBOOK_KEY,STUDY_NOTEBOOK_MAX_BYTES,parseStudyNotebookJSON} from './study-notebook-storage';
 
 const PREFIX='g-learning:english:v1';
 export const RECOVERY_MARKER=PREFIX+':recovery-pending-v2';
@@ -21,6 +22,7 @@ function currentStore():Store{
  return englishNativeBrowserStore(window.localStorage);
 }
 function acceptableKey(key:string){
+ if(key===STUDY_NOTEBOOK_KEY)return true;
  if(!key.startsWith(PREFIX+':'))return false;
  const suffix=key.slice(PREFIX.length+1);
  return suffix==='academic:packages'
@@ -30,7 +32,7 @@ function assertNoUnknownEnglishKeys(storage:Store){
  const unexpected:string[]=[];
  for(let i=0;i<storage.length;i++){
   const key=storage.key(i);
-  if(key?.startsWith(PREFIX+':')&&key!==RECOVERY_MARKER&&!acceptableKey(key))
+  if(key&&(key.startsWith(PREFIX+':')||key.startsWith('g-learning:english:study-notebook:'))&&key!==RECOVERY_MARKER&&!acceptableKey(key))
    unexpected.push(key);
  }
  if(unexpected.length)
@@ -52,6 +54,14 @@ async function sha256(input:string){
 }
 function bytes(input:string){return new TextEncoder().encode(input).byteLength}
 function assertSourceAvailable(entries:Entry[]){
+ const notebook=entries.find(e=>e.key===STUDY_NOTEBOOK_KEY);
+ let notebookCounts:{cards:number;notes:number}|null=null;
+ if(notebook){
+  if(bytes(notebook.value)>STUDY_NOTEBOOK_MAX_BYTES)throw Error('Study Notebook storage exceeds the supported limit. Preserve the original data.');
+  const data=parseStudyNotebookJSON(notebook.value);
+  notebookCounts={cards:data.cards.length,notes:data.notes.length};
+ }
+
  const packagesRaw=entries.find(r=>r.key===PREFIX+':academic:packages')?.value;
  if(!packagesRaw)throw Error('Recovery requires original curriculum source; learner-only reference JSON is not sufficient.');
  let packages;
@@ -80,7 +90,7 @@ function assertSourceAvailable(entries:Entry[]){
    count++;
   }
  }
- return {versions:packages.length,attempts:count,latest:packages[packages.length-1]?.version};
+ return {versions:packages.length,attempts:count,latest:packages[packages.length-1]?.version,notebook: notebookCounts};
 }
 async function portableEntries(entries:Entry[]):Promise<Entry[]>{
  const portable=await Promise.all(entries.map(async e=>{
@@ -94,7 +104,7 @@ async function portableEntries(entries:Entry[]):Promise<Entry[]>{
 }
 async function verifiedSnapshotHash(entries:Entry[]){return sha256(JSON.stringify(await portableEntries(entries)))}
 export async function exportLocalRecoveryV2():Promise<{
- filename:string;text:string;bytes:number;versions:number;attempts:number;
+ filename:string;text:string;bytes:number;versions:number;attempts:number;notebook:{cards:number;notes:number}|null;
 }>{
  const storage=currentStore();
  if(storage.getItem(RECOVERY_MARKER))throw Error('A previous restore was interrupted. Do not export incomplete data.');
@@ -115,7 +125,7 @@ export async function exportLocalRecoveryV2():Promise<{
   exportedAt:new Date().toISOString(),entries:portable,sha256:checksum};
  const text=JSON.stringify(file,null,2)+'\n';
  if(bytes(text)>RECOVERY_MAX_BYTES)throw Error('Complete recovery file exceeds the 25 MB safety limit.');
- return {filename:RECOVERY_FILENAME,text,bytes:bytes(text),versions:validation.versions,attempts:validation.attempts};
+ return {filename:RECOVERY_FILENAME,text,bytes:bytes(text),versions:validation.versions,attempts:validation.attempts,notebook:validation.notebook};
 }
 async function parseRecovery(text:string){
  if(typeof text!=='string'||bytes(text)>RECOVERY_MAX_BYTES)throw Error('Invalid or oversized recovery file (25 MB maximum).');
@@ -173,18 +183,19 @@ function sourceRetainedRestoreEntries(original:Entry[]){
 function occupied(store:Store):string[]{
  return entriesIn(store).filter(e=>{
   if(e.key===PREFIX+':academic:packages')return false;
+  if(e.key===STUDY_NOTEBOOK_KEY){const n=parseStudyNotebookJSON(e.value);return n.cards.length>0||n.notes.length>0;}
   if(e.key.endsWith(':legacy-imported'))return false;
   return e.value!=='[]'&&e.value!=='{}'&&e.value!==''&&e.value!=='null';
  }).map(e=>e.key);
 }
 export async function verifyLocalRecoveryV2(text:string):Promise<{
- sha256:string;attempts:number;versions:number;exportedAt:string
+ sha256:string;attempts:number;versions:number;exportedAt:string;notebook:{cards:number;notes:number}|null
 }>{
  const {file,scope}=await parseRecovery(text);
- return {sha256:file.sha256,attempts:scope.attempts,versions:scope.versions,exportedAt:file.exportedAt};
+ return {sha256:file.sha256,attempts:scope.attempts,versions:scope.versions,exportedAt:file.exportedAt,notebook:scope.notebook};
 }
 export async function previewLocalRecoveryV2(text:string):Promise<{
- valid:boolean;errors:string[];token:string;attempts:number;versions:number;exportedAt:string;
+ valid:boolean;errors:string[];token:string;attempts:number;versions:number;exportedAt:string;notebook:{cards:number;notes:number}|null;
 }>{
  const store=currentStore();
  const {file,scope}=await parseRecovery(text);
@@ -194,13 +205,13 @@ export async function previewLocalRecoveryV2(text:string):Promise<{
  if(interrupted&&interrupted!==file.sha256)
   errors.push('An interrupted recovery requires its original V2 file. Do not clear this browser.');
  if(!interrupted&&occupied(store).length)
-  errors.push('This browser already contains learner data. Recovery is allowed only into an empty learner profile, to prevent overwriting real progress.');
+  errors.push('This browser already contains learner data (including Study Notebook). Recovery is allowed only into an empty learner profile, to prevent overwriting real progress.');
  const token=errors.length?'':await sha256(JSON.stringify({checksum:file.sha256,current:entriesIn(store),interrupted}));
  return {valid:errors.length===0,errors,token,
-  attempts:scope.attempts,versions:scope.versions,exportedAt:file.exportedAt};
+  attempts:scope.attempts,versions:scope.versions,exportedAt:file.exportedAt,notebook:scope.notebook};
 }
 export async function restoreLocalRecoveryV2(text:string,token:string,confirmed:boolean):Promise<{
- restoredKeys:number;attempts:number;versions:number
+ restoredKeys:number;attempts:number;versions:number;notebook:{cards:number;notes:number}|null
 }>{
  if(!confirmed||!token)throw Error('Recovery requires an explicit confirmation and validated preview.');
  const preview=await previewLocalRecoveryV2(text);
@@ -212,7 +223,8 @@ export async function restoreLocalRecoveryV2(text:string,token:string,confirmed:
  const initialMarker=store.getItem(RECOVERY_MARKER);
  const previous=new Map<string,string|null>();
  for(const e of prepared.entries)previous.set(e.key,store.getItem(e.key));
- const extra=initialMarker?entriesIn(store).filter(e=>!previous.has(e.key)):[];
+ // A legacy V2 produced before Notebook was included cannot authorize removal of that key.
+ const extra=initialMarker?entriesIn(store).filter(e=>!previous.has(e.key)&&e.key!==STUDY_NOTEBOOK_KEY):[];
  for(const e of extra)previous.set(e.key,e.value);
  let markerWritten=false;
  const changed:Entry[]=[];
@@ -231,7 +243,7 @@ export async function restoreLocalRecoveryV2(text:string,token:string,confirmed:
   if(extra.some(e=>store.getItem(e.key)!==null))throw Error('Recovery extra-key verification mismatch.');
   store.removeItem(RECOVERY_MARKER);markerWritten=false;
   return {restoredKeys:prepared.entries.length,attempts:scope.attempts,
-   versions:prepared.versions};
+   versions:prepared.versions,notebook:scope.notebook};
  }catch(error){
   // Roll back changed keys in reverse order. If recovery itself cannot roll
   // back (e.g. browser fault/quota), leave the marker to block false success.

@@ -125,7 +125,7 @@ export function estimateEnglishLocalStorage(native:BrowserStore):{utf16Bytes:num
  let utf16Bytes=0,keys=0;
  for(let i=0;i<native.length;i++){
   const key=native.key(i);
-  if(!key?.startsWith(ENGLISH))continue;
+  if(!key||(key!=='g-learning:english:study-notebook:v1'&&!key.startsWith(ENGLISH)))continue;
   const value=native.getItem(key);
   if(value===null)continue;
   keys++;utf16Bytes+=2*(key.length+value.length);
