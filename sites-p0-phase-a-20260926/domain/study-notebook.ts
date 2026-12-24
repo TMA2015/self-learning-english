@@ -25,7 +25,7 @@ export function emptyStudyNotebook():StudyNotebookData{
 }
 
 export function isReferenceId(value:unknown):value is string{
- return typeof value==='string'&&/^REF(?:2|3|4)?-[A-Z]{2,4}-\d{2,3}$/.test(value);
+ return typeof value==='string'&&/^(?:REF(?:2|3|4)?-[A-Z]{2,4}-\d{2,3}|EXR-(?:COM|IEL|TOE)-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(value);
 }
 const isStamp=(x:unknown):x is string=>
  typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)

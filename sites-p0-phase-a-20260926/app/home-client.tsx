@@ -2,9 +2,9 @@
 import {useCallback,useEffect,useRef,useState} from "react";
 import {BookOpen,LayoutDashboard,ChartNoAxesCombined,Users,CheckCircle2,ArrowRight,ArrowLeft,Lightbulb,PenLine,Save,ClipboardList,Target,Menu,X,UserRound,Map as MapIcon,GraduationCap,Headphones,Mic,Library,Volume2,Database,Sparkles} from "lucide-react";
 import {FoundationDemo,ContentImporter,FoundationReviews,type Catalog as FoundationCatalog} from "./foundation";
-import {ReferenceLibrary,REFERENCE_ENTRIES} from "./reference-library";
+import {ReferenceLibrary,REFERENCE_ENTRIES,type ReferenceNavigationMemory} from "./reference-library";
 import {StudyNotebook} from "./study-notebook";
-import {saveReviewedReference} from "../domain/study-notebook";
+import {saveReviewedReference,removeReviewCard} from "../domain/study-notebook";
 import {loadStudyNotebook,persistStudyNotebook} from "../infrastructure/browser/study-notebook-storage";
 import {AssistedReviewPanel} from "./assisted-review-panel";
 import {TeachingFeedback,SavedWriting,type WritingReply} from "./writing-coach";
@@ -75,7 +75,7 @@ export default function Home(){
  useEffect(()=>{try{setFoundationAIReady(browserTutorService().available)}
    catch{setFoundationAIReady(false)}},[]);
 
- const [studyNotice,setStudyNotice]=useState("");const [referenceLookup,setReferenceLookup]=useState("");
+ const [studyNotice,setStudyNotice]=useState("");const [referenceLookup,setReferenceLookup]=useState("");const referenceMemory=useRef<ReferenceNavigationMemory|null>(null);
  const [foundationCatalog,setFoundationCatalog]=useState<FoundationCatalog|null>(null);const [planFoundationLoading,setPlanFoundationLoading]=useState(false);const [planFoundationError,setPlanFoundationError]=useState("");const [view,setView]=useState<View>("dashboard");const [browserRoute,setBrowserRoute]=useState<BrowserRoute>({view:"dashboard"});const routeRef=useRef<BrowserRoute>({view:"dashboard"});const historyIndex=useRef(0),routeReady=useRef(false),ignorePop=useRef(false);const [state,setState]=useState<State>(seed);const [loaded,setLoaded]=useState(false);const [saving,setSaving]=useState("Loading progress...");const [busy,setBusy]=useState(false);const [menu,setMenu]=useState(false);const [hint,setHint]=useState(false);const [navigating,setNavigating]=useState(false);const latestState=useRef(state);latestState.current=state;const storageReady=useRef(false);const dirty=useRef(false);const saveQueue=useRef<Promise<boolean>>(Promise.resolve(true));
  const [courseData,setCourseData]=useState<MyCoursesData|null>(null),[courseError,setCourseError]=useState(''),[courseBusy,setCourseBusy]=useState(false);
  const [blockWeek,setBlockWeek]=useState<WritingWeek>(2);const [blockScreen,setBlockScreen]=useState<WeekScreen>("learn");const [blockError,setBlockError]=useState("");const blockCheckPending=useRef(false);const blockNavigationPending=useRef(false);
@@ -392,10 +392,11 @@ export default function Home(){
    const store=window.localStorage;
    const current=loadStudyNotebook(store);
    const vetted=new Set(REFERENCE_ENTRIES.map(entry=>entry.id));
-   const next=saveReviewedReference(current,referenceId,vetted);
+   const had=current.cards.some(c=>c.referenceId===referenceId);
+   const next=had?removeReviewCard(current,referenceId):saveReviewedReference(current,referenceId,vetted);
    if(next===current){setStudyNotice('Already saved to Study Notebook on this browser.');return}
    persistStudyNotebook(store,next);
-   setStudyNotice('Saved for review on this browser. Open Study Notebook to practise.');
+   setStudyNotice(had?'Removed from Study Notebook. Linked notes kept.':'Saved for review on this browser. Open Study Notebook to practise.');
   }catch(err){
    setStudyNotice('Not saved: '+(err instanceof Error?err.message:'Device storage unavailable.'));
   }
@@ -404,7 +405,7 @@ export default function Home(){
   await openCatalogLesson(id,skill);
  }
  const current=state.week;const lessonDone=state.completed.filter(x=>x<4).length;const percent=Math.min(100,Math.round(lessonDone/4*100));
- return <div className="app-shell"><header className="topbar"><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Open menu">{menu?<X/>:<Menu/>}</button><div className="brand"><img className="brand-icon" src={publicPath('/branding/english-app-icon.svg')} alt="" width={42} height={42}/><div><strong>Self-Learning English</strong><small>Learn English, step by step.</small></div></div><div className="header-right"><label className="support-toggle"><input type="checkbox" checked={!!state.vietnameseSupport} onChange={e=>update({vietnameseSupport:e.target.checked})}/><span>Vietnamese Support</span></label><span className="demo-pill" title="Optional AI Writing">✦ AI Writing · optional</span><span className="save-status"><Save size={15}/>{saving}</span>{loaded&&(saving.includes("failed")||saving.includes("not loaded"))&&<button className="retry-save" onClick={()=>storageReady.current?void saveNow(state):window.location.reload()}>{storageReady.current?"Retry save":"Reload saved progress"}</button>}</div></header>
+ return <div className="app-shell"><header className="topbar"><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Open menu">{menu?<X/>:<Menu/>}</button><div className="brand"><img className="brand-icon" src={publicPath('/branding/english-app-icon.svg')} alt="" width={42} height={42}/><div><strong>Self-Learning English</strong><small>Learn English, step by step.</small></div></div><div className="header-right"><label className="support-toggle"><input aria-label="Vietnamese Support" type="checkbox" checked={!!state.vietnameseSupport} onChange={e=>update({vietnameseSupport:e.target.checked})}/><span className="vi-label-long">Vietnamese Support</span><span className="vi-label-short" aria-hidden="true">VI help</span></label><span className="demo-pill" title="Optional AI Writing">✦ AI Writing · optional</span><span className="save-status"><Save size={15}/>{saving}</span>{loaded&&(saving.includes("failed")||saving.includes("not loaded"))&&<button className="retry-save" onClick={()=>storageReady.current?void saveNow(state):window.location.reload()}>{storageReady.current?"Retry save":"Reload saved progress"}</button>}</div></header>
  <div className="layout"><aside className={'sidebar '+(menu?'open':'')}><nav aria-label="Main navigation">{navGroups.map(group=><div className="nav-group" key={group.heading}><div className="side-label">{group.heading}</div>{group.items.map(n=><button key={n.key} className={'nav-item '+((view===n.key||(n.key==="tutor"&&view==="writing-any-topic"))?'active':'')} disabled={navigating} onClick={()=>void navigate(n.key)}><n.icon size={18}/>{n.label}{(view===n.key||(n.key==="tutor"&&view==="writing-any-topic"))&&<span className="nav-active"/>}</button>)}</div>)}</nav>{navigating&&<p className="notice" role="status">Saving your draft before navigating…</p>}<div className="side-bottom"><div className="side-label">YOUR JOURNEY</div>{courseData?.activeCourse?<><strong>{courseData.activeCourse.title}</strong><div className="side-progress"><span>{courseData.activeCourse.progressLabel}</span><strong>{Math.round(courseData.activeCourse.completedRequired/courseData.activeCourse.availableRequired*100)}%</strong></div><Progress value={courseData.activeCourse.completedRequired/courseData.activeCourse.availableRequired*100} className="h-2 mt-3"/><p>Next unit to explore: {courseData.activeCourse.nextActivity}</p><p>Saved-unit count only; not a proficiency score.</p><button className="text-button" onClick={()=>void navigate("courses")}>My Courses</button></>:<><p>{courseData?'Choose a course to show your journey.':'Loading your courses…'}</p><button className="text-button" onClick={()=>void navigate("courses")}>Choose a course</button></>}</div></aside>
  <main className="main-content">{view==="debug"&&isAdmin&&<DeveloperView/>}{view==="dashboard"&&<Dashboard name={state.profile?.name} startingLevel={state.learnerModel?.displayLevel??state.learnerModel?.level} catalog={foundationCatalog} catalogLoading={planFoundationLoading} catalogError={planFoundationError} course={courseData?.activeCourse} data={practiceData} error={practiceError} onNavigate={v=>void navigate(v as View)} navigating={navigating} onLesson={openCatalogLesson} onRefresh={()=>void refreshPractice()}/>}
 
@@ -473,11 +474,11 @@ export default function Home(){
      return response.structuredResult;
     }:undefined}/> )}
 
- {view==="reference"&&<ReferenceLibrary key={referenceLookup} initialSearch={referenceLookup}
-  catalog={foundationCatalog} onCatalog={setFoundationCatalog} saveStatus={studyNotice}
+ {view==="reference"&&<ReferenceLibrary key={referenceLookup} initialSearch={referenceLookup} navigationMemory={referenceMemory}
+  catalog={foundationCatalog} onCatalog={setFoundationCatalog} saveStatus={studyNotice} showVi={!!state.vietnameseSupport} onNotebook={()=>void navigate("study-notebook")}
   onSaveForReview={saveReferenceForReview}
   onOpenLesson={(id,skill)=>{if(skill!=="listening")void openReferenceLesson(id,skill)}}/>}
- {view==="study-notebook"&&<StudyNotebook onOpenReference={term=>{
+ {view==="study-notebook"&&<StudyNotebook showVi={!!state.vietnameseSupport} onOpenReference={term=>{
   setReferenceLookup(term);void navigate("reference");
  }}/>}
 

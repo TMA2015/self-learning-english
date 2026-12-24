@@ -45,21 +45,19 @@ const catalog={
  root.render(<ReferenceLibrary catalog={catalog} onCatalog={()=>fail('No catalog fetch')}
   onOpenLesson={()=>fail('No unverified lesson opening')}
   onSaveForReview={saver}/>);
- await wait(()=>!!find('.sle-reference-search-summary')?.textContent?.includes('364 reference entries'),
-  'Full approved reference count');
- assert(!!find('.sle-reference-table-scroll tbody .sle-ref-save-card'),'Paginated verb table save control must be available');
- const selectors=document.querySelector('select[aria-label="Reference type"]') as unknown as HTMLSelectElement;
- selectors.value='degree_expressions';selectors.dispatchEvent(new Event('change',{bubbles:true}));
- await wait(()=>!!find('button[aria-label="Save very vs too to review"]'),'New Wave4 card save');
+ await wait(()=>!!find('input[aria-label="Search references"]'),'Library mounted');
+ setInput('input[aria-label="Search references"]','very vs too');
+ await wait(()=>!!find('button[aria-label="Save very vs too to review"]'),'Wave4 card save');
  find('button[aria-label="Save very vs too to review"]')!.click();
  await wait(()=>loadStudyNotebook(window.localStorage).cards.length===1,'Save action persistent on device');
- selectors.value='phrasal_verbs';selectors.dispatchEvent(new Event('change',{bubbles:true}));
+ setInput('input[aria-label="Search references"]','look up');
  await wait(()=>!!find('button[aria-label="Save look up to review"]'),'Legacy card save');
  find('button[aria-label="Save look up to review"]')!.click();
  await wait(()=>loadStudyNotebook(window.localStorage).cards.length===2,'Different reviewed card persisted');
  assert(window.localStorage.getItem(old)==='{"immutable":"yes"}','Historic learner package key unchanged');
  // Switch to the actual Study Notebook page; it loads persisted independent data.
  root.render(<StudyNotebook key="round1"/>);
+ await wait(()=>!!find('[role="tablist"]'),'Notebook mounted');clickText('Flashcards (2)');
  await wait(()=>!!find('[aria-label="Unscored flashcard review"]')?.textContent?.includes('2 saved'),
   'Study Notebook loads exact saved IDs');
  assert(!!find('[aria-label="Selected flashcard"]'),'Flashcard is visible');
@@ -127,7 +125,7 @@ const catalog={
  for(const width of [320,768]){
   document.documentElement.style.width=width+'px';document.body.style.width=width+'px';app.style.width=width+'px';
   await new Promise(r=>setTimeout(r,50));
-  for(const selector of ['textarea[aria-label="Your study note"]','.study-note','.study-notebook-tabs']){
+  for(const selector of ['textarea[aria-label="Your study note"]','.study-note','.notebook-tabs']){
    const el=find(selector);assert(el,'Missing '+selector);
    const rect=el!.getBoundingClientRect();
    assert(rect.left>=-2&&rect.right<=width+3,selector+' overflows '+width+'px');

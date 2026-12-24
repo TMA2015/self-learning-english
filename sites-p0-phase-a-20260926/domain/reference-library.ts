@@ -23,13 +23,21 @@ export const REFERENCE_V2_KINDS=[
  {id:'degree_expressions',label:'Degree & intensity'},
  {id:'preposition_patterns',label:'Preposition patterns'},
  {id:'writing_functions',label:'Writing functions'},
+ ] as const;
+export const REFERENCE_B04_KINDS=[
+ {id:'lexical',label:'Words & phrases'},
+ {id:'strategy',label:'Strategy'},
+ {id:'worked_example',label:'Worked example'},
 ] as const;
-export type ReferenceKind=typeof REFERENCE_KINDS[number]['id']|typeof REFERENCE_V2_KINDS[number]['id'];
+export type ReferenceKind=typeof REFERENCE_KINDS[number]['id']|typeof REFERENCE_V2_KINDS[number]['id']|typeof REFERENCE_B04_KINDS[number]['id'];
 export type ReferenceLevel='A1'|'A2'|'B1'|'B2'|'C1'|'C2'|'not_tagged';
 export type ReferenceRegister='neutral'|'informal'|'formal'|'neutral to formal'|'not_tagged';
 export type ReferenceSkill='grammar'|'vocabulary'|'reading'|'writing'|'listening';
 export type ReferenceEntry={
  id:string;kind:ReferenceKind;level:ReferenceLevel;register:ReferenceRegister;
+ vi?:string; examples?: (string|{context:string;model:string})[];
+ check?:{prompt:string;model:string}; stimulus?:{type:string;title:string;columns?:string[];rows?:(string|number)[][];stages?:string[];steps?:string[]};
+ relatedIds?:string[]; lessonIds?:string[]; aliases?:string[];
  term:string;meaning:string;example:string;note:string;skill:ReferenceSkill;
  forms?:{base:string;past:string;participle:string};
  search_keywords?:string[];
@@ -57,54 +65,42 @@ export type ReferenceFilters={
  register:'all'|ReferenceRegister;
 };
 export type RelatedCatalogLesson={id:string;title:string;module:string;cefr:string};
-/** Case-insensitive AND search across plain authored reference text. */
-export function filterReferenceEntries(
- entries:readonly ReferenceEntry[],filter:ReferenceFilters
-):ReferenceEntry[]{
- const words=filter.query.normalize('NFKC').toLocaleLowerCase('en').trim().split(/\s+/).filter(Boolean);
- return entries.filter(e=>{
-  if(filter.kind!=='all'&&e.kind!==filter.kind)return false;
-  if(filter.level!=='all'&&e.level!==filter.level){
-   const order=['A1','A2','B1','B2','C1','C2'];
-   const range=e.suggested_level?.split('–').map(x=>x.trim())??[];
-   const index=order.indexOf(filter.level);
-   const low=order.indexOf(range[0]),high=order.indexOf(range[1]??range[0]);
-   if(low<0||high<low||index<low||index>high)return false;
-  }
-  if(filter.register!=='all'&&e.register!==filter.register&&
-   !(e.register==='neutral to formal'&&(filter.register==='neutral'||filter.register==='formal')))return false;
-  const text=[e.term,e.meaning,e.example,e.note,e.forms?.base,
-   e.forms?.past,e.forms?.participle,e.pattern_group,e.common_error,
-   e.function,e.grammatical_type,e.construction,e.frequency_type,
-   e.qualitative_band,e.position_rule,e.verb_priority,e.suggested_level,
-   e.concept,e.use_decision,e.patterns,e.contrast,e.watch_out,
-   e.process_step,e.purpose,e.steps,e.worked_micro_example,
-   e.self_check,e.avoid,e.register_or_mode,e.meaning_or_strategy,
-   e.pattern_or_procedure,e.independent_illustration,e.contrast_or_reasoning,
-   e.watch_out_or_limits,e.learner_self_check,...(e.search_keywords??[]),
-   ...(e.keywords??[]),...(e.search_hints??[])].filter(Boolean)
-   .join(' ').normalize('NFKC').toLocaleLowerCase('en');
-  return words.every(w=>text.includes(w));
- }).sort((a,b)=>{
-  if(!words.length)return 0; // retain original order when browsing the table
-  const query=filter.query.normalize('NFKC').toLocaleLowerCase('en').trim();
-  const rank=(e:ReferenceEntry)=>{
-   const forms=[e.term,e.forms?.base,...(e.forms?.past?.split(' / ')??[]),
-    ...(e.forms?.participle?.split(' / ')??[])].filter(Boolean)
-    .map(x=>x!.toLocaleLowerCase('en').trim());
-   if(forms.includes(query))return 0;
-   if(forms.some(x=>x.startsWith(query)))return 1;
-   return 2;
-  };
-  return rank(a)-rank(b);
- });
+
+export const normalizeReferenceText=(text:string)=>text.normalize('NFKC').toLocaleLowerCase('en').trim().replace(/\s+/g,' ');
+const tokens=(text:string)=>normalizeReferenceText(text).match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu)??[];
+const normalized=(text:string)=>tokens(text).join(' ');
+export function referenceRank(e:ReferenceEntry,query:string,aliases:readonly string[]=[]):number{
+ const q=normalized(query);if(!q)return 0;
+ const terms=[e.term,...Object.values(e.forms??{}).flatMap(x=>x.split(/\s*\/\s*/)),...(e.aliases??[]),...aliases].map(normalized);
+ if(terms.includes(q))return 0;
+ const hints=[...(e.search_keywords??[]),...(e.keywords??[]),...(e.search_hints??[])].map(normalized);
+ if(hints.includes(q))return 1;
+ const words=tokens(q);
+ const has=(s:string,w:string)=>(' '+s+' ').includes(' '+w+' ');
+ if(terms.some(t=>words.every(w=>has(t,w))))return 2;
+ if(terms.some(t=>t.startsWith(q)))return 3;
+ const fields=[e.meaning,e.example,e.note,e.vi,e.pattern_group,e.common_error,e.function,e.grammatical_type,e.construction,e.position_rule,e.concept,e.use_decision,e.patterns,e.contrast,e.watch_out,e.purpose,e.steps,e.worked_micro_example,e.self_check,e.avoid,e.meaning_or_strategy,e.pattern_or_procedure,e.independent_illustration,e.contrast_or_reasoning,e.watch_out_or_limits,e.learner_self_check,...(e.examples??[]).map(x=>typeof x==='string'?x:x.context+' '+x.model),...hints,...terms].filter(Boolean).map(x=>normalized(x!)).join(' ');
+ if(words.every(w=>has(fields,w)))return 4;
+ // Legacy discovery synonyms can match an inflected/prefix form, but only after exact word matches.
+ if(words.every(w=>fields.split(" ").some(token=>token.startsWith(w))))return 5;
+ return Infinity;
 }
-/** Every link MUST be grounded in actual current imported catalog entries.
- * This means RELATED SKILL, not proof that the lesson teaches this exact phrase.
- */
-export function availableRelatedLessons(
- item:ReferenceEntry,lessons:readonly RelatedCatalogLesson[],limit=2
-):RelatedCatalogLesson[]{
- return lessons.filter(x=>x.module===item.skill&&!!x.id&&!!x.title)
-  .slice().sort((a,b)=>a.id.localeCompare(b.id)).slice(0,Math.max(0,limit));
+export function referenceLevels(e:ReferenceEntry):string[]{
+ const order=['A1','A2','B1','B2','C1','C2'];
+ if(e.level!=='not_tagged')return [e.level];
+ const range=e.suggested_level?.split(/[–-]/).map(x=>x.trim())??[];
+ const lo=order.indexOf(range[0]),hi=order.indexOf(range[1]??range[0]);
+ return lo>=0&&hi>=lo?order.slice(lo,hi+1):[];
+}
+export function filterReferenceEntries(entries:readonly ReferenceEntry[],filter:ReferenceFilters,aliases:ReadonlyMap<string,string[]>=new Map()):ReferenceEntry[]{
+ return entries.map(e=>({e,rank:referenceRank(e,filter.query,aliases.get(e.id))})).filter(({e,rank})=>{
+  if(!Number.isFinite(rank)||filter.kind!=='all'&&e.kind!==filter.kind)return false;
+  if(filter.level!=='all'&&!(filter.level==='not_tagged'?!referenceLevels(e).length:referenceLevels(e).includes(filter.level))&&!(filter.query.trim()&&rank===0&&!referenceLevels(e).length))return false;
+  if(filter.register!=='all'&&e.register!==filter.register&&!(e.register==='neutral to formal'&&['neutral','formal'].includes(filter.register)))return false;
+  return true;
+ }).sort((a,b)=>a.rank-b.rank).map(x=>x.e);
+}
+/** Exact, explicitly verified topic mappings only; no arbitrary skill fallback. */
+export function availableRelatedLessons(item:ReferenceEntry,lessons:readonly RelatedCatalogLesson[],limit=2):RelatedCatalogLesson[]{
+ return lessons.filter(x=>(item.lessonIds??[]).includes(x.id)&&x.module===item.skill&&!!x.title).slice(0,Math.max(0,limit));
 }

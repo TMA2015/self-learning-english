@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-import {REFERENCE_ENTRIES} from './reference-library';
+import {REFERENCE_ENTRIES,ReferenceAnswer,referenceKindLabel} from './reference-library';
 import {
  type StudyNotebookData,type StudyNote,type ReviewChoice,
  upsertStudyNote,deleteStudyNote,markReview,removeReviewCard
@@ -13,14 +13,15 @@ const approvedIds=new Set(REFERENCE_ENTRIES.map(e=>e.id));
 const referenceById=new Map(REFERENCE_ENTRIES.map(e=>[e.id,e]));
 const friendly=(err:unknown)=>err instanceof Error?err.message:'Study Notebook action failed; no changes saved.';
 const now=()=>new Date().toISOString();
-type Section='cards'|'notes';
+type Section='saved'|'cards'|'notes';
 
-export function StudyNotebook({onOpenReference}:{onOpenReference?:(search:string)=>void}){
+export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(search:string)=>void;showVi?:boolean}){
  const [data,setData]=useState<StudyNotebookData|null>(null);
  const [error,setError]=useState('');
  const [message,setMessage]=useState('');
- const [section,setSection]=useState<Section>('cards');
+ const [section,setSection]=useState<Section>('saved');
  const [selectedId,setSelectedId]=useState('');
+ const [kind,setKind]=useState('all');
  const [showBack,setShowBack]=useState(false);
  const [noteText,setNoteText]=useState('');
  const [noteLink,setNoteLink]=useState('');
@@ -30,9 +31,15 @@ export function StudyNotebook({onOpenReference}:{onOpenReference?:(search:string
   try{setData(loadStudyNotebook(window.localStorage));setError('')}
   catch(err){setData(null);setError(friendly(err))}
  },[]);
- const currentCard=data?.cards.find(c=>c.referenceId===selectedId)??data?.cards[0];
- const currentRef=currentCard?referenceById.get(currentCard.referenceId):undefined;
  const cards=data?.cards??[];
+ const filtered=cards.filter(c=>kind==='all'||referenceById.get(c.referenceId)?.kind===kind);
+ const kinds=[...new Set(cards.map(c=>referenceById.get(c.referenceId)?.kind).filter(x=>x!==undefined))];
+ const currentCard=filtered.find(c=>c.referenceId===selectedId)??filtered[0];
+ const currentRef=currentCard?referenceById.get(currentCard.referenceId):undefined;
+ const index=filtered.findIndex(c=>c.referenceId===currentCard?.referenceId);
+ const changeCard=(id:string,focus=false)=>{setSelectedId(id);setShowBack(false);if(focus)requestAnimationFrame(()=>document.getElementById('notebook-card-heading')?.focus())};
+ const changeSection=(next:Section)=>{setSection(next);setShowBack(false)};
+ const filterControl=<label>Reference type<select aria-label="Reference type" value={kind} onChange={e=>{setKind(e.target.value);setSelectedId('');setShowBack(false)}}><option value="all">All types</option>{kinds.map(k=><option key={k} value={k}>{referenceKindLabel(k)}</option>)}</select></label>;
  const notes=data?.notes??[];
  const counts=useMemo(()=>({reviewed:cards.filter(x=>x.reviews>0).length,again:cards.filter(x=>x.lastChoice==='again').length}),[cards]);
  const apply=(change:(current:StudyNotebookData)=>StudyNotebookData,done:string)=>{
@@ -48,11 +55,11 @@ export function StudyNotebook({onOpenReference}:{onOpenReference?:(search:string
  };
  const review=(choice:ReviewChoice)=>{
   if(!currentCard)return;
-  const i=cards.findIndex(c=>c.referenceId===currentCard.referenceId);
+  const i=filtered.findIndex(c=>c.referenceId===currentCard.referenceId);
   if(apply(d=>markReview(d,currentCard.referenceId,choice,now()),
      choice==='again'?'Marked Again — review record saved locally.':'Marked Practised — this is not a test score.')){
    setShowBack(false);
-   if(cards.length>1)setSelectedId(cards[(i+1)%cards.length].referenceId);
+   if(filtered.length>1)setSelectedId(filtered[(i+1)%filtered.length].referenceId);
   }
  };
  const edit=(item:StudyNote)=>{
@@ -88,33 +95,35 @@ export function StudyNotebook({onOpenReference}:{onOpenReference?:(search:string
   </section>
   {error&&<p className="notice" role="alert">{error}</p>}
   {message&&<p role="status" className="study-notebook-saved">{message}</p>}
-  <div className="study-notebook-tabs" role="group" aria-label="Study Notebook sections">
-   <button type="button" aria-pressed={section==='cards'} onClick={()=>setSection('cards')}>Flashcards ({cards.length})</button>
-   <button type="button" aria-pressed={section==='notes'} onClick={()=>setSection('notes')}>My Notes ({notes.length})</button>
-   <button type="button" onClick={exportData} disabled={!data}>Export my Study Notebook</button>
+  <div className="notebook-tabs" role="tablist" aria-label="Study Notebook sections">
+   {(['saved','cards','notes'] as const).map((tab,i)=><button key={tab} type="button" role="tab" id={'notebook-tab-'+tab} aria-controls={'notebook-panel-'+tab} aria-selected={section===tab} tabIndex={section===tab?0:-1} onClick={()=>changeSection(tab)} onKeyDown={e=>{const tabs=['saved','cards','notes'] as const;const next=e.key==='Home'?0:e.key==='End'?2:e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:-1;if(next>=0){e.preventDefault();changeSection(tabs[next]);document.getElementById('notebook-tab-'+tabs[next])?.focus()}}}>{tab==='saved'?'Saved ('+cards.length+')':tab==='cards'?'Flashcards ('+cards.length+')':'My Notes ('+notes.length+')'}</button>)}
   </div>
+  {(['saved','cards','notes'] as const).filter(tab=>tab!==section).map(tab=><div key={tab} hidden role="tabpanel" id={'notebook-panel-'+tab} aria-labelledby={'notebook-tab-'+tab}/>)}
+  <button className="secondary-button" type="button" onClick={exportData} disabled={!data}>Export my Study Notebook</button>
   {exportError&&<p className="notice" role="alert">{exportError}</p>}
-  {section==='cards'&&<section className="panel" aria-label="Unscored flashcard review">
+  {section==='saved'&&<section className="panel" role="tabpanel" id="notebook-panel-saved" aria-labelledby="notebook-tab-saved"><h2>Saved references</h2>{filterControl}<p>{filtered.length} of {cards.length} saved</p><div className="ref2-results">{filtered.map(c=><article key={c.referenceId} className="entry-group"><span><strong>{referenceById.get(c.referenceId)?.term??c.referenceId}</strong></span><div className="study-notebook-actions">{referenceById.has(c.referenceId)&&onOpenReference&&<button className="secondary-button" onClick={()=>onOpenReference(c.referenceId)}>View</button>}<button className="secondary-button" onClick={()=>{changeCard(c.referenceId);changeSection('cards')}}>Review</button><button className="secondary-button" onClick={()=>{if(apply(d=>removeReviewCard(d,c.referenceId),'Flashcard removed; linked notes retained.'))setShowBack(false)}}>Remove</button></div></article>)}</div>{!filtered.length&&<p>No saved references in this group.</p>}</section>}
+  {section==='cards'&&<section className="panel" role="tabpanel" id="notebook-panel-cards" aria-labelledby="notebook-tab-cards" aria-label="Unscored flashcard review">
    <h2>Review saved references</h2>
    <p className="muted">{cards.length} saved · {counts.reviewed} practised at least once · {counts.again} most recently marked Again.
     These are personal review markers, not assessed proficiency or a scheduled spaced-repetition algorithm.</p>
    {!cards.length&&<p>There are no flashcards yet. Open <strong>Reference Library</strong> and choose “Save to review” on a reference.</p>}
-   {cards.length>0&&<>
+   {filterControl}
+   {filtered.length>0&&<>
     <label>Choose a saved reference
      <select aria-label="Choose flashcard" value={currentCard?.referenceId??''}
       onChange={e=>{setSelectedId(e.target.value);setShowBack(false)}}>
-      {cards.map(c=><option key={c.referenceId} value={c.referenceId}>
+      {filtered.map(c=><option key={c.referenceId} value={c.referenceId}>
        {referenceById.get(c.referenceId)?.term??c.referenceId}</option>)}
      </select>
     </label>
+    <div className="notebook-progress"><progress aria-label="Flashcard position" value={index+1} max={filtered.length}/><span>{index+1} / {filtered.length}</span></div>
+    <div className="study-notebook-actions"><button className="secondary-button" disabled={index<=0} onClick={()=>changeCard(filtered[index-1].referenceId,true)}>Previous</button><button className="secondary-button" disabled={index>=filtered.length-1} onClick={()=>changeCard(filtered[index+1].referenceId,true)}>Next</button></div>
     {currentCard&&<div className="study-flashcard" aria-label="Selected flashcard">
      <span className="eyebrow">{currentRef?.kind.replaceAll('_',' ')??'Previously saved reference'}</span>
-     <h3>{currentRef?.term??currentCard.referenceId}</h3>
+     <h3 id="notebook-card-heading" tabIndex={-1}>{currentRef?.term??currentCard.referenceId}</h3>
      {!showBack?<button type="button" onClick={()=>setShowBack(true)}>Reveal explanation</button>:
       <div className="study-flashcard-back">
-       <p><strong>Meaning / strategy:</strong> {currentRef?.meaning??'This reference is unavailable in this library version.'}</p>
-       <p><strong>Reviewed example:</strong> {currentRef?.example??'No example available.'}</p>
-       <p><strong>Watch out:</strong> {currentRef?.note??'Review the source when available.'}</p>
+       {currentRef?<ReferenceAnswer entry={currentRef} showVi={showVi}/>:<p>This reference is unavailable in this library version.</p>}
        <div className="study-notebook-actions">
         <button type="button" onClick={()=>review('again')}>Again</button>
         <button type="button" onClick={()=>review('practised')}>Practised</button>
@@ -122,7 +131,7 @@ export function StudyNotebook({onOpenReference}:{onOpenReference?:(search:string
       </div>}
      <div className="study-notebook-actions">
       {currentRef&&onOpenReference&&<button type="button" className="secondary-button"
-       onClick={()=>onOpenReference(currentRef.term)}>View in Reference Library</button>}
+       onClick={()=>onOpenReference(currentRef.id)}>View in Reference Library</button>}
       <button type="button" className="secondary-button"
        onClick={()=>{setNoteLink(currentRef?.id??'');setEditingId(null);setNoteText('');setSection('notes')}}>Write a note</button>
       <button type="button" className="secondary-button" onClick={()=>{
@@ -135,7 +144,7 @@ export function StudyNotebook({onOpenReference}:{onOpenReference?:(search:string
     </div>}
    </>}
   </section>}
-  {section==='notes'&&<section className="panel" aria-label="Learner-created study notes">
+  {section==='notes'&&<section className="panel" role="tabpanel" id="notebook-panel-notes" aria-labelledby="notebook-tab-notes" aria-label="Learner-created study notes">
    <h2>{editingId?'Edit your note':'Write your own note'}</h2>
    <p className="muted">Write what you understood, an original example, or a question to revisit. Your text is not automatically graded or sent to AI.</p>
    <label>Link to a reference (optional)
