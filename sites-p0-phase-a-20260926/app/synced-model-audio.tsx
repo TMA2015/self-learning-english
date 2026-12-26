@@ -7,12 +7,13 @@ import {prepareVerifiedWholeTrackReplay} from '../domain/listening-turn-replay';
 type Mode={kind:'once'|'repeat'|'shadow'|'shadow-wait';index:number}|null;
 const compact={minHeight:44,minWidth:44,padding:'4px 10px',fontSize:'inherit'} as const;
 
-type Props={audio:ModelAudio}&({sync:LexiVoiceSync;replay?:never}|{sync?:never;replay:PronunciationReplay});
-export function SyncedModelAudio({audio,sync,replay}:Props){
- const examples=!!replay,label=examples?'example':'sentence';
+type SpeakingSegments=readonly {text:string;start:number;end:number}[];
+type Props={audio:ModelAudio}&({sync:LexiVoiceSync;replay?:never;speakingSegments?:never}|{sync?:never;replay:PronunciationReplay;speakingSegments?:never}|{sync?:never;replay?:never;speakingSegments:SpeakingSegments});
+export function SyncedModelAudio({audio,sync,replay,speakingSegments}:Props){
+ const examples=!!replay,plain=examples||!!speakingSegments,label=examples?'example':speakingSegments?'turn':'sentence';
  const rows=sync?sync.sentences.map(s=>({index:s.index,text:s.text,speaker:s.speaker,start:s.speechStartSec,activeEnd:s.pauseEndSec,words:s.words})):
-  replay!.rangesMs.map(([start,end],i)=>({index:i,text:replay!.examples[i],speaker:'',start:start/1000,activeEnd:end/1000,words:[]}));
- const matches=(duration:number)=>sync?syncDurationMatches(duration,sync):Number.isFinite(duration)&&Math.abs(duration-replay!.duration)<=.15;
+  speakingSegments?speakingSegments.map((s,index)=>({index,text:s.text,speaker:'',start:s.start,activeEnd:s.end,words:[]})):replay!.rangesMs.map(([start,end],i)=>({index:i,text:replay!.examples[i],speaker:'',start:start/1000,activeEnd:end/1000,words:[]}));
+ const matches=(duration:number)=>sync?syncDurationMatches(duration,sync):Number.isFinite(duration)&&Math.abs(duration-(replay?.duration??audio.duration))<=.15;
  const stopAt=(index:number,duration:number)=>sync?sentenceStop(sync.sentences[index],duration):Math.min(duration,rows[index].activeEnd);
  const ref=useRef<HTMLAudioElement>(null),modeRef=useRef<Mode>(null),playGeneration=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null),delayRef=useRef(3);
  const [mode,setMode]=useState<Mode>(null),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[playError,setPlayError]=useState(false),[time,setTime]=useState(0),[delay,setDelay]=useState(3);
@@ -54,7 +55,7 @@ export function SyncedModelAudio({audio,sync,replay}:Props){
   if(m&&m.kind!=='shadow-wait'&&!a.paused&&!a.seeking&&a.currentTime>=stopAt(m.index,a.duration))finish(a,m)
  }
  function seeking(){const a=ref.current,m=modeRef.current;if(a&&m){const s=rows[m.index];if(m.kind==='shadow-wait'||a.currentTime<s.start-.05||a.currentTime>stopAt(m.index,a.duration)+.05)cancel()}tick()}
- useEffect(()=>{let frame=0;const animate=()=>{const a=ref.current;if(a&&!a.paused&&!a.seeking)tick();frame=requestAnimationFrame(animate)};frame=requestAnimationFrame(animate);const a=ref.current;const visibility=()=>{if(document.hidden&&modeRef.current)stop()};document.addEventListener('visibilitychange',visibility);return()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);clearWait();playGeneration.current++;modeRef.current=null;a?.pause()}},[sync,replay]);
+ useEffect(()=>{let frame=0;const animate=()=>{const a=ref.current;if(a&&!a.paused&&!a.seeking)tick();frame=requestAnimationFrame(animate)};frame=requestAnimationFrame(animate);const a=ref.current;const visibility=()=>{if(document.hidden&&modeRef.current)stop()};document.addEventListener('visibilitychange',visibility);return()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);clearWait();playGeneration.current++;modeRef.current=null;a?.pause()}},[sync,replay,speakingSegments]);
  const enabled=ready&&!failed&&verification==='ready',current=enabled?(sync?activeModelSentence(sync,time):rows.findIndex(s=>time>=s.start&&time<s.activeEnd)):-1,shadowing=mode?.kind==='shadow'||mode?.kind==='shadow-wait';
  return <div aria-label={examples?"Pronunciation example practice":"Synchronized model practice"}>
  <audio ref={ref} src={audio.url} controls preload="metadata" style={{width:'100%',maxWidth:'100%'}} onLoadedMetadata={checkMedia} onDurationChange={checkMedia} onProgress={examples?checkMedia:undefined} onCanPlay={()=>{setFailed(false);checkMedia()}} onError={()=>{setFailed(true);setReady(false);stop()}} onTimeUpdate={tick} onSeeking={seeking} onPlay={()=>{if(modeRef.current?.kind==='shadow-wait')cancel()}} onPause={()=>{const a=ref.current,m=modeRef.current;if(a?.paused&&!a.ended&&m&&m.kind!=='shadow-wait')cancel()}} onEnded={()=>{const a=ref.current,m=modeRef.current;if(a&&m&&m.kind!=='shadow-wait')finish(a,m)}}/>
@@ -71,10 +72,10 @@ export function SyncedModelAudio({audio,sync,replay}:Props){
  <ol style={{listStyle:'none',padding:0,marginBlock:'4px 8px'}}>{rows.map(s=>{
   const active=current===s.index||mode?.index===s.index,repeat=mode?.kind==='repeat'&&mode.index===s.index,word=sync&&current===s.index?activeModelWord(sync.sentences[s.index],time):-1;
   return <li key={s.index} aria-current={active?'true':undefined} style={{display:'flex',alignItems:'center',gap:4,borderBottom:'1px solid #dce4eb',paddingBlock:2,background:active?'#e8f2fb':undefined,borderRadius:4}}>
-  <button type="button" disabled={!enabled} aria-label={'Play '+label+' '+(s.index+1)+(examples?': '+s.text:'')} onClick={()=>start('once',s.index)} style={{flex:'1 1 0',minWidth:0,minHeight:44,textAlign:'left',border:0,background:'transparent',color:'inherit',font:'inherit',padding:'6px 4px',cursor:enabled?'pointer':'default',overflowWrap:'anywhere'}}><span aria-hidden="true">▶ </span>{examples?s.text:<><strong>{s.speaker}: </strong>{s.words.map((w,i)=><span key={i}>{word===i?<mark data-model-active-word="true">{w.text}</mark>:w.text}{' '}</span>)}</>}</button>
-  <button type="button" className="secondary-button" style={{...compact,flexShrink:0}} disabled={!enabled} aria-label={'Repeat '+label+' '+(s.index+1)+(examples?': '+s.text:'')} aria-pressed={!!repeat} title="Repeat" onClick={()=>repeat?stop():start('repeat',s.index)}>↻</button>
+  <button type="button" disabled={!enabled} aria-label={'Play '+label+' '+(s.index+1)+(plain?': '+s.text:'')} onClick={()=>start('once',s.index)} style={{flex:'1 1 0',minWidth:0,minHeight:44,textAlign:'left',border:0,background:'transparent',color:'inherit',font:'inherit',padding:'6px 4px',cursor:enabled?'pointer':'default',overflowWrap:'anywhere'}}><span aria-hidden="true">▶ </span>{plain?s.text:<><strong>{s.speaker}: </strong>{s.words.map((w,i)=><span key={i}>{word===i?<mark data-model-active-word="true">{w.text}</mark>:w.text}{' '}</span>)}</>}</button>
+  <button type="button" className="secondary-button" style={{...compact,flexShrink:0}} disabled={!enabled} aria-label={'Repeat '+label+' '+(s.index+1)+(plain?': '+s.text:'')} aria-pressed={!!repeat} title="Repeat" onClick={()=>repeat?stop():start('repeat',s.index)}>↻</button>
   </li>
  })}</ol>
- <small className="muted">{examples?'Practice only · No pronunciation score':'Practice only · Approximate highlighting'}</small>
+ <small className="muted">{plain?'Practice only · No pronunciation score':'Practice only · Approximate highlighting'}</small>
  </div>
 }
