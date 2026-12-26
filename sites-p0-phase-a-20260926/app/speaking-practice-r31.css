@@ -1,0 +1,33 @@
+.sle-r31 { min-width:0 }
+.sle-r31-steps {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.sle-r31-steps button {min-height:48px;border:1px solid #dce6f1;border-radius:8px;background:#fff;color:#193b61;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.sle-r31-steps button span {display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e5f0fb;color:#193b61}
+.sle-r31-steps button.active {background:#e5f0fb;border-color:#255cb5;color:#193b61}
+.sle-r31-steps button.active span {background:#255cb5;color:#fff}
+.sle-r31-steps button.visited span {background:#e7f7ee;color:#1c805d}
+.sle-r31-cue {border-left:3px solid #5c88b7;padding:6px 10px;margin:8px 0}
+.sle-r31-cue p {margin:4px 0}
+.sle-r31-chips {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sle-r31-chips span {padding:5px 9px;background:#e5f0fb;border-radius:8px;overflow-wrap:anywhere}
+.sle-r31-chips.keywords span {background:#edf3fa}
+.sle-r31-checks {display:grid;gap:8px;margin:8px 0}
+.sle-r31-checks label {display:flex;align-items:flex-start;gap:8px}
+.sle-r31-checks input {margin-top:5px;flex-shrink:0}
+.sle-r31-timer {padding:5px 9px;background:#edf3fa;border-radius:8px;align-self:center}
+.sle-r31-recorder audio {max-width:100%;display:block}
+.sle-r31-toolbar,.sle-r31-voice {display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.sle-r31-toolbar .field,.sle-r31-voice .field {flex:1 1 160px;min-width:0}
+.sle-r31-voice {background:#f4f8fc;padding:10px;border-radius:8px;margin:10px 0}
+.sle-r31-voice small {flex-basis:100%}
+.sle-r31-rolecards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.sle-r31-rolecards>div {background:#f4f8fc;padding:10px;border-radius:8px}
+.sle-r31-log {max-height:340px;min-height:100px;overflow:auto;background:#f4f8fc;border-radius:8px;padding:12px;overflow-wrap:anywhere}
+.sle-r31-bubble {display:flex!important;align-items:center;gap:6px}
+.sle-r31-bubble p {margin:0;min-width:0}
+.sle-r31-bubble button {flex-shrink:0;min-width:44px}
+.sle-r31-guidance {background:#e5f0fb;padding:12px;margin:12px 0;border-radius:8px}
+.sle-r31-guidance summary {cursor:pointer}
+.sle-r31-composer {display:flex;gap:8px;align-items:center;margin:10px 0}
+.sle-r31-composer input {flex:1;min-width:0;width:100%;border:1px solid #cbd9e9;border-radius:8px;padding:10px;font:inherit}
+.sle-r31-footer {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){.sle-r31-steps button{flex-direction:column;gap:2px;padding:5px 2px;font-size:11px}.sle-r31-composer{flex-wrap:wrap}.sle-r31-composer input{flex-basis:50%}}

@@ -6,7 +6,7 @@ let active:Run|null=null;
 
 /** User-initiated synthesis of fixed lesson text only. A finished event supports
  * formative UI flow; it is not verification of acoustic output or learning evidence. */
-export function createBrowserVoiceSession(report:(state:BrowserVoiceState)=>void,localOnly=false){
+export function createBrowserVoiceSession(report:(state:BrowserVoiceState)=>void,localOnly=false,choose?: (voices:SpeechSynthesisVoice[])=>{voice?:SpeechSynthesisVoice;lang:string}){
  let own:Run|null=null;
  function cancelOwn(){
   const run=own;own=null;
@@ -20,11 +20,11 @@ export function createBrowserVoiceSession(report:(state:BrowserVoiceState)=>void
   }
   const synth=window.speechSynthesis;
   try{
-   const voices=synth.getVoices();const localVoice=voices.find(v=>v.localService&&v.lang.toLowerCase()==='en-gb')??(localOnly?voices.find(v=>v.localService&&/^en(?:-|$)/i.test(v.lang)):undefined);
+   const voices=synth.getVoices();const selection=choose?.(localOnly?voices.filter(v=>v.localService):voices);const localVoice=choose?selection?.voice:voices.find(v=>v.localService&&v.lang.toLowerCase()==='en-gb')??(localOnly?voices.find(v=>v.localService&&/^en(?:-|$)/i.test(v.lang)):undefined);
    if(localOnly&&!localVoice){report({status:'unavailable',message:'No local English voice is available. Read the reply instead.'});return;}
    if(active){const previous=active;active=null;previous.interrupt()}
    synth.cancel();
-   const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=0.92;
+   const utterance=new SpeechSynthesisUtterance(text);utterance.lang=selection?.lang??'en-GB';utterance.rate=0.92;
    if(localVoice)utterance.voice=localVoice;
    const run:Run={synth,interrupt:()=>{if(own===run){own=null;report({status:'unavailable',message:interrupted})}}};
    own=run;active=run;

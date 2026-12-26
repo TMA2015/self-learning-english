@@ -12,6 +12,7 @@ const coreTests=[
   "academic.cjs",
   "pedagogy-v1181.cjs",
   "speaking-prep-stage3.cjs",
+  "speaking-practice-r31-binding.cjs",
   "stage3-notebooklm-remediation.cjs",
   "sle-release-safety.cjs",
   "speaking-notes-stage3.cjs",
@@ -325,7 +326,8 @@ export const releaseGroups={
     "foundation-compact-browser.cjs",
     "adaptive-practice-browser.cjs",
     "sle-combined-ui-browser.cjs",
-    "interactive-practice-browser.cjs"
+    "interactive-practice-browser.cjs",
+    "speaking-practice-r31-binding.cjs"
   ],
   "AI privacy, existing modes, saved task-bound Writing and synthetic rubric": [
     "g3-firebase-browser-bridge.cjs",
