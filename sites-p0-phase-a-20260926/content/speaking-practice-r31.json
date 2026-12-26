@@ -1,0 +1,1910 @@
+{
+  "version": "1.42.1",
+  "sourcePrototype": "R3.1",
+  "sourceSha256": "3b1af865689bd65b527cfa8e7d098c6428e15f0dc059ee39ec49e31e0320cfe9",
+  "academicPacket": "SLE-SPEAKING-R2-20261225",
+  "reviewedR2Sha256": "1ae668dba823a0476fe5c1af6a72673b2b8b419033fa0d8afe124c293006908e",
+  "evidence_weight": 0,
+  "oral_proficiency_weight": 0,
+  "lessons": {
+    "SPE-A1-01": {
+      "echo": {
+        "id": "SPE-A1-01-MODEL-01",
+        "audio": "/foundation-audio/SPE-A1-01-MODEL-01-v1.mp3",
+        "sha": "d987752362cba415a000711b2afb17dd836f2f174494a4b79a8fe9e9d90e56df",
+        "segments": [
+          {
+            "text": "Hi!",
+            "start": 0,
+            "end": 0.5609999999999999
+          },
+          {
+            "text": "I'm Alex.",
+            "start": 0.886,
+            "end": 1.897
+          },
+          {
+            "text": "I like painting.",
+            "start": 2.222,
+            "end": 3.269
+          },
+          {
+            "text": "Hello, Alex.",
+            "start": 3.594,
+            "end": 4.281000000000001
+          },
+          {
+            "text": "I'm Sam.",
+            "start": 4.606,
+            "end": 5.239
+          },
+          {
+            "text": "I like making posters.",
+            "start": 5.564,
+            "end": 6.737
+          },
+          {
+            "text": "What colours do you like?",
+            "start": 7.062,
+            "end": 8.415
+          },
+          {
+            "text": "I like blue and green.",
+            "start": 8.74,
+            "end": 10.056999999999999
+          },
+          {
+            "text": "And you?",
+            "start": 10.382,
+            "end": 10.745
+          },
+          {
+            "text": "I like green, too.",
+            "start": 11.07,
+            "end": 12.152999999999999
+          },
+          {
+            "text": "Nice to meet you!",
+            "start": 12.478,
+            "end": 13.363
+          },
+          {
+            "text": "Nice to meet you, too.",
+            "start": 13.688,
+            "end": 14.616
+          }
+        ],
+        "segmentKind": "Sentence",
+        "checks": [
+          "I tried to say the greeting clearly.",
+          "I paused naturally between phrases.",
+          "I tried the question with a clear rhythm."
+        ],
+        "vi": "Một phần giới thiệu đơn giản có thể rất ngắn: chào hỏi, tên muốn được gọi, một thông tin an toàn như sở thích hoặc môn học yêu thích, rồi hỏi người kia một câu. Không cần chia sẻ địa chỉ, số điện thoại hay họ tên đầy đủ. Chỉ ghi vài từ khóa rồi nói tự nhiên."
+      },
+      "guided": {
+        "id": "SPE-A1-01-Q5",
+        "frames": [
+          "Hi! I'm …",
+          "I like …",
+          "What do you like …?"
+        ],
+        "keywords": [
+          "greeting",
+          "imaginary name",
+          "interest",
+          "question"
+        ],
+        "checks": [
+          "I greeted the partner and used a fictional name.",
+          "I shared one safe detail.",
+          "I asked and answered a relevant question."
+        ],
+        "vi": "Một phần giới thiệu đơn giản có thể rất ngắn: chào hỏi, tên muốn được gọi, một thông tin an toàn như sở thích hoặc môn học yêu thích, rồi hỏi người kia một câu. Không cần chia sẻ địa chỉ, số điện thoại hay họ tên đầy đủ. Chỉ ghi vài từ khóa rồi nói tự nhiên.",
+        "timings": []
+      },
+      "aid": {
+        "unit_label": "A1 · Unit 01",
+        "real_life_goal": "Meet someone new, share one safe interest, and keep a short turn going.",
+        "pace_hint": "20–40 s",
+        "notice_cues": [
+          {
+            "en": "Notice the short friendly greeting before the name.",
+            "vi": "Chú ý lời chào ngắn, thân thiện trước khi giới thiệu tên."
+          },
+          {
+            "en": "Notice the partner asks a follow-up question about the interest.",
+            "vi": "Chú ý cách người nghe hỏi tiếp về sở thích vừa nêu."
+          },
+          {
+            "en": "Notice the speakers keep each turn brief and natural.",
+            "vi": "Chú ý mỗi lượt nói đều ngắn gọn và tự nhiên."
+          }
+        ],
+        "support_levels": {
+          "frames": "Show starter sentence frames + keywords",
+          "keywords": "Keywords only (no full sentences)",
+          "independent": "Prompt only (no hints)"
+        },
+        "self_check_new": [
+          "I greeted first and used a fictional first name.",
+          "I shared one safe everyday interest without private details.",
+          "I asked one clear question and waited for the answer."
+        ],
+        "pace_min_s": 20,
+        "pace_max_s": 40
+      },
+      "roleplay": {
+        "SPE-A1-01/AI-CONVERSATION": {
+          "member-a": [
+            {
+              "partner": null,
+              "partner_label": "Sam (New member B)",
+              "goal": "Greet Sam, introduce yourself as Alex, and share what you like photographing.",
+              "hints": [
+                "Hi! I'm Alex...",
+                "I'm new here.",
+                "I like taking pictures of..."
+              ]
+            },
+            {
+              "partner": "Hi Alex! I'm Sam. That sounds nice! I like taking photos of old buildings. Is this your first meeting?",
+              "partner_label": "Sam (New member B)",
+              "goal": "Answer simply and ask one follow-up question about Sam's interest.",
+              "hints": [
+                "Yes, it is.",
+                "Buildings are cool!",
+                "What kind of buildings...?"
+              ]
+            },
+            {
+              "partner": "Mostly small old houses and bridges near the park. Nice talking to you, Alex!",
+              "partner_label": "Sam (New member B)",
+              "goal": "Respond warmly and close the short introduction.",
+              "hints": [
+                "That sounds great.",
+                "Nice to meet you, too!",
+                "See you inside."
+              ]
+            }
+          ],
+          "member-b": [
+            {
+              "partner": "Hi! I'm Alex. I'm new here.",
+              "partner_label": "Alex (New member A)",
+              "goal": "Greet Alex, introduce yourself as Sam, and share your photography interest.",
+              "hints": [
+                "Hello! I'm Sam.",
+                "Is this your first meeting, too?",
+                "I enjoy taking pictures of..."
+              ]
+            },
+            {
+              "partner": "Yes, it's my first time. I love taking pictures of flowers. What about you—what do you like photographing?",
+              "partner_label": "Alex (New member A)",
+              "goal": "Name buildings you enjoy photographing and ask a simple question back.",
+              "hints": [
+                "I enjoy taking pictures of buildings.",
+                "Do you take photos in the park?"
+              ]
+            },
+            {
+              "partner": "Yes, sometimes at weekends! Nice to meet you, Sam.",
+              "partner_label": "Alex (New member A)",
+              "goal": "Respond naturally and close the conversation.",
+              "hints": [
+                "Me too!",
+                "Nice to meet you, too, Alex."
+              ]
+            }
+          ]
+        },
+        "SPE-A1-01/AI-CONVERSATION-NEIGHBOURS": {
+          "new-neighbour": [
+            {
+              "partner": null,
+              "partner_label": "Ben (Neighbour)",
+              "goal": "Greet the neighbour, say you are Maya and just moved in.",
+              "hints": [
+                "Hello! I'm Maya.",
+                "I've just moved in."
+              ]
+            },
+            {
+              "partner": "Hi Maya! I'm Ben. Welcome! I live next door. What do you like doing in your free time?",
+              "partner_label": "Ben (Neighbour)",
+              "goal": "Share that you enjoy walking in the park, and ask Ben what he likes doing.",
+              "hints": [
+                "Nice to meet you, Ben.",
+                "I like walking in the park.",
+                "What do you enjoy doing?"
+              ]
+            },
+            {
+              "partner": "I love cycling around here on Sundays. It's a quiet area. Nice to meet you!",
+              "partner_label": "Ben (Neighbour)",
+              "goal": "Give a friendly reaction and say goodbye.",
+              "hints": [
+                "That sounds nice!",
+                "Nice to meet you, too. See you around!"
+              ]
+            }
+          ],
+          "resident": [
+            {
+              "partner": "Hello! I'm Maya. I've just moved in.",
+              "partner_label": "Maya (New neighbour)",
+              "goal": "Welcome Maya, introduce yourself as Ben, and mention you like cycling.",
+              "hints": [
+                "Hi Maya! I'm Ben.",
+                "Welcome!",
+                "Nice to meet you."
+              ]
+            },
+            {
+              "partner": "Nice to meet you, Ben! I like walking in the park. Do you spend much time outside?",
+              "partner_label": "Maya (New neighbour)",
+              "goal": "Answer simply using your interest in cycling and close warmly.",
+              "hints": [
+                "Yes, I like cycling.",
+                "There's a nice park nearby.",
+                "See you around!"
+              ]
+            }
+          ]
+        },
+        "SPE-A1-01/AI-CONVERSATION-CLASS": {
+          "learner-a": [
+            {
+              "partner": null,
+              "partner_label": "Lee (Classmate B)",
+              "goal": "Greet your classmate, say you are Kim, and ask if it is their first class.",
+              "hints": [
+                "Hi! I'm Kim.",
+                "Is this your first class?"
+              ]
+            },
+            {
+              "partner": "Hello Kim! I'm Lee. Yes, it is. I'm a bit nervous! Why are you learning English?",
+              "partner_label": "Lee (Classmate B)",
+              "goal": "Mention that you like music and want to practise English. Ask about Lee's interest.",
+              "hints": [
+                "I like music and I want to practise English.",
+                "What do you like doing?"
+              ]
+            },
+            {
+              "partner": "I enjoy films, so I want to understand English films better. Nice to meet you!",
+              "partner_label": "Lee (Classmate B)",
+              "goal": "React kindly and close before class starts.",
+              "hints": [
+                "Films are a great way to learn!",
+                "Nice to meet you, too."
+              ]
+            }
+          ],
+          "learner-b": [
+            {
+              "partner": "Hi! I'm Kim. Is this your first class?",
+              "partner_label": "Kim (Classmate A)",
+              "goal": "Greet Kim, say you are Lee, and answer the question.",
+              "hints": [
+                "Hello! I'm Lee.",
+                "Yes, I'm new here."
+              ]
+            },
+            {
+              "partner": "Me too! I like music and want to practise English. What about you?",
+              "partner_label": "Kim (Classmate A)",
+              "goal": "Say you enjoy films and want to understand English films.",
+              "hints": [
+                "I enjoy films.",
+                "I want to understand English films."
+              ]
+            },
+            {
+              "partner": "That sounds fun! I think the teacher is starting now.",
+              "partner_label": "Kim (Classmate A)",
+              "goal": "Close warmly.",
+              "hints": [
+                "Yes! Nice to meet you, Kim.",
+                "Good luck in class!"
+              ]
+            }
+          ]
+        },
+        "SPE-A1-01/AI-CONVERSATION-COWORKER": {
+          "new-colleague": [
+            {
+              "partner": null,
+              "partner_label": "Pat (Reception)",
+              "goal": "Greet Pat, say you are Jo from office support, and mention it is your first day.",
+              "hints": [
+                "Hi! I'm Jo.",
+                "It's my first day.",
+                "I'm on the office support team."
+              ]
+            },
+            {
+              "partner": "Welcome, Jo! I'm Pat from reception. Would you like coffee or tea?",
+              "partner_label": "Pat (Reception)",
+              "goal": "Say you like tea and ask Pat one simple question.",
+              "hints": [
+                "Tea, please. I like tea.",
+                "What about you?",
+                "Do you like coffee?"
+              ]
+            },
+            {
+              "partner": "Yes, I love coffee! Let me know if you need help finding anything.",
+              "partner_label": "Pat (Reception)",
+              "goal": "Thank Pat and close naturally.",
+              "hints": [
+                "Thank you!",
+                "Nice to meet you, Pat."
+              ]
+            }
+          ],
+          "host-colleague": [
+            {
+              "partner": "Hi! I'm Jo. It's my first day on the office support team.",
+              "partner_label": "Jo (New colleague)",
+              "goal": "Welcome Jo, say you are Pat from reception, and ask a friendly simple question.",
+              "hints": [
+                "Hello Jo! I'm Pat.",
+                "I work at reception.",
+                "Welcome! Do you like tea or coffee?"
+              ]
+            },
+            {
+              "partner": "Nice to meet you, Pat. I like tea! How about you?",
+              "partner_label": "Jo (New colleague)",
+              "goal": "Say you like coffee and give a warm closing.",
+              "hints": [
+                "I like coffee.",
+                "Nice to meet you, Jo. Enjoy your first day!"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "SPE-A2-01": {
+      "echo": {
+        "id": "SPE-A2-01-MODEL-01",
+        "audio": "/foundation-audio/SPE-A2-01-MODEL-01-v1.mp3",
+        "sha": "6350e8b5a23d810cdad95ee2f7180c6b785065bc87f2d3076de7ae050fc2bc37",
+        "segments": [
+          {
+            "text": "What do you usually do on Sunday mornings?",
+            "start": 0,
+            "end": 3.2430000000000003
+          },
+          {
+            "text": "I visit the market with my uncle.",
+            "start": 3.568,
+            "end": 5.299
+          },
+          {
+            "text": "First, we buy some fruit.",
+            "start": 5.624,
+            "end": 7.4270000000000005
+          },
+          {
+            "text": "Then we look at the flower stalls.",
+            "start": 7.752,
+            "end": 9.735
+          },
+          {
+            "text": "I enjoy that because the flowers are beautiful.",
+            "start": 10.06,
+            "end": 12.619
+          },
+          {
+            "text": "After that, we go home.",
+            "start": 12.944,
+            "end": 14.242999999999999
+          },
+          {
+            "text": "Do you go there every week?",
+            "start": 14.568,
+            "end": 16.154999999999998
+          },
+          {
+            "text": "Usually, but sometimes we stay at home.",
+            "start": 16.48,
+            "end": 18.864
+          }
+        ],
+        "segmentKind": "Sentence",
+        "checks": [
+          "I kept the words in short meaningful groups.",
+          "I made the sequence words clear.",
+          "I tried again at a comfortable pace."
+        ],
+        "vi": "Lập ba ý, nói tự nhiên; chỉ ghi âm chưa đủ để chấm kỹ năng nói."
+      },
+      "guided": {
+        "id": "SPE-A2-01-Q2",
+        "frames": [
+          "I usually … at …",
+          "First … then …",
+          "I enjoy … because …"
+        ],
+        "keywords": [
+          "times",
+          "sequence",
+          "reason",
+          "weekend"
+        ],
+        "checks": [
+          "I used time expressions and connected actions.",
+          "I gave a reason.",
+          "I answered the follow-up."
+        ],
+        "vi": "Lập ba ý, nói tự nhiên; chỉ ghi âm chưa đủ để chấm kỹ năng nói.",
+        "timings": [
+          60,
+          60
+        ]
+      },
+      "aid": {
+        "unit_label": "A2 · Unit 01",
+        "real_life_goal": "Explain a regular weekday clearly using time phrases and simple reasons.",
+        "pace_hint": "30–60 s",
+        "notice_cues": [
+          {
+            "en": "Notice how time phrases anchor each step of the day.",
+            "vi": "Chú ý các cụm chỉ thời gian giúp người nghe dễ theo dõi trình tự."
+          },
+          {
+            "en": "Notice the speakers link two actions instead of listing isolated facts.",
+            "vi": "Chú ý cách nối hai hoạt động thay vì liệt kê rời rạc."
+          },
+          {
+            "en": "Notice one short reason explains why a habit is useful or enjoyable.",
+            "vi": "Chú ý một lý do ngắn giúp câu trả lời sinh động hơn."
+          }
+        ],
+        "support_levels": {
+          "frames": "Show starter sentence frames + keywords",
+          "keywords": "Keywords only (no full sentences)",
+          "independent": "Prompt only (no hints)"
+        },
+        "self_check_new": [
+          "I used at least two time expressions in a clear order.",
+          "I connected two actions naturally (e.g., after / then / before).",
+          "I added one short reason why I like or do an activity."
+        ],
+        "pace_min_s": 30,
+        "pace_max_s": 60
+      },
+      "roleplay": {
+        "SPE-A2-01/AI-CONVERSATION": {
+          "friend-a": [
+            {
+              "partner": null,
+              "partner_label": "Friend B",
+              "goal": "Suggest going for a walk on Saturday and ask about your friend's morning routine.",
+              "hints": [
+                "Hi! Shall we go for a walk on Saturday?",
+                "What do you usually do in the morning?"
+              ]
+            },
+            {
+              "partner": "I usually have breakfast at eight, then go swimming until ten. I'm free between ten thirty and noon. What's your morning like?",
+              "partner_label": "Friend B",
+              "goal": "Share your Saturday routine (groceries at 9, lunch at 12) and suggest a time that fits both.",
+              "hints": [
+                "I usually shop for groceries at nine...",
+                "I'm free from ten until eleven thirty.",
+                "Shall we meet at ten thirty?"
+              ]
+            },
+            {
+              "partner": "Ten thirty works well! I really enjoy walking because it helps me relax. See you then?",
+              "partner_label": "Friend B",
+              "goal": "Confirm the plan and add one small detail (e.g., reading in the afternoon).",
+              "hints": [
+                "Great, ten thirty is good!",
+                "After lunch, I usually read in the afternoon.",
+                "See you Saturday!"
+              ]
+            }
+          ],
+          "friend-b": [
+            {
+              "partner": "Hi! Shall we go for a walk on Saturday? What do you usually do in the morning?",
+              "partner_label": "Friend A",
+              "goal": "Describe your morning sequence (breakfast at 8, swimming until 10) and say when you are free.",
+              "hints": [
+                "First, I usually have breakfast at eight...",
+                "Then I go swimming until ten.",
+                "I'm free between ten thirty and noon."
+              ]
+            },
+            {
+              "partner": "I usually shop for groceries at nine and have lunch at twelve. How about meeting at ten thirty?",
+              "partner_label": "Friend A",
+              "goal": "Agree to ten thirty and explain briefly why you enjoy walking.",
+              "hints": [
+                "Ten thirty sounds good!",
+                "I enjoy walking because it helps me relax."
+              ]
+            },
+            {
+              "partner": "Awesome—then I can still read in the afternoon. See you on Saturday!",
+              "partner_label": "Friend A",
+              "goal": "Close the plan warmly.",
+              "hints": [
+                "Sounds like a plan!",
+                "See you on Saturday!"
+              ]
+            }
+          ]
+        },
+        "SPE-A2-01/AI-CONVERSATION-APPOINTMENT": {
+          "caller": [
+            {
+              "partner": null,
+              "partner_label": "Clinic receptionist",
+              "goal": "Greet politely and ask to arrange a routine appointment.",
+              "hints": [
+                "Hello. I'd like to arrange a routine appointment, please."
+              ]
+            },
+            {
+              "partner": "Good morning. I can offer Tuesday at 10 am or Thursday at 3 pm. Which suits your schedule better?",
+              "partner_label": "Clinic receptionist",
+              "goal": "Explain your usual work hours (8–12 mornings; finish at 2 on Thursday) and choose the fitting slot.",
+              "hints": [
+                "I usually work mornings from eight to twelve...",
+                "On Thursday I finish at two, so three pm works well."
+              ]
+            },
+            {
+              "partner": "Great, I'll note Thursday at 3 pm for you. Is there anything else I can help with?",
+              "partner_label": "Clinic receptionist",
+              "goal": "Confirm Thursday at 3 pm and thank the receptionist politely.",
+              "hints": [
+                "Thursday at three pm is perfect.",
+                "No, that's all. Thank you!"
+              ]
+            }
+          ],
+          "receptionist": [
+            {
+              "partner": "Hello. I'd like to arrange a routine appointment, please.",
+              "partner_label": "Caller",
+              "goal": "Greet warmly and offer the two available times (Tuesday 10 am or Thursday 3 pm).",
+              "hints": [
+                "Good morning. How can I help?",
+                "We have Tuesday at ten am or Thursday at three pm."
+              ]
+            },
+            {
+              "partner": "I usually work mornings from 8 to 12, but on Thursday I finish at 2 pm. Could I take Thursday at 3 pm?",
+              "partner_label": "Caller",
+              "goal": "Confirm the appointment clearly without asking for private details.",
+              "hints": [
+                "Of course. Thursday at three pm is booked.",
+                "Is there anything else?"
+              ]
+            },
+            {
+              "partner": "No, that's everything. Thank you very much!",
+              "partner_label": "Caller",
+              "goal": "Close politely.",
+              "hints": [
+                "You're welcome. Have a good day!"
+              ]
+            }
+          ]
+        },
+        "SPE-A2-01/AI-CONVERSATION-HANDOVER": {
+          "colleague-a": [
+            {
+              "partner": null,
+              "partner_label": "Colleague B",
+              "goal": "Ask to find fifteen minutes tomorrow for a work handover.",
+              "hints": [
+                "Hi! Can we find fifteen minutes for the handover tomorrow?"
+              ]
+            },
+            {
+              "partner": "Sure! I have a meeting at 10 and usually answer emails after lunch. I'm free from 2:15 to 3. What about you?",
+              "partner_label": "Colleague B",
+              "goal": "Briefly mention your usual day and suggest the overlapping window (2:15 to 2:30).",
+              "hints": [
+                "I check orders at nine and take lunch at twelve thirty.",
+                "I'm free from two to two thirty.",
+                "How about two fifteen?"
+              ]
+            },
+            {
+              "partner": "2:15 to 2:30 works for me! Shall we meet at my desk?",
+              "partner_label": "Colleague B",
+              "goal": "Confirm the time and close.",
+              "hints": [
+                "Great, see you at two fifteen!",
+                "Thanks for sorting that out."
+              ]
+            }
+          ],
+          "colleague-b": [
+            {
+              "partner": "Hi! Can we find fifteen minutes for the handover tomorrow?",
+              "partner_label": "Colleague A",
+              "goal": "Say yes, mention your morning meeting / afternoon email routine, and give your free slot (2:15–3).",
+              "hints": [
+                "Sure. I usually have a meeting at ten...",
+                "I'm free from two fifteen to three. When works for you?"
+              ]
+            },
+            {
+              "partner": "I usually check orders at 9 and finish at 4. I'm only free from 2 to 2:30—so 2:15 to 2:30 works?",
+              "partner_label": "Colleague A",
+              "goal": "Confirm 2:15 to 2:30 clearly and wrap up.",
+              "hints": [
+                "Yes, two fifteen to two thirty is perfect.",
+                "See you tomorrow!"
+              ]
+            }
+          ]
+        },
+        "SPE-A2-01/AI-CONVERSATION-CHORES": {
+          "housemate-a": [
+            {
+              "partner": null,
+              "partner_label": "Housemate B",
+              "goal": "Ask to coordinate when to do the washing on Saturday.",
+              "hints": [
+                "Can we sort out when to do the washing on Saturday?"
+              ]
+            },
+            {
+              "partner": "Sure. I normally clean the kitchen at nine. When do you need the washing machine?",
+              "partner_label": "Housemate B",
+              "goal": "Explain your routine (market 9–10, lunch at 12) and ask for the 10–11 slot.",
+              "hints": [
+                "I usually go to the market at nine and return at ten.",
+                "Could I wash clothes from ten to eleven before lunch?"
+              ]
+            },
+            {
+              "partner": "That works! I can use it from eleven to twelve after you finish.",
+              "partner_label": "Housemate B",
+              "goal": "Confirm the shared schedule and thank your housemate.",
+              "hints": [
+                "Perfect, I'll finish by eleven.",
+                "Thanks!"
+              ]
+            }
+          ],
+          "housemate-b": [
+            {
+              "partner": "Can we sort out when to do the washing on Saturday?",
+              "partner_label": "Housemate A",
+              "goal": "Share that you usually have breakfast at 8 and clean the kitchen at 9, then ask when they need the machine.",
+              "hints": [
+                "Sure. I usually clean the kitchen at nine.",
+                "When do you plan to use the washing machine?"
+              ]
+            },
+            {
+              "partner": "I go to the market at nine and get back at ten. I'd like to wash from ten to eleven before lunch at noon.",
+              "partner_label": "Housemate A",
+              "goal": "Agree and state which free slot you'll take (8–9 or 11–12).",
+              "hints": [
+                "That's fine with me.",
+                "Then I'll do mine from eleven to twelve."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "SPE-A2-02": {
+      "echo": {
+        "id": "SPE-A2-02-MODEL-01",
+        "audio": "/foundation-audio/SPE-A2-02-MODEL-01-v1.mp3",
+        "sha": "561ab68c3b884a50c2e51b43716f1a65fc9662b05ec13ccd3747a03d1a669f3e",
+        "segments": [
+          {
+            "text": "A: Excuse me. I can't open my locker.",
+            "start": 0.0,
+            "end": 2.55
+          },
+          {
+            "text": "B: Have you tried the key again?",
+            "start": 2.82,
+            "end": 4.1
+          },
+          {
+            "text": "A: Yes, I have. My bag is inside. Could you help me open it, please?",
+            "start": 4.4,
+            "end": 8.38
+          },
+          {
+            "text": "B: Of course. I'll come with you.",
+            "start": 8.66,
+            "end": 10.25
+          },
+          {
+            "text": "A: Thank you.",
+            "start": 10.52,
+            "end": 11.04
+          }
+        ],
+        "segmentKind": "Full model",
+        "checks": [
+          "I made the polite request clear.",
+          "I paused at meaningful points.",
+          "I tried the question with natural rhythm."
+        ],
+        "vi": "Khi cần giúp đỡ, hãy mở lời lịch sự, nêu vấn đề, thêm một chi tiết hữu ích và nói rõ muốn được giúp gì. Trả lời câu hỏi phụ rồi tiếp tục trao đổi. Không cần dùng hết mọi mẫu câu hoặc theo một thứ tự cứng nhắc. Lập dàn ý bằng từ khóa và luyện nói mà không đọc nguyên bài."
+      },
+      "guided": {
+        "id": "SPE-A2-02-Q5",
+        "frames": [
+          "Excuse me. I can't find …",
+          "I need … because …",
+          "Could you tell me …?"
+        ],
+        "keywords": [
+          "problem",
+          "detail",
+          "request"
+        ],
+        "checks": [
+          "I explained the problem clearly.",
+          "I gave a useful detail.",
+          "I asked politely for specific help.",
+          "I responded appropriately to the help I received."
+        ],
+        "vi": "Khi cần giúp đỡ, hãy mở lời lịch sự, nêu vấn đề, thêm một chi tiết hữu ích và nói rõ muốn được giúp gì. Trả lời câu hỏi phụ rồi tiếp tục trao đổi. Không cần dùng hết mọi mẫu câu hoặc theo một thứ tự cứng nhắc. Lập dàn ý bằng từ khóa và luyện nói mà không đọc nguyên bài.",
+        "timings": [
+          60,
+          60
+        ]
+      },
+      "aid": {
+        "unit_label": "A2 · Unit 02",
+        "real_life_goal": "Describe a practical problem politely, add a useful detail, and ask for help.",
+        "pace_hint": "45–60 s",
+        "notice_cues": [
+          {
+            "en": "Notice the polite opener ('Excuse me...') before stating the problem.",
+            "vi": "Chú ý lời mở đầu lịch sự trước khi nêu vấn đề."
+          },
+          {
+            "en": "Notice how one concrete detail helps the staff member act quickly.",
+            "vi": "Chú ý một chi tiết cụ thể giúp người nghe biết cách hỗ trợ."
+          },
+          {
+            "en": "Notice the clear polite request ('Could you...') and short thank-you.",
+            "vi": "Chú ý câu yêu cầu lịch sự và lời cảm ơn ngắn gọn."
+          }
+        ],
+        "support_levels": {
+          "frames": "Show starter sentence frames + keywords",
+          "keywords": "Keywords only (no full sentences)",
+          "independent": "Prompt only (no hints)"
+        },
+        "self_check_new": [
+          "I started politely and explained the problem clearly.",
+          "I gave one useful detail so the other person could help.",
+          "I made a polite request and thanked the person."
+        ],
+        "pace_min_s": 45,
+        "pace_max_s": 60
+      },
+      "roleplay": {
+        "SPE-A2-02/AI-CONVERSATION": {
+          "visitor": [
+            {
+              "partner": null,
+              "partner_label": "Staff member",
+              "goal": "Start politely, explain you're looking for the art workshop, and mention the sign says room 8.",
+              "hints": [
+                "Excuse me, could you help me?",
+                "I'm looking for the art workshop.",
+                "The sign says room eight, but I can't find it."
+              ]
+            },
+            {
+              "partner": "Oh, sorry about that! It moved from room 8 to room 12, on the first floor. It starts at eleven.",
+              "partner_label": "Staff member",
+              "goal": "Thank them and ask one short follow-up (e.g., where the stairs are) if you need directions.",
+              "hints": [
+                "Thank you!",
+                "Could you tell me where the stairs are?"
+              ]
+            },
+            {
+              "partner": "Go straight ahead and the stairs are on your left. Have fun at the workshop!",
+              "partner_label": "Staff member",
+              "goal": "Confirm you understood and thank the staff member.",
+              "hints": [
+                "Got it—straight ahead, on the left.",
+                "Thank you for your help!"
+              ]
+            }
+          ],
+          "staff": [
+            {
+              "partner": "Excuse me, could you help me? I'm looking for the art workshop, but I can't find room 8.",
+              "partner_label": "Visitor",
+              "goal": "Tell the visitor politely that it moved to room 12 on the first floor and starts at 11.",
+              "hints": [
+                "It moved to room twelve, on the first floor.",
+                "It starts at eleven."
+              ]
+            },
+            {
+              "partner": "Oh, I see. Could you tell me how to get to the first floor?",
+              "partner_label": "Visitor",
+              "goal": "Give simple, clear directions and wish them a good time.",
+              "hints": [
+                "Go straight ahead / turn left...",
+                "The stairs are over there."
+              ]
+            }
+          ]
+        },
+        "SPE-A2-02/AI-CONVERSATION-HOTEL": {
+          "guest": [
+            {
+              "partner": null,
+              "partner_label": "Hotel receptionist",
+              "goal": "Open politely and ask to mention a small problem in your room.",
+              "hints": [
+                "Excuse me. Could I ask about something in my room?"
+              ]
+            },
+            {
+              "partner": "Good evening. How can I help you? And which room are you in?",
+              "partner_label": "Hotel receptionist",
+              "goal": "Give fictional Room 21, explain there's only one towel for two guests, and ask for another.",
+              "hints": [
+                "I'm in Room 21.",
+                "There is only one bath towel for two guests.",
+                "Could I have another towel, please?"
+              ]
+            },
+            {
+              "partner": "Of course! I'll ask housekeeping to bring a spare bath towel to Room 21.",
+              "partner_label": "Hotel receptionist",
+              "goal": "Thank the receptionist and close politely.",
+              "hints": [
+                "Thank you very much!",
+                "Have a good evening."
+              ]
+            }
+          ],
+          "hotel-staff": [
+            {
+              "partner": "Excuse me. Could I ask about something in my room? There's only one bath towel for two guests.",
+              "partner_label": "Hotel guest",
+              "goal": "Respond politely and ask which room number they are in.",
+              "hints": [
+                "I'm sorry about that.",
+                "Could you tell me your room number, please?"
+              ]
+            },
+            {
+              "partner": "It's Room 21. Could someone bring another one?",
+              "partner_label": "Hotel guest",
+              "goal": "Say you'll ask housekeeping to bring a spare towel (without promising an exact arrival time).",
+              "hints": [
+                "Of course. I'll ask housekeeping to bring one to Room 21."
+              ]
+            }
+          ]
+        },
+        "SPE-A2-02/AI-CONVERSATION-EXCHANGE": {
+          "customer": [
+            {
+              "partner": null,
+              "partner_label": "Shop assistant",
+              "goal": "Greet politely and ask to exchange a shirt.",
+              "hints": [
+                "Hello. Could I exchange this shirt, please?"
+              ]
+            },
+            {
+              "partner": "Hello! Of course—what's the problem with it, and do you have the receipt?",
+              "partner_label": "Shop assistant",
+              "goal": "Say it's a medium bought yesterday, it's too small, you have the receipt and tag, and ask for a large.",
+              "hints": [
+                "I bought this medium yesterday, but it's too small.",
+                "I have the receipt and the tag is still on.",
+                "Could I get a large, please?"
+              ]
+            },
+            {
+              "partner": "Let me check... Yes, we have a large in the same style. Here you are!",
+              "partner_label": "Shop assistant",
+              "goal": "Thank the assistant and close naturally.",
+              "hints": [
+                "That's great, thank you for your help!"
+              ]
+            }
+          ],
+          "shop-assistant": [
+            {
+              "partner": "Hello. Could I exchange this shirt, please? I bought a medium yesterday and it's too small.",
+              "partner_label": "Customer",
+              "goal": "Mention the 14-day policy clearly and check if they have the receipt and tag.",
+              "hints": [
+                "We can exchange it within 14 days if it's unworn and tagged.",
+                "Do you have the receipt?"
+              ]
+            },
+            {
+              "partner": "Yes, here's the receipt, and the tag is still on. Do you have a large?",
+              "partner_label": "Customer",
+              "goal": "Confirm that a large in the same style is available and complete the exchange politely.",
+              "hints": [
+                "Yes, we have a large in the same style.",
+                "I can exchange that for you now."
+              ]
+            }
+          ]
+        },
+        "SPE-A2-02/AI-CONVERSATION-RESTAURANT": {
+          "diner": [
+            {
+              "partner": null,
+              "partner_label": "Waiter",
+              "goal": "Open politely and ask if the tomato soup contains meat or chicken stock.",
+              "hints": [
+                "Excuse me. Could I ask about the tomato soup?",
+                "Does it have meat or chicken stock? I don't eat meat."
+              ]
+            },
+            {
+              "partner": "Good question! The soup is made with chicken stock. Our vegetable pasta has no meat or chicken stock.",
+              "partner_label": "Waiter",
+              "goal": "Thank the waiter and order a suitable alternative (plus a drink if you like).",
+              "hints": [
+                "Thanks for checking.",
+                "Could I have the vegetable pasta instead, please?",
+                "And a glass of water / juice, please."
+              ]
+            },
+            {
+              "partner": "Sure—one vegetable pasta coming right up. Anything else for now?",
+              "partner_label": "Waiter",
+              "goal": "Confirm your order politely.",
+              "hints": [
+                "That's all, thank you!"
+              ]
+            }
+          ],
+          "waiter": [
+            {
+              "partner": "Excuse me. I don't eat meat. Does the tomato soup contain meat or chicken stock?",
+              "partner_label": "Diner",
+              "goal": "Answer clearly (chicken stock) and suggest the vegetable pasta as a meat-free alternative.",
+              "hints": [
+                "The soup is made with chicken stock.",
+                "The vegetable pasta has no meat or chicken stock."
+              ]
+            },
+            {
+              "partner": "Oh, thanks for telling me! I'll have the vegetable pasta and a water, please.",
+              "partner_label": "Diner",
+              "goal": "Confirm the order politely.",
+              "hints": [
+                "Of course—one vegetable pasta and a water.",
+                "I'll bring that out shortly."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "SPE-B1-01": {
+      "echo": {
+        "id": "SPE-B1-01-MODEL-01",
+        "audio": "/foundation-audio/SPE-B1-01-MODEL-01-v1.mp3",
+        "sha": "8cce97c87f54a97fb78c5b4cd6a3238fad3de4d1de9955d61a0def3d77e735cf",
+        "segments": [
+          {
+            "text": "Would you prefer more trees or a larger open area in the square?",
+            "start": 0,
+            "end": 4.485
+          },
+          {
+            "text": "I'd prefer more trees.",
+            "start": 4.81,
+            "end": 6.055000000000001
+          },
+          {
+            "text": "They provide shade, so people can stay outside comfortably.",
+            "start": 6.38,
+            "end": 9.785
+          },
+          {
+            "text": "For instance, someone waiting for a friend could sit out of the sun.",
+            "start": 10.11,
+            "end": 13.334999999999999
+          },
+          {
+            "text": "What about large outdoor events?",
+            "start": 13.66,
+            "end": 15.985
+          },
+          {
+            "text": "An open area might be better for a large event.",
+            "start": 16.31,
+            "end": 18.724999999999998
+          },
+          {
+            "text": "We could keep part of the square clear.",
+            "start": 19.05,
+            "end": 20.76
+          }
+        ],
+        "segmentKind": "Sentence",
+        "checks": [
+          "I stressed the main point.",
+          "I paused between the opinion and reason.",
+          "I repeated without rushing."
+        ],
+        "vi": "Trình bày quan điểm, lý do và ví dụ; không cần nói thật nhanh."
+      },
+      "guided": {
+        "id": "SPE-B1-01-Q2",
+        "frames": [
+          "In my view …",
+          "One reason is …",
+          "For instance … That said …"
+        ],
+        "keywords": [
+          "position",
+          "reason",
+          "example",
+          "qualification"
+        ],
+        "checks": [
+          "I stated a clear position and reason.",
+          "I gave a concrete example.",
+          "I answered when the other option might be better."
+        ],
+        "vi": "Trình bày quan điểm, lý do và ví dụ; không cần nói thật nhanh.",
+        "timings": [
+          60,
+          45,
+          30
+        ]
+      },
+      "aid": {
+        "unit_label": "B1 · Unit 01",
+        "real_life_goal": "State a clear opinion, back it up with a reason and example, and handle a follow-up.",
+        "pace_hint": "60–90 s",
+        "notice_cues": [
+          {
+            "en": "Notice the speaker states a position clearly before giving reasons.",
+            "vi": "Chú ý người nói nêu rõ quan điểm trước khi đưa lý do."
+          },
+          {
+            "en": "Notice how a concrete example makes the reason believable.",
+            "vi": "Chú ý ví dụ cụ thể giúp lý do thuyết phục hơn."
+          },
+          {
+            "en": "Notice the balanced tone when acknowledging a limitation.",
+            "vi": "Chú ý cách ghi nhận hạn chế một cách cân bằng, tự nhiên."
+          }
+        ],
+        "support_levels": {
+          "frames": "Show starter sentence frames + keywords",
+          "keywords": "Keywords only (no full sentences)",
+          "independent": "Prompt only (no hints)"
+        },
+        "self_check_new": [
+          "I stated my view clearly and gave a developed reason.",
+          "I supported the reason with one concrete example.",
+          "I briefly addressed a limitation or possible follow-up question."
+        ],
+        "pace_min_s": 60,
+        "pace_max_s": 90
+      },
+      "roleplay": {
+        "SPE-B1-01/AI-CONVERSATION": {
+          "games": [
+            {
+              "partner": null,
+              "partner_label": "Volunteer B",
+              "goal": "Suggest board games for the event and give a clear reason why they suit newcomers.",
+              "hints": [
+                "I'd like to suggest board games...",
+                "One reason is that newcomers can join small groups at their own pace."
+              ]
+            },
+            {
+              "partner": "I see your point, though I lean towards a quiz because everyone can take part at the same time and teams can mix. What do you think about that?",
+              "partner_label": "Volunteer B",
+              "goal": "Acknowledge the benefit of a quiz, add a fair qualification (e.g., prep time), and support your view with an example.",
+              "hints": [
+                "That's true, a quiz gets everyone involved.",
+                "However, volunteers would have to prepare questions.",
+                "With board games, for instance..."
+              ]
+            },
+            {
+              "partner": "Fair point—maybe we could even have a short quiz first and then small game tables!",
+              "partner_label": "Volunteer B",
+              "goal": "Respond flexibly and help reach a practical agreement.",
+              "hints": [
+                "That sounds like a great balance!",
+                "It depends on how many people come, so..."
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "partner": "I'd like to suggest board games for the get-together because newcomers can join small groups easily. What do you think?",
+              "partner_label": "Volunteer A",
+              "goal": "Acknowledge board games, then present your view favouring a quiz with a clear reason.",
+              "hints": [
+                "Board games could work well.",
+                "I lean towards a quiz because everyone can join together."
+              ]
+            },
+            {
+              "partner": "A quiz sounds fun, but wouldn't it take a lot of time to prepare all the questions?",
+              "partner_label": "Volunteer A",
+              "goal": "Address the limitation honestly and offer a realistic way to handle it.",
+              "hints": [
+                "Yes, that's a fair concern.",
+                "We could keep it short / share the question-writing."
+              ]
+            },
+            {
+              "partner": "Good idea—especially if volunteers work in pairs to prepare it.",
+              "partner_label": "Volunteer A",
+              "goal": "Wrap up constructively.",
+              "hints": [
+                "Exactly. And we could still keep a few games as backup."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-01/AI-CONVERSATION-STUDY-NOTES": {
+          "paper": [
+            {
+              "partner": null,
+              "partner_label": "Group member B",
+              "goal": "State your preference for printed notes and explain why annotating off-screen helps you.",
+              "hints": [
+                "I think printed notes might work better...",
+                "One reason is that I can write notes without staring at a screen."
+              ]
+            },
+            {
+              "partner": "I like the idea of annotating, though I lean towards digital notes because one shared copy is easy to update. Don't paper copies get out of date?",
+              "partner_label": "Group member B",
+              "goal": "Acknowledge the limitation of paper and respond with a concrete example or balanced compromise.",
+              "hints": [
+                "That's a fair point.",
+                "For instance, we could keep a final summary online and print key sheets."
+              ]
+            },
+            {
+              "partner": "Combining both could actually work well for the whole group.",
+              "partner_label": "Group member B",
+              "goal": "Close briefly.",
+              "hints": [
+                "I agree—it gives everyone what works best for them."
+              ]
+            }
+          ],
+          "digital": [
+            {
+              "partner": "I think printed notes might work better for our group because we can write directly on them. What do you think?",
+              "partner_label": "Group member A",
+              "goal": "Present your preference for digital notes and explain the shared-update advantage.",
+              "hints": [
+                "I'd lean towards digital notes because...",
+                "Everyone always sees the latest version."
+              ]
+            },
+            {
+              "partner": "That's useful, though some people get tired of looking at screens for hours.",
+              "partner_label": "Group member A",
+              "goal": "Acknowledge that concern and suggest a practical middle ground.",
+              "hints": [
+                "That's true—screen fatigue is real.",
+                "People could still print a copy if they prefer."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-01/AI-CONVERSATION-FAMILY-MEAL": {
+          "cook": [
+            {
+              "partner": null,
+              "partner_label": "Family member B",
+              "goal": "Suggest cooking at home on Sunday and give a clear reason why you enjoy it.",
+              "hints": [
+                "I'd like us to cook at home on Sunday.",
+                "Everyone can pick a dish and help out."
+              ]
+            },
+            {
+              "partner": "I like cooking together too, but Sunday is really busy this week. Takeaway would save a lot of prep time.",
+              "partner_label": "Family member B",
+              "goal": "Acknowledge the time concern and give a realistic idea or example.",
+              "hints": [
+                "That said, time does matter.",
+                "What if we make something very simple? Or..."
+              ]
+            },
+            {
+              "partner": "A simple one-pot meal sounds much easier than a big dinner!",
+              "partner_label": "Family member B",
+              "goal": "Respond warmly and wrap up.",
+              "hints": [
+                "Great, let's keep it easy so everyone still enjoys it."
+              ]
+            }
+          ],
+          "takeaway": [
+            {
+              "partner": "I'd like us to cook at home on Sunday so everyone can choose a dish and help. How do you feel about that?",
+              "partner_label": "Family member A",
+              "goal": "Respect their idea, then explain why takeaway might fit better this busy Sunday.",
+              "hints": [
+                "I like that idea in general.",
+                "However, Sunday is busy, so takeaway would reduce prep time."
+              ]
+            },
+            {
+              "partner": "True, maybe we're short on time. Would a really simple meal at home be okay, or is takeaway better?",
+              "partner_label": "Family member A",
+              "goal": "State your view clearly with a balanced condition.",
+              "hints": [
+                "It depends on how long it takes.",
+                "If we cook, keeping it quick would really help."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-01/AI-CONVERSATION-WORK-UPDATE": {
+          "meeting": [
+            {
+              "partner": null,
+              "partner_label": "Colleague (written)",
+              "goal": "Propose a short weekly meeting and explain why immediate Q&A helps.",
+              "hints": [
+                "I think a short weekly meeting could help...",
+                "Questions get answered right away."
+              ]
+            },
+            {
+              "partner": "I see how quick Q&A helps, though I prefer written updates because people can read them when they're free. Finding a meeting slot is hard.",
+              "partner_label": "Colleague (written)",
+              "goal": "Acknowledge scheduling inconvenience and qualify when a short meeting is most useful.",
+              "hints": [
+                "That's fair—calendars are tight.",
+                "Maybe a short update in writing, and a quick call only when needed?"
+              ]
+            },
+            {
+              "partner": "A written update plus an optional short call sounds really practical.",
+              "partner_label": "Colleague (written)",
+              "goal": "Confirm the compromise briefly.",
+              "hints": [
+                "Yes, that keeps both speed and flexibility."
+              ]
+            }
+          ],
+          "written": [
+            {
+              "partner": "I think a short weekly meeting could help us stay on the same page. What's your view?",
+              "partner_label": "Colleague (meeting)",
+              "goal": "Share your preference for written updates and explain the convenience reason.",
+              "hints": [
+                "I'd prefer a short written update so...",
+                "Colleagues can read it at a convenient time."
+              ]
+            },
+            {
+              "partner": "Makes sense, but what if someone has an urgent question that's hard to type out?",
+              "partner_label": "Colleague (meeting)",
+              "goal": "Respond directly to the follow-up by noting when a quick live chat helps.",
+              "hints": [
+                "In that case, a short call makes total sense.",
+                "We just don't need a full meeting every week."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "SPE-B1-02": {
+      "echo": {
+        "id": "SPE-B1-02-MODEL-01",
+        "audio": "/foundation-audio/SPE-B1-02-MODEL-01-v1.mp3",
+        "sha": "d2273005544c5fc4beaf9e306b285e27107af86883b92c31236d01c01f435cb5",
+        "segments": [
+          {
+            "text": "Which would you choose this afternoon?",
+            "start": 0,
+            "end": 2.055
+          },
+          {
+            "text": "I'd choose the workshop because I could try the techniques with someone there to help.",
+            "start": 2.38,
+            "end": 6.775
+          },
+          {
+            "text": "The online demonstration is more flexible, however, and I could watch it at home.",
+            "start": 7.1,
+            "end": 11.206999999999999
+          },
+          {
+            "text": "What if you only had twenty minutes?",
+            "start": 11.532,
+            "end": 13.641
+          },
+          {
+            "text": "I'd probably watch the demonstration because I wouldn't need to travel.",
+            "start": 13.966,
+            "end": 17.424
+          }
+        ],
+        "segmentKind": "Sentence",
+        "checks": [
+          "I stressed the contrasting options.",
+          "I grouped words by meaning.",
+          "I kept a comfortable pace."
+        ],
+        "vi": "Khi so sánh ở B1, hãy chọn hai hoặc ba tiêu chí quan trọng thay vì liệt kê mọi chi tiết. So sánh, nêu lựa chọn và giải thích lý do. Có thể công nhận một ưu điểm của phương án còn lại. Với câu hỏi phụ, trả lời trực tiếp trước rồi thêm lý do hoặc ví dụ."
+      },
+      "guided": {
+        "id": "SPE-B1-02-Q6",
+        "frames": [
+          "One advantage of … is …",
+          "Compared with …",
+          "I'd prefer … because …"
+        ],
+        "keywords": [
+          "criteria",
+          "preference",
+          "advantage",
+          "condition"
+        ],
+        "checks": [
+          "I compared both options using shared criteria.",
+          "I supported my choice and recognized an advantage of the other option.",
+          "I responded to the follow-up condition."
+        ],
+        "vi": "Khi so sánh ở B1, hãy chọn hai hoặc ba tiêu chí quan trọng thay vì liệt kê mọi chi tiết. So sánh, nêu lựa chọn và giải thích lý do. Có thể công nhận một ưu điểm của phương án còn lại. Với câu hỏi phụ, trả lời trực tiếp trước rồi thêm lý do hoặc ví dụ.",
+        "timings": [
+          60,
+          45,
+          30
+        ]
+      },
+      "aid": {
+        "unit_label": "B1 · Unit 02",
+        "real_life_goal": "Compare two options using shared criteria, state a preference, and respond to a condition.",
+        "pace_hint": "60–90 s",
+        "notice_cues": [
+          {
+            "en": "Notice both options are judged on the same criteria (e.g., cost, time, convenience).",
+            "vi": "Chú ý hai lựa chọn được so sánh dựa trên cùng tiêu chí."
+          },
+          {
+            "en": "Notice linking expressions that signal contrast clearly.",
+            "vi": "Chú ý các từ nối giúp làm rõ sự tương phản giữa hai phương án."
+          },
+          {
+            "en": "Notice how the preference mentions a condition or trade-off.",
+            "vi": "Chú ý cách nêu điều kiện hoặc sự đánh đổi khi chọn phương án."
+          }
+        ],
+        "support_levels": {
+          "frames": "Show starter sentence frames + keywords",
+          "keywords": "Keywords only (no full sentences)",
+          "independent": "Prompt only (no hints)"
+        },
+        "self_check_new": [
+          "I compared both options using at least two shared criteria.",
+          "I stated my preference and explained why it fits better.",
+          "I included a fair trade-off or answered a 'what if' condition."
+        ],
+        "pace_min_s": 60,
+        "pace_max_s": 90
+      },
+      "roleplay": {
+        "SPE-B1-02/AI-CONVERSATION": {
+          "budget": [
+            {
+              "partner": null,
+              "partner_label": "Friend B",
+              "goal": "Compare the bus option by cost and ask what your friend prefers.",
+              "hints": [
+                "We could take the bus for four pounds...",
+                "Which would you prefer?"
+              ]
+            },
+            {
+              "partner": "The train is quicker and leaves a little later, though it costs more. Is saving money the top priority?",
+              "partner_label": "Friend B",
+              "goal": "Explain your preference using cost vs. time, and acknowledge the train's advantage.",
+              "hints": [
+                "I'd choose the bus because...",
+                "I know the train is quicker, but..."
+              ]
+            },
+            {
+              "partner": "What if we're running late on the morning of the event?",
+              "partner_label": "Friend B",
+              "goal": "Answer the 'what if' condition clearly.",
+              "hints": [
+                "If we're running late, I might take the train instead."
+              ]
+            }
+          ],
+          "time": [
+            {
+              "partner": "We could take the bus for four pounds to save money. What do you think?",
+              "partner_label": "Friend A",
+              "goal": "Compare time and departure using a contrast linker, and mention the price trade-off.",
+              "hints": [
+                "The train is quicker and leaves later, however...",
+                "I'd lean towards the train, though I know it costs more."
+              ]
+            },
+            {
+              "partner": "Fair enough—the train saves time, even if it's more expensive. Would you still take the bus if we had plenty of time?",
+              "partner_label": "Friend A",
+              "goal": "Respond directly to the condition.",
+              "hints": [
+                "Yes, if we're not in a rush, the cheaper bus makes sense."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-02/AI-CONVERSATION-HOTEL-CHOICE": {
+          "save": [
+            {
+              "partner": null,
+              "partner_label": "Traveller B",
+              "goal": "Introduce the comparison (Hotel A is £30 cheaper) and ask their preference.",
+              "hints": [
+                "Hotel A is thirty pounds cheaper...",
+                "Which one would you choose?"
+              ]
+            },
+            {
+              "partner": "I'd prefer the closer hotel since we'll return late after the event. Is the 15-minute walk okay for you?",
+              "partner_label": "Traveller B",
+              "goal": "Compare cost vs. distance and explain your view fairly.",
+              "hints": [
+                "Walking 15 minutes is normally fine for me...",
+                "Both have pros, but saving £30 leaves more for the trip."
+              ]
+            },
+            {
+              "partner": "What if the weather is really bad that night?",
+              "partner_label": "Traveller B",
+              "goal": "Respond to the condition sensibly.",
+              "hints": [
+                "If it rains heavily, being closer—or taking a short taxi—would be better."
+              ]
+            }
+          ],
+          "near": [
+            {
+              "partner": "Hotel A is thirty pounds cheaper and only a 15-minute walk. Which would you pick?",
+              "partner_label": "Traveller A",
+              "goal": "State your preference for the closer hotel, noting the cost trade-off.",
+              "hints": [
+                "I'd prefer the closer one because we'll be back late.",
+                "I know it costs £30 more, but..."
+              ]
+            },
+            {
+              "partner": "That's a fair point about getting back late. When would the cheaper one make more sense?",
+              "partner_label": "Traveller A",
+              "goal": "Answer with a clear condition.",
+              "hints": [
+                "If we came back early or were on a tight budget, the cheaper hotel would be fine."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-02/AI-CONVERSATION-LAPTOP-CHOICE": {
+          "price": [
+            {
+              "partner": null,
+              "partner_label": "Friend B",
+              "goal": "Compare Laptop A and B briefly, noting A covers basic needs for less.",
+              "hints": [
+                "Both laptops meet the basic requirements, but A is cheaper...",
+                "What would you pick?"
+              ]
+            },
+            {
+              "partner": "Laptop B is lighter, which really helps if you carry it between classes every day. Would you pay extra for that?",
+              "partner_label": "Friend B",
+              "goal": "Weigh price vs. portability and state your preference with a condition.",
+              "hints": [
+                "I'd still lean towards A because...",
+                "If I carried it every day, B might be worth checking."
+              ]
+            }
+          ],
+          "portable": [
+            {
+              "partner": "Both laptops handle everyday study, but Laptop A is cheaper. Is the extra cost for B worth it?",
+              "partner_label": "Friend A",
+              "goal": "Compare weight/portability vs. cost and note that claimed battery figures can vary.",
+              "hints": [
+                "B is lighter for carrying to class, whereas A saves money.",
+                "Battery claims aren't always exact, so..."
+              ]
+            },
+            {
+              "partner": "Good point about battery claims. What if you mostly studied at home at a desk?",
+              "partner_label": "Friend A",
+              "goal": "Answer the condition directly.",
+              "hints": [
+                "If I stayed at a desk mostly, I'd choose A to save money."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-02/AI-CONVERSATION-COURSE-CHOICE": {
+          "online": [
+            {
+              "partner": null,
+              "partner_label": "Learner B",
+              "goal": "Compare the two courses briefly, highlighting how online saves travel time.",
+              "hints": [
+                "The online course saves us travel time after work.",
+                "Which appeals to you more?"
+              ]
+            },
+            {
+              "partner": "I enjoy practising face-to-face with others in a classroom. Don't you think pair work is easier in person?",
+              "partner_label": "Learner B",
+              "goal": "Acknowledge the strength of classroom practice and explain your preference using time/convenience.",
+              "hints": [
+                "Yes, in-person practice is a big plus.",
+                "However, after work, saving commute time matters to me."
+              ]
+            },
+            {
+              "partner": "What if the classroom were only five minutes away?",
+              "partner_label": "Learner B",
+              "goal": "Answer the condition directly.",
+              "hints": [
+                "If it were that close, I'd probably choose the classroom course!"
+              ]
+            }
+          ],
+          "classroom": [
+            {
+              "partner": "The online course would save us travel time after work. Which course appeals to you?",
+              "partner_label": "Learner A",
+              "goal": "State your preference for the classroom course and compare pair practice vs. commute/cost.",
+              "hints": [
+                "I'd lean towards the classroom course because...",
+                "I know it takes more time and may cost more, but..."
+              ]
+            },
+            {
+              "partner": "True, live pair work helps a lot. When might you pick online instead?",
+              "partner_label": "Learner A",
+              "goal": "Give a clear condition.",
+              "hints": [
+                "If my schedule got really busy or the commute were too long, I'd try online."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "SPE-B1-03": {
+      "echo": {
+        "id": "SPE-B1-03-MODEL-01",
+        "audio": "/foundation-audio/SPE-B1-03-MODEL-01-v1.mp3",
+        "sha": "626a43aeff6f3e29e7129a918b33b838f93c93bed6b262b55392eff8add9ff21",
+        "segments": [
+          {
+            "text": "Some of the classroom plants are drying out.",
+            "start": 0,
+            "end": 3.081
+          },
+          {
+            "text": "What could we do?",
+            "start": 3.406,
+            "end": 4.309
+          },
+          {
+            "text": "Nobody knows whose turn it is to water them, so some plants get missed.",
+            "start": 4.634,
+            "end": 8.524999999999999
+          },
+          {
+            "text": "We could make a weekly rota and check off each day.",
+            "start": 8.85,
+            "end": 11.408999999999999
+          },
+          {
+            "text": "That would help because everyone would know their turn.",
+            "start": 11.734,
+            "end": 13.915
+          },
+          {
+            "text": "What if a student is absent?",
+            "start": 14.24,
+            "end": 15.917
+          },
+          {
+            "text": "We could ask a second student to cover that day.",
+            "start": 16.242,
+            "end": 18.432
+          }
+        ],
+        "segmentKind": "Sentence",
+        "checks": [
+          "I stressed the problem and solution.",
+          "I grouped words naturally.",
+          "I repeated without rushing."
+        ],
+        "vi": "Với bài nói B1 dạng vấn đề–giải pháp, hãy nêu vấn đề, giải thích ảnh hưởng, đề xuất một giải pháp thực tế và nêu lý do. Sau đó trả lời trực tiếp một mối lo hoặc câu hỏi phụ. Không cần nói quá dài; bố cục rõ và lý do cụ thể quan trọng hơn."
+      },
+      "guided": {
+        "id": "SPE-B1-03-Q6",
+        "frames": [
+          "The problem is …",
+          "This affects …",
+          "We could … because …"
+        ],
+        "keywords": [
+          "problem",
+          "effect",
+          "solution",
+          "reason"
+        ],
+        "checks": [
+          "I explained a specific problem and its effect.",
+          "I proposed a feasible solution with a reason.",
+          "I answered the follow-up."
+        ],
+        "vi": "Với bài nói B1 dạng vấn đề–giải pháp, hãy nêu vấn đề, giải thích ảnh hưởng, đề xuất một giải pháp thực tế và nêu lý do. Sau đó trả lời trực tiếp một mối lo hoặc câu hỏi phụ. Không cần nói quá dài; bố cục rõ và lý do cụ thể quan trọng hơn.",
+        "timings": [
+          60,
+          45,
+          30
+        ]
+      },
+      "aid": {
+        "unit_label": "B1 · Unit 03",
+        "real_life_goal": "Explain a real-world problem and its effect, propose a workable solution, and answer a concern.",
+        "pace_hint": "60–90 s",
+        "notice_cues": [
+          {
+            "en": "Notice the clear link between the problem and its practical effect.",
+            "vi": "Chú ý mối liên hệ rõ giữa vấn đề và ảnh hưởng thực tế."
+          },
+          {
+            "en": "Notice the solution is concrete and doable—not a vague wish.",
+            "vi": "Chú ý giải pháp mang tính khả thi, cụ thể."
+          },
+          {
+            "en": "Notice how the speaker responds calmly to a realistic concern.",
+            "vi": "Chú ý cách phản hồi trực tiếp và bình tĩnh trước một băn khoăn."
+          }
+        ],
+        "support_levels": {
+          "frames": "Show starter sentence frames + keywords",
+          "keywords": "Keywords only (no full sentences)",
+          "independent": "Prompt only (no hints)"
+        },
+        "self_check_new": [
+          "I explained what the problem is and how it affects people.",
+          "I proposed one practical, specific solution with a clear reason.",
+          "I responded directly to a potential concern or follow-up."
+        ],
+        "pace_min_s": 60,
+        "pace_max_s": 90
+      },
+      "roleplay": {
+        "SPE-B1-03/AI-CONVERSATION": {
+          "resident-a": [
+            {
+              "partner": null,
+              "partner_label": "Neighbour B",
+              "goal": "Explain the problem clearly (cardboard in general waste) and propose picture labels.",
+              "hints": [
+                "Have you noticed cardboard ending up in the wrong bin?",
+                "We could add clearer labels with pictures..."
+              ]
+            },
+            {
+              "partner": "Yes, sorting is confusing! I worry labels alone might not help everyone, though. What could we do to test it?",
+              "partner_label": "Neighbour B",
+              "goal": "Respond to the concern and suggest one small, realistic next step.",
+              "hints": [
+                "That's a fair concern.",
+                "We could try picture labels for a few weeks and check the result."
+              ]
+            }
+          ],
+          "resident-b": [
+            {
+              "partner": "Cardboard keeps ending up in the general-waste bin. I think clearer labels with pictures could fix it. What do you think?",
+              "partner_label": "Neighbour A",
+              "goal": "Agree on the problem, share your concern about labels alone, and propose a practical test.",
+              "hints": [
+                "I agree sorting is confusing.",
+                "Labels alone might not be enough, so maybe we could test them first or add a short guide."
+              ]
+            },
+            {
+              "partner": "A short trial makes sense. Who could put the trial signs up?",
+              "partner_label": "Neighbour A",
+              "goal": "Offer a concrete, doable next step.",
+              "hints": [
+                "We could ask the building caretaker / print one simple sheet to try."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-03/AI-CONVERSATION-WRONG-DELIVERY": {
+          "customer": [
+            {
+              "partner": null,
+              "partner_label": "Customer-support agent",
+              "goal": "Politely explain that you received the wrong item.",
+              "hints": [
+                "Hello. I'm calling because I received the wrong items."
+              ]
+            },
+            {
+              "partner": "I'm sorry about that! Could you give me your order reference and tell me what arrived instead?",
+              "partner_label": "Customer-support agent",
+              "goal": "Give reference DEMO-17, explain coffee arrived instead of tea (unopened), and ask for the next step.",
+              "hints": [
+                "My reference is DEMO-17.",
+                "I ordered tea, but coffee arrived—it's unopened.",
+                "Could we arrange a replacement?"
+              ]
+            },
+            {
+              "partner": "I see DEMO-17 for two boxes of tea. You can return the unopened coffee and we'll send a replacement. Does that work?",
+              "partner_label": "Customer-support agent",
+              "goal": "Confirm the replacement arrangement, thank the agent warmly, and close the call politely.",
+              "hints": [
+                "Yes, that works. Thank you for your help!",
+                "Have a good day."
+              ]
+            }
+          ],
+          "support": [
+            {
+              "partner": "Hello. I'm calling because I received the wrong items. Reference is DEMO-17—I ordered tea, but coffee arrived unopened.",
+              "partner_label": "Customer",
+              "goal": "Acknowledge the issue, confirm DEMO-17 shows two boxes of tea, and explain the return/replacement step (no exact delivery date).",
+              "hints": [
+                "I'm sorry for the mix-up.",
+                "I can confirm DEMO-17 is for two boxes of tea.",
+                "You can return the unopened coffee and we'll arrange a replacement."
+              ]
+            },
+            {
+              "partner": "Great, thank you. Do I need to print anything for the return?",
+              "partner_label": "Customer",
+              "goal": "Reply helpfully and close politely without promising unverified dates.",
+              "hints": [
+                "We'll send you clear return instructions by email.",
+                "Is there anything else I can help with?"
+              ]
+            }
+          ]
+        },
+        "SPE-B1-03/AI-CONVERSATION-WASHER-REPAIR": {
+          "resident": [
+            {
+              "partner": null,
+              "partner_label": "Maintenance coordinator",
+              "goal": "Report that the washing machine won't start and mention its effect (need to wash clothes today).",
+              "hints": [
+                "Hello. I'd like to report a problem with the washing machine.",
+                "It won't start, and I need to wash clothes today."
+              ]
+            },
+            {
+              "partner": "Sorry to hear that. We can send someone for an inspection tomorrow morning or Friday afternoon. When are you home?",
+              "partner_label": "Maintenance coordinator",
+              "goal": "Give your availability (tomorrow 9–12 or Friday after 4) and ask to book an inspection.",
+              "hints": [
+                "I'm home tomorrow from nine to twelve, and Friday after four.",
+                "Tomorrow morning would be great."
+              ]
+            },
+            {
+              "partner": "Okay, I'll note tomorrow morning for an inspection. Please note the technician will diagnose the issue first.",
+              "partner_label": "Maintenance coordinator",
+              "goal": "Confirm clearly and thank them.",
+              "hints": [
+                "Understood—thanks for arranging it!"
+              ]
+            }
+          ],
+          "maintenance": [
+            {
+              "partner": "Hello. My washing machine won't start, and I really need to wash clothes. Can someone check it?",
+              "partner_label": "Resident",
+              "goal": "Acknowledge politely, offer the inspection windows (tomorrow morning / Friday afternoon), and ask their availability.",
+              "hints": [
+                "I can arrange an inspection for tomorrow morning or Friday afternoon.",
+                "When are you available?"
+              ]
+            },
+            {
+              "partner": "Tomorrow from 9 to 12 works best for me. Can they fix it on the spot?",
+              "partner_label": "Resident",
+              "goal": "Confirm tomorrow morning clearly without guaranteeing an immediate diagnosis or repair.",
+              "hints": [
+                "I'll book tomorrow morning for an inspection.",
+                "I can't promise an on-the-spot repair until they check it."
+              ]
+            }
+          ]
+        },
+        "SPE-B1-03/AI-CONVERSATION-WORK-HANDOFF": {
+          "colleague-a": [
+            {
+              "partner": null,
+              "partner_label": "Colleague (previous shift)",
+              "goal": "Explain the problem and effect (extra time searching messages) and suggest a shared checklist.",
+              "hints": [
+                "I had trouble finding all the updates at the start of my shift.",
+                "As a result, I spent extra time searching.",
+                "Maybe a shared checklist could help?"
+              ]
+            },
+            {
+              "partner": "I noticed it was scattered too. I just worry a long checklist would take too much time. What if we only listed essential items?",
+              "partner_label": "Colleague (previous shift)",
+              "goal": "Address their concern positively and agree on a short trial.",
+              "hints": [
+                "That makes sense—keeping it short is much better.",
+                "We could try a 3-item checklist this week and review it."
+              ]
+            }
+          ],
+          "colleague-b": [
+            {
+              "partner": "I spent extra time looking through messages for updates today. Do you think a shared checklist would help?",
+              "partner_label": "Colleague (next shift)",
+              "goal": "Agree on the problem, voice your concern about length, and suggest a short list plus a trial.",
+              "hints": [
+                "I noticed the handover was scattered, too.",
+                "If it's too long it'll slow us down.",
+                "How about a short list of essentials we trial for a week?"
+              ]
+            },
+            {
+              "partner": "A short trial sounds really practical. What should we include?",
+              "partner_label": "Colleague (next shift)",
+              "goal": "Name 2–3 brief practical items (e.g., pending tasks, urgent notes, next step).",
+              "hints": [
+                "Just the open tasks, anything urgent, and the next action."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
