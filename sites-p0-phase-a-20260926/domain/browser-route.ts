@@ -9,7 +9,7 @@ export const APP_VIEWS=[
  'writing-learn','writing-guided','writing-review','foundation','debug','dashboard',
  'diagnostic','profile','plan','courses','writing-course','skillmap','errorbank','writing',
  'curriculum','lesson','progress','parent','grammar','reading','listening','speaking',
- 'vocabulary','pronunciation','specialization','tutor'
+ 'vocabulary','pronunciation','specialization','tutor','conversation-studio'
 ] as const;
 export type AppView=typeof APP_VIEWS[number];
 export type LessonScreen='overview'|'practice';

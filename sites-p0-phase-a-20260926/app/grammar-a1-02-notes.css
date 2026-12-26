@@ -68,8 +68,8 @@
 .sle-gra02-options{display:flex;flex-wrap:wrap;gap:8px}
 .sle-gra02-answer{font:inherit;font-size:14px;font-weight:650;min-height:42px;min-width:78px;padding:6px 14px;border:1px solid #cbd8ea;background:#fff;color:#234d7e;border-radius:8px;cursor:pointer}
 .sle-gra02-answer:hover{border-color:#76a2d9;background:#eef5ff}
-.sle-gra02-answer.is-correct{background:#ecf9f1;border-color:#2b9861;color:#18663e}
-.sle-gra02-answer.is-wrong{background:#fdf0f0;border-color:#d57272;color:#9e3333}
+.sle-gra02-answer.is-correct,label.sle-answer-state[data-answer-state=correct]{background:#ecf9f1;border-color:#2b9861;color:#18663e}
+.sle-gra02-answer.is-wrong,label.sle-answer-state[data-answer-state=wrong]{background:#fdf0f0;border-color:#d57272;color:#9e3333}
 .sle-gra02-feedback{color:#344d69;font-size:13px;margin:8px 0 0;line-height:1.5}
 .sle-gra02-question .sle-gra02-translation{margin:5px 0 0}
 .sle-gra02 :focus-visible{outline:3px solid #397ac9;outline-offset:2px}

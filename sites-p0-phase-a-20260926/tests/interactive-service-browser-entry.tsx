@@ -2,6 +2,7 @@ import {checkSpeakingConversation} from './speaking-conversation-checks';
 import {foundationRequest} from '../infrastructure/browser/client-services';
 import {exportLocalRecoveryV2,verifyLocalRecoveryV2} from '../infrastructure/browser/local-recovery';
 import {FoundationDemo} from '../app/foundation';
+import {ConversationStudio} from '../app/speaking-conversation';
 import activeRelease from '../content/active-release.json';
 import activeSource from '../content/active-curriculum.json';
 import {Stage3Recall,Stage3TransferPractice} from '../app/curriculum2-stage3-practice';
@@ -395,7 +396,7 @@ async function run(){
  }
  const mount=document.createElement('div');document.body.appendChild(mount);
  function Route({lesson}:{lesson:string}){const [id,setId]=useState(lesson);return <FoundationDemo skill={lesson.startsWith('SPE-')?'speaking':lesson.startsWith('PRO-')?'pronunciation':lesson.startsWith('VOC-')?'vocabulary':'grammar'} requestedLessonId={id} onRequestedLessonHandled={()=>setId('')}/>}
- const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>b.textContent?.trim()===text&&!b.disabled);
+ const button=(text:string)=>Array.from(mount.querySelectorAll('button')).find(b=>(b.textContent?.trim()===text||b.getAttribute('aria-label')===text)&&!b.disabled);
  async function click(text:string){
   await until(()=>!!button(text),'Foundation: '+text+' '+mount.innerText.slice(-160));button(text)!.click();
  }
@@ -471,31 +472,27 @@ async function run(){
     if(original)Object.defineProperty(speech,'speak',original);else Reflect.deleteProperty(speech,'speak');
    }
   }
-  await click('Resume practice');
-  check(!button('Open guided practice'),'pilot guided UI before submission');
   if(lessonId==='SPE-A2-02'){
-   const partA=mount.querySelector<HTMLElement>('[aria-label="Guided practice"]');
-   const partB=mount.querySelector<HTMLElement>('.sle-speaking-independent-heading');
-   check(!partA&&partB?.textContent==='Optional speaking note','R3.1 Check avoids duplicate guided lesson; canonical note preserved');
-   check(mount.innerText.includes('art workshop')&&!mount.innerText.includes('Which activity are you looking for?'),'Q5 revised scenario renders');
-   const self=mount.querySelector<HTMLDetailsElement>('.sle-speaking-self-check');
-   check(!!self&&!self.open,'Speaking checklist initially closed');
-   check(self!.textContent?.includes('I responded appropriately to the help I received.'),'Q5 reviewed self-check rendered');
-   const summary=self!.querySelector<HTMLElement>('summary')!;
-   summary.click();await until(()=>self!.open,'Speaking checklist opens');
-   const first=self!.querySelector<HTMLInputElement>('input[type=checkbox]')!;
-   first.click();check(first.checked,'Speaking checklist interactive');
-   summary.click();await until(()=>!self!.open,'Speaking checklist closes');
-   summary.click();await until(()=>self!.open,'Speaking checklist reopens');
-   check(first.checked,'Speaking checklist retains in-view choice');
-  }
+   check(!button('Resume practice')&&!button('Go to practice')&&mount.querySelectorAll('.q-card input[type=radio]').length>0,'inline Check with no old page detour');
+   check(!mount.querySelector('[aria-label="Guided practice"]')&&mount.textContent?.includes('Optional speaking note'),'canonical optional note without duplicate practice');
+   const note=mount.querySelector<HTMLDetailsElement>('details.q-card')!;note.open=true;check(note.innerText.includes('art workshop')&&!note.innerText.includes('Which activity are you looking for?'),'Q5 revised canonical note renders');note.open=false;
+   check(!mount.querySelector('.q-feedback')&&mount.querySelectorAll('.q-card input:checked').length===4,'restored exact draft without pre-submit feedback');
+   await click('Next: Echo →');await click('Next: Guided →');
+   const self=mount.querySelector<HTMLElement>('.check-list')!;
+   check(self?.textContent?.includes('I responded appropriately to the help I received.'),'reviewed Guided self-check rendered');
+   const first=self.querySelector<HTMLInputElement>('input[type=checkbox]')!;first.click();check(first.checked,'Speaking checklist interactive');
+   mount.querySelectorAll<HTMLButtonElement>('[aria-label="Lesson steps"] button')[1].click();
+   await until(()=>!!button('Submit my work'),'return to same canonical Check');
+   check(mount.querySelectorAll('.q-card input:checked').length===4,'saved draft retained on step switch');
+  }else await click('Resume practice');
+  check(!button('Open guided practice'),'pilot guided UI before submission');
   if(lessonId==='PRO-A2-03'){
    await until(()=>!!mount.querySelector('[aria-label="Pronunciation model audio"] audio'),'approved PRO player');
    check(!!mount.querySelector('[aria-label="Listen and choose (optional)"]'),'formative PRO in real lesson');
   }
   await click('Submit my work');
   await until(()=>!!button('Open guided practice'),'pilot guided UI after objective submission');
-  check(mount.innerText.includes(lessonId==='SPE-A2-02'?'Speaking practice is ungraded.':'Pronunciation practice is ungraded.')&&!mount.innerText.includes('saved as unassessed practice')&&!mount.innerText.includes('Your own response or planning note'),'blank oral practice label');
+  check((lessonId==='SPE-A2-02'?mount.textContent:mount.innerText)?.includes(lessonId==='SPE-A2-02'?'Speaking practice is ungraded.':'Pronunciation practice is ungraded.')&&!mount.innerText.includes('saved as unassessed practice')&&!mount.innerText.includes('Your own response or planning note'),'blank oral practice label');
   const saved=(await request()).attempts.find((a:AcademicAttempt)=>a.id===id);
   check(saved?.status==='scored'&&saved.evidence.length===0&&saved.results?.filter((q:{correct:boolean|null})=>q.correct===true).length===(lessonId==='SPE-A2-02'?4:5),'pilot objective and no oral evidence');
   await click('Open guided practice');
@@ -638,10 +635,10 @@ async function run(){
     simulatedTime=.25;model!.dispatchEvent(new Event('timeupdate'));
     await until(()=>mount.querySelector('[data-model-active-word]')?.textContent==='Hi!','LexiVoice word highlight');
     simulatedTime=.6;model!.dispatchEvent(new Event('timeupdate'));await until(()=>simulatedPaused,'LexiVoice sentence stops');
-    rowButton('Repeat sentence 1').click();await until(()=>rowButton('Repeat sentence 1').getAttribute('aria-pressed')==='true','LexiVoice repeat active');
+    (panel.querySelector('.shadow-controls') as HTMLDetailsElement).open=true;rowButton('Repeat sentence 1').click();await until(()=>rowButton('Repeat sentence 1').getAttribute('aria-pressed')==='true','LexiVoice repeat active');
     simulatedTime=.6;model!.dispatchEvent(new Event('timeupdate'));await until(()=>simulatedTime===0&&!simulatedPaused,'LexiVoice repeat seeks');
     rowButton('Repeat sentence 1').click();await until(()=>simulatedPaused,'LexiVoice repeat toggle stops');
-    const range=panel.querySelector<HTMLInputElement>('input[type=range]')!;check(range.value==='3'&&range.min==='1'&&range.max==='10','LexiVoice adjustable shadow pause');
+    const range=panel.querySelector<HTMLInputElement>('input[aria-label="Shadowing pause"]')!;check(range.value==='3'&&range.min==='1'&&range.max==='10','LexiVoice adjustable shadow pause');
     await click('Shadowing');simulatedTime=.6;model!.dispatchEvent(new Event('timeupdate'));await until(()=>panel.innerText.includes('Your turn')&&simulatedPaused,'LexiVoice shadow pauses');
     await pause(500);check(simulatedPaused,'LexiVoice does not advance early');
     await until(()=>Math.abs(simulatedTime-.886)<.001&&!simulatedPaused,'LexiVoice timed next sentence');
@@ -652,10 +649,10 @@ async function run(){
     await click('Next: Check →');await until(()=>mount.innerText.includes('Check speaking choices'),'R3.1 Check uses existing practice entry');
     await click('Next: Echo →');await until(()=>mount.innerText.includes('Listen & Echo'),'R3.1 echo');
     await click('Next: Guided →');await until(()=>mount.innerText.includes('Guided Speaking'),'R3.1 guided');
-    await click('Independent');await until(()=>!mount.querySelector('.sle-r31-chips'),'independent hides hints');
+    await click('Independent');await until(()=>!mount.querySelector('.frame-chips'),'independent hides hints');
     await click('Next: Role-play →');await until(()=>!!mount.querySelector('[role="log"][aria-label="Conversation messages"]'),'scripted role-play');
     await click('Auto-play: On');await click('Voice');await until(()=>mount.innerText.includes('Browser Default'),'voice mode');
-    check(mount.querySelectorAll('.sle-r31-role select')[0].querySelectorAll('option').length===4,'four scripted scenarios');
+    check(mount.querySelectorAll('.r31-role .chat-select')[0].querySelectorAll('option').length===4,'four scripted scenarios');
     const reply=mount.querySelector<HTMLInputElement>('input[aria-label="Review or type your reply"]')!;
     const inputSetter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!;
     inputSetter.call(reply,'Hello! I like taking photos.');reply.dispatchEvent(new Event('input',{bubbles:true}));
@@ -699,7 +696,7 @@ async function run(){
     wrongBytes=lessonId==='PRO-B1-02';
    }
    check(JSON.stringify(await request())===before,'Phase2 notes and guided preview write nothing');
-   await click('Start practice');await until(()=>!!button('Submit my work'),'Phase2 practice mounted');
+   if(lessonId.startsWith('SPE-'))mount.querySelectorAll<HTMLButtonElement>('[aria-label="Lesson steps"] button')[1].click();else await click('Start practice');await until(()=>!!button('Submit my work'),'Phase2 practice mounted');
    if(wrongBytes){
     await until(()=>!!mount.querySelector('[aria-label="Pronunciation example practice"]'),'PRO rehearsal player rendered after navigation');
     const panel=mount.querySelector<HTMLElement>('[aria-label="Pronunciation example practice"]')!;
@@ -719,15 +716,15 @@ async function run(){
    const root=createRoot(mount);
    try{
     root.render(<Route lesson={id}/>);
-    await until(()=>!!mount.querySelector('details[aria-label="AI Conversation"]'),'AI Conversation exists on '+id);
+    await until(()=>!!mount.querySelector('[aria-label="Speaking practice"]'),'Speaking steps exist on '+id);
     check(mount.querySelectorAll('[aria-label="Lesson steps"] button').length===5,'R3.1 five steps '+id);
-    const panel=mount.querySelector<HTMLDetailsElement>('details[aria-label="AI Conversation"]')!;
-    check(!panel.open&&!panel.querySelector('textarea'),'optional AI Conversation initially closed');
-    panel.querySelector('summary')!.click();
-    await until(()=>panel.querySelectorAll('select option').length===4,'four scenarios in '+id);
-    check(!panel.querySelector('textarea'),'no request or conversation starts automatically');
+    check(!mount.querySelector('[aria-label="AI Conversation"]')&&!mount.querySelector('[aria-label="AI conversation practice"]'),'AI no longer embedded on '+id);
    }finally{root.unmount()}
   }
+  const studioRoot=createRoot(mount);
+  try{studioRoot.render(<ConversationStudio onBack={()=>{}}/>);await until(()=>!!mount.querySelector('[aria-label="Conversation Studio"]'),'standalone studio mounts');
+   check(mount.querySelectorAll('select[aria-label="Choose scenario"] option').length===24&&!mount.querySelector('[aria-label="Review or type your reply"]'),'24 canonical situations; no request or composer starts before consent');
+  }finally{studioRoot.unmount()}
   await checkSpeakingConversation(mount);
   check(JSON.stringify(await request())===before,'AI Conversation has no scored/persisted evidence');
  }

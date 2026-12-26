@@ -1,17 +1,13 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {conversationsFor} from '../domain/speaking-conversation-pilot';
-import {browserSpeakingCapture,type Capture} from '../domain/speaking-recognition-pilot';
+import {conversationScenarios} from '../domain/speaking-conversation-pilot';
+import {browserContinuousSpeakingCapture,type Capture} from '../domain/speaking-recognition-pilot';
 import {browserTutorConfigured,requestSpeakingConversation} from '../infrastructure/browser/firebase-ai-browser';
 import {SpeakingConversationPilot} from './speaking-conversation-pilot';
+import './speaking-practice-r31.css';
 
-export function SpeakingConversation({lessonId,version}:{lessonId:string;version:string}){
- const scenarios=conversationsFor(lessonId,version);
- const [open,setOpen]=useState(false),[available,setAvailable]=useState(false),[capture,setCapture]=useState<Capture|null>(null);
- useEffect(()=>{setAvailable(browserTutorConfigured());setCapture(()=>browserSpeakingCapture())},[]);
- if(!scenarios.length)return null;
- return <details className="sle-conversation-launch" aria-label="AI Conversation" open={open} onToggle={e=>setOpen(e.currentTarget.open)}>
-  <summary>AI Conversation · {scenarios.length} situations</summary>
-  {open&&<SpeakingConversationPilot scenarios={scenarios} provider={requestSpeakingConversation} available={available} capture={capture}/>}
- </details>;
+export function ConversationStudio({onBack}:{onBack:()=>void}){
+ const [available,setAvailable]=useState(false),[capture,setCapture]=useState<Capture|null>(null);
+ useEffect(()=>{setAvailable(browserTutorConfigured());setCapture(()=>browserContinuousSpeakingCapture())},[]);
+ return <section className="sle-r31" aria-label="Conversation Studio"><div className="studio-shell"><div className="breadcrumb"><button type="button" onClick={onBack}>Speaking</button><span>/</span><span>Conversation Studio</span></div><h1 className="page-title">Conversation Studio</h1><p className="page-lead">Practise fictional conversations. Optional AI feedback on your confirmed text, not a speaking score.</p><SpeakingConversationPilot scenarios={conversationScenarios} provider={requestSpeakingConversation} available={available} capture={capture}/></div></section>
 }

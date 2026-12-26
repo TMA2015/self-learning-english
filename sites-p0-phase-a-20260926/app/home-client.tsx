@@ -31,6 +31,7 @@ import {WritingWeekPage} from './writing-course-v2-b';
 import {LaterWeekPage} from './writing-course-v2-c';
 import {EnglishLessonTutor} from './english-lesson-tutor';
 import {WritingStudio} from './writing-studio';
+import {ConversationStudio} from './speaking-conversation';
 import {FoundationWritingU01} from './foundation-writing-u01';
 import {FoundationWritingNextUnit} from './foundation-writing-u02-u03';
 import {FoundationWritingWave2} from './foundation-writing-u04-u06';
@@ -58,7 +59,7 @@ type State={foundationWritingV1?:FoundationWritingV1;writingCourseV2C?:LaterBloc
 const seed:State={week:0,stage:0,analysis:{topic:"",task:"",keywords:"",limits:"",offtopic:""},brainstorm:{ideas:"",selected:"",support:"",example:""},outline:{opening:"",reason1:"",detail:"",example:"",ending:""},writing:"",miniAnswer:"",miniDone:false,completed:[],feedbacks:{},history:demoHistory,revision:"",profile:initialProfile,diagnostic:initialDiagnostic,evidence:[],vietnameseSupport:false};
 const navGroups=[
  {heading:"TODAY",items:[{key:"dashboard",label:"Dashboard",icon:LayoutDashboard}]},
- {heading:"LEARN",items:[{key:"units",label:"Learn by Units",icon:BookOpen},{key:"reference",label:"Reference Library",icon:BookOpen},{key:"study-notebook",label:"Study Notebook",icon:ClipboardList},{key:"courses",label:"My Courses",icon:Target},{key:"tutor",label:"Writing Studio",icon:Sparkles}]},
+ {heading:"LEARN",items:[{key:"units",label:"Learn by Units",icon:BookOpen},{key:"reference",label:"Reference Library",icon:BookOpen},{key:"study-notebook",label:"Study Notebook",icon:ClipboardList},{key:"courses",label:"My Courses",icon:Target},{key:"tutor",label:"Writing Studio",icon:Sparkles},{key:"conversation-studio",label:"Conversation Studio",icon:Mic}]},
  {heading:"SKILL LIBRARY",items:[{key:"grammar",label:"Grammar",icon:BookOpen},{key:"reading",label:"Reading",icon:Library},{key:"writing",label:"Writing",icon:PenLine},{key:"listening",label:"Listening",icon:Headphones},{key:"speaking",label:"Speaking",icon:Mic},{key:"vocabulary",label:"Vocabulary",icon:BookOpen},{key:"pronunciation",label:"Pronunciation",icon:Volume2}]},
  {heading:"ASSESSMENTS & EXAM PREP",items:[{key:"diagnostic",label:"Diagnostic Assessment",icon:ClipboardList},{key:"specialization",label:"IELTS / TOEFL Reference",icon:GraduationCap}]},
  {heading:"PROGRESS & REVIEW",items:[{key:"progress",label:"Progress",icon:ChartNoAxesCombined},{key:"skillmap",label:"Skill Map",icon:MapIcon},{key:"errorbank",label:"Error Bank",icon:Database}]},
@@ -419,6 +420,7 @@ export default function Home(){
 
   {(["units","foundation","grammar","vocabulary","reading","listening","speaking","pronunciation","writing"] as View[]).includes(view)&&<FoundationDemo onNavigationGuard={registerFoundationNavigationGuard} sharedCatalog={foundationCatalog} onCatalog={setFoundationCatalog} onSelectSkill={next=>navigate(next as View)} skill={view==="foundation"||view==="units"?undefined:view} entryMode={view==="units"?"units":"lessons"} browserRoute={browserRoute} onBrowserRoute={updateFoundationRoute} writingIntro={view==="writing"?<div className="learning-choices" role="group" aria-label="Writing learning paths"><button type="button" className="secondary-button" onClick={()=>void navigate("writing-any-topic")}>Writing Studio</button><button type="button" className="primary-button foundation-writing-course-cta" onClick={()=>void navigate("writing-course")}>Foundation Writing</button></div>:undefined} showVi={!!state.vietnameseSupport} onEvidence={()=>{void refreshPractice();void fetch("/api/state").then(r=>r.json()).then((v:any)=>{if(v.state)setState(s=>({...s,evidence:v.state.evidence,learnerModel:v.state.learnerModel,learningPlan:v.state.learningPlan}))})}}/>}
  {(view==="writing-any-topic"||view==="tutor")&&<WritingStudio showVi={!!state.vietnameseSupport}/>}
+ {view==="conversation-studio"&&<ConversationStudio onBack={()=>void navigate("speaking")}/>}
  {view==="foundation-writing"&&(state.foundationWritingV1&&state.foundationWritingV1.schemaVersion!==1?
   <section className="panel" role="alert"><h2>Unknown Foundation Writing data version</h2>
    <p>Preserve your saved learner backup. No data was overwritten.</p></section>:
