@@ -8,14 +8,15 @@ type Mode={kind:'once'|'repeat'|'shadow'|'shadow-wait';index:number}|null;
 const compact={minHeight:44,minWidth:44,padding:'4px 10px',fontSize:'inherit'} as const;
 
 type SpeakingSegments=readonly {text:string;start:number;end:number}[];
-type Props={audio:ModelAudio}&({sync:LexiVoiceSync;replay?:never;speakingSegments?:never}|{sync?:never;replay:PronunciationReplay;speakingSegments?:never}|{sync?:never;replay?:never;speakingSegments:SpeakingSegments});
-export function SyncedModelAudio({audio,sync,replay,speakingSegments}:Props){
+type Props={audio:ModelAudio;presentation?:"r31"}&({sync:LexiVoiceSync;replay?:never;speakingSegments?:never}|{sync?:never;replay:PronunciationReplay;speakingSegments?:never}|{sync?:never;replay?:never;speakingSegments:SpeakingSegments});
+export function SyncedModelAudio({audio,sync,replay,speakingSegments,presentation}:Props){
  const examples=!!replay,plain=examples||!!speakingSegments,label=examples?'example':speakingSegments?'turn':'sentence';
  const rows=sync?sync.sentences.map(s=>({index:s.index,text:s.text,speaker:s.speaker,start:s.speechStartSec,activeEnd:s.pauseEndSec,words:s.words})):
   speakingSegments?speakingSegments.map((s,index)=>({index,text:s.text,speaker:'',start:s.start,activeEnd:s.end,words:[]})):replay!.rangesMs.map(([start,end],i)=>({index:i,text:replay!.examples[i],speaker:'',start:start/1000,activeEnd:end/1000,words:[]}));
  const matches=(duration:number)=>sync?syncDurationMatches(duration,sync):Number.isFinite(duration)&&Math.abs(duration-(replay?.duration??audio.duration))<=.15;
  const stopAt=(index:number,duration:number)=>sync?sentenceStop(sync.sentences[index],duration):Math.min(duration,rows[index].activeEnd);
  const ref=useRef<HTMLAudioElement>(null),modeRef=useRef<Mode>(null),playGeneration=useRef(0),timer=useRef<ReturnType<typeof setTimeout>|null>(null),delayRef=useRef(3);
+ const [rate,setRate]=useState(1),[running,setRunning]=useState(false);
  const [mode,setMode]=useState<Mode>(null),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[playError,setPlayError]=useState(false),[time,setTime]=useState(0),[delay,setDelay]=useState(3);
  const [verification,setVerification]=useState<'checking'|'ready'|'unavailable'>(replay?'checking':'ready'),[retry,setRetry]=useState(0);
  const verified=useRef(!replay);
@@ -56,7 +57,30 @@ export function SyncedModelAudio({audio,sync,replay,speakingSegments}:Props){
  }
  function seeking(){const a=ref.current,m=modeRef.current;if(a&&m){const s=rows[m.index];if(m.kind==='shadow-wait'||a.currentTime<s.start-.05||a.currentTime>stopAt(m.index,a.duration)+.05)cancel()}tick()}
  useEffect(()=>{let frame=0;const animate=()=>{const a=ref.current;if(a&&!a.paused&&!a.seeking)tick();frame=requestAnimationFrame(animate)};frame=requestAnimationFrame(animate);const a=ref.current;const visibility=()=>{if(document.hidden&&modeRef.current)stop()};document.addEventListener('visibilitychange',visibility);return()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);clearWait();playGeneration.current++;modeRef.current=null;a?.pause()}},[sync,replay,speakingSegments]);
+ // WebKit may resolve a cached hidden audio element before React's media
+ // event handlers see loadedmetadata (Model → Echo). Verify the existing
+ // metadata at mount and on native media events; never loosen duration gates.
+ useEffect(()=>{
+  if(presentation!=='r31')return;
+  const a=ref.current;if(!a)return;
+  let timer:ReturnType<typeof setInterval>|undefined;let tries=0;
+  const refresh=()=>{if(a.readyState>=1&&!a.error){setFailed(false);checkMedia();if(matches(a.duration)&&timer!==undefined){clearInterval(timer);timer=undefined}}};
+  refresh();
+  if(a.readyState<1||!matches(a.duration)){timer=setInterval(()=>{refresh();if(++tries>=60&&timer!==undefined){clearInterval(timer);timer=undefined}},250)}
+  const events=['loadedmetadata','durationchange','loadeddata','canplay','progress'] as const;
+  events.forEach(event=>a.addEventListener(event,refresh));
+  return()=>{if(timer!==undefined)clearInterval(timer);events.forEach(event=>a.removeEventListener(event,refresh))};
+ },[presentation,audio.url]);
  const enabled=ready&&!failed&&verification==='ready',current=enabled?(sync?activeModelSentence(sync,time):rows.findIndex(s=>time>=s.start&&time<s.activeEnd)):-1,shadowing=mode?.kind==='shadow'||mode?.kind==='shadow-wait';
+ const fmt=(v:number)=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+ if(presentation==='r31')return <div aria-label="Synchronized model practice">
+ <audio ref={ref} src={audio.url} hidden preload="metadata" style={{width:'100%',maxWidth:'100%'}} onLoadedMetadata={checkMedia} onDurationChange={checkMedia} onProgress={examples?checkMedia:undefined} onCanPlay={()=>{setFailed(false);checkMedia()}} onError={()=>{setRunning(false);setFailed(true);setReady(false);stop()}} onTimeUpdate={tick} onSeeking={seeking} onPlay={()=>{setRunning(true);if(modeRef.current?.kind==='shadow-wait')cancel()}} onPause={()=>{setRunning(false);const a=ref.current,m=modeRef.current;if(a?.paused&&!a.ended&&m&&m.kind!=='shadow-wait')cancel()}} onEnded={()=>{setRunning(false);const a=ref.current,m=modeRef.current;if(a&&m&&m.kind!=='shadow-wait')finish(a,m)}}/>
+ <div className="audio-bar"><div className="audio-controls"><button type="button" className="btn btn-primary btn-sm" disabled={!enabled} onClick={()=>{const a=ref.current;if(!a)return;if(!a.paused){stop();return}cancel();if(a.ended)a.currentTime=0;play(a)}}>{running?'Pause':'Play model'}</button><button type="button" className="btn btn-sm" disabled={!enabled} onClick={()=>{const a=ref.current;if(a){cancel();a.currentTime=Math.max(0,a.currentTime-3);setTime(a.currentTime)}}}>−3s</button><button type="button" className="btn btn-sm" disabled={!enabled} onClick={()=>{const a=ref.current;if(a){cancel();a.currentTime=0;setTime(0);play(a)}}}>Restart</button><div className="speed-group" aria-label="Playback speed">{[.75,.9,1,1.15].map(v=><button key={v} type="button" className={'speed-btn'+(rate===v?' active':'')} aria-pressed={rate===v} onClick={()=>{if(ref.current){ref.current.playbackRate=v;setRate(v)}}}>{v}×</button>)}</div><span className="tag tag-canonical">Model audio</span></div>
+ <div className="audio-progress"><input aria-label="Audio position" type="range" min={0} max={audio.duration} step={.01} value={Math.min(time,audio.duration)} disabled={!enabled} onChange={e=>{const a=ref.current;if(a){cancel();a.currentTime=Number(e.target.value);setTime(a.currentTime)}}}/><span className="time-readout">{fmt(time)} / {fmt(audio.duration)}</span></div></div>
+ <div className="transcript-list">{rows.map(s=>{const active=((running||time>0)&&current===s.index)||mode?.index===s.index,word=sync&&active&&current===s.index?activeModelWord(sync.sentences[s.index],time):-1;return <div key={s.index} className={'seg-row'+(active?' active':'')} aria-current={active?'true':undefined}><button className="seg-play" type="button" disabled={!enabled} aria-label={'Play '+label+' '+(s.index+1)} onClick={()=>start('once',s.index)}>▶︎</button><div className="seg-text" aria-label={sync?s.speaker+': '+s.text:undefined}>{sync?<>{s.words.map((w,i)=><span key={i}>{word===i?<mark data-model-active-word="true">{w.text}</mark>:w.text}{' '}</span>)}</>:s.text}</div><span className="seg-time">{fmt(s.start)}–{fmt(s.activeEnd)}</span></div>})}</div>
+ <details className="shadow-controls"><summary>Shadowing &amp; repeat (optional)</summary><div className="compact-row"><button type="button" className="btn btn-sm" disabled={!enabled} aria-pressed={!!shadowing} onClick={()=>shadowing?stop():start('shadow',0)}>{shadowing?'Stop shadowing':'Shadowing'}</button><label>Pause <input aria-label="Shadowing pause" type="range" min={1} max={10} step={1} value={delay} disabled={!!mode} onChange={e=>{delayRef.current=Number(e.target.value);setDelay(delayRef.current)}} style={{width:96}}/>{delay}s</label>{mode?.kind==='shadow-wait'&&<span role="status">Your turn</span>}{mode&&!shadowing&&<button type="button" className="btn btn-sm" onClick={stop}>Stop</button>}</div><div className="compact-row">{rows.map(s=><button key={s.index} type="button" className="btn btn-sm" disabled={!enabled} aria-label={'Repeat '+label+' '+(s.index+1)} aria-pressed={mode?.kind==='repeat'&&mode.index===s.index} onClick={()=>mode?.kind==='repeat'&&mode.index===s.index?stop():start('repeat',s.index)}>Repeat {s.index+1}</button>)}</div></details>
+ {failed&&<p role="status">Audio unavailable. Read the dialogue.</p>}{playError&&<p role="status">Playback interrupted. Try again.</p>}
+ </div>;
  return <div aria-label={examples?"Pronunciation example practice":"Synchronized model practice"}>
  <audio ref={ref} src={audio.url} controls preload="metadata" style={{width:'100%',maxWidth:'100%'}} onLoadedMetadata={checkMedia} onDurationChange={checkMedia} onProgress={examples?checkMedia:undefined} onCanPlay={()=>{setFailed(false);checkMedia()}} onError={()=>{setFailed(true);setReady(false);stop()}} onTimeUpdate={tick} onSeeking={seeking} onPlay={()=>{if(modeRef.current?.kind==='shadow-wait')cancel()}} onPause={()=>{const a=ref.current,m=modeRef.current;if(a?.paused&&!a.ended&&m&&m.kind!=='shadow-wait')cancel()}} onEnded={()=>{const a=ref.current,m=modeRef.current;if(a&&m&&m.kind!=='shadow-wait')finish(a,m)}}/>
  <div style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:'4px 12px',marginBlock:8}}>

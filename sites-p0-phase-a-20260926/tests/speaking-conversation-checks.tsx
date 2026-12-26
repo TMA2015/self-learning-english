@@ -2,7 +2,7 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {SpeakingConversationPilot} from '../app/speaking-conversation-pilot';
 import {conversationScenarios,conversationsFor,buildPilotRequest,createPilotProvider,validatePilotReply,type PilotRequest,type PilotReply} from '../domain/speaking-conversation-pilot';
-import {browserSpeakingCapture,type Capture} from '../domain/speaking-recognition-pilot';
+import {browserContinuousSpeakingCapture,type Capture} from '../domain/speaking-recognition-pilot';
 const check=(ok:unknown,label:string)=>{if(!ok)throw Error('AI Conversation: '+label)};
 const pause=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
 async function until(f:()=>unknown,label:string){for(let i=0;i<200;i++){if(f())return;await pause(10)}throw Error('AI Conversation: '+label)}
@@ -42,26 +42,28 @@ export async function checkSpeakingConversation(mount:HTMLElement){
  const storageBefore=JSON.stringify(Object.entries(localStorage).sort());
  const root=createRoot(mount);let calls:PilotRequest[]=[],resolver:((r:PilotReply|null)=>void)|null=null,hold=false,fail=false;
  const fetchReply=async(r:PilotRequest)=>{calls.push(r);if(hold)return new Promise<PilotReply|null>(resolve=>{resolver=resolve});if(fail)return null;return response(r)};
- const action=(label:string)=>[...mount.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.trim()===label);
+ const action=(label:string)=>[...mount.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.trim()===label||b.getAttribute('aria-label')===label);
  const click=async(label:string)=>{await until(()=>action(label)&&!action(label)!.disabled,label);action(label)!.click()};
- const input=(value:string)=>{const el=mount.querySelector('textarea')!;Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}))};
- const selectRole=async(index:number)=>{await until(()=>mount.querySelectorAll('input[type=radio]').length===2,'role selection');(mount.querySelectorAll<HTMLInputElement>('input[type=radio]')[index]).click();await until(()=>!!mount.querySelector('.sle-conversation-card'),'selected facts');mount.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();await click('Start conversation');await until(()=>!!mount.querySelector('textarea'),'conversation started')};
+ const composer=()=>mount.querySelector<HTMLInputElement>('[aria-label="Review or type your reply"]');
+ const input=(value:string)=>{const el=composer()!;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}))};
+ const selectRole=async(index:number)=>{await until(()=>mount.querySelectorAll('[aria-label="Role"] button').length===2,'role selection');(mount.querySelectorAll<HTMLButtonElement>('[aria-label="Role"] button')[index]).click();await until(()=>!!mount.querySelector('.rd-card.mine'),'selected facts');mount.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();await click('Start conversation');await until(()=>!!composer(),'conversation started')};
+
  try{
-  root.render(<SpeakingConversationPilot scenarios={conversationsFor(scenario.lessonId,'1.42.0')} provider={fetchReply} available capture={browserSpeakingCapture() as Capture}/>);
+  root.render(<div className="sle-r31"><SpeakingConversationPilot scenarios={conversationScenarios} provider={fetchReply} available capture={browserContinuousSpeakingCapture() as Capture}/></div>);
   await selectRole(1);
   check(mount.textContent?.includes(scenario.roles[0].opening)&&!mount.textContent?.includes(scenario.roles[0].card)&&calls.length===0,'opposite opening and no private card/no request before Send');
   check(!(mount.querySelector('details') as HTMLDetailsElement).open,'selected card collapsed during conversation');
   mount.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();await click('Speak');
-  rec.onresult({resultIndex:0,results:[{isFinal:true,0:{transcript:'Hi, I am Sam.'}}]});rec.onend();
-  await until(()=>mount.querySelector('textarea')?.value==='Hi, I am Sam.'&&!mount.querySelector('textarea')?.disabled,'recognition editable');check(calls.length===0,'recognition never auto-sends');
+  rec.onresult({resultIndex:0,results:[{isFinal:true,0:{transcript:'Hi, I am Sam.'}}]});await click('Stop listening');
+  await until(()=>composer()?.value==='Hi, I am Sam.'&&!composer()?.disabled,'recognition editable');check(calls.length===0,'recognition never auto-sends');
   input('Hi, I’m Sam.');await until(()=>action('Send')&&!action('Send')!.disabled,'editable confirmed text');
-  fail=true;await click('Send');await until(()=>!!mount.querySelector('[role=alert]'),'provider fail');check(mount.querySelector('textarea')?.value==='Hi, I’m Sam.'&&calls.length===1,'failure keeps text');
-  fail=false;await click('Send');await until(()=>mount.textContent?.includes('1 of 6 replies'),'send');check(calls.at(-1)?.learner==='Hi, I’m Sam.','edited text sent');
+  fail=true;await click('Send');await until(()=>!!mount.querySelector('[role=alert]'),'provider fail');check(composer()?.value==='Hi, I’m Sam.'&&calls.length===1,'failure keeps text');
+  fail=false;await click('Send');await until(()=>mount.textContent?.includes('1 of 6 replies'),'send');check(calls.at(-1)?.learner==='Hi, I’m Sam.','edited text sent');check(mount.querySelectorAll('button[aria-label^="Listen to reply"]').length===2,'individual replay for each partner reply');
   await click('Finish & review');await until(()=>!!mount.querySelector('[aria-label="Conversation feedback"]'),'early review');check(mount.textContent?.includes('Not observable')&&calls.at(-1)?.kind==='review','three evidence states');
-  await click('Redo');await until(()=>!!mount.querySelector('textarea')&&!mount.querySelector('[aria-label="Conversation feedback"]'),'redo clears feedback');
+  await click('Redo');await until(()=>!!composer()&&!mount.querySelector('[aria-label="Conversation feedback"]'),'redo clears feedback');
   hold=true;input('Hello again.');await click('Send');await until(()=>!!resolver,'pending');await click('Redo');await until(()=>mount.textContent?.includes('0 of 6 replies'),'reset while pending');const late=resolver as unknown as (r:PilotReply)=>void;late(response(calls.at(-1)!));await pause(30);check(mount.textContent?.includes('0 of 6 replies')&&!mount.textContent?.includes('Thanks. That sounds good.'),'stale response discarded');
   hold=false;for(let i=0;i<6;i++){input('This is reply '+(i+1)+'.');await click('Send');await until(()=>mount.textContent?.includes((i+1)+' of 6 replies'),'reply '+i)}
-  await until(()=>!!mount.querySelector('[aria-label="Conversation feedback"]'),'sixth reply reviews');check(!mount.querySelector('textarea')&&!action('Send'),'hard max');
+  await until(()=>!!mount.querySelector('[aria-label="Conversation feedback"]'),'sixth reply reviews');check(!composer()&&!action('Send'),'hard max');
   await click('End conversation / change role');await selectRole(0);check(mount.textContent?.includes(scenario.roles[1].opening)&&!mount.textContent?.includes(scenario.roles[1].card),'reverse role');
   check(JSON.stringify(Object.entries(localStorage).sort())===storageBefore,'no conversation persistence');
  }finally{root.unmount();if(old)Object.defineProperty(window,'SpeechRecognition',old);else Reflect.deleteProperty(window,'SpeechRecognition')}
