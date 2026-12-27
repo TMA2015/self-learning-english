@@ -1,0 +1,117 @@
+{
+  "packet": "SLE-SPE-B1B2-B02-20261227-R0",
+  "archive": "Đợt 3.zip",
+  "libraryFileId": "libfile_a7ba02357db48191a84715bb5639e762",
+  "archiveSha256": "5a0495ed47f14c0daa8816f89ffa0c020d96297916ed83d0e9e4d822b26ddc68",
+  "sourceSha256": "73f2e151b7515b7d689946987c48b18b6f5801e6aa60dd09a1914521d3973a3b",
+  "ownerListeningQA": "PASS",
+  "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY",
+  "date": "2026-12-27",
+  "assets": [
+    {
+      "workKey": "P-B1-01",
+      "speed": 0.95,
+      "durationSec": 32.712,
+      "syncDurationMs": 32682,
+      "renderTurns": 8,
+      "sentences": 13,
+      "voiceCount": 2,
+      "mediaFiles": {
+        "p-b1-01-model-01.mp3": "0b0269a9cd539387ab8a282dc12a2cfbb3d57daf7036ef81195685c60b1308b4",
+        "p-b1-01-model-01.json": "8a38795365a1b526b9c531f09f61bfa2b509d486a608d0a1e9b57b625e41576f",
+        "p-b1-01-model-01.sync.json": "d3aa83be543fb2da235a8aed129a1a18868fb507a17bbd7edc84f08478b8de2a"
+      },
+      "exactTextAndTimingCheck": "PASS"
+    },
+    {
+      "workKey": "P-B1-04",
+      "speed": 0.95,
+      "durationSec": 40.944,
+      "syncDurationMs": 40898,
+      "renderTurns": 8,
+      "sentences": 15,
+      "voiceCount": 2,
+      "mediaFiles": {
+        "p-b1-04-model-01.mp3": "f793b0be20135b4a3d5c4c829db90eda1a110c0e98425ef571eb7051a3dc6bf0",
+        "p-b1-04-model-01.json": "db4057082f238ee472b028c3f7ca608131dcc25727f4323ab2efa85ed4b518d4",
+        "p-b1-04-model-01.sync.json": "d84e6b27e7180f58cf10db66ee2759bf5c4c9ea04a7f22291d7197503a63d972"
+      },
+      "exactTextAndTimingCheck": "PASS"
+    },
+    {
+      "workKey": "P-B1-06",
+      "speed": 0.95,
+      "durationSec": 44.04,
+      "syncDurationMs": 43996,
+      "renderTurns": 8,
+      "sentences": 12,
+      "voiceCount": 2,
+      "mediaFiles": {
+        "p-b1-06-model-01.mp3": "1102e2b7f54990e3dfb7d780bdbf0128d468d38889317c8e966f2ec45aefd053",
+        "p-b1-06-model-01.json": "37a67f8007d0e77fd6c6eec961953757c01a5bf1623b12cc96f872c228880c92",
+        "p-b1-06-model-01.sync.json": "be748fbf5c840c25fe470a108b81cd03dc3dec7dca7050d9670320b1f022c4cd"
+      },
+      "exactTextAndTimingCheck": "PASS"
+    },
+    {
+      "workKey": "P-B1-07",
+      "speed": 0.95,
+      "durationSec": 36.12,
+      "syncDurationMs": 36084,
+      "renderTurns": 8,
+      "sentences": 13,
+      "voiceCount": 2,
+      "mediaFiles": {
+        "p-b1-07-model-01.mp3": "6d4017155052a3357a5bc76cb34297253b85cef95efe382b0a6264aadf896419",
+        "p-b1-07-model-01.json": "f9274f380fbe70bd5644f0195fddca3813aa772764555751e8a0b7898a66d151",
+        "p-b1-07-model-01.sync.json": "199d8492673e80e1913616d7fd52719cf40721c0212d4e4f5ef8d6a1360fa8c0"
+      },
+      "exactTextAndTimingCheck": "PASS"
+    },
+    {
+      "workKey": "P-B2-04",
+      "speed": 0.95,
+      "durationSec": 60.792,
+      "syncDurationMs": 60752,
+      "renderTurns": 8,
+      "sentences": 15,
+      "voiceCount": 2,
+      "mediaFiles": {
+        "p-b2-04-model-01.mp3": "a0d10bcaae7d3c89d9e0e7d1d3db13178a5919dffbfc4eb66ba30fb0cd431058",
+        "p-b2-04-model-01.json": "fa375e8bef3b81dda0de28a8b6c093edc2c2b3084a8fa17f9460df9995cad272",
+        "p-b2-04-model-01.sync.json": "23c2bea45032c407f9a9467b795b001bc5517ca8591185c5fdce012a3510478f"
+      },
+      "exactTextAndTimingCheck": "PASS"
+    },
+    {
+      "workKey": "P-B2-05",
+      "speed": 0.95,
+      "durationSec": 59.736,
+      "syncDurationMs": 59696,
+      "renderTurns": 7,
+      "sentences": 12,
+      "voiceCount": 2,
+      "mediaFiles": {
+        "p-b2-05-model-01.mp3": "600645aeff6cef671ec2f04ddfc89aff1f30d1101a0cbd80ccd234be46a83888",
+        "p-b2-05-model-01.json": "696ec75b11dd0dba3d1e84e2d7ed7771e6c46f09454d69c60f38639bbae96d20",
+        "p-b2-05-model-01.sync.json": "0b76e165c36e4e6ec6a773151e30f974462ca7c70e63502f7f1312dc26f98549"
+      },
+      "exactTextAndTimingCheck": "PASS"
+    },
+    {
+      "workKey": "P-B2-06",
+      "speed": 0.95,
+      "durationSec": 64.968,
+      "syncDurationMs": 64928,
+      "renderTurns": 8,
+      "sentences": 15,
+      "voiceCount": 2,
+      "mediaFiles": {
+        "p-b2-06-model-01.mp3": "f67ab48e7acd1776ab655c6c2cf22e35589b7c78a0a17013b7470033a23b5b7d",
+        "p-b2-06-model-01.json": "2a8006e1a3f9cb04a36c05b328cf1b12dd404db4a4cd03ecb2dacba91c11a17d",
+        "p-b2-06-model-01.sync.json": "4da9aa1f45dd63551c687972121058ec637ae7084c77afff6c05ed148dada1cc"
+      },
+      "exactTextAndTimingCheck": "PASS"
+    }
+  ]
+}

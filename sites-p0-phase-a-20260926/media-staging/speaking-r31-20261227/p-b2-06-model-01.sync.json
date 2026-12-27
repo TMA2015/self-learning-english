@@ -1,0 +1,1067 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798365176335,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 64928,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.802,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 15,
+  "detectedIslandCount": 25,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 15,
+  "wordReliableCount": 10,
+  "sentenceFallbackCount": 5,
+  "verifiedSentenceCount": 15,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.087,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "I'd support a small trial of lending reusable whiteboards, rather than introducing it for every session straight away.",
+      "s": 0,
+      "e": 6090,
+      "p": 6520,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "A",
+      "text": "We recorded eight borrowing occasions over two meetings, and four of six respondents said the boards helped them organise notes. That's encouraging, but it doesn't show that pupils learn more or that everyone prefers boards.",
+      "s": 6520,
+      "e": 19400,
+      "p": 19830,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "B",
+      "text": "The problem is that someone has to check which boards are returned. Even a small trial could make extra work for the volunteer.",
+      "s": 19830,
+      "e": 26025,
+      "p": 26445,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "A",
+      "text": "That's a fair concern. I'd keep the system simple and test it for one session with a volunteer managing a sign-out tray. We should check how much time it takes as well as how often boards are borrowed.",
+      "s": 26445,
+      "e": 37515,
+      "p": 37940,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "B",
+      "text": "I've just heard the volunteer can't attend next week. The leader hasn't approved leaving the boards unattended.",
+      "s": 37940,
+      "e": 42935,
+      "p": 43455,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        8,
+        9
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "A",
+      "text": "In that case, I'd postpone the lending trial until we have someone available to manage it. I still think the idea is worth exploring, but that condition matters.",
+      "s": 43455,
+      "e": 52645,
+      "p": 53075,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10,
+        11
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "B",
+      "text": "So are you withdrawing your recommendation completely?",
+      "s": 53075,
+      "e": 55445,
+      "p": 55870,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        12
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "A",
+      "text": "I'm changing the timing, not dropping the idea. The evidence supports considering a supervised trial, not promising that it will work or starting without permission.",
+      "s": 55870,
+      "e": 64910,
+      "p": 64928,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        13,
+        14
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "I'd support a small trial of lending reusable whiteboards, rather than introducing it for every session straight away.",
+      "s": 0,
+      "e": 6090,
+      "p": 6520,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "A",
+      "text": "We recorded eight borrowing occasions over two meetings, and four of six respondents said the boards helped them organise notes.",
+      "s": 6520,
+      "e": 13280,
+      "p": 13710,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6520,
+          6790,
+          0,
+          2
+        ],
+        [
+          6790,
+          7139,
+          3,
+          11
+        ],
+        [
+          7139,
+          7408,
+          12,
+          17
+        ],
+        [
+          7408,
+          7938,
+          18,
+          27
+        ],
+        [
+          7938,
+          8457,
+          28,
+          37
+        ],
+        [
+          8457,
+          8786,
+          38,
+          42
+        ],
+        [
+          8786,
+          8996,
+          43,
+          46
+        ],
+        [
+          8996,
+          9395,
+          47,
+          56
+        ],
+        [
+          9875,
+          10055,
+          57,
+          60
+        ],
+        [
+          10055,
+          10296,
+          61,
+          65
+        ],
+        [
+          10296,
+          10496,
+          66,
+          68
+        ],
+        [
+          10496,
+          10686,
+          69,
+          72
+        ],
+        [
+          10686,
+          11187,
+          73,
+          84
+        ],
+        [
+          11187,
+          11417,
+          85,
+          89
+        ],
+        [
+          11417,
+          11608,
+          90,
+          93
+        ],
+        [
+          11608,
+          11838,
+          94,
+          100
+        ],
+        [
+          11838,
+          12078,
+          101,
+          107
+        ],
+        [
+          12078,
+          12299,
+          108,
+          112
+        ],
+        [
+          12299,
+          12919,
+          113,
+          121
+        ],
+        [
+          12919,
+          13280,
+          122,
+          128
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "A",
+      "text": "That's encouraging, but it doesn't show that pupils learn more or that everyone prefers boards.",
+      "s": 13710,
+      "e": 19400,
+      "p": 19830,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 3,
+      "ti": 2,
+      "sp": "B",
+      "text": "The problem is that someone has to check which boards are returned.",
+      "s": 19830,
+      "e": 22905,
+      "p": 23345,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "B",
+      "text": "Even a small trial could make extra work for the volunteer.",
+      "s": 23345,
+      "e": 26025,
+      "p": 26445,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          23345,
+          23615,
+          0,
+          4
+        ],
+        [
+          23615,
+          23785,
+          5,
+          6
+        ],
+        [
+          23785,
+          24005,
+          7,
+          12
+        ],
+        [
+          24005,
+          24215,
+          13,
+          18
+        ],
+        [
+          24215,
+          24405,
+          19,
+          24
+        ],
+        [
+          24405,
+          24615,
+          25,
+          29
+        ],
+        [
+          24615,
+          24885,
+          30,
+          35
+        ],
+        [
+          24885,
+          25065,
+          36,
+          40
+        ],
+        [
+          25065,
+          25265,
+          41,
+          44
+        ],
+        [
+          25265,
+          25435,
+          45,
+          48
+        ],
+        [
+          25435,
+          26025,
+          49,
+          59
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "A",
+      "text": "That's a fair concern.",
+      "s": 26445,
+      "e": 27420,
+      "p": 27850,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          26445,
+          26594,
+          0,
+          6
+        ],
+        [
+          26594,
+          26734,
+          7,
+          8
+        ],
+        [
+          26734,
+          26923,
+          9,
+          13
+        ],
+        [
+          26923,
+          27420,
+          14,
+          22
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "A",
+      "text": "I'd keep the system simple and test it for one session with a volunteer managing a sign-out tray.",
+      "s": 27850,
+      "e": 33325,
+      "p": 33760,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "A",
+      "text": "We should check how much time it takes as well as how often boards are borrowed.",
+      "s": 33760,
+      "e": 37515,
+      "p": 37940,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 8,
+      "ti": 4,
+      "sp": "B",
+      "text": "I've just heard the volunteer can't attend next week.",
+      "s": 37940,
+      "e": 40325,
+      "p": 40755,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          37940,
+          38160,
+          0,
+          4
+        ],
+        [
+          38160,
+          38359,
+          5,
+          9
+        ],
+        [
+          38359,
+          38569,
+          10,
+          15
+        ],
+        [
+          38569,
+          38728,
+          16,
+          19
+        ],
+        [
+          38728,
+          39337,
+          20,
+          29
+        ],
+        [
+          39337,
+          39567,
+          30,
+          35
+        ],
+        [
+          39567,
+          39876,
+          36,
+          42
+        ],
+        [
+          39876,
+          40086,
+          43,
+          47
+        ],
+        [
+          40086,
+          40325,
+          48,
+          53
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 4,
+      "sp": "B",
+      "text": "The leader hasn't approved leaving the boards unattended.",
+      "s": 40755,
+      "e": 42935,
+      "p": 43455,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          40755,
+          40955,
+          0,
+          3
+        ],
+        [
+          40955,
+          41225,
+          4,
+          10
+        ],
+        [
+          41225,
+          41475,
+          11,
+          17
+        ],
+        [
+          41475,
+          41895,
+          18,
+          26
+        ],
+        [
+          41895,
+          42225,
+          27,
+          34
+        ],
+        [
+          42225,
+          42385,
+          35,
+          38
+        ],
+        [
+          42385,
+          42595,
+          39,
+          45
+        ],
+        [
+          42595,
+          42935,
+          46,
+          57
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 5,
+      "sp": "A",
+      "text": "In that case, I'd postpone the lending trial until we have someone available to manage it.",
+      "s": 43455,
+      "e": 48130,
+      "p": 48550,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          43455,
+          43763,
+          0,
+          2
+        ],
+        [
+          43763,
+          44042,
+          3,
+          7
+        ],
+        [
+          44042,
+          44400,
+          8,
+          13
+        ],
+        [
+          44525,
+          44705,
+          14,
+          17
+        ],
+        [
+          44705,
+          44984,
+          18,
+          26
+        ],
+        [
+          44984,
+          45154,
+          27,
+          30
+        ],
+        [
+          45154,
+          45534,
+          31,
+          38
+        ],
+        [
+          45534,
+          45733,
+          39,
+          44
+        ],
+        [
+          45733,
+          45993,
+          45,
+          50
+        ],
+        [
+          45993,
+          46163,
+          51,
+          53
+        ],
+        [
+          46163,
+          46332,
+          54,
+          58
+        ],
+        [
+          46332,
+          46692,
+          59,
+          66
+        ],
+        [
+          46692,
+          47401,
+          67,
+          76
+        ],
+        [
+          47401,
+          47551,
+          77,
+          79
+        ],
+        [
+          47551,
+          47900,
+          80,
+          86
+        ],
+        [
+          47900,
+          48130,
+          87,
+          90
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 5,
+      "sp": "A",
+      "text": "I still think the idea is worth exploring, but that condition matters.",
+      "s": 48550,
+      "e": 52645,
+      "p": 53075,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          48550,
+          48760,
+          0,
+          1
+        ],
+        [
+          48760,
+          49000,
+          2,
+          7
+        ],
+        [
+          49000,
+          49190,
+          8,
+          13
+        ],
+        [
+          49190,
+          49370,
+          14,
+          17
+        ],
+        [
+          49370,
+          49680,
+          18,
+          22
+        ],
+        [
+          49680,
+          49910,
+          23,
+          25
+        ],
+        [
+          49910,
+          50200,
+          26,
+          31
+        ],
+        [
+          50200,
+          51040,
+          32,
+          42
+        ],
+        [
+          51185,
+          51355,
+          43,
+          46
+        ],
+        [
+          51545,
+          51785,
+          47,
+          51
+        ],
+        [
+          51785,
+          52305,
+          52,
+          61
+        ],
+        [
+          52305,
+          52645,
+          62,
+          70
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 6,
+      "sp": "B",
+      "text": "So are you withdrawing your recommendation completely?",
+      "s": 53075,
+      "e": 55445,
+      "p": 55870,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          53075,
+          53215,
+          0,
+          2
+        ],
+        [
+          53215,
+          53355,
+          3,
+          6
+        ],
+        [
+          53355,
+          53495,
+          7,
+          10
+        ],
+        [
+          53495,
+          53985,
+          11,
+          22
+        ],
+        [
+          53985,
+          54165,
+          23,
+          27
+        ],
+        [
+          54165,
+          54865,
+          28,
+          42
+        ],
+        [
+          54865,
+          55445,
+          43,
+          54
+        ]
+      ]
+    },
+    {
+      "i": 13,
+      "ti": 7,
+      "sp": "A",
+      "text": "I'm changing the timing, not dropping the idea.",
+      "s": 55870,
+      "e": 58530,
+      "p": 58955,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          55870,
+          56089,
+          0,
+          3
+        ],
+        [
+          56089,
+          56497,
+          4,
+          12
+        ],
+        [
+          56497,
+          56687,
+          13,
+          16
+        ],
+        [
+          56687,
+          57055,
+          17,
+          24
+        ],
+        [
+          57410,
+          57690,
+          25,
+          28
+        ],
+        [
+          57690,
+          58110,
+          29,
+          37
+        ],
+        [
+          58110,
+          58270,
+          38,
+          41
+        ],
+        [
+          58270,
+          58530,
+          42,
+          47
+        ]
+      ]
+    },
+    {
+      "i": 14,
+      "ti": 7,
+      "sp": "A",
+      "text": "The evidence supports considering a supervised trial, not promising that it will work or starting without permission.",
+      "s": 58955,
+      "e": 64910,
+      "p": 64928,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          58955,
+          59115,
+          0,
+          3
+        ],
+        [
+          59115,
+          59674,
+          4,
+          12
+        ],
+        [
+          59674,
+          60063,
+          13,
+          21
+        ],
+        [
+          60063,
+          60692,
+          22,
+          33
+        ],
+        [
+          60692,
+          60861,
+          34,
+          35
+        ],
+        [
+          60861,
+          61590,
+          36,
+          46
+        ],
+        [
+          61740,
+          62110,
+          47,
+          53
+        ],
+        [
+          62330,
+          62460,
+          54,
+          57
+        ],
+        [
+          62460,
+          62920,
+          58,
+          67
+        ],
+        [
+          62920,
+          63100,
+          68,
+          72
+        ],
+        [
+          63100,
+          63270,
+          73,
+          75
+        ],
+        [
+          63270,
+          63420,
+          76,
+          80
+        ],
+        [
+          63420,
+          63630,
+          81,
+          85
+        ],
+        [
+          63630,
+          63810,
+          86,
+          88
+        ],
+        [
+          63810,
+          64090,
+          89,
+          97
+        ],
+        [
+          64090,
+          64440,
+          98,
+          105
+        ],
+        [
+          64440,
+          64910,
+          106,
+          117
+        ]
+      ]
+    }
+  ],
+  "title": "P-B2-06-MODEL-01",
+  "accent": "US",
+  "mode": "dialogue",
+  "audio_filename": "p-b2-06-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "US",
+      "id": "us-female-2",
+      "name": "Maya",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    },
+    {
+      "slot": "B",
+      "accent": "US",
+      "id": "us-male-2",
+      "name": "Liam",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T09:51:34.060Z"
+}

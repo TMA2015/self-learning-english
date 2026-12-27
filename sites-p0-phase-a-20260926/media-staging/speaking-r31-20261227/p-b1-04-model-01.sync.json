@@ -1,0 +1,950 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798363718397,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 40898,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.811,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 15,
+  "detectedIslandCount": 19,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 15,
+  "wordReliableCount": 13,
+  "sentenceFallbackCount": 2,
+  "verifiedSentenceCount": 15,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.121,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "We need the welcome poster ready by Friday. How do you think we should divide the work?",
+      "s": 0,
+      "e": 5045,
+      "p": 5480,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "I'd like to do the layout, but I can't meet on Wednesday. I'm free on Thursday.",
+      "s": 5480,
+      "e": 10410,
+      "p": 10830,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "I can write the text on Wednesday, but I won't be there on Thursday. Could we work separately first?",
+      "s": 10830,
+      "e": 16920,
+      "p": 17360,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4,
+        5
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "That would work. Send me the text on Wednesday, and I'll make the layout on Thursday.",
+      "s": 17360,
+      "e": 22000,
+      "p": 22425,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "Good. Could we check it together on Friday morning, from quarter past eight to half past eight?",
+      "s": 22425,
+      "e": 28015,
+      "p": 28445,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        8,
+        9
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "Yes, I'm free then. I'll also ask the teacher on Thursday whether we can print it.",
+      "s": 28445,
+      "e": 32995,
+      "p": 33420,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10,
+        11
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "So we've agreed on the work and the review time, but printing still needs permission.",
+      "s": 33420,
+      "e": 38980,
+      "p": 39420,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        12
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "Exactly. Let's do that.",
+      "s": 39420,
+      "e": 40895,
+      "p": 40898,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        13,
+        14
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "We need the welcome poster ready by Friday.",
+      "s": 0,
+      "e": 2870,
+      "p": 3330,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          250,
+          0,
+          2
+        ],
+        [
+          250,
+          520,
+          3,
+          7
+        ],
+        [
+          520,
+          680,
+          8,
+          11
+        ],
+        [
+          680,
+          1040,
+          12,
+          19
+        ],
+        [
+          1040,
+          1660,
+          20,
+          26
+        ],
+        [
+          1660,
+          2100,
+          27,
+          32
+        ],
+        [
+          2100,
+          2390,
+          33,
+          35
+        ],
+        [
+          2390,
+          2870,
+          36,
+          43
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "How do you think we should divide the work?",
+      "s": 3330,
+      "e": 5045,
+      "p": 5480,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          3330,
+          3450,
+          0,
+          3
+        ],
+        [
+          3450,
+          3591,
+          4,
+          6
+        ],
+        [
+          3591,
+          3751,
+          7,
+          10
+        ],
+        [
+          3751,
+          3992,
+          11,
+          16
+        ],
+        [
+          3992,
+          4152,
+          17,
+          19
+        ],
+        [
+          4152,
+          4333,
+          20,
+          26
+        ],
+        [
+          4333,
+          4584,
+          27,
+          33
+        ],
+        [
+          4584,
+          4774,
+          34,
+          37
+        ],
+        [
+          4774,
+          5045,
+          38,
+          43
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "I'd like to do the layout, but I can't meet on Wednesday.",
+      "s": 5480,
+      "e": 8985,
+      "p": 9410,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5480,
+          5791,
+          0,
+          3
+        ],
+        [
+          5791,
+          6152,
+          4,
+          8
+        ],
+        [
+          6152,
+          6322,
+          9,
+          11
+        ],
+        [
+          6322,
+          6493,
+          12,
+          14
+        ],
+        [
+          6493,
+          6653,
+          15,
+          18
+        ],
+        [
+          6653,
+          7195,
+          19,
+          26
+        ],
+        [
+          7310,
+          7551,
+          27,
+          30
+        ],
+        [
+          7551,
+          7771,
+          31,
+          32
+        ],
+        [
+          7771,
+          8022,
+          33,
+          38
+        ],
+        [
+          8022,
+          8253,
+          39,
+          43
+        ],
+        [
+          8253,
+          8453,
+          44,
+          46
+        ],
+        [
+          8453,
+          8985,
+          47,
+          57
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "I'm free on Thursday.",
+      "s": 9410,
+      "e": 10410,
+      "p": 10830,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          9410,
+          9700,
+          0,
+          3
+        ],
+        [
+          9700,
+          9940,
+          4,
+          8
+        ],
+        [
+          9940,
+          10140,
+          9,
+          11
+        ],
+        [
+          10140,
+          10410,
+          12,
+          21
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "I can write the text on Wednesday, but I won't be there on Thursday.",
+      "s": 10830,
+      "e": 14605,
+      "p": 15030,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10830,
+          11020,
+          0,
+          1
+        ],
+        [
+          11020,
+          11201,
+          2,
+          5
+        ],
+        [
+          11201,
+          11411,
+          6,
+          11
+        ],
+        [
+          11411,
+          11612,
+          12,
+          15
+        ],
+        [
+          11612,
+          11873,
+          16,
+          20
+        ],
+        [
+          11873,
+          12093,
+          21,
+          23
+        ],
+        [
+          12093,
+          12825,
+          24,
+          34
+        ],
+        [
+          12980,
+          13179,
+          35,
+          38
+        ],
+        [
+          13179,
+          13369,
+          39,
+          40
+        ],
+        [
+          13369,
+          13558,
+          41,
+          46
+        ],
+        [
+          13558,
+          13758,
+          47,
+          49
+        ],
+        [
+          13758,
+          14017,
+          50,
+          55
+        ],
+        [
+          14017,
+          14226,
+          56,
+          58
+        ],
+        [
+          14226,
+          14605,
+          59,
+          68
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 2,
+      "sp": "A",
+      "text": "Could we work separately first?",
+      "s": 15030,
+      "e": 16920,
+      "p": 17360,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          15030,
+          15200,
+          0,
+          5
+        ],
+        [
+          15200,
+          15410,
+          6,
+          8
+        ],
+        [
+          15410,
+          15660,
+          9,
+          13
+        ],
+        [
+          15660,
+          16690,
+          14,
+          24
+        ],
+        [
+          16690,
+          16920,
+          25,
+          31
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "That would work.",
+      "s": 17360,
+      "e": 18080,
+      "p": 18515,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          17360,
+          17540,
+          0,
+          4
+        ],
+        [
+          17540,
+          17790,
+          5,
+          10
+        ],
+        [
+          17790,
+          18080,
+          11,
+          16
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "B",
+      "text": "Send me the text on Wednesday, and I'll make the layout on Thursday.",
+      "s": 18515,
+      "e": 22000,
+      "p": 22425,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "clause_low_quality"
+    },
+    {
+      "i": 8,
+      "ti": 4,
+      "sp": "A",
+      "text": "Good.",
+      "s": 22425,
+      "e": 22785,
+      "p": 23200,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          22425,
+          22785,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 4,
+      "sp": "A",
+      "text": "Could we check it together on Friday morning, from quarter past eight to half past eight?",
+      "s": 23200,
+      "e": 28015,
+      "p": 28445,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          23200,
+          23370,
+          0,
+          5
+        ],
+        [
+          23370,
+          23560,
+          6,
+          8
+        ],
+        [
+          23560,
+          23830,
+          9,
+          14
+        ],
+        [
+          23830,
+          24010,
+          15,
+          17
+        ],
+        [
+          24010,
+          24470,
+          18,
+          26
+        ],
+        [
+          24470,
+          24640,
+          27,
+          29
+        ],
+        [
+          24640,
+          24960,
+          30,
+          36
+        ],
+        [
+          24960,
+          25350,
+          37,
+          45
+        ],
+        [
+          25660,
+          25899,
+          46,
+          50
+        ],
+        [
+          25899,
+          26349,
+          51,
+          58
+        ],
+        [
+          26349,
+          26578,
+          59,
+          63
+        ],
+        [
+          26578,
+          26917,
+          64,
+          69
+        ],
+        [
+          26917,
+          27157,
+          70,
+          72
+        ],
+        [
+          27157,
+          27446,
+          73,
+          77
+        ],
+        [
+          27446,
+          27706,
+          78,
+          82
+        ],
+        [
+          27706,
+          28015,
+          83,
+          89
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 5,
+      "sp": "B",
+      "text": "Yes, I'm free then.",
+      "s": 28445,
+      "e": 29470,
+      "p": 29885,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          28445,
+          28666,
+          0,
+          4
+        ],
+        [
+          28666,
+          28847,
+          5,
+          8
+        ],
+        [
+          28847,
+          29199,
+          9,
+          13
+        ],
+        [
+          29199,
+          29470,
+          14,
+          19
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 5,
+      "sp": "B",
+      "text": "I'll also ask the teacher on Thursday whether we can print it.",
+      "s": 29885,
+      "e": 32995,
+      "p": 33420,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          29885,
+          30045,
+          0,
+          4
+        ],
+        [
+          30045,
+          30315,
+          5,
+          9
+        ],
+        [
+          30315,
+          30545,
+          10,
+          13
+        ],
+        [
+          30545,
+          30685,
+          14,
+          17
+        ],
+        [
+          30685,
+          31065,
+          18,
+          25
+        ],
+        [
+          31065,
+          31215,
+          26,
+          28
+        ],
+        [
+          31215,
+          31735,
+          29,
+          37
+        ],
+        [
+          31735,
+          32045,
+          38,
+          45
+        ],
+        [
+          32045,
+          32245,
+          46,
+          48
+        ],
+        [
+          32245,
+          32435,
+          49,
+          52
+        ],
+        [
+          32435,
+          32705,
+          53,
+          58
+        ],
+        [
+          32705,
+          32995,
+          59,
+          62
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 6,
+      "sp": "A",
+      "text": "So we've agreed on the work and the review time, but printing still needs permission.",
+      "s": 33420,
+      "e": 38980,
+      "p": 39420,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 13,
+      "ti": 7,
+      "sp": "B",
+      "text": "Exactly.",
+      "s": 39420,
+      "e": 39960,
+      "p": 40395,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          39420,
+          39960,
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "i": 14,
+      "ti": 7,
+      "sp": "B",
+      "text": "Let's do that.",
+      "s": 40395,
+      "e": 40895,
+      "p": 40898,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          40395,
+          40585,
+          0,
+          5
+        ],
+        [
+          40585,
+          40725,
+          6,
+          8
+        ],
+        [
+          40725,
+          40895,
+          9,
+          14
+        ]
+      ]
+    }
+  ],
+  "title": "P-B1-04-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-b1-04-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T09:27:43.163Z"
+}

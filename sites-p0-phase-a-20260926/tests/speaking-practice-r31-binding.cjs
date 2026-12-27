@@ -21,10 +21,10 @@ const {unitGuideForCatalog}=require('../'+out+'/domain/unit-guide-60.js');
 const formative=formativeEntries('1.42.1'),extra=formativeCatalog('1.42.1');
 assert.equal(formativeEntries('1.42.0').length,0);
 assert.equal(formativeLesson(extra[0].id,'1.42.0'),undefined);
-assert.equal(extra.length,12);assert.equal(formative.length,14);assert.equal(formative.filter(x=>x.disposition==='optional-supplement').length,2);
-assert.equal(formative.flatMap(x=>x.checks).length,48);assert.equal(formative.flatMap(x=>x.scenarios).length,17);
-assert.equal(formative.flatMap(x=>x.scenarios).flatMap(s=>s.roles).length,34);
-assert.equal(formative.reduce((n,x)=>n+Object.values(x.rolesByScenario).reduce((m,s)=>m+Object.values(s).reduce((k,r)=>k+r.length,0),0),0),108);
+assert.equal(extra.length,19);assert.equal(formative.length,21);assert.equal(formative.filter(x=>x.disposition==='optional-supplement').length,2);
+assert.equal(formative.flatMap(x=>x.checks).length,76);assert.equal(formative.flatMap(x=>x.scenarios).length,24);
+assert.equal(formative.flatMap(x=>x.scenarios).flatMap(s=>s.roles).length,48);
+assert.equal(formative.reduce((n,x)=>n+Object.values(x.rolesByScenario).reduce((m,s)=>m+Object.values(s).reduce((k,r)=>k+r.length,0),0),0),164);
 const oldIds=new Set(canonical.lessons.flatMap(l=>[l.id,...l.activities.map(a=>a.id)]));
 const newIds=[...extra.map(l=>l.id),...formative.flatMap(x=>x.checks.map(q=>q.id)),...formative.flatMap(x=>x.scenarios.map(s=>s.id))];
 assert.equal(new Set(newIds).size,newIds.length);assert(!newIds.some(x=>oldIds.has(x)));
@@ -36,16 +36,17 @@ for(const x of formative){
  assert.equal(formativeBinding({...x,audio:{...x.audio,sha256:'0'.repeat(64)}}),null);
  assert.equal(formativeBinding({...x,audio:{...x.audio,url:'/wrong.mp3'}}),null);
  assert.equal(formativeBinding({...x,rolesByScenario:{}}),null);
- const acceptance=require('../media-staging/speaking-r31-20261227/AUDIO-ACCEPTANCE.json').batch.flatMap(b=>b.assets).find(a=>a.workKey===x.workKey);assert(acceptance&&acceptance.ownerListeningQA==='PASS'&&acceptance.ownerWebsiteUse==='APPROVED_EXACT_SHA_ONLY');assert.deepEqual(acceptance.mediaFiles,x.audio.sourceFiles);
+ const b02=require('../media-staging/speaking-r31-20261227/AUDIO-ACCEPTANCE-B02.json');
+ const acceptance=[...require('../media-staging/speaking-r31-20261227/AUDIO-ACCEPTANCE.json').batch.flatMap(b=>b.assets),...b02.assets.map(a=>({...a,ownerListeningQA:b02.ownerListeningQA,ownerWebsiteUse:b02.ownerWebsiteUse}))].find(a=>a.workKey===x.workKey);assert(acceptance&&acceptance.ownerListeningQA==='PASS'&&acceptance.ownerWebsiteUse==='APPROVED_EXACT_SHA_ONLY');assert.deepEqual(acceptance.mediaFiles,x.audio.sourceFiles);
  const media=fs.readFileSync(path.join(root,'public',x.audio.url.slice(1)));assert.equal(crypto.createHash('sha256').update(media).digest('hex'),x.audio.sha256);
  for(const [name,hash] of Object.entries(x.audio.sourceFiles))if(!name.endsWith('.mp3'))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'media-staging/speaking-r31-20261227',name))).digest('hex'),hash);
 }
 const all=canonical.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes})).concat(extra);
 const guide=unitGuideForCatalog(all,canonical.course.sequence,'1.42.1');
-assert.equal(guide.mappedLessonCount,277);assert.equal(guide.units.length,60);assert.equal(guide.unmappedLessons.length,0);
+assert.equal(guide.mappedLessonCount,284);assert.equal(guide.units.length,60);assert.equal(guide.unmappedLessons.length,0);
 assert.equal(formativeSupplement('A2-U05','1.42.1').lessonId,'SPE-A2-01');
 assert.equal(formativeSupplement('B2-U08','1.42.1').lessonId,'B2-U08-TRANSFER-01');
-console.log('PASS formative Speaking 12 new/2 optional/48 checks/17 scenarios/108 turns/13 exact assets; 265 historic lesson sources retained');
+console.log('PASS formative Speaking 19 new/2 optional/76 checks/24 scenarios/164 turns/20 exact assets; 265 historic lesson sources retained');
 
 const voices=[{name:'Compact',voiceURI:'compact',lang:'en-GB',localService:true},{name:'Enhanced',voiceURI:'enh',lang:'en-GB',localService:true},{name:'Premium',voiceURI:'prem',lang:'en-GB',localService:true},{name:'Google',voiceURI:'g',lang:'en-US',localService:false}];
 assert.equal(selectVoice(voices,defaultVoicePreference,false).voice,undefined);

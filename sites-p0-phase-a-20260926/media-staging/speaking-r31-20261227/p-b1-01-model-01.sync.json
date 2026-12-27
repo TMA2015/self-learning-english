@@ -1,0 +1,852 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798363614664,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 32682,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "acoustic_island_dp",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.803,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 13,
+  "detectedIslandCount": 14,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 13,
+  "wordReliableCount": 11,
+  "sentenceFallbackCount": 2,
+  "verifiedSentenceCount": 13,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.067,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "How did the rehearsal go yesterday? I heard you had a problem at the start.",
+      "s": 10,
+      "e": 4110,
+      "p": 4545,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "We were getting the room ready when we found that the cupboard was locked. Our song sheets were inside.",
+      "s": 4545,
+      "e": 9635,
+      "p": 10060,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Didn't the club leader have the key?",
+      "s": 10060,
+      "e": 11785,
+      "p": 12205,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "She had left it in another room the previous afternoon. A helper went to collect it while we practised the first song without the sheets.",
+      "s": 12205,
+      "e": 19040,
+      "p": 19465,
+      "g": "s",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        5,
+        6
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "Did that delay the whole rehearsal?",
+      "s": 19465,
+      "e": 21170,
+      "p": 21610,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        7
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "Not really. Once the helper came back, we used the sheets for the other songs, and we finished on time.",
+      "s": 21610,
+      "e": 26885,
+      "p": 27310,
+      "g": "s",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        8,
+        9
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "Do you know why the key was left there?",
+      "s": 27310,
+      "e": 29130,
+      "p": 29545,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        10
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "No, I don't. But at least we managed to use the time well.",
+      "s": 29545,
+      "e": 32680,
+      "p": 32682,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        11,
+        12
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "How did the rehearsal go yesterday?",
+      "s": 10,
+      "e": 1950,
+      "p": 2380,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          10,
+          260,
+          0,
+          3
+        ],
+        [
+          260,
+          440,
+          4,
+          7
+        ],
+        [
+          440,
+          640,
+          8,
+          11
+        ],
+        [
+          640,
+          1100,
+          12,
+          21
+        ],
+        [
+          1100,
+          1340,
+          22,
+          24
+        ],
+        [
+          1340,
+          1950,
+          25,
+          35
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "I heard you had a problem at the start.",
+      "s": 2380,
+      "e": 4110,
+      "p": 4545,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          2380,
+          2590,
+          0,
+          1
+        ],
+        [
+          2590,
+          2880,
+          2,
+          7
+        ],
+        [
+          2880,
+          3150,
+          8,
+          11
+        ],
+        [
+          3150,
+          3320,
+          12,
+          15
+        ],
+        [
+          3320,
+          3450,
+          16,
+          17
+        ],
+        [
+          3450,
+          3650,
+          18,
+          25
+        ],
+        [
+          3650,
+          3780,
+          26,
+          28
+        ],
+        [
+          3780,
+          3920,
+          29,
+          32
+        ],
+        [
+          3920,
+          4110,
+          33,
+          39
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "We were getting the room ready when we found that the cupboard was locked.",
+      "s": 4545,
+      "e": 7815,
+      "p": 8255,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          4545,
+          4755,
+          0,
+          2
+        ],
+        [
+          4755,
+          5005,
+          3,
+          7
+        ],
+        [
+          5005,
+          5315,
+          8,
+          15
+        ],
+        [
+          5315,
+          5475,
+          16,
+          19
+        ],
+        [
+          5475,
+          5665,
+          20,
+          24
+        ],
+        [
+          5665,
+          6055,
+          25,
+          30
+        ],
+        [
+          6055,
+          6235,
+          31,
+          35
+        ],
+        [
+          6235,
+          6395,
+          36,
+          38
+        ],
+        [
+          6395,
+          6605,
+          39,
+          44
+        ],
+        [
+          6605,
+          6845,
+          45,
+          49
+        ],
+        [
+          6845,
+          7005,
+          50,
+          53
+        ],
+        [
+          7005,
+          7365,
+          54,
+          62
+        ],
+        [
+          7365,
+          7545,
+          63,
+          66
+        ],
+        [
+          7545,
+          7815,
+          67,
+          74
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "Our song sheets were inside.",
+      "s": 8255,
+      "e": 9635,
+      "p": 10060,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          8255,
+          8515,
+          0,
+          3
+        ],
+        [
+          8515,
+          8765,
+          4,
+          8
+        ],
+        [
+          8765,
+          9005,
+          9,
+          15
+        ],
+        [
+          9005,
+          9225,
+          16,
+          20
+        ],
+        [
+          9225,
+          9635,
+          21,
+          28
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "Didn't the club leader have the key?",
+      "s": 10060,
+      "e": 11785,
+      "p": 12205,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          10060,
+          10301,
+          0,
+          6
+        ],
+        [
+          10301,
+          10541,
+          7,
+          10
+        ],
+        [
+          10541,
+          10802,
+          11,
+          15
+        ],
+        [
+          10802,
+          11143,
+          16,
+          22
+        ],
+        [
+          11143,
+          11334,
+          23,
+          27
+        ],
+        [
+          11334,
+          11514,
+          28,
+          31
+        ],
+        [
+          11514,
+          11785,
+          32,
+          36
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "She had left it in another room the previous afternoon.",
+      "s": 12205,
+      "e": 14965,
+      "p": 15395,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          12205,
+          12365,
+          0,
+          3
+        ],
+        [
+          12365,
+          12565,
+          4,
+          7
+        ],
+        [
+          12565,
+          12745,
+          8,
+          12
+        ],
+        [
+          12745,
+          12915,
+          13,
+          15
+        ],
+        [
+          12915,
+          13105,
+          16,
+          18
+        ],
+        [
+          13105,
+          13625,
+          19,
+          26
+        ],
+        [
+          13625,
+          13835,
+          27,
+          31
+        ],
+        [
+          13835,
+          13995,
+          32,
+          35
+        ],
+        [
+          13995,
+          14465,
+          36,
+          44
+        ],
+        [
+          14465,
+          14965,
+          45,
+          55
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "A helper went to collect it while we practised the first song without the sheets.",
+      "s": 15395,
+      "e": 19040,
+      "p": 19465,
+      "g": "s",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 7,
+      "ti": 4,
+      "sp": "A",
+      "text": "Did that delay the whole rehearsal?",
+      "s": 19465,
+      "e": 21170,
+      "p": 21610,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          19465,
+          19625,
+          0,
+          3
+        ],
+        [
+          19625,
+          19894,
+          4,
+          8
+        ],
+        [
+          19894,
+          20273,
+          9,
+          14
+        ],
+        [
+          20273,
+          20472,
+          15,
+          18
+        ],
+        [
+          20472,
+          20751,
+          19,
+          24
+        ],
+        [
+          20751,
+          21170,
+          25,
+          35
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 5,
+      "sp": "B",
+      "text": "Not really.",
+      "s": 21610,
+      "e": 22335,
+      "p": 22750,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          21610,
+          21848,
+          0,
+          3
+        ],
+        [
+          21848,
+          22335,
+          4,
+          11
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 5,
+      "sp": "B",
+      "text": "Once the helper came back, we used the sheets for the other songs, and we finished on time.",
+      "s": 22750,
+      "e": 26885,
+      "p": 27310,
+      "g": "s",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 10,
+      "ti": 6,
+      "sp": "A",
+      "text": "Do you know why the key was left there?",
+      "s": 27310,
+      "e": 29130,
+      "p": 29545,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          27310,
+          27499,
+          0,
+          2
+        ],
+        [
+          27499,
+          27689,
+          3,
+          6
+        ],
+        [
+          27689,
+          27878,
+          7,
+          11
+        ],
+        [
+          27878,
+          28047,
+          12,
+          15
+        ],
+        [
+          28047,
+          28207,
+          16,
+          19
+        ],
+        [
+          28207,
+          28376,
+          20,
+          23
+        ],
+        [
+          28376,
+          28546,
+          24,
+          27
+        ],
+        [
+          28546,
+          28755,
+          28,
+          32
+        ],
+        [
+          28860,
+          29130,
+          33,
+          39
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 7,
+      "sp": "B",
+      "text": "No, I don't.",
+      "s": 29545,
+      "e": 30225,
+      "p": 30645,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          29545,
+          29785,
+          0,
+          3
+        ],
+        [
+          29785,
+          29955,
+          4,
+          5
+        ],
+        [
+          29955,
+          30225,
+          6,
+          12
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 7,
+      "sp": "B",
+      "text": "But at least we managed to use the time well.",
+      "s": 30645,
+      "e": 32680,
+      "p": 32682,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          30645,
+          30825,
+          0,
+          3
+        ],
+        [
+          30825,
+          31004,
+          4,
+          6
+        ],
+        [
+          31004,
+          31184,
+          7,
+          12
+        ],
+        [
+          31184,
+          31323,
+          13,
+          15
+        ],
+        [
+          31323,
+          31672,
+          16,
+          23
+        ],
+        [
+          31672,
+          31842,
+          24,
+          26
+        ],
+        [
+          31842,
+          32052,
+          27,
+          30
+        ],
+        [
+          32052,
+          32221,
+          31,
+          34
+        ],
+        [
+          32221,
+          32441,
+          35,
+          39
+        ],
+        [
+          32441,
+          32680,
+          40,
+          45
+        ]
+      ]
+    }
+  ],
+  "title": "P-B1-01-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-b1-01-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T09:25:54.361Z"
+}

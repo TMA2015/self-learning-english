@@ -1,0 +1,34 @@
+{
+  "title": "P-B2-04-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Before we make the full-size poster, we use what we call thumbnail sketches. They're small, rough versions of the layout, not finished designs.\nA: First, make three quick sketches. In each one, move the title and the main illustration to a different position. Then compare which arrangement makes the main information easiest to find.\nB: So should I spend time choosing all the colours for each sketch?\nA: Not at this stage. The point is to explore where things go. For example, if your title disappears beneath a large picture, move it above the picture and see whether the information is clearer. You can choose colours and precise fonts later.\nB: Once I've chosen a layout, is the poster ready?\nA: You've chosen a promising arrangement, but you still need to make a full-size draft and check whether someone can find the title and an important detail. A small sketch doesn't show exactly how readable the finished poster will be.\nB: Could you explain the main difference in one sentence?\nA: The small sketches help you compare possible layouts; the full-size draft helps you check how the design actually reads.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-27T09:38:18.853Z"
+}

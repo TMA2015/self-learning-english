@@ -1,0 +1,895 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798364156478,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 36084,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.76,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 13,
+  "detectedIslandCount": 16,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 13,
+  "wordReliableCount": 12,
+  "sentenceFallbackCount": 1,
+  "verifiedSentenceCount": 13,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.144,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Someone said the photo display has been cancelled. Is that true?",
+      "s": 5,
+      "e": 4155,
+      "p": 4580,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "I haven't seen a cancellation notice. The organiser's message says room five isn't available on Thursday.",
+      "s": 4580,
+      "e": 11050,
+      "p": 11485,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "So we can't have the display?",
+      "s": 11485,
+      "e": 13385,
+      "p": 13805,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "Not necessarily. They're checking another room and still hoping to hold it on Thursday, but they haven't confirmed the new arrangement.",
+      "s": 13805,
+      "e": 20885,
+      "p": 21305,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "What should I tell the other members?",
+      "s": 21305,
+      "e": 22915,
+      "p": 23340,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "Say that the original room is unavailable and the new plan hasn't been confirmed yet. Don't say the event is cancelled.",
+      "s": 23340,
+      "e": 29670,
+      "p": 30100,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        8,
+        9
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "Shall we ask the organiser for another update?",
+      "s": 30100,
+      "e": 32420,
+      "p": 32840,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "Yes. Then we can share the confirmed details.",
+      "s": 32840,
+      "e": 35885,
+      "p": 36084,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        11,
+        12
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Someone said the photo display has been cancelled.",
+      "s": 5,
+      "e": 2915,
+      "p": 3350,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5,
+          475,
+          0,
+          7
+        ],
+        [
+          475,
+          735,
+          8,
+          12
+        ],
+        [
+          735,
+          945,
+          13,
+          16
+        ],
+        [
+          1070,
+          1429,
+          17,
+          22
+        ],
+        [
+          1429,
+          1878,
+          23,
+          30
+        ],
+        [
+          1878,
+          2107,
+          31,
+          34
+        ],
+        [
+          2107,
+          2297,
+          35,
+          39
+        ],
+        [
+          2297,
+          2915,
+          40,
+          50
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "Is that true?",
+      "s": 3350,
+      "e": 4155,
+      "p": 4580,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          3350,
+          3509,
+          0,
+          2
+        ],
+        [
+          3509,
+          3837,
+          3,
+          7
+        ],
+        [
+          3837,
+          4155,
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "I haven't seen a cancellation notice.",
+      "s": 4580,
+      "e": 6760,
+      "p": 7175,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4580,
+          4770,
+          0,
+          1
+        ],
+        [
+          4770,
+          5040,
+          2,
+          9
+        ],
+        [
+          5040,
+          5280,
+          10,
+          14
+        ],
+        [
+          5280,
+          5500,
+          15,
+          16
+        ],
+        [
+          5500,
+          6360,
+          17,
+          29
+        ],
+        [
+          6360,
+          6760,
+          30,
+          37
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "The organiser's message says room five isn't available on Thursday.",
+      "s": 7175,
+      "e": 11050,
+      "p": 11485,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "So we can't have the display?",
+      "s": 11485,
+      "e": 13385,
+      "p": 13805,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          11485,
+          11735,
+          0,
+          2
+        ],
+        [
+          11735,
+          11965,
+          3,
+          5
+        ],
+        [
+          11965,
+          12245,
+          6,
+          11
+        ],
+        [
+          12245,
+          12495,
+          12,
+          16
+        ],
+        [
+          12495,
+          12815,
+          17,
+          20
+        ],
+        [
+          12815,
+          13385,
+          21,
+          29
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "Not necessarily.",
+      "s": 13805,
+      "e": 14840,
+      "p": 15270,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          13805,
+          13974,
+          0,
+          3
+        ],
+        [
+          13974,
+          14840,
+          4,
+          16
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "They're checking another room and still hoping to hold it on Thursday, but they haven't confirmed the new arrangement.",
+      "s": 15270,
+      "e": 20885,
+      "p": 21305,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          15270,
+          15540,
+          0,
+          7
+        ],
+        [
+          15540,
+          16040,
+          8,
+          16
+        ],
+        [
+          16040,
+          16700,
+          17,
+          24
+        ],
+        [
+          16700,
+          16930,
+          25,
+          29
+        ],
+        [
+          16930,
+          17110,
+          30,
+          33
+        ],
+        [
+          17110,
+          17370,
+          34,
+          39
+        ],
+        [
+          17370,
+          17710,
+          40,
+          46
+        ],
+        [
+          17710,
+          17930,
+          47,
+          49
+        ],
+        [
+          17930,
+          18150,
+          50,
+          54
+        ],
+        [
+          18150,
+          18310,
+          55,
+          57
+        ],
+        [
+          18310,
+          18480,
+          58,
+          60
+        ],
+        [
+          18480,
+          18770,
+          61,
+          70
+        ],
+        [
+          19140,
+          19270,
+          71,
+          74
+        ],
+        [
+          19270,
+          19419,
+          75,
+          79
+        ],
+        [
+          19419,
+          19659,
+          80,
+          87
+        ],
+        [
+          19659,
+          19958,
+          88,
+          97
+        ],
+        [
+          19958,
+          20097,
+          98,
+          101
+        ],
+        [
+          20097,
+          20237,
+          102,
+          105
+        ],
+        [
+          20237,
+          20885,
+          106,
+          118
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 4,
+      "sp": "A",
+      "text": "What should I tell the other members?",
+      "s": 21305,
+      "e": 22915,
+      "p": 23340,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          21305,
+          21545,
+          0,
+          4
+        ],
+        [
+          21545,
+          21785,
+          5,
+          11
+        ],
+        [
+          21785,
+          21945,
+          12,
+          13
+        ],
+        [
+          21945,
+          22115,
+          14,
+          18
+        ],
+        [
+          22115,
+          22245,
+          19,
+          22
+        ],
+        [
+          22245,
+          22535,
+          23,
+          28
+        ],
+        [
+          22535,
+          22915,
+          29,
+          37
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 5,
+      "sp": "B",
+      "text": "Say that the original room is unavailable and the new plan hasn't been confirmed yet.",
+      "s": 23340,
+      "e": 27755,
+      "p": 28185,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          23340,
+          23510,
+          0,
+          3
+        ],
+        [
+          23510,
+          23689,
+          4,
+          8
+        ],
+        [
+          23689,
+          23839,
+          9,
+          12
+        ],
+        [
+          23839,
+          24597,
+          13,
+          21
+        ],
+        [
+          24597,
+          24747,
+          22,
+          26
+        ],
+        [
+          24747,
+          24867,
+          27,
+          29
+        ],
+        [
+          24867,
+          25535,
+          30,
+          41
+        ],
+        [
+          25900,
+          26139,
+          42,
+          45
+        ],
+        [
+          26139,
+          26379,
+          46,
+          49
+        ],
+        [
+          26379,
+          26538,
+          50,
+          53
+        ],
+        [
+          26538,
+          26728,
+          54,
+          58
+        ],
+        [
+          26728,
+          26947,
+          59,
+          65
+        ],
+        [
+          26947,
+          27147,
+          66,
+          70
+        ],
+        [
+          27147,
+          27536,
+          71,
+          80
+        ],
+        [
+          27536,
+          27755,
+          81,
+          85
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 5,
+      "sp": "B",
+      "text": "Don't say the event is cancelled.",
+      "s": 28185,
+      "e": 29670,
+      "p": 30100,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          28185,
+          28334,
+          0,
+          5
+        ],
+        [
+          28334,
+          28474,
+          6,
+          9
+        ],
+        [
+          28474,
+          28643,
+          10,
+          13
+        ],
+        [
+          28643,
+          29002,
+          14,
+          19
+        ],
+        [
+          29002,
+          29172,
+          20,
+          22
+        ],
+        [
+          29172,
+          29670,
+          23,
+          33
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 6,
+      "sp": "A",
+      "text": "Shall we ask the organiser for another update?",
+      "s": 30100,
+      "e": 32420,
+      "p": 32840,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          30100,
+          30420,
+          0,
+          5
+        ],
+        [
+          30420,
+          30650,
+          6,
+          8
+        ],
+        [
+          30650,
+          30830,
+          9,
+          12
+        ],
+        [
+          30830,
+          31000,
+          13,
+          16
+        ],
+        [
+          31000,
+          31440,
+          17,
+          26
+        ],
+        [
+          31440,
+          31630,
+          27,
+          30
+        ],
+        [
+          31630,
+          32040,
+          31,
+          38
+        ],
+        [
+          32040,
+          32420,
+          39,
+          46
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 7,
+      "sp": "B",
+      "text": "Yes.",
+      "s": 32840,
+      "e": 33295,
+      "p": 33725,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          32840,
+          33295,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 7,
+      "sp": "B",
+      "text": "Then we can share the confirmed details.",
+      "s": 33725,
+      "e": 35885,
+      "p": 36084,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          33725,
+          33885,
+          0,
+          4
+        ],
+        [
+          33885,
+          34095,
+          5,
+          7
+        ],
+        [
+          34095,
+          34295,
+          8,
+          11
+        ],
+        [
+          34295,
+          34565,
+          12,
+          17
+        ],
+        [
+          34565,
+          34735,
+          18,
+          21
+        ],
+        [
+          34735,
+          35275,
+          22,
+          31
+        ],
+        [
+          35275,
+          35885,
+          32,
+          40
+        ]
+      ]
+    }
+  ],
+  "title": "P-B1-07-MODEL-01",
+  "accent": "US",
+  "mode": "dialogue",
+  "audio_filename": "p-b1-07-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "US",
+      "id": "us-male-1",
+      "name": "Daniel",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    },
+    {
+      "slot": "B",
+      "accent": "US",
+      "id": "us-female-1",
+      "name": "Sophia",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T09:35:06.064Z"
+}
