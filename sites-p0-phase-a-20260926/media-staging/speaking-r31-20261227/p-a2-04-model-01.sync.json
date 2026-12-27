@@ -1,0 +1,580 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798359753691,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 22748,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.808,
+  "wordConfidence": "medium",
+  "turnCount": 6,
+  "parsedSentenceCount": 11,
+  "detectedIslandCount": 12,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 9,
+  "wordReliableCount": 11,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 11,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.117,
+  "subsplitCount": 2,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Which activity should I try? Painting or pottery?",
+      "s": 5,
+      "e": 4650,
+      "p": 5085,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "Painting is cheaper. It's five pounds, and pottery is eight.",
+      "s": 5085,
+      "e": 9120,
+      "p": 9555,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Is painting shorter, too?",
+      "s": 9555,
+      "e": 11555,
+      "p": 11990,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "Yes. It's forty-five minutes. Pottery lasts an hour.",
+      "s": 11990,
+      "e": 15670,
+      "p": 16095,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "I've only got six pounds, so I'll choose painting.",
+      "s": 16095,
+      "e": 19940,
+      "p": 20365,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        8
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "Good idea. It starts at ten.",
+      "s": 20365,
+      "e": 22625,
+      "p": 22748,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9,
+        10
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Which activity should I try?",
+      "s": 5,
+      "e": 2190,
+      "p": 2630,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5,
+          274,
+          0,
+          5
+        ],
+        [
+          274,
+          1342,
+          6,
+          14
+        ],
+        [
+          1342,
+          1621,
+          15,
+          21
+        ],
+        [
+          1621,
+          1881,
+          22,
+          23
+        ],
+        [
+          1881,
+          2190,
+          24,
+          28
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "Painting or pottery?",
+      "s": 2630,
+      "e": 4650,
+      "p": 5085,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          2630,
+          3160,
+          0,
+          8
+        ],
+        [
+          3160,
+          3530,
+          9,
+          11
+        ],
+        [
+          3530,
+          4650,
+          12,
+          20
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "Painting is cheaper.",
+      "s": 5085,
+      "e": 6360,
+      "p": 6780,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5085,
+          5593,
+          0,
+          8
+        ],
+        [
+          5593,
+          5832,
+          9,
+          11
+        ],
+        [
+          5832,
+          6360,
+          12,
+          20
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "It's five pounds, and pottery is eight.",
+      "s": 6780,
+      "e": 9120,
+      "p": 9555,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6780,
+          7040,
+          0,
+          4
+        ],
+        [
+          7040,
+          7290,
+          5,
+          9
+        ],
+        [
+          7290,
+          7650,
+          10,
+          17
+        ],
+        [
+          7650,
+          7880,
+          18,
+          21
+        ],
+        [
+          7880,
+          8530,
+          22,
+          29
+        ],
+        [
+          8530,
+          8780,
+          30,
+          32
+        ],
+        [
+          8780,
+          9120,
+          33,
+          39
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "Is painting shorter, too?",
+      "s": 9555,
+      "e": 11555,
+      "p": 11990,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          9555,
+          10015,
+          0,
+          2
+        ],
+        [
+          10015,
+          10605,
+          3,
+          11
+        ],
+        [
+          10605,
+          11125,
+          12,
+          20
+        ],
+        [
+          11125,
+          11555,
+          21,
+          25
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "Yes.",
+      "s": 11990,
+      "e": 12184,
+      "p": 12184,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          11990,
+          12184,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "It's forty-five minutes.",
+      "s": 12184,
+      "e": 13955,
+      "p": 14295,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          12184,
+          12454,
+          0,
+          4
+        ],
+        [
+          12454,
+          13495,
+          5,
+          15
+        ],
+        [
+          13495,
+          13955,
+          16,
+          24
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "B",
+      "text": "Pottery lasts an hour.",
+      "s": 14295,
+      "e": 15670,
+      "p": 16095,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          14295,
+          14803,
+          0,
+          7
+        ],
+        [
+          14803,
+          15112,
+          8,
+          13
+        ],
+        [
+          15112,
+          15341,
+          14,
+          16
+        ],
+        [
+          15341,
+          15670,
+          17,
+          22
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 4,
+      "sp": "A",
+      "text": "I've only got six pounds, so I'll choose painting.",
+      "s": 16095,
+      "e": 19940,
+      "p": 20365,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          16095,
+          16345,
+          0,
+          4
+        ],
+        [
+          16345,
+          16795,
+          5,
+          9
+        ],
+        [
+          16795,
+          17175,
+          10,
+          13
+        ],
+        [
+          17175,
+          17465,
+          14,
+          17
+        ],
+        [
+          17590,
+          18215,
+          18,
+          25
+        ],
+        [
+          18550,
+          18720,
+          26,
+          28
+        ],
+        [
+          18720,
+          18940,
+          29,
+          33
+        ],
+        [
+          18940,
+          19280,
+          34,
+          40
+        ],
+        [
+          19280,
+          19940,
+          41,
+          50
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 5,
+      "sp": "B",
+      "text": "Good idea.",
+      "s": 20365,
+      "e": 21040,
+      "p": 21470,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          20365,
+          20643,
+          0,
+          4
+        ],
+        [
+          20643,
+          21040,
+          5,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 5,
+      "sp": "B",
+      "text": "It starts at ten.",
+      "s": 21470,
+      "e": 22625,
+      "p": 22748,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          21470,
+          21749,
+          0,
+          2
+        ],
+        [
+          21749,
+          22067,
+          3,
+          9
+        ],
+        [
+          22067,
+          22326,
+          10,
+          12
+        ],
+        [
+          22326,
+          22625,
+          13,
+          17
+        ]
+      ]
+    }
+  ],
+  "title": "P-A2-04-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a2-04-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-girl",
+      "name": "Lily",
+      "role": "Bé gái (8–10 tuổi)",
+      "voice_model": "Zephyr",
+      "pitch_profile": "Cao · Trẻ em"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "created_at": "2026-12-27T08:21:59.016Z"
+}

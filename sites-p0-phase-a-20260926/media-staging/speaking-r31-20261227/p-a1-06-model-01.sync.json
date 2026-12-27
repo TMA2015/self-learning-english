@@ -1,0 +1,429 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798354047288,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 12394,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.82,
+  "wordConfidence": "medium",
+  "turnCount": 5,
+  "parsedSentenceCount": 8,
+  "detectedIslandCount": 8,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 8,
+  "wordReliableCount": 8,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 8,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.165,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Excuse me. Where's the library?",
+      "s": 0,
+      "e": 2225,
+      "p": 2655,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "Go straight to the noticeboard. Then turn left.",
+      "s": 2655,
+      "e": 5850,
+      "p": 6280,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Left at the noticeboard?",
+      "s": 6280,
+      "e": 7685,
+      "p": 8120,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "Yes. The library is next to the music room.",
+      "s": 8120,
+      "e": 10970,
+      "p": 11385,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "Thank you very much.",
+      "s": 11385,
+      "e": 12390,
+      "p": 12394,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Excuse me.",
+      "s": 0,
+      "e": 795,
+      "p": 1230,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          457,
+          0,
+          6
+        ],
+        [
+          457,
+          795,
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "Where's the library?",
+      "s": 1230,
+      "e": 2225,
+      "p": 2655,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          1230,
+          1389,
+          0,
+          7
+        ],
+        [
+          1389,
+          1548,
+          8,
+          11
+        ],
+        [
+          1548,
+          2225,
+          12,
+          20
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "Go straight to the noticeboard.",
+      "s": 2655,
+      "e": 4370,
+      "p": 4800,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          2655,
+          2904,
+          0,
+          2
+        ],
+        [
+          2904,
+          3253,
+          3,
+          11
+        ],
+        [
+          3253,
+          3453,
+          12,
+          14
+        ],
+        [
+          3453,
+          3602,
+          15,
+          18
+        ],
+        [
+          3602,
+          4370,
+          19,
+          31
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "Then turn left.",
+      "s": 4800,
+      "e": 5850,
+      "p": 6280,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4800,
+          5130,
+          0,
+          4
+        ],
+        [
+          5130,
+          5480,
+          5,
+          9
+        ],
+        [
+          5480,
+          5850,
+          10,
+          15
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "Left at the noticeboard?",
+      "s": 6280,
+      "e": 7685,
+      "p": 8120,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6280,
+          6581,
+          0,
+          4
+        ],
+        [
+          6581,
+          6812,
+          5,
+          7
+        ],
+        [
+          6812,
+          7023,
+          8,
+          11
+        ],
+        [
+          7023,
+          7685,
+          12,
+          24
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "Yes.",
+      "s": 8120,
+      "e": 8535,
+      "p": 8985,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          8120,
+          8535,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "The library is next to the music room.",
+      "s": 8985,
+      "e": 10970,
+      "p": 11385,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          8985,
+          9135,
+          0,
+          3
+        ],
+        [
+          9135,
+          9593,
+          4,
+          11
+        ],
+        [
+          9593,
+          9773,
+          12,
+          14
+        ],
+        [
+          9773,
+          9982,
+          15,
+          19
+        ],
+        [
+          9982,
+          10172,
+          20,
+          22
+        ],
+        [
+          10172,
+          10381,
+          23,
+          26
+        ],
+        [
+          10381,
+          10731,
+          27,
+          32
+        ],
+        [
+          10731,
+          10970,
+          33,
+          38
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 4,
+      "sp": "A",
+      "text": "Thank you very much.",
+      "s": 11385,
+      "e": 12390,
+      "p": 12394,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          11385,
+          11644,
+          0,
+          5
+        ],
+        [
+          11644,
+          11823,
+          6,
+          9
+        ],
+        [
+          11823,
+          12151,
+          10,
+          14
+        ],
+        [
+          12151,
+          12390,
+          15,
+          20
+        ]
+      ]
+    }
+  ],
+  "title": "P-A1-06-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a1-06-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "created_at": "2026-12-27T06:47:05.974Z"
+}

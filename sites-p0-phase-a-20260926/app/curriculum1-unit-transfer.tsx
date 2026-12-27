@@ -6,10 +6,10 @@ import {stage3TransferForUnit} from '../domain/curriculum2-stage3-delivery';
 import {Stage3TransferPractice} from './curriculum2-stage3-practice';
 
 type Task=(typeof approved.tasks)[number];
-export function UnitTransferPractice({unitId,projectionVersion}:{unitId:string;projectionVersion?:string}){
+export function UnitTransferPractice({unitId,projectionVersion,showVi=false}:{unitId:string;projectionVersion?:string;showVi?:boolean}){
  if(!curriculum1BindingFor(projectionVersion))return null;
  const stage3=stage3TransferForUnit(unitId,projectionVersion);
- if(stage3)return <Stage3TransferPractice key={stage3.id+'@'+projectionVersion} task={stage3}/>;
+ if(stage3)return <Stage3TransferPractice key={stage3.id+'@'+projectionVersion} task={stage3} projectionVersion={projectionVersion} showVi={showVi}/>;
  const task=approved.tasks.find(t=>t.unit===unitId);
  if(unitId==='C2-U10')return <section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>The reviewed report and separate interview are not available for practice yet. Writing delivery and validated review are pending. No score.</p></section>;
  return task?<Transfer key={task.id+'@'+projectionVersion} task={task}/>:null;

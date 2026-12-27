@@ -2,6 +2,7 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import Home from '../app/home-client';
 import active from '../content/active-curriculum.json';
+import {formativeCatalog} from '../domain/speaking-formative-r31';
 const __FW_BROWS_ERRORS:string[]=[];
 window.addEventListener('error',e=>__FW_BROWS_ERRORS.push(String(e.error?.stack??e.message).slice(0,900)));
 window.addEventListener('unhandledrejection',e=>__FW_BROWS_ERRORS.push(String(e.reason?.stack??e.reason).slice(0,900)));
@@ -132,7 +133,7 @@ const skillOverview=async()=>{
   await click(label,'nav[aria-label="Main navigation"] button.nav-item');
   if(isMobile)await wait(()=>!document.querySelector('aside.sidebar.open'),'mobile sidebar closes');
  };
- const expected:[string,number][]=['Grammar','Vocabulary','Reading','Writing','Listening','Speaking','Pronunciation'].map(skill=>[skill,active.lessons.filter(lesson=>lesson.module===skill.toLowerCase()).length]);
+ const expected:[string,number][]=['Grammar','Vocabulary','Reading','Writing','Listening','Speaking','Pronunciation'].map(skill=>[skill,active.lessons.filter(lesson=>lesson.module===skill.toLowerCase()).length+formativeCatalog(active.schema_version).filter(lesson=>lesson.module===skill.toLowerCase()).length]);
  const assertOverview=async(label:string,count:number)=>{
   await wait(()=>text(document.querySelector('.page-heading h1'))===label,label+' skill title');
   await wait(()=>text(document.querySelector('.page-heading p'))===count+' lessons available',label+' skill count');
@@ -169,6 +170,24 @@ const skillOverview=async()=>{
  await assertOverview(...expected[0]);
  for(const [skill,count] of expected.slice(1)){
   await selectTab(skill);await assertOverview(skill,count);
+  if(skill==='Speaking'){
+   const first=formativeCatalog(active.schema_version)[0];
+   if(first){
+    const state=()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>/academic-attempts|mastery|evidence|learning-state/i.test(k)).sort());
+    const before=state();
+    const card=[...document.querySelectorAll<HTMLButtonElement>('.foundation-catalog button')].find(b=>text(b.querySelector('.foundation-lesson-id'))===first.id);
+    if(!card)throw Error('Formative Speaking missing from actual catalog');
+    card.click();await wait(()=>!!document.querySelector('.sle-r31 .stepper'),'new Speaking Golden view');
+    (document.querySelectorAll<HTMLButtonElement>('.sle-r31 .stepper button')[1]).click();
+    await wait(()=>!!document.querySelector('[aria-label="Formative speaking check"] input[type=radio]'),'unscored inline Check');
+    (document.querySelector<HTMLInputElement>('[aria-label="Formative speaking check"] input[type=radio]')!).click();
+    await wait(()=>!!document.querySelector('.sle-r31 .q-feedback'),'formative feedback after choice');
+    if(button('Submit my work')||state()!==before)throw Error('Formative Speaking must not save objective attempts or scores');
+    (document.querySelector<HTMLButtonElement>('.sle-r31 .breadcrumb button')!).click();
+    await assertOverview(skill,count);
+   }
+  }
+
  }
  await selectTab('Writing');
  await assertOverview(...expected.find(([skill])=>skill==='Writing')!);

@@ -1,0 +1,547 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798359898651,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 18762,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.796,
+  "wordConfidence": "medium",
+  "turnCount": 6,
+  "parsedSentenceCount": 9,
+  "detectedIslandCount": 9,
+  "rejectedNoiseCount": 1,
+  "rmsSegmentCount": 7,
+  "wordReliableCount": 8,
+  "sentenceFallbackCount": 1,
+  "verifiedSentenceCount": 9,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.18,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Have you ever made a poster for a club?",
+      "s": 0,
+      "e": 2145,
+      "p": 2575,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "Yes, I have. I made one last term at the library club.",
+      "s": 2575,
+      "e": 6020,
+      "p": 6955,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Have you finished our new poster yet?",
+      "s": 6955,
+      "e": 8800,
+      "p": 9405,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        3
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "Not yet. I've already written the title, but I haven't added the pictures.",
+      "s": 9405,
+      "e": 14105,
+      "p": 14545,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4,
+        5
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "When are you going to add them?",
+      "s": 14545,
+      "e": 15765,
+      "p": 16205,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "This afternoon. Then we can check it together.",
+      "s": 16205,
+      "e": 18760,
+      "p": 18762,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7,
+        8
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Have you ever made a poster for a club?",
+      "s": 0,
+      "e": 2145,
+      "p": 2575,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          239,
+          0,
+          4
+        ],
+        [
+          239,
+          509,
+          5,
+          8
+        ],
+        [
+          509,
+          828,
+          9,
+          13
+        ],
+        [
+          828,
+          1038,
+          14,
+          18
+        ],
+        [
+          1038,
+          1227,
+          19,
+          20
+        ],
+        [
+          1227,
+          1536,
+          21,
+          27
+        ],
+        [
+          1536,
+          1716,
+          28,
+          31
+        ],
+        [
+          1716,
+          1876,
+          32,
+          33
+        ],
+        [
+          1876,
+          2145,
+          34,
+          39
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "B",
+      "text": "Yes, I have.",
+      "s": 2575,
+      "e": 3695,
+      "p": 3805,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          2575,
+          2945,
+          0,
+          4
+        ],
+        [
+          2945,
+          3245,
+          5,
+          6
+        ],
+        [
+          3245,
+          3695,
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "I made one last term at the library club.",
+      "s": 3805,
+      "e": 6020,
+      "p": 6955,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          3805,
+          3965,
+          0,
+          1
+        ],
+        [
+          3965,
+          4166,
+          2,
+          6
+        ],
+        [
+          4166,
+          4346,
+          7,
+          10
+        ],
+        [
+          4346,
+          4527,
+          11,
+          15
+        ],
+        [
+          4527,
+          4727,
+          16,
+          20
+        ],
+        [
+          4727,
+          4897,
+          21,
+          23
+        ],
+        [
+          4897,
+          5108,
+          24,
+          27
+        ],
+        [
+          5108,
+          5779,
+          28,
+          35
+        ],
+        [
+          5779,
+          6020,
+          36,
+          41
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 2,
+      "sp": "A",
+      "text": "Have you finished our new poster yet?",
+      "s": 6955,
+      "e": 8800,
+      "p": 9405,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6955,
+          7164,
+          0,
+          4
+        ],
+        [
+          7164,
+          7374,
+          5,
+          8
+        ],
+        [
+          7374,
+          7743,
+          9,
+          17
+        ],
+        [
+          7743,
+          7932,
+          18,
+          21
+        ],
+        [
+          7932,
+          8162,
+          22,
+          25
+        ],
+        [
+          8162,
+          8521,
+          26,
+          32
+        ],
+        [
+          8521,
+          8800,
+          33,
+          37
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 3,
+      "sp": "B",
+      "text": "Not yet.",
+      "s": 9405,
+      "e": 10080,
+      "p": 10505,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          9405,
+          9723,
+          0,
+          3
+        ],
+        [
+          9723,
+          10080,
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "I've already written the title, but I haven't added the pictures.",
+      "s": 10505,
+      "e": 14105,
+      "p": 14545,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 6,
+      "ti": 4,
+      "sp": "A",
+      "text": "When are you going to add them?",
+      "s": 14545,
+      "e": 15765,
+      "p": 16205,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          14545,
+          14755,
+          0,
+          4
+        ],
+        [
+          14755,
+          14925,
+          5,
+          8
+        ],
+        [
+          14925,
+          15075,
+          9,
+          12
+        ],
+        [
+          15075,
+          15205,
+          13,
+          18
+        ],
+        [
+          15205,
+          15335,
+          19,
+          21
+        ],
+        [
+          15335,
+          15525,
+          22,
+          25
+        ],
+        [
+          15525,
+          15765,
+          26,
+          31
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 5,
+      "sp": "B",
+      "text": "This afternoon.",
+      "s": 16205,
+      "e": 17115,
+      "p": 17555,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          16205,
+          16435,
+          0,
+          4
+        ],
+        [
+          16435,
+          17115,
+          5,
+          15
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 5,
+      "sp": "B",
+      "text": "Then we can check it together.",
+      "s": 17555,
+      "e": 18760,
+      "p": 18762,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          17555,
+          17724,
+          0,
+          4
+        ],
+        [
+          17724,
+          17884,
+          5,
+          7
+        ],
+        [
+          17884,
+          18043,
+          8,
+          11
+        ],
+        [
+          18043,
+          18232,
+          12,
+          17
+        ],
+        [
+          18232,
+          18362,
+          18,
+          20
+        ],
+        [
+          18362,
+          18760,
+          21,
+          30
+        ]
+      ]
+    }
+  ],
+  "title": "P-A2-07-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a2-07-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-girl",
+      "name": "Lily",
+      "role": "Bé gái (8–10 tuổi)",
+      "voice_model": "Zephyr",
+      "pitch_profile": "Cao · Trẻ em"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-boy",
+      "name": "Leo",
+      "role": "Bé trai (8–10 tuổi)",
+      "voice_model": "Puck",
+      "pitch_profile": "Cao · Trẻ em"
+    }
+  ],
+  "created_at": "2026-12-27T08:24:25.539Z"
+}

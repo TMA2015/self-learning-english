@@ -1,6 +1,7 @@
 'use client';
 import {useMemo} from 'react';
 import type {AcademicAttempt} from '../domain/academic';
+import {formativeLesson,formativeSupplement} from '../domain/speaking-formative-r31';
 import {UnitTransferPractice} from './curriculum1-unit-transfer';
 import {LessonProgressMark} from './lesson-progress-mark';
 import {a2Unit10TransferSummary} from '../domain/a2-u10-transfer-summary';
@@ -14,6 +15,7 @@ import {
 type Props={
  lessons:UnitCatalogLesson[];
  projectionVersion?:string;
+ showVi?:boolean;
  attempts:AcademicAttempt[];
  courseOrder:string[];
  level:UnitLevel;
@@ -28,7 +30,7 @@ type Props={
  * Uses the SAME canonical player, attempts, rubrics and audio as Skill Library.
  * The Unit screen never writes a second learner-progress record.
  */
-export function UnitBrowser({lessons,projectionVersion,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson}:Props){
+export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson}:Props){
  const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder,projectionVersion),[lessons,courseOrder,projectionVersion]);
  const selected=guide.units.find(u=>u.id===selectedId)??null;
  const levelUnits=guide.units.filter(u=>u.level===level);
@@ -107,7 +109,8 @@ export function UnitBrowser({lessons,projectionVersion,attempts,courseOrder,leve
    <p><strong>Suggested next step:</strong> {transfer.nextAction}</p>
    <small>{transfer.boundary}</small>
   </section>}
-  {selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')?<section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>Open WRI-C2-05 below. It is the same transfer task, with one saved history and no separate Listening score.</p></section>:<UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion}/>}
+  {selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')?<section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>Open WRI-C2-05 below. It is the same transfer task, with one saved history and no separate Listening score.</p></section>:<UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion} showVi={showVi}/>}
+  {selected.id==='A2-U05'&&formativeSupplement(selected.id,projectionVersion)&&<section className="panel"><h3>Optional Speaking rehearsal</h3><p>Change a confirmed study meeting in Speaking Role-play.</p><button type="button" className="secondary-button" disabled={disabled} onClick={()=>onOpenLesson('SPE-A2-01')}>Open Speaking · change a confirmed study meeting</button></section>}
   <div className="unit-detail-grid">
    <section className="panel unit-lesson-list" aria-label={'Lessons in '+selected.id}>
     <h3>Study in a suggested order</h3>
@@ -118,7 +121,7 @@ export function UnitBrowser({lessons,projectionVersion,attempts,courseOrder,leve
       const latest=latestAttemptForLesson(attempts,item.id);
       return <div className="unit-lesson-row" key={item.id}>
        <div className="unit-lesson-info">
-        <span className="unit-lesson-status-head"><span className="unit-card-id">LESSON {index+1} · {item.id}</span><LessonProgressMark {...progress}/></span>
+        <span className="unit-lesson-status-head"><span className="unit-card-id">LESSON {index+1} · {item.id}</span>{formativeLesson(item.id,projectionVersion)?<span className="muted">Unscored practice</span>:<LessonProgressMark {...progress}/>}</span>
         <strong>{item.title}</strong>
         <small>{item.module} · {item.minutes} min · {attemptStatusLabel(latest)}
          {progress.hasDraft&&progress.kind==='submitted'?' · previous submission also saved':''}

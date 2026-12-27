@@ -1,0 +1,973 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798351464451,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 58668,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.803,
+  "wordConfidence": "medium",
+  "turnCount": 9,
+  "parsedSentenceCount": 16,
+  "detectedIslandCount": 26,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 16,
+  "wordReliableCount": 11,
+  "sentenceFallbackCount": 5,
+  "verifiedSentenceCount": 16,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.115,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "We all want beginners to have enough time to finish a repair. Lee, which format would you favour?",
+      "s": 0,
+      "e": 6035,
+      "p": 6470,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "One longer session, if we can use the room after school. Changing rooms halfway through would be awkward.",
+      "s": 6470,
+      "e": 12830,
+      "p": 13245,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "So your preference depends on keeping the same room. Noor, we haven't heard your view yet.",
+      "s": 13245,
+      "e": 18690,
+      "p": 19125,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4,
+        5
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "C",
+      "text": "I'd prefer two shorter sessions. Some pupils can't stay for a long session, but they could come twice.",
+      "s": 19125,
+      "e": 25740,
+      "p": 26170,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "When you say twice, do you mean the same pupils attend both sessions, or people choose one?",
+      "s": 26170,
+      "e": 32400,
+      "p": 32815,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        8
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "C",
+      "text": "The same pupils attend both, so they can finish what they start.",
+      "s": 32815,
+      "e": 36155,
+      "p": 36580,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "Right. We agree on time to finish, but not on how to organise it. Could we check room availability and pupils' availability before choosing?",
+      "s": 36580,
+      "e": 45415,
+      "p": 45845,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "Yes, I'd consider two sessions if we can't keep the room for one longer session.",
+      "s": 45845,
+      "e": 51200,
+      "p": 51625,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        13
+      ]
+    },
+    {
+      "i": 8,
+      "sp": "A",
+      "text": "That's conditional support, not a final decision. I'll ask the club leader to check the room and come back to the group.",
+      "s": 51625,
+      "e": 58665,
+      "p": 58668,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        14,
+        15
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "We all want beginners to have enough time to finish a repair.",
+      "s": 0,
+      "e": 3655,
+      "p": 4075,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          299,
+          0,
+          2
+        ],
+        [
+          299,
+          529,
+          3,
+          6
+        ],
+        [
+          529,
+          759,
+          7,
+          11
+        ],
+        [
+          759,
+          1297,
+          12,
+          21
+        ],
+        [
+          1297,
+          1577,
+          22,
+          24
+        ],
+        [
+          1577,
+          1796,
+          25,
+          29
+        ],
+        [
+          1796,
+          2196,
+          30,
+          36
+        ],
+        [
+          2196,
+          2385,
+          37,
+          41
+        ],
+        [
+          2385,
+          2545,
+          42,
+          44
+        ],
+        [
+          2670,
+          3032,
+          45,
+          51
+        ],
+        [
+          3032,
+          3243,
+          52,
+          53
+        ],
+        [
+          3243,
+          3655,
+          54,
+          61
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "Lee, which format would you favour?",
+      "s": 4075,
+      "e": 6035,
+      "p": 6470,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4075,
+          4435,
+          0,
+          4
+        ],
+        [
+          4435,
+          4735,
+          5,
+          10
+        ],
+        [
+          4735,
+          5225,
+          11,
+          17
+        ],
+        [
+          5225,
+          5425,
+          18,
+          23
+        ],
+        [
+          5425,
+          5645,
+          24,
+          27
+        ],
+        [
+          5645,
+          6035,
+          28,
+          35
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "One longer session, if we can use the room after school.",
+      "s": 6470,
+      "e": 9740,
+      "p": 10165,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6470,
+          6769,
+          0,
+          3
+        ],
+        [
+          6769,
+          7287,
+          4,
+          10
+        ],
+        [
+          7287,
+          7815,
+          11,
+          19
+        ],
+        [
+          8005,
+          8216,
+          20,
+          22
+        ],
+        [
+          8216,
+          8386,
+          23,
+          25
+        ],
+        [
+          8386,
+          8557,
+          26,
+          29
+        ],
+        [
+          8557,
+          8757,
+          30,
+          33
+        ],
+        [
+          8757,
+          8918,
+          34,
+          37
+        ],
+        [
+          8918,
+          9098,
+          38,
+          42
+        ],
+        [
+          9098,
+          9439,
+          43,
+          48
+        ],
+        [
+          9439,
+          9740,
+          49,
+          56
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "Changing rooms halfway through would be awkward.",
+      "s": 10165,
+      "e": 12830,
+      "p": 13245,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10165,
+          10584,
+          0,
+          8
+        ],
+        [
+          10584,
+          10874,
+          9,
+          14
+        ],
+        [
+          10874,
+          11373,
+          15,
+          22
+        ],
+        [
+          11373,
+          11792,
+          23,
+          30
+        ],
+        [
+          11792,
+          12012,
+          31,
+          36
+        ],
+        [
+          12012,
+          12191,
+          37,
+          39
+        ],
+        [
+          12191,
+          12830,
+          40,
+          48
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "So your preference depends on keeping the same room.",
+      "s": 13245,
+      "e": 16390,
+      "p": 16815,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          13245,
+          13495,
+          0,
+          2
+        ],
+        [
+          13495,
+          13754,
+          3,
+          7
+        ],
+        [
+          13754,
+          14433,
+          8,
+          18
+        ],
+        [
+          14433,
+          15122,
+          19,
+          26
+        ],
+        [
+          15122,
+          15362,
+          27,
+          29
+        ],
+        [
+          15362,
+          15751,
+          30,
+          37
+        ],
+        [
+          15751,
+          15941,
+          38,
+          41
+        ],
+        [
+          15941,
+          16150,
+          42,
+          46
+        ],
+        [
+          16150,
+          16390,
+          47,
+          52
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 2,
+      "sp": "A",
+      "text": "Noor, we haven't heard your view yet.",
+      "s": 16815,
+      "e": 18690,
+      "p": 19125,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          16815,
+          17195,
+          0,
+          5
+        ],
+        [
+          17350,
+          17570,
+          6,
+          8
+        ],
+        [
+          17570,
+          17910,
+          9,
+          16
+        ],
+        [
+          17910,
+          18090,
+          17,
+          22
+        ],
+        [
+          18090,
+          18220,
+          23,
+          27
+        ],
+        [
+          18220,
+          18400,
+          28,
+          32
+        ],
+        [
+          18400,
+          18690,
+          33,
+          37
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "C",
+      "text": "I'd prefer two shorter sessions.",
+      "s": 19125,
+      "e": 21285,
+      "p": 21715,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          19125,
+          19345,
+          0,
+          3
+        ],
+        [
+          19345,
+          19875,
+          4,
+          10
+        ],
+        [
+          19875,
+          20175,
+          11,
+          14
+        ],
+        [
+          20175,
+          20765,
+          15,
+          22
+        ],
+        [
+          20765,
+          21285,
+          23,
+          32
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "C",
+      "text": "Some pupils can't stay for a long session, but they could come twice.",
+      "s": 21715,
+      "e": 25740,
+      "p": 26170,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          21715,
+          21915,
+          0,
+          4
+        ],
+        [
+          21915,
+          22485,
+          5,
+          11
+        ],
+        [
+          22485,
+          22755,
+          12,
+          17
+        ],
+        [
+          22755,
+          23065,
+          18,
+          22
+        ],
+        [
+          23065,
+          23285,
+          23,
+          26
+        ],
+        [
+          23285,
+          23505,
+          27,
+          28
+        ],
+        [
+          23505,
+          23765,
+          29,
+          33
+        ],
+        [
+          23765,
+          24195,
+          34,
+          42
+        ],
+        [
+          24570,
+          24720,
+          43,
+          46
+        ],
+        [
+          24720,
+          24980,
+          47,
+          51
+        ],
+        [
+          24980,
+          25250,
+          52,
+          57
+        ],
+        [
+          25250,
+          25470,
+          58,
+          62
+        ],
+        [
+          25470,
+          25740,
+          63,
+          69
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 4,
+      "sp": "A",
+      "text": "When you say twice, do you mean the same pupils attend both sessions, or people choose one?",
+      "s": 26170,
+      "e": 32400,
+      "p": 32815,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 9,
+      "ti": 5,
+      "sp": "C",
+      "text": "The same pupils attend both, so they can finish what they start.",
+      "s": 32815,
+      "e": 36155,
+      "p": 36580,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          32815,
+          33044,
+          0,
+          3
+        ],
+        [
+          33044,
+          33303,
+          4,
+          8
+        ],
+        [
+          33303,
+          33642,
+          9,
+          15
+        ],
+        [
+          33642,
+          34111,
+          16,
+          22
+        ],
+        [
+          34111,
+          34390,
+          23,
+          28
+        ],
+        [
+          34750,
+          34999,
+          29,
+          31
+        ],
+        [
+          34999,
+          35238,
+          32,
+          36
+        ],
+        [
+          35238,
+          35388,
+          37,
+          40
+        ],
+        [
+          35388,
+          35607,
+          41,
+          47
+        ],
+        [
+          35607,
+          35776,
+          48,
+          52
+        ],
+        [
+          35776,
+          35916,
+          53,
+          57
+        ],
+        [
+          35916,
+          36155,
+          58,
+          64
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 6,
+      "sp": "A",
+      "text": "Right.",
+      "s": 36580,
+      "e": 37060,
+      "p": 37485,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          36580,
+          37060,
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 6,
+      "sp": "A",
+      "text": "We agree on time to finish, but not on how to organise it.",
+      "s": 37485,
+      "e": 40990,
+      "p": 41415,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 12,
+      "ti": 6,
+      "sp": "A",
+      "text": "Could we check room availability and pupils' availability before choosing?",
+      "s": 41415,
+      "e": 45415,
+      "p": 45845,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 13,
+      "ti": 7,
+      "sp": "B",
+      "text": "Yes, I'd consider two sessions if we can't keep the room for one longer session.",
+      "s": 45845,
+      "e": 51200,
+      "p": 51625,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 14,
+      "ti": 8,
+      "sp": "A",
+      "text": "That's conditional support, not a final decision.",
+      "s": 51625,
+      "e": 54780,
+      "p": 55210,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          51625,
+          51925,
+          0,
+          6
+        ],
+        [
+          51925,
+          52785,
+          7,
+          18
+        ],
+        [
+          52785,
+          53385,
+          19,
+          27
+        ],
+        [
+          53485,
+          53682,
+          28,
+          31
+        ],
+        [
+          53682,
+          53850,
+          32,
+          33
+        ],
+        [
+          53950,
+          54330,
+          34,
+          39
+        ],
+        [
+          54330,
+          54780,
+          40,
+          49
+        ]
+      ]
+    },
+    {
+      "i": 15,
+      "ti": 8,
+      "sp": "A",
+      "text": "I'll ask the club leader to check the room and come back to the group.",
+      "s": 55210,
+      "e": 58665,
+      "p": 58668,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    }
+  ],
+  "title": "P-B2-08-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-b2-08-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    },
+    {
+      "slot": "C",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "created_at": "2026-12-27T06:02:48.181Z"
+}

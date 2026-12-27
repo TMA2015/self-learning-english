@@ -1,0 +1,43 @@
+{
+  "title": "P-B2-08-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    },
+    {
+      "slot": "C",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: We all want beginners to have enough time to finish a repair. Lee, which format would you favour?\nB: One longer session, if we can use the room after school. Changing rooms halfway through would be awkward.\nA: So your preference depends on keeping the same room. Noor, we haven't heard your view yet.\nC: I'd prefer two shorter sessions. Some pupils can't stay for a long session, but they could come twice.\nA: When you say twice, do you mean the same pupils attend both sessions, or people choose one?\nC: The same pupils attend both, so they can finish what they start.\nA: Right. We agree on time to finish, but not on how to organise it. Could we check room availability and pupils' availability before choosing?\nB: Yes, I'd consider two sessions if we can't keep the room for one longer session.\nA: That's conditional support, not a final decision. I'll ask the club leader to check the room and come back to the group.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-27T06:02:48.181Z"
+}

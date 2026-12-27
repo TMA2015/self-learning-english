@@ -1,5 +1,7 @@
 'use client';
 import {useId,useRef,useState} from 'react';
+import {formativeSupplement,formativeBinding} from '../domain/speaking-formative-r31';
+import {FormativeSpeakingSupplement} from './speaking-practice-r31';
 import {TeachingBlocks} from './teaching-blocks';
 import {routePlaybackComplete} from '../domain/curriculum1-knowledge-projection';
 import {stage3SupportFor,type GuidedSection,type Stage3Transfer} from '../domain/curriculum2-stage3-delivery';
@@ -26,7 +28,7 @@ export function Stage3PostPractice({lessonId,projectionVersion,showVi}:{lessonId
 }
 type Saved={responses:string[][];notes:string;revision:string[];supported:boolean};
 const blank=(task:Stage3Transfer)=>task.steps.map(s=>s.fields.map(()=>''));
-export function Stage3TransferPractice({task,showVi=false}:{task:Stage3Transfer;showVi?:boolean}){
+export function Stage3TransferPractice({task,showVi=false,projectionVersion}:{task:Stage3Transfer;showVi?:boolean;projectionVersion?:string}){
  const id=useId(),player=useRef<HTMLAudioElement|null>(null),started=useRef(false),interrupted=useRef(false);
  const [playing,setPlaying]=useState(false),[verified,setVerified]=useState(false),[audioError,setAudioError]=useState('');
  const [step,setStep]=useState(0),[responses,setResponses]=useState(()=>blank(task)),[aloud,setAloud]=useState(false),[notes,setNotes]=useState(''),[revision,setRevision]=useState(()=>task.revisionFields?.map(()=>'')??[]);
@@ -39,7 +41,8 @@ export function Stage3TransferPractice({task,showVi=false}:{task:Stage3Transfer;
  const canFinish=editing&&(!audio||(verified&&!playing))&&(!saved.length||revision.every(r=>r.trim()));
  function advance(withSupport=false){if(!editing||!canFinish||(!hasResponse&&!withSupport))return;if(withSupport)setSupported(true);if(last){setSaved(old=>[...old,{responses:responses.map(row=>[...row]),notes,revision:[...revision],supported:supported||withSupport||old.length>0}]);setEditing(false);setCompared(false)}else{setStep(n=>n+1);setAloud(false)}}
  function revise(){setEditing(true);setCompared(false);setStep(0);setAloud(false);setSupported(true);setRevision(task.revisionFields?.map(()=> '')??[])}
- return <section className="panel sle-voc-task" aria-label="Independent Unit transfer" data-unit-transfer={task.id}>
+ const optional=task.id==='B2-U08-TRANSFER-01'?formativeSupplement(task.unit,projectionVersion):undefined;const rehearsal=optional?formativeBinding(optional):null;
+ return <>{rehearsal&&<FormativeSpeakingSupplement lesson={rehearsal.lesson} data={rehearsal.data} showVi={showVi}/>}<section className="panel sle-voc-task" aria-label="Independent Unit transfer" data-unit-transfer={task.id}>
   <h3>{task.title}</h3><p>Use the sources and respond in your own words. This is self-practice, not a scored assessment.</p>
   {task.teaching&&<details><summary>Learn the strategy and worked example</summary><Content text={task.teaching} showVi={showVi}/></details>}
   {task.context&&<Content text={task.context} showVi={showVi}/>}
@@ -52,5 +55,5 @@ export function Stage3TransferPractice({task,showVi=false}:{task:Stage3Transfer;
   </>}
   {saved.length>0&&<details><summary>Responses in this session ({saved.length})</summary>{saved.map((v,i)=><article key={i}><strong>Response {i+1} · not assessed{v.supported?' · supported practice':''}</strong>{v.notes&&<p style={{whiteSpace:'pre-wrap'}}>{v.notes}</p>}{v.responses.flat().map((r,j)=><p key={j} style={{whiteSpace:'pre-wrap'}}>{r}</p>)}{v.revision.map((r,j)=><p key={j} style={{whiteSpace:'pre-wrap'}}>{r}</p>)}</article>)}</details>}
   <p className="sle-ms-hint">No automatic score or oral proficiency assessment. Responses remain only while this activity is open; copy them before leaving.</p>
- </section>;
+ </section></>;
 }
