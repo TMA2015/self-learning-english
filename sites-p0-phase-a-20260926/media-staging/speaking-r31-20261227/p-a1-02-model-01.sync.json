@@ -1,0 +1,447 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798353815627,
+  "speed": 1,
+  "periodPauseSec": 0.4,
+  "durationMs": 12396,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.821,
+  "wordConfidence": "medium",
+  "turnCount": 5,
+  "parsedSentenceCount": 8,
+  "detectedIslandCount": 9,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 7,
+  "wordReliableCount": 8,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 8,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.172,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Excuse me. I'm looking for Finn.",
+      "s": 10,
+      "e": 2180,
+      "p": 2615,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "What does he look like?",
+      "s": 2615,
+      "e": 3615,
+      "p": 4045,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "He's wearing a blue jacket. He's got a yellow folder.",
+      "s": 4045,
+      "e": 7405,
+      "p": 7840,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "Is he at the model bridge table?",
+      "s": 7840,
+      "e": 9995,
+      "p": 10435,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "Yes, that's him. Thank you!",
+      "s": 10435,
+      "e": 12395,
+      "p": 12396,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Excuse me.",
+      "s": 10,
+      "e": 785,
+      "p": 890,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10,
+          447,
+          0,
+          6
+        ],
+        [
+          447,
+          785,
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "I'm looking for Finn.",
+      "s": 890,
+      "e": 2180,
+      "p": 2615,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          890,
+          1180,
+          0,
+          3
+        ],
+        [
+          1180,
+          1690,
+          4,
+          11
+        ],
+        [
+          1690,
+          1920,
+          12,
+          15
+        ],
+        [
+          1920,
+          2180,
+          16,
+          21
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "What does he look like?",
+      "s": 2615,
+      "e": 3615,
+      "p": 4045,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          2615,
+          2825,
+          0,
+          4
+        ],
+        [
+          2825,
+          3055,
+          5,
+          9
+        ],
+        [
+          3055,
+          3265,
+          10,
+          12
+        ],
+        [
+          3265,
+          3465,
+          13,
+          17
+        ],
+        [
+          3465,
+          3615,
+          18,
+          23
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 2,
+      "sp": "A",
+      "text": "He's wearing a blue jacket.",
+      "s": 4045,
+      "e": 5765,
+      "p": 6205,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4045,
+          4255,
+          0,
+          4
+        ],
+        [
+          4255,
+          4585,
+          5,
+          12
+        ],
+        [
+          4585,
+          4855,
+          13,
+          14
+        ],
+        [
+          4855,
+          5155,
+          15,
+          19
+        ],
+        [
+          5155,
+          5765,
+          20,
+          27
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "He's got a yellow folder.",
+      "s": 6205,
+      "e": 7405,
+      "p": 7840,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6205,
+          6415,
+          0,
+          4
+        ],
+        [
+          6415,
+          6575,
+          5,
+          8
+        ],
+        [
+          6575,
+          6735,
+          9,
+          10
+        ],
+        [
+          6735,
+          7065,
+          11,
+          17
+        ],
+        [
+          7065,
+          7405,
+          18,
+          25
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "Is he at the model bridge table?",
+      "s": 7840,
+      "e": 9995,
+      "p": 10435,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          7840,
+          8030,
+          0,
+          2
+        ],
+        [
+          8030,
+          8251,
+          3,
+          5
+        ],
+        [
+          8251,
+          8481,
+          6,
+          8
+        ],
+        [
+          8481,
+          8742,
+          9,
+          12
+        ],
+        [
+          8742,
+          9283,
+          13,
+          18
+        ],
+        [
+          9283,
+          9604,
+          19,
+          25
+        ],
+        [
+          9604,
+          9995,
+          26,
+          32
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 4,
+      "sp": "A",
+      "text": "Yes, that's him.",
+      "s": 10435,
+      "e": 11530,
+      "p": 11965,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10435,
+          10855,
+          0,
+          4
+        ],
+        [
+          11060,
+          11280,
+          5,
+          11
+        ],
+        [
+          11280,
+          11530,
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 4,
+      "sp": "A",
+      "text": "Thank you!",
+      "s": 11965,
+      "e": 12395,
+      "p": 12396,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          11965,
+          12215,
+          0,
+          5
+        ],
+        [
+          12215,
+          12395,
+          6,
+          10
+        ]
+      ]
+    }
+  ],
+  "title": "P-A1-02-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a1-02-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "created_at": "2026-12-27T06:42:40.495Z"
+}

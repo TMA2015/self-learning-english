@@ -1,0 +1,595 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798351181279,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 19842,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "acoustic_island_dp",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.773,
+  "wordConfidence": "medium",
+  "turnCount": 7,
+  "parsedSentenceCount": 7,
+  "detectedIslandCount": 9,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 7,
+  "wordReliableCount": 7,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 7,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.068,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Yesterday, we made posters at the art club.",
+      "s": 0,
+      "e": 2935,
+      "p": 3370,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "A",
+      "text": "I was drawing a tree when the lights went out.",
+      "s": 3370,
+      "e": 6115,
+      "p": 6560,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        1
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Our teacher opened the blinds, so we could see again.",
+      "s": 6560,
+      "e": 9400,
+      "p": 9820,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        2
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "A",
+      "text": "Then we moved our tables closer to the windows.",
+      "s": 9820,
+      "e": 12785,
+      "p": 13225,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        3
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "We finished our posters before lunch.",
+      "s": 13225,
+      "e": 15255,
+      "p": 15680,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "Did you lose any of your work?",
+      "s": 15680,
+      "e": 17325,
+      "p": 17750,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "No, luckily, the posters were fine.",
+      "s": 17750,
+      "e": 19840,
+      "p": 19842,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        6
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Yesterday, we made posters at the art club.",
+      "s": 0,
+      "e": 2935,
+      "p": 3370,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          0,
+          739,
+          0,
+          10
+        ],
+        [
+          739,
+          978,
+          11,
+          13
+        ],
+        [
+          978,
+          1278,
+          14,
+          18
+        ],
+        [
+          1278,
+          1777,
+          19,
+          26
+        ],
+        [
+          1777,
+          2066,
+          27,
+          29
+        ],
+        [
+          2066,
+          2336,
+          30,
+          33
+        ],
+        [
+          2336,
+          2626,
+          34,
+          37
+        ],
+        [
+          2626,
+          2935,
+          38,
+          43
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "A",
+      "text": "I was drawing a tree when the lights went out.",
+      "s": 3370,
+      "e": 6115,
+      "p": 6560,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          3370,
+          3570,
+          0,
+          1
+        ],
+        [
+          3570,
+          3750,
+          2,
+          5
+        ],
+        [
+          3750,
+          4110,
+          6,
+          13
+        ],
+        [
+          4110,
+          4310,
+          14,
+          15
+        ],
+        [
+          4310,
+          4560,
+          16,
+          20
+        ],
+        [
+          4885,
+          5105,
+          21,
+          25
+        ],
+        [
+          5105,
+          5285,
+          26,
+          29
+        ],
+        [
+          5285,
+          5535,
+          30,
+          36
+        ],
+        [
+          5535,
+          5765,
+          37,
+          41
+        ],
+        [
+          5765,
+          6115,
+          42,
+          46
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 2,
+      "sp": "A",
+      "text": "Our teacher opened the blinds, so we could see again.",
+      "s": 6560,
+      "e": 9400,
+      "p": 9820,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          6560,
+          6750,
+          0,
+          3
+        ],
+        [
+          6750,
+          7090,
+          4,
+          11
+        ],
+        [
+          7090,
+          7540,
+          12,
+          18
+        ],
+        [
+          7540,
+          7770,
+          19,
+          22
+        ],
+        [
+          7770,
+          8200,
+          23,
+          30
+        ],
+        [
+          8200,
+          8400,
+          31,
+          33
+        ],
+        [
+          8400,
+          8630,
+          34,
+          36
+        ],
+        [
+          8630,
+          8870,
+          37,
+          42
+        ],
+        [
+          8870,
+          9080,
+          43,
+          46
+        ],
+        [
+          9080,
+          9400,
+          47,
+          53
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 3,
+      "sp": "A",
+      "text": "Then we moved our tables closer to the windows.",
+      "s": 9820,
+      "e": 12785,
+      "p": 13225,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          9820,
+          10000,
+          0,
+          4
+        ],
+        [
+          10000,
+          10269,
+          5,
+          7
+        ],
+        [
+          10269,
+          10689,
+          8,
+          13
+        ],
+        [
+          10689,
+          10978,
+          14,
+          17
+        ],
+        [
+          10978,
+          11307,
+          18,
+          24
+        ],
+        [
+          11307,
+          11787,
+          25,
+          31
+        ],
+        [
+          11787,
+          12026,
+          32,
+          34
+        ],
+        [
+          12026,
+          12196,
+          35,
+          38
+        ],
+        [
+          12196,
+          12785,
+          39,
+          47
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 4,
+      "sp": "A",
+      "text": "We finished our posters before lunch.",
+      "s": 13225,
+      "e": 15255,
+      "p": 15680,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          13225,
+          13455,
+          0,
+          2
+        ],
+        [
+          13455,
+          13985,
+          3,
+          11
+        ],
+        [
+          13985,
+          14225,
+          12,
+          15
+        ],
+        [
+          14225,
+          14625,
+          16,
+          23
+        ],
+        [
+          14625,
+          14955,
+          24,
+          30
+        ],
+        [
+          14955,
+          15255,
+          31,
+          37
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 5,
+      "sp": "B",
+      "text": "Did you lose any of your work?",
+      "s": 15680,
+      "e": 17325,
+      "p": 17750,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          15680,
+          15881,
+          0,
+          3
+        ],
+        [
+          15881,
+          16061,
+          4,
+          7
+        ],
+        [
+          16061,
+          16292,
+          8,
+          12
+        ],
+        [
+          16292,
+          16723,
+          13,
+          16
+        ],
+        [
+          16723,
+          16924,
+          17,
+          19
+        ],
+        [
+          16924,
+          17134,
+          20,
+          24
+        ],
+        [
+          17134,
+          17325,
+          25,
+          30
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 6,
+      "sp": "A",
+      "text": "No, luckily, the posters were fine.",
+      "s": 17750,
+      "e": 19840,
+      "p": 19842,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          17750,
+          18100,
+          0,
+          3
+        ],
+        [
+          18315,
+          18777,
+          4,
+          12
+        ],
+        [
+          18777,
+          18977,
+          13,
+          16
+        ],
+        [
+          18977,
+          19368,
+          17,
+          24
+        ],
+        [
+          19368,
+          19539,
+          25,
+          29
+        ],
+        [
+          19539,
+          19840,
+          30,
+          35
+        ]
+      ]
+    }
+  ],
+  "title": "P-A2-02-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a2-02-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "created_at": "2026-12-27T05:58:51.058Z"
+}

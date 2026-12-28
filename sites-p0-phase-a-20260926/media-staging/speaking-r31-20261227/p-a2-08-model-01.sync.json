@@ -1,0 +1,568 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798360003378,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 20372,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.799,
+  "wordConfidence": "medium",
+  "turnCount": 7,
+  "parsedSentenceCount": 11,
+  "detectedIslandCount": 11,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 9,
+  "wordReliableCount": 10,
+  "sentenceFallbackCount": 1,
+  "verifiedSentenceCount": 11,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.246,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Excuse me. Is the shuttle still leaving at ten?",
+      "s": 0,
+      "e": 3215,
+      "p": 3645,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "No, it's delayed. It'll leave at twenty past ten.",
+      "s": 3645,
+      "e": 6835,
+      "p": 7635,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "From stop A as usual?",
+      "s": 7635,
+      "e": 9575,
+      "p": 10005,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "From stop C today. You can still use your shuttle pass.",
+      "s": 10005,
+      "e": 13095,
+      "p": 13540,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "So, ten twenty from stop C, with the same pass?",
+      "s": 13540,
+      "e": 17455,
+      "p": 17900,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "That's right.",
+      "s": 17900,
+      "e": 18275,
+      "p": 18715,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        8
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "Thanks. I'll tell my friend.",
+      "s": 18715,
+      "e": 20370,
+      "p": 20372,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9,
+        10
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Excuse me.",
+      "s": 0,
+      "e": 810,
+      "p": 1230,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          500,
+          0,
+          6
+        ],
+        [
+          500,
+          810,
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "Is the shuttle still leaving at ten?",
+      "s": 1230,
+      "e": 3215,
+      "p": 3645,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          1230,
+          1441,
+          0,
+          2
+        ],
+        [
+          1441,
+          1651,
+          3,
+          6
+        ],
+        [
+          1651,
+          2052,
+          7,
+          14
+        ],
+        [
+          2052,
+          2333,
+          15,
+          20
+        ],
+        [
+          2333,
+          2764,
+          21,
+          28
+        ],
+        [
+          2764,
+          2994,
+          29,
+          31
+        ],
+        [
+          2994,
+          3215,
+          32,
+          36
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "No, it's delayed.",
+      "s": 3645,
+      "e": 5100,
+      "p": 5350,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          3645,
+          4066,
+          0,
+          3
+        ],
+        [
+          4066,
+          4408,
+          4,
+          8
+        ],
+        [
+          4408,
+          5100,
+          9,
+          17
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "It'll leave at twenty past ten.",
+      "s": 5350,
+      "e": 6835,
+      "p": 7635,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5350,
+          5549,
+          0,
+          5
+        ],
+        [
+          5549,
+          5759,
+          6,
+          11
+        ],
+        [
+          5759,
+          5938,
+          12,
+          14
+        ],
+        [
+          5938,
+          6307,
+          15,
+          21
+        ],
+        [
+          6307,
+          6576,
+          22,
+          26
+        ],
+        [
+          6576,
+          6835,
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "From stop A as usual?",
+      "s": 7635,
+      "e": 9575,
+      "p": 10005,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          7635,
+          8025,
+          0,
+          4
+        ],
+        [
+          8025,
+          8395,
+          5,
+          9
+        ],
+        [
+          8395,
+          8665,
+          10,
+          11
+        ],
+        [
+          8665,
+          8925,
+          12,
+          14
+        ],
+        [
+          8925,
+          9575,
+          15,
+          21
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "From stop C today.",
+      "s": 10005,
+      "e": 11275,
+      "p": 11700,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10005,
+          10245,
+          0,
+          4
+        ],
+        [
+          10245,
+          10575,
+          5,
+          9
+        ],
+        [
+          10575,
+          10935,
+          10,
+          11
+        ],
+        [
+          10935,
+          11275,
+          12,
+          18
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "You can still use your shuttle pass.",
+      "s": 11700,
+      "e": 13095,
+      "p": 13540,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          11700,
+          11859,
+          0,
+          3
+        ],
+        [
+          11859,
+          12009,
+          4,
+          7
+        ],
+        [
+          12009,
+          12148,
+          8,
+          13
+        ],
+        [
+          12148,
+          12358,
+          14,
+          17
+        ],
+        [
+          12358,
+          12547,
+          18,
+          22
+        ],
+        [
+          12547,
+          12946,
+          23,
+          30
+        ],
+        [
+          12946,
+          13095,
+          31,
+          36
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 4,
+      "sp": "A",
+      "text": "So, ten twenty from stop C, with the same pass?",
+      "s": 13540,
+      "e": 17455,
+      "p": 17900,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 8,
+      "ti": 5,
+      "sp": "B",
+      "text": "That's right.",
+      "s": 17900,
+      "e": 18275,
+      "p": 18715,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          17900,
+          18068,
+          0,
+          6
+        ],
+        [
+          18068,
+          18275,
+          7,
+          13
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 6,
+      "sp": "A",
+      "text": "Thanks.",
+      "s": 18715,
+      "e": 19150,
+      "p": 19580,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          18715,
+          19150,
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 6,
+      "sp": "A",
+      "text": "I'll tell my friend.",
+      "s": 19580,
+      "e": 20370,
+      "p": 20372,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          19580,
+          19750,
+          0,
+          4
+        ],
+        [
+          19750,
+          19920,
+          5,
+          9
+        ],
+        [
+          19920,
+          20120,
+          10,
+          12
+        ],
+        [
+          20120,
+          20370,
+          13,
+          20
+        ]
+      ]
+    }
+  ],
+  "title": "P-A2-08-MODEL-01",
+  "accent": "US",
+  "mode": "dialogue",
+  "audio_filename": "p-a2-08-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "US",
+      "id": "us-female-1",
+      "name": "Sophia",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "US",
+      "id": "us-male-2",
+      "name": "Liam",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T08:26:11.131Z"
+}

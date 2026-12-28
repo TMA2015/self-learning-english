@@ -1,0 +1,254 @@
+{
+  "record": "SLE-SPEAKING-AUDIO-ACCEPTANCE-20261227",
+  "date": "2026-12-27",
+  "status": "OWNER_AUDIO_QA_PASS_WEBSITE_USE_APPROVED_EXACT_SHA_ONLY",
+  "authority": "Owner message 27 December 2026: đã nghe thử, to, rõ, đủ, karaoke đúng; cho phép sử dụng cả 2 đợt audio trên SLE; P-A1-02 speed 1 accepted, remaining B01 0.9. Prior pilot listening acceptance unchanged.",
+  "scope": "Original audio bytes only; not authorization to merge/deploy or claim runtime QA. No production IDs assigned.",
+  "assetCount": 13,
+  "filesCount": 39,
+  "batch": [
+    {
+      "packet": "SLE-SPE-PILOT-20261227-R1",
+      "sourceSha256": "65ca5dfe6c8c3dec5eca1f1cd49d2abef41e687983516014c7e63df4e68ebb3e",
+      "archive": "SLE audio.7z",
+      "archiveLibraryFileId": "libfile_c472f9d633a08191811530ccfe5dea19",
+      "archiveSha256": "94052b5d64dc1ea84bd979125f072f5ce14bfb1810f3cfdc3a86f032ce3c0d5f",
+      "assetCount": 4,
+      "assets": [
+        {
+          "workKey": "P-A1-05",
+          "speed": 0.9,
+          "durationSec": 20.304,
+          "syncDurationMs": 20262,
+          "renderTurns": 8,
+          "sentences": 13,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a1-05-model-01.mp3": "ad57dd05b141b10dddbd6c09b3127e3320aa1ad8e35bae566d7c60da3e97551e",
+            "p-a1-05-model-01.json": "72238ae17e3c2a5a53f61afba76344dac51b2542acc325684aa8056b75a322b2",
+            "p-a1-05-model-01.sync.json": "0920d617d1ca4d3252b3e85c08b2021b41eed703e5d7f47f953c145665e8659f"
+          },
+          "exactTextAndTimingCheck": "PASS (prior verified checkpoint #8113643320)",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A2-02",
+          "speed": 0.9,
+          "durationSec": 19.872,
+          "syncDurationMs": 19842,
+          "renderTurns": 7,
+          "sentences": 7,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a2-02-model-01.mp3": "5f7cd4bf09c4ed63d42942443b466597fa8c532ba3f06e87945fc288df828207",
+            "p-a2-02-model-01.json": "93beaba0b432b39b71c92211f32579ffb34c770397db3ff7fbb8338d155e30b5",
+            "p-a2-02-model-01.sync.json": "a57a5f9e1ccd014e4b6fde5af31bfab038b8c182e8062f75123b9b76b81b6b1b"
+          },
+          "exactTextAndTimingCheck": "PASS (prior verified checkpoint #8113643320)",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-B2-08",
+          "speed": 0.95,
+          "durationSec": 58.704,
+          "syncDurationMs": 58668,
+          "renderTurns": 9,
+          "sentences": 16,
+          "voiceCount": 3,
+          "mediaFiles": {
+            "p-b2-08-model-01.mp3": "e6df4e26706a9fa9ef98eaac229094ab81a7ed71ecd7dc962c2a5046e000fa39",
+            "p-b2-08-model-01.json": "4cba7fc73467f6788bba390e68cf9bb59a5fd05fb630b12e51d3ab0a98ee1247",
+            "p-b2-08-model-01.sync.json": "1defb38b3c3b880621a55ca9d22d54b8f6f694e5b8500d56f4cb82e0c8d492f2"
+          },
+          "exactTextAndTimingCheck": "PASS (prior verified checkpoint #8113643320)",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-C2-07",
+          "speed": 1,
+          "durationSec": 102.36,
+          "syncDurationMs": 102331,
+          "renderTurns": 16,
+          "sentences": 22,
+          "voiceCount": 4,
+          "mediaFiles": {
+            "p-c2-07-model-01.mp3": "0d85c96b7434f00f329601a9226c41ae9f1b45b1358dc94d069abecadecf658d",
+            "p-c2-07-model-01.json": "2acd6f68a020cddcf187830895a6f4673140be083d1473f6ff870e6425d6c18c",
+            "p-c2-07-model-01.sync.json": "ef191b8f7294811b63f18108db58cfa5fb6dd80bcb4476376be25255d15ef89c"
+          },
+          "exactTextAndTimingCheck": "PASS (prior verified checkpoint #8113643320)",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        }
+      ],
+      "note": "C2 voice E remapped to B, five semantic roles with four synthesised voices."
+    },
+    {
+      "packet": "SLE-SPE-A1A2-B01-20261227-R0",
+      "sourceSha256": "1334e8b7536681593cafcd03eec8b745f8855e0f41793154389a7c12d3e3e40c",
+      "archive": "Đợt 2.zip",
+      "archiveLibraryFileId": "libfile_2d0a9b97d47881919b1cbbe103d374fd",
+      "archiveSha256": "f5a21f116a6031cbc7babe317ff8d102d479416f77eb2bd02058ff232b8475b6",
+      "assetCount": 9,
+      "assets": [
+        {
+          "workKey": "P-A1-02",
+          "speed": 1,
+          "durationSec": 12.432,
+          "syncDurationMs": 12396,
+          "renderTurns": 5,
+          "sentences": 8,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a1-02-model-01.mp3": "9d8afa5b889b5a7d73bb1f103aaeaa239259307a5dab04d50f44d69bd9985dcc",
+            "p-a1-02-model-01.json": "1543daeb3d58a43157663de49c9dcd95c3b2dc968c2d0d31679e8fa728384e26",
+            "p-a1-02-model-01.sync.json": "d69d2a04499c8dcd7cdcb9575d036e7f412768e8dc8ad5612fd470b4b2b258d8"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A1-03",
+          "speed": 0.9,
+          "durationSec": 18.672,
+          "syncDurationMs": 18630,
+          "renderTurns": 7,
+          "sentences": 10,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a1-03-model-01.mp3": "fe2376d1692e2cfbaaffc701d64f61168b2eb37fd8dfed10a5abc3b9b97c9b54",
+            "p-a1-03-model-01.json": "47e933e0e7caad0dd3690eea1a57dbf153f6c58dc81c2ad6957878fd1ae5ecc4",
+            "p-a1-03-model-01.sync.json": "0af7b1a35a673c890531850e909c0ba9052e143126b52167d3955a8a5e87194c"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A1-06",
+          "speed": 0.9,
+          "durationSec": 12.432,
+          "syncDurationMs": 12394,
+          "renderTurns": 5,
+          "sentences": 8,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a1-06-model-01.mp3": "4dfe93c17ed70e22e43ed462562143fe0c419f1d5d83b22e47d3cfe496d3f99c",
+            "p-a1-06-model-01.json": "c4bd97ae7e67254e46c398ff24d199fb4d42e39c764dac9a2e127cb77d591bc2",
+            "p-a1-06-model-01.sync.json": "5888cc255a6add16d1891e74b1b307fd75c9b3f77f873f922c0b942d480d7acb"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A1-07",
+          "speed": 0.9,
+          "durationSec": 13.2,
+          "syncDurationMs": 13154,
+          "renderTurns": 6,
+          "sentences": 9,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a1-07-model-01.mp3": "0ebaf7536de5d323f507ced544fdfb56ec376395737a2dc87f60c110541b421a",
+            "p-a1-07-model-01.json": "88e98b13fddf6f628fea223552a3c5c42ad6ffd8916fd3755b56cb8689a004bb",
+            "p-a1-07-model-01.sync.json": "cc4d4edb236ea81e3259d38e18baf0ced40aac1cb9ec90b70842ee429e30860d"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A1-09",
+          "speed": 0.9,
+          "durationSec": 15.792,
+          "syncDurationMs": 15768,
+          "renderTurns": 6,
+          "sentences": 10,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a1-09-model-01.mp3": "88dba3a8619edc2464a32444ce2afa50002626da2be3c681b4f745f72a5670e5",
+            "p-a1-09-model-01.json": "153aaecd0b9669f64d03de0ada230174982ddd6ec28ad5e4b19c340a505a0116",
+            "p-a1-09-model-01.sync.json": "795752f6018c538e87bf904652da56f06ed7a7bbdaba962c553ec7b91bbb4c26"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A2-03",
+          "speed": 0.9,
+          "durationSec": 25.776,
+          "syncDurationMs": 25744,
+          "renderTurns": 7,
+          "sentences": 11,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a2-03-model-01.mp3": "68f2dc21434949fa533e3c30e0c1a60599a6abebd116f694ca296b1ee39f730c",
+            "p-a2-03-model-01.json": "b388720ffedab5cf8a68d553af681485288f4da677366c655662ebc7e510a6e9",
+            "p-a2-03-model-01.sync.json": "a9b71ba68ee5c3c0b918f1b63f0d7bd66b06eac903c5474d5c5054d0387b53e5"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A2-04",
+          "speed": 0.9,
+          "durationSec": 22.776,
+          "syncDurationMs": 22748,
+          "renderTurns": 6,
+          "sentences": 11,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a2-04-model-01.mp3": "e5e4c120853be9e65fba45a768cc4f55c0192af7de106e34ae066283d45be832",
+            "p-a2-04-model-01.json": "99c93246c83e819715550918ae9d147ff5e8ac16520f273b6586bbd40bdf2cdd",
+            "p-a2-04-model-01.sync.json": "da55a3104bb7808635f5b7e0e45c8b7f3c39b9bebd931b6cca1feb6754b2e1ea"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A2-07",
+          "speed": 0.9,
+          "durationSec": 18.792,
+          "syncDurationMs": 18762,
+          "renderTurns": 6,
+          "sentences": 9,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a2-07-model-01.mp3": "81bd8a060fddce15a9c3227cb4190e1468b98b32a97dbe01917fb04ac910571e",
+            "p-a2-07-model-01.json": "816e6aad2687f4c952e3282548ab07be503c7fbde8c40b1b34452398c711e8b3",
+            "p-a2-07-model-01.sync.json": "484a69270392894f662773e0509bb333f7d060e7eb437c588406a73b60a76b30"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        },
+        {
+          "workKey": "P-A2-08",
+          "speed": 0.9,
+          "durationSec": 20.4,
+          "syncDurationMs": 20372,
+          "renderTurns": 7,
+          "sentences": 11,
+          "voiceCount": 2,
+          "mediaFiles": {
+            "p-a2-08-model-01.mp3": "4e6d65753fb700bb57aff378088eb3e56ecec80662a874ba5750eff9b1d6cf06",
+            "p-a2-08-model-01.json": "7b99fa9427b0ea7ecc287a9db2284110a769113001cf3b24fb6bafeb7a4df91e",
+            "p-a2-08-model-01.sync.json": "c3944bd8cd01dd087e47b82f34d851e8ce2627234dfd770d9c634df22524d863"
+          },
+          "exactTextAndTimingCheck": "PASS",
+          "ownerListeningQA": "PASS",
+          "ownerWebsiteUse": "APPROVED_EXACT_SHA_ONLY"
+        }
+      ],
+      "note": "P-A1-02 speed 1 accepted; rest 0.9. P-A2-05 text-only supplement; no new audio."
+    }
+  ]
+}

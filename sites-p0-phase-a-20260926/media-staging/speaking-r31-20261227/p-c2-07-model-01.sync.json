@@ -1,0 +1,1708 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798351880919,
+  "speed": 1,
+  "periodPauseSec": 0.4,
+  "durationMs": 102331,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.786,
+  "wordConfidence": "medium",
+  "turnCount": 16,
+  "parsedSentenceCount": 22,
+  "detectedIslandCount": 34,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 22,
+  "wordReliableCount": 16,
+  "sentenceFallbackCount": 6,
+  "verifiedSentenceCount": 22,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.116,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "A volunteer told me that a visitor found a marker after being shown where to look. That tells us the demonstration can work with help; it doesn't show that people can find markers unaided.",
+      "s": 5,
+      "e": 11640,
+      "p": 12080,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "I had described the initial results as successful, but I meant the link between each marker and its audio track, not the whole visitor experience. I wouldn't use that wording in the publicity now.",
+      "s": 12080,
+      "e": 23705,
+      "p": 24135,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "C",
+      "text": "We can extend staff-guided demonstrations to the foyer, provided a trained guide stays with each group throughout. The rehearsal-room arrangement continues. Self-guided use still needs separate approval.",
+      "s": 24135,
+      "e": 36330,
+      "p": 36770,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "A",
+      "text": "I'd suggest comparing first-time visitors locating markers with and without an initial explanation in a supervised study. We haven't run that comparison yet.",
+      "s": 36770,
+      "e": 46240,
+      "p": 46675,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7,
+        8
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "C",
+      "text": "It's worth exploring, but I haven't agreed a study design or a date. We shouldn't announce either.",
+      "s": 46675,
+      "e": 51970,
+      "p": 52405,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9,
+        10
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "D",
+      "text": "The accounts aren't necessarily contradictory about the technical result: all eight scans matched their audio tracks under prepared conditions.",
+      "s": 52405,
+      "e": 59610,
+      "p": 60045,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        11
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "D",
+      "text": "The outreach lead has clarified the intended meaning of success.",
+      "s": 60045,
+      "e": 63250,
+      "p": 63690,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        12
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "D",
+      "text": "The technician relays one assisted visitor experience, not a finding about independent use.",
+      "s": 63690,
+      "e": 68485,
+      "p": 68920,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        13
+      ]
+    },
+    {
+      "i": 8,
+      "sp": "D",
+      "text": "I'd remove the broader publicity claims.",
+      "s": 68920,
+      "e": 70500,
+      "p": 70940,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        14
+      ]
+    },
+    {
+      "i": 9,
+      "sp": "D",
+      "text": "The foyer is now authorised for guided demonstrations only if a trained guide stays throughout; the original rehearsal-room arrangement remains.",
+      "s": 70940,
+      "e": 77805,
+      "p": 78240,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        15
+      ]
+    },
+    {
+      "i": 10,
+      "sp": "D",
+      "text": "The proposed study may address independent marker finding, but neither its design nor its timing is agreed.",
+      "s": 78240,
+      "e": 83605,
+      "p": 84055,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        16
+      ]
+    },
+    {
+      "i": 11,
+      "sp": "B",
+      "text": "Does that mean I can use the map by myself as long as a guide is somewhere in the building?",
+      "s": 84055,
+      "e": 88455,
+      "p": 88895,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        17
+      ]
+    },
+    {
+      "i": 12,
+      "sp": "D",
+      "text": "Not at present.",
+      "s": 88895,
+      "e": 89700,
+      "p": 90135,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        18
+      ]
+    },
+    {
+      "i": 13,
+      "sp": "D",
+      "text": "You can try the map with a trained guide who stays with your group in the foyer, or during a staff-guided demonstration in the rehearsal room.",
+      "s": 90135,
+      "e": 95965,
+      "p": 96400,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        19
+      ]
+    },
+    {
+      "i": 14,
+      "sp": "D",
+      "text": "We're still exploring how easily people can use the markers on their own.",
+      "s": 96400,
+      "e": 99470,
+      "p": 99905,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        20
+      ]
+    },
+    {
+      "i": 15,
+      "sp": "D",
+      "text": "We can't promise independent use or a date for it.",
+      "s": 99905,
+      "e": 102250,
+      "p": 102331,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        21
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "A volunteer told me that a visitor found a marker after being shown where to look.",
+      "s": 5,
+      "e": 4930,
+      "p": 5365,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "That tells us the demonstration can work with help; it doesn't show that people can find markers unaided.",
+      "s": 5365,
+      "e": 11640,
+      "p": 12080,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5365,
+          5684,
+          0,
+          4
+        ],
+        [
+          5684,
+          6064,
+          5,
+          10
+        ],
+        [
+          6064,
+          6373,
+          11,
+          13
+        ],
+        [
+          6373,
+          6633,
+          14,
+          17
+        ],
+        [
+          6633,
+          7402,
+          18,
+          31
+        ],
+        [
+          7402,
+          7631,
+          32,
+          35
+        ],
+        [
+          7631,
+          7861,
+          36,
+          40
+        ],
+        [
+          7861,
+          8060,
+          41,
+          45
+        ],
+        [
+          8060,
+          8330,
+          46,
+          51
+        ],
+        [
+          8915,
+          9135,
+          52,
+          54
+        ],
+        [
+          9135,
+          9354,
+          55,
+          62
+        ],
+        [
+          9354,
+          9564,
+          63,
+          67
+        ],
+        [
+          9564,
+          9883,
+          68,
+          72
+        ],
+        [
+          9883,
+          10382,
+          73,
+          79
+        ],
+        [
+          10382,
+          10552,
+          80,
+          83
+        ],
+        [
+          10552,
+          10802,
+          84,
+          88
+        ],
+        [
+          10802,
+          11211,
+          89,
+          96
+        ],
+        [
+          11211,
+          11640,
+          97,
+          105
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "I had described the initial results as successful, but I meant the link between each marker and its audio track, not the whole visitor experience.",
+      "s": 12080,
+      "e": 21275,
+      "p": 21710,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          12080,
+          12290,
+          0,
+          1
+        ],
+        [
+          12290,
+          12499,
+          2,
+          5
+        ],
+        [
+          12499,
+          12879,
+          6,
+          15
+        ],
+        [
+          12879,
+          13088,
+          16,
+          19
+        ],
+        [
+          13088,
+          13698,
+          20,
+          27
+        ],
+        [
+          13698,
+          14397,
+          28,
+          35
+        ],
+        [
+          14397,
+          14676,
+          36,
+          38
+        ],
+        [
+          14676,
+          15425,
+          39,
+          50
+        ],
+        [
+          15790,
+          16020,
+          51,
+          54
+        ],
+        [
+          16020,
+          16230,
+          55,
+          56
+        ],
+        [
+          16340,
+          16540,
+          57,
+          62
+        ],
+        [
+          16540,
+          16720,
+          63,
+          66
+        ],
+        [
+          16720,
+          16910,
+          67,
+          71
+        ],
+        [
+          16910,
+          17340,
+          72,
+          79
+        ],
+        [
+          17340,
+          17660,
+          80,
+          84
+        ],
+        [
+          17660,
+          17960,
+          85,
+          91
+        ],
+        [
+          17960,
+          18210,
+          92,
+          95
+        ],
+        [
+          18210,
+          18410,
+          96,
+          99
+        ],
+        [
+          18410,
+          18750,
+          100,
+          105
+        ],
+        [
+          18750,
+          19000,
+          106,
+          112
+        ],
+        [
+          19300,
+          19531,
+          113,
+          116
+        ],
+        [
+          19531,
+          19801,
+          117,
+          120
+        ],
+        [
+          19801,
+          20132,
+          121,
+          126
+        ],
+        [
+          20132,
+          20734,
+          127,
+          134
+        ],
+        [
+          20734,
+          21275,
+          135,
+          146
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "I wouldn't use that wording in the publicity now.",
+      "s": 21710,
+      "e": 23705,
+      "p": 24135,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          21710,
+          21870,
+          0,
+          1
+        ],
+        [
+          21870,
+          22081,
+          2,
+          10
+        ],
+        [
+          22081,
+          22271,
+          11,
+          14
+        ],
+        [
+          22271,
+          22442,
+          15,
+          19
+        ],
+        [
+          22442,
+          22863,
+          20,
+          27
+        ],
+        [
+          22863,
+          23023,
+          28,
+          30
+        ],
+        [
+          23023,
+          23174,
+          31,
+          34
+        ],
+        [
+          23174,
+          23535,
+          35,
+          44
+        ],
+        [
+          23535,
+          23705,
+          45,
+          49
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "C",
+      "text": "We can extend staff-guided demonstrations to the foyer, provided a trained guide stays with each group throughout.",
+      "s": 24135,
+      "e": 30780,
+      "p": 31215,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 5,
+      "ti": 2,
+      "sp": "C",
+      "text": "The rehearsal-room arrangement continues.",
+      "s": 31215,
+      "e": 33245,
+      "p": 33680,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          31215,
+          31435,
+          0,
+          3
+        ],
+        [
+          31435,
+          32145,
+          4,
+          18
+        ],
+        [
+          32145,
+          32805,
+          19,
+          30
+        ],
+        [
+          32805,
+          33245,
+          31,
+          41
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 2,
+      "sp": "C",
+      "text": "Self-guided use still needs separate approval.",
+      "s": 33680,
+      "e": 36330,
+      "p": 36770,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          33680,
+          34140,
+          0,
+          11
+        ],
+        [
+          34140,
+          34400,
+          12,
+          15
+        ],
+        [
+          34400,
+          34730,
+          16,
+          21
+        ],
+        [
+          34730,
+          34950,
+          22,
+          27
+        ],
+        [
+          34950,
+          35620,
+          28,
+          36
+        ],
+        [
+          35620,
+          36330,
+          37,
+          46
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "A",
+      "text": "I'd suggest comparing first-time visitors locating markers with and without an initial explanation in a supervised study.",
+      "s": 36770,
+      "e": 44020,
+      "p": 44450,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          36770,
+          36940,
+          0,
+          3
+        ],
+        [
+          36940,
+          37450,
+          4,
+          11
+        ],
+        [
+          37450,
+          37980,
+          12,
+          21
+        ],
+        [
+          37980,
+          38460,
+          22,
+          32
+        ],
+        [
+          38460,
+          38930,
+          33,
+          41
+        ],
+        [
+          38930,
+          39630,
+          42,
+          50
+        ],
+        [
+          39630,
+          40020,
+          51,
+          58
+        ],
+        [
+          40020,
+          40280,
+          59,
+          63
+        ],
+        [
+          40470,
+          40680,
+          64,
+          67
+        ],
+        [
+          40680,
+          41080,
+          68,
+          75
+        ],
+        [
+          41080,
+          41250,
+          76,
+          78
+        ],
+        [
+          41250,
+          41780,
+          79,
+          86
+        ],
+        [
+          41780,
+          42460,
+          87,
+          98
+        ],
+        [
+          42460,
+          42650,
+          99,
+          101
+        ],
+        [
+          42815,
+          43004,
+          102,
+          103
+        ],
+        [
+          43004,
+          43612,
+          104,
+          114
+        ],
+        [
+          43612,
+          44020,
+          115,
+          121
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 3,
+      "sp": "A",
+      "text": "We haven't run that comparison yet.",
+      "s": 44450,
+      "e": 46240,
+      "p": 46675,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          44450,
+          44640,
+          0,
+          2
+        ],
+        [
+          44640,
+          44970,
+          3,
+          10
+        ],
+        [
+          44970,
+          45160,
+          11,
+          14
+        ],
+        [
+          45160,
+          45330,
+          15,
+          19
+        ],
+        [
+          45330,
+          45980,
+          20,
+          30
+        ],
+        [
+          45980,
+          46240,
+          31,
+          35
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 4,
+      "sp": "C",
+      "text": "It's worth exploring, but I haven't agreed a study design or a date.",
+      "s": 46675,
+      "e": 50385,
+      "p": 50820,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "clause_low_quality"
+    },
+    {
+      "i": 10,
+      "ti": 4,
+      "sp": "C",
+      "text": "We shouldn't announce either.",
+      "s": 50820,
+      "e": 51970,
+      "p": 52405,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          50820,
+          50970,
+          0,
+          2
+        ],
+        [
+          50970,
+          51170,
+          3,
+          12
+        ],
+        [
+          51170,
+          51590,
+          13,
+          21
+        ],
+        [
+          51590,
+          51970,
+          22,
+          29
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 5,
+      "sp": "D",
+      "text": "The accounts aren't necessarily contradictory about the technical result: all eight scans matched their audio tracks under prepared conditions.",
+      "s": 52405,
+      "e": 59610,
+      "p": 60045,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          52405,
+          52585,
+          0,
+          3
+        ],
+        [
+          52585,
+          52965,
+          4,
+          12
+        ],
+        [
+          52965,
+          53285,
+          13,
+          19
+        ],
+        [
+          53285,
+          54025,
+          20,
+          31
+        ],
+        [
+          54025,
+          54695,
+          32,
+          45
+        ],
+        [
+          54695,
+          54945,
+          46,
+          51
+        ],
+        [
+          54945,
+          55115,
+          52,
+          55
+        ],
+        [
+          55115,
+          55475,
+          56,
+          65
+        ],
+        [
+          55475,
+          55745,
+          66,
+          73
+        ],
+        [
+          56330,
+          56560,
+          74,
+          77
+        ],
+        [
+          56560,
+          56880,
+          78,
+          83
+        ],
+        [
+          56880,
+          57140,
+          84,
+          89
+        ],
+        [
+          57140,
+          57490,
+          90,
+          97
+        ],
+        [
+          57490,
+          57760,
+          98,
+          103
+        ],
+        [
+          57760,
+          58170,
+          104,
+          109
+        ],
+        [
+          58170,
+          58470,
+          110,
+          116
+        ],
+        [
+          58470,
+          58790,
+          117,
+          122
+        ],
+        [
+          58790,
+          59090,
+          123,
+          131
+        ],
+        [
+          59090,
+          59610,
+          132,
+          143
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 6,
+      "sp": "D",
+      "text": "The outreach lead has clarified the intended meaning of success.",
+      "s": 60045,
+      "e": 63250,
+      "p": 63690,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          60045,
+          60205,
+          0,
+          3
+        ],
+        [
+          60205,
+          60536,
+          4,
+          12
+        ],
+        [
+          60536,
+          60746,
+          13,
+          17
+        ],
+        [
+          60746,
+          60926,
+          18,
+          21
+        ],
+        [
+          60926,
+          61607,
+          22,
+          31
+        ],
+        [
+          61607,
+          61798,
+          32,
+          35
+        ],
+        [
+          61798,
+          62218,
+          36,
+          44
+        ],
+        [
+          62218,
+          62619,
+          45,
+          52
+        ],
+        [
+          62619,
+          62809,
+          53,
+          55
+        ],
+        [
+          62809,
+          63250,
+          56,
+          64
+        ]
+      ]
+    },
+    {
+      "i": 13,
+      "ti": 7,
+      "sp": "D",
+      "text": "The technician relays one assisted visitor experience, not a finding about independent use.",
+      "s": 63690,
+      "e": 68485,
+      "p": 68920,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          63690,
+          63920,
+          0,
+          3
+        ],
+        [
+          63920,
+          64410,
+          4,
+          14
+        ],
+        [
+          64410,
+          64760,
+          15,
+          21
+        ],
+        [
+          64760,
+          64930,
+          22,
+          25
+        ],
+        [
+          64930,
+          65280,
+          26,
+          34
+        ],
+        [
+          65280,
+          65650,
+          35,
+          42
+        ],
+        [
+          65650,
+          66340,
+          43,
+          54
+        ],
+        [
+          66650,
+          66780,
+          55,
+          58
+        ],
+        [
+          66780,
+          66911,
+          59,
+          60
+        ],
+        [
+          66911,
+          67171,
+          61,
+          68
+        ],
+        [
+          67171,
+          67452,
+          69,
+          74
+        ],
+        [
+          67452,
+          68224,
+          75,
+          86
+        ],
+        [
+          68224,
+          68485,
+          87,
+          91
+        ]
+      ]
+    },
+    {
+      "i": 14,
+      "ti": 8,
+      "sp": "D",
+      "text": "I'd remove the broader publicity claims.",
+      "s": 68920,
+      "e": 70500,
+      "p": 70940,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          68920,
+          69100,
+          0,
+          3
+        ],
+        [
+          69100,
+          69420,
+          4,
+          10
+        ],
+        [
+          69420,
+          69560,
+          11,
+          14
+        ],
+        [
+          69560,
+          69850,
+          15,
+          22
+        ],
+        [
+          69850,
+          70290,
+          23,
+          32
+        ],
+        [
+          70290,
+          70500,
+          33,
+          40
+        ]
+      ]
+    },
+    {
+      "i": 15,
+      "ti": 9,
+      "sp": "D",
+      "text": "The foyer is now authorised for guided demonstrations only if a trained guide stays throughout; the original rehearsal-room arrangement remains.",
+      "s": 70940,
+      "e": 77805,
+      "p": 78240,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 16,
+      "ti": 10,
+      "sp": "D",
+      "text": "The proposed study may address independent marker finding, but neither its design nor its timing is agreed.",
+      "s": 78240,
+      "e": 83605,
+      "p": 84055,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          78240,
+          78470,
+          0,
+          3
+        ],
+        [
+          78470,
+          78889,
+          4,
+          12
+        ],
+        [
+          78889,
+          79238,
+          13,
+          18
+        ],
+        [
+          79238,
+          79478,
+          19,
+          22
+        ],
+        [
+          79478,
+          79897,
+          23,
+          30
+        ],
+        [
+          79897,
+          80506,
+          31,
+          42
+        ],
+        [
+          80506,
+          80775,
+          43,
+          49
+        ],
+        [
+          80775,
+          81045,
+          50,
+          58
+        ],
+        [
+          81370,
+          81601,
+          59,
+          62
+        ],
+        [
+          81601,
+          82062,
+          63,
+          70
+        ],
+        [
+          82062,
+          82222,
+          71,
+          74
+        ],
+        [
+          82222,
+          82553,
+          75,
+          81
+        ],
+        [
+          82553,
+          82733,
+          82,
+          85
+        ],
+        [
+          82733,
+          82893,
+          86,
+          89
+        ],
+        [
+          82893,
+          83154,
+          90,
+          96
+        ],
+        [
+          83154,
+          83314,
+          97,
+          99
+        ],
+        [
+          83314,
+          83605,
+          100,
+          107
+        ]
+      ]
+    },
+    {
+      "i": 17,
+      "ti": 11,
+      "sp": "B",
+      "text": "Does that mean I can use the map by myself as long as a guide is somewhere in the building?",
+      "s": 84055,
+      "e": 88455,
+      "p": 88895,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 18,
+      "ti": 12,
+      "sp": "D",
+      "text": "Not at present.",
+      "s": 88895,
+      "e": 89700,
+      "p": 90135,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          88895,
+          89074,
+          0,
+          3
+        ],
+        [
+          89074,
+          89253,
+          4,
+          6
+        ],
+        [
+          89253,
+          89700,
+          7,
+          15
+        ]
+      ]
+    },
+    {
+      "i": 19,
+      "ti": 13,
+      "sp": "D",
+      "text": "You can try the map with a trained guide who stays with your group in the foyer, or during a staff-guided demonstration in the rehearsal room.",
+      "s": 90135,
+      "e": 95965,
+      "p": 96400,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 20,
+      "ti": 14,
+      "sp": "D",
+      "text": "We're still exploring how easily people can use the markers on their own.",
+      "s": 96400,
+      "e": 99470,
+      "p": 99905,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          96400,
+          96610,
+          0,
+          5
+        ],
+        [
+          96610,
+          96820,
+          6,
+          11
+        ],
+        [
+          96820,
+          97260,
+          12,
+          21
+        ],
+        [
+          97260,
+          97450,
+          22,
+          25
+        ],
+        [
+          97450,
+          97880,
+          26,
+          32
+        ],
+        [
+          97880,
+          98180,
+          33,
+          39
+        ],
+        [
+          98180,
+          98320,
+          40,
+          43
+        ],
+        [
+          98320,
+          98480,
+          44,
+          47
+        ],
+        [
+          98480,
+          98630,
+          48,
+          51
+        ],
+        [
+          98630,
+          98970,
+          52,
+          59
+        ],
+        [
+          98970,
+          99140,
+          60,
+          62
+        ],
+        [
+          99140,
+          99300,
+          63,
+          68
+        ],
+        [
+          99300,
+          99470,
+          69,
+          73
+        ]
+      ]
+    },
+    {
+      "i": 21,
+      "ti": 15,
+      "sp": "D",
+      "text": "We can't promise independent use or a date for it.",
+      "s": 99905,
+      "e": 102250,
+      "p": 102331,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          99905,
+          100065,
+          0,
+          2
+        ],
+        [
+          100065,
+          100266,
+          3,
+          8
+        ],
+        [
+          100266,
+          100566,
+          9,
+          16
+        ],
+        [
+          100566,
+          101128,
+          17,
+          28
+        ],
+        [
+          101128,
+          101328,
+          29,
+          32
+        ],
+        [
+          101328,
+          101528,
+          33,
+          35
+        ],
+        [
+          101528,
+          101689,
+          36,
+          37
+        ],
+        [
+          101689,
+          101899,
+          38,
+          42
+        ],
+        [
+          101899,
+          102060,
+          43,
+          46
+        ],
+        [
+          102060,
+          102250,
+          47,
+          50
+        ]
+      ]
+    }
+  ],
+  "title": "P-C2-07-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-c2-07-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    },
+    {
+      "slot": "C",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    },
+    {
+      "slot": "D",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T06:09:12.802Z"
+}

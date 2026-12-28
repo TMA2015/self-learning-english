@@ -1,0 +1,713 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798359571315,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 25744,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.77,
+  "wordConfidence": "medium",
+  "turnCount": 7,
+  "parsedSentenceCount": 11,
+  "detectedIslandCount": 18,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 11,
+  "wordReliableCount": 11,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 11,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.21,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Excuse me. I think there's a mistake with my order.",
+      "s": 0,
+      "e": 4130,
+      "p": 4560,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "Oh, what did you order?",
+      "s": 4560,
+      "e": 6225,
+      "p": 6655,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "One blue pen and two notebooks, but there's only one notebook here.",
+      "s": 6655,
+      "e": 11310,
+      "p": 11735,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        3
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "You're right. I've put two pens in the bag.",
+      "s": 11735,
+      "e": 14985,
+      "p": 15415,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4,
+        5
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "Could you change one of the pens for another notebook, please?",
+      "s": 15415,
+      "e": 18540,
+      "p": 18965,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "Of course. There you go: one pen and two notebooks.",
+      "s": 18965,
+      "e": 23010,
+      "p": 23435,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7,
+        8
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "That's right now. Thanks for sorting it out.",
+      "s": 23435,
+      "e": 25740,
+      "p": 25744,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9,
+        10
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Excuse me.",
+      "s": 0,
+      "e": 1310,
+      "p": 1750,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          850,
+          0,
+          6
+        ],
+        [
+          850,
+          1310,
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "I think there's a mistake with my order.",
+      "s": 1750,
+      "e": 4130,
+      "p": 4560,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          1750,
+          1980,
+          0,
+          1
+        ],
+        [
+          1980,
+          2290,
+          2,
+          7
+        ],
+        [
+          2290,
+          2530,
+          8,
+          15
+        ],
+        [
+          2530,
+          2740,
+          16,
+          17
+        ],
+        [
+          2740,
+          3050,
+          18,
+          25
+        ],
+        [
+          3050,
+          3250,
+          26,
+          30
+        ],
+        [
+          3250,
+          3470,
+          31,
+          33
+        ],
+        [
+          3470,
+          4130,
+          34,
+          40
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "Oh, what did you order?",
+      "s": 4560,
+      "e": 6225,
+      "p": 6655,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4560,
+          4960,
+          0,
+          3
+        ],
+        [
+          5175,
+          5405,
+          4,
+          8
+        ],
+        [
+          5405,
+          5595,
+          9,
+          12
+        ],
+        [
+          5595,
+          5835,
+          13,
+          16
+        ],
+        [
+          5835,
+          6225,
+          17,
+          23
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 2,
+      "sp": "A",
+      "text": "One blue pen and two notebooks, but there's only one notebook here.",
+      "s": 6655,
+      "e": 11310,
+      "p": 11735,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6655,
+          7074,
+          0,
+          3
+        ],
+        [
+          7074,
+          7373,
+          4,
+          8
+        ],
+        [
+          7373,
+          7672,
+          9,
+          12
+        ],
+        [
+          7672,
+          8220,
+          13,
+          16
+        ],
+        [
+          8320,
+          8551,
+          17,
+          20
+        ],
+        [
+          8551,
+          9315,
+          21,
+          31
+        ],
+        [
+          9610,
+          9800,
+          32,
+          35
+        ],
+        [
+          9800,
+          9990,
+          36,
+          43
+        ],
+        [
+          9990,
+          10310,
+          44,
+          48
+        ],
+        [
+          10310,
+          10540,
+          49,
+          52
+        ],
+        [
+          10540,
+          11000,
+          53,
+          61
+        ],
+        [
+          11000,
+          11310,
+          62,
+          67
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 3,
+      "sp": "B",
+      "text": "You're right.",
+      "s": 11735,
+      "e": 12645,
+      "p": 13090,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          11735,
+          12165,
+          0,
+          6
+        ],
+        [
+          12165,
+          12645,
+          7,
+          13
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "I've put two pens in the bag.",
+      "s": 13090,
+      "e": 14985,
+      "p": 15415,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          13090,
+          13350,
+          0,
+          4
+        ],
+        [
+          13350,
+          13610,
+          5,
+          8
+        ],
+        [
+          13710,
+          13991,
+          9,
+          12
+        ],
+        [
+          13991,
+          14212,
+          13,
+          17
+        ],
+        [
+          14212,
+          14443,
+          18,
+          20
+        ],
+        [
+          14443,
+          14664,
+          21,
+          24
+        ],
+        [
+          14664,
+          14985,
+          25,
+          29
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 4,
+      "sp": "A",
+      "text": "Could you change one of the pens for another notebook, please?",
+      "s": 15415,
+      "e": 18540,
+      "p": 18965,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          15415,
+          15605,
+          0,
+          5
+        ],
+        [
+          15605,
+          15785,
+          6,
+          9
+        ],
+        [
+          15785,
+          15975,
+          10,
+          16
+        ],
+        [
+          16075,
+          16336,
+          17,
+          20
+        ],
+        [
+          16336,
+          16566,
+          21,
+          23
+        ],
+        [
+          16566,
+          16717,
+          24,
+          27
+        ],
+        [
+          16717,
+          16877,
+          28,
+          32
+        ],
+        [
+          16877,
+          16997,
+          33,
+          36
+        ],
+        [
+          16997,
+          17458,
+          37,
+          44
+        ],
+        [
+          17458,
+          18130,
+          45,
+          54
+        ],
+        [
+          18235,
+          18540,
+          55,
+          62
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 5,
+      "sp": "B",
+      "text": "Of course.",
+      "s": 18965,
+      "e": 19730,
+      "p": 20155,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          18965,
+          19253,
+          0,
+          2
+        ],
+        [
+          19253,
+          19730,
+          3,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 5,
+      "sp": "B",
+      "text": "There you go: one pen and two notebooks.",
+      "s": 20155,
+      "e": 23010,
+      "p": 23435,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          20155,
+          20365,
+          0,
+          5
+        ],
+        [
+          20365,
+          20525,
+          6,
+          9
+        ],
+        [
+          20525,
+          20775,
+          10,
+          13
+        ],
+        [
+          21110,
+          21480,
+          14,
+          17
+        ],
+        [
+          21480,
+          21740,
+          18,
+          21
+        ],
+        [
+          21740,
+          22080,
+          22,
+          25
+        ],
+        [
+          22080,
+          22360,
+          26,
+          29
+        ],
+        [
+          22360,
+          23010,
+          30,
+          40
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 6,
+      "sp": "A",
+      "text": "That's right now.",
+      "s": 23435,
+      "e": 24290,
+      "p": 24720,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          23435,
+          23654,
+          0,
+          6
+        ],
+        [
+          23654,
+          23862,
+          7,
+          12
+        ],
+        [
+          23862,
+          24290,
+          13,
+          17
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 6,
+      "sp": "A",
+      "text": "Thanks for sorting it out.",
+      "s": 24720,
+      "e": 25740,
+      "p": 25744,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          24720,
+          24880,
+          0,
+          6
+        ],
+        [
+          24880,
+          24990,
+          7,
+          10
+        ],
+        [
+          24990,
+          25300,
+          11,
+          18
+        ],
+        [
+          25300,
+          25470,
+          19,
+          21
+        ],
+        [
+          25470,
+          25740,
+          22,
+          26
+        ]
+      ]
+    }
+  ],
+  "title": "P-A2-03-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a2-03-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T08:18:50.146Z"
+}

@@ -106,6 +106,8 @@ const pkg=(s,d)=>({id:s.package_id,version:s.schema_version,digest:d,source:s,bu
  for(const id of supportIds){const v=await service.lesson(id,stage.version);assert.equal(v.lesson.curriculum1Projection,stage.version);const s=stage3SupportFor(id,v.lesson.curriculum1Projection);assert.equal(s.evidenceWeight,0);assert.equal(s.oralProficiencyWeight,0);assert(!stage3SupportFor(id,old.schema_version));assert(!stage3PostAllowed(id,stage.version,{lessonId:id,version:stage.version,status:'started'}));assert(!stage3PostAllowed(id,stage.version,{lessonId:id,version:old.schema_version,status:'scored',playbackCompleted:true}));assert(stage3PostAllowed(id,stage.version,{lessonId:id,version:stage.version,status:id.startsWith('WRI-')?'pending_review':'scored',playbackCompleted:true}));}
  assert(!stage3PostAllowed('LIS-B2-05',stage.version,{lessonId:'LIS-B2-05',version:stage.version,status:'scored',playbackCompleted:false}));
  require.extensions['.tsx']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
+ // Static React rendering checks behavior/markup, not browser styles. The shared Speaking supplement imports CSS.
+ require.extensions['.css']=()=>{};
  const {createElement}=require('react'),{renderToStaticMarkup}=require('react-dom/server');
  const {Stage3Recall,Stage3PostPractice,Stage3TransferPractice}=require('../app/curriculum2-stage3-practice.tsx');
  const html=(Component,props)=>renderToStaticMarkup(createElement(Component,props));

@@ -1,0 +1,34 @@
+{
+  "title": "P-C1-01-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "settings": {
+    "speed": 1,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Before I take over, could you give me the position on the missing bags from flight K twenty-one?\nB: The immediate priority is to keep the three claims separate. Of the three bags reported missing, two have been identified at the transfer depot. Neither has reached this desk yet. The third claim, reference R seventeen, remains open because that bag has not been located.\nA: So what can we tell the passengers about collection?\nB: For the first two, we can confirm that the courier left the depot at nine forty. What we cannot confirm is an arrival time, so we should avoid suggesting that collection before midday is likely. The third passenger needs a tracing update rather than collection instructions.\nA: I've just had a message saying the courier has to change vehicles. Does that affect what you've said?\nB: It affects the expectation of arrival, not the earlier departure record. I'd put that new information at the top of the passenger update: the two bags have been found, but their onward journey is interrupted and there is no revised arrival time. Reference R seventeen is unaffected.\nA: And if the bags still haven't arrived when this desk closes?\nB: Pass the two delivery records and the open tracing claim to the team taking over at twelve. Make clear which actions are still outstanding. Have I made the distinction between finding a bag and making it available for collection clear enough?",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-27T13:43:10.199Z"
+}

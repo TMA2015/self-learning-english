@@ -1,0 +1,565 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798353986944,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 18630,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "acoustic_island_dp",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.833,
+  "wordConfidence": "medium",
+  "turnCount": 7,
+  "parsedSentenceCount": 10,
+  "detectedIslandCount": 10,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 10,
+  "wordReliableCount": 10,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 10,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.138,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "What time is English today?",
+      "s": 5,
+      "e": 1505,
+      "p": 1930,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "At quarter past nine, in room six.",
+      "s": 1930,
+      "e": 4420,
+      "p": 4850,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        1
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Thanks. What time is art club?",
+      "s": 4850,
+      "e": 7150,
+      "p": 7590,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "At half past three, in room fourteen.",
+      "s": 7590,
+      "e": 9955,
+      "p": 10370,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "Sorry, could you say the room number again?",
+      "s": 10370,
+      "e": 12475,
+      "p": 12895,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "Fourteen. One four.",
+      "s": 12895,
+      "e": 14780,
+      "p": 15225,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        6,
+        7
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "Room fourteen at half past three. Thanks.",
+      "s": 15225,
+      "e": 18630,
+      "p": 18630,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        8,
+        9
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "What time is English today?",
+      "s": 5,
+      "e": 1505,
+      "p": 1930,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          5,
+          205,
+          0,
+          4
+        ],
+        [
+          205,
+          445,
+          5,
+          9
+        ],
+        [
+          445,
+          645,
+          10,
+          12
+        ],
+        [
+          645,
+          1005,
+          13,
+          20
+        ],
+        [
+          1005,
+          1505,
+          21,
+          27
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "B",
+      "text": "At quarter past nine, in room six.",
+      "s": 1930,
+      "e": 4420,
+      "p": 4850,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          1930,
+          2250,
+          0,
+          2
+        ],
+        [
+          2250,
+          2810,
+          3,
+          10
+        ],
+        [
+          2810,
+          3080,
+          11,
+          15
+        ],
+        [
+          3080,
+          3380,
+          16,
+          21
+        ],
+        [
+          3380,
+          3650,
+          22,
+          24
+        ],
+        [
+          3650,
+          3980,
+          25,
+          29
+        ],
+        [
+          3980,
+          4420,
+          30,
+          34
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 2,
+      "sp": "A",
+      "text": "Thanks.",
+      "s": 4850,
+      "e": 5260,
+      "p": 5700,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          4850,
+          5260,
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 2,
+      "sp": "A",
+      "text": "What time is art club?",
+      "s": 5700,
+      "e": 7150,
+      "p": 7590,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          5700,
+          5960,
+          0,
+          4
+        ],
+        [
+          5960,
+          6220,
+          5,
+          9
+        ],
+        [
+          6220,
+          6440,
+          10,
+          12
+        ],
+        [
+          6440,
+          6770,
+          13,
+          16
+        ],
+        [
+          6770,
+          7150,
+          17,
+          22
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 3,
+      "sp": "B",
+      "text": "At half past three, in room fourteen.",
+      "s": 7590,
+      "e": 9955,
+      "p": 10370,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          7590,
+          7780,
+          0,
+          2
+        ],
+        [
+          7780,
+          8059,
+          3,
+          7
+        ],
+        [
+          8059,
+          8289,
+          8,
+          12
+        ],
+        [
+          8289,
+          8817,
+          13,
+          19
+        ],
+        [
+          8817,
+          9097,
+          20,
+          22
+        ],
+        [
+          9097,
+          9426,
+          23,
+          27
+        ],
+        [
+          9426,
+          9955,
+          28,
+          37
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 4,
+      "sp": "A",
+      "text": "Sorry, could you say the room number again?",
+      "s": 10370,
+      "e": 12475,
+      "p": 12895,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          10370,
+          10819,
+          0,
+          6
+        ],
+        [
+          10819,
+          11038,
+          7,
+          12
+        ],
+        [
+          11038,
+          11228,
+          13,
+          16
+        ],
+        [
+          11228,
+          11398,
+          17,
+          20
+        ],
+        [
+          11398,
+          11577,
+          21,
+          24
+        ],
+        [
+          11577,
+          11807,
+          25,
+          29
+        ],
+        [
+          11807,
+          12026,
+          30,
+          36
+        ],
+        [
+          12026,
+          12475,
+          37,
+          43
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 5,
+      "sp": "B",
+      "text": "Fourteen.",
+      "s": 12895,
+      "e": 13525,
+      "p": 13960,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          12895,
+          13525,
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 5,
+      "sp": "B",
+      "text": "One four.",
+      "s": 13960,
+      "e": 14780,
+      "p": 15225,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          13960,
+          14210,
+          0,
+          3
+        ],
+        [
+          14210,
+          14780,
+          4,
+          9
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 6,
+      "sp": "A",
+      "text": "Room fourteen at half past three.",
+      "s": 15225,
+      "e": 17815,
+      "p": 18255,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          15225,
+          15625,
+          0,
+          4
+        ],
+        [
+          15625,
+          16305,
+          5,
+          13
+        ],
+        [
+          16305,
+          16575,
+          14,
+          16
+        ],
+        [
+          16575,
+          16925,
+          17,
+          21
+        ],
+        [
+          16925,
+          17395,
+          22,
+          26
+        ],
+        [
+          17395,
+          17815,
+          27,
+          33
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 6,
+      "sp": "A",
+      "text": "Thanks.",
+      "s": 18255,
+      "e": 18630,
+      "p": 18630,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          18255,
+          18630,
+          0,
+          7
+        ]
+      ]
+    }
+  ],
+  "title": "P-A1-03-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a1-03-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T06:45:56.460Z"
+}

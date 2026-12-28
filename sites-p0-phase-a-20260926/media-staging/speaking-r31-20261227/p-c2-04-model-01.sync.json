@@ -1,0 +1,1459 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798451148434,
+  "speed": 1,
+  "periodPauseSec": 0.4,
+  "durationMs": 101405,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.801,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 21,
+  "detectedIslandCount": 36,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 21,
+  "wordReliableCount": 12,
+  "sentenceFallbackCount": 9,
+  "verifiedSentenceCount": 21,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.094,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "The draft headline says, “Translation even without a signal.” What's your concern about it?",
+      "s": 0,
+      "e": 5080,
+      "p": 5515,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "It's arresting, but the headline foregrounds a capability broader than the fact sheet supports. The offline pack contains a hundred and twenty preset phrases with fixed audio examples, downloaded in advance. It doesn't translate an unexpected reply or recognise speech offline. I'd frame it around having familiar phrases to hand, rather than around unrestricted translation.",
+      "s": 5515,
+      "e": 26545,
+      "p": 26980,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Suppose you're talking to a traveller, not drafting a technical specification. How would you make that sound inviting rather than defensive?",
+      "s": 26980,
+      "e": 33710,
+      "p": 34145,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "I'd lead with the situation: if your question matches a stored phrase, the downloaded phrasebook gives you a ready-made way of saying it, even without a connection. Then I'd put the boundary next to the benefit: you can search the stored phrases and play their audio, but you can't ask it to translate a new reply offline. Download the pack over Wi-Fi beforehand.",
+      "s": 34145,
+      "e": 52150,
+      "p": 52585,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "And if you were addressing me as the person deciding whether to feature it more prominently?",
+      "s": 52585,
+      "e": 56630,
+      "p": 57065,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "I'd start with the decision rather than the traveller's experience. The question is whether to highlight a bounded phrasebook capability in the help centre. It has a clear use case, provided the wording makes preparation and scope visible. The connected trial for additional typed phrases is separate, and no launch is approved. My recommendation would be to commission a scope-accurate draft for review, not imply approval of a broader service.",
+      "s": 57065,
+      "e": 79260,
+      "p": 79695,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "Could we put the limit in the small print to keep the main message attractive?",
+      "s": 79695,
+      "e": 83245,
+      "p": 83675,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        16
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "That would leave the principal implication unchanged. In a traveller-facing explanation, the limitation belongs alongside the claim because it affects what the reader can rely on. In an internal briefing, I'd foreground the risk of mismatched expectations. The sequence and tone can differ; the scope, conditions and approval status cannot.",
+      "s": 83675,
+      "e": 101405,
+      "p": 101405,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "The draft headline says, “Translation even without a signal.” What's your concern about it?",
+      "s": 0,
+      "e": 5080,
+      "p": 5515,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          180,
+          0,
+          3
+        ],
+        [
+          180,
+          470,
+          4,
+          9
+        ],
+        [
+          470,
+          1010,
+          10,
+          18
+        ],
+        [
+          1010,
+          1360,
+          19,
+          24
+        ],
+        [
+          1360,
+          1870,
+          25,
+          37
+        ],
+        [
+          1870,
+          2190,
+          38,
+          42
+        ],
+        [
+          2190,
+          2540,
+          43,
+          50
+        ],
+        [
+          2540,
+          2710,
+          51,
+          52
+        ],
+        [
+          2710,
+          2990,
+          53,
+          61
+        ],
+        [
+          2990,
+          3250,
+          62,
+          68
+        ],
+        [
+          3820,
+          4020,
+          69,
+          73
+        ],
+        [
+          4020,
+          4450,
+          74,
+          81
+        ],
+        [
+          4450,
+          4820,
+          82,
+          87
+        ],
+        [
+          4820,
+          5080,
+          88,
+          91
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "B",
+      "text": "It's arresting, but the headline foregrounds a capability broader than the fact sheet supports.",
+      "s": 5515,
+      "e": 10365,
+      "p": 10805,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "The offline pack contains a hundred and twenty preset phrases with fixed audio examples, downloaded in advance.",
+      "s": 10805,
+      "e": 16605,
+      "p": 17045,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "It doesn't translate an unexpected reply or recognise speech offline.",
+      "s": 17045,
+      "e": 21250,
+      "p": 21690,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 4,
+      "ti": 1,
+      "sp": "B",
+      "text": "I'd frame it around having familiar phrases to hand, rather than around unrestricted translation.",
+      "s": 21690,
+      "e": 26545,
+      "p": 26980,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 5,
+      "ti": 2,
+      "sp": "A",
+      "text": "Suppose you're talking to a traveller, not drafting a technical specification.",
+      "s": 26980,
+      "e": 30485,
+      "p": 30920,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          26980,
+          27270,
+          0,
+          7
+        ],
+        [
+          27270,
+          27471,
+          8,
+          14
+        ],
+        [
+          27471,
+          27811,
+          15,
+          22
+        ],
+        [
+          27811,
+          27981,
+          23,
+          25
+        ],
+        [
+          27981,
+          28152,
+          26,
+          27
+        ],
+        [
+          28152,
+          28753,
+          28,
+          38
+        ],
+        [
+          28753,
+          28983,
+          39,
+          42
+        ],
+        [
+          28983,
+          29373,
+          43,
+          51
+        ],
+        [
+          29373,
+          29534,
+          52,
+          53
+        ],
+        [
+          29534,
+          29964,
+          54,
+          63
+        ],
+        [
+          29964,
+          30485,
+          64,
+          78
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 2,
+      "sp": "A",
+      "text": "How would you make that sound inviting rather than defensive?",
+      "s": 30920,
+      "e": 33710,
+      "p": 34145,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          30920,
+          31130,
+          0,
+          3
+        ],
+        [
+          31130,
+          31440,
+          4,
+          9
+        ],
+        [
+          31440,
+          31670,
+          10,
+          13
+        ],
+        [
+          31670,
+          31890,
+          14,
+          18
+        ],
+        [
+          31890,
+          32100,
+          19,
+          23
+        ],
+        [
+          32100,
+          32280,
+          24,
+          29
+        ],
+        [
+          32280,
+          32700,
+          30,
+          38
+        ],
+        [
+          32700,
+          33010,
+          39,
+          45
+        ],
+        [
+          33010,
+          33200,
+          46,
+          50
+        ],
+        [
+          33200,
+          33710,
+          51,
+          61
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "B",
+      "text": "I'd lead with the situation: if your question matches a stored phrase, the downloaded phrasebook gives you a ready-made way of saying it, even without a connection.",
+      "s": 34145,
+      "e": 41815,
+      "p": 42250,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          34145,
+          34305,
+          0,
+          3
+        ],
+        [
+          34305,
+          34515,
+          4,
+          8
+        ],
+        [
+          34515,
+          34665,
+          9,
+          13
+        ],
+        [
+          34665,
+          34795,
+          14,
+          17
+        ],
+        [
+          34795,
+          35195,
+          18,
+          28
+        ],
+        [
+          35690,
+          35920,
+          29,
+          31
+        ],
+        [
+          35920,
+          36150,
+          32,
+          36
+        ],
+        [
+          36150,
+          36560,
+          37,
+          45
+        ],
+        [
+          36560,
+          36860,
+          46,
+          53
+        ],
+        [
+          36860,
+          37070,
+          54,
+          55
+        ],
+        [
+          37070,
+          37360,
+          56,
+          62
+        ],
+        [
+          37360,
+          37660,
+          63,
+          70
+        ],
+        [
+          37825,
+          37975,
+          71,
+          74
+        ],
+        [
+          37975,
+          38306,
+          75,
+          85
+        ],
+        [
+          38306,
+          38817,
+          86,
+          96
+        ],
+        [
+          38817,
+          39087,
+          97,
+          102
+        ],
+        [
+          39087,
+          39268,
+          103,
+          106
+        ],
+        [
+          39268,
+          39428,
+          107,
+          108
+        ],
+        [
+          39428,
+          39879,
+          109,
+          119
+        ],
+        [
+          39879,
+          40039,
+          120,
+          123
+        ],
+        [
+          40039,
+          40179,
+          124,
+          126
+        ],
+        [
+          40179,
+          40440,
+          127,
+          133
+        ],
+        [
+          40440,
+          40600,
+          134,
+          137
+        ],
+        [
+          40795,
+          41015,
+          138,
+          142
+        ],
+        [
+          41015,
+          41285,
+          143,
+          150
+        ],
+        [
+          41285,
+          41425,
+          151,
+          152
+        ],
+        [
+          41425,
+          41815,
+          153,
+          164
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 3,
+      "sp": "B",
+      "text": "Then I'd put the boundary next to the benefit: you can search the stored phrases and play their audio, but you can't ask it to translate a new reply offline.",
+      "s": 42250,
+      "e": 50045,
+      "p": 50480,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 9,
+      "ti": 3,
+      "sp": "B",
+      "text": "Download the pack over Wi-Fi beforehand.",
+      "s": 50480,
+      "e": 52150,
+      "p": 52585,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          50480,
+          50760,
+          0,
+          8
+        ],
+        [
+          50760,
+          50900,
+          9,
+          12
+        ],
+        [
+          50900,
+          51090,
+          13,
+          17
+        ],
+        [
+          51090,
+          51370,
+          18,
+          22
+        ],
+        [
+          51370,
+          51630,
+          23,
+          28
+        ],
+        [
+          51630,
+          52150,
+          29,
+          40
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 4,
+      "sp": "A",
+      "text": "And if you were addressing me as the person deciding whether to feature it more prominently?",
+      "s": 52585,
+      "e": 56630,
+      "p": 57065,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          52585,
+          52755,
+          0,
+          3
+        ],
+        [
+          52755,
+          52916,
+          4,
+          6
+        ],
+        [
+          52916,
+          53056,
+          7,
+          10
+        ],
+        [
+          53056,
+          53216,
+          11,
+          15
+        ],
+        [
+          53216,
+          53747,
+          16,
+          26
+        ],
+        [
+          53747,
+          53937,
+          27,
+          29
+        ],
+        [
+          53937,
+          54088,
+          30,
+          32
+        ],
+        [
+          54088,
+          54218,
+          33,
+          36
+        ],
+        [
+          54218,
+          54509,
+          37,
+          43
+        ],
+        [
+          54509,
+          54949,
+          44,
+          52
+        ],
+        [
+          54949,
+          55180,
+          53,
+          60
+        ],
+        [
+          55180,
+          55330,
+          61,
+          63
+        ],
+        [
+          55465,
+          55726,
+          64,
+          71
+        ],
+        [
+          55726,
+          55887,
+          72,
+          74
+        ],
+        [
+          55887,
+          56088,
+          75,
+          79
+        ],
+        [
+          56088,
+          56630,
+          80,
+          92
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 5,
+      "sp": "B",
+      "text": "I'd start with the decision rather than the traveller's experience.",
+      "s": 57065,
+      "e": 59795,
+      "p": 60235,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          57065,
+          57264,
+          0,
+          3
+        ],
+        [
+          57264,
+          57463,
+          4,
+          9
+        ],
+        [
+          57463,
+          57592,
+          10,
+          14
+        ],
+        [
+          57592,
+          57702,
+          15,
+          18
+        ],
+        [
+          57702,
+          58080,
+          19,
+          27
+        ],
+        [
+          58180,
+          58688,
+          28,
+          34
+        ],
+        [
+          58688,
+          58848,
+          35,
+          39
+        ],
+        [
+          58848,
+          58997,
+          40,
+          43
+        ],
+        [
+          58997,
+          59356,
+          44,
+          55
+        ],
+        [
+          59356,
+          59795,
+          56,
+          67
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 5,
+      "sp": "B",
+      "text": "The question is whether to highlight a bounded phrasebook capability in the help centre.",
+      "s": 60235,
+      "e": 64165,
+      "p": 64600,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 13,
+      "ti": 5,
+      "sp": "B",
+      "text": "It has a clear use case, provided the wording makes preparation and scope visible.",
+      "s": 64600,
+      "e": 68400,
+      "p": 68840,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 14,
+      "ti": 5,
+      "sp": "B",
+      "text": "The connected trial for additional typed phrases is separate, and no launch is approved.",
+      "s": 68840,
+      "e": 72915,
+      "p": 73350,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 15,
+      "ti": 5,
+      "sp": "B",
+      "text": "My recommendation would be to commission a scope-accurate draft for review, not imply approval of a broader service.",
+      "s": 73350,
+      "e": 79260,
+      "p": 79695,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          73350,
+          73530,
+          0,
+          2
+        ],
+        [
+          73530,
+          74300,
+          3,
+          17
+        ],
+        [
+          74300,
+          74470,
+          18,
+          23
+        ],
+        [
+          74470,
+          74660,
+          24,
+          26
+        ],
+        [
+          74660,
+          74860,
+          27,
+          29
+        ],
+        [
+          74860,
+          75320,
+          30,
+          40
+        ],
+        [
+          75320,
+          75500,
+          41,
+          42
+        ],
+        [
+          75500,
+          76120,
+          43,
+          57
+        ],
+        [
+          76120,
+          76370,
+          58,
+          63
+        ],
+        [
+          76470,
+          76610,
+          64,
+          67
+        ],
+        [
+          76610,
+          77010,
+          68,
+          75
+        ],
+        [
+          77240,
+          77440,
+          76,
+          79
+        ],
+        [
+          77440,
+          77750,
+          80,
+          85
+        ],
+        [
+          77750,
+          78190,
+          86,
+          94
+        ],
+        [
+          78190,
+          78360,
+          95,
+          97
+        ],
+        [
+          78360,
+          78530,
+          98,
+          99
+        ],
+        [
+          78530,
+          78880,
+          100,
+          107
+        ],
+        [
+          78880,
+          79260,
+          108,
+          116
+        ]
+      ]
+    },
+    {
+      "i": 16,
+      "ti": 6,
+      "sp": "A",
+      "text": "Could we put the limit in the small print to keep the main message attractive?",
+      "s": 79695,
+      "e": 83245,
+      "p": 83675,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 17,
+      "ti": 7,
+      "sp": "B",
+      "text": "That would leave the principal implication unchanged.",
+      "s": 83675,
+      "e": 85765,
+      "p": 86200,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          83675,
+          83875,
+          0,
+          4
+        ],
+        [
+          83875,
+          84045,
+          5,
+          10
+        ],
+        [
+          84045,
+          84265,
+          11,
+          16
+        ],
+        [
+          84265,
+          84415,
+          17,
+          20
+        ],
+        [
+          84415,
+          84985,
+          21,
+          30
+        ],
+        [
+          84985,
+          85555,
+          31,
+          42
+        ],
+        [
+          85555,
+          85765,
+          43,
+          53
+        ]
+      ]
+    },
+    {
+      "i": 18,
+      "ti": 7,
+      "sp": "B",
+      "text": "In a traveller-facing explanation, the limitation belongs alongside the claim because it affects what the reader can rely on.",
+      "s": 86200,
+      "e": 92210,
+      "p": 92640,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          86200,
+          86310,
+          0,
+          2
+        ],
+        [
+          86310,
+          86420,
+          3,
+          4
+        ],
+        [
+          86420,
+          87200,
+          5,
+          21
+        ],
+        [
+          87200,
+          87860,
+          22,
+          34
+        ],
+        [
+          87975,
+          88145,
+          35,
+          38
+        ],
+        [
+          88145,
+          88897,
+          39,
+          49
+        ],
+        [
+          88897,
+          89238,
+          50,
+          57
+        ],
+        [
+          89238,
+          89739,
+          58,
+          67
+        ],
+        [
+          89739,
+          89910,
+          68,
+          71
+        ],
+        [
+          89910,
+          90070,
+          72,
+          77
+        ],
+        [
+          90190,
+          90570,
+          78,
+          85
+        ],
+        [
+          90570,
+          90750,
+          86,
+          88
+        ],
+        [
+          90750,
+          91080,
+          89,
+          96
+        ],
+        [
+          91080,
+          91270,
+          97,
+          101
+        ],
+        [
+          91270,
+          91420,
+          102,
+          105
+        ],
+        [
+          91420,
+          91680,
+          106,
+          112
+        ],
+        [
+          91680,
+          91820,
+          113,
+          116
+        ],
+        [
+          91820,
+          92020,
+          117,
+          121
+        ],
+        [
+          92020,
+          92210,
+          122,
+          125
+        ]
+      ]
+    },
+    {
+      "i": 19,
+      "ti": 7,
+      "sp": "B",
+      "text": "In an internal briefing, I'd foreground the risk of mismatched expectations.",
+      "s": 92640,
+      "e": 96570,
+      "p": 97005,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          92640,
+          92821,
+          0,
+          2
+        ],
+        [
+          92821,
+          92991,
+          3,
+          5
+        ],
+        [
+          92991,
+          93453,
+          6,
+          14
+        ],
+        [
+          93453,
+          93845,
+          15,
+          24
+        ],
+        [
+          94180,
+          94430,
+          25,
+          28
+        ],
+        [
+          94430,
+          94980,
+          29,
+          39
+        ],
+        [
+          94980,
+          95120,
+          40,
+          43
+        ],
+        [
+          95120,
+          95310,
+          44,
+          48
+        ],
+        [
+          95310,
+          95480,
+          49,
+          51
+        ],
+        [
+          95480,
+          95780,
+          52,
+          62
+        ],
+        [
+          95780,
+          96570,
+          63,
+          76
+        ]
+      ]
+    },
+    {
+      "i": 20,
+      "ti": 7,
+      "sp": "B",
+      "text": "The sequence and tone can differ; the scope, conditions and approval status cannot.",
+      "s": 97005,
+      "e": 101405,
+      "p": 101405,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          97005,
+          97215,
+          0,
+          3
+        ],
+        [
+          97215,
+          97575,
+          4,
+          12
+        ],
+        [
+          97575,
+          97745,
+          13,
+          16
+        ],
+        [
+          97745,
+          97945,
+          17,
+          21
+        ],
+        [
+          97945,
+          98195,
+          22,
+          25
+        ],
+        [
+          98195,
+          98665,
+          26,
+          33
+        ],
+        [
+          99035,
+          99165,
+          34,
+          37
+        ],
+        [
+          99165,
+          99445,
+          38,
+          44
+        ],
+        [
+          99445,
+          99935,
+          45,
+          55
+        ],
+        [
+          99935,
+          100125,
+          56,
+          59
+        ],
+        [
+          100125,
+          100685,
+          60,
+          68
+        ],
+        [
+          100685,
+          101095,
+          69,
+          75
+        ],
+        [
+          101095,
+          101405,
+          76,
+          83
+        ]
+      ]
+    }
+  ],
+  "title": "P-C2-04-MODEL-01",
+  "accent": "US",
+  "mode": "dialogue",
+  "audio_filename": "p-c2-04-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "US",
+      "id": "us-female-1",
+      "name": "Sophia",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "US",
+      "id": "us-male-2",
+      "name": "Liam",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-28T09:42:05.165Z"
+}

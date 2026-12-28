@@ -1,0 +1,1542 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798379400179,
+  "speed": 1,
+  "periodPauseSec": 0.4,
+  "durationMs": 106289,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.791,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 20,
+  "detectedIslandCount": 41,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 20,
+  "wordReliableCount": 14,
+  "sentenceFallbackCount": 6,
+  "verifiedSentenceCount": 20,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.129,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "You're proposing to turn autoplay off by default. Why isn't the existing setting enough?",
+      "s": 0,
+      "e": 5790,
+      "p": 6225,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "My argument is about who has to make an active choice. At present, someone who wants uninterrupted playback need do nothing, whereas someone who wants a pause must locate a setting. Twelve of twenty respondents who had found that setting preferred a pause. That's a reason to investigate the imbalance, not proof that most viewers want the default changed.",
+      "s": 6225,
+      "e": 26020,
+      "p": 26460,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "But for someone using a remote that is awkward to handle, requiring a button press after every episode might create a new barrier. Isn't your proposal just transferring the inconvenience?",
+      "s": 26460,
+      "e": 37255,
+      "p": 37695,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "That's a consequential objection. Three support messages mention difficulty reaching the next-episode control, although we don't know how widespread the problem is. If stopping by default makes continuing unnecessarily difficult, the proposed design would fall short of its own aim of giving people usable choices.",
+      "s": 37695,
+      "e": 53740,
+      "p": 54175,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "The team can make an accessible end-of-episode choice, but individual profile settings won't be ready until the next version. How would you respond to that?",
+      "s": 54175,
+      "e": 62525,
+      "p": 62960,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        11,
+        12
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "I'd separate the principle from the immediate implementation. A common default still favours one pattern of viewing, so I'd retain the existing default until the accessible choice is available, then test whether viewers can both stop and continue deliberately. The eventual aim would be a readily discoverable preference, rather than treating either behaviour as universally desirable.",
+      "s": 62960,
+      "e": 83525,
+      "p": 83960,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "So the questionnaire no longer justifies your original recommendation?",
+      "s": 83960,
+      "e": 88120,
+      "p": 88550,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        16
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "It supports investigating the problem, not choosing the solution in isolation. My revised recommendation is a staged change with both choices tested. I'd reconsider the default if continuing remained disproportionately difficult; what I would not abandon is the requirement that neither option depend on hunting through obscure controls.",
+      "s": 88550,
+      "e": 106285,
+      "p": 106289,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        17,
+        18,
+        19
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "You're proposing to turn autoplay off by default.",
+      "s": 0,
+      "e": 3360,
+      "p": 3795,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          0,
+          181,
+          0,
+          6
+        ],
+        [
+          181,
+          954,
+          7,
+          16
+        ],
+        [
+          954,
+          1275,
+          17,
+          19
+        ],
+        [
+          1385,
+          1633,
+          20,
+          24
+        ],
+        [
+          1633,
+          2180,
+          25,
+          33
+        ],
+        [
+          2300,
+          2590,
+          34,
+          37
+        ],
+        [
+          2590,
+          2800,
+          38,
+          40
+        ],
+        [
+          2800,
+          3360,
+          41,
+          49
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "Why isn't the existing setting enough?",
+      "s": 3795,
+      "e": 5790,
+      "p": 6225,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          3795,
+          4004,
+          0,
+          3
+        ],
+        [
+          4004,
+          4224,
+          4,
+          9
+        ],
+        [
+          4224,
+          4413,
+          10,
+          13
+        ],
+        [
+          4413,
+          4842,
+          14,
+          22
+        ],
+        [
+          4842,
+          5291,
+          23,
+          30
+        ],
+        [
+          5291,
+          5790,
+          31,
+          38
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "My argument is about who has to make an active choice.",
+      "s": 6225,
+      "e": 9130,
+      "p": 9570,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6225,
+          6345,
+          0,
+          2
+        ],
+        [
+          6345,
+          6864,
+          3,
+          11
+        ],
+        [
+          6864,
+          7054,
+          12,
+          14
+        ],
+        [
+          7054,
+          7423,
+          15,
+          20
+        ],
+        [
+          7423,
+          7653,
+          21,
+          24
+        ],
+        [
+          7653,
+          7822,
+          25,
+          28
+        ],
+        [
+          7822,
+          7982,
+          29,
+          31
+        ],
+        [
+          7982,
+          8212,
+          32,
+          36
+        ],
+        [
+          8212,
+          8421,
+          37,
+          39
+        ],
+        [
+          8421,
+          8821,
+          40,
+          46
+        ],
+        [
+          8821,
+          9130,
+          47,
+          54
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "At present, someone who wants uninterrupted playback need do nothing, whereas someone who wants a pause must locate a setting.",
+      "s": 9570,
+      "e": 16135,
+      "p": 16570,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          9570,
+          9758,
+          0,
+          2
+        ],
+        [
+          9758,
+          10105,
+          3,
+          11
+        ],
+        [
+          10275,
+          10874,
+          12,
+          19
+        ],
+        [
+          10874,
+          11133,
+          20,
+          23
+        ],
+        [
+          11133,
+          11383,
+          24,
+          29
+        ],
+        [
+          11383,
+          11992,
+          30,
+          43
+        ],
+        [
+          11992,
+          12321,
+          44,
+          52
+        ],
+        [
+          12321,
+          12531,
+          53,
+          57
+        ],
+        [
+          12531,
+          12711,
+          58,
+          60
+        ],
+        [
+          12711,
+          13050,
+          61,
+          69
+        ],
+        [
+          13500,
+          13979,
+          70,
+          77
+        ],
+        [
+          13979,
+          14269,
+          78,
+          85
+        ],
+        [
+          14269,
+          14478,
+          86,
+          89
+        ],
+        [
+          14478,
+          14708,
+          90,
+          95
+        ],
+        [
+          14708,
+          14877,
+          96,
+          97
+        ],
+        [
+          14877,
+          15147,
+          98,
+          103
+        ],
+        [
+          15147,
+          15356,
+          104,
+          108
+        ],
+        [
+          15356,
+          15666,
+          109,
+          115
+        ],
+        [
+          15666,
+          15846,
+          116,
+          117
+        ],
+        [
+          15846,
+          16135,
+          118,
+          126
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 1,
+      "sp": "B",
+      "text": "Twelve of twenty respondents who had found that setting preferred a pause.",
+      "s": 16570,
+      "e": 20640,
+      "p": 21075,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          16570,
+          16790,
+          0,
+          6
+        ],
+        [
+          16790,
+          16970,
+          7,
+          9
+        ],
+        [
+          16970,
+          17320,
+          10,
+          16
+        ],
+        [
+          17320,
+          17870,
+          17,
+          28
+        ],
+        [
+          17870,
+          18130,
+          29,
+          32
+        ],
+        [
+          18130,
+          18360,
+          33,
+          36
+        ],
+        [
+          18360,
+          18640,
+          37,
+          42
+        ],
+        [
+          18640,
+          18880,
+          43,
+          47
+        ],
+        [
+          18880,
+          19300,
+          48,
+          55
+        ],
+        [
+          19620,
+          20140,
+          56,
+          65
+        ],
+        [
+          20140,
+          20350,
+          66,
+          67
+        ],
+        [
+          20350,
+          20640,
+          68,
+          74
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 1,
+      "sp": "B",
+      "text": "That's a reason to investigate the imbalance, not proof that most viewers want the default changed.",
+      "s": 21075,
+      "e": 26020,
+      "p": 26460,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          21075,
+          21365,
+          0,
+          6
+        ],
+        [
+          21365,
+          21555,
+          7,
+          8
+        ],
+        [
+          21555,
+          21875,
+          9,
+          15
+        ],
+        [
+          21875,
+          22005,
+          16,
+          18
+        ],
+        [
+          22005,
+          22605,
+          19,
+          30
+        ],
+        [
+          22605,
+          22745,
+          31,
+          34
+        ],
+        [
+          22745,
+          23075,
+          35,
+          45
+        ],
+        [
+          23460,
+          23710,
+          46,
+          49
+        ],
+        [
+          23820,
+          24100,
+          50,
+          55
+        ],
+        [
+          24100,
+          24270,
+          56,
+          60
+        ],
+        [
+          24270,
+          24540,
+          61,
+          65
+        ],
+        [
+          24540,
+          24930,
+          66,
+          73
+        ],
+        [
+          24930,
+          25210,
+          74,
+          78
+        ],
+        [
+          25210,
+          25410,
+          79,
+          82
+        ],
+        [
+          25410,
+          25790,
+          83,
+          90
+        ],
+        [
+          25790,
+          26020,
+          91,
+          99
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 2,
+      "sp": "A",
+      "text": "But for someone using a remote that is awkward to handle, requiring a button press after every episode might create a new barrier.",
+      "s": 26460,
+      "e": 33715,
+      "p": 34150,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "uneven_energy"
+    },
+    {
+      "i": 7,
+      "ti": 2,
+      "sp": "A",
+      "text": "Isn't your proposal just transferring the inconvenience?",
+      "s": 34150,
+      "e": 37255,
+      "p": 37695,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          34150,
+          34380,
+          0,
+          5
+        ],
+        [
+          34380,
+          34620,
+          6,
+          10
+        ],
+        [
+          34620,
+          35250,
+          11,
+          19
+        ],
+        [
+          35250,
+          35530,
+          20,
+          24
+        ],
+        [
+          35760,
+          36318,
+          25,
+          37
+        ],
+        [
+          36318,
+          36527,
+          38,
+          41
+        ],
+        [
+          36527,
+          37255,
+          42,
+          56
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 3,
+      "sp": "B",
+      "text": "That's a consequential objection.",
+      "s": 37695,
+      "e": 39000,
+      "p": 39435,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          37695,
+          37876,
+          0,
+          6
+        ],
+        [
+          37876,
+          38016,
+          7,
+          8
+        ],
+        [
+          38016,
+          38498,
+          9,
+          22
+        ],
+        [
+          38498,
+          39000,
+          23,
+          33
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 3,
+      "sp": "B",
+      "text": "Three support messages mention difficulty reaching the next-episode control, although we don't know how widespread the problem is.",
+      "s": 39435,
+      "e": 45555,
+      "p": 45990,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          39435,
+          39595,
+          0,
+          5
+        ],
+        [
+          39595,
+          39885,
+          6,
+          13
+        ],
+        [
+          39885,
+          40315,
+          14,
+          22
+        ],
+        [
+          40315,
+          40725,
+          23,
+          30
+        ],
+        [
+          40725,
+          41385,
+          31,
+          41
+        ],
+        [
+          41385,
+          41775,
+          42,
+          50
+        ],
+        [
+          41775,
+          41965,
+          51,
+          54
+        ],
+        [
+          41965,
+          42575,
+          55,
+          67
+        ],
+        [
+          42575,
+          43075,
+          68,
+          76
+        ],
+        [
+          43630,
+          43951,
+          77,
+          85
+        ],
+        [
+          43951,
+          44121,
+          86,
+          88
+        ],
+        [
+          44121,
+          44272,
+          89,
+          94
+        ],
+        [
+          44272,
+          44462,
+          95,
+          99
+        ],
+        [
+          44462,
+          44623,
+          100,
+          103
+        ],
+        [
+          44623,
+          45014,
+          104,
+          114
+        ],
+        [
+          45014,
+          45144,
+          115,
+          118
+        ],
+        [
+          45144,
+          45365,
+          119,
+          126
+        ],
+        [
+          45365,
+          45555,
+          127,
+          130
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 3,
+      "sp": "B",
+      "text": "If stopping by default makes continuing unnecessarily difficult, the proposed design would fall short of its own aim of giving people usable choices.",
+      "s": 45990,
+      "e": 53740,
+      "p": 54175,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 11,
+      "ti": 4,
+      "sp": "A",
+      "text": "The team can make an accessible end-of-episode choice, but individual profile settings won't be ready until the next version.",
+      "s": 54175,
+      "e": 61045,
+      "p": 61480,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          54175,
+          54355,
+          0,
+          3
+        ],
+        [
+          54355,
+          54545,
+          4,
+          8
+        ],
+        [
+          54545,
+          54715,
+          9,
+          12
+        ],
+        [
+          54715,
+          55005,
+          13,
+          17
+        ],
+        [
+          55005,
+          55245,
+          18,
+          20
+        ],
+        [
+          55245,
+          55885,
+          21,
+          31
+        ],
+        [
+          55885,
+          56805,
+          32,
+          46
+        ],
+        [
+          56805,
+          57115,
+          47,
+          54
+        ],
+        [
+          57495,
+          57705,
+          55,
+          58
+        ],
+        [
+          57705,
+          58305,
+          59,
+          69
+        ],
+        [
+          58410,
+          58819,
+          70,
+          77
+        ],
+        [
+          58819,
+          59179,
+          78,
+          86
+        ],
+        [
+          59179,
+          59368,
+          87,
+          92
+        ],
+        [
+          59368,
+          59538,
+          93,
+          95
+        ],
+        [
+          59538,
+          59877,
+          96,
+          101
+        ],
+        [
+          59877,
+          60207,
+          102,
+          107
+        ],
+        [
+          60207,
+          60386,
+          108,
+          111
+        ],
+        [
+          60386,
+          60616,
+          112,
+          116
+        ],
+        [
+          60616,
+          61045,
+          117,
+          125
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 4,
+      "sp": "A",
+      "text": "How would you respond to that?",
+      "s": 61480,
+      "e": 62525,
+      "p": 62960,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          61480,
+          61629,
+          0,
+          3
+        ],
+        [
+          61629,
+          61769,
+          4,
+          9
+        ],
+        [
+          61769,
+          61908,
+          10,
+          13
+        ],
+        [
+          61908,
+          62197,
+          14,
+          21
+        ],
+        [
+          62197,
+          62336,
+          22,
+          24
+        ],
+        [
+          62336,
+          62525,
+          25,
+          30
+        ]
+      ]
+    },
+    {
+      "i": 13,
+      "ti": 5,
+      "sp": "B",
+      "text": "I'd separate the principle from the immediate implementation.",
+      "s": 62960,
+      "e": 65795,
+      "p": 66255,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          62960,
+          63249,
+          0,
+          3
+        ],
+        [
+          63249,
+          63739,
+          4,
+          12
+        ],
+        [
+          63739,
+          63928,
+          13,
+          16
+        ],
+        [
+          63928,
+          64328,
+          17,
+          26
+        ],
+        [
+          64328,
+          64517,
+          27,
+          31
+        ],
+        [
+          64517,
+          64667,
+          32,
+          35
+        ],
+        [
+          64667,
+          65186,
+          36,
+          45
+        ],
+        [
+          65186,
+          65795,
+          46,
+          61
+        ]
+      ]
+    },
+    {
+      "i": 14,
+      "ti": 5,
+      "sp": "B",
+      "text": "A common default still favours one pattern of viewing, so I'd retain the existing default until the accessible choice is available, then test whether viewers can both stop and continue deliberately.",
+      "s": 66255,
+      "e": 77035,
+      "p": 77470,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 15,
+      "ti": 5,
+      "sp": "B",
+      "text": "The eventual aim would be a readily discoverable preference, rather than treating either behaviour as universally desirable.",
+      "s": 77470,
+      "e": 83525,
+      "p": 83960,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          77470,
+          77650,
+          0,
+          3
+        ],
+        [
+          77650,
+          78020,
+          4,
+          12
+        ],
+        [
+          78020,
+          78190,
+          13,
+          16
+        ],
+        [
+          78190,
+          78370,
+          17,
+          22
+        ],
+        [
+          78370,
+          78530,
+          23,
+          25
+        ],
+        [
+          78530,
+          78730,
+          26,
+          27
+        ],
+        [
+          78730,
+          79210,
+          28,
+          35
+        ],
+        [
+          79210,
+          79950,
+          36,
+          48
+        ],
+        [
+          79950,
+          80460,
+          49,
+          60
+        ],
+        [
+          80785,
+          81005,
+          61,
+          67
+        ],
+        [
+          81005,
+          81145,
+          68,
+          72
+        ],
+        [
+          81145,
+          81445,
+          73,
+          81
+        ],
+        [
+          81445,
+          81675,
+          82,
+          88
+        ],
+        [
+          81675,
+          82125,
+          89,
+          98
+        ],
+        [
+          82125,
+          82275,
+          99,
+          101
+        ],
+        [
+          82275,
+          83035,
+          102,
+          113
+        ],
+        [
+          83035,
+          83525,
+          114,
+          124
+        ]
+      ]
+    },
+    {
+      "i": 16,
+      "ti": 6,
+      "sp": "A",
+      "text": "So the questionnaire no longer justifies your original recommendation?",
+      "s": 83960,
+      "e": 88120,
+      "p": 88550,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 17,
+      "ti": 7,
+      "sp": "B",
+      "text": "It supports investigating the problem, not choosing the solution in isolation.",
+      "s": 88550,
+      "e": 92330,
+      "p": 92760,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 18,
+      "ti": 7,
+      "sp": "B",
+      "text": "My revised recommendation is a staged change with both choices tested.",
+      "s": 92760,
+      "e": 96555,
+      "p": 96985,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 19,
+      "ti": 7,
+      "sp": "B",
+      "text": "I'd reconsider the default if continuing remained disproportionately difficult; what I would not abandon is the requirement that neither option depend on hunting through obscure controls.",
+      "s": 96985,
+      "e": 106285,
+      "p": 106289,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          96985,
+          97154,
+          0,
+          3
+        ],
+        [
+          97154,
+          97553,
+          4,
+          14
+        ],
+        [
+          97553,
+          97752,
+          15,
+          18
+        ],
+        [
+          97752,
+          98200,
+          19,
+          26
+        ],
+        [
+          98305,
+          98485,
+          27,
+          29
+        ],
+        [
+          98485,
+          98845,
+          30,
+          40
+        ],
+        [
+          98845,
+          99105,
+          41,
+          49
+        ],
+        [
+          99105,
+          100075,
+          50,
+          68
+        ],
+        [
+          100075,
+          100445,
+          69,
+          79
+        ],
+        [
+          101265,
+          101385,
+          80,
+          84
+        ],
+        [
+          101385,
+          101495,
+          85,
+          86
+        ],
+        [
+          101495,
+          101695,
+          87,
+          92
+        ],
+        [
+          101695,
+          101875,
+          93,
+          96
+        ],
+        [
+          101875,
+          102245,
+          97,
+          104
+        ],
+        [
+          102495,
+          102635,
+          105,
+          107
+        ],
+        [
+          102635,
+          102815,
+          108,
+          111
+        ],
+        [
+          102815,
+          103435,
+          112,
+          123
+        ],
+        [
+          103435,
+          103635,
+          124,
+          128
+        ],
+        [
+          103635,
+          104035,
+          129,
+          136
+        ],
+        [
+          104035,
+          104335,
+          137,
+          143
+        ],
+        [
+          104335,
+          104605,
+          144,
+          150
+        ],
+        [
+          104605,
+          104785,
+          151,
+          153
+        ],
+        [
+          104785,
+          105205,
+          154,
+          161
+        ],
+        [
+          105205,
+          105435,
+          162,
+          169
+        ],
+        [
+          105435,
+          105775,
+          170,
+          177
+        ],
+        [
+          105775,
+          106285,
+          178,
+          187
+        ]
+      ]
+    }
+  ],
+  "title": "P-C1-06-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-c1-06-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T13:47:52.061Z"
+}

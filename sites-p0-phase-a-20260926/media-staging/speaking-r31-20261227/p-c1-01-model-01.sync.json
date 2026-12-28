@@ -1,0 +1,1064 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798379108720,
+  "speed": 1,
+  "periodPauseSec": 0.4,
+  "durationMs": 84587,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.808,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 18,
+  "detectedIslandCount": 29,
+  "rejectedNoiseCount": 1,
+  "rmsSegmentCount": 18,
+  "wordReliableCount": 10,
+  "sentenceFallbackCount": 8,
+  "verifiedSentenceCount": 18,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.099,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Before I take over, could you give me the position on the missing bags from flight K twenty-one?",
+      "s": 0,
+      "e": 5275,
+      "p": 5710,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "The immediate priority is to keep the three claims separate. Of the three bags reported missing, two have been identified at the transfer depot. Neither has reached this desk yet. The third claim, reference R seventeen, remains open because that bag has not been located.",
+      "s": 5710,
+      "e": 23600,
+      "p": 24040,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "So what can we tell the passengers about collection?",
+      "s": 24040,
+      "e": 26705,
+      "p": 27145,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "For the first two, we can confirm that the courier left the depot at nine forty. What we cannot confirm is an arrival time, so we should avoid suggesting that collection before midday is likely. The third passenger needs a tracing update rather than collection instructions.",
+      "s": 27145,
+      "e": 44140,
+      "p": 44575,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "I've just had a message saying the courier has to change vehicles. Does that affect what you've said?",
+      "s": 44575,
+      "e": 49485,
+      "p": 49920,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9,
+        10
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "It affects the expectation of arrival, not the earlier departure record. I'd put that new information at the top of the passenger update: the two bags have been found, but their onward journey is interrupted and there is no revised arrival time. Reference R seventeen is unaffected.",
+      "s": 49920,
+      "e": 66540,
+      "p": 67125,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "And if the bags still haven't arrived when this desk closes?",
+      "s": 67125,
+      "e": 70440,
+      "p": 70875,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        14
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "Pass the two delivery records and the open tracing claim to the team taking over at twelve. Make clear which actions are still outstanding. Have I made the distinction between finding a bag and making it available for collection clear enough?",
+      "s": 70875,
+      "e": 84550,
+      "p": 84587,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Before I take over, could you give me the position on the missing bags from flight K twenty-one?",
+      "s": 0,
+      "e": 5275,
+      "p": 5710,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "B",
+      "text": "The immediate priority is to keep the three claims separate.",
+      "s": 5710,
+      "e": 9090,
+      "p": 9530,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5710,
+          5930,
+          0,
+          3
+        ],
+        [
+          5930,
+          6630,
+          4,
+          13
+        ],
+        [
+          6630,
+          7340,
+          14,
+          22
+        ],
+        [
+          7340,
+          7570,
+          23,
+          25
+        ],
+        [
+          7570,
+          7790,
+          26,
+          28
+        ],
+        [
+          7790,
+          8020,
+          29,
+          33
+        ],
+        [
+          8020,
+          8200,
+          34,
+          37
+        ],
+        [
+          8200,
+          8430,
+          38,
+          43
+        ],
+        [
+          8430,
+          8680,
+          44,
+          50
+        ],
+        [
+          8680,
+          9090,
+          51,
+          60
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "Of the three bags reported missing, two have been identified at the transfer depot.",
+      "s": 9530,
+      "e": 14795,
+      "p": 15230,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          9530,
+          9749,
+          0,
+          2
+        ],
+        [
+          9749,
+          10129,
+          3,
+          6
+        ],
+        [
+          10129,
+          10478,
+          7,
+          12
+        ],
+        [
+          10478,
+          10747,
+          13,
+          17
+        ],
+        [
+          10747,
+          11216,
+          18,
+          26
+        ],
+        [
+          11216,
+          11635,
+          27,
+          35
+        ],
+        [
+          11845,
+          12056,
+          36,
+          39
+        ],
+        [
+          12056,
+          12256,
+          40,
+          44
+        ],
+        [
+          12256,
+          12517,
+          45,
+          49
+        ],
+        [
+          12517,
+          13320,
+          50,
+          60
+        ],
+        [
+          13585,
+          13805,
+          61,
+          63
+        ],
+        [
+          13805,
+          13975,
+          64,
+          67
+        ],
+        [
+          13975,
+          14455,
+          68,
+          76
+        ],
+        [
+          14455,
+          14795,
+          77,
+          83
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "Neither has reached this desk yet.",
+      "s": 15230,
+      "e": 17015,
+      "p": 17445,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          15230,
+          15529,
+          0,
+          7
+        ],
+        [
+          15529,
+          15759,
+          8,
+          11
+        ],
+        [
+          15759,
+          16147,
+          12,
+          19
+        ],
+        [
+          16147,
+          16407,
+          20,
+          24
+        ],
+        [
+          16407,
+          16696,
+          25,
+          29
+        ],
+        [
+          16696,
+          17015,
+          30,
+          34
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 1,
+      "sp": "B",
+      "text": "The third claim, reference R seventeen, remains open because that bag has not been located.",
+      "s": 17445,
+      "e": 23600,
+      "p": 24040,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          17445,
+          17735,
+          0,
+          3
+        ],
+        [
+          17735,
+          18005,
+          4,
+          9
+        ],
+        [
+          18005,
+          18375,
+          10,
+          16
+        ],
+        [
+          18600,
+          19180,
+          17,
+          26
+        ],
+        [
+          19295,
+          19614,
+          27,
+          28
+        ],
+        [
+          19614,
+          20420,
+          29,
+          39
+        ],
+        [
+          20790,
+          21130,
+          40,
+          47
+        ],
+        [
+          21130,
+          21440,
+          48,
+          52
+        ],
+        [
+          21440,
+          21850,
+          53,
+          60
+        ],
+        [
+          21850,
+          22080,
+          61,
+          65
+        ],
+        [
+          22080,
+          22340,
+          66,
+          69
+        ],
+        [
+          22340,
+          22570,
+          70,
+          73
+        ],
+        [
+          22570,
+          22830,
+          74,
+          77
+        ],
+        [
+          22830,
+          23090,
+          78,
+          82
+        ],
+        [
+          23090,
+          23600,
+          83,
+          91
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 2,
+      "sp": "A",
+      "text": "So what can we tell the passengers about collection?",
+      "s": 24040,
+      "e": 26705,
+      "p": 27145,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "For the first two, we can confirm that the courier left the depot at nine forty.",
+      "s": 27145,
+      "e": 32065,
+      "p": 32495,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "B",
+      "text": "What we cannot confirm is an arrival time, so we should avoid suggesting that collection before midday is likely.",
+      "s": 32495,
+      "e": 39365,
+      "p": 39800,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          32495,
+          32754,
+          0,
+          4
+        ],
+        [
+          32754,
+          32943,
+          5,
+          7
+        ],
+        [
+          32943,
+          33361,
+          8,
+          14
+        ],
+        [
+          33361,
+          33710,
+          15,
+          22
+        ],
+        [
+          34025,
+          34215,
+          23,
+          25
+        ],
+        [
+          34215,
+          34485,
+          26,
+          28
+        ],
+        [
+          34485,
+          34935,
+          29,
+          36
+        ],
+        [
+          34935,
+          35325,
+          37,
+          42
+        ],
+        [
+          35790,
+          35980,
+          43,
+          45
+        ],
+        [
+          35980,
+          36159,
+          46,
+          48
+        ],
+        [
+          36159,
+          36389,
+          49,
+          55
+        ],
+        [
+          36389,
+          36779,
+          56,
+          61
+        ],
+        [
+          36779,
+          37268,
+          62,
+          72
+        ],
+        [
+          37268,
+          37448,
+          73,
+          77
+        ],
+        [
+          37448,
+          37927,
+          78,
+          88
+        ],
+        [
+          37927,
+          38336,
+          89,
+          95
+        ],
+        [
+          38336,
+          38706,
+          96,
+          102
+        ],
+        [
+          38706,
+          38896,
+          103,
+          105
+        ],
+        [
+          38896,
+          39365,
+          106,
+          113
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 3,
+      "sp": "B",
+      "text": "The third passenger needs a tracing update rather than collection instructions.",
+      "s": 39800,
+      "e": 44140,
+      "p": 44575,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 9,
+      "ti": 4,
+      "sp": "A",
+      "text": "I've just had a message saying the courier has to change vehicles.",
+      "s": 44575,
+      "e": 48005,
+      "p": 48440,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 10,
+      "ti": 4,
+      "sp": "A",
+      "text": "Does that affect what you've said?",
+      "s": 48440,
+      "e": 49485,
+      "p": 49920,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          48440,
+          48549,
+          0,
+          4
+        ],
+        [
+          48549,
+          48659,
+          5,
+          9
+        ],
+        [
+          48659,
+          48918,
+          10,
+          16
+        ],
+        [
+          48918,
+          49097,
+          17,
+          21
+        ],
+        [
+          49097,
+          49286,
+          22,
+          28
+        ],
+        [
+          49286,
+          49485,
+          29,
+          34
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 5,
+      "sp": "B",
+      "text": "It affects the expectation of arrival, not the earlier departure record.",
+      "s": 49920,
+      "e": 54040,
+      "p": 54480,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          49920,
+          50120,
+          0,
+          2
+        ],
+        [
+          50120,
+          50580,
+          3,
+          10
+        ],
+        [
+          50580,
+          50810,
+          11,
+          14
+        ],
+        [
+          50810,
+          51610,
+          15,
+          26
+        ],
+        [
+          51610,
+          51760,
+          27,
+          29
+        ],
+        [
+          51760,
+          52200,
+          30,
+          38
+        ],
+        [
+          52395,
+          52576,
+          39,
+          42
+        ],
+        [
+          52576,
+          52746,
+          43,
+          46
+        ],
+        [
+          52746,
+          53107,
+          47,
+          54
+        ],
+        [
+          53107,
+          53699,
+          55,
+          64
+        ],
+        [
+          53699,
+          54040,
+          65,
+          72
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 5,
+      "sp": "B",
+      "text": "I'd put that new information at the top of the passenger update: the two bags have been found, but their onward journey is interrupted and there is no revised arrival time.",
+      "s": 54480,
+      "e": 63830,
+      "p": 64270,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 13,
+      "ti": 5,
+      "sp": "B",
+      "text": "Reference R seventeen is unaffected.",
+      "s": 64270,
+      "e": 66540,
+      "p": 67125,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          64270,
+          65030,
+          0,
+          9
+        ],
+        [
+          65030,
+          65290,
+          10,
+          11
+        ],
+        [
+          65290,
+          65860,
+          12,
+          21
+        ],
+        [
+          65860,
+          66070,
+          22,
+          24
+        ],
+        [
+          66070,
+          66540,
+          25,
+          36
+        ]
+      ]
+    },
+    {
+      "i": 14,
+      "ti": 6,
+      "sp": "A",
+      "text": "And if the bags still haven't arrived when this desk closes?",
+      "s": 67125,
+      "e": 70440,
+      "p": 70875,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          67125,
+          67395,
+          0,
+          3
+        ],
+        [
+          67395,
+          67596,
+          4,
+          6
+        ],
+        [
+          67596,
+          67786,
+          7,
+          10
+        ],
+        [
+          67786,
+          68006,
+          11,
+          15
+        ],
+        [
+          68006,
+          68257,
+          16,
+          21
+        ],
+        [
+          68257,
+          68637,
+          22,
+          29
+        ],
+        [
+          68637,
+          69208,
+          30,
+          37
+        ],
+        [
+          69208,
+          69489,
+          38,
+          42
+        ],
+        [
+          69489,
+          69729,
+          43,
+          47
+        ],
+        [
+          69729,
+          70019,
+          48,
+          52
+        ],
+        [
+          70019,
+          70440,
+          53,
+          60
+        ]
+      ]
+    },
+    {
+      "i": 15,
+      "ti": 7,
+      "sp": "B",
+      "text": "Pass the two delivery records and the open tracing claim to the team taking over at twelve.",
+      "s": 70875,
+      "e": 75725,
+      "p": 76165,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 16,
+      "ti": 7,
+      "sp": "B",
+      "text": "Make clear which actions are still outstanding.",
+      "s": 76165,
+      "e": 78740,
+      "p": 79190,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          76165,
+          76526,
+          0,
+          4
+        ],
+        [
+          76526,
+          76896,
+          5,
+          10
+        ],
+        [
+          76896,
+          77147,
+          11,
+          16
+        ],
+        [
+          77147,
+          77548,
+          17,
+          24
+        ],
+        [
+          77548,
+          77758,
+          25,
+          28
+        ],
+        [
+          77758,
+          78049,
+          29,
+          34
+        ],
+        [
+          78049,
+          78740,
+          35,
+          47
+        ]
+      ]
+    },
+    {
+      "i": 17,
+      "ti": 7,
+      "sp": "B",
+      "text": "Have I made the distinction between finding a bag and making it available for collection clear enough?",
+      "s": 79190,
+      "e": 84550,
+      "p": 84587,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    }
+  ],
+  "title": "P-C1-01-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-c1-01-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    }
+  ],
+  "created_at": "2026-12-27T13:43:10.199Z"
+}

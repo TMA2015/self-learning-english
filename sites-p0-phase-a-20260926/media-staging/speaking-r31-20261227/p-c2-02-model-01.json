@@ -1,0 +1,34 @@
+{
+  "title": "P-C2-02-MODEL-01",
+  "accent": "US",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "US",
+      "id": "us-female-2",
+      "name": "Maya",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    },
+    {
+      "slot": "B",
+      "accent": "US",
+      "id": "us-male-2",
+      "name": "Liam",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 1,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: Is the column really celebrating the win, or is it undermining the idea that the team deserved it?\nB: I hear a mixture of relief and affectionate self-mockery. The scoreboard gives a decisive result, but the image of the goalkeeper protecting something fragile and the corner-flag joke recast the finish as an anxious effort to hold on. The clock as a defender makes the achievement sound rather less heroic without denying it.\nA: Couldn't that be sarcasm aimed quite sharply at the players, particularly the forwards?\nB: It could. The word expert turns routine time management into a mock accomplishment, which gives the sentence a critical edge. What makes me hesitate to read the whole piece as contempt is the inclusive our and we, and the ending that acknowledges relief. Those choices position the writer inside the experience rather than entirely above it.\nA: But the writer says we had earned the victory, perhaps. Isn't that a direct judgement against the performance?\nB: The perhaps suspends that judgement rather than simply reversing it. The following certainly transfers the confidence from deserved victory to experienced relief. I'd distinguish the doubt about merit from the certainty of emotion. That leaves room for criticism of the tactics and solidarity with the team at the same time.\nA: So could we confidently describe the columnist as approving of the tactics, provided the team won?\nB: No; that would resolve an ambiguity the prose sustains. I'd describe the passage as ambivalent about how the victory was secured, while unmistakably responsive to the relief it brought. Without other evidence, I wouldn't turn that reading into a claim about the writer's settled tactical beliefs.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-28T09:39:18.555Z"
+}

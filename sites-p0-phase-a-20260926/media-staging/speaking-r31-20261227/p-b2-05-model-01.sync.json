@@ -1,0 +1,650 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798364842433,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 59696,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.788,
+  "wordConfidence": "medium",
+  "turnCount": 7,
+  "parsedSentenceCount": 12,
+  "detectedIslandCount": 20,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 12,
+  "wordReliableCount": 5,
+  "sentenceFallbackCount": 7,
+  "verifiedSentenceCount": 12,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.131,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Could you summarise the two notes for someone who missed the discussion?",
+      "s": 0,
+      "e": 3835,
+      "p": 4270,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "Both sources support keeping a study session, but they focus on different practical concerns. The room log records fourteen attendances over two sessions, and the supervisor prefers Room A because it's easy to supervise.",
+      "s": 4270,
+      "e": 18775,
+      "p": 19200,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "B",
+      "text": "The pupil feedback, however, shows that eight of the ten respondents would prefer a later end time. It doesn't tell us whether they want a different room or whether other pupils feel the same.",
+      "s": 19200,
+      "e": 30390,
+      "p": 30820,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        3,
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "A",
+      "text": "So everyone agrees we should extend the session in Room A?",
+      "s": 30820,
+      "e": 34415,
+      "p": 34855,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "B",
+      "text": "Not quite. There's support for keeping the session, but the supervisor's room preference is different from the respondents' time preference. We don't know whether Room A can be supervised until half past five.",
+      "s": 34855,
+      "e": 47210,
+      "p": 47650,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "A",
+      "text": "What can we tell the organiser, then?",
+      "s": 47650,
+      "e": 49125,
+      "p": 49540,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "B",
+      "text": "We can say there's a case for exploring a later session, while retaining a room that can be supervised. The next step is to check availability and supervision before proposing a change.",
+      "s": 49540,
+      "e": 59695,
+      "p": 59696,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10,
+        11
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Could you summarise the two notes for someone who missed the discussion?",
+      "s": 0,
+      "e": 3835,
+      "p": 4270,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "B",
+      "text": "Both sources support keeping a study session, but they focus on different practical concerns.",
+      "s": 4270,
+      "e": 9915,
+      "p": 10340,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4270,
+          4530,
+          0,
+          4
+        ],
+        [
+          4530,
+          4859,
+          5,
+          12
+        ],
+        [
+          4859,
+          5348,
+          13,
+          20
+        ],
+        [
+          5348,
+          5847,
+          21,
+          28
+        ],
+        [
+          5847,
+          6077,
+          29,
+          30
+        ],
+        [
+          6077,
+          6476,
+          31,
+          36
+        ],
+        [
+          6476,
+          6955,
+          37,
+          45
+        ],
+        [
+          7375,
+          7595,
+          46,
+          49
+        ],
+        [
+          7595,
+          7825,
+          50,
+          54
+        ],
+        [
+          7825,
+          8165,
+          55,
+          60
+        ],
+        [
+          8165,
+          8375,
+          61,
+          63
+        ],
+        [
+          8375,
+          9065,
+          64,
+          73
+        ],
+        [
+          9065,
+          9575,
+          74,
+          83
+        ],
+        [
+          9575,
+          9915,
+          84,
+          93
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "The room log records fourteen attendances over two sessions, and the supervisor prefers Room A because it's easy to supervise.",
+      "s": 10340,
+      "e": 18775,
+      "p": 19200,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 3,
+      "ti": 2,
+      "sp": "B",
+      "text": "The pupil feedback, however, shows that eight of the ten respondents would prefer a later end time.",
+      "s": 19200,
+      "e": 25115,
+      "p": 25540,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "B",
+      "text": "It doesn't tell us whether they want a different room or whether other pupils feel the same.",
+      "s": 25540,
+      "e": 30390,
+      "p": 30820,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "A",
+      "text": "So everyone agrees we should extend the session in Room A?",
+      "s": 30820,
+      "e": 34415,
+      "p": 34855,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          30820,
+          30990,
+          0,
+          2
+        ],
+        [
+          30990,
+          31721,
+          3,
+          11
+        ],
+        [
+          31721,
+          32082,
+          12,
+          18
+        ],
+        [
+          32082,
+          32302,
+          19,
+          21
+        ],
+        [
+          32302,
+          32502,
+          22,
+          28
+        ],
+        [
+          32502,
+          32983,
+          29,
+          35
+        ],
+        [
+          32983,
+          33223,
+          36,
+          39
+        ],
+        [
+          33223,
+          33704,
+          40,
+          47
+        ],
+        [
+          33704,
+          33904,
+          48,
+          50
+        ],
+        [
+          33904,
+          34155,
+          51,
+          55
+        ],
+        [
+          34155,
+          34415,
+          56,
+          58
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 4,
+      "sp": "B",
+      "text": "Not quite.",
+      "s": 34855,
+      "e": 35670,
+      "p": 36100,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          34855,
+          35183,
+          0,
+          3
+        ],
+        [
+          35183,
+          35670,
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 4,
+      "sp": "B",
+      "text": "There's support for keeping the session, but the supervisor's room preference is different from the respondents' time preference.",
+      "s": 36100,
+      "e": 43015,
+      "p": 43450,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 8,
+      "ti": 4,
+      "sp": "B",
+      "text": "We don't know whether Room A can be supervised until half past five.",
+      "s": 43450,
+      "e": 47210,
+      "p": 47650,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 9,
+      "ti": 5,
+      "sp": "A",
+      "text": "What can we tell the organiser, then?",
+      "s": 47650,
+      "e": 49125,
+      "p": 49540,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          47650,
+          47819,
+          0,
+          4
+        ],
+        [
+          47819,
+          47959,
+          5,
+          8
+        ],
+        [
+          47959,
+          48108,
+          9,
+          11
+        ],
+        [
+          48108,
+          48318,
+          12,
+          16
+        ],
+        [
+          48318,
+          48457,
+          17,
+          20
+        ],
+        [
+          48457,
+          48896,
+          21,
+          31
+        ],
+        [
+          48896,
+          49125,
+          32,
+          37
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 6,
+      "sp": "B",
+      "text": "We can say there's a case for exploring a later session, while retaining a room that can be supervised.",
+      "s": 49540,
+      "e": 54950,
+      "p": 55375,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          49540,
+          49710,
+          0,
+          2
+        ],
+        [
+          49710,
+          49890,
+          3,
+          6
+        ],
+        [
+          49890,
+          50100,
+          7,
+          10
+        ],
+        [
+          50100,
+          50270,
+          11,
+          18
+        ],
+        [
+          50270,
+          50420,
+          19,
+          20
+        ],
+        [
+          50420,
+          50630,
+          21,
+          25
+        ],
+        [
+          50630,
+          50820,
+          26,
+          29
+        ],
+        [
+          50820,
+          51680,
+          30,
+          39
+        ],
+        [
+          51680,
+          51860,
+          40,
+          41
+        ],
+        [
+          51860,
+          52200,
+          42,
+          47
+        ],
+        [
+          52200,
+          52470,
+          48,
+          56
+        ],
+        [
+          52765,
+          53114,
+          57,
+          62
+        ],
+        [
+          53114,
+          53503,
+          63,
+          72
+        ],
+        [
+          53503,
+          53653,
+          73,
+          74
+        ],
+        [
+          53653,
+          53833,
+          75,
+          79
+        ],
+        [
+          53833,
+          53982,
+          80,
+          84
+        ],
+        [
+          53982,
+          54152,
+          85,
+          88
+        ],
+        [
+          54152,
+          54341,
+          89,
+          91
+        ],
+        [
+          54341,
+          54950,
+          92,
+          103
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 6,
+      "sp": "B",
+      "text": "The next step is to check availability and supervision before proposing a change.",
+      "s": 55375,
+      "e": 59695,
+      "p": 59696,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    }
+  ],
+  "title": "P-B2-05-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-b2-05-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-male-1",
+      "name": "Arthur",
+      "role": "Nam người lớn 1",
+      "voice_model": "Charon",
+      "pitch_profile": "Trầm"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T09:41:47.515Z"
+}

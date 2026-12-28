@@ -1,0 +1,1195 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798364438361,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 60752,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.805,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 15,
+  "detectedIslandCount": 27,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 15,
+  "wordReliableCount": 12,
+  "sentenceFallbackCount": 3,
+  "verifiedSentenceCount": 15,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.118,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Before we make the full-size poster, we use what we call thumbnail sketches. They're small, rough versions of the layout, not finished designs.",
+      "s": 0,
+      "e": 7800,
+      "p": 8215,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "A",
+      "text": "First, make three quick sketches. In each one, move the title and the main illustration to a different position. Then compare which arrangement makes the main information easiest to find.",
+      "s": 8215,
+      "e": 18445,
+      "p": 18865,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "B",
+      "text": "So should I spend time choosing all the colours for each sketch?",
+      "s": 18865,
+      "e": 22245,
+      "p": 22670,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "A",
+      "text": "Not at this stage. The point is to explore where things go. For example, if your title disappears beneath a large picture, move it above the picture and see whether the information is clearer. You can choose colours and precise fonts later.",
+      "s": 22670,
+      "e": 35580,
+      "p": 36005,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "B",
+      "text": "Once I've chosen a layout, is the poster ready?",
+      "s": 36005,
+      "e": 38750,
+      "p": 39175,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "A",
+      "text": "You've chosen a promising arrangement, but you still need to make a full-size draft and check whether someone can find the title and an important detail. A small sketch doesn't show exactly how readable the finished poster will be.",
+      "s": 39175,
+      "e": 50725,
+      "p": 51155,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        11,
+        12
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "B",
+      "text": "Could you explain the main difference in one sentence?",
+      "s": 51155,
+      "e": 53680,
+      "p": 54110,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        13
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "A",
+      "text": "The small sketches help you compare possible layouts; the full-size draft helps you check how the design actually reads.",
+      "s": 54110,
+      "e": 60750,
+      "p": 60752,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        14
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Before we make the full-size poster, we use what we call thumbnail sketches.",
+      "s": 0,
+      "e": 4210,
+      "p": 4630,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "They're small, rough versions of the layout, not finished designs.",
+      "s": 4630,
+      "e": 7800,
+      "p": 8215,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4630,
+          4880,
+          0,
+          7
+        ],
+        [
+          4880,
+          5110,
+          8,
+          14
+        ],
+        [
+          5110,
+          5380,
+          15,
+          20
+        ],
+        [
+          5380,
+          5910,
+          21,
+          29
+        ],
+        [
+          5910,
+          6110,
+          30,
+          32
+        ],
+        [
+          6110,
+          6310,
+          33,
+          36
+        ],
+        [
+          6310,
+          6610,
+          37,
+          44
+        ],
+        [
+          6790,
+          6980,
+          45,
+          48
+        ],
+        [
+          6980,
+          7350,
+          49,
+          57
+        ],
+        [
+          7350,
+          7800,
+          58,
+          66
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "A",
+      "text": "First, make three quick sketches.",
+      "s": 8215,
+      "e": 10300,
+      "p": 10720,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          8215,
+          8590,
+          0,
+          6
+        ],
+        [
+          8845,
+          9184,
+          7,
+          11
+        ],
+        [
+          9184,
+          9563,
+          12,
+          17
+        ],
+        [
+          9563,
+          9911,
+          18,
+          23
+        ],
+        [
+          9911,
+          10300,
+          24,
+          33
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "A",
+      "text": "In each one, move the title and the main illustration to a different position.",
+      "s": 10720,
+      "e": 14445,
+      "p": 14885,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10720,
+          10859,
+          0,
+          2
+        ],
+        [
+          10859,
+          11027,
+          3,
+          7
+        ],
+        [
+          11027,
+          11255,
+          8,
+          12
+        ],
+        [
+          11480,
+          11700,
+          13,
+          17
+        ],
+        [
+          11700,
+          11879,
+          18,
+          21
+        ],
+        [
+          11879,
+          12219,
+          22,
+          27
+        ],
+        [
+          12219,
+          12398,
+          28,
+          31
+        ],
+        [
+          12398,
+          12568,
+          32,
+          35
+        ],
+        [
+          12568,
+          12778,
+          36,
+          40
+        ],
+        [
+          12778,
+          13287,
+          41,
+          53
+        ],
+        [
+          13287,
+          13457,
+          54,
+          56
+        ],
+        [
+          13457,
+          13626,
+          57,
+          58
+        ],
+        [
+          13626,
+          13996,
+          59,
+          68
+        ],
+        [
+          13996,
+          14445,
+          69,
+          78
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 1,
+      "sp": "A",
+      "text": "Then compare which arrangement makes the main information easiest to find.",
+      "s": 14885,
+      "e": 18445,
+      "p": 18865,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 5,
+      "ti": 2,
+      "sp": "B",
+      "text": "So should I spend time choosing all the colours for each sketch?",
+      "s": 18865,
+      "e": 22245,
+      "p": 22670,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          18865,
+          19025,
+          0,
+          2
+        ],
+        [
+          19025,
+          19215,
+          3,
+          9
+        ],
+        [
+          19215,
+          19395,
+          10,
+          11
+        ],
+        [
+          19395,
+          19685,
+          12,
+          17
+        ],
+        [
+          19685,
+          19955,
+          18,
+          22
+        ],
+        [
+          19955,
+          20535,
+          23,
+          31
+        ],
+        [
+          20535,
+          20755,
+          32,
+          35
+        ],
+        [
+          20755,
+          20955,
+          36,
+          39
+        ],
+        [
+          20955,
+          21435,
+          40,
+          47
+        ],
+        [
+          21435,
+          21675,
+          48,
+          51
+        ],
+        [
+          21675,
+          21885,
+          52,
+          56
+        ],
+        [
+          21885,
+          22245,
+          57,
+          64
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "A",
+      "text": "Not at this stage.",
+      "s": 22670,
+      "e": 23640,
+      "p": 24075,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          22670,
+          22970,
+          0,
+          3
+        ],
+        [
+          22970,
+          23180,
+          4,
+          6
+        ],
+        [
+          23180,
+          23380,
+          7,
+          11
+        ],
+        [
+          23380,
+          23640,
+          12,
+          18
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "A",
+      "text": "The point is to explore where things go.",
+      "s": 24075,
+      "e": 25930,
+      "p": 26365,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          24075,
+          24225,
+          0,
+          3
+        ],
+        [
+          24225,
+          24444,
+          4,
+          9
+        ],
+        [
+          24444,
+          24633,
+          10,
+          12
+        ],
+        [
+          24633,
+          24813,
+          13,
+          15
+        ],
+        [
+          24813,
+          25122,
+          16,
+          23
+        ],
+        [
+          25122,
+          25352,
+          24,
+          29
+        ],
+        [
+          25352,
+          25641,
+          30,
+          36
+        ],
+        [
+          25641,
+          25930,
+          37,
+          40
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 3,
+      "sp": "A",
+      "text": "For example, if your title disappears beneath a large picture, move it above the picture and see whether the information is clearer.",
+      "s": 26365,
+      "e": 32615,
+      "p": 33050,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          26365,
+          26474,
+          0,
+          3
+        ],
+        [
+          26474,
+          26770,
+          4,
+          12
+        ],
+        [
+          27015,
+          27285,
+          13,
+          15
+        ],
+        [
+          27285,
+          27545,
+          16,
+          20
+        ],
+        [
+          27545,
+          27855,
+          21,
+          26
+        ],
+        [
+          27855,
+          28335,
+          27,
+          37
+        ],
+        [
+          28335,
+          28585,
+          38,
+          45
+        ],
+        [
+          28585,
+          28755,
+          46,
+          47
+        ],
+        [
+          28755,
+          28965,
+          48,
+          53
+        ],
+        [
+          28965,
+          29375,
+          54,
+          62
+        ],
+        [
+          29680,
+          29899,
+          63,
+          67
+        ],
+        [
+          29899,
+          30078,
+          68,
+          70
+        ],
+        [
+          30078,
+          30397,
+          71,
+          76
+        ],
+        [
+          30397,
+          30556,
+          77,
+          80
+        ],
+        [
+          30556,
+          30905,
+          81,
+          88
+        ],
+        [
+          31035,
+          31185,
+          89,
+          92
+        ],
+        [
+          31185,
+          31305,
+          93,
+          96
+        ],
+        [
+          31305,
+          31495,
+          97,
+          104
+        ],
+        [
+          31495,
+          31615,
+          105,
+          108
+        ],
+        [
+          31615,
+          32105,
+          109,
+          120
+        ],
+        [
+          32105,
+          32265,
+          121,
+          123
+        ],
+        [
+          32265,
+          32615,
+          124,
+          132
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 3,
+      "sp": "A",
+      "text": "You can choose colours and precise fonts later.",
+      "s": 33050,
+      "e": 35580,
+      "p": 36005,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          33050,
+          33220,
+          0,
+          3
+        ],
+        [
+          33220,
+          33420,
+          4,
+          7
+        ],
+        [
+          33420,
+          33730,
+          8,
+          14
+        ],
+        [
+          33730,
+          34220,
+          15,
+          22
+        ],
+        [
+          34220,
+          34420,
+          23,
+          26
+        ],
+        [
+          34420,
+          34850,
+          27,
+          34
+        ],
+        [
+          34850,
+          35090,
+          35,
+          40
+        ],
+        [
+          35090,
+          35580,
+          41,
+          47
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 4,
+      "sp": "B",
+      "text": "Once I've chosen a layout, is the poster ready?",
+      "s": 36005,
+      "e": 38750,
+      "p": 39175,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          36005,
+          36326,
+          0,
+          4
+        ],
+        [
+          36326,
+          36586,
+          5,
+          9
+        ],
+        [
+          36586,
+          37017,
+          10,
+          16
+        ],
+        [
+          37017,
+          37237,
+          17,
+          18
+        ],
+        [
+          37237,
+          37768,
+          19,
+          26
+        ],
+        [
+          37768,
+          37929,
+          27,
+          29
+        ],
+        [
+          37929,
+          38079,
+          30,
+          33
+        ],
+        [
+          38079,
+          38449,
+          34,
+          40
+        ],
+        [
+          38449,
+          38750,
+          41,
+          47
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 5,
+      "sp": "A",
+      "text": "You've chosen a promising arrangement, but you still need to make a full-size draft and check whether someone can find the title and an important detail.",
+      "s": 39175,
+      "e": 47025,
+      "p": 47455,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 12,
+      "ti": 5,
+      "sp": "A",
+      "text": "A small sketch doesn't show exactly how readable the finished poster will be.",
+      "s": 47455,
+      "e": 50725,
+      "p": 51155,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          47455,
+          47625,
+          0,
+          1
+        ],
+        [
+          47625,
+          47835,
+          2,
+          7
+        ],
+        [
+          47835,
+          48065,
+          8,
+          14
+        ],
+        [
+          48065,
+          48285,
+          15,
+          22
+        ],
+        [
+          48285,
+          48465,
+          23,
+          27
+        ],
+        [
+          48465,
+          48905,
+          28,
+          35
+        ],
+        [
+          48905,
+          49105,
+          36,
+          39
+        ],
+        [
+          49105,
+          49505,
+          40,
+          48
+        ],
+        [
+          49505,
+          49665,
+          49,
+          52
+        ],
+        [
+          49665,
+          49995,
+          53,
+          61
+        ],
+        [
+          49995,
+          50385,
+          62,
+          68
+        ],
+        [
+          50385,
+          50585,
+          69,
+          73
+        ],
+        [
+          50585,
+          50725,
+          74,
+          77
+        ]
+      ]
+    },
+    {
+      "i": 13,
+      "ti": 6,
+      "sp": "B",
+      "text": "Could you explain the main difference in one sentence?",
+      "s": 51155,
+      "e": 53680,
+      "p": 54110,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          51155,
+          51325,
+          0,
+          5
+        ],
+        [
+          51325,
+          51496,
+          6,
+          9
+        ],
+        [
+          51496,
+          51856,
+          10,
+          17
+        ],
+        [
+          51856,
+          52037,
+          18,
+          21
+        ],
+        [
+          52037,
+          52247,
+          22,
+          26
+        ],
+        [
+          52247,
+          52888,
+          27,
+          37
+        ],
+        [
+          52888,
+          53049,
+          38,
+          40
+        ],
+        [
+          53049,
+          53229,
+          41,
+          44
+        ],
+        [
+          53229,
+          53680,
+          45,
+          54
+        ]
+      ]
+    },
+    {
+      "i": 14,
+      "ti": 7,
+      "sp": "A",
+      "text": "The small sketches help you compare possible layouts; the full-size draft helps you check how the design actually reads.",
+      "s": 54110,
+      "e": 60750,
+      "p": 60752,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          54110,
+          54270,
+          0,
+          3
+        ],
+        [
+          54270,
+          54500,
+          4,
+          9
+        ],
+        [
+          54500,
+          54780,
+          10,
+          18
+        ],
+        [
+          54780,
+          55040,
+          19,
+          23
+        ],
+        [
+          55040,
+          55260,
+          24,
+          27
+        ],
+        [
+          55260,
+          55570,
+          28,
+          35
+        ],
+        [
+          55570,
+          56140,
+          36,
+          44
+        ],
+        [
+          56140,
+          56730,
+          45,
+          53
+        ],
+        [
+          57150,
+          57350,
+          54,
+          57
+        ],
+        [
+          57350,
+          57770,
+          58,
+          67
+        ],
+        [
+          57770,
+          58020,
+          68,
+          73
+        ],
+        [
+          58020,
+          58290,
+          74,
+          79
+        ],
+        [
+          58510,
+          58679,
+          80,
+          83
+        ],
+        [
+          58679,
+          58928,
+          84,
+          89
+        ],
+        [
+          58928,
+          59147,
+          90,
+          93
+        ],
+        [
+          59147,
+          59377,
+          94,
+          97
+        ],
+        [
+          59377,
+          59765,
+          98,
+          104
+        ],
+        [
+          59875,
+          60452,
+          105,
+          113
+        ],
+        [
+          60452,
+          60750,
+          114,
+          120
+        ]
+      ]
+    }
+  ],
+  "title": "P-B2-04-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-b2-04-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "created_at": "2026-12-27T09:38:18.853Z"
+}

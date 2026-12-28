@@ -1,0 +1,510 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798354221413,
+  "speed": 0.9,
+  "periodPauseSec": 0.4,
+  "durationMs": 15768,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.819,
+  "wordConfidence": "medium",
+  "turnCount": 6,
+  "parsedSentenceCount": 10,
+  "detectedIslandCount": 11,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 10,
+  "wordReliableCount": 10,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 10,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.142,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "I missed the drawing club notice. Is it in room nine?",
+      "s": 10,
+      "e": 4030,
+      "p": 4450,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "Not today. It's in room eighteen.",
+      "s": 4450,
+      "e": 6760,
+      "p": 7180,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Is it still at three?",
+      "s": 7180,
+      "e": 8755,
+      "p": 9180,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "Yes. Bring a pencil.",
+      "s": 9180,
+      "e": 10775,
+      "p": 11205,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "Room eighteen, at three, with a pencil. Right?",
+      "s": 11205,
+      "e": 14755,
+      "p": 15195,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        7,
+        8
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "That's right.",
+      "s": 15195,
+      "e": 15765,
+      "p": 15768,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "I missed the drawing club notice.",
+      "s": 10,
+      "e": 2275,
+      "p": 2705,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10,
+          230,
+          0,
+          1
+        ],
+        [
+          230,
+          559,
+          2,
+          8
+        ],
+        [
+          559,
+          828,
+          9,
+          12
+        ],
+        [
+          828,
+          1317,
+          13,
+          20
+        ],
+        [
+          1317,
+          1616,
+          21,
+          25
+        ],
+        [
+          1616,
+          2275,
+          26,
+          33
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 0,
+      "sp": "A",
+      "text": "Is it in room nine?",
+      "s": 2705,
+      "e": 4030,
+      "p": 4450,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          2705,
+          2854,
+          0,
+          2
+        ],
+        [
+          2854,
+          3103,
+          3,
+          5
+        ],
+        [
+          3103,
+          3343,
+          6,
+          8
+        ],
+        [
+          3343,
+          3641,
+          9,
+          13
+        ],
+        [
+          3641,
+          4030,
+          14,
+          19
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "Not today.",
+      "s": 4450,
+      "e": 5105,
+      "p": 5540,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          4450,
+          4708,
+          0,
+          3
+        ],
+        [
+          4708,
+          5105,
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "It's in room eighteen.",
+      "s": 5540,
+      "e": 6760,
+      "p": 7180,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          5540,
+          5750,
+          0,
+          4
+        ],
+        [
+          5750,
+          5940,
+          5,
+          7
+        ],
+        [
+          5940,
+          6170,
+          8,
+          12
+        ],
+        [
+          6170,
+          6760,
+          13,
+          22
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "Is it still at three?",
+      "s": 7180,
+      "e": 8755,
+      "p": 9180,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          7180,
+          7409,
+          0,
+          2
+        ],
+        [
+          7409,
+          7718,
+          3,
+          5
+        ],
+        [
+          7718,
+          8087,
+          6,
+          11
+        ],
+        [
+          8087,
+          8366,
+          12,
+          14
+        ],
+        [
+          8366,
+          8755,
+          15,
+          21
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "Yes.",
+      "s": 9180,
+      "e": 9635,
+      "p": 10070,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          9180,
+          9635,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "Bring a pencil.",
+      "s": 10070,
+      "e": 10775,
+      "p": 11205,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          10070,
+          10229,
+          0,
+          5
+        ],
+        [
+          10229,
+          10398,
+          6,
+          7
+        ],
+        [
+          10398,
+          10775,
+          8,
+          15
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 4,
+      "sp": "A",
+      "text": "Room eighteen, at three, with a pencil.",
+      "s": 11205,
+      "e": 13980,
+      "p": 14415,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          11205,
+          11595,
+          0,
+          4
+        ],
+        [
+          11595,
+          12195,
+          5,
+          14
+        ],
+        [
+          12195,
+          12475,
+          15,
+          17
+        ],
+        [
+          12475,
+          13015,
+          18,
+          24
+        ],
+        [
+          13280,
+          13440,
+          25,
+          29
+        ],
+        [
+          13440,
+          13570,
+          30,
+          31
+        ],
+        [
+          13570,
+          13980,
+          32,
+          39
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 4,
+      "sp": "A",
+      "text": "Right?",
+      "s": 14415,
+      "e": 14755,
+      "p": 15195,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          14415,
+          14755,
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 5,
+      "sp": "B",
+      "text": "That's right.",
+      "s": 15195,
+      "e": 15765,
+      "p": 15768,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          15195,
+          15465,
+          0,
+          6
+        ],
+        [
+          15465,
+          15765,
+          7,
+          13
+        ]
+      ]
+    }
+  ],
+  "title": "P-A1-09-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-a1-09-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-2",
+      "name": "Eleanor",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    }
+  ],
+  "created_at": "2026-12-27T06:49:45.075Z"
+}

@@ -1,0 +1,937 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798363932209,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 43996,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.81,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 12,
+  "detectedIslandCount": 15,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 11,
+  "wordReliableCount": 9,
+  "sentenceFallbackCount": 3,
+  "verifiedSentenceCount": 12,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.167,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "I'd like to suggest a small way to reuse paper in our classroom.",
+      "s": 5,
+      "e": 4090,
+      "p": 4520,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "A",
+      "text": "Over three lunch periods last week, we counted twelve partly unused sheets. Six pupils also said they'd try a tray for spare clean paper.",
+      "s": 4520,
+      "e": 13585,
+      "p": 14015,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "That suggests a tray might be useful, although we haven't measured how much paper it could save.",
+      "s": 14015,
+      "e": 19570,
+      "p": 19995,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        3
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "A",
+      "text": "We could ask our teacher to let us try one tray for a week, then count how many sheets are reused.",
+      "s": 19995,
+      "e": 25590,
+      "p": 26030,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "B",
+      "text": "Does that mean most pupils in the school want a tray?",
+      "s": 26030,
+      "e": 29365,
+      "p": 29795,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "A",
+      "text": "No. We only heard from six pupils, so we can't speak for the whole school. I'd start with this classroom.",
+      "s": 29795,
+      "e": 35960,
+      "p": 36375,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "B",
+      "text": "How would you know whether the trial helps?",
+      "s": 36375,
+      "e": 38365,
+      "p": 38790,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "A",
+      "text": "We'd count the sheets reused during the trial. That would give us some evidence before we decide what to do next.",
+      "s": 38790,
+      "e": 43995,
+      "p": 43996,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        10,
+        11
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "I'd like to suggest a small way to reuse paper in our classroom.",
+      "s": 5,
+      "e": 4090,
+      "p": 4520,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "A",
+      "text": "Over three lunch periods last week, we counted twelve partly unused sheets.",
+      "s": 4520,
+      "e": 9425,
+      "p": 9850,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "A",
+      "text": "Six pupils also said they'd try a tray for spare clean paper.",
+      "s": 9850,
+      "e": 13585,
+      "p": 14015,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 3,
+      "ti": 2,
+      "sp": "A",
+      "text": "That suggests a tray might be useful, although we haven't measured how much paper it could save.",
+      "s": 14015,
+      "e": 19570,
+      "p": 19995,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          14015,
+          14294,
+          0,
+          4
+        ],
+        [
+          14294,
+          14763,
+          5,
+          13
+        ],
+        [
+          14763,
+          14993,
+          14,
+          15
+        ],
+        [
+          14993,
+          15272,
+          16,
+          20
+        ],
+        [
+          15272,
+          15572,
+          21,
+          26
+        ],
+        [
+          15572,
+          15761,
+          27,
+          29
+        ],
+        [
+          15761,
+          16420,
+          30,
+          37
+        ],
+        [
+          16920,
+          17190,
+          38,
+          46
+        ],
+        [
+          17190,
+          17340,
+          47,
+          49
+        ],
+        [
+          17340,
+          17570,
+          50,
+          57
+        ],
+        [
+          17570,
+          17830,
+          58,
+          66
+        ],
+        [
+          17830,
+          18040,
+          67,
+          70
+        ],
+        [
+          18040,
+          18270,
+          71,
+          75
+        ],
+        [
+          18270,
+          18740,
+          76,
+          81
+        ],
+        [
+          18740,
+          18970,
+          82,
+          84
+        ],
+        [
+          18970,
+          19230,
+          85,
+          90
+        ],
+        [
+          19230,
+          19570,
+          91,
+          96
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 3,
+      "sp": "A",
+      "text": "We could ask our teacher to let us try one tray for a week, then count how many sheets are reused.",
+      "s": 19995,
+      "e": 25590,
+      "p": 26030,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          19995,
+          20195,
+          0,
+          2
+        ],
+        [
+          20195,
+          20445,
+          3,
+          8
+        ],
+        [
+          20445,
+          20685,
+          9,
+          12
+        ],
+        [
+          20685,
+          20865,
+          13,
+          16
+        ],
+        [
+          20865,
+          21285,
+          17,
+          24
+        ],
+        [
+          21285,
+          21495,
+          25,
+          27
+        ],
+        [
+          21495,
+          21725,
+          28,
+          31
+        ],
+        [
+          21725,
+          21935,
+          32,
+          34
+        ],
+        [
+          21935,
+          22125,
+          35,
+          38
+        ],
+        [
+          22125,
+          22295,
+          39,
+          42
+        ],
+        [
+          22295,
+          22555,
+          43,
+          47
+        ],
+        [
+          22555,
+          22725,
+          48,
+          51
+        ],
+        [
+          22725,
+          22875,
+          52,
+          53
+        ],
+        [
+          22875,
+          23125,
+          54,
+          59
+        ],
+        [
+          23470,
+          23760,
+          60,
+          64
+        ],
+        [
+          23760,
+          24080,
+          65,
+          70
+        ],
+        [
+          24080,
+          24350,
+          71,
+          74
+        ],
+        [
+          24350,
+          24730,
+          75,
+          79
+        ],
+        [
+          24730,
+          24990,
+          80,
+          86
+        ],
+        [
+          24990,
+          25230,
+          87,
+          90
+        ],
+        [
+          25230,
+          25590,
+          91,
+          98
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 4,
+      "sp": "B",
+      "text": "Does that mean most pupils in the school want a tray?",
+      "s": 26030,
+      "e": 29365,
+      "p": 29795,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          26030,
+          26360,
+          0,
+          4
+        ],
+        [
+          26360,
+          26581,
+          5,
+          9
+        ],
+        [
+          26581,
+          26841,
+          10,
+          14
+        ],
+        [
+          26841,
+          27102,
+          15,
+          19
+        ],
+        [
+          27102,
+          27713,
+          20,
+          26
+        ],
+        [
+          27713,
+          27973,
+          27,
+          29
+        ],
+        [
+          27973,
+          28223,
+          30,
+          33
+        ],
+        [
+          28223,
+          28624,
+          34,
+          40
+        ],
+        [
+          28624,
+          28854,
+          41,
+          45
+        ],
+        [
+          28854,
+          29055,
+          46,
+          47
+        ],
+        [
+          29055,
+          29365,
+          48,
+          53
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 5,
+      "sp": "A",
+      "text": "No.",
+      "s": 29795,
+      "e": 30335,
+      "p": 30435,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          29795,
+          30335,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 5,
+      "sp": "A",
+      "text": "We only heard from six pupils, so we can't speak for the whole school.",
+      "s": 30435,
+      "e": 33980,
+      "p": 34405,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          30435,
+          30635,
+          0,
+          2
+        ],
+        [
+          30635,
+          30966,
+          3,
+          7
+        ],
+        [
+          30966,
+          31176,
+          8,
+          13
+        ],
+        [
+          31176,
+          31386,
+          14,
+          18
+        ],
+        [
+          31386,
+          31667,
+          19,
+          22
+        ],
+        [
+          31667,
+          32147,
+          23,
+          30
+        ],
+        [
+          32147,
+          32348,
+          31,
+          33
+        ],
+        [
+          32348,
+          32528,
+          34,
+          36
+        ],
+        [
+          32528,
+          32748,
+          37,
+          42
+        ],
+        [
+          32748,
+          32949,
+          43,
+          48
+        ],
+        [
+          32949,
+          33179,
+          49,
+          52
+        ],
+        [
+          33179,
+          33389,
+          53,
+          56
+        ],
+        [
+          33389,
+          33700,
+          57,
+          62
+        ],
+        [
+          33700,
+          33980,
+          63,
+          70
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 5,
+      "sp": "A",
+      "text": "I'd start with this classroom.",
+      "s": 34405,
+      "e": 35960,
+      "p": 36375,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          34405,
+          34623,
+          0,
+          3
+        ],
+        [
+          34623,
+          34902,
+          4,
+          9
+        ],
+        [
+          34902,
+          35130,
+          10,
+          14
+        ],
+        [
+          35240,
+          35560,
+          15,
+          19
+        ],
+        [
+          35560,
+          35960,
+          20,
+          30
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 6,
+      "sp": "B",
+      "text": "How would you know whether the trial helps?",
+      "s": 36375,
+      "e": 38365,
+      "p": 38790,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          36375,
+          36675,
+          0,
+          3
+        ],
+        [
+          36675,
+          36885,
+          4,
+          9
+        ],
+        [
+          36885,
+          37065,
+          10,
+          13
+        ],
+        [
+          37065,
+          37295,
+          14,
+          18
+        ],
+        [
+          37295,
+          37735,
+          19,
+          26
+        ],
+        [
+          37735,
+          37905,
+          27,
+          30
+        ],
+        [
+          37905,
+          38125,
+          31,
+          36
+        ],
+        [
+          38125,
+          38365,
+          37,
+          43
+        ]
+      ]
+    },
+    {
+      "i": 10,
+      "ti": 7,
+      "sp": "A",
+      "text": "We'd count the sheets reused during the trial.",
+      "s": 38790,
+      "e": 41060,
+      "p": 41490,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          38790,
+          39000,
+          0,
+          4
+        ],
+        [
+          39000,
+          39260,
+          5,
+          10
+        ],
+        [
+          39260,
+          39450,
+          11,
+          14
+        ],
+        [
+          39450,
+          39740,
+          15,
+          21
+        ],
+        [
+          39740,
+          40040,
+          22,
+          28
+        ],
+        [
+          40040,
+          40590,
+          29,
+          35
+        ],
+        [
+          40590,
+          40780,
+          36,
+          39
+        ],
+        [
+          40780,
+          41060,
+          40,
+          46
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 7,
+      "sp": "A",
+      "text": "That would give us some evidence before we decide what to do next.",
+      "s": 41490,
+      "e": 43995,
+      "p": 43996,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          41490,
+          41640,
+          0,
+          4
+        ],
+        [
+          41640,
+          41781,
+          5,
+          10
+        ],
+        [
+          41781,
+          41951,
+          11,
+          15
+        ],
+        [
+          41951,
+          42111,
+          16,
+          18
+        ],
+        [
+          42111,
+          42292,
+          19,
+          23
+        ],
+        [
+          42292,
+          42592,
+          24,
+          32
+        ],
+        [
+          42592,
+          42893,
+          33,
+          39
+        ],
+        [
+          42893,
+          43033,
+          40,
+          42
+        ],
+        [
+          43033,
+          43354,
+          43,
+          49
+        ],
+        [
+          43354,
+          43514,
+          50,
+          54
+        ],
+        [
+          43514,
+          43654,
+          55,
+          57
+        ],
+        [
+          43654,
+          43795,
+          58,
+          60
+        ],
+        [
+          43795,
+          43995,
+          61,
+          66
+        ]
+      ]
+    }
+  ],
+  "title": "P-B1-06-MODEL-01",
+  "accent": "UK",
+  "mode": "dialogue",
+  "audio_filename": "p-b1-06-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "UK",
+      "id": "uk-male-2",
+      "name": "Oliver",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-27T09:30:47.626Z"
+}
