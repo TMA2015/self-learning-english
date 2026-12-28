@@ -1,6 +1,6 @@
 'use client';
 import {useId,useRef,useState} from 'react';
-import {formativeSupplement,formativeBinding} from '../domain/speaking-formative-r31';
+import {formativeSupplement,formativeBinding,formativeTextSupplement} from '../domain/speaking-formative-r31';
 import {FormativeSpeakingSupplement} from './speaking-practice-r31';
 import {TeachingBlocks} from './teaching-blocks';
 import {routePlaybackComplete} from '../domain/curriculum1-knowledge-projection';
@@ -26,6 +26,29 @@ export function Stage3PostPractice({lessonId,projectionVersion,showVi}:{lessonId
  const task=stage3SupportFor(lessonId,projectionVersion);if(!task)return null;
  return <Guided task={task.post} showVi={showVi} title={task.post.savedWriting?'Review your draft':'Use it in a new situation'} alreadyAttempted={task.post.savedWriting}/>;
 }
+function TextSpeakingWarmup({text,showVi}:{text:string;showVi:boolean}){
+ const [open,setOpen]=useState(false),[independent,setIndependent]=useState(false);
+ // Separate the reviewed later information without changing it or the transfer.
+ const [body,viTail]=text.split(' VI: ');
+ const close=viTail?.match(/ (After warm-up|Then continue) /);
+ const vi=close?viTail.slice(0,close.index):viTail;
+ const tail=close?viTail.slice(close.index!+1):'';
+ const boundary=body.search(/Customer clarifies:|Later photographer allows/);
+ const initial=boundary<0?body:body.slice(0,boundary).trimEnd(),rest=boundary<0?'':body.slice(boundary);
+ const check=rest.indexOf('Self-check:');
+ const practice=check<0?rest:rest.slice(0,check).trimEnd(),selfCheck=check<0?'':rest.slice(check);
+ const hasFrames=practice.includes('- Staff:');
+ const framesStart=practice.indexOf('- Staff:'),framesEnd=practice.indexOf('Repeat with an alternative');
+ const later=hasFrames?practice.slice(0,framesStart):practice;
+ const frames=hasFrames?practice.slice(framesStart,framesEnd).trimEnd():'';
+ const repeat=hasFrames?practice.slice(framesEnd):'';
+ function collapse(){setOpen(false);setIndependent(false)}
+ return <section className="panel" aria-label="Optional oral warm-up">
+  <button type="button" className="secondary-button" aria-expanded={open} onClick={()=>open?collapse():setOpen(true)}>{open?'Hide':'Open'} optional Speaking warm-up</button>
+  <p className="muted">Optional, unscored. Skip to the existing transfer below whenever ready.</p>
+  {open&&<><Content text={initial} showVi={showVi}/>{rest&&<details><summary>Show the next supplied information</summary><Content text={later} showVi={showVi}/>{hasFrames&&<><button type="button" className="secondary-button" aria-pressed={independent} onClick={()=>setIndependent(v=>!v)}>{independent?'Show optional speaking frames':'Practise independently'}</button>{!independent&&<Content text={frames} showVi={showVi}/>}<Content text={repeat} showVi={showVi}/></>}{selfCheck&&<details><summary>Self-check</summary><Content text={selfCheck} showVi={showVi}/></details>}</details>}{showVi&&vi&&<p lang="vi">{vi}</p>}{tail&&<Content text={tail} showVi={showVi}/>}<button type="button" className="secondary-button" onClick={collapse}>Continue to transfer</button></>}
+ </section>;
+}
 type Saved={responses:string[][];notes:string;revision:string[];supported:boolean};
 const blank=(task:Stage3Transfer)=>task.steps.map(s=>s.fields.map(()=>''));
 export function Stage3TransferPractice({task,showVi=false,projectionVersion}:{task:Stage3Transfer;showVi?:boolean;projectionVersion?:string}){
@@ -42,7 +65,9 @@ export function Stage3TransferPractice({task,showVi=false,projectionVersion}:{ta
  function advance(withSupport=false){if(!editing||!canFinish||(!hasResponse&&!withSupport))return;if(withSupport)setSupported(true);if(last){setSaved(old=>[...old,{responses:responses.map(row=>[...row]),notes,revision:[...revision],supported:supported||withSupport||old.length>0}]);setEditing(false);setCompared(false)}else{setStep(n=>n+1);setAloud(false)}}
  function revise(){setEditing(true);setCompared(false);setStep(0);setAloud(false);setSupported(true);setRevision(task.revisionFields?.map(()=> '')??[])}
  const optional=task.id==='B2-U08-TRANSFER-01'?formativeSupplement(task.unit,projectionVersion):undefined;const rehearsal=optional?formativeBinding(optional):null;
- return <>{rehearsal&&<FormativeSpeakingSupplement lesson={rehearsal.lesson} data={rehearsal.data} showVi={showVi}/>}<section className="panel sle-voc-task" aria-label="Independent Unit transfer" data-unit-transfer={task.id}>
+ const textWarmup=formativeTextSupplement(task.unit,task.id,projectionVersion);
+ return <>{textWarmup&&<TextSpeakingWarmup key={task.id} text={textWarmup} showVi={showVi}/>}
+ {rehearsal&&<FormativeSpeakingSupplement lesson={rehearsal.lesson} data={rehearsal.data} showVi={showVi}/>}<section className="panel sle-voc-task" aria-label="Independent Unit transfer" data-unit-transfer={task.id}>
   <h3>{task.title}</h3><p>Use the sources and respond in your own words. This is self-practice, not a scored assessment.</p>
   {task.teaching&&<details><summary>Learn the strategy and worked example</summary><Content text={task.teaching} showVi={showVi}/></details>}
   {task.context&&<Content text={task.context} showVi={showVi}/>}

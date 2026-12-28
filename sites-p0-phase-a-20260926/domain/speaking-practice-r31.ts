@@ -11,7 +11,7 @@ import phase2Media from '../content/spe-pro-phase2-media.json';
 type OverlayLesson=(typeof overlay.lessons)[keyof typeof overlay.lessons];
 export type ScriptedTurn=Readonly<{partner:string|null;partner_label:string;goal:string;hints:readonly string[]}>;
 type ScriptedRoles=Readonly<Record<string,readonly ScriptedTurn[]>>;
-export type SpeakingPracticeR31=Readonly<{echo:OverlayLesson['echo'];guided:OverlayLesson['guided'];aid:OverlayLesson['aid'];scenarios:readonly ConversationScenario[];rolesByScenario:Readonly<Record<string,ScriptedRoles>>;activity:SeedLesson['activities'][number];audio:ModelAudio;sync?:LexiVoiceSync;formative?:true;modelContext?:string;echoInstructions?:string;guidedExtra?:string;guidedUpdate?:string;formativeChecks?:FormativeChoice[];scriptedSupplement?:{scenarioIds:string[];teaching:string}}>;
+export type SpeakingPracticeR31=Readonly<{echo:OverlayLesson['echo'];guided:OverlayLesson['guided'];aid:OverlayLesson['aid'];scenarios:readonly ConversationScenario[];rolesByScenario:Readonly<Record<string,ScriptedRoles>>;activity:SeedLesson['activities'][number];audio:ModelAudio;sync?:LexiVoiceSync;formative?:true;modelContext?:string;contextAcrossSteps?:boolean;wholeTurnFallback?:boolean;echoInstructions?:string;guidedExtra?:string;guidedUpdate?:string;formativeChecks?:FormativeChoice[];scriptedSupplement?:{scenarioIds:string[];teaching:string}}>;
 const lessons:Readonly<Record<string,OverlayLesson>>=overlay.lessons;
 const media=[phase1Media,...phase2Media.assets];
 /** Additive, unscored practice bound to the verified immutable lesson projection. */

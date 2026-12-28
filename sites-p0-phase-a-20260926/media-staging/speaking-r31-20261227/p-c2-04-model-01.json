@@ -1,0 +1,34 @@
+{
+  "title": "P-C2-04-MODEL-01",
+  "accent": "US",
+  "mode": "dialogue",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "US",
+      "id": "us-female-1",
+      "name": "Sophia",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    },
+    {
+      "slot": "B",
+      "accent": "US",
+      "id": "us-male-2",
+      "name": "Liam",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 1,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "A: The draft headline says, “Translation even without a signal.” What's your concern about it?\nB: It's arresting, but the headline foregrounds a capability broader than the fact sheet supports. The offline pack contains a hundred and twenty preset phrases with fixed audio examples, downloaded in advance. It doesn't translate an unexpected reply or recognise speech offline. I'd frame it around having familiar phrases to hand, rather than around unrestricted translation.\nA: Suppose you're talking to a traveller, not drafting a technical specification. How would you make that sound inviting rather than defensive?\nB: I'd lead with the situation: if your question matches a stored phrase, the downloaded phrasebook gives you a ready-made way of saying it, even without a connection. Then I'd put the boundary next to the benefit: you can search the stored phrases and play their audio, but you can't ask it to translate a new reply offline. Download the pack over Wi-Fi beforehand.\nA: And if you were addressing me as the person deciding whether to feature it more prominently?\nB: I'd start with the decision rather than the traveller's experience. The question is whether to highlight a bounded phrasebook capability in the help centre. It has a clear use case, provided the wording makes preparation and scope visible. The connected trial for additional typed phrases is separate, and no launch is approved. My recommendation would be to commission a scope-accurate draft for review, not imply approval of a broader service.\nA: Could we put the limit in the small print to keep the main message attractive?\nB: That would leave the principal implication unchanged. In a traveller-facing explanation, the limitation belongs alongside the claim because it affects what the reader can rely on. In an internal briefing, I'd foreground the risk of mismatched expectations. The sequence and tone can differ; the scope, conditions and approval status cannot.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-28T09:42:05.165Z"
+}

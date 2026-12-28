@@ -1,0 +1,1357 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798450869010,
+  "speed": 1,
+  "periodPauseSec": 0.4,
+  "durationMs": 89863,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "spoken_content_hybrid",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.811,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 19,
+  "detectedIslandCount": 30,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 19,
+  "wordReliableCount": 12,
+  "sentenceFallbackCount": 7,
+  "verifiedSentenceCount": 19,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.116,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "sp": "A",
+      "text": "Is the column really celebrating the win, or is it undermining the idea that the team deserved it?",
+      "s": 10,
+      "e": 5580,
+      "p": 6020,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "sp": "B",
+      "text": "I hear a mixture of relief and affectionate self-mockery. The scoreboard gives a decisive result, but the image of the goalkeeper protecting something fragile and the corner-flag joke recast the finish as an anxious effort to hold on. The clock as a defender makes the achievement sound rather less heroic without denying it.",
+      "s": 6020,
+      "e": 24395,
+      "p": 24830,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "i": 2,
+      "sp": "A",
+      "text": "Couldn't that be sarcasm aimed quite sharply at the players, particularly the forwards?",
+      "s": 24830,
+      "e": 29340,
+      "p": 29775,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 3,
+      "sp": "B",
+      "text": "It could. The word expert turns routine time management into a mock accomplishment, which gives the sentence a critical edge. What makes me hesitate to read the whole piece as contempt is the inclusive our and we, and the ending that acknowledges relief. Those choices position the writer inside the experience rather than entirely above it.",
+      "s": 29775,
+      "e": 47495,
+      "p": 47930,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "i": 4,
+      "sp": "A",
+      "text": "But the writer says we had earned the victory, perhaps. Isn't that a direct judgement against the performance?",
+      "s": 47930,
+      "e": 53545,
+      "p": 53985,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        9,
+        10
+      ]
+    },
+    {
+      "i": 5,
+      "sp": "B",
+      "text": "The perhaps suspends that judgement rather than simply reversing it. The following certainly transfers the confidence from deserved victory to experienced relief. I'd distinguish the doubt about merit from the certainty of emotion. That leaves room for criticism of the tactics and solidarity with the team at the same time.",
+      "s": 53985,
+      "e": 69995,
+      "p": 70430,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "i": 6,
+      "sp": "A",
+      "text": "So could we confidently describe the columnist as approving of the tactics, provided the team won?",
+      "s": 70430,
+      "e": 75535,
+      "p": 75965,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        15
+      ]
+    },
+    {
+      "i": 7,
+      "sp": "B",
+      "text": "No; that would resolve an ambiguity the prose sustains. I'd describe the passage as ambivalent about how the victory was secured, while unmistakably responsive to the relief it brought. Without other evidence, I wouldn't turn that reading into a claim about the writer's settled tactical beliefs.",
+      "s": 75965,
+      "e": 89860,
+      "p": 89863,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "sentenceIndices": [
+        16,
+        17,
+        18
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "sp": "A",
+      "text": "Is the column really celebrating the win, or is it undermining the idea that the team deserved it?",
+      "s": 10,
+      "e": 5580,
+      "p": 6020,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "sp": "B",
+      "text": "I hear a mixture of relief and affectionate self-mockery.",
+      "s": 6020,
+      "e": 9655,
+      "p": 10095,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          6020,
+          6260,
+          0,
+          1
+        ],
+        [
+          6260,
+          6521,
+          2,
+          6
+        ],
+        [
+          6521,
+          6741,
+          7,
+          8
+        ],
+        [
+          6741,
+          7101,
+          9,
+          16
+        ],
+        [
+          7101,
+          7322,
+          17,
+          19
+        ],
+        [
+          7322,
+          7722,
+          20,
+          26
+        ],
+        [
+          7722,
+          7943,
+          27,
+          30
+        ],
+        [
+          7943,
+          8904,
+          31,
+          43
+        ],
+        [
+          8904,
+          9655,
+          44,
+          57
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 1,
+      "sp": "B",
+      "text": "The scoreboard gives a decisive result, but the image of the goalkeeper protecting something fragile and the corner-flag joke recast the finish as an anxious effort to hold on.",
+      "s": 10095,
+      "e": 19520,
+      "p": 19955,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 3,
+      "ti": 1,
+      "sp": "B",
+      "text": "The clock as a defender makes the achievement sound rather less heroic without denying it.",
+      "s": 19955,
+      "e": 24395,
+      "p": 24830,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          19955,
+          20065,
+          0,
+          3
+        ],
+        [
+          20065,
+          20315,
+          4,
+          9
+        ],
+        [
+          20315,
+          20495,
+          10,
+          12
+        ],
+        [
+          20495,
+          20695,
+          13,
+          14
+        ],
+        [
+          20695,
+          21055,
+          15,
+          23
+        ],
+        [
+          21055,
+          21295,
+          24,
+          29
+        ],
+        [
+          21295,
+          21435,
+          30,
+          33
+        ],
+        [
+          21435,
+          22145,
+          34,
+          45
+        ],
+        [
+          22565,
+          22715,
+          46,
+          51
+        ],
+        [
+          22715,
+          23095,
+          52,
+          58
+        ],
+        [
+          23095,
+          23315,
+          59,
+          63
+        ],
+        [
+          23315,
+          23695,
+          64,
+          70
+        ],
+        [
+          23695,
+          23965,
+          71,
+          78
+        ],
+        [
+          23965,
+          24215,
+          79,
+          86
+        ],
+        [
+          24215,
+          24395,
+          87,
+          90
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 2,
+      "sp": "A",
+      "text": "Couldn't that be sarcasm aimed quite sharply at the players, particularly the forwards?",
+      "s": 24830,
+      "e": 29340,
+      "p": 29775,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 5,
+      "ti": 3,
+      "sp": "B",
+      "text": "It could.",
+      "s": 29775,
+      "e": 30305,
+      "p": 30740,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          29775,
+          30015,
+          0,
+          2
+        ],
+        [
+          30015,
+          30305,
+          3,
+          9
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 3,
+      "sp": "B",
+      "text": "The word expert turns routine time management into a mock accomplishment, which gives the sentence a critical edge.",
+      "s": 30740,
+      "e": 36335,
+      "p": 36770,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          30740,
+          30920,
+          0,
+          3
+        ],
+        [
+          30920,
+          31150,
+          4,
+          8
+        ],
+        [
+          31150,
+          31480,
+          9,
+          15
+        ],
+        [
+          31480,
+          31670,
+          16,
+          21
+        ],
+        [
+          31840,
+          32219,
+          22,
+          29
+        ],
+        [
+          32219,
+          32399,
+          30,
+          34
+        ],
+        [
+          32399,
+          33098,
+          35,
+          45
+        ],
+        [
+          33098,
+          33397,
+          46,
+          50
+        ],
+        [
+          33397,
+          33587,
+          51,
+          52
+        ],
+        [
+          33587,
+          33767,
+          53,
+          57
+        ],
+        [
+          33767,
+          34645,
+          58,
+          73
+        ],
+        [
+          34780,
+          34961,
+          74,
+          79
+        ],
+        [
+          34961,
+          35171,
+          80,
+          85
+        ],
+        [
+          35171,
+          35322,
+          86,
+          89
+        ],
+        [
+          35322,
+          35532,
+          90,
+          98
+        ],
+        [
+          35532,
+          35653,
+          99,
+          100
+        ],
+        [
+          35653,
+          36124,
+          101,
+          109
+        ],
+        [
+          36124,
+          36335,
+          110,
+          115
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 3,
+      "sp": "B",
+      "text": "What makes me hesitate to read the whole piece as contempt is the inclusive our and we, and the ending that acknowledges relief.",
+      "s": 36770,
+      "e": 43665,
+      "p": 44105,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          36770,
+          37010,
+          0,
+          4
+        ],
+        [
+          37010,
+          37261,
+          5,
+          10
+        ],
+        [
+          37261,
+          37531,
+          11,
+          13
+        ],
+        [
+          37531,
+          38332,
+          14,
+          22
+        ],
+        [
+          38332,
+          38512,
+          23,
+          25
+        ],
+        [
+          38512,
+          38713,
+          26,
+          30
+        ],
+        [
+          38713,
+          38923,
+          31,
+          34
+        ],
+        [
+          38923,
+          39203,
+          35,
+          40
+        ],
+        [
+          39203,
+          39464,
+          41,
+          46
+        ],
+        [
+          39464,
+          39634,
+          47,
+          49
+        ],
+        [
+          39634,
+          39964,
+          50,
+          58
+        ],
+        [
+          39964,
+          40165,
+          59,
+          61
+        ],
+        [
+          40165,
+          40415,
+          62,
+          65
+        ],
+        [
+          40590,
+          41172,
+          66,
+          75
+        ],
+        [
+          41172,
+          41393,
+          76,
+          79
+        ],
+        [
+          41393,
+          41614,
+          80,
+          83
+        ],
+        [
+          41614,
+          41795,
+          84,
+          87
+        ],
+        [
+          42150,
+          42349,
+          88,
+          91
+        ],
+        [
+          42349,
+          42529,
+          92,
+          95
+        ],
+        [
+          42529,
+          42728,
+          96,
+          102
+        ],
+        [
+          42728,
+          42888,
+          103,
+          107
+        ],
+        [
+          42888,
+          43286,
+          108,
+          120
+        ],
+        [
+          43286,
+          43665,
+          121,
+          128
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 3,
+      "sp": "B",
+      "text": "Those choices position the writer inside the experience rather than entirely above it.",
+      "s": 44105,
+      "e": 47495,
+      "p": 47930,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          44105,
+          44265,
+          0,
+          5
+        ],
+        [
+          44265,
+          44505,
+          6,
+          13
+        ],
+        [
+          44505,
+          44895,
+          14,
+          22
+        ],
+        [
+          44895,
+          45045,
+          23,
+          26
+        ],
+        [
+          45045,
+          45295,
+          27,
+          33
+        ],
+        [
+          45295,
+          45555,
+          34,
+          40
+        ],
+        [
+          45555,
+          45695,
+          41,
+          44
+        ],
+        [
+          45695,
+          45985,
+          45,
+          55
+        ],
+        [
+          45985,
+          46345,
+          56,
+          62
+        ],
+        [
+          46345,
+          46505,
+          63,
+          67
+        ],
+        [
+          46505,
+          47035,
+          68,
+          76
+        ],
+        [
+          47035,
+          47275,
+          77,
+          82
+        ],
+        [
+          47275,
+          47495,
+          83,
+          86
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 4,
+      "sp": "A",
+      "text": "But the writer says we had earned the victory, perhaps.",
+      "s": 47930,
+      "e": 50950,
+      "p": 51385,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "micro_pauses"
+    },
+    {
+      "i": 10,
+      "ti": 4,
+      "sp": "A",
+      "text": "Isn't that a direct judgement against the performance?",
+      "s": 51385,
+      "e": 53545,
+      "p": 53985,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          51385,
+          51585,
+          0,
+          5
+        ],
+        [
+          51585,
+          51725,
+          6,
+          10
+        ],
+        [
+          51725,
+          51865,
+          11,
+          12
+        ],
+        [
+          51865,
+          52115,
+          13,
+          19
+        ],
+        [
+          52115,
+          52565,
+          20,
+          29
+        ],
+        [
+          52565,
+          52905,
+          30,
+          37
+        ],
+        [
+          52905,
+          53065,
+          38,
+          41
+        ],
+        [
+          53065,
+          53545,
+          42,
+          54
+        ]
+      ]
+    },
+    {
+      "i": 11,
+      "ti": 5,
+      "sp": "B",
+      "text": "The perhaps suspends that judgement rather than simply reversing it.",
+      "s": 53985,
+      "e": 57065,
+      "p": 57500,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          53985,
+          54255,
+          0,
+          3
+        ],
+        [
+          54255,
+          54815,
+          4,
+          11
+        ],
+        [
+          54815,
+          55165,
+          12,
+          20
+        ],
+        [
+          55165,
+          55305,
+          21,
+          25
+        ],
+        [
+          55305,
+          55635,
+          26,
+          35
+        ],
+        [
+          55635,
+          55945,
+          36,
+          42
+        ],
+        [
+          55945,
+          56125,
+          43,
+          47
+        ],
+        [
+          56125,
+          56425,
+          48,
+          54
+        ],
+        [
+          56425,
+          56855,
+          55,
+          64
+        ],
+        [
+          56855,
+          57065,
+          65,
+          68
+        ]
+      ]
+    },
+    {
+      "i": 12,
+      "ti": 5,
+      "sp": "B",
+      "text": "The following certainly transfers the confidence from deserved victory to experienced relief.",
+      "s": 57500,
+      "e": 62345,
+      "p": 62785,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          57500,
+          57750,
+          0,
+          3
+        ],
+        [
+          57750,
+          58350,
+          4,
+          13
+        ],
+        [
+          58350,
+          58840,
+          14,
+          23
+        ],
+        [
+          58840,
+          59200,
+          24,
+          33
+        ],
+        [
+          59200,
+          59370,
+          34,
+          37
+        ],
+        [
+          59515,
+          60305,
+          38,
+          48
+        ],
+        [
+          60305,
+          60495,
+          49,
+          53
+        ],
+        [
+          60495,
+          60915,
+          54,
+          62
+        ],
+        [
+          60915,
+          61335,
+          63,
+          70
+        ],
+        [
+          61335,
+          61495,
+          71,
+          73
+        ],
+        [
+          61495,
+          61925,
+          74,
+          85
+        ],
+        [
+          61925,
+          62345,
+          86,
+          93
+        ]
+      ]
+    },
+    {
+      "i": 13,
+      "ti": 5,
+      "sp": "B",
+      "text": "I'd distinguish the doubt about merit from the certainty of emotion.",
+      "s": 62785,
+      "e": 65935,
+      "p": 66335,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          62785,
+          62945,
+          0,
+          3
+        ],
+        [
+          62945,
+          63355,
+          4,
+          15
+        ],
+        [
+          63355,
+          63515,
+          16,
+          19
+        ],
+        [
+          63515,
+          63755,
+          20,
+          25
+        ],
+        [
+          63755,
+          64015,
+          26,
+          31
+        ],
+        [
+          64015,
+          64425,
+          32,
+          37
+        ],
+        [
+          64425,
+          64645,
+          38,
+          42
+        ],
+        [
+          64645,
+          64825,
+          43,
+          46
+        ],
+        [
+          64825,
+          65245,
+          47,
+          56
+        ],
+        [
+          65245,
+          65425,
+          57,
+          59
+        ],
+        [
+          65425,
+          65935,
+          60,
+          68
+        ]
+      ]
+    },
+    {
+      "i": 14,
+      "ti": 5,
+      "sp": "B",
+      "text": "That leaves room for criticism of the tactics and solidarity with the team at the same time.",
+      "s": 66335,
+      "e": 69995,
+      "p": 70430,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    },
+    {
+      "i": 15,
+      "ti": 6,
+      "sp": "A",
+      "text": "So could we confidently describe the columnist as approving of the tactics, provided the team won?",
+      "s": 70430,
+      "e": 75535,
+      "p": 75965,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_duration"
+    },
+    {
+      "i": 16,
+      "ti": 7,
+      "sp": "B",
+      "text": "No; that would resolve an ambiguity the prose sustains.",
+      "s": 75965,
+      "e": 78895,
+      "p": 79330,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          75965,
+          76295,
+          0,
+          3
+        ],
+        [
+          76295,
+          76525,
+          4,
+          8
+        ],
+        [
+          76525,
+          76775,
+          9,
+          14
+        ],
+        [
+          76775,
+          77145,
+          15,
+          22
+        ],
+        [
+          77145,
+          77345,
+          23,
+          25
+        ],
+        [
+          77345,
+          78135,
+          26,
+          35
+        ],
+        [
+          78135,
+          78325,
+          36,
+          39
+        ],
+        [
+          78325,
+          78575,
+          40,
+          45
+        ],
+        [
+          78575,
+          78895,
+          46,
+          55
+        ]
+      ]
+    },
+    {
+      "i": 17,
+      "ti": 7,
+      "sp": "B",
+      "text": "I'd describe the passage as ambivalent about how the victory was secured, while unmistakably responsive to the relief it brought.",
+      "s": 79330,
+      "e": 84865,
+      "p": 85305,
+      "g": "w",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "words": [
+        [
+          79330,
+          79490,
+          0,
+          3
+        ],
+        [
+          79490,
+          79850,
+          4,
+          12
+        ],
+        [
+          79850,
+          80050,
+          13,
+          16
+        ],
+        [
+          80050,
+          80330,
+          17,
+          24
+        ],
+        [
+          80330,
+          80490,
+          25,
+          27
+        ],
+        [
+          80490,
+          80990,
+          28,
+          38
+        ],
+        [
+          80990,
+          81230,
+          39,
+          44
+        ],
+        [
+          81230,
+          81410,
+          45,
+          48
+        ],
+        [
+          81410,
+          81580,
+          49,
+          52
+        ],
+        [
+          81580,
+          81930,
+          53,
+          60
+        ],
+        [
+          81930,
+          82110,
+          61,
+          64
+        ],
+        [
+          82110,
+          82520,
+          65,
+          73
+        ],
+        [
+          82620,
+          82800,
+          74,
+          79
+        ],
+        [
+          82800,
+          83492,
+          80,
+          92
+        ],
+        [
+          83492,
+          83973,
+          93,
+          103
+        ],
+        [
+          83973,
+          84163,
+          104,
+          106
+        ],
+        [
+          84163,
+          84294,
+          107,
+          110
+        ],
+        [
+          84294,
+          84524,
+          111,
+          117
+        ],
+        [
+          84524,
+          84675,
+          118,
+          120
+        ],
+        [
+          84675,
+          84865,
+          121,
+          129
+        ]
+      ]
+    },
+    {
+      "i": 18,
+      "ti": 7,
+      "sp": "B",
+      "text": "Without other evidence, I wouldn't turn that reading into a claim about the writer's settled tactical beliefs.",
+      "s": 85305,
+      "e": 89860,
+      "p": 89863,
+      "g": "s",
+      "c": "medium",
+      "m": "spoken_content_hybrid",
+      "v": true,
+      "dr": "span_too_long_tokens"
+    }
+  ],
+  "title": "P-C2-02-MODEL-01",
+  "accent": "US",
+  "mode": "dialogue",
+  "audio_filename": "p-c2-02-model-01.mp3",
+  "speakers": [
+    {
+      "slot": "A",
+      "accent": "US",
+      "id": "us-female-2",
+      "name": "Maya",
+      "role": "Nữ người lớn 2",
+      "voice_model": "Kore",
+      "pitch_profile": "Hơi cao"
+    },
+    {
+      "slot": "B",
+      "accent": "US",
+      "id": "us-male-2",
+      "name": "Liam",
+      "role": "Nam người lớn 2",
+      "voice_model": "Fenrir",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-28T09:39:18.555Z"
+}

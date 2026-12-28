@@ -8,9 +8,9 @@ type Mode={kind:'once'|'repeat'|'shadow'|'shadow-wait';index:number}|null;
 const compact={minHeight:44,minWidth:44,padding:'4px 10px',fontSize:'inherit'} as const;
 
 type SpeakingSegments=readonly {text:string;start:number;end:number}[];
-type Props={audio:ModelAudio;presentation?:"r31"}&({sync:LexiVoiceSync;replay?:never;speakingSegments?:never}|{sync?:never;replay:PronunciationReplay;speakingSegments?:never}|{sync?:never;replay?:never;speakingSegments:SpeakingSegments});
-export function SyncedModelAudio({audio,sync,replay,speakingSegments,presentation}:Props){
- const examples=!!replay,plain=examples||!!speakingSegments,label=examples?'example':speakingSegments?'turn':'sentence';
+type Props={audio:ModelAudio;presentation?:"r31";segmentLabel?:"segment"}&({sync:LexiVoiceSync;replay?:never;speakingSegments?:never}|{sync?:never;replay:PronunciationReplay;speakingSegments?:never}|{sync?:never;replay?:never;speakingSegments:SpeakingSegments});
+export function SyncedModelAudio({audio,sync,replay,speakingSegments,presentation,segmentLabel}:Props){
+ const examples=!!replay,plain=examples||!!speakingSegments,label=segmentLabel??(examples?'example':speakingSegments?'turn':'sentence');
  const rows=sync?sync.sentences.map(s=>({index:s.index,text:s.text,speaker:s.speaker,start:s.speechStartSec,activeEnd:s.pauseEndSec,words:s.words})):
   speakingSegments?speakingSegments.map((s,index)=>({index,text:s.text,speaker:'',start:s.start,activeEnd:s.end,words:[]})):replay!.rangesMs.map(([start,end],i)=>({index:i,text:replay!.examples[i],speaker:'',start:start/1000,activeEnd:end/1000,words:[]}));
  const matches=(duration:number)=>sync?syncDurationMatches(duration,sync):Number.isFinite(duration)&&Math.abs(duration-(replay?.duration??audio.duration))<=.15;
