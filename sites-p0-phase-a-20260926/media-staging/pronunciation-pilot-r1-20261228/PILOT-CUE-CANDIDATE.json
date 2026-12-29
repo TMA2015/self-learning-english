@@ -1,0 +1,221 @@
+{
+  "status": "CANDIDATE_CUE_ALIGNMENT_NOT_LISTEN_VERIFIED",
+  "method": "FFmpeg silencedetect -35 dB, 0.25 s; count/boundaries cross-checked at -38 dB and mapped to ordered source lines. Midpoints, no word-level karaoke. B1 model final comma pause retained inside M05. Validate by listening to all 27 cues, adjust only actual affected boundaries; do not claim native LexiVoice sync.",
+  "owner_acceptance": "2026-12-28: đã kiểm tra, nghe rõ, đủ, đúng. Whole tracks accepted; per-cue playback and explicit website-use permission not yet recorded.",
+  "source_zip_sha256": "a8a9c2a688a9c634b939d05a9da7132409ff7d6b8067a18c6545b4048d92e432",
+  "tracks": [
+    {
+      "title": "PRN-A1-F-BLIND-v1",
+      "mp3": "prn-a1-f-blind-v1.mp3",
+      "sha256": "56a8c346ff4b8dbfca5abaee08f1250b39a17c7a021bd3abfbaabc7ed21ac2fd",
+      "source_json": "prn-a1-f-blind-v1.json",
+      "source_json_sha256": "acabc6d8771dd8326674fb4d3c41561cd762f25657d2d088871ff1bf309cd26b",
+      "duration_seconds": 8.136,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.9,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 1.091
+        },
+        {
+          "id": "H02",
+          "start": 1.091,
+          "end": 2.544
+        },
+        {
+          "id": "H03",
+          "start": 2.544,
+          "end": 3.966
+        },
+        {
+          "id": "H04",
+          "start": 3.966,
+          "end": 5.452
+        },
+        {
+          "id": "H05",
+          "start": 5.452,
+          "end": 7.044
+        },
+        {
+          "id": "H06",
+          "start": 7.044,
+          "end": 8.136
+        }
+      ],
+      "internal_gap_retained": []
+    },
+    {
+      "title": "PRN-A1-F-MODEL-v1",
+      "mp3": "prn-a1-f-model-v1.mp3",
+      "sha256": "69c531a3ccad6eb7b05d7121692c70a33bea9310a78dd6122f5ff89c2f393e70",
+      "source_json": "prn-a1-f-model-v1.json",
+      "source_json_sha256": "2ab666efa0316f5ae3537b8b7cba9fd86ce6771ec5f0a337b17ba9a43e0368e9",
+      "duration_seconds": 17.664,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.9,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 0.909,
+          "text": "cap"
+        },
+        {
+          "id": "M02",
+          "start": 0.909,
+          "end": 2.279,
+          "text": "cab"
+        },
+        {
+          "id": "M03",
+          "start": 2.279,
+          "end": 3.782,
+          "text": "seat"
+        },
+        {
+          "id": "M04",
+          "start": 3.782,
+          "end": 5.181,
+          "text": "seed"
+        },
+        {
+          "id": "M05",
+          "start": 5.181,
+          "end": 6.582,
+          "text": "back"
+        },
+        {
+          "id": "M06",
+          "start": 6.582,
+          "end": 7.969,
+          "text": "bag"
+        },
+        {
+          "id": "M07",
+          "start": 7.969,
+          "end": 9.486,
+          "text": "sum"
+        },
+        {
+          "id": "M08",
+          "start": 9.486,
+          "end": 11.005,
+          "text": "sun"
+        },
+        {
+          "id": "M09",
+          "start": 11.005,
+          "end": 12.42,
+          "text": "win"
+        },
+        {
+          "id": "M10",
+          "start": 12.42,
+          "end": 13.566,
+          "text": "wing"
+        },
+        {
+          "id": "M11",
+          "start": 13.566,
+          "end": 15.993,
+          "text": "A small black bag."
+        },
+        {
+          "id": "M12",
+          "start": 15.993,
+          "end": 17.664,
+          "text": "Please take a seat."
+        }
+      ],
+      "internal_gap_retained": []
+    },
+    {
+      "title": "PRN-B1-L-BLIND-v1",
+      "mp3": "prn-b1-l-blind-v1.mp3",
+      "sha256": "be8698b2ebdae441755d64669c08941e50a50cf2c8a585423e8a00a3cd2d1e51",
+      "source_json": "prn-b1-l-blind-v1.json",
+      "source_json_sha256": "c2ad337dc81cf7cf09428d6810bcfb7e28c8b29ba073222a482a282982ad8863",
+      "duration_seconds": 6.048,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 1.702
+        },
+        {
+          "id": "H02",
+          "start": 1.702,
+          "end": 2.916
+        },
+        {
+          "id": "H03",
+          "start": 2.916,
+          "end": 4.23
+        },
+        {
+          "id": "H04",
+          "start": 4.23,
+          "end": 6.048
+        }
+      ],
+      "internal_gap_retained": []
+    },
+    {
+      "title": "PRN-B1-L-MODEL-v1",
+      "mp3": "prn-b1-l-model-v1.mp3",
+      "sha256": "ccdc96ff74553ee69a9a7bfd1bb2c3c7e947b99ff589b470eb1e8c4d24596be7",
+      "source_json": "prn-b1-l-model-v1.json",
+      "source_json_sha256": "3988ce7105475c7b953bee01f5787cb30777224103e4d96df557d25c2820e98f",
+      "duration_seconds": 9.96,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 1.23,
+          "text": "Turn it over."
+        },
+        {
+          "id": "M02",
+          "start": 1.23,
+          "end": 3.008,
+          "text": "Leave a gap at the top."
+        },
+        {
+          "id": "M03",
+          "start": 3.008,
+          "end": 4.815,
+          "text": "Take an extra sheet."
+        },
+        {
+          "id": "M04",
+          "start": 4.815,
+          "end": 6.988,
+          "text": "Put a clip on each corner."
+        },
+        {
+          "id": "M05",
+          "start": 6.988,
+          "end": 9.96,
+          "text": "Take an extra sheet, and turn it over."
+        }
+      ],
+      "internal_gap_retained": [
+        [
+          8.540188,
+          8.977083
+        ]
+      ]
+    }
+  ]
+}

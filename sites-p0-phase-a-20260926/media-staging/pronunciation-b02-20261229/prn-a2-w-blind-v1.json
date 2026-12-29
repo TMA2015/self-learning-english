@@ -1,0 +1,24 @@
+{
+  "title": "PRN-A2-W-BLIND-v1",
+  "accent": "UK",
+  "mode": "single",
+  "speakers": [
+    {
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "settings": {
+    "speed": 0.95,
+    "period_pause_sec": 0.4
+  },
+  "script": {
+    "text": "Put it on a shelf.\nSend it to Ben.\nWe can meet today.\nStay for lunch.\nA cup or a plate.\nI need the map.",
+    "emphasized_words": []
+  },
+  "created_at": "2026-12-29T08:45:26.912Z"
+}

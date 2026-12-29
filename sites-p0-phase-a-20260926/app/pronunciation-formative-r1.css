@@ -1,0 +1,41 @@
+.pro-r1{color:var(--foreground);min-width:0;max-width:100%;line-height:1.55;scroll-margin-top:82px}
+.pro-r1 .sle-lesson-header{margin-block:10px 12px}
+.pro-r1 .pro-r1-step-anchor{scroll-margin-top:82px}
+.pro-r1 .pro-r1-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.pro-r1 .pro-r1-steps button{min-height:44px;padding:8px 10px;font-size:14px;text-align:center;white-space:normal}
+.pro-r1 .pro-r1-learn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:start}
+.pro-r1 .pro-r1-panel{padding:16px;min-width:0;margin:0;color:var(--foreground)}
+.pro-r1 .pro-r1-panel h2{font-size:18px;line-height:1.35;margin:0 0 10px;font-weight:650}
+.pro-r1 .pro-r1-panel p{font-size:14.5px;line-height:1.55;margin:8px 0;overflow-wrap:anywhere}
+.pro-r1 .gdp-table-scroll{max-width:100%;overflow:auto;margin:12px 0}
+.pro-r1 table{width:100%;border-collapse:collapse;font-size:14px}
+.pro-r1 th,.pro-r1 td{border:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.pro-r1 th{background:var(--secondary);font-weight:650}
+.pro-r1 .pro-r1-vi{background:var(--secondary);border-left:3px solid var(--ring);border-radius:6px;padding:10px;margin-top:12px;font-size:14px}
+.pro-r1 .pro-r1-item-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.pro-r1 progress{width:100%;accent-color:var(--primary);appearance:none;border:0;border-radius:5px;overflow:hidden;background:var(--border);height:8px}
+.pro-r1 progress::-webkit-progress-bar{background:var(--border)}
+.pro-r1 progress::-webkit-progress-value{background:var(--primary);border-radius:5px}
+.pro-r1 progress::-moz-progress-bar{background:var(--primary);border-radius:5px}
+.pro-r1 .pro-r1-audio-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pro-r1 .pro-r1-choices,.pro-r1 .pro-r1-self-check{border:0;padding:0;min-width:0;display:grid;gap:8px;margin:12px 0}
+.pro-r1 .pro-r1-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pro-r1 legend{font-weight:650;margin:4px 0 8px}
+.pro-r1 .foundation-option{min-height:44px;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.pro-r1 .pro-r1-selected{border-color:var(--primary);background:var(--secondary)}
+.pro-r1 .pro-r1-self-check label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:8px}
+.pro-r1 input[type=radio],.pro-r1 input[type=checkbox]{accent-color:var(--primary);flex-shrink:0;margin-top:4px}
+.pro-r1 .pro-r1-feedback{border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:10px}
+.pro-r1 .pro-r1-feedback.is-correct{background:#edf8f0;color:#17613c;border-color:#b6dfc4}
+.pro-r1 .pro-r1-feedback.is-incorrect{background:#fff1ee;color:#8a2418;border-color:#e8b8af}
+.pro-r1 .learning-choices button,.pro-r1 .pro-r1-audio-controls button,.pro-r1 .foundation-player-nav button{min-height:44px}
+.pro-r1 .pro-r1-bottom{margin-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pro-r1 button:focus-visible,.pro-r1 input:focus-visible,.pro-r1 summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+@media(max-width:900px){.pro-r1 .pro-r1-learn{grid-template-columns:1fr}}
+@media(max-width:520px){.pro-r1 .pro-r1-panel{padding:12px}.pro-r1 .pro-r1-steps button{font-size:12px;padding:6px 3px;line-height:1.25}.pro-r1 .pro-r1-choices{grid-template-columns:1fr}.pro-r1 .pro-r1-bottom button{flex:1}}
+
+.pro-r1 .pro-model-round{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:0;background:var(--secondary);color:var(--primary);border-radius:50%;font-size:18px;cursor:pointer}
+.pro-r1 .pro-model-round:disabled{opacity:.45;cursor:default}
+.pro-r1 .pro-model-round[aria-pressed=true]{background:var(--primary);color:white}
+.pro-r1 .pro-model-text{flex:1;min-width:0;overflow-wrap:anywhere;padding-inline:4px}
+@media(max-width:900px){.pro-r1 .pro-r1-learn>section:nth-child(2){order:-1}}

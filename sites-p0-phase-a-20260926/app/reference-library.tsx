@@ -1,5 +1,7 @@
 'use client';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {soundReference,referenceModelCue,pronunciationFormativeEntries} from '../domain/pronunciation-formative-r1';
+import {SyncedModelAudio} from './synced-model-audio';
 import type {ReactNode} from 'react';
 import b04 from '../content/reference-library-b04.json';
 import {loadStudyNotebook} from '../infrastructure/browser/study-notebook-storage';
@@ -199,9 +201,26 @@ function Detail({entry:e,showVi,catalog,openLesson,openRef}:{entry:ReferenceEntr
  {!!e.relatedIds?.length&&<Block label="Related references">{e.relatedIds.filter(id=>byId.has(id)).map(id=><button key={id} className="secondary-button" onClick={()=>openRef(id)}>{byId.get(id)!.term}</button>)}</Block>}
  </>;
 }
-export function ReferenceLibrary({catalog,onCatalog,onOpenLesson,onSaveForReview,saveStatus,initialSearch,showVi=false,onNotebook,navigationMemory}:{
+function SoundReference({catalog,showVi,onOpen}:{catalog:Catalog|null;showVi:boolean;onOpen:(id:string)=>void}){
+ const [expanded,setExpanded]=useState(false),[selection,setSelection]=useState<{group:string;word:string}|null>(null);
+ const word=selection?.word??'';
+ const version=catalog?.curriculum1Projection;
+ const lessons=[...(catalog?.lessons??[]),...pronunciationFormativeEntries(version).map(l=>({id:l.id,title:l.title,module:'pronunciation'}))];
+ const selected=word?referenceModelCue(word,version):undefined;
+ if(!catalog?.imported||!pronunciationFormativeEntries(version).length)return null;
+ return <details className="panel section" aria-label="Sound Reference" open={expanded} onToggle={e=>{setExpanded(e.currentTarget.open);if(!e.currentTarget.open)setSelection(null)}}>
+ <summary><strong>Sound Reference</strong> · IPA and examples</summary>
+ {expanded&&<><p>{soundReference.en}</p>{showVi&&<p className="vi-help" lang="vi">{soundReference.vi}</p>}<p className="muted">{soundReference.intro}</p>
+ <div className="ref2-results">{soundReference.groups.map(group=><article className="result" key={group.name}><h3>{group.name}</h3><p>{group.examples}</p>{group.tip&&<p className="muted">{group.tip}</p>}
+ {Array.from(group.examples.matchAll(/\/[^/]+\/ ([a-z]+)(?=,| |$)/gi),m=>m[1]).filter(w=>referenceModelCue(w,version)).map(w=><button key={w} className="secondary-button" type="button" aria-pressed={selection?.group===group.name&&word===w} onClick={()=>setSelection(old=>old?.group===group.name&&old.word===w?null:{group:group.name,word:w})}>Listen to {w}</button>)}
+ {word&&selected&&selection?.group===group.name&&<SyncedModelAudio key={group.name+word} audio={selected.track} replay={selected.track} referenceCueIndex={selected.index}/>}
+ <div className="return-bar">{group.lessonIds.map(id=>{const l=lessons.find(l=>l.id===id&&l.module==='pronunciation');return l?<button key={id} className="text-button" onClick={()=>onOpen(id)}>{l.title} ›</button>:null})}</div>
+ </article>)}</div><p className="muted">Examples without an audio button are written lookup only.</p></>}
+ </details>;
+}
+export function ReferenceLibrary({catalog,onCatalog,onOpenLesson,onSaveForReview,saveStatus,initialSearch,showVi=false,onNotebook,navigationMemory,onOpenPronunciation}:{
  catalog:Catalog|null;onCatalog:(next:Catalog)=>void;onOpenLesson:(lessonId:string,skill:ReferenceSkill)=>void;
- onSaveForReview?:(id:string)=>void;saveStatus?:string;initialSearch?:string;showVi?:boolean;onNotebook?:()=>void;navigationMemory?:{current:ReferenceNavigationMemory|null};
+ onSaveForReview?:(id:string)=>void;saveStatus?:string;initialSearch?:string;showVi?:boolean;onNotebook?:()=>void;onOpenPronunciation?:(id:string)=>void;navigationMemory?:{current:ReferenceNavigationMemory|null};
 }){
  const [s,setS]=useState<Browse>(()=>initialSearch&&!byId.has(initialSearch)?{...initial,query:initialSearch,page:'browse'}:navigationMemory?.current?.browse??initial);
  const [entry,setEntry]=useState<ReferenceEntry|null>(()=>byId.get(initialSearch||navigationMemory?.current?.entryId||'')??null);const [saved,setSaved]=useState<Set<string>>(new Set());const [error,setError]=useState('');
@@ -246,6 +265,7 @@ export function ReferenceLibrary({catalog,onCatalog,onOpenLesson,onSaveForReview
  {entry?<><div className="return-bar"><button className="text-button" onClick={back}>{initialSearch&&byId.has(initialSearch)&&!origin.current?'‹ Back to Study Notebook':'‹ Back to results'}</button></div><article className="panel detail"><div className="detail-top"><p className="meta">{referenceKindLabel(entry.kind)} · {levelLabel(entry)}</p>{saveButton(entry,true)}</div><Detail key={entry.id} entry={entry} showVi={showVi} catalog={catalog} openLesson={onOpenLesson} openRef={open}/></article></>:
  s.page==='home'?<>
  <section className="panel section"><h2>General English</h2><div className="ref2-grid">{categories.map(([name,desc])=>tile(name,desc+' · '+referenceCount(scoped({...initial,category:name}).entries.length),()=>choose({category:name,page:'category'})))}</div></section>
+ {onOpenPronunciation&&<SoundReference catalog={catalog} showVi={showVi} onOpen={onOpenPronunciation}/>}
  <section className="panel section"><h2>Exam Reference</h2><p className="muted">Preparation guides for international English tests.</p><div className="ref2-grid">{(['IELTS','TOEFL iBT'] as const).map(name=>tile(name,(name==='IELTS'?'Academic & General Training':'Current test format')+' · '+REFERENCE_GROUPS.filter(g=>groupScope(g)===name).length+' topics · '+referenceCount(scoped({...initial,scope:name}).entries.length),()=>choose({scope:name,page:'category'})))}</div></section>
  {onNotebook&&<section className="notebook-link"><span><strong>Study Notebook</strong><small>{saved.size} saved references · Practise recall with flashcards.</small></span><button className="secondary-button" onClick={onNotebook}>Open notebook</button></section>}
  </>:<>

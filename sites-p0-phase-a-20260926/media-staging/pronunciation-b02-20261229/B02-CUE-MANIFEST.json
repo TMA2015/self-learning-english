@@ -1,0 +1,1778 @@
+{
+  "status": "EXACT_SCRIPT_AND_NATIVE_SYNC_STRUCTURE_PASS_ACOUSTIC_GAP_BOUNDARIES_CHECKED",
+  "owner_audio_acceptance": "29/12/2026: đã tạo đủ, nghe to, rõ, đúng, karaoke đúng.",
+  "native_sync_note": "97 turn and sentence texts match source. 96/97 native sentence verified; A1-V1 blind H05 Look has native v=false. Actual silence gaps match both thresholds; entire cue playback interval bounded by surrounding silence, not fabricated word timings. This independent acoustic check is waveform-only, not independent listening. Owner whole-track/karaoke accepted; use native proof only as evidence of timing method, not pronunciation accuracy. Verify H05 per-cue playback and weak-form can/can't before release; if no independent listening capability, report exact limitation, do not claim it.",
+  "source_zip_sha256": "54d5685af493d15757a114a944ec9f40ce783a8d0fbff4aa6d1880d6dd1996f3",
+  "approved_script_manifest_sha256": "bc5fdd354ccd7c981c36eeb8fec9da02ce0116e5075bfd539ac60eeeb86b2eec",
+  "tracks": [
+    {
+      "title": "PRN-A1-C1-MODEL-v1",
+      "kind": "MODEL",
+      "workKey": "PRN-A1-C1",
+      "mp3": "prn-a1-c1-model-v1.mp3",
+      "mp3_sha256": "6f400443842828297bc0daa47dc23b5e36348fcd8f0f14d7aff524ea1c07b707",
+      "source_json": "prn-a1-c1-model-v1.json",
+      "source_json_sha256": "4df328ea4bb0427d6b9fe35bb328f66fc218718c82b21af8e0ac1e091ce86f56",
+      "sync_json": "prn-a1-c1-model-v1.sync.json",
+      "sync_json_sha256": "16af0b18df3e61b174f9eb6945f152ead52bae8ced686fd4276ea45f3b68aacf",
+      "duration_seconds": 10.752,
+      "native_duration_ms": 10710,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 10,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 0.911,
+          "nativeStartMs": 155,
+          "nativeEndMs": 690,
+          "nativeSentenceVerified": true,
+          "text": "Thin."
+        },
+        {
+          "id": "M02",
+          "start": 0.911,
+          "end": 1.917,
+          "nativeStartMs": 1120,
+          "nativeEndMs": 1710,
+          "nativeSentenceVerified": true,
+          "text": "Tin."
+        },
+        {
+          "id": "M03",
+          "start": 1.917,
+          "end": 2.905,
+          "nativeStartMs": 2140,
+          "nativeEndMs": 2670,
+          "nativeSentenceVerified": true,
+          "text": "Thank."
+        },
+        {
+          "id": "M04",
+          "start": 2.905,
+          "end": 3.89,
+          "nativeStartMs": 3110,
+          "nativeEndMs": 3655,
+          "nativeSentenceVerified": true,
+          "text": "Tank."
+        },
+        {
+          "id": "M05",
+          "start": 3.89,
+          "end": 4.968,
+          "nativeStartMs": 4080,
+          "nativeEndMs": 4745,
+          "nativeSentenceVerified": true,
+          "text": "Then."
+        },
+        {
+          "id": "M06",
+          "start": 4.968,
+          "end": 5.918,
+          "nativeStartMs": 5165,
+          "nativeEndMs": 5700,
+          "nativeSentenceVerified": true,
+          "text": "Den."
+        },
+        {
+          "id": "M07",
+          "start": 5.918,
+          "end": 6.983,
+          "nativeStartMs": 6125,
+          "nativeEndMs": 6765,
+          "nativeSentenceVerified": true,
+          "text": "They."
+        },
+        {
+          "id": "M08",
+          "start": 6.983,
+          "end": 7.917,
+          "nativeStartMs": 7190,
+          "nativeEndMs": 7710,
+          "nativeSentenceVerified": true,
+          "text": "Day."
+        },
+        {
+          "id": "M09",
+          "start": 7.917,
+          "end": 9.093,
+          "nativeStartMs": 8130,
+          "nativeEndMs": 8875,
+          "nativeSentenceVerified": true,
+          "text": "Thank you."
+        },
+        {
+          "id": "M10",
+          "start": 9.093,
+          "end": 10.752,
+          "nativeStartMs": 9305,
+          "nativeEndMs": 10710,
+          "nativeSentenceVerified": true,
+          "text": "They are here."
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "M01",
+          "silence_start": 0.6762,
+          "silence_end": 1.1468,
+          "native_end": 0.69,
+          "native_next_start": 1.12,
+          "boundary": 0.911
+        },
+        {
+          "after": "M02",
+          "silence_start": 1.6933,
+          "silence_end": 2.1415,
+          "native_end": 1.71,
+          "native_next_start": 2.14,
+          "boundary": 1.917
+        },
+        {
+          "after": "M03",
+          "silence_start": 2.6723,
+          "silence_end": 3.1374,
+          "native_end": 2.67,
+          "native_next_start": 3.11,
+          "boundary": 2.905
+        },
+        {
+          "after": "M04",
+          "silence_start": 3.67,
+          "silence_end": 4.1101,
+          "native_end": 3.655,
+          "native_next_start": 4.08,
+          "boundary": 3.89
+        },
+        {
+          "after": "M05",
+          "silence_start": 4.7401,
+          "silence_end": 5.1967,
+          "native_end": 4.745,
+          "native_next_start": 5.165,
+          "boundary": 4.968
+        },
+        {
+          "after": "M06",
+          "silence_start": 5.6894,
+          "silence_end": 6.1471,
+          "native_end": 5.7,
+          "native_next_start": 6.125,
+          "boundary": 5.918
+        },
+        {
+          "after": "M07",
+          "silence_start": 6.7477,
+          "silence_end": 7.219,
+          "native_end": 6.765,
+          "native_next_start": 7.19,
+          "boundary": 6.983
+        },
+        {
+          "after": "M08",
+          "silence_start": 7.6922,
+          "silence_end": 8.1411,
+          "native_end": 7.71,
+          "native_next_start": 8.13,
+          "boundary": 7.917
+        },
+        {
+          "after": "M09",
+          "silence_start": 8.8597,
+          "silence_end": 9.3271,
+          "native_end": 8.875,
+          "native_next_start": 9.305,
+          "boundary": 9.093
+        }
+      ]
+    },
+    {
+      "title": "PRN-A1-C1-BLIND-v1",
+      "kind": "BLIND",
+      "workKey": "PRN-A1-C1",
+      "mp3": "prn-a1-c1-blind-v1.mp3",
+      "mp3_sha256": "a008525adf742acd51e443f53c09e5884f30b1033cde2e05ba4a7c4ce50d4fe0",
+      "source_json": "prn-a1-c1-blind-v1.json",
+      "source_json_sha256": "bb1f083356949aeda382423909affc1a6df8be9f3ee862f5833fcbc31eae0927",
+      "sync_json": "prn-a1-c1-blind-v1.sync.json",
+      "sync_json_sha256": "05bc3ac7b5ba6d4b6bae8eaf48b9547dc91c3159d949f62329987614a4dae627",
+      "duration_seconds": 6.384,
+      "native_duration_ms": 6338,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 6,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 0.972,
+          "nativeStartMs": 100,
+          "nativeEndMs": 750,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H02",
+          "start": 0.972,
+          "end": 2.074,
+          "nativeStartMs": 1175,
+          "nativeEndMs": 1845,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H03",
+          "start": 2.074,
+          "end": 3.374,
+          "nativeStartMs": 2275,
+          "nativeEndMs": 3145,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H04",
+          "start": 3.374,
+          "end": 4.485,
+          "nativeStartMs": 3575,
+          "nativeEndMs": 4265,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H05",
+          "start": 4.485,
+          "end": 5.501,
+          "nativeStartMs": 4695,
+          "nativeEndMs": 5285,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H06",
+          "start": 5.501,
+          "end": 6.384,
+          "nativeStartMs": 5705,
+          "nativeEndMs": 6335,
+          "nativeSentenceVerified": true
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "H01",
+          "silence_start": 0.7393,
+          "silence_end": 1.2045,
+          "native_end": 0.75,
+          "native_next_start": 1.175,
+          "boundary": 0.972
+        },
+        {
+          "after": "H02",
+          "silence_start": 1.8451,
+          "silence_end": 2.3021,
+          "native_end": 1.845,
+          "native_next_start": 2.275,
+          "boundary": 2.074
+        },
+        {
+          "after": "H03",
+          "silence_start": 3.1459,
+          "silence_end": 3.6029,
+          "native_end": 3.145,
+          "native_next_start": 3.575,
+          "boundary": 3.374
+        },
+        {
+          "after": "H04",
+          "silence_start": 4.2644,
+          "silence_end": 4.706,
+          "native_end": 4.265,
+          "native_next_start": 4.695,
+          "boundary": 4.485
+        },
+        {
+          "after": "H05",
+          "silence_start": 5.2689,
+          "silence_end": 5.7326,
+          "native_end": 5.285,
+          "native_next_start": 5.705,
+          "boundary": 5.501
+        }
+      ]
+    },
+    {
+      "title": "PRN-A1-V1-MODEL-v1",
+      "kind": "MODEL",
+      "workKey": "PRN-A1-V1",
+      "mp3": "prn-a1-v1-model-v1.mp3",
+      "mp3_sha256": "7e56f3cbf5ff5b35ba3241421a352cfadba8e3f8b760c1f70fc7ef113c47a13d",
+      "source_json": "prn-a1-v1-model-v1.json",
+      "source_json_sha256": "47e04f8be70c2b2af2f28cbda798e3716ba47395b8c422000640c78a3a2688f3",
+      "sync_json": "prn-a1-v1-model-v1.sync.json",
+      "sync_json_sha256": "5fd562c6484e1a87cfc2546430bddd2d338fa1f4e425779ef401ce79ba8983f7",
+      "duration_seconds": 11.4,
+      "native_duration_ms": 11358,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.9,
+      "native_verified_count": 10,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 0.813,
+          "nativeStartMs": 5,
+          "nativeEndMs": 590,
+          "nativeSentenceVerified": true,
+          "text": "Bed."
+        },
+        {
+          "id": "M02",
+          "start": 0.813,
+          "end": 1.745,
+          "nativeStartMs": 1010,
+          "nativeEndMs": 1500,
+          "nativeSentenceVerified": true,
+          "text": "Bad."
+        },
+        {
+          "id": "M03",
+          "start": 1.745,
+          "end": 2.751,
+          "nativeStartMs": 1930,
+          "nativeEndMs": 2525,
+          "nativeSentenceVerified": true,
+          "text": "Pen."
+        },
+        {
+          "id": "M04",
+          "start": 2.751,
+          "end": 3.784,
+          "nativeStartMs": 2965,
+          "nativeEndMs": 3575,
+          "nativeSentenceVerified": true,
+          "text": "Pan."
+        },
+        {
+          "id": "M05",
+          "start": 3.784,
+          "end": 4.881,
+          "nativeStartMs": 3995,
+          "nativeEndMs": 4670,
+          "nativeSentenceVerified": true,
+          "text": "Full."
+        },
+        {
+          "id": "M06",
+          "start": 4.881,
+          "end": 6.03,
+          "nativeStartMs": 5095,
+          "nativeEndMs": 5810,
+          "nativeSentenceVerified": true,
+          "text": "Fool."
+        },
+        {
+          "id": "M07",
+          "start": 6.03,
+          "end": 7.132,
+          "nativeStartMs": 6235,
+          "nativeEndMs": 6915,
+          "nativeSentenceVerified": true,
+          "text": "Pull."
+        },
+        {
+          "id": "M08",
+          "start": 7.132,
+          "end": 8.127,
+          "nativeStartMs": 7340,
+          "nativeEndMs": 7910,
+          "nativeSentenceVerified": true,
+          "text": "Pool."
+        },
+        {
+          "id": "M09",
+          "start": 8.127,
+          "end": 9.659,
+          "nativeStartMs": 8330,
+          "nativeEndMs": 9430,
+          "nativeSentenceVerified": true,
+          "text": "A red pen."
+        },
+        {
+          "id": "M10",
+          "start": 9.659,
+          "end": 11.4,
+          "nativeStartMs": 9865,
+          "nativeEndMs": 11330,
+          "nativeSentenceVerified": true,
+          "text": "The bag is full."
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "M01",
+          "silence_start": 0.5878,
+          "silence_end": 1.0385,
+          "native_end": 0.59,
+          "native_next_start": 1.01,
+          "boundary": 0.813
+        },
+        {
+          "after": "M02",
+          "silence_start": 1.5306,
+          "silence_end": 1.9589,
+          "native_end": 1.5,
+          "native_next_start": 1.93,
+          "boundary": 1.745
+        },
+        {
+          "after": "M03",
+          "silence_start": 2.5085,
+          "silence_end": 2.994,
+          "native_end": 2.525,
+          "native_next_start": 2.965,
+          "boundary": 2.751
+        },
+        {
+          "after": "M04",
+          "silence_start": 3.5644,
+          "silence_end": 4.0044,
+          "native_end": 3.575,
+          "native_next_start": 3.995,
+          "boundary": 3.784
+        },
+        {
+          "after": "M05",
+          "silence_start": 4.6567,
+          "silence_end": 5.1052,
+          "native_end": 4.67,
+          "native_next_start": 5.095,
+          "boundary": 4.881
+        },
+        {
+          "after": "M06",
+          "silence_start": 5.7971,
+          "silence_end": 6.262,
+          "native_end": 5.81,
+          "native_next_start": 6.235,
+          "boundary": 6.03
+        },
+        {
+          "after": "M07",
+          "silence_start": 6.9008,
+          "silence_end": 7.3633,
+          "native_end": 6.915,
+          "native_next_start": 7.34,
+          "boundary": 7.132
+        },
+        {
+          "after": "M08",
+          "silence_start": 7.898,
+          "silence_end": 8.3569,
+          "native_end": 7.91,
+          "native_next_start": 8.33,
+          "boundary": 8.127
+        },
+        {
+          "after": "M09",
+          "silence_start": 9.4297,
+          "silence_end": 9.8883,
+          "native_end": 9.43,
+          "native_next_start": 9.865,
+          "boundary": 9.659
+        }
+      ]
+    },
+    {
+      "title": "PRN-A1-V1-BLIND-v1",
+      "kind": "BLIND",
+      "workKey": "PRN-A1-V1",
+      "mp3": "prn-a1-v1-blind-v1.mp3",
+      "mp3_sha256": "adab480562fc8c1b72f338bbf69c05859be4e09d01b045c9599f7537fd2781bc",
+      "source_json": "prn-a1-v1-blind-v1.json",
+      "source_json_sha256": "df972323e1c05aa96ab8cef5970cb43ae1b412606d2cdc59514761a6db0f088f",
+      "sync_json": "prn-a1-v1-blind-v1.sync.json",
+      "sync_json_sha256": "aa835482d52c95cdc4a297b6c26c3be2c72aa5855b9904c140a51a422be0c5db",
+      "duration_seconds": 5.88,
+      "native_duration_ms": 5852,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.9,
+      "native_verified_count": 5,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 0.935,
+          "nativeStartMs": 5,
+          "nativeEndMs": 705,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H02",
+          "start": 0.935,
+          "end": 2.079,
+          "nativeStartMs": 1140,
+          "nativeEndMs": 1845,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H03",
+          "start": 2.079,
+          "end": 3.19,
+          "nativeStartMs": 2275,
+          "nativeEndMs": 2950,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H04",
+          "start": 3.19,
+          "end": 4.266,
+          "nativeStartMs": 3380,
+          "nativeEndMs": 4045,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H05",
+          "start": 4.266,
+          "end": 4.991,
+          "nativeStartMs": 4480,
+          "nativeEndMs": 4785,
+          "nativeSentenceVerified": false
+        },
+        {
+          "id": "H06",
+          "start": 4.991,
+          "end": 5.88,
+          "nativeStartMs": 5205,
+          "nativeEndMs": 5830,
+          "nativeSentenceVerified": true
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "H01",
+          "silence_start": 0.7039,
+          "silence_end": 1.1655,
+          "native_end": 0.705,
+          "native_next_start": 1.14,
+          "boundary": 0.935
+        },
+        {
+          "after": "H02",
+          "silence_start": 1.8637,
+          "silence_end": 2.2946,
+          "native_end": 1.845,
+          "native_next_start": 2.275,
+          "boundary": 2.079
+        },
+        {
+          "after": "H03",
+          "silence_start": 2.9815,
+          "silence_end": 3.3985,
+          "native_end": 2.95,
+          "native_next_start": 3.38,
+          "boundary": 3.19
+        },
+        {
+          "after": "H04",
+          "silence_start": 4.0327,
+          "silence_end": 4.5,
+          "native_end": 4.045,
+          "native_next_start": 4.48,
+          "boundary": 4.266
+        },
+        {
+          "after": "H05",
+          "silence_start": 4.7669,
+          "silence_end": 5.2148,
+          "native_end": 4.785,
+          "native_next_start": 5.205,
+          "boundary": 4.991
+        }
+      ]
+    },
+    {
+      "title": "PRN-A1-S-MODEL-v1",
+      "kind": "MODEL",
+      "workKey": "PRN-A1-S",
+      "mp3": "prn-a1-s-model-v1.mp3",
+      "mp3_sha256": "a039a88c9bf309e2655331f653b10f643dfeb73ed27d02fc4feb3a585de6c5a7",
+      "source_json": "prn-a1-s-model-v1.json",
+      "source_json_sha256": "dfc4c15c3175ccd2327ba0fc52e0e8b4c758ba3757151524aab18d553db15704",
+      "sync_json": "prn-a1-s-model-v1.sync.json",
+      "sync_json_sha256": "757c6658567ac326701b206fb9c3c27fce920896ec5b61120a13ab51488397c4",
+      "duration_seconds": 16.2,
+      "native_duration_ms": 16154,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.9,
+      "native_verified_count": 12,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 0.944,
+          "nativeStartMs": 60,
+          "nativeEndMs": 720,
+          "nativeSentenceVerified": true,
+          "text": "Cups."
+        },
+        {
+          "id": "M02",
+          "start": 0.944,
+          "end": 2.165,
+          "nativeStartMs": 1155,
+          "nativeEndMs": 1950,
+          "nativeSentenceVerified": true,
+          "text": "Books."
+        },
+        {
+          "id": "M03",
+          "start": 2.165,
+          "end": 3.263,
+          "nativeStartMs": 2390,
+          "nativeEndMs": 3030,
+          "nativeSentenceVerified": true,
+          "text": "Hats."
+        },
+        {
+          "id": "M04",
+          "start": 3.263,
+          "end": 4.451,
+          "nativeStartMs": 3470,
+          "nativeEndMs": 4225,
+          "nativeSentenceVerified": true,
+          "text": "Pens."
+        },
+        {
+          "id": "M05",
+          "start": 4.451,
+          "end": 5.79,
+          "nativeStartMs": 4660,
+          "nativeEndMs": 5560,
+          "nativeSentenceVerified": true,
+          "text": "Bags."
+        },
+        {
+          "id": "M06",
+          "start": 5.79,
+          "end": 6.99,
+          "nativeStartMs": 5995,
+          "nativeEndMs": 6765,
+          "nativeSentenceVerified": true,
+          "text": "Plays."
+        },
+        {
+          "id": "M07",
+          "start": 6.99,
+          "end": 8.3,
+          "nativeStartMs": 7210,
+          "nativeEndMs": 8080,
+          "nativeSentenceVerified": true,
+          "text": "Buses."
+        },
+        {
+          "id": "M08",
+          "start": 8.3,
+          "end": 9.407,
+          "nativeStartMs": 8505,
+          "nativeEndMs": 9175,
+          "nativeSentenceVerified": true,
+          "text": "Dishes."
+        },
+        {
+          "id": "M09",
+          "start": 9.407,
+          "end": 10.686,
+          "nativeStartMs": 9610,
+          "nativeEndMs": 10475,
+          "nativeSentenceVerified": true,
+          "text": "Watches."
+        },
+        {
+          "id": "M10",
+          "start": 10.686,
+          "end": 12.844,
+          "nativeStartMs": 10890,
+          "nativeEndMs": 12610,
+          "nativeSentenceVerified": true,
+          "text": "She reads books."
+        },
+        {
+          "id": "M11",
+          "start": 12.844,
+          "end": 14.478,
+          "nativeStartMs": 13055,
+          "nativeEndMs": 14260,
+          "nativeSentenceVerified": true,
+          "text": "Ben's bike."
+        },
+        {
+          "id": "M12",
+          "start": 14.478,
+          "end": 16.2,
+          "nativeStartMs": 14695,
+          "nativeEndMs": 16150,
+          "nativeSentenceVerified": true,
+          "text": "He washes the cups."
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "M01",
+          "silence_start": 0.7064,
+          "silence_end": 1.1814,
+          "native_end": 0.72,
+          "native_next_start": 1.155,
+          "boundary": 0.944
+        },
+        {
+          "after": "M02",
+          "silence_start": 1.9339,
+          "silence_end": 2.3962,
+          "native_end": 1.95,
+          "native_next_start": 2.39,
+          "boundary": 2.165
+        },
+        {
+          "after": "M03",
+          "silence_start": 3.0284,
+          "silence_end": 3.4981,
+          "native_end": 3.03,
+          "native_next_start": 3.47,
+          "boundary": 3.263
+        },
+        {
+          "after": "M04",
+          "silence_start": 4.2155,
+          "silence_end": 4.6858,
+          "native_end": 4.225,
+          "native_next_start": 4.66,
+          "boundary": 4.451
+        },
+        {
+          "after": "M05",
+          "silence_start": 5.5581,
+          "silence_end": 6.0221,
+          "native_end": 5.56,
+          "native_next_start": 5.995,
+          "boundary": 5.79
+        },
+        {
+          "after": "M06",
+          "silence_start": 6.7486,
+          "silence_end": 7.2316,
+          "native_end": 6.765,
+          "native_next_start": 7.21,
+          "boundary": 6.99
+        },
+        {
+          "after": "M07",
+          "silence_start": 8.0671,
+          "silence_end": 8.5338,
+          "native_end": 8.08,
+          "native_next_start": 8.505,
+          "boundary": 8.3
+        },
+        {
+          "after": "M08",
+          "silence_start": 9.1788,
+          "silence_end": 9.6361,
+          "native_end": 9.175,
+          "native_next_start": 9.61,
+          "boundary": 9.407
+        },
+        {
+          "after": "M09",
+          "silence_start": 10.4646,
+          "silence_end": 10.9064,
+          "native_end": 10.475,
+          "native_next_start": 10.89,
+          "boundary": 10.686
+        },
+        {
+          "after": "M10",
+          "silence_start": 12.6068,
+          "silence_end": 13.0811,
+          "native_end": 12.61,
+          "native_next_start": 13.055,
+          "boundary": 12.844
+        },
+        {
+          "after": "M11",
+          "silence_start": 14.2451,
+          "silence_end": 14.7102,
+          "native_end": 14.26,
+          "native_next_start": 14.695,
+          "boundary": 14.478
+        }
+      ]
+    },
+    {
+      "title": "PRN-A1-S-BLIND-v1",
+      "kind": "BLIND",
+      "workKey": "PRN-A1-S",
+      "mp3": "prn-a1-s-blind-v1.mp3",
+      "mp3_sha256": "e09ec2d41f934978b63b889040148e58b16797eef181736e093296271ae97438",
+      "source_json": "prn-a1-s-blind-v1.json",
+      "source_json_sha256": "685e0c8a506c286c403334d160ca8fe308966d28d7b013dac6ae5e888548405a",
+      "sync_json": "prn-a1-s-blind-v1.sync.json",
+      "sync_json_sha256": "a4e7f2fd9be91bd40b9b1d793e4b74dce91617edab339944c5b7b0445dd5d9d9",
+      "duration_seconds": 6.12,
+      "native_duration_ms": 6086,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.9,
+      "native_verified_count": 6,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 0.942,
+          "nativeStartMs": 0,
+          "nativeEndMs": 700,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H02",
+          "start": 0.942,
+          "end": 1.781,
+          "nativeStartMs": 1140,
+          "nativeEndMs": 1560,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H03",
+          "start": 1.781,
+          "end": 2.971,
+          "nativeStartMs": 1990,
+          "nativeEndMs": 2745,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H04",
+          "start": 2.971,
+          "end": 3.999,
+          "nativeStartMs": 3180,
+          "nativeEndMs": 3780,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H05",
+          "start": 3.999,
+          "end": 5.298,
+          "nativeStartMs": 4210,
+          "nativeEndMs": 5075,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H06",
+          "start": 5.298,
+          "end": 6.12,
+          "nativeStartMs": 5510,
+          "nativeEndMs": 6085,
+          "nativeSentenceVerified": true
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "H01",
+          "silence_start": 0.7291,
+          "silence_end": 1.1552,
+          "native_end": 0.7,
+          "native_next_start": 1.14,
+          "boundary": 0.942
+        },
+        {
+          "after": "H02",
+          "silence_start": 1.5456,
+          "silence_end": 2.0173,
+          "native_end": 1.56,
+          "native_next_start": 1.99,
+          "boundary": 1.781
+        },
+        {
+          "after": "H03",
+          "silence_start": 2.7314,
+          "silence_end": 3.2115,
+          "native_end": 2.745,
+          "native_next_start": 3.18,
+          "boundary": 2.971
+        },
+        {
+          "after": "H04",
+          "silence_start": 3.7666,
+          "silence_end": 4.2315,
+          "native_end": 3.78,
+          "native_next_start": 4.21,
+          "boundary": 3.999
+        },
+        {
+          "after": "H05",
+          "silence_start": 5.0664,
+          "silence_end": 5.5303,
+          "native_end": 5.075,
+          "native_next_start": 5.51,
+          "boundary": 5.298
+        }
+      ]
+    },
+    {
+      "title": "PRN-A1-C2-MODEL-v1",
+      "kind": "MODEL",
+      "workKey": "PRN-A1-C2",
+      "mp3": "prn-a1-c2-model-v1.mp3",
+      "mp3_sha256": "bd4d2d38a0ae8018fa8f9bc9dd95823043cac8c1a5f26046edda56be5b6308ea",
+      "source_json": "prn-a1-c2-model-v1.json",
+      "source_json_sha256": "01b8bd54ea55754f9579535f983126a0dbc304b6a5689e905d4d8d695b9067af",
+      "sync_json": "prn-a1-c2-model-v1.sync.json",
+      "sync_json_sha256": "c599d4e81a5c83cf4a0a81f9146670335bba4d49a14a78e277b6dc94046b17fc",
+      "duration_seconds": 11.088,
+      "native_duration_ms": 11052,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 10,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 0.757,
+          "nativeStartMs": 10,
+          "nativeEndMs": 540,
+          "nativeSentenceVerified": true,
+          "text": "Sip."
+        },
+        {
+          "id": "M02",
+          "start": 0.757,
+          "end": 1.677,
+          "nativeStartMs": 975,
+          "nativeEndMs": 1460,
+          "nativeSentenceVerified": true,
+          "text": "Ship."
+        },
+        {
+          "id": "M03",
+          "start": 1.677,
+          "end": 2.712,
+          "nativeStartMs": 1895,
+          "nativeEndMs": 2495,
+          "nativeSentenceVerified": true,
+          "text": "See."
+        },
+        {
+          "id": "M04",
+          "start": 2.712,
+          "end": 3.73,
+          "nativeStartMs": 2930,
+          "nativeEndMs": 3525,
+          "nativeSentenceVerified": true,
+          "text": "She."
+        },
+        {
+          "id": "M05",
+          "start": 3.73,
+          "end": 4.655,
+          "nativeStartMs": 3940,
+          "nativeEndMs": 4445,
+          "nativeSentenceVerified": true,
+          "text": "Shop."
+        },
+        {
+          "id": "M06",
+          "start": 4.655,
+          "end": 5.512,
+          "nativeStartMs": 4880,
+          "nativeEndMs": 5150,
+          "nativeSentenceVerified": true,
+          "text": "Chop."
+        },
+        {
+          "id": "M07",
+          "start": 5.512,
+          "end": 6.255,
+          "nativeStartMs": 5730,
+          "nativeEndMs": 6040,
+          "nativeSentenceVerified": true,
+          "text": "Cheap."
+        },
+        {
+          "id": "M08",
+          "start": 6.255,
+          "end": 6.961,
+          "nativeStartMs": 6470,
+          "nativeEndMs": 6745,
+          "nativeSentenceVerified": true,
+          "text": "Jeep."
+        },
+        {
+          "id": "M09",
+          "start": 6.961,
+          "end": 8.902,
+          "nativeStartMs": 7180,
+          "nativeEndMs": 8685,
+          "nativeSentenceVerified": true,
+          "text": "She can see the ship."
+        },
+        {
+          "id": "M10",
+          "start": 8.902,
+          "end": 11.088,
+          "nativeStartMs": 9110,
+          "nativeEndMs": 11050,
+          "nativeSentenceVerified": true,
+          "text": "A cheap orange jacket."
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "M01",
+          "silence_start": 0.5171,
+          "silence_end": 0.9974,
+          "native_end": 0.54,
+          "native_next_start": 0.975,
+          "boundary": 0.757
+        },
+        {
+          "after": "M02",
+          "silence_start": 1.44,
+          "silence_end": 1.9133,
+          "native_end": 1.46,
+          "native_next_start": 1.895,
+          "boundary": 1.677
+        },
+        {
+          "after": "M03",
+          "silence_start": 2.4752,
+          "silence_end": 2.9496,
+          "native_end": 2.495,
+          "native_next_start": 2.93,
+          "boundary": 2.712
+        },
+        {
+          "after": "M04",
+          "silence_start": 3.5048,
+          "silence_end": 3.9558,
+          "native_end": 3.525,
+          "native_next_start": 3.94,
+          "boundary": 3.73
+        },
+        {
+          "after": "M05",
+          "silence_start": 4.4127,
+          "silence_end": 4.898,
+          "native_end": 4.445,
+          "native_next_start": 4.88,
+          "boundary": 4.655
+        },
+        {
+          "after": "M06",
+          "silence_start": 5.2832,
+          "silence_end": 5.7414,
+          "native_end": 5.15,
+          "native_next_start": 5.73,
+          "boundary": 5.512
+        },
+        {
+          "after": "M07",
+          "silence_start": 6.0193,
+          "silence_end": 6.4912,
+          "native_end": 6.04,
+          "native_next_start": 6.47,
+          "boundary": 6.255
+        },
+        {
+          "after": "M08",
+          "silence_start": 6.7278,
+          "silence_end": 7.1932,
+          "native_end": 6.745,
+          "native_next_start": 7.18,
+          "boundary": 6.961
+        },
+        {
+          "after": "M09",
+          "silence_start": 8.6665,
+          "silence_end": 9.1371,
+          "native_end": 8.685,
+          "native_next_start": 9.11,
+          "boundary": 8.902
+        }
+      ]
+    },
+    {
+      "title": "PRN-A1-C2-BLIND-v1",
+      "kind": "BLIND",
+      "workKey": "PRN-A1-C2",
+      "mp3": "prn-a1-c2-blind-v1.mp3",
+      "mp3_sha256": "1b60774824cbe4a9f9fac8d3e6f9e23fe870f79af227f536b1da61869a4aac4f",
+      "source_json": "prn-a1-c2-blind-v1.json",
+      "source_json_sha256": "d28cd5ab0b33640d8210688d11eba748e59434aaf947f4755413f7e626a87e4e",
+      "sync_json": "prn-a1-c2-blind-v1.sync.json",
+      "sync_json_sha256": "b81cc54b1d4036f3886b35bc81936c9f421b2e5f2b6021fa8eebd0bad8d6ea02",
+      "duration_seconds": 5.808,
+      "native_duration_ms": 5780,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 6,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 0.889,
+          "nativeStartMs": 20,
+          "nativeEndMs": 670,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H02",
+          "start": 0.889,
+          "end": 1.784,
+          "nativeStartMs": 1105,
+          "nativeEndMs": 1565,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H03",
+          "start": 1.784,
+          "end": 2.817,
+          "nativeStartMs": 1990,
+          "nativeEndMs": 2590,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H04",
+          "start": 2.817,
+          "end": 3.968,
+          "nativeStartMs": 3015,
+          "nativeEndMs": 3740,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H05",
+          "start": 3.968,
+          "end": 4.977,
+          "nativeStartMs": 4175,
+          "nativeEndMs": 4580,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H06",
+          "start": 4.977,
+          "end": 5.808,
+          "nativeStartMs": 5185,
+          "nativeEndMs": 5780,
+          "nativeSentenceVerified": true
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "H01",
+          "silence_start": 0.6612,
+          "silence_end": 1.1167,
+          "native_end": 0.67,
+          "native_next_start": 1.105,
+          "boundary": 0.889
+        },
+        {
+          "after": "H02",
+          "silence_start": 1.5588,
+          "silence_end": 2.0086,
+          "native_end": 1.565,
+          "native_next_start": 1.99,
+          "boundary": 1.784
+        },
+        {
+          "after": "H03",
+          "silence_start": 2.5919,
+          "silence_end": 3.0418,
+          "native_end": 2.59,
+          "native_next_start": 3.015,
+          "boundary": 2.817
+        },
+        {
+          "after": "H04",
+          "silence_start": 3.7352,
+          "silence_end": 4.2014,
+          "native_end": 3.74,
+          "native_next_start": 4.175,
+          "boundary": 3.968
+        },
+        {
+          "after": "H05",
+          "silence_start": 4.7583,
+          "silence_end": 5.1951,
+          "native_end": 4.58,
+          "native_next_start": 5.185,
+          "boundary": 4.977
+        }
+      ]
+    },
+    {
+      "title": "PRN-A2-W-MODEL-v1",
+      "kind": "MODEL",
+      "workKey": "PRN-A2-W",
+      "mp3": "prn-a2-w-model-v1.mp3",
+      "mp3_sha256": "edc156f5726be43da2cebebbca4b8ec84e9247fb8d16453b446d2a3da868f4d3",
+      "source_json": "prn-a2-w-model-v1.json",
+      "source_json_sha256": "4ae0ece5ca65fb9299e60e4803c7c5575332da73c6e16f6ed3cd45a12e1dc091",
+      "sync_json": "prn-a2-w-model-v1.sync.json",
+      "sync_json_sha256": "a6ef101e91b2b8d409dcf64df3dc70228eba0a457de692ad727e7fc44d62b57a",
+      "duration_seconds": 13.824,
+      "native_duration_ms": 13780,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 8,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 1.549,
+          "nativeStartMs": 0,
+          "nativeEndMs": 1315,
+          "nativeSentenceVerified": true,
+          "text": "I need a pen."
+        },
+        {
+          "id": "M02",
+          "start": 1.549,
+          "end": 3.13,
+          "nativeStartMs": 1750,
+          "nativeEndMs": 2910,
+          "nativeSentenceVerified": true,
+          "text": "Take it to the desk."
+        },
+        {
+          "id": "M03",
+          "start": 3.13,
+          "end": 4.685,
+          "nativeStartMs": 3340,
+          "nativeEndMs": 4470,
+          "nativeSentenceVerified": true,
+          "text": "We can start now."
+        },
+        {
+          "id": "M04",
+          "start": 4.685,
+          "end": 6.683,
+          "nativeStartMs": 4890,
+          "nativeEndMs": 6445,
+          "nativeSentenceVerified": true,
+          "text": "A spoon and a fork."
+        },
+        {
+          "id": "M05",
+          "start": 6.683,
+          "end": 8.24,
+          "nativeStartMs": 6875,
+          "nativeEndMs": 8020,
+          "nativeSentenceVerified": true,
+          "text": "This is for Pat."
+        },
+        {
+          "id": "M06",
+          "start": 8.24,
+          "end": 9.661,
+          "nativeStartMs": 8445,
+          "nativeEndMs": 9435,
+          "nativeSentenceVerified": true,
+          "text": "Yes, we can."
+        },
+        {
+          "id": "M07",
+          "start": 9.661,
+          "end": 11.525,
+          "nativeStartMs": 9870,
+          "nativeEndMs": 11305,
+          "nativeSentenceVerified": true,
+          "text": "Bring a bottle of water."
+        },
+        {
+          "id": "M08",
+          "start": 11.525,
+          "end": 13.824,
+          "nativeStartMs": 11725,
+          "nativeEndMs": 13780,
+          "nativeSentenceVerified": true,
+          "text": "I can help, but not today."
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "M01",
+          "silence_start": 1.3185,
+          "silence_end": 1.7791,
+          "native_end": 1.315,
+          "native_next_start": 1.75,
+          "boundary": 1.549
+        },
+        {
+          "after": "M02",
+          "silence_start": 2.8931,
+          "silence_end": 3.3669,
+          "native_end": 2.91,
+          "native_next_start": 3.34,
+          "boundary": 3.13
+        },
+        {
+          "after": "M03",
+          "silence_start": 4.4492,
+          "silence_end": 4.9206,
+          "native_end": 4.47,
+          "native_next_start": 4.89,
+          "boundary": 4.685
+        },
+        {
+          "after": "M04",
+          "silence_start": 6.4636,
+          "silence_end": 6.9022,
+          "native_end": 6.445,
+          "native_next_start": 6.875,
+          "boundary": 6.683
+        },
+        {
+          "after": "M05",
+          "silence_start": 8.0082,
+          "silence_end": 8.4711,
+          "native_end": 8.02,
+          "native_next_start": 8.445,
+          "boundary": 8.24
+        },
+        {
+          "after": "M06",
+          "silence_start": 9.4245,
+          "silence_end": 9.8966,
+          "native_end": 9.435,
+          "native_next_start": 9.87,
+          "boundary": 9.661
+        },
+        {
+          "after": "M07",
+          "silence_start": 11.2949,
+          "silence_end": 11.7553,
+          "native_end": 11.305,
+          "native_next_start": 11.725,
+          "boundary": 11.525
+        }
+      ]
+    },
+    {
+      "title": "PRN-A2-W-BLIND-v1",
+      "kind": "BLIND",
+      "workKey": "PRN-A2-W",
+      "mp3": "prn-a2-w-blind-v1.mp3",
+      "mp3_sha256": "63122ab930c24c143e035a317bd45de8ac813cc525b9d574aa78aa68f7469538",
+      "source_json": "prn-a2-w-blind-v1.json",
+      "source_json_sha256": "654bad85c86d5c1ea93716a5aef18db5ee5639dea33d7e6a93d6864bb8e8b1b5",
+      "sync_json": "prn-a2-w-blind-v1.sync.json",
+      "sync_json_sha256": "f969e83a0a18125220295dfc491705f25ac06c54e4255c1e7e91b6bfb4ae364b",
+      "duration_seconds": 10.512,
+      "native_duration_ms": 10478,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 6,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 1.592,
+          "nativeStartMs": 0,
+          "nativeEndMs": 1370,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H02",
+          "start": 1.592,
+          "end": 3.23,
+          "nativeStartMs": 1805,
+          "nativeEndMs": 3005,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H03",
+          "start": 3.23,
+          "end": 5.161,
+          "nativeStartMs": 3425,
+          "nativeEndMs": 4935,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H04",
+          "start": 5.161,
+          "end": 6.687,
+          "nativeStartMs": 5380,
+          "nativeEndMs": 6465,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H05",
+          "start": 6.687,
+          "end": 8.993,
+          "nativeStartMs": 6890,
+          "nativeEndMs": 8765,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H06",
+          "start": 8.993,
+          "end": 10.512,
+          "nativeStartMs": 9200,
+          "nativeEndMs": 10415,
+          "nativeSentenceVerified": true
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "H01",
+          "silence_start": 1.3658,
+          "silence_end": 1.8183,
+          "native_end": 1.37,
+          "native_next_start": 1.805,
+          "boundary": 1.592
+        },
+        {
+          "after": "H02",
+          "silence_start": 3.0068,
+          "silence_end": 3.4524,
+          "native_end": 3.005,
+          "native_next_start": 3.425,
+          "boundary": 3.23
+        },
+        {
+          "after": "H03",
+          "silence_start": 4.9285,
+          "silence_end": 5.3934,
+          "native_end": 4.935,
+          "native_next_start": 5.38,
+          "boundary": 5.161
+        },
+        {
+          "after": "H04",
+          "silence_start": 6.4564,
+          "silence_end": 6.9179,
+          "native_end": 6.465,
+          "native_next_start": 6.89,
+          "boundary": 6.687
+        },
+        {
+          "after": "H05",
+          "silence_start": 8.7563,
+          "silence_end": 9.2289,
+          "native_end": 8.765,
+          "native_next_start": 9.2,
+          "boundary": 8.993
+        }
+      ]
+    },
+    {
+      "title": "PRN-A2-K-MODEL-v1",
+      "kind": "MODEL",
+      "workKey": "PRN-A2-K",
+      "mp3": "prn-a2-k-model-v1.mp3",
+      "mp3_sha256": "c4bffeab1f0552e64425de3b218ecab1b54d5c118da7fb6478ba0288b8829c5d",
+      "source_json": "prn-a2-k-model-v1.json",
+      "source_json_sha256": "cd70e7ccacafa27b68e984b926ed9d6dd2f39cdd344aa8a343f453f204e1a691",
+      "sync_json": "prn-a2-k-model-v1.sync.json",
+      "sync_json_sha256": "e39e782673156e7bf8990e1793263930f94f83b6d4402b191cf3e73c7d4e23d6",
+      "duration_seconds": 13.824,
+      "native_duration_ms": 13792,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 11,
+      "cues": [
+        {
+          "id": "M01",
+          "start": 0.0,
+          "end": 0.812,
+          "nativeStartMs": 5,
+          "nativeEndMs": 600,
+          "nativeSentenceVerified": true,
+          "text": "Pay."
+        },
+        {
+          "id": "M02",
+          "start": 0.812,
+          "end": 1.888,
+          "nativeStartMs": 1010,
+          "nativeEndMs": 1670,
+          "nativeSentenceVerified": true,
+          "text": "Play."
+        },
+        {
+          "id": "M03",
+          "start": 1.888,
+          "end": 2.951,
+          "nativeStartMs": 2095,
+          "nativeEndMs": 2735,
+          "nativeSentenceVerified": true,
+          "text": "Cool."
+        },
+        {
+          "id": "M04",
+          "start": 2.951,
+          "end": 4.133,
+          "nativeStartMs": 3165,
+          "nativeEndMs": 3920,
+          "nativeSentenceVerified": true,
+          "text": "School."
+        },
+        {
+          "id": "M05",
+          "start": 4.133,
+          "end": 5.157,
+          "nativeStartMs": 4335,
+          "nativeEndMs": 4950,
+          "nativeSentenceVerified": true,
+          "text": "Test."
+        },
+        {
+          "id": "M06",
+          "start": 5.157,
+          "end": 6.227,
+          "nativeStartMs": 5365,
+          "nativeEndMs": 6005,
+          "nativeSentenceVerified": true,
+          "text": "Hand."
+        },
+        {
+          "id": "M07",
+          "start": 6.227,
+          "end": 7.112,
+          "nativeStartMs": 6430,
+          "nativeEndMs": 6900,
+          "nativeSentenceVerified": true,
+          "text": "Lamp."
+        },
+        {
+          "id": "M08",
+          "start": 7.112,
+          "end": 8.135,
+          "nativeStartMs": 7315,
+          "nativeEndMs": 7915,
+          "nativeSentenceVerified": true,
+          "text": "Next."
+        },
+        {
+          "id": "M09",
+          "start": 8.135,
+          "end": 9.97,
+          "nativeStartMs": 8350,
+          "nativeEndMs": 9740,
+          "nativeSentenceVerified": true,
+          "text": "Switch on the lamp."
+        },
+        {
+          "id": "M10",
+          "start": 9.97,
+          "end": 12.554,
+          "nativeStartMs": 10170,
+          "nativeEndMs": 12330,
+          "nativeSentenceVerified": true,
+          "text": "The next test is short."
+        },
+        {
+          "id": "M11",
+          "start": 12.554,
+          "end": 13.824,
+          "nativeStartMs": 12750,
+          "nativeEndMs": 13790,
+          "nativeSentenceVerified": true,
+          "text": "Play after school."
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "M01",
+          "silence_start": 0.5853,
+          "silence_end": 1.039,
+          "native_end": 0.6,
+          "native_next_start": 1.01,
+          "boundary": 0.812
+        },
+        {
+          "after": "M02",
+          "silence_start": 1.6532,
+          "silence_end": 2.1237,
+          "native_end": 1.67,
+          "native_next_start": 2.095,
+          "boundary": 1.888
+        },
+        {
+          "after": "M03",
+          "silence_start": 2.7165,
+          "silence_end": 3.1849,
+          "native_end": 2.735,
+          "native_next_start": 3.165,
+          "boundary": 2.951
+        },
+        {
+          "after": "M04",
+          "silence_start": 3.9027,
+          "silence_end": 4.3638,
+          "native_end": 3.92,
+          "native_next_start": 4.335,
+          "boundary": 4.133
+        },
+        {
+          "after": "M05",
+          "silence_start": 4.9365,
+          "silence_end": 5.3781,
+          "native_end": 4.95,
+          "native_next_start": 5.365,
+          "boundary": 5.157
+        },
+        {
+          "after": "M06",
+          "silence_start": 5.9974,
+          "silence_end": 6.4573,
+          "native_end": 6.005,
+          "native_next_start": 6.43,
+          "boundary": 6.227
+        },
+        {
+          "after": "M07",
+          "silence_start": 6.8803,
+          "silence_end": 7.3443,
+          "native_end": 6.9,
+          "native_next_start": 7.315,
+          "boundary": 7.112
+        },
+        {
+          "after": "M08",
+          "silence_start": 7.9027,
+          "silence_end": 8.3674,
+          "native_end": 7.915,
+          "native_next_start": 8.35,
+          "boundary": 8.135
+        },
+        {
+          "after": "M09",
+          "silence_start": 9.7386,
+          "silence_end": 10.2019,
+          "native_end": 9.74,
+          "native_next_start": 10.17,
+          "boundary": 9.97
+        },
+        {
+          "after": "M10",
+          "silence_start": 12.3301,
+          "silence_end": 12.7776,
+          "native_end": 12.33,
+          "native_next_start": 12.75,
+          "boundary": 12.554
+        }
+      ]
+    },
+    {
+      "title": "PRN-A2-K-BLIND-v1",
+      "kind": "BLIND",
+      "workKey": "PRN-A2-K",
+      "mp3": "prn-a2-k-blind-v1.mp3",
+      "mp3_sha256": "967672cbec85899d7794611ae865e804c49be1b6a52d99d894537dbdf83f81ca",
+      "source_json": "prn-a2-k-blind-v1.json",
+      "source_json_sha256": "2c9d76604ff12fdb78f641f1febcf3573a8c277e0f7e60fe00cb3bd737b40304",
+      "sync_json": "prn-a2-k-blind-v1.sync.json",
+      "sync_json_sha256": "15e6c349fcecd8934fce39ced7da8ebeb9c1dbbec208e9c915c58d9e704985cf",
+      "duration_seconds": 6.0,
+      "native_duration_ms": 5960,
+      "voice": "Clara",
+      "accent": "UK",
+      "speed": 0.95,
+      "native_verified_count": 6,
+      "cues": [
+        {
+          "id": "H01",
+          "start": 0.0,
+          "end": 1.013,
+          "nativeStartMs": 10,
+          "nativeEndMs": 800,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H02",
+          "start": 1.013,
+          "end": 2.075,
+          "nativeStartMs": 1225,
+          "nativeEndMs": 1855,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H03",
+          "start": 2.075,
+          "end": 3.11,
+          "nativeStartMs": 2275,
+          "nativeEndMs": 2880,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H04",
+          "start": 3.11,
+          "end": 4.089,
+          "nativeStartMs": 3305,
+          "nativeEndMs": 3880,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H05",
+          "start": 4.089,
+          "end": 5.244,
+          "nativeStartMs": 4300,
+          "nativeEndMs": 5015,
+          "nativeSentenceVerified": true
+        },
+        {
+          "id": "H06",
+          "start": 5.244,
+          "end": 6.0,
+          "nativeStartMs": 5440,
+          "nativeEndMs": 5775,
+          "nativeSentenceVerified": true
+        }
+      ],
+      "interior_gap_evidence": [
+        {
+          "after": "H01",
+          "silence_start": 0.7859,
+          "silence_end": 1.2396,
+          "native_end": 0.8,
+          "native_next_start": 1.225,
+          "boundary": 1.013
+        },
+        {
+          "after": "H02",
+          "silence_start": 1.8493,
+          "silence_end": 2.3012,
+          "native_end": 1.855,
+          "native_next_start": 2.275,
+          "boundary": 2.075
+        },
+        {
+          "after": "H03",
+          "silence_start": 2.8867,
+          "silence_end": 3.3337,
+          "native_end": 2.88,
+          "native_next_start": 3.305,
+          "boundary": 3.11
+        },
+        {
+          "after": "H04",
+          "silence_start": 3.8684,
+          "silence_end": 4.3099,
+          "native_end": 3.88,
+          "native_next_start": 4.3,
+          "boundary": 4.089
+        },
+        {
+          "after": "H05",
+          "silence_start": 5.0221,
+          "silence_end": 5.4665,
+          "native_end": 5.015,
+          "native_next_start": 5.44,
+          "boundary": 5.244
+        }
+      ]
+    }
+  ]
+}

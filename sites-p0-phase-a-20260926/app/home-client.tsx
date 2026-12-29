@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from "react";
 import {BookOpen,LayoutDashboard,ChartNoAxesCombined,Users,CheckCircle2,ArrowRight,ArrowLeft,Lightbulb,PenLine,Save,ClipboardList,Target,Menu,X,UserRound,Map as MapIcon,GraduationCap,Headphones,Mic,Library,Volume2,Database,Sparkles} from "lucide-react";
+import {pronunciationFormativeLesson} from "../domain/pronunciation-formative-r1";
 import {FoundationDemo,ContentImporter,FoundationReviews,type Catalog as FoundationCatalog} from "./foundation";
 import {ReferenceLibrary,REFERENCE_ENTRIES,type ReferenceNavigationMemory} from "./reference-library";
 import {StudyNotebook} from "./study-notebook";
@@ -391,7 +392,7 @@ export default function Home(){
   // A recommendation is never a route to a non-imported or mismatched lesson.
   const supported=['grammar','vocabulary','reading','listening','writing','speaking','pronunciation'];
   if(!supported.includes(skill)||!foundationCatalog?.imported||!
-     foundationCatalog.lessons.some(lesson=>lesson.id===id&&lesson.module===skill))return false;
+     (foundationCatalog.lessons.some(lesson=>lesson.id===id&&lesson.module===skill)||(skill==='pronunciation'&&!!pronunciationFormativeLesson(id,foundationCatalog.curriculum1Projection))))return false;
   // Reuse the existing guarded navigation and version-preserving lesson loader.
   if(attemptId&&!foundationCatalog.attempts.some(a=>a.id===attemptId&&a.lessonId===id))return false;
   return await navigateRoute({view:skill as View,lessonId:id,screen:attemptId?'practice':'overview',...(attemptId?{attemptId}:{})});
@@ -486,7 +487,7 @@ export default function Home(){
 
  {view==="reference"&&<ReferenceLibrary key={referenceLookup} initialSearch={referenceLookup} navigationMemory={referenceMemory}
   catalog={foundationCatalog} onCatalog={setFoundationCatalog} saveStatus={studyNotice} showVi={!!state.vietnameseSupport} onNotebook={()=>void navigate("study-notebook")}
-  onSaveForReview={saveReferenceForReview}
+  onSaveForReview={saveReferenceForReview} onOpenPronunciation={id=>void openCatalogLesson(id,"pronunciation")}
   onOpenLesson={(id,skill)=>{if(skill!=="listening")void openReferenceLesson(id,skill)}}/>}
  {view==="study-notebook"&&<StudyNotebook showVi={!!state.vietnameseSupport} onOpenReference={term=>{
   setReferenceLookup(term);void navigate("reference");

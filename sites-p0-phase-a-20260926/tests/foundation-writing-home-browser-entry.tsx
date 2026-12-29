@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import Home from '../app/home-client';
 import active from '../content/active-curriculum.json';
 import {formativeCatalog} from '../domain/speaking-formative-r31';
+import {formativePracticeCatalog} from '../domain/formative-practice-catalog';
 const __FW_BROWS_ERRORS:string[]=[];
 window.addEventListener('error',e=>__FW_BROWS_ERRORS.push(String(e.error?.stack??e.message).slice(0,900)));
 window.addEventListener('unhandledrejection',e=>__FW_BROWS_ERRORS.push(String(e.reason?.stack??e.reason).slice(0,900)));
@@ -133,7 +134,7 @@ const skillOverview=async()=>{
   await click(label,'nav[aria-label="Main navigation"] button.nav-item');
   if(isMobile)await wait(()=>!document.querySelector('aside.sidebar.open'),'mobile sidebar closes');
  };
- const expected:[string,number][]=['Grammar','Vocabulary','Reading','Writing','Listening','Speaking','Pronunciation'].map(skill=>[skill,active.lessons.filter(lesson=>lesson.module===skill.toLowerCase()).length+formativeCatalog(active.schema_version).filter(lesson=>lesson.module===skill.toLowerCase()).length]);
+ const expected:[string,number][]=['Grammar','Vocabulary','Reading','Writing','Listening','Speaking','Pronunciation'].map(skill=>[skill,active.lessons.filter(lesson=>lesson.module===skill.toLowerCase()).length+formativePracticeCatalog(active.schema_version).filter(lesson=>lesson.module===skill.toLowerCase()).length]);
  const assertOverview=async(label:string,count:number)=>{
   await wait(()=>text(document.querySelector('.page-heading h1'))===label,label+' skill title');
   await wait(()=>text(document.querySelector('.page-heading p'))===count+' lessons available',label+' skill count');

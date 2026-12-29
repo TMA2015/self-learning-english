@@ -8,8 +8,8 @@ type Mode={kind:'once'|'repeat'|'shadow'|'shadow-wait';index:number}|null;
 const compact={minHeight:44,minWidth:44,padding:'4px 10px',fontSize:'inherit'} as const;
 
 type SpeakingSegments=readonly {text:string;start:number;end:number}[];
-type Props={audio:ModelAudio;presentation?:"r31";segmentLabel?:"segment"}&({sync:LexiVoiceSync;replay?:never;speakingSegments?:never}|{sync?:never;replay:PronunciationReplay;speakingSegments?:never}|{sync?:never;replay?:never;speakingSegments:SpeakingSegments});
-export function SyncedModelAudio({audio,sync,replay,speakingSegments,presentation,segmentLabel}:Props){
+type Props={audio:ModelAudio;presentation?:"r31";segmentLabel?:"segment";numberedExamples?:boolean;compactExamples?:boolean;referenceCueIndex?:number;exampleFocus?:readonly string[]}&({sync:LexiVoiceSync;replay?:never;speakingSegments?:never}|{sync?:never;replay:PronunciationReplay;speakingSegments?:never}|{sync?:never;replay?:never;speakingSegments:SpeakingSegments});
+export function SyncedModelAudio({audio,sync,replay,speakingSegments,presentation,segmentLabel,numberedExamples,compactExamples,referenceCueIndex,exampleFocus}:Props){
  const examples=!!replay,plain=examples||!!speakingSegments,label=segmentLabel??(examples?'example':speakingSegments?'turn':'sentence');
  const rows=sync?sync.sentences.map(s=>({index:s.index,text:s.text,speaker:s.speaker,start:s.speechStartSec,activeEnd:s.pauseEndSec,words:s.words})):
   speakingSegments?speakingSegments.map((s,index)=>({index,text:s.text,speaker:'',start:s.start,activeEnd:s.end,words:[]})):replay!.rangesMs.map(([start,end],i)=>({index:i,text:replay!.examples[i],speaker:'',start:start/1000,activeEnd:end/1000,words:[]}));
@@ -61,18 +61,24 @@ export function SyncedModelAudio({audio,sync,replay,speakingSegments,presentatio
  // event handlers see loadedmetadata (Model → Echo). Verify the existing
  // metadata at mount and on native media events; never loosen duration gates.
  useEffect(()=>{
-  if(presentation!=='r31')return;
+  if(presentation!=='r31'&&referenceCueIndex===undefined)return;
   const a=ref.current;if(!a)return;
   let timer:ReturnType<typeof setInterval>|undefined;let tries=0;
-  const refresh=()=>{if(a.readyState>=1&&!a.error){setFailed(false);checkMedia();if(matches(a.duration)&&timer!==undefined){clearInterval(timer);timer=undefined}}};
+  const mediaReady=()=>a.readyState>=1&&matches(a.duration)&&(!examples||a.seekable.length>0);
+  const refresh=()=>{if(a.readyState>=1&&!a.error){setFailed(false);checkMedia();if(mediaReady()&&timer!==undefined){clearInterval(timer);timer=undefined}}};
   refresh();
-  if(a.readyState<1||!matches(a.duration)){timer=setInterval(()=>{refresh();if(++tries>=60&&timer!==undefined){clearInterval(timer);timer=undefined}},250)}
+  if(!mediaReady()){timer=setInterval(()=>{refresh();if(++tries>=60&&timer!==undefined){clearInterval(timer);timer=undefined}},250)}
   const events=['loadedmetadata','durationchange','loadeddata','canplay','progress'] as const;
   events.forEach(event=>a.addEventListener(event,refresh));
   return()=>{if(timer!==undefined)clearInterval(timer);events.forEach(event=>a.removeEventListener(event,refresh))};
- },[presentation,audio.url]);
+ },[presentation,audio.url,referenceCueIndex]);
  const enabled=ready&&!failed&&verification==='ready',current=enabled?(sync?activeModelSentence(sync,time):rows.findIndex(s=>time>=s.start&&time<s.activeEnd)):-1,shadowing=mode?.kind==='shadow'||mode?.kind==='shadow-wait';
  const fmt=(v:number)=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+ if(referenceCueIndex!==undefined)return <div aria-label="Sound example playback">
+ <audio ref={ref} src={audio.url} hidden preload="auto" onLoadedMetadata={checkMedia} onDurationChange={checkMedia} onProgress={checkMedia} onCanPlay={checkMedia} onError={()=>{setFailed(true);setReady(false);stop()}} onTimeUpdate={tick} onSeeking={seeking} onPlay={()=>setRunning(true)} onPause={()=>setRunning(false)} onEnded={()=>{setRunning(false);stop()}}/>
+ <button type="button" className="secondary-button" disabled={!enabled} onClick={()=>running?stop():start('once',referenceCueIndex)}>{running?'Stop':'Play '+rows[referenceCueIndex]?.text}</button>
+ {verification==='checking'&&<span role="status"> Preparing audio…</span>}{(verification==='unavailable'||failed||playError)&&<span role="status"> Audio unavailable. Use the written example. {verification==='unavailable'&&<button type="button" className="text-button" onClick={()=>setRetry(n=>n+1)}>Try again</button>}</span>}
+ </div>;
  if(presentation==='r31')return <div aria-label="Synchronized model practice">
  <audio ref={ref} src={audio.url} hidden preload="metadata" style={{width:'100%',maxWidth:'100%'}} onLoadedMetadata={checkMedia} onDurationChange={checkMedia} onProgress={examples?checkMedia:undefined} onCanPlay={()=>{setFailed(false);checkMedia()}} onError={()=>{setRunning(false);setFailed(true);setReady(false);stop()}} onTimeUpdate={tick} onSeeking={seeking} onPlay={()=>{setRunning(true);if(modeRef.current?.kind==='shadow-wait')cancel()}} onPause={()=>{setRunning(false);const a=ref.current,m=modeRef.current;if(a?.paused&&!a.ended&&m&&m.kind!=='shadow-wait')cancel()}} onEnded={()=>{setRunning(false);const a=ref.current,m=modeRef.current;if(a&&m&&m.kind!=='shadow-wait')finish(a,m)}}/>
  <div className="audio-bar"><div className="audio-controls"><button type="button" className="btn btn-primary btn-sm" disabled={!enabled} onClick={()=>{const a=ref.current;if(!a)return;if(!a.paused){stop();return}cancel();if(a.ended)a.currentTime=0;play(a)}}>{running?'Pause':'Play model'}</button><button type="button" className="btn btn-sm" disabled={!enabled} onClick={()=>{const a=ref.current;if(a){cancel();a.currentTime=Math.max(0,a.currentTime-3);setTime(a.currentTime)}}}>−3s</button><button type="button" className="btn btn-sm" disabled={!enabled} onClick={()=>{const a=ref.current;if(a){cancel();a.currentTime=0;setTime(0);play(a)}}}>Restart</button><div className="speed-group" aria-label="Playback speed">{[.75,.9,1,1.15].map(v=><button key={v} type="button" className={'speed-btn'+(rate===v?' active':'')} aria-pressed={rate===v} onClick={()=>{if(ref.current){ref.current.playbackRate=v;setRate(v)}}}>{v}×</button>)}</div><span className="tag tag-canonical">Model audio</span></div>
@@ -96,8 +102,8 @@ export function SyncedModelAudio({audio,sync,replay,speakingSegments,presentatio
  <ol style={{listStyle:'none',padding:0,marginBlock:'4px 8px'}}>{rows.map(s=>{
   const active=current===s.index||mode?.index===s.index,repeat=mode?.kind==='repeat'&&mode.index===s.index,word=sync&&current===s.index?activeModelWord(sync.sentences[s.index],time):-1;
   return <li key={s.index} aria-current={active?'true':undefined} style={{display:'flex',alignItems:'center',gap:4,borderBottom:'1px solid #dce4eb',paddingBlock:2,background:active?'#e8f2fb':undefined,borderRadius:4}}>
-  <button type="button" disabled={!enabled} aria-label={'Play '+label+' '+(s.index+1)+(plain?': '+s.text:'')} onClick={()=>start('once',s.index)} style={{flex:'1 1 0',minWidth:0,minHeight:44,textAlign:'left',border:0,background:'transparent',color:'inherit',font:'inherit',padding:'6px 4px',cursor:enabled?'pointer':'default',overflowWrap:'anywhere'}}><span aria-hidden="true">▶ </span>{plain?s.text:<><strong>{s.speaker}: </strong>{s.words.map((w,i)=><span key={i}>{word===i?<mark data-model-active-word="true">{w.text}</mark>:w.text}{' '}</span>)}</>}</button>
-  <button type="button" className="secondary-button" style={{...compact,flexShrink:0}} disabled={!enabled} aria-label={'Repeat '+label+' '+(s.index+1)+(plain?': '+s.text:'')} aria-pressed={!!repeat} title="Repeat" onClick={()=>repeat?stop():start('repeat',s.index)}>↻</button>
+  {compactExamples?<><button type="button" className="pro-model-round" disabled={!enabled} aria-label={'Play '+label+' '+(s.index+1)+': '+s.text} onClick={()=>start('once',s.index)}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5 12 8 5 12.5Z" fill="currentColor"/></svg></button><span className="pro-model-text">{s.text}{exampleFocus?.[s.index]&&<small className="muted"> · {exampleFocus[s.index]}</small>}</span></>:<button type="button" disabled={!enabled} aria-label={'Play '+label+' '+(s.index+1)+(plain?': '+s.text:'')} onClick={()=>start('once',s.index)} style={{flex:'1 1 0',minWidth:0,minHeight:44,textAlign:'left',border:0,background:'transparent',color:'inherit',font:'inherit',padding:'6px 4px',cursor:enabled?'pointer':'default',overflowWrap:'anywhere'}}><span aria-hidden="true">{numberedExamples?<svg viewBox="0 0 16 16" width="16" height="16" style={{display:"inline-block",verticalAlign:"middle",color:"var(--primary)"}} focusable="false"><path d="M5 3.5 12 8 5 12.5Z" fill="currentColor"/></svg>:<>▶ </>}</span>{plain?<>{numberedExamples&&<span className="muted">M{String(s.index+1).padStart(2,'0')} · </span>}{s.text}</>:<><strong>{s.speaker}: </strong>{s.words.map((w,i)=><span key={i}>{word===i?<mark data-model-active-word="true">{w.text}</mark>:w.text}{' '}</span>)}</>}</button>}
+  <button type="button" className={compactExamples?"pro-model-round":"secondary-button"} style={compactExamples?undefined:{...compact,flexShrink:0}} disabled={!enabled} aria-label={'Repeat '+label+' '+(s.index+1)+(plain?': '+s.text:'')} aria-pressed={!!repeat} title="Repeat" onClick={()=>repeat?stop():start('repeat',s.index)}>↻</button>
   </li>
  })}</ol>
  <small className="muted">{plain?'Practice only · No pronunciation score':'Practice only · Approximate highlighting'}</small>

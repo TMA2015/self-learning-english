@@ -157,10 +157,10 @@ export async function prepareOriginalTurnReplay(
 
 
 /** SHA-bound ranges derived from producer durations or independently measured speaker transitions in the original decoded MP3. */
-export async function prepareVerifiedWholeTrackReplay(
- url:string,asset:{url:string;sha256:string;duration:number;rangesMs:readonly (readonly number[])[]},
- signal?:AbortSignal,family:'foundation-audio'|'pronunciation-audio'='foundation-audio'
-):Promise<TurnRange[]>{
+export async function fetchVerifiedWholeTrackBytes(
+ url:string,asset:{url:string;sha256:string},signal?:AbortSignal,
+ family:'foundation-audio'|'pronunciation-audio'='foundation-audio'
+):Promise<ArrayBuffer>{
  if(url!==asset.url||!url.startsWith('/'+family+'/')||!globalThis.crypto?.subtle)
   throw Error('Verified original recording is unavailable.');
  const response=await fetch(url,{credentials:'same-origin',signal});
@@ -170,6 +170,14 @@ export async function prepareVerifiedWholeTrackReplay(
  if(bytes.byteLength<10000||bytes.byteLength>6_000_000)throw Error('Unexpected recording size.');
  const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
  if(actual!==asset.sha256||signal?.aborted)throw Error('Recording verification failed.');
+ return bytes;
+}
+
+export async function prepareVerifiedWholeTrackReplay(
+ url:string,asset:{url:string;sha256:string;duration:number;rangesMs:readonly (readonly number[])[]},
+ signal?:AbortSignal,family:'foundation-audio'|'pronunciation-audio'='foundation-audio'
+):Promise<TurnRange[]>{
+ await fetchVerifiedWholeTrackBytes(url,asset,signal,family);
  const ranges=asset.rangesMs.map(([startMs,endMs])=>({startMs,endMs}));
  if(!ranges.length||ranges.some((r,i)=>!Number.isSafeInteger(r.startMs)||!Number.isSafeInteger(r.endMs)||
   r.startMs!==(i? ranges[i-1].endMs:0)||r.endMs-r.startMs<300)||

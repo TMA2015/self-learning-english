@@ -1,0 +1,1655 @@
+{
+  "version": "pronunciation-pilot-r1-20261228",
+  "baseVersion": "1.42.1",
+  "baseDigest": "07964c8198713624375ebfa1347bfa052d78bb9997176a780da761aec646b2a8",
+  "sourceFile": "SLE-PRO-PILOT-20261228-R1.md",
+  "sourceSha256": "d3aac45ffc41eac4adc149be89a79c89f251946c19c2856c3bba33394bbbd0d8",
+  "verdictFile": "NOTEBOOKLM-PILOT-VERDICT.txt",
+  "verdictSha256": "3316a499cf94f2c1b1673f512118ff30d6d45d4dbefdb1ea3d3796041b3a7ce9",
+  "cueManifestSha256": "aae192fa862de7d868551f75a16c6bdcd3d722e94295c7615ad36f523dfdd79c",
+  "mediaStatus": "CANDIDATE_CUE_ALIGNMENT_NOT_LISTEN_VERIFIED",
+  "websiteUse": "OWNER_APPROVED_EXACT_16_MP3_20261229",
+  "lessons": [
+    {
+      "workKey": "PRN-A1-C1",
+      "id": "PRO-A1-06",
+      "title": "Hear and say th sounds",
+      "unit": "A1-U01",
+      "level": "A1",
+      "minutes": 12,
+      "sourceSha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "Distinguish /θ/ and /ð/ from /t/ and /d/; use familiar words. Not a spelling rule. Early optional link to PRO-A2-01 for other vowel contrasts.",
+      "learn": "In English, the letters th can represent two sounds. In **thin**, /θ/ is made with the tongue gently touching or just between the front teeth and air flowing past. In **then**, /ð/ has a similar tongue position, but the voice usually vibrates. You do not need to push the tongue far out or bite it. Listen to **thin** and **tin**. For /t/, the tongue is just behind the top teeth and the air is stopped briefly. For /d/ there is a similar short closure. Listen to **then** and **den**. Start slowly, then say the whole word comfortably. Some English accents use other common realisations of th; these are the target sounds in our model, not the only acceptable accent.\n\n| Listen to | Notice |\n|---|---|\n| thin /θɪn/ – tin /tɪn/ | air flows past the tongue vs brief closure |\n| thank /θæŋk/ – tank /tæŋk/ | same contrast in another word |\n| then /ðen/ – den /den/ | similar voiced contrast |\n| they /ðeɪ/ – day /deɪ/ | keep the rest of the word |\n\nA tin is a metal container; a den is an animal's home. Say each pair slowly, then the short phrases. Do not add a vowel or force the tongue.",
+      "vi": "Với /θ/ và /ð/, đầu lưỡi chạm nhẹ hoặc hơi nằm giữa răng cửa để hơi đi qua; /ð/ thường có rung giọng. /t/ và /d/ có chỗ chặn hơi ngắn phía sau răng trên. Không cắn lưỡi, không ép một cách phát âm duy nhất.",
+      "modelDirection": "",
+      "hearDirection": "Listen to each word. Choose what you hear and check. Replay as needed.",
+      "sayBefore": "Say: “Thank you for the help.” “They are by the door.” “There are three chairs.” Then say one true sentence about things around you using three or they.",
+      "selfCheck": [
+        "Was my tongue relaxed?",
+        "Did I make the target sound without adding an extra syllable?",
+        "Could I repeat one pair comfortably?"
+      ],
+      "sayAfter": "",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-A1-C1-H01",
+          "options": [
+            "tree",
+            "three"
+          ],
+          "key": "B",
+          "feedback": "Three begins with /θ/; tree begins with /t/ followed by /r/."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-A1-C1-H02",
+          "options": [
+            "taught",
+            "thought"
+          ],
+          "key": "A",
+          "feedback": "Taught starts with /t/. Thought begins with /θ/."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-A1-C1-H03",
+          "options": [
+            "doze",
+            "those"
+          ],
+          "key": "B",
+          "feedback": "Those begins with /ð/. Doze means sleep lightly and starts with /d/."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-A1-C1-H04",
+          "options": [
+            "dare",
+            "there"
+          ],
+          "key": "A",
+          "feedback": "Dare starts with /d/; there starts with /ð/."
+        },
+        {
+          "id": "H05",
+          "workId": "PRN-A1-C1-H05",
+          "options": [
+            "tie",
+            "thigh"
+          ],
+          "key": "B",
+          "feedback": "Thigh starts with /θ/; tie starts with /t/. A thigh is the top part of the leg."
+        },
+        {
+          "id": "H06",
+          "workId": "PRN-A1-C1-H06",
+          "options": [
+            "dough",
+            "though"
+          ],
+          "key": "A",
+          "feedback": "Dough starts with /d/; though starts with /ð/. Dough is a mixture used to make bread."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-A1-06-model-v1.mp3",
+        "duration": 10.752,
+        "sha256": "6f400443842828297bc0daa47dc23b5e36348fcd8f0f14d7aff524ea1c07b707",
+        "sourceJson": "prn-a1-c1-model-v1.json",
+        "sourceJsonSha256": "4df328ea4bb0427d6b9fe35bb328f66fc218718c82b21af8e0ac1e091ce86f56",
+        "syncJson": "prn-a1-c1-model-v1.sync.json",
+        "syncJsonSha256": "16af0b18df3e61b174f9eb6945f152ead52bae8ced686fd4276ea45f3b68aacf",
+        "rangesMs": [
+          [
+            0,
+            911
+          ],
+          [
+            911,
+            1917
+          ],
+          [
+            1917,
+            2905
+          ],
+          [
+            2905,
+            3890
+          ],
+          [
+            3890,
+            4968
+          ],
+          [
+            4968,
+            5918
+          ],
+          [
+            5918,
+            6983
+          ],
+          [
+            6983,
+            7917
+          ],
+          [
+            7917,
+            9093
+          ],
+          [
+            9093,
+            10752
+          ]
+        ],
+        "examples": [
+          "Thin.",
+          "Tin.",
+          "Thank.",
+          "Tank.",
+          "Then.",
+          "Den.",
+          "They.",
+          "Day.",
+          "Thank you.",
+          "They are here."
+        ],
+        "focus": [
+          "/θ/",
+          "/t/",
+          "/θ/",
+          "/t/",
+          "/ð/",
+          "/d/",
+          "/ð/",
+          "/d/",
+          "natural phrase",
+          "natural phrase"
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-A1-06-blind-v1.mp3",
+        "duration": 6.384,
+        "sha256": "a008525adf742acd51e443f53c09e5884f30b1033cde2e05ba4a7c4ce50d4fe0",
+        "sourceJson": "prn-a1-c1-blind-v1.json",
+        "sourceJsonSha256": "bb1f083356949aeda382423909affc1a6df8be9f3ee862f5833fcbc31eae0927",
+        "syncJson": "prn-a1-c1-blind-v1.sync.json",
+        "syncJsonSha256": "05bc3ac7b5ba6d4b6bae8eaf48b9547dc91c3159d949f62329987614a4dae627",
+        "rangesMs": [
+          [
+            0,
+            972
+          ],
+          [
+            972,
+            2074
+          ],
+          [
+            2074,
+            3374
+          ],
+          [
+            3374,
+            4485
+          ],
+          [
+            4485,
+            5501
+          ],
+          [
+            5501,
+            6384
+          ]
+        ]
+      }
+    },
+    {
+      "workKey": "PRN-A1-V1",
+      "id": "PRO-A1-03",
+      "title": "Hear two everyday vowel contrasts",
+      "unit": "A1-U02",
+      "level": "A1",
+      "minutes": 12,
+      "sourceSha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "Two contrast sets /e æ/ and /ʊ uː/, not a full vowel inventory. Link PRO-A2-01 for /iː ɪ/. Use familiar words and Sound Reference for optional lookup.",
+      "learn": "A vowel can change the word, as in **bed** and **bad**. Both start with /b/ and end with /d/. In the target UK pronunciation, bed has /e/ and bad has /æ/. For /æ/, the mouth is usually more open than for /e/. Try both words naturally, without forcing a big mouth shape.\n\nNow listen to **full** and **fool**. The target vowels /ʊ/ and /uː/ differ in vowel quality as well as often in length. For full the tongue and lips are fairly relaxed; for fool the tongue is typically higher and the lips may be more rounded. Exact tongue and lip positions differ between accents. Do not make the sound just longer; listen to the quality. Vowels may change duration depending on the following sound and context. These are teaching contrasts, not exact rules for every speaker.\n\n| Pair | Notice |\n|---|---|\n| bed /bed/ – bad /bæd/ | /e/ – /æ/ |\n| pen /pen/ – pan /pæn/ | /e/ – /æ/ |\n| full /fʊl/ – fool /fuːl/ | /ʊ/ – /uː/ |\n| pull /pʊl/ – pool /puːl/ | /ʊ/ – /uː/ |\n\nFool can be an unkind word for a person; here it is used only as a sound example. Listen to each pair, then the phrases.",
+      "vi": "/æ/ thường mở miệng hơn /e/. /ʊ/ và /uː/ khác cả chất âm, không chỉ độ dài. Nghe toàn bộ từ, không cố kéo dài hoặc làm khẩu hình cứng.",
+      "modelDirection": "",
+      "hearDirection": "Listen and choose the word you hear. Do not guess from spelling; listen first.",
+      "sayBefore": "Say “Put the pan here”, “I need a pen”, “The bag is full” and “Walk by the pool”. Choose two objects or places around you and describe them using one of the vowels.",
+      "selfCheck": [
+        "Did I listen to the sound quality?",
+        "Did I avoid forcing length?",
+        "Can I hear a difference when I repeat a pair?"
+      ],
+      "sayAfter": "",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-A1-V1-H01",
+          "options": [
+            "bet",
+            "bat"
+          ],
+          "key": "B",
+          "feedback": "Bat has /æ/; bet has /e/. A bat is an animal or a sports tool."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-A1-V1-H02",
+          "options": [
+            "met",
+            "mat"
+          ],
+          "key": "A",
+          "feedback": "Met has /e/. Mat has /æ/."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-A1-V1-H03",
+          "options": [
+            "set",
+            "sat"
+          ],
+          "key": "B",
+          "feedback": "Sat uses /æ/; set uses /e/."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-A1-V1-H04",
+          "options": [
+            "lend",
+            "land"
+          ],
+          "key": "A",
+          "feedback": "Lend has /e/; land has /æ/. Lend means let someone use something temporarily."
+        },
+        {
+          "id": "H05",
+          "workId": "PRN-A1-V1-H05",
+          "options": [
+            "Luke",
+            "look"
+          ],
+          "key": "B",
+          "feedback": "Look has /ʊ/; Luke, a name, has /uː/ in the model."
+        },
+        {
+          "id": "H06",
+          "workId": "PRN-A1-V1-H06",
+          "options": [
+            "suit",
+            "soot"
+          ],
+          "key": "A",
+          "feedback": "Suit has /uː/; soot has /ʊ/ in the target UK model. Soot is black powder from burning."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-A1-03-model-v1.mp3",
+        "duration": 11.4,
+        "sha256": "7e56f3cbf5ff5b35ba3241421a352cfadba8e3f8b760c1f70fc7ef113c47a13d",
+        "sourceJson": "prn-a1-v1-model-v1.json",
+        "sourceJsonSha256": "47e04f8be70c2b2af2f28cbda798e3716ba47395b8c422000640c78a3a2688f3",
+        "syncJson": "prn-a1-v1-model-v1.sync.json",
+        "syncJsonSha256": "5fd562c6484e1a87cfc2546430bddd2d338fa1f4e425779ef401ce79ba8983f7",
+        "rangesMs": [
+          [
+            0,
+            813
+          ],
+          [
+            813,
+            1745
+          ],
+          [
+            1745,
+            2751
+          ],
+          [
+            2751,
+            3784
+          ],
+          [
+            3784,
+            4881
+          ],
+          [
+            4881,
+            6030
+          ],
+          [
+            6030,
+            7132
+          ],
+          [
+            7132,
+            8127
+          ],
+          [
+            8127,
+            9659
+          ],
+          [
+            9659,
+            11400
+          ]
+        ],
+        "examples": [
+          "Bed.",
+          "Bad.",
+          "Pen.",
+          "Pan.",
+          "Full.",
+          "Fool.",
+          "Pull.",
+          "Pool.",
+          "A red pen.",
+          "The bag is full."
+        ],
+        "focus": [
+          "/e/",
+          "/æ/",
+          "/e/",
+          "/æ/",
+          "/ʊ/",
+          "/uː/",
+          "/ʊ/",
+          "/uː/",
+          "/e/ in phrase",
+          "/æ/, /ʊ/ in phrase"
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-A1-03-blind-v1.mp3",
+        "duration": 5.88,
+        "sha256": "adab480562fc8c1b72f338bbf69c05859be4e09d01b045c9599f7537fd2781bc",
+        "sourceJson": "prn-a1-v1-blind-v1.json",
+        "sourceJsonSha256": "df972323e1c05aa96ab8cef5970cb43ae1b412606d2cdc59514761a6db0f088f",
+        "syncJson": "prn-a1-v1-blind-v1.sync.json",
+        "syncJsonSha256": "aa835482d52c95cdc4a297b6c26c3be2c72aa5855b9904c140a51a422be0c5db",
+        "rangesMs": [
+          [
+            0,
+            935
+          ],
+          [
+            935,
+            2079
+          ],
+          [
+            2079,
+            3190
+          ],
+          [
+            3190,
+            4266
+          ],
+          [
+            4266,
+            4991
+          ],
+          [
+            4991,
+            5880
+          ]
+        ]
+      }
+    },
+    {
+      "workKey": "PRN-A1-F",
+      "id": "PRO-A1-02",
+      "title": "Keep important final sounds clear",
+      "unit": "A1-U03",
+      "level": "A1",
+      "minutes": 10,
+      "sourceSha256": "d3aac45ffc41eac4adc149be89a79c89f251946c19c2856c3bba33394bbbd0d8",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "hear final consonant contrasts in common words; distinguish stops and nasals in selected pairs; say a short familiar instruction with a clear final sound without inserting a new vowel. No claim complete mastery or automatic production evaluation.",
+      "learn": "The last sound of a word can change its meaning. Listen to **cap** and **cab**. The first ends with /p/ and the second with /b/. In **seat** and **seed**, the final sounds are /t/ and /d/. Listen to the whole word. The vowel before the final sound may also give you a clue.\n\nFor /p/ and /b/, your lips come together. For /t/ and /d/, the tip of your tongue touches the ridge just behind your top teeth. For /k/ and /ɡ/, the back of your tongue moves up. You don't need a loud burst at the end of a word. Finish the sound normally. Do not add a vowel, such as an extra “uh”, after the final consonant.\n\nYou can hear nasal sounds in **sum**, **sun**, **win** and **wing**. For /m/ your lips close; for /n/ your tongue touches the ridge behind your top teeth; for /ŋ/ the back of your tongue comes up. In the target pronunciation of **wing**, the final /ŋ/ does not have a separate /ɡ/ after it. Listen, then say each word. If a sound is difficult, practise one pair at a time, not louder.\n\n| Listen to | Notice |\n|---|---|\n| cap /kæp/ – cab /kæb/ | /p/ and /b/ |\n| seat /siːt/ – seed /siːd/ | /t/ and /d/ |\n| back /bæk/ – bag /bæɡ/ | /k/ and /ɡ/ |\n| sum /sʌm/ – sun /sʌn/ | nasal /m/ and /n/ |\n| win /wɪn/ – wing /wɪŋ/ | nasal /n/ and /ŋ/ |\n\nWord meaning if needed: cab = taxi; seed = part of a plant that can grow; sum = result of adding numbers; wing = part of a bird or plane.",
+      "vi": "Âm cuối có thể làm thay đổi nghĩa từ. Nghe cả nguyên âm đứng trước và âm cuối, rồi đọc theo. Khép môi với /p b m/, đưa đầu lưỡi lên lợi sau răng trên với /t d n/, phần sau lưỡi nâng lên với /k ɡ ŋ/. Không cố bật hơi to và không thêm “ơ/ư” vào đuôi. /ŋ/ trong wing không có /ɡ/ tách riêng ở cuối theo mẫu này.",
+      "modelDirection": "Play each pair, notice the different ending, say both words slowly at a comfortable pace. Then play “A small black bag.” and “Please take a seat.” and say each phrase once. Replay as needed; no forced word separation or emphatic stop release.",
+      "hearDirection": "Listen to a word. Choose the word you hear. Check your answer, then listen again if useful. You can ask for a meaning after checking. If sound is unavailable, skip this activity.",
+      "sayBefore": "Imagine you are helping to sort classroom materials. Listen to the model then say each instruction naturally:\n- Put the red cap here.\n- Put the bag next to the box.\n- Please take a seat.\nThen choose two familiar objects and say where they are. For example, use words with final /m/, /n/ or /ŋ/ if useful. Do not add an extra syllable to make the word clearer.",
+      "selfCheck": [
+        "Did I keep each word's ending in mind?",
+        "Did I try a natural, comfortable ending?",
+        "Can I repeat one pair without adding a vowel?"
+      ],
+      "sayAfter": "No microphone, typing or pronunciation grade.",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-A1-F-H01",
+          "options": [
+            "cup",
+            "cub"
+          ],
+          "key": "B",
+          "feedback": "You heard cub, ending /b/. Cup ends /p/. Listen to both the vowel and the ending. A cub is a young wild animal."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-A1-F-H02",
+          "options": [
+            "bet",
+            "bed"
+          ],
+          "key": "A",
+          "feedback": "You heard bet, with final /t/. Bed ends /d/. You do not need a loud burst to make this difference."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-A1-F-H03",
+          "options": [
+            "pick",
+            "pig"
+          ],
+          "key": "B",
+          "feedback": "You heard pig, with final /ɡ/. Pick ends /k/. Listen to the whole word again."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-A1-F-H04",
+          "options": [
+            "thing",
+            "thin"
+          ],
+          "key": "A",
+          "feedback": "Thing ends in /ŋ/; thin ends in /n/. Your tongue position is different at the end."
+        },
+        {
+          "id": "H05",
+          "workId": "PRN-A1-F-H05",
+          "options": [
+            "foam",
+            "phone"
+          ],
+          "key": "B",
+          "feedback": "Phone ends in /n/ and foam ends in /m/. Foam is a mass of bubbles."
+        },
+        {
+          "id": "H06",
+          "workId": "PRN-A1-F-H06",
+          "options": [
+            "rope",
+            "robe"
+          ],
+          "key": "A",
+          "feedback": "Rope ends in /p/, robe in /b/. A robe is a loose piece of clothing."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-A1-02-model-v1.mp3",
+        "duration": 17.664,
+        "sha256": "69c531a3ccad6eb7b05d7121692c70a33bea9310a78dd6122f5ff89c2f393e70",
+        "sourceJson": "prn-a1-f-model-v1.json",
+        "sourceJsonSha256": "2ab666efa0316f5ae3537b8b7cba9fd86ce6771ec5f0a337b17ba9a43e0368e9",
+        "rangesMs": [
+          [
+            0,
+            909
+          ],
+          [
+            909,
+            2279
+          ],
+          [
+            2279,
+            3782
+          ],
+          [
+            3782,
+            5181
+          ],
+          [
+            5181,
+            6582
+          ],
+          [
+            6582,
+            7969
+          ],
+          [
+            7969,
+            9486
+          ],
+          [
+            9486,
+            11005
+          ],
+          [
+            11005,
+            12420
+          ],
+          [
+            12420,
+            13566
+          ],
+          [
+            13566,
+            15993
+          ],
+          [
+            15993,
+            17664
+          ]
+        ],
+        "examples": [
+          "cap",
+          "cab",
+          "seat",
+          "seed",
+          "back",
+          "bag",
+          "sum",
+          "sun",
+          "win",
+          "wing",
+          "A small black bag.",
+          "Please take a seat."
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-A1-02-blind-v1.mp3",
+        "duration": 8.136,
+        "sha256": "56a8c346ff4b8dbfca5abaee08f1250b39a17c7a021bd3abfbaabc7ed21ac2fd",
+        "sourceJson": "prn-a1-f-blind-v1.json",
+        "sourceJsonSha256": "acabc6d8771dd8326674fb4d3c41561cd762f25657d2d088871ff1bf309cd26b",
+        "rangesMs": [
+          [
+            0,
+            1091
+          ],
+          [
+            1091,
+            2544
+          ],
+          [
+            2544,
+            3966
+          ],
+          [
+            3966,
+            5452
+          ],
+          [
+            5452,
+            7044
+          ],
+          [
+            7044,
+            8136
+          ]
+        ]
+      }
+    },
+    {
+      "workKey": "PRN-A1-S",
+      "id": "PRO-A1-04",
+      "title": "Hear the three -s and -es endings",
+      "unit": "A1-U05",
+      "level": "A1",
+      "minutes": 10,
+      "sourceSha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "Pronounce regular -s/-es, not a new grammar lesson. Link A1 foundation grammar and PRN-A1-F; plural and third-person forms, same sound rule for regular possessive suffix. Distinguish the added syllable where necessary.",
+      "learn": "When we add -s or -es to many English words, the ending can sound different. Listen to the last sound of the original word, rather than the last letter. After an unvoiced sound like /p/, /t/ or /k/ (except sibilant sounds), the ending is usually /s/: cup → cups. After a vowel or a voiced non-sibilant sound, it is usually /z/: pen → pens, play → plays. After /s z ʃ ʒ tʃ dʒ/, it is usually /ɪz/ (sometimes a reduced /əz/ depending on accent and context): bus → buses, watch → watches. There is an extra syllable in that last group; do not add one to cups or pens. The same regular suffix pattern applies in “She plays” and “Ben's bike”. Irregular forms such as children are not this pattern.\n\n| Ending | Model |\n|---|---|\n| /s/ | cups, books, hats |\n| /z/ | pens, bags, plays |\n| /ɪz/ | buses, dishes, watches |\n\nNotice the end of each word. /s/ has airflow; /z/ normally has voicing, though phrase-final voicing may be reduced. Speak at a comfortable pace; do not pronounce the spelling -es the same way every time.",
+      "vi": "Nghe âm cuối của từ gốc, không nhìn riêng chữ cuối. /s/ sau âm vô thanh không thuộc nhóm âm xì; /z/ sau nguyên âm và âm hữu thanh không thuộc nhóm đó; /ɪz/ sau /s z ʃ ʒ tʃ dʒ/ và thường thêm một âm tiết. Không tự thêm âm tiết khi đọc cups, pens.",
+      "modelDirection": "",
+      "hearDirection": "Listen to the word. Choose the form you hear. Sometimes there is no ending; sometimes there is. You are listening for the actual word, not deciding by grammar.",
+      "sayBefore": "Look around you. Say “Two clocks”, “three chairs”, “two sandwiches”, then make one true sentence about what someone does (e.g. “She reads every day”). Say one phrase with a name and possession if useful.",
+      "selfCheck": [
+        "Did I keep the ending?",
+        "Was there an extra syllable only where needed?",
+        "Did I leave the rest of each word natural?"
+      ],
+      "sayAfter": "",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-A1-S-H01",
+          "options": [
+            "coat",
+            "coats"
+          ],
+          "key": "B",
+          "feedback": "Coats has an added /s/ after /t/."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-A1-S-H02",
+          "options": [
+            "lamp",
+            "lamps"
+          ],
+          "key": "A",
+          "feedback": "Lamp has no -s ending. Lamps adds /s/ after /p/."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-A1-S-H03",
+          "options": [
+            "door",
+            "doors"
+          ],
+          "key": "B",
+          "feedback": "Doors adds /z/ after the vowel (or /r/ in rhotic accents)."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-A1-S-H04",
+          "options": [
+            "game",
+            "games"
+          ],
+          "key": "A",
+          "feedback": "Game has no -s ending. Games adds /z/ after /m/."
+        },
+        {
+          "id": "H05",
+          "workId": "PRN-A1-S-H05",
+          "options": [
+            "box",
+            "boxes"
+          ],
+          "key": "B",
+          "feedback": "Boxes has one extra syllable /ɪz/ after /s/."
+        },
+        {
+          "id": "H06",
+          "workId": "PRN-A1-S-H06",
+          "options": [
+            "brush",
+            "brushes"
+          ],
+          "key": "A",
+          "feedback": "Brush has no plural ending. Brushes adds /ɪz/ after /ʃ/."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-A1-04-model-v1.mp3",
+        "duration": 16.2,
+        "sha256": "a039a88c9bf309e2655331f653b10f643dfeb73ed27d02fc4feb3a585de6c5a7",
+        "sourceJson": "prn-a1-s-model-v1.json",
+        "sourceJsonSha256": "dfc4c15c3175ccd2327ba0fc52e0e8b4c758ba3757151524aab18d553db15704",
+        "syncJson": "prn-a1-s-model-v1.sync.json",
+        "syncJsonSha256": "757c6658567ac326701b206fb9c3c27fce920896ec5b61120a13ab51488397c4",
+        "rangesMs": [
+          [
+            0,
+            944
+          ],
+          [
+            944,
+            2165
+          ],
+          [
+            2165,
+            3263
+          ],
+          [
+            3263,
+            4451
+          ],
+          [
+            4451,
+            5790
+          ],
+          [
+            5790,
+            6990
+          ],
+          [
+            6990,
+            8300
+          ],
+          [
+            8300,
+            9407
+          ],
+          [
+            9407,
+            10686
+          ],
+          [
+            10686,
+            12844
+          ],
+          [
+            12844,
+            14478
+          ],
+          [
+            14478,
+            16200
+          ]
+        ],
+        "examples": [
+          "Cups.",
+          "Books.",
+          "Hats.",
+          "Pens.",
+          "Bags.",
+          "Plays.",
+          "Buses.",
+          "Dishes.",
+          "Watches.",
+          "She reads books.",
+          "Ben's bike.",
+          "He washes the cups."
+        ],
+        "focus": [
+          "/s/",
+          "/s/",
+          "/s/",
+          "/z/",
+          "/z/",
+          "/z/",
+          "/ɪz/",
+          "/ɪz/",
+          "/ɪz/",
+          "/z/, /s/",
+          "possessive /z/",
+          "/ɪz/, /s/"
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-A1-04-blind-v1.mp3",
+        "duration": 6.12,
+        "sha256": "e09ec2d41f934978b63b889040148e58b16797eef181736e093296271ae97438",
+        "sourceJson": "prn-a1-s-blind-v1.json",
+        "sourceJsonSha256": "685e0c8a506c286c403334d160ca8fe308966d28d7b013dac6ae5e888548405a",
+        "syncJson": "prn-a1-s-blind-v1.sync.json",
+        "syncJsonSha256": "a4e7f2fd9be91bd40b9b1d793e4b74dce91617edab339944c5b7b0445dd5d9d9",
+        "rangesMs": [
+          [
+            0,
+            942
+          ],
+          [
+            942,
+            1781
+          ],
+          [
+            1781,
+            2971
+          ],
+          [
+            2971,
+            3999
+          ],
+          [
+            3999,
+            5298
+          ],
+          [
+            5298,
+            6120
+          ]
+        ]
+      }
+    },
+    {
+      "workKey": "PRN-A1-C2",
+      "id": "PRO-A1-05",
+      "title": "Hear s, sh, ch and j",
+      "unit": "A1-U07",
+      "level": "A1",
+      "minutes": 12,
+      "sourceSha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "Contrast /s ʃ tʃ dʒ/ in short familiar words. Link -s endings where helpful; no full spelling rules.",
+      "learn": "Listen to **sip** and **ship**. For /s/ (sip), air flows through a narrow space near the front of the mouth. For /ʃ/ (ship), the tongue is a little further back; the lips may round slightly. Both sounds can continue briefly. Now listen to **shop** and **chop**. /tʃ/ starts with a short closure and releases into a sh-like sound. /dʒ/, as in **jeep**, has a similar closure-and-release pattern but is typically voiced. Do not turn either into two separate syllables. The spelling is not always a reliable guide: the same sound can be written in different ways.\n\n| Pair | Notice |\n|---|---|\n| sip /sɪp/ – ship /ʃɪp/ | continuous /s/ vs /ʃ/ |\n| see /siː/ – she /ʃiː/ | same contrast, different vowel |\n| shop /ʃɒp/ – chop /tʃɒp/ | continuous sound vs closure and release |\n| cheap /tʃiːp/ – jeep /dʒiːp/ | commonly unvoiced vs voiced |\n\nSip means drink a little at a time; chop means cut into pieces. Listen to the words, then the phrases; do not force a loud release. If you want to explore /z/ or /ʒ/, use Sound Reference.",
+      "vi": "/s/ là âm xát phía trước miệng; /ʃ/ có vị trí lưỡi lùi hơn và môi có thể hơi tròn. /tʃ/ và /dʒ/ bắt đầu bằng chặn hơi ngắn rồi nhả thành âm xát; /dʒ/ thường hữu thanh. Không tách thành hai âm tiết và không dựa hoàn toàn vào cách viết.",
+      "modelDirection": "",
+      "hearDirection": "Listen to the word. Choose what you hear. Replay once or again if helpful.",
+      "sayBefore": "Say “She is sitting here”, “Choose a chair”, and “I like this jacket”. Then describe one object or person using a short phrase that includes one of the target sounds.",
+      "selfCheck": [
+        "Did I keep /s/ and /ʃ/ distinct?",
+        "Did I say /tʃ/ and /dʒ/ as one consonant each, without adding a syllable?"
+      ],
+      "sayAfter": "",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-A1-C2-H01",
+          "options": [
+            "sell",
+            "shell"
+          ],
+          "key": "B",
+          "feedback": "Shell starts with /ʃ/; sell starts with /s/."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-A1-C2-H02",
+          "options": [
+            "sack",
+            "shack"
+          ],
+          "key": "A",
+          "feedback": "Sack starts with /s/; shack starts with /ʃ/. A shack is a small simple building."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-A1-C2-H03",
+          "options": [
+            "share",
+            "chair"
+          ],
+          "key": "B",
+          "feedback": "Chair starts with /tʃ/, not /ʃ/."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-A1-C2-H04",
+          "options": [
+            "wash",
+            "watch"
+          ],
+          "key": "A",
+          "feedback": "Wash ends in /ʃ/; watch ends in /tʃ/."
+        },
+        {
+          "id": "H05",
+          "workId": "PRN-A1-C2-H05",
+          "options": [
+            "choke",
+            "joke"
+          ],
+          "key": "B",
+          "feedback": "Joke starts with /dʒ/; choke starts with /tʃ/."
+        },
+        {
+          "id": "H06",
+          "workId": "PRN-A1-C2-H06",
+          "options": [
+            "chain",
+            "Jane"
+          ],
+          "key": "A",
+          "feedback": "Chain starts with /tʃ/; Jane, a name, starts with /dʒ/."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-A1-05-model-v1.mp3",
+        "duration": 11.088,
+        "sha256": "bd4d2d38a0ae8018fa8f9bc9dd95823043cac8c1a5f26046edda56be5b6308ea",
+        "sourceJson": "prn-a1-c2-model-v1.json",
+        "sourceJsonSha256": "01b8bd54ea55754f9579535f983126a0dbc304b6a5689e905d4d8d695b9067af",
+        "syncJson": "prn-a1-c2-model-v1.sync.json",
+        "syncJsonSha256": "c599d4e81a5c83cf4a0a81f9146670335bba4d49a14a78e277b6dc94046b17fc",
+        "rangesMs": [
+          [
+            0,
+            757
+          ],
+          [
+            757,
+            1677
+          ],
+          [
+            1677,
+            2712
+          ],
+          [
+            2712,
+            3730
+          ],
+          [
+            3730,
+            4655
+          ],
+          [
+            4655,
+            5512
+          ],
+          [
+            5512,
+            6255
+          ],
+          [
+            6255,
+            6961
+          ],
+          [
+            6961,
+            8902
+          ],
+          [
+            8902,
+            11088
+          ]
+        ],
+        "examples": [
+          "Sip.",
+          "Ship.",
+          "See.",
+          "She.",
+          "Shop.",
+          "Chop.",
+          "Cheap.",
+          "Jeep.",
+          "She can see the ship.",
+          "A cheap orange jacket."
+        ],
+        "focus": [
+          "/s/",
+          "/ʃ/",
+          "/s/",
+          "/ʃ/",
+          "/ʃ/",
+          "/tʃ/",
+          "/tʃ/",
+          "/dʒ/",
+          "/ʃ s/",
+          "/tʃ dʒ/"
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-A1-05-blind-v1.mp3",
+        "duration": 5.808,
+        "sha256": "1b60774824cbe4a9f9fac8d3e6f9e23fe870f79af227f536b1da61869a4aac4f",
+        "sourceJson": "prn-a1-c2-blind-v1.json",
+        "sourceJsonSha256": "d28cd5ab0b33640d8210688d11eba748e59434aaf947f4755413f7e626a87e4e",
+        "syncJson": "prn-a1-c2-blind-v1.sync.json",
+        "syncJsonSha256": "b81cc54b1d4036f3886b35bc81936c9f421b2e5f2b6021fa8eebd0bad8d6ea02",
+        "rangesMs": [
+          [
+            0,
+            889
+          ],
+          [
+            889,
+            1784
+          ],
+          [
+            1784,
+            2817
+          ],
+          [
+            2817,
+            3968
+          ],
+          [
+            3968,
+            4977
+          ],
+          [
+            4977,
+            5808
+          ]
+        ]
+      }
+    },
+    {
+      "workKey": "PRN-A2-W",
+      "id": "PRO-A2-04",
+      "title": "Hear weak forms in everyday speech",
+      "unit": "A2-U05",
+      "level": "A2",
+      "minutes": 14,
+      "sourceSha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "Link lexical stress PRO-A2-02; before B1 linking. Recognise common unstressed grammatical words, preserve meaning and allow strong forms when relevant.",
+      "learn": "Not every word needs equal stress. In comfortable speech, short grammatical words often have a weaker pronunciation when they are not the focus. The vowel /ə/, called schwa, is a short, relaxed central vowel common in unstressed syllables. Listen to “I need a pen”: a may be /ə/. In “Take it to the desk”, to may be /tə/ before the consonant sound /ð/. In “We can start now”, can may be /kən/ when it is not stressed. If someone asks whether it is possible, “Yes, we can” often has the strong /kæn/. Weak forms are not missing words. A speaker can use strong forms for contrast, care or clarification; you do not need to weaken a word in every sentence.\n\n| Phrase | Common possible weak forms |\n|---|---|\n| I need a pen. | a /ə/ |\n| Take it to the desk. | to /tə/ |\n| We can start now. | can /kən/ |\n| A spoon and a fork. | and /ən(d)/, a /ə/ |\n| This is for Pat. | for /fə/ in non-rhotic UK speech before a consonant |\n| Yes, we can. | can /kæn/ often strong when final/focused |\n\nThese are expected possibilities, not a claim about every recorded token. Listen to the actual model, then repeat the whole phrase with the key words clear. Do not swallow the small words, force reduction or rush.",
+      "vi": "Âm /ə/ (schwa) là nguyên âm trung tâm nhẹ thường xuất hiện ở âm tiết không nhấn. Một số từ chức năng có dạng yếu khi không mang trọng tâm (a, to, can, and, for), nhưng vẫn có thể đọc dạng mạnh để nhấn hoặc làm rõ. Không bỏ từ, không ép giảm âm.",
+      "modelDirection": "",
+      "hearDirection": "Listen to complete new phrases. Pick the exact one heard. Both options are meaningful; small words carry information. Do not guess from the situation.",
+      "sayBefore": "Imagine organising supplies for a small activity. Tell a partner or yourself what to bring and where to put it. Try “We can use a large box”, “Put the paper on the table” and “Bring a pen and a ruler”. Repeat one instruction with a different focus, for example “We CAN use it”, if you need to correct a misunderstanding.",
+      "selfCheck": [
+        "Did my key words stand out?",
+        "Did I keep the small words?",
+        "Did I avoid forcing extra speed?"
+      ],
+      "sayAfter": "",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-A2-W-H01",
+          "options": [
+            "Put it on the shelf.",
+            "Put it on a shelf."
+          ],
+          "key": "B",
+          "feedback": "You heard a shelf. The short article is important."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-A2-W-H02",
+          "options": [
+            "Send it to Ben.",
+            "Send it for Ben."
+          ],
+          "key": "A",
+          "feedback": "You heard to Ben, giving a destination."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-A2-W-H03",
+          "options": [
+            "We can't meet today.",
+            "We can meet today."
+          ],
+          "key": "B",
+          "feedback": "You heard can. Listen to the whole expression, including the following word."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-A2-W-H04",
+          "options": [
+            "Stay for lunch.",
+            "Stay till lunch."
+          ],
+          "key": "A",
+          "feedback": "You heard for lunch. The other phrase gives an end time."
+        },
+        {
+          "id": "H05",
+          "workId": "PRN-A2-W-H05",
+          "options": [
+            "A cup and a plate.",
+            "A cup or a plate."
+          ],
+          "key": "B",
+          "feedback": "You heard or, giving alternatives."
+        },
+        {
+          "id": "H06",
+          "workId": "PRN-A2-W-H06",
+          "options": [
+            "I need the map.",
+            "I need a map."
+          ],
+          "key": "A",
+          "feedback": "You heard the map. Both articles may be short in natural speech."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-A2-04-model-v1.mp3",
+        "duration": 13.824,
+        "sha256": "edc156f5726be43da2cebebbca4b8ec84e9247fb8d16453b446d2a3da868f4d3",
+        "sourceJson": "prn-a2-w-model-v1.json",
+        "sourceJsonSha256": "4ae0ece5ca65fb9299e60e4803c7c5575332da73c6e16f6ed3cd45a12e1dc091",
+        "syncJson": "prn-a2-w-model-v1.sync.json",
+        "syncJsonSha256": "a6ef101e91b2b8d409dcf64df3dc70228eba0a457de692ad727e7fc44d62b57a",
+        "rangesMs": [
+          [
+            0,
+            1549
+          ],
+          [
+            1549,
+            3130
+          ],
+          [
+            3130,
+            4685
+          ],
+          [
+            4685,
+            6683
+          ],
+          [
+            6683,
+            8240
+          ],
+          [
+            8240,
+            9661
+          ],
+          [
+            9661,
+            11525
+          ],
+          [
+            11525,
+            13824
+          ]
+        ],
+        "examples": [
+          "I need a pen.",
+          "Take it to the desk.",
+          "We can start now.",
+          "A spoon and a fork.",
+          "This is for Pat.",
+          "Yes, we can.",
+          "Bring a bottle of water.",
+          "I can help, but not today."
+        ],
+        "focus": [
+          "possible weak a",
+          "possible weak to",
+          "possible weak can",
+          "possible weak and/a",
+          "possible weak for",
+          "common strong can",
+          "natural phrase, possible weak a/of",
+          "natural contrasting content"
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-A2-04-blind-v1.mp3",
+        "duration": 10.512,
+        "sha256": "63122ab930c24c143e035a317bd45de8ac813cc525b9d574aa78aa68f7469538",
+        "sourceJson": "prn-a2-w-blind-v1.json",
+        "sourceJsonSha256": "654bad85c86d5c1ea93716a5aef18db5ee5639dea33d7e6a93d6864bb8e8b1b5",
+        "syncJson": "prn-a2-w-blind-v1.sync.json",
+        "syncJsonSha256": "f969e83a0a18125220295dfc491705f25ac06c54e4255c1e7e91b6bfb4ae364b",
+        "rangesMs": [
+          [
+            0,
+            1592
+          ],
+          [
+            1592,
+            3230
+          ],
+          [
+            3230,
+            5161
+          ],
+          [
+            5161,
+            6687
+          ],
+          [
+            6687,
+            8993
+          ],
+          [
+            8993,
+            10512
+          ]
+        ]
+      }
+    },
+    {
+      "workKey": "PRN-A2-K",
+      "id": "PRO-A2-05",
+      "title": "Keep consonant groups clear",
+      "unit": "A2-U08",
+      "level": "A2",
+      "minutes": 14,
+      "sourceSha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "Initial/final clusters as meaningful contrasts, no added syllables. Link A1 final consonants and -s, no repeat of isolated final stops.",
+      "learn": "Sometimes two or more consonant sounds come together in one syllable. In **pay** and **play**, the /l/ changes the word. In **cool** and **school**, the /s/ changes the beginning. You can practise the group slowly without inserting a vowel: say play as one syllable, not “puh-lay”. Do not force every consonant to be very loud. In fluent speech a cluster may be realised differently according to accent and context, and /tr/ often sounds affricated; your aim is clear words, not rigid letter-by-letter speech.\n\nAt the end of a word, listen to groups such as /st/ in **test**, /nd/ in **hand** and /mp/ in **lamp**. Try the whole word, then a short phrase. In natural speech some final consonants may not have an audible release, or may reduce in particular contexts. For this practice, keep the difference between distinct words without adding an extra vowel.\n\n| Examples | Notice |\n|---|---|\n| pay /peɪ/ – play /pleɪ/ | /pl/ |\n| cool /kuːl/ – school /skuːl/ | /sk/ |\n| test /test/ | /st/ |\n| hand /hænd/ | /nd/ |\n| lamp /læmp/ | /mp/ |\n| next /nekst/ | /kst/ |\n\nSay the beginning groups together. Repeat the final groups in short ordinary phrases, not by breaking them into syllables.",
+      "vi": "Một âm tiết có thể chứa nhiều phụ âm nối nhau. Giữ nhóm âm đầu/cuối để từ không đổi nghĩa; không chen âm “ơ/ư” và không buộc bật từng âm thật mạnh. Trong lời nói tự nhiên, cách thực hiện cụm âm có thể thay đổi theo giọng và vị trí.",
+      "modelDirection": "",
+      "hearDirection": "Listen to a word; choose what you hear. Each pair differs by a consonant group, not by a new syllable.",
+      "sayBefore": "You are preparing a study space. Say “Switch on the desk light”, “Put the lamp next to the books”, “Stand near the door”. Give two additional instructions using a word with a consonant group.",
+      "selfCheck": [
+        "Did I say clusters without inserting a vowel?",
+        "Did I keep the words clear instead of speaking louder?",
+        "Can I repeat a group slowly and then naturally?"
+      ],
+      "sayAfter": "",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-A2-K-H01",
+          "options": [
+            "pin",
+            "spin"
+          ],
+          "key": "B",
+          "feedback": "Spin begins with /sp/; pin begins with /p/."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-A2-K-H02",
+          "options": [
+            "late",
+            "plate"
+          ],
+          "key": "A",
+          "feedback": "Late begins with /l/; plate begins with /pl/."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-A2-K-H03",
+          "options": [
+            "tea",
+            "tree"
+          ],
+          "key": "B",
+          "feedback": "Tree has an /r/ after /t/ in the initial group; it may be realised differently by accent."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-A2-K-H04",
+          "options": [
+            "ten",
+            "tent"
+          ],
+          "key": "A",
+          "feedback": "Ten ends /n/; tent adds /t/."
+        },
+        {
+          "id": "H05",
+          "workId": "PRN-A2-K-H05",
+          "options": [
+            "fine",
+            "find"
+          ],
+          "key": "B",
+          "feedback": "Find has /nd/ at the end; fine ends /n/."
+        },
+        {
+          "id": "H06",
+          "workId": "PRN-A2-K-H06",
+          "options": [
+            "lip",
+            "limp"
+          ],
+          "key": "A",
+          "feedback": "Lip ends /p/; limp has /mp/. Limp means walk unevenly, often because a leg hurts."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-A2-05-model-v1.mp3",
+        "duration": 13.824,
+        "sha256": "c4bffeab1f0552e64425de3b218ecab1b54d5c118da7fb6478ba0288b8829c5d",
+        "sourceJson": "prn-a2-k-model-v1.json",
+        "sourceJsonSha256": "cd70e7ccacafa27b68e984b926ed9d6dd2f39cdd344aa8a343f453f204e1a691",
+        "syncJson": "prn-a2-k-model-v1.sync.json",
+        "syncJsonSha256": "e39e782673156e7bf8990e1793263930f94f83b6d4402b191cf3e73c7d4e23d6",
+        "rangesMs": [
+          [
+            0,
+            812
+          ],
+          [
+            812,
+            1888
+          ],
+          [
+            1888,
+            2951
+          ],
+          [
+            2951,
+            4133
+          ],
+          [
+            4133,
+            5157
+          ],
+          [
+            5157,
+            6227
+          ],
+          [
+            6227,
+            7112
+          ],
+          [
+            7112,
+            8135
+          ],
+          [
+            8135,
+            9970
+          ],
+          [
+            9970,
+            12554
+          ],
+          [
+            12554,
+            13824
+          ]
+        ],
+        "examples": [
+          "Pay.",
+          "Play.",
+          "Cool.",
+          "School.",
+          "Test.",
+          "Hand.",
+          "Lamp.",
+          "Next.",
+          "Switch on the lamp.",
+          "The next test is short.",
+          "Play after school."
+        ],
+        "focus": [
+          "/p/",
+          "/pl/",
+          "/k/",
+          "/sk/",
+          "/st/",
+          "/nd/",
+          "/mp/",
+          "/kst/",
+          "/sw/, /mp/",
+          "/kst/, /st/",
+          "/pl/, /sk/"
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-A2-05-blind-v1.mp3",
+        "duration": 6.0,
+        "sha256": "967672cbec85899d7794611ae865e804c49be1b6a52d99d894537dbdf83f81ca",
+        "sourceJson": "prn-a2-k-blind-v1.json",
+        "sourceJsonSha256": "2c9d76604ff12fdb78f641f1febcf3573a8c277e0f7e60fe00cb3bd737b40304",
+        "syncJson": "prn-a2-k-blind-v1.sync.json",
+        "syncJsonSha256": "15e6c349fcecd8934fce39ced7da8ebeb9c1dbbec208e9c915c58d9e704985cf",
+        "rangesMs": [
+          [
+            0,
+            1013
+          ],
+          [
+            1013,
+            2075
+          ],
+          [
+            2075,
+            3110
+          ],
+          [
+            3110,
+            4089
+          ],
+          [
+            4089,
+            5244
+          ],
+          [
+            5244,
+            6000
+          ]
+        ]
+      }
+    },
+    {
+      "workKey": "PRN-B1-L",
+      "id": "PRO-B1-03",
+      "title": "Listen and link words in short thought groups",
+      "unit": "B1-U04",
+      "level": "B1",
+      "minutes": 12,
+      "sourceSha256": "d3aac45ffc41eac4adc149be89a79c89f251946c19c2856c3bba33394bbbd0d8",
+      "evidenceWeight": 0,
+      "oralProficiencyWeight": 0,
+      "objectives": "recognize words when speech flows across boundaries; connect a final consonant to the following vowel naturally where appropriate; keep meaningful small words and communicate clear instructions in groups. Different styles and accents may realize boundaries differently. No required speed or pronunciation score.",
+      "learn": "People do not need to pause between every word. When one word ends in a consonant sound and the next starts with a vowel sound, the sounds can flow together. Listen to “turn it over”. The /n/ at the end of turn can move smoothly into the next sound. The words still have the same meaning. You do not need to insert an extra vowel or deliberately remove the final sound.\n\nListen to a short group of words at a comfortable pace:\n| Words | Notice possible connections |\n|---|---|\n| Turn it over. | turn‿it; it‿over |\n| Leave a gap at the top. | leave‿a; gap‿at |\n| Take an extra sheet. | take‿an |\n| Put a clip on each corner. | put‿a; clip‿on; on‿each |\nThe curved link mark ‿ suggests a possible connection, not an instruction that everyone must pronounce these words identically. Some final consonants change their realization in fluent speech; do not make an extra sound. Listen to actual model before imitating and notice anything different from your expectation.\n\nA **thought group** is a small group of words with one part of the message. “Take an extra sheet | and turn it over” can be said in one or two groups, depending on meaning and comfortable delivery. The vertical mark shows one possible grouping, not a mandatory pause. Keep short function words when they carry meaning. You can stress them if you need to correct something. The aim is that a listener can follow what you want them to do.",
+      "vi": "Trong lời nói tự nhiên, phụ âm cuối một từ có thể nối mượt với nguyên âm đầu từ sau. Không thêm âm đệm, không cố nuốt âm, không ép tốc độ. Các dấu nối/ngắt chỉ gợi ý; cách nối và ngắt thay đổi theo ngữ cảnh, người nói, giọng và mục đích.",
+      "modelDirection": "listen once to each sentence; try saying it in small comfortable groups and then as a whole. Compare “Take an extra sheet.” and “Take an extra sheet, and turn it over.”; use a natural grouping. No forced uniform rhythm. Use model examples to listen and repeat; the fresh identification items below are separate.",
+      "hearDirection": "Listen to a new instruction, select the full phrase you hear, then check. Sometimes little words sound short, but they still carry information. Do not guess from the action alone; replay the item if helpful. Both choices are plausible instructions in the context. No source words shown before checking other than response choices.",
+      "sayBefore": "You are explaining how to make a paper sleeve. Give two instructions using some of these phrase starters (unrecorded, fresh task): “Fold it once”, “Put it inside the sleeve”, “Leave a gap at one end.” Say the instructions in your own comfortable words, then try them in a different order if the steps still make sense. Use a small pause between ideas if useful. If speaking to a partner, ask whether they can follow your instructions; otherwise self-check:",
+      "selfCheck": [
+        "Did I keep the small words?",
+        "Did I finish the words without an extra vowel?",
+        "Was my message easy to follow?"
+      ],
+      "sayAfter": "No required timer, recording, typing or automatic grade.",
+      "items": [
+        {
+          "id": "H01",
+          "workId": "PRN-B1-L-H01",
+          "options": [
+            "Fold it in half.",
+            "Fold them in half."
+          ],
+          "key": "A",
+          "feedback": "The speaker says it, not them. Listen to fold it as a small group."
+        },
+        {
+          "id": "H02",
+          "workId": "PRN-B1-L-H02",
+          "options": [
+            "Clip them on.",
+            "Clip it on."
+          ],
+          "key": "B",
+          "feedback": "The speaker uses it. You may hear clip it on flow together, without distinct pauses."
+        },
+        {
+          "id": "H03",
+          "workId": "PRN-B1-L-H03",
+          "options": [
+            "Leave it out.",
+            "Leave one out."
+          ],
+          "key": "A",
+          "feedback": "The small word is it. Listen to the whole instruction, not only the stressed words."
+        },
+        {
+          "id": "H04",
+          "workId": "PRN-B1-L-H04",
+          "options": [
+            "Slide the edge under.",
+            "Slide an edge under."
+          ],
+          "key": "B",
+          "feedback": "The speaker says an edge. Listen to the article and the word that follows."
+        }
+      ],
+      "model": {
+        "url": "/pronunciation-audio/PRO-B1-03-model-v1.mp3",
+        "duration": 9.96,
+        "sha256": "ccdc96ff74553ee69a9a7bfd1bb2c3c7e947b99ff589b470eb1e8c4d24596be7",
+        "sourceJson": "prn-b1-l-model-v1.json",
+        "sourceJsonSha256": "3988ce7105475c7b953bee01f5787cb30777224103e4d96df557d25c2820e98f",
+        "rangesMs": [
+          [
+            0,
+            1230
+          ],
+          [
+            1230,
+            3008
+          ],
+          [
+            3008,
+            4815
+          ],
+          [
+            4815,
+            6988
+          ],
+          [
+            6988,
+            9960
+          ]
+        ],
+        "examples": [
+          "Turn it over.",
+          "Leave a gap at the top.",
+          "Take an extra sheet.",
+          "Put a clip on each corner.",
+          "Take an extra sheet, and turn it over."
+        ]
+      },
+      "blind": {
+        "url": "/pronunciation-audio/PRO-B1-03-blind-v1.mp3",
+        "duration": 6.048,
+        "sha256": "be8698b2ebdae441755d64669c08941e50a50cf2c8a585423e8a00a3cd2d1e51",
+        "sourceJson": "prn-b1-l-blind-v1.json",
+        "sourceJsonSha256": "c2ad337dc81cf7cf09428d6810bcfb7e28c8b29ba073222a482a282982ad8863",
+        "rangesMs": [
+          [
+            0,
+            1702
+          ],
+          [
+            1702,
+            2916
+          ],
+          [
+            2916,
+            4230
+          ],
+          [
+            4230,
+            6048
+          ]
+        ]
+      }
+    }
+  ],
+  "b02": {
+    "sourceFile": "SLE-PRO-B02-20261228-R0.md",
+    "sourceSha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+    "verdictFile": "SLE-PRO-B02-20261228-R0-NOTEBOOKLM-VERDICT.txt",
+    "verdictSha256": "df9528da810fa78ea0b1262465d1a01b5d29eb8146fd79946721972202798bf5",
+    "cueManifestSha256": "810db0e9db65bc3b04948b70b96a1a9b0a37b733d0c2123f95718e963b4efd4a"
+  },
+  "soundReference": {
+    "intro": "Standard UK teaching transcription; other English dialects may merge or realise sounds differently, and dictionary conventions vary. /e/ sometimes transcribed /ɛ/; /r/ is a broad teaching symbol, often realised as [ɹ]; non-rhotic UK does not always pronounce written r before a consonant or pause. IPA represents pronunciation, not spelling rules.",
+    "en": "Use the sound table when you meet an unfamiliar symbol. Listen to verified examples when available, or return to the lesson. It is not a test.",
+    "vi": "Dùng bảng để tra ký hiệu chưa quen. Nghe mẫu đã xác minh nếu có hoặc mở bài liên quan; đây không phải bài kiểm tra.",
+    "groups": [
+      {
+        "name": "Front short vowels",
+        "examples": "/e/ bed, /æ/ cat",
+        "tip": "notice mouth opening and sound quality",
+        "lessonIds": [
+          "PRO-A1-03"
+        ]
+      },
+      {
+        "name": "Close vowels",
+        "examples": "/iː/ sheep, /ɪ/ ship",
+        "tip": "listen to quality as well as typical duration",
+        "lessonIds": [
+          "PRO-A2-01"
+        ]
+      },
+      {
+        "name": "Back close vowels",
+        "examples": "/ʊ/ book, /uː/ food",
+        "tip": "quality and duration vary",
+        "lessonIds": [
+          "PRO-A1-03"
+        ]
+      },
+      {
+        "name": "Other simple vowels",
+        "examples": "/ʌ/ cup, /ɒ/ hot, /ɔː/ law, /ɑː/ car, /ɜː/ bird",
+        "tip": "optional lookup; some accents merge or differ; do not force length alone",
+        "lessonIds": []
+      },
+      {
+        "name": "Unstressed central vowel",
+        "examples": "/ə/ about (first vowel)",
+        "tip": "",
+        "lessonIds": [
+          "PRO-A2-04"
+        ]
+      },
+      {
+        "name": "Common vowel glides",
+        "examples": "/eɪ/ day, /aɪ/ my, /ɔɪ/ boy, /əʊ/ go, /aʊ/ now",
+        "tip": "sound moves during one syllable; no forced separation",
+        "lessonIds": []
+      },
+      {
+        "name": "Other UK descriptions",
+        "examples": "/ɪə/ near, /eə/ hair, /ʊə/ pure (traditional broad transcription; variants including monophthongal/pronounced-r forms common)",
+        "tip": "optional not a mandatory list; no fixed claim for every speaker",
+        "lessonIds": []
+      },
+      {
+        "name": "Stops",
+        "examples": "/p/ pen, /b/ bag, /t/ tea, /d/ day, /k/ key, /ɡ/ go",
+        "tip": "natural closure/release",
+        "lessonIds": [
+          "PRO-A1-02"
+        ]
+      },
+      {
+        "name": "Nasals",
+        "examples": "/m/ map, /n/ net, /ŋ/ sing",
+        "tip": "/ŋ/ in target sing no separate /ɡ/",
+        "lessonIds": [
+          "PRO-A1-02"
+        ]
+      },
+      {
+        "name": "Dental fricatives",
+        "examples": "/θ/ thin, /ð/ then",
+        "tip": "",
+        "lessonIds": [
+          "PRO-A1-06"
+        ]
+      },
+      {
+        "name": "Other fricatives",
+        "examples": "/f/ fan, /v/ van, /s/ sun, /z/ zoo, /ʃ/ ship, /ʒ/ vision (middle consonant), /h/ hat",
+        "tip": "/f v/ lip–teeth, /v w/ different articulation; related contrasts in linked lessons",
+        "lessonIds": [
+          "PRO-A1-05",
+          "PRO-A1-04"
+        ]
+      },
+      {
+        "name": "Affricates",
+        "examples": "/tʃ/ chair, /dʒ/ jam",
+        "tip": "",
+        "lessonIds": [
+          "PRO-A1-05"
+        ]
+      },
+      {
+        "name": "Approximants",
+        "examples": "/l/ light, /r/ right, /j/ yes, /w/ wet",
+        "tip": "/l/ tongue tip near ridge, /r/ varies by accent, /j/ and /w/ are glides; /w/ typically rounded lips rather than lip–teeth contact",
+        "lessonIds": []
+      }
+    ]
+  },
+  "advancedBridges": [
+    {
+      "id": "ADV-B2-01",
+      "unit": "B2-U04",
+      "lessonId": "SPE-B2-04",
+      "title": "Speak in clear groups when explaining a method.",
+      "body": "In the existing audio-guide task, mark bridges between the steps with a short comfortable pause: “First, make an outline | then rehearse | then draft the actual words.” Give the purpose and limit their own thought groups: “The outline helps us plan | but it does not give us the final wording.” Try stressing the contrast between outline and final wording if you need to correct a misunderstanding. You can vary the stress depending on the listener. Now give the same explanation again to the new member, using the original task facts. Keep the limitation about feedback from one peer.",
+      "checks": [
+        "Could a listener follow the order?",
+        "Did the limitation stand out?",
+        "Did I avoid making every word equally prominent?"
+      ],
+      "vi": "Ngắt theo nhóm ý, làm nổi bật bước hoặc giới hạn quan trọng; nói lại ngắn hơn mà không đổi thông tin."
+    },
+    {
+      "id": "ADV-C1-01",
+      "unit": "C1-U01",
+      "lessonId": "SPE-C1-01",
+      "title": "Signal the important update without confusing status and promise.",
+      "body": "In your existing public-pool handover practice, try a brief pause after the current position and before the outstanding action. Example using task facts: “Four lanes remain open | the other four are still closed.” When the inspection update arrives, place emphasis on the distinction between what is known and what is unknown: “The reopening time is unknown | but the open-lane bookings remain valid.” Try the briefing again for a visitor; use fewer, clearer groups while preserving meaning. Do not imply the closure affects every booking or promise a reopening time.",
+      "checks": [
+        "Did the update sound distinct from the confirmed facts?",
+        "Could someone identify which bookings need action?"
+      ],
+      "vi": "Dùng ngắt ý và trọng tâm để phân biệt việc đã xác nhận, thông tin chưa biết và hành động cần thực hiện; không biến dự kiến thành cam kết."
+    },
+    {
+      "id": "ADV-C2-01",
+      "unit": "C2-U02",
+      "lessonId": "SPE-C2-02",
+      "title": "Use contrastive prominence and careful phrasing when balancing interpretations.",
+      "body": "In the existing restaurant-review transfer task, you might separate the qualification and competing reading: “The opening can sound mocking | yet the closing leaves room for a more generous reading.” Vary prominence to show that you contrast the opening and closing, not to claim you know the writer's intention. Try saying “Both readings may coexist” naturally, then repeat your own argument to someone who disagrees. Use the original passage as evidence, preserve uncertainty, and distinguish what the wording supports from what a listener might infer. Pauses and pitch can help listeners follow your contrast, but do not prove irony, sincerity, intent or a single correct interpretation.",
+      "checks": [
+        "Did I make both possible readings intelligible?",
+        "Did I keep my qualification when repeating?",
+        "Did I avoid overstating the evidence?"
+      ],
+      "vi": "Dùng nhóm ý và trọng âm tương phản để làm rõ lập luận và sự dè dặt; không suy chắc chắn ý định người viết từ ngữ điệu."
+    }
+  ]
+}

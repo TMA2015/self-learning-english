@@ -1,4 +1,4 @@
-import {formativeCatalog,formativeUnit} from './speaking-formative-r31';
+import {formativePracticeCatalog,formativePracticeUnit} from './formative-practice-catalog';
 import stage3 from '../content/curriculum2-stage3-runtime.json';
 import authoredUnits from '../content/sle-unit-catalog-v1.json';
 import primaryAssignments from '../content/sle-unit-navigation-map-v1.json';
@@ -44,7 +44,7 @@ function assignmentsForProjection(projectionVersion?:string,binding:Curriculum1B
   ?{...assignments,...primaryAssignments.confirmed_curriculum1,...(projectionVersion==='1.41.0'?primaryAssignments.confirmed_curriculum2_batch01:{})}:assignments;
 }
 export function primaryUnitForLessonId(lessonId:string,projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)):string|undefined{
- return assignmentsForProjection(projectionVersion,binding)[lessonId]??(binding&&matchesCurriculum1Package(projectionVersion??'',binding.digest,binding)?formativeUnit(lessonId,projectionVersion):undefined);
+ return assignmentsForProjection(projectionVersion,binding)[lessonId]??(binding&&matchesCurriculum1Package(projectionVersion??'',binding.digest,binding)?formativePracticeUnit(lessonId,projectionVersion):undefined);
 }
 export function unitGuideForCatalog(
  lessons:readonly UnitCatalogLesson[],
@@ -52,7 +52,7 @@ export function unitGuideForCatalog(
  projectionVersion?:string,
  binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)
 ):UnitGuide{
- const currentAssignments={...assignmentsForProjection(projectionVersion,binding),...Object.fromEntries((binding&&matchesCurriculum1Package(projectionVersion??'',binding.digest,binding)?formativeCatalog(projectionVersion):[]).map(l=>[l.id,formativeUnit(l.id,projectionVersion)!]))};
+ const currentAssignments={...assignmentsForProjection(projectionVersion,binding),...Object.fromEntries((binding&&matchesCurriculum1Package(projectionVersion??'',binding.digest,binding)?formativePracticeCatalog(projectionVersion):[]).map(l=>[l.id,formativePracticeUnit(l.id,projectionVersion)!]))};
  const unique=new Map<string,UnitCatalogLesson>();
  for(const lesson of lessons){
   if(!lesson?.id||!lesson.title||unique.has(lesson.id))

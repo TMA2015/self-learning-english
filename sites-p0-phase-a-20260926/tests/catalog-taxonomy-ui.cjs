@@ -27,3 +27,11 @@ assert.equal(expanded.sections.at(-1).lessons[0].id,'GRA-A2-99');
 const all=catalogSections(lessons,sequence,attempts);
 assert.deepEqual(all.sections[0].lessons.map(l=>l.id),sequence);
 console.log('PASS: Grammar topic sections, independent CEFR filter, grouping thresholds, attempt counts and course order.');
+
+const current=require('../content/curriculum-1.42.1-candidate.json');
+const formative=require('../.sites-runtime/catalog-test/domain/pronunciation-formative-r1.js').pronunciationFormativeCatalog('1.42.1');
+const allPro=current.lessons.filter(l=>l.module==='pronunciation').map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes})).concat(formative);
+const order=['PRO-A1-06','PRO-A1-03','PRO-A1-02','PRO-A1-04','PRO-A1-05','PRO-A2-01','PRO-A2-02','PRO-A2-03','PRO-A2-04','PRO-A2-05','PRO-B1-03','PRO-B1-01','PRO-B1-02'];
+assert.deepEqual(catalogSections(allPro,current.course.sequence,[],'pronunciation').sections.flatMap(s=>s.lessons.map(l=>l.id)),order);
+assert.deepEqual(catalogSections(allPro,current.course.sequence,[],'pronunciation','A2').sections.flatMap(s=>s.lessons.map(l=>l.id)),order.filter(id=>id.startsWith('PRO-A2')));
+console.log('PASS: 13 Pronunciation lessons follow Unit progression, independent CEFR filter.');
