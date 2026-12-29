@@ -6,7 +6,7 @@ const source=fs.readFileSync(path.join(root,'app/foundation.tsx'),'utf8');
 const css=fs.readFileSync(path.join(root,'app/globals.css'),'utf8');
 const page=fs.readFileSync(path.join(root,'app/page.tsx'),'utf8')+fs.readFileSync(path.join(root,'app/home-client.tsx'),'utf8');
 assert.equal((source.match(/className="foundation-lesson-id"/g)||[]).length,3,'IDs remain in Recent Work and both Catalog layouts');
-const progressDisplay='<span className="foundation-lesson-id">{l.id}</span>{formativeLesson(l.id,rawCatalog?.curriculum1Projection)?<span className="muted">Unscored practice</span>:<LessonProgressMark {...lessonProgressForLesson(catalog.attempts,l.id)}/>}</span><strong>{l.title}</strong>';
+const progressDisplay='<span className="foundation-lesson-id">{l.id}</span>{isFormativePractice(l.id,rawCatalog?.curriculum1Projection)?<span className="muted">Unscored practice</span>:<LessonProgressMark {...lessonProgressForLesson(catalog.attempts,l.id)}/>}</span><strong>{l.title}</strong>';
 assert.equal(source.split(progressDisplay).length-1,3,'Recent Work and both catalogs retain ID/title and history-derived ticks for canonical lessons; formative Speaking is labeled unscored instead');
 assert.ok(!source.includes('<span className="foundation-lesson-id">{lesson.id}</span>')&&source.includes('className="sle-lesson-header"'),'focused player shows readable title instead of internal ID');
 assert.ok(css.includes('.foundation-lesson-id{')&&css.includes('overflow-wrap:anywhere'),'readable IDs must fit mobile cards');

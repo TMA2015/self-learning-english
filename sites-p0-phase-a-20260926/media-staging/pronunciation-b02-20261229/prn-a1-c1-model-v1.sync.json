@@ -1,0 +1,394 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798472184790,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 10710,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "acoustic_island_dp",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.88,
+  "wordConfidence": "medium",
+  "turnCount": 10,
+  "parsedSentenceCount": 10,
+  "detectedIslandCount": 11,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 10,
+  "wordReliableCount": 10,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 10,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.107,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "text": "Thin.",
+      "s": 155,
+      "e": 690,
+      "p": 1120,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "text": "Tin.",
+      "s": 1120,
+      "e": 1710,
+      "p": 2140,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        1
+      ]
+    },
+    {
+      "i": 2,
+      "text": "Thank.",
+      "s": 2140,
+      "e": 2670,
+      "p": 3110,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        2
+      ]
+    },
+    {
+      "i": 3,
+      "text": "Tank.",
+      "s": 3110,
+      "e": 3655,
+      "p": 4080,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        3
+      ]
+    },
+    {
+      "i": 4,
+      "text": "Then.",
+      "s": 4080,
+      "e": 4745,
+      "p": 5165,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 5,
+      "text": "Den.",
+      "s": 5165,
+      "e": 5700,
+      "p": 6125,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 6,
+      "text": "They.",
+      "s": 6125,
+      "e": 6765,
+      "p": 7190,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        6
+      ]
+    },
+    {
+      "i": 7,
+      "text": "Day.",
+      "s": 7190,
+      "e": 7710,
+      "p": 8130,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        7
+      ]
+    },
+    {
+      "i": 8,
+      "text": "Thank you.",
+      "s": 8130,
+      "e": 8875,
+      "p": 9305,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        8
+      ]
+    },
+    {
+      "i": 9,
+      "text": "They are here.",
+      "s": 9305,
+      "e": 10710,
+      "p": 10710,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        9
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "text": "Thin.",
+      "s": 155,
+      "e": 690,
+      "p": 1120,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          155,
+          690,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "text": "Tin.",
+      "s": 1120,
+      "e": 1710,
+      "p": 2140,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          1120,
+          1710,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 2,
+      "text": "Thank.",
+      "s": 2140,
+      "e": 2670,
+      "p": 3110,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          2140,
+          2670,
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 3,
+      "text": "Tank.",
+      "s": 3110,
+      "e": 3655,
+      "p": 4080,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          3110,
+          3655,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 4,
+      "text": "Then.",
+      "s": 4080,
+      "e": 4745,
+      "p": 5165,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          4080,
+          4745,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 5,
+      "text": "Den.",
+      "s": 5165,
+      "e": 5700,
+      "p": 6125,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          5165,
+          5700,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 6,
+      "text": "They.",
+      "s": 6125,
+      "e": 6765,
+      "p": 7190,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          6125,
+          6765,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 7,
+      "text": "Day.",
+      "s": 7190,
+      "e": 7710,
+      "p": 8130,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          7190,
+          7710,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "i": 8,
+      "ti": 8,
+      "text": "Thank you.",
+      "s": 8130,
+      "e": 8875,
+      "p": 9305,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          8130,
+          8462,
+          0,
+          5
+        ],
+        [
+          8462,
+          8875,
+          6,
+          10
+        ]
+      ]
+    },
+    {
+      "i": 9,
+      "ti": 9,
+      "text": "They are here.",
+      "s": 9305,
+      "e": 10710,
+      "p": 10710,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          9305,
+          9602,
+          0,
+          4
+        ],
+        [
+          9602,
+          9880,
+          5,
+          8
+        ],
+        [
+          10025,
+          10710,
+          9,
+          14
+        ]
+      ]
+    }
+  ],
+  "title": "PRN-A1-C1-MODEL-v1",
+  "accent": "UK",
+  "mode": "single",
+  "audio_filename": "prn-a1-c1-model-v1.mp3",
+  "speakers": [
+    {
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-28T15:36:01.431Z"
+}

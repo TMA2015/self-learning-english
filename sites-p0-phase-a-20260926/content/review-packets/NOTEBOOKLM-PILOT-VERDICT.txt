@@ -1,0 +1,165 @@
+### Baseline Headers & Governance Verification
+
+* **Packet ID:** `SLE-PRO-PILOT-20261228-R1`
+* **Date:** 28 December 2026 ICT
+* **Status:** Reconciled R1 Curriculum Design & Authored Representative Pilot Text (Independent Academic Review)
+* **Verified Baseline Documents:**
+  * `00_NOTEBOOK_ENGLISH_PERMANENT_v3.md` (Governing Guidelines & Review Standards)
+  * `01_SLE_MASTER_PLAN.md` (`SLE-MASTER-001 v3.0.0`, 02 Dec 2026)
+  * `02_CONTENT_AUTHORING_STANDARD_v3.md` (Pedagogical Standards & Evidence Boundaries)
+  * `03_CURRICULUM_SKILL_MODEL_v3.md` (Curriculum Skill Architecture)
+  * `04_GRAMMAR_ADAPTIVE_ROADMAP_v3.md` (Adaptive Learning Pathway)
+  * `05_SLE_MASTER_CURRICULUM_FRAMEWORK_v1.0.md` (Master Curriculum Framework v1.0)
+  * `06_SLE_ACADEMIC_STANDARD.md` (`SLE-ACADEMIC-001 v1.0.0`, 02 Dec 2026)
+  * Program Baseline Anchor: SHA `efaff4a7bdcd703436bd31a3073a24b25b56c6a0` (265 canonical lessons / 60 Units)
+  * R0 Research Advisory Reference: SHA `94f37455d40b5746fd22d4063c7cbd620252bd54f8d202d3ce80952d2f69ee58`
+* **Scope of Review:** Reconciled R1 Curriculum Architecture (13 Standalone Lessons + 3 Advanced Bridges + 1 Sound Reference) and 2 Authored Pilot Lessons:
+  1. **Pilot A (`PRN-A1-F`):** *Keep important final sounds clear* (A1 / Unit A1-U03) — 12 Model Cues + 6 Formative Blind Checks
+  2. **Pilot B (`PRN-B1-L`):** *Listen and link words in short thought groups* (B1 / Unit B1-U04) — 5 Model Cues + 4 Formative Blind Checks
+* **Explicit Boundary Declarations:** Acoustic audio generation, waveform alignment, millisecond cue verification, device testing, and runtime QA remain **OUT OF SCOPE / NOT TESTED**. Five existing production Pronunciation lessons (`PRO-A2-01`, `PRO-A2-02`, `PRO-A2-03`, `PRO-B1-01`, `PRO-B1-02`) are preserved intact and are not re-reviewed.
+
+---
+
+### Reconciled R1 Curriculum Architecture Evaluation
+
+The reconciled R1 curriculum design in Section 2 & 3 of `SLE-PRO-PILOT-20261228-R1.md` successfully synthesizes prior research findings with the governing SLE curriculum framework:
+
+1. **Standalone Lesson Count (13 Total):** Preserves 5 canonical lessons and adds 8 targeted new candidates (`PRN-A1-C1`, `PRN-A1-V1`, `PRN-A1-F`, `PRN-A1-S`, `PRN-A1-C2`, `PRN-A2-W`, `PRN-A2-K`, `PRN-B1-L`). This count resolves all major L1 Vietnamese phonological friction points (final stop/nasal deletion, cluster reduction, sibilant confusion, schwa/weak forms, C–V linking) without inflating lesson counts.
+2. **Consolidated Core Vowels (`PRN-A1-V1`):** Correctly merges short vowel contrasts (/e æ/ and /ʊ uː/) into a single A1 lesson, deferring diphthongs to a lightweight reference lookup, avoiding unnecessary audio assets.
+3. **Advanced Micro-Bridges (`ADV-B2-01`, `ADV-C1-01`, `ADV-C2-01`):** Appropriately structured as optional text-based coaching anchors integrated into existing Speaking lessons (`SPE-B2-04`, `SPE-C1-01`, `SPE-C2-02`), avoiding duplicate standalone lessons at B2–C2.
+4. **Evidence Boundary Compliance:** All 10 new formative check items across the two pilot lessons strictly enforce `evidence_weight: 0` and `oral_proficiency_weight: 0`, ensuring auditory discrimination tasks are not misclassified as oral production mastery or CEFR certification.
+
+#### Reconciled 13-Lesson Curriculum Sequence
+
+| Order | WorkKey / ID | Primary Unit | CEFR Target | Phonological / Skill Scope | Asset Status |
+| :---: | :--- | :---: | :---: | :--- | :--- |
+| **1** | `PRN-A1-C1` | A1-U01 | A1 | Dental fricatives vs stops (/θ ð/ vs /t d/) | New Candidate |
+| **2** | `PRN-A1-V1` | A1-U02 | A1 | Core short vowel contrasts (/e æ/ and /ʊ uː/) | New Candidate |
+| **3** | `PRN-A1-F` | A1-U03 | A1 | Final stops and nasals (/p b t d k ɡ m n ŋ/) | **Pilot A (Authored)** |
+| **4** | `PRN-A1-S` | A1-U05 | A1 | Regular inflectional endings (/s z ɪz/) | New Candidate |
+| **5** | `PRN-A1-C2` | A1-U07 | A1 | Sibilants and affricates (/s ʃ tʃ dʒ/) | New Candidate |
+| **6** | `PRO-A2-01` | A2-U01 | A2 | High front vowel quality (/iː ɪ/) | Existing Canonical (`PRO-A2-01-v1.mp3`) |
+| **7** | `PRO-A2-02` | A2-U02 | A2 | Two-syllable lexical stress patterns | Existing Canonical (`PRO-A2-02-v1.mp3`) |
+| **8** | `PRO-A2-03` | A2-U02 | A2 | Regular past tense endings (/t d ɪd/) | Existing Canonical (`PRO-A2-03-v1.mp3`) |
+| **9** | `PRN-A2-W` | A2-U05 | A2 | Unstressed Schwa /ə/ and weak forms | New Candidate |
+| **10** | `PRN-A2-K` | A2-U08 | A2 | Onset & coda consonant clusters | New Candidate |
+| **11** | `PRN-B1-L` | B1-U04 | B1 | C–V boundary linking & thought grouping | **Pilot B (Authored)** |
+| **12** | `PRO-B1-01` | B1-U08 | B1 | Sentence stress, focus & thought groups | Existing Canonical (`PRO-B1-01-v1.mp3`) |
+| **13** | `PRO-B1-02` | B1-U08 | B1 | Contextual intonation contours | Existing Canonical (`PRO-B1-02-v1.mp3`) |
+| — | *Sound Reference* | Reference | A1–B1 | Diphthong & consonant reference lookup | Knowledge Library |
+| — | `ADV-B2-01` | B2-U04 | B2 | Extended explanation focus & grouping | Text Bridge (`SPE-B2-04`) |
+| — | `ADV-C1-01` | C1-U01 | C1 | Extended discourse phrasing & rephrasing | Text Bridge (`SPE-C1-01`) |
+| — | `ADV-C2-01` | C2-U02 | C2 | Context-sensitive pragmatic intonation | Text Bridge (`SPE-C2-02`) |
+
+---
+
+### Detailed Review Answers (Q1–Q6)
+
+#### **Q1 — Alignment, Level Progression & Content Boundaries: PASS**
+* **Target Distinctness:** Pilot A (`PRN-A1-F`) addresses A1 Coda consonant clarity (stops and nasals), establishing foundational word-ending awareness prior to A1-U05 plural/possessive endings (`PRN-A1-S`) and A2-U02 past tense endings (`PRO-A2-03`). Pilot B (`PRN-B1-L`) addresses B1 continuous speech boundary linking (C–V) and thought grouping in procedural contexts, building on A2 weak forms (`PRN-A2-W`) and leading into B1 sentence focus (`PRO-B1-01`).
+* **Realistic Contexts:** Pilot A utilizes familiar classroom sorting tasks (*"A small black bag"*, *"Please take a seat"*); Pilot B utilizes a practical card-sleeve crafting scenario (*"Turn it over"*, *"Leave a gap at the top"*). Both avoid artificial tongue-twisters or jargon.
+* **No Protected Content Duplication:** Neither pilot re-uses protected Listening or Reading assessment transcripts, items, or keys.
+* **Internal Consistency:** The 13-lesson sequence and Unit mappings are fully aligned with the active curriculum framework.
+
+#### **Q2 — Linguistic Precision & Explanatory Accuracy: PASS**
+* **Articulatory Explanations:** Explanations for /p, b, t, d, k, ɡ, m, n, ŋ/ in Pilot A are phonetically accurate and accessible for self-study without requiring 3D diagrams or IPA mastery.
+* **L1 Transfer Safeguards:** Explicitly instructs learners *not* to add an extra vowel (epenthetic schwa /uh/) after final consonants and *not* to force exaggerated plosive bursts.
+* **Dialect & Variation Caveats:** Accurately notes that /ŋ/ in the RP model of *wing* lacks a trailing /ɡ/ release, while explicitly stating that linking and thought groups in Pilot B vary by speaker, tempo, and regional accent, preventing rigid prescriptivism.
+* **Text Scripting:** All 17 Model text scripts (12 in Pilot A, 5 in Pilot B) represent natural, idiomatic British English suitable for two-voice audio recording.
+
+#### **Q3 — Model Cue Structure & Spoken Stimuli Specifications: PASS**
+* **Cue Structure:** Pilot A defines 12 distinct Model cues (M01–M12) covering 5 minimal pairs plus 2 illustrative phrases. Pilot B defines 5 distinct Model cues (M01–M05) covering 4 linking patterns and 1 multi-clause instruction.
+* **Audio Separation Guarantee:** Model cues (with visible text/IPA in teaching mode) are strictly separated from blind practice items (where text/answers are hidden prior to submission).
+* **Workable Specifications:** The text scripts provide clean, unambiguous targets for acoustic production. Final audio acceptance is properly conditioned on post-generation listening QA.
+
+#### **Q4 — Blind Discrimination Checks (Hear the Difference): PASS**
+* **Defensible Keys & Options:** All 10 blind check items (6 in Pilot A: `PRN-A1-F-H01` to `H06`; 4 in Pilot B: `PRN-B1-L-H01` to `H04`) possess exactly one defensible key based on the exact blind stimulus.
+* **Plausible Distractors:** Distractors isolate the target phonological contrast (/b/ vs /p/, /t/ vs /d/, /ɡ/ vs /k/, /ŋ/ vs /n/, /n/ vs /m/, /p/ vs /b/ in Pilot A; *it* vs *them*, *it* vs *one*, *an* vs *the* in Pilot B).
+* **Position Balance:** Key positions are perfectly balanced across options:
+  * Pilot A: 3 Option A / 3 Option B (`H01: B`, `H02: A`, `H03: B`, `H04: A`, `H05: B`, `H06: A`)
+  * Pilot B: 2 Option A / 2 Option B (`H01: A`, `H02: B`, `H03: A`, `H04: B`)
+* **Zero Answer Leakage:** Spoken stimuli and answers are concealed prior to explicit user submission.
+* **Zero Evidence Weight:** All 10 items maintain `evidence_weight: 0` and `oral_proficiency_weight: 0`.
+
+#### **Q5 — Oral Rehearsal & Transfer Tasks (Say It Clearly): PASS**
+* **Low-Friction Self-Study:** Tasks offer structured oral practice using practical, unscripted instruction frames (*"Put the red cap here"*, *"Fold it once"*) without compelling microphone recording, speech recognition, or speed targets.
+* **Honest Self-Evaluation:** Self-check prompts guide learners to check final sound clarity and small function words without generating fake oral proficiency scores.
+
+#### **Q6 — Scope Boundaries & Reuse Protections: PASS**
+* **Protection of Existing Assets:** Preserves the 5 existing canonical PRO lessons and their approved media assets (`PRO-A2-01-v1.mp3`, `PRO-A2-02-v1.mp3`, `PRO-A2-03-v1.mp3`, `PRO-B1-01-v1.mp3`, `PRO-B1-02-v1.mp3`) without modification.
+* **No Unapproved Expansion:** Advanced bridges (`ADV-B2-01`, `ADV-C1-01`, `ADV-C2-01`) and the consolidated sound reference are designated for text-only implementation without creating unapproved standalone lessons or audio assets.
+* **Approved Export Scope:** Approves exactly 27 Cues across 4 compact tracks for audio generation.
+
+---
+
+### Itemized Mandatory Corrections & Optional Enhancements
+
+#### **1. Mandatory Corrections (MUST_FIX):**
+* **NONE.** Both authored pilot lesson texts (`PRN-A1-F` and `PRN-B1-L`) and the reconciled R1 curriculum design pass all academic, linguistic, pedagogical, and evidence boundary checks unconditionally.
+
+#### **2. Optional Enhancements (Non-Blocking Suggestions):**
+* **Pilot A Cue Labeling in UI:** When rendering Model Cue M11 (*"A small black bag"*) and M12 (*"Please take a seat"*), ensure the UI player clearly labels them as phrase-level examples so learners recognize final sounds in connected contexts.
+* **Pilot B Acoustic Verification Gate:** Prior to final audio approval, verify that the acoustic voice actor naturally realizes the C–V linking on *turn‿it‿over*, *leave‿a*, *gap‿at*, *take‿an*, *put‿a*, *clip‿on*, *on‿each*, *fold‿it*, *clip‿it*, *leave‿it*, and *slide‿an* without artificial pauses or exaggerated insertion.
+
+---
+
+### Approved Script Export Scope (27 Cues / 4 Tracks)
+
+Upon Owner authorization, export the following **27 exact spoken text cues** across **4 compact audio tracks** (single voice per track, no spoken cue numbers, labels, or answer letters):
+
+```
+=== TRACK 1: Pilot A Model Track (PRN-A1-F-MODEL-v1) — 12 Cues ===
+M01: cap
+M02: cab
+M03: seat
+M04: seed
+M05: back
+M06: bag
+M07: sum
+M08: sun
+M09: win
+M10: wing
+M11: A small black bag.
+M12: Please take a seat.
+
+=== TRACK 2: Pilot A Blind Practice Track (PRN-A1-F-BLIND-v1) — 6 Cues ===
+H01: cub
+H02: bet
+H03: pig
+H04: thing
+H05: phone
+H06: rope
+
+=== TRACK 3: Pilot B Model Track (PRN-B1-L-MODEL-v1) — 5 Cues ===
+M01: Turn it over.
+M02: Leave a gap at the top.
+M03: Take an extra sheet.
+M04: Put a clip on each corner.
+M05: Take an extra sheet, and turn it over.
+
+=== TRACK 4: Pilot B Blind Practice Track (PRN-B1-L-BLIND-v1) — 4 Cues ===
+H01: Fold it in half.
+H02: Clip it on.
+H03: Leave it out.
+H04: Slide an edge under.
+```
+
+---
+
+### Required Overall Verdict Block
+
+```
+PACKET ID: SLE-PRO-PILOT-20261228-R1
+BASELINE SOURCES VERIFIED: SLE-MASTER-001 v3.0.0 (02 Dec 2026), SLE-ACADEMIC-001 v1.0.0 (02 Dec 2026), Master Curriculum Framework v1.0, 00_NOTEBOOK_ENGLISH_PERMANENT_v3.md, 02_CONTENT_AUTHORING_STANDARD_v3.md, 03_CURRICULUM_SKILL_MODEL_v3.md, 04_GRAMMAR_ADAPTIVE_ROADMAP_v3.md
+OVERALL ACADEMIC VERDICT: ACADEMIC PASS
+Q1–Q6 VERDICTS: Q1: PASS | Q2: PASS | Q3: PASS | Q4: PASS | Q5: PASS | Q6: PASS
+RECONCILED CURRICULUM DISPOSITION: ADOPT (13 Standalone Lessons = 5 Retained + 8 New; 3 Text-Based Advanced Bridges; 1 Sound Reference)
+PILOT LESSON VERDICTS: 
+  - Pilot A (PRN-A1-F): ACADEMIC PASS
+  - Pilot B (PRN-B1-L): ACADEMIC PASS
+APPROVED SCRIPT EXPORT SCOPE: 27 Cues across 4 Compact Tracks (PRN-A1-F: 12 Model + 6 Blind; PRN-B1-L: 5 Model + 4 Blind)
+MUST_FIX BEFORE AUDIO GENERATION: NONE
+OPTIONAL IMPROVEMENTS: 2 non-blocking UI and acoustic verification suggestions
+AUDIO / ACOUSTIC TIMING / RUNTIME QA / RELEASE: OUT OF SCOPE / NOT TESTED
+ALLOWED NEXT STEP: Export the 27 approved text cues for Owner two-voice audio batch recording and proceed to Gate 3 representative runtime pattern validation.
+```

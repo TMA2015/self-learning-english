@@ -1,0 +1,216 @@
+### Baseline Headers & Governance Verification
+
+* **Packet ID:** `SLE-PRO-B02-20261228-R0`
+* **Date:** 28 December 2026 ICT
+* **Status:** New Authored Academic Candidate (NotebookLM Independent Review)
+* **Verified Baseline Documents:**
+  * `00_NOTEBOOK_ENGLISH_PERMANENT_v3.md` (Governing Guidelines & Review Standards)
+  * `01_SLE_MASTER_PLAN.md` (`SLE-MASTER-001 v3.0.0`, 02 Dec 2026)
+  * `02_CONTENT_AUTHORING_STANDARD_v3.md` (Pedagogical Standards & Evidence Boundaries)
+  * `03_CURRICULUM_SKILL_MODEL_v3.md` (Curriculum Skill Architecture & Verification Matrix)
+  * `04_GRAMMAR_ADAPTIVE_ROADMAP_v3.md` (Adaptive Learning Pathway)
+  * `05_SLE_MASTER_CURRICULUM_FRAMEWORK_v1.0.md` (Master Curriculum Framework v1.0)
+  * `06_SLE_ACADEMIC_STANDARD.md` (`SLE-ACADEMIC-001 v1.0.0`, 02 Dec 2026)
+  * Authoring Baseline Anchor: `SLE-PRO-PILOT-20261228-R1` (SHA `d3aac45ffc41eac4adc149be89a79c89f251946c19c2856c3bba33394bbbd0d8`)
+  * Program Baseline Anchor: Active Curriculum (`active-curriculum.json` blob `46bd0d8ad811017ef6f7f0225f28d54612c80a80`)
+* **Scope of Review:** 6 New Standalone Lessons (`PRN-A1-C1`, `PRN-A1-V1`, `PRN-A1-S`, `PRN-A1-C2`, `PRN-A2-W`, `PRN-A2-K`), 61 Model Cues, 36 Formative Blind Check Items, 1 Sound Reference Lookup, and 3 Advanced Text-Based Bridges (`ADV-B2-01`, `ADV-C1-01`, `ADV-C2-01`).
+* **Explicit Boundary Declarations:** Acoustic audio generation, waveform alignment, millisecond cue verification, device testing, and runtime QA remain **OUT OF SCOPE / NOT TESTED**. The 5 existing production Pronunciation lessons (`PRO-A2-01`, `PRO-A2-02`, `PRO-A2-03`, `PRO-B1-01`, `PRO-B1-02`) and 2 approved pilot lessons (`PRN-A1-F`, `PRN-B1-L`) are preserved unchanged.
+
+---
+
+### Q1–Q6 Review Questions Evaluation Table
+
+| Question | Verdict | Source-Grounded Reasoning |
+| :--- | :---: | :--- |
+| **Q1 — Coverage & Sequence** | **PASS** | The 6 standalone candidates fit seamlessly into the 60-Unit R1 framework (`A1-U01`, `A1-U02`, `A1-U05`, `A1-U07`, `A2-U05`, `A2-U08`), addressing specific L1 Vietnamese phonological friction points (dental fricatives, short vowel contrasts, inflectional -s/-es, sibilants/affricates, schwa/weak forms, consonant clusters). The total standalone curriculum stands at 13 lessons (5 retained + 2 pilots + 6 new). The 3 advanced bridges and Sound Reference provide targeted coaching without creating duplicate standalone lessons or extra scored activity records. |
+| **Q2 — Phonetic Accuracy & Audio Scripts** | **PASS** | Articulatory instructions for /θ ð/, /e æ/, /ʊ uː/, /s z ɪz/, /s ʃ tʃ dʒ/, /ə/, and consonant clusters are phonetically accurate and accessible for self-study. Explanations correctly caution against epenthetic vowel insertion (extra "uh"), exaggerated plosive bursts, and rigid accent prescriptivism (noting UK target models alongside acceptable regional variants). All 61 Model text scripts represent natural, idiomatic British English. |
+| **Q3 — Blind Items & Answer Keys** | **PASS** | Audit of all 36 blind discrimination items (`H01`–`H06` across 6 lessons) confirms: (1) every exact stimulus matches its key option 100%, (2) every distractor isolates the exact target contrast, (3) option key positions are perfectly balanced (3 Option A / 3 Option B per table), and (4) all feedback explanations clearly reinforce the target contrast. All items maintain `evidence_weight: 0` and `oral_proficiency_weight: 0`. |
+| **Q4 — Guided Self-Production** | **PASS** | "Say It Clearly" tasks provide practical, unscripted oral rehearsal (*"Thank you for the help"*, *"Put the pan here"*, *"Two clocks"*, *"She is sitting here"*, *"We can use a large box"*, *"Switch on the desk light"*) accompanied by structured self-reflection prompts. Tasks require no compulsory microphone recording, speech-to-text, or speed targets. |
+| **Q5 — Sound Reference & Advanced Bridges** | **PASS** | The Sound Reference in Section 9 provides a lightweight UK-oriented IPA lookup table without adding standalone lesson records or unverified audio claims. The 3 Advanced Bridges (`ADV-B2-01`, `ADV-C1-01`, `ADV-C2-01`) integrate directly as text-based coaching notes into existing Speaking lessons (`SPE-B2-04`, `SPE-C1-01`, `SPE-C2-02`), guiding thought-grouping, contrastive prominence, and diplomatic phrasing using task facts. |
+| **Q6 — Reuse & Production Boundaries** | **PASS** | All 5 canonical PRO lessons and 2 approved pilot lessons remain untouched. No protected Listening or Reading assessment transcripts, items, or keys are re-exposed. No production IDs or live deployment claims are made; new workKeys remain provisional. Audio generation is strictly limited to the 97 approved text cues across 12 tracks upon Owner authorization. |
+
+---
+
+### WorkKey Evaluation Table (10 Candidate Modules)
+
+| WorkKey ID | Unit / Target | Verdict | Phonological Scope & Pedagogical Role | Audio Asset Scope |
+| :--- | :---: | :---: | :--- | :--- |
+| **`PRN-A1-C1`** | A1-U01 / A1 | **PASS** | Dental fricatives vs alveolar stops (/θ ð/ vs /t d/); thin/tin, then/den. | 10 Model Cues + 6 Blind Cues (2 Tracks) |
+| **`PRN-A1-V1`** | A1-U02 / A1 | **PASS** | Core short vowel quality contrasts (/e æ/ and /ʊ uː/); bed/bad, full/fool. | 10 Model Cues + 6 Blind Cues (2 Tracks) |
+| **`PRN-A1-S`** | A1-U05 / A1 | **PASS** | Inflectional -s/-es endings (/s z ɪz/); cups, pens, buses. | 12 Model Cues + 6 Blind Cues (2 Tracks) |
+| **`PRN-A1-C2`** | A1-U07 / A1 | **PASS** | Sibilants and affricates (/s ʃ tʃ dʒ/); sip/ship, shop/chop, cheap/jeep. | 10 Model Cues + 6 Blind Cues (2 Tracks) |
+| **`PRN-A2-W`** | A2-U05 / A2 | **PASS** | Unstressed schwa /ə/ and weak vs strong forms; a, to, can, for. | 8 Model Cues + 6 Blind Cues (2 Tracks) |
+| **`PRN-A2-K`** | A2-U08 / A2 | **PASS** | Initial and final consonant clusters (/pl, sk, st, nd, mp, kst/); play, test, hand. | 11 Model Cues + 6 Blind Cues (2 Tracks) |
+| **`Sound Reference`** | Reference | **PASS** | Lightweight UK-oriented IPA sound lookup table in Knowledge Library. | Text-Only Lookup (No new MP3s) |
+| **`ADV-B2-01`** | B2-U04 / B2 | **PASS** | Extended explanation focus and thought grouping in `SPE-B2-04`. | Text-Based Coaching (No new MP3s) |
+| **`ADV-C1-01`** | C1-U01 / C1 | **PASS** | Extended discourse phrasing and update signaling in `SPE-C1-01`. | Text-Based Coaching (No new MP3s) |
+| **`ADV-C2-01`** | C2-U02 / C2 | **PASS** | Context-sensitive contrastive prominence and qualification in `SPE-C2-02`. | Text-Based Coaching (No new MP3s) |
+
+---
+
+### Itemized Mandatory Corrections & Optional Enhancements
+
+#### **1. Mandatory Corrections (MUST_FIX):**
+* **NONE.** All 6 standalone candidate lessons (`PRN-A1-C1`, `PRN-A1-V1`, `PRN-A1-S`, `PRN-A1-C2`, `PRN-A2-W`, `PRN-A2-K`), the Sound Reference table, and the 3 Advanced Bridges pass all academic, linguistic, pedagogical, and evidence boundary requirements unconditionally.
+
+#### **2. Optional Enhancements (Non-Blocking Suggestions):**
+* **`PRN-A2-W` Blind Item H03 Acoustic Verification:** During post-generation acoustic QA, verify that the distinction between *can* /kən/ (in *We can meet today*) and *can't* /kɑːnt/ (or /kænt/) is audibly clear in the blind recording before locking cue boundaries.
+* **Sound Reference Model Replay Mapping:** Ensure that audio replay links in the Sound Reference table map strictly to verified Model cues from approved lessons and never point to blind test items or unverified synthetic audio.
+
+---
+
+### Approved Script Export Scope (97 Cues / 12 Tracks)
+
+Upon Owner authorization, export the following **97 exact spoken text cues** across **12 compact audio tracks** (single voice per track, no spoken cue numbers, labels, or option letters):
+
+```
+=== TRACK 01: PRN-A1-C1 Model Track (10 Cues) ===
+M01: Thin.
+M02: Tin.
+M03: Thank.
+M04: Tank.
+M05: Then.
+M06: Den.
+M07: They.
+M08: Day.
+M09: Thank you.
+M10: They are here.
+
+=== TRACK 02: PRN-A1-C1 Blind Track (6 Cues) ===
+H01: Three.
+H02: Taught.
+H03: Those.
+H04: Dare.
+H05: Thigh.
+H06: Dough.
+
+=== TRACK 03: PRN-A1-V1 Model Track (10 Cues) ===
+M01: Bed.
+M02: Bad.
+M03: Pen.
+M04: Pan.
+M05: Full.
+M06: Fool.
+M07: Pull.
+M08: Pool.
+M09: A red pen.
+M10: The bag is full.
+
+=== TRACK 04: PRN-A1-V1 Blind Track (6 Cues) ===
+H01: Bat.
+H02: Met.
+H03: Sat.
+H04: Lend.
+H05: Look.
+H06: Suit.
+
+=== TRACK 05: PRN-A1-S Model Track (12 Cues) ===
+M01: Cups.
+M02: Books.
+M03: Hats.
+M04: Pens.
+M05: Bags.
+M06: Plays.
+M07: Buses.
+M08: Dishes.
+M09: Watches.
+M10: She reads books.
+M11: Ben's bike.
+M12: He washes the cups.
+
+=== TRACK 06: PRN-A1-S Blind Track (6 Cues) ===
+H01: Coats.
+H02: Lamp.
+H03: Doors.
+H04: Game.
+H05: Boxes.
+H06: Brush.
+
+=== TRACK 07: PRN-A1-C2 Model Track (10 Cues) ===
+M01: Sip.
+M02: Ship.
+M03: See.
+M04: She.
+M05: Shop.
+M06: Chop.
+M07: Cheap.
+M08: Jeep.
+M09: She can see the ship.
+M10: A cheap orange jacket.
+
+=== TRACK 08: PRN-A1-C2 Blind Track (6 Cues) ===
+H01: Shell.
+H02: Sack.
+H03: Chair.
+H04: Wash.
+H05: Joke.
+H06: Chain.
+
+=== TRACK 09: PRN-A2-W Model Track (8 Cues) ===
+M01: I need a pen.
+M02: Take it to the desk.
+M03: We can start now.
+M04: A spoon and a fork.
+M05: This is for Pat.
+M06: Yes, we can.
+M07: Bring a bottle of water.
+M08: I can help, but not today.
+
+=== TRACK 10: PRN-A2-W Blind Track (6 Cues) ===
+H01: Put it on a shelf.
+H02: Send it to Ben.
+H03: We can meet today.
+H04: Stay for lunch.
+H05: A cup or a plate.
+H06: I need the map.
+
+=== TRACK 11: PRN-A2-K Model Track (11 Cues) ===
+M01: Pay.
+M02: Play.
+M03: Cool.
+M04: School.
+M05: Test.
+M06: Hand.
+M07: Lamp.
+M08: Next.
+M09: Switch on the lamp.
+M10: The next test is short.
+M11: Play after school.
+
+=== TRACK 12: PRN-A2-K Blind Track (6 Cues) ===
+H01: Spin.
+H02: Late.
+H03: Tree.
+H04: Ten.
+H05: Find.
+H06: Lip.
+```
+
+---
+
+### Required Overall Verdict Block
+
+```
+PACKET ID: SLE-PRO-B02-20261228-R0
+BASELINE SOURCES VERIFIED: SLE-MASTER-001 v3.0.0 (02 Dec 2026), SLE-ACADEMIC-001 v1.0.0 (02 Dec 2026), Master Curriculum Framework v1.0, 00_NOTEBOOK_ENGLISH_PERMANENT_v3.md, 02_CONTENT_AUTHORING_STANDARD_v3.md, 03_CURRICULUM_SKILL_MODEL_v3.md, 04_GRAMMAR_ADAPTIVE_ROADMAP_v3.md, SLE-PRO-PILOT-20261228-R1 (SHA d3aac45ffc41eac4adc149be89a79c89f251946c19c2856c3bba33394bbbd0d8)
+OVERALL ACADEMIC VERDICT: ACADEMIC PASS
+Q1–Q6 VERDICTS: Q1: PASS | Q2: PASS | Q3: PASS | Q4: PASS | Q5: PASS | Q6: PASS
+STANDALONE CANDIDATE VERDICTS:
+  - PRN-A1-C1: ACADEMIC PASS
+  - PRN-A1-V1: ACADEMIC PASS
+  - PRN-A1-S: ACADEMIC PASS
+  - PRN-A1-C2: ACADEMIC PASS
+  - PRN-A2-W: ACADEMIC PASS
+  - PRN-A2-K: ACADEMIC PASS
+REFERENCE & BRIDGE VERDICTS:
+  - Sound Reference: ACADEMIC PASS
+  - ADV-B2-01: ACADEMIC PASS
+  - ADV-C1-01: ACADEMIC PASS
+  - ADV-C2-01: ACADEMIC PASS
+TOTAL STANDALONE PROGRAMME COUNT: 13 Standalone Lessons (5 Retained + 2 Pilots + 6 New Candidates)
+APPROVED SCRIPT EXPORT SCOPE: 97 Cues across 12 Compact Tracks (61 Model Cues + 36 Blind Practice Cues)
+MUST_FIX BEFORE AUDIO GENERATION: NONE
+OPTIONAL IMPROVEMENTS: 2 non-blocking UI and acoustic verification suggestions
+AUDIO / ACOUSTIC TIMING / RUNTIME QA / RELEASE: OUT OF SCOPE / NOT TESTED
+ALLOWED NEXT STEP: Export the 97 approved text cues for Owner two-voice audio batch recording and proceed to Gate 3 representative runtime pattern validation.
+```

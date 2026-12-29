@@ -1,7 +1,8 @@
 'use client';
 import {useMemo} from 'react';
 import type {AcademicAttempt} from '../domain/academic';
-import {formativeLesson,formativeSupplement} from '../domain/speaking-formative-r31';
+import {formativeSupplement} from '../domain/speaking-formative-r31';
+import {isFormativePractice} from '../domain/formative-practice-catalog';
 import {UnitTransferPractice} from './curriculum1-unit-transfer';
 import {LessonProgressMark} from './lesson-progress-mark';
 import {a2Unit10TransferSummary} from '../domain/a2-u10-transfer-summary';
@@ -121,7 +122,7 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
       const latest=latestAttemptForLesson(attempts,item.id);
       return <div className="unit-lesson-row" key={item.id}>
        <div className="unit-lesson-info">
-        <span className="unit-lesson-status-head"><span className="unit-card-id">LESSON {index+1} · {item.id}</span>{formativeLesson(item.id,projectionVersion)?<span className="muted">Unscored practice</span>:<LessonProgressMark {...progress}/>}</span>
+        <span className="unit-lesson-status-head"><span className="unit-card-id">LESSON {index+1} · {item.id}</span>{isFormativePractice(item.id,projectionVersion)?<span className="muted">Unscored practice</span>:<LessonProgressMark {...progress}/>}</span>
         <strong>{item.title}</strong>
         <small>{item.module} · {item.minutes} min · {attemptStatusLabel(latest)}
          {progress.hasDraft&&progress.kind==='submitted'?' · previous submission also saved':''}

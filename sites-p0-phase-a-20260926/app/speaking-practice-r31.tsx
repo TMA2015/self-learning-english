@@ -4,6 +4,7 @@ import type {SeedLesson} from '../domain/academic';
 import type {SpeakingPracticeR31} from '../domain/speaking-practice-r31';
 import {createBrowserVoiceSession,type BrowserVoiceState} from '../domain/browser-voice-session';
 import {createContinuousCapture,defaultVoicePreference,englishVoices,isAppleMobile,loadVoicePreference,recognitionConstructor,saveVoicePreference,selectVoice,type VoicePreference} from '../domain/speaking-practice-voice';
+import {advancedPronunciationBridge} from '../domain/pronunciation-formative-r1';
 import {TeachingBlocks} from './teaching-blocks';
 import {modelSync} from '../domain/lexivoice-model-sync';
 import {SyncedModelAudio} from './synced-model-audio';
@@ -31,7 +32,8 @@ function Recorder({label}:{label:string}){
  }
  return <div ref={container} className="recorder-box"><div className="rec-row"><button type="button" className={recording?'btn btn-danger btn-sm':primary} disabled={pending} onClick={()=>recording?media.current?.stop():void start()}>{recording?'Stop recording':pending?'Waiting for microphone…':label}</button>{recording&&<span className="rec-dot" aria-hidden="true"/>}{url&&!recording&&<button type="button" className={btn} onClick={()=>{URL.revokeObjectURL(urlRef.current);urlRef.current='';setUrl('')}}>Delete recording</button>}<span className="rec-status">Optional · stays on your device · unscored</span></div>{url&&!recording&&<div className="rec-playback"><audio controls src={url}/></div>}{error&&<p role="status">{error}</p>}</div>
 }
-function Guided({data,showVi}:{data:SpeakingPracticeR31;showVi:boolean}){
+function Guided({data,showVi,lessonId}:{data:SpeakingPracticeR31;showVi:boolean;lessonId:string}){
+ const bridge=advancedPronunciationBridge(lessonId);
  const [updateShown,setUpdateShown]=useState(false);
  const [support,setSupport]=useState('frames'),[note,setNote]=useState(''),[seconds,setSeconds]=useState(0),[running,setRunning]=useState(false);
  useEffect(()=>{if(!running)return;const t=setInterval(()=>setSeconds(s=>s+1),1000);return()=>clearInterval(t)},[running]);
@@ -40,7 +42,7 @@ function Guided({data,showVi}:{data:SpeakingPracticeR31;showVi:boolean}){
  {support!=='independent'&&<div className="frame-chips">{data.guided.keywords.map(f=><span className="kw-chip" key={f}>{f}</span>)}</div>}
  {data.guidedExtra&&<div className="canonical-body"><TeachingBlocks text={data.guidedExtra}/></div>}{data.guidedUpdate&&<div className="canonical-body"><button type="button" className={btn} onClick={()=>setUpdateShown(v=>!v)}>{updateShown?'Hide update':'I tried the first briefing — show update'}</button>{updateShown&&<TeachingBlocks text={data.guidedUpdate}/>}</div>}{showVi&&data.guided.vi&&<div className="vi-text" lang="vi">{data.guided.vi}</div>}
  <div className="planner-head"><label className="support-label" htmlFor="r31-keywords">Optional keyword notes</label><div className="compact-row"><span className={'timer-pill'+(seconds>=data.aid.pace_min_s&&seconds<=data.aid.pace_max_s?' in-range':'')}>{fmt(seconds)} · guide {data.aid.pace_hint}</span><button type="button" className={btn} onClick={()=>setRunning(v=>!v)}>{running?'Pause':'Start'}</button><button type="button" className={btn} onClick={()=>{setRunning(false);setSeconds(0)}}>Reset</button></div></div><textarea id="r31-keywords" className="planner-input" value={note} onChange={e=>setNote(e.target.value)} placeholder="3–5 keywords (optional)…"/>
- <Recorder label="Record my speaking"/>{data.guided.checks.length>0&&<><h3 style={{marginTop:16}}>Optional self-check</h3><Checks items={data.guided.checks}/></>}</section>
+ {bridge&&<details className="role-details" data-pronunciation-bridge={bridge.id}><summary>Pronunciation · optional practice</summary><div className="rd-body canonical-body"><h3>{bridge.title}</h3><p>{bridge.body}</p>{showVi&&<div className="vi-text" lang="vi">{bridge.vi}</div>}<h4>Optional self-check</h4><Checks items={bridge.checks}/></div></details>}<Recorder label="Record my speaking"/>{data.guided.checks.length>0&&<><h3 style={{marginTop:16}}>Optional self-check</h3><Checks items={data.guided.checks}/></>}</section>
 }
 function ScriptedRole({data}:{data:SpeakingPracticeR31}){
  const [scenarioIndex,setScenario]=useState(0),[roleIndex,setRole]=useState(0),[restart,setRestart]=useState(0),[autoplay,setAutoplay]=useState(true);
@@ -90,7 +92,7 @@ export function SpeakingPracticeR31View({lesson,data,showVi,check,busy,step,onSt
  {step>0&&step<4&&data.contextAcrossSteps&&data.modelContext&&<details className="panel" open><summary>Model source and context</summary><div className="canonical-body"><TeachingBlocks text={data.modelContext}/></div></details>}
  {step===1&&check}
  {step===2&&<section className="panel"><div className="panel-head"><h2>Listen &amp; Echo</h2><span className="sub-note">Play a turn, pause, repeat aloud</span></div>{data.echoInstructions&&<div className="canonical-body"><TeachingBlocks text={data.echoInstructions}/></div>}<ModelPlayer data={data}/>{showVi&&data.formative&&data.echo.vi&&<div className="vi-text">{data.echo.vi}</div>}<Recorder label="Record my echo"/>{data.echo.checks.length>0&&<><h3 style={{marginTop:16}}>Listen back for</h3><Checks items={data.echo.checks}/></>}</section>}
- {step===3&&<Guided data={data} showVi={showVi}/>}
+ {step===3&&<Guided key={lesson.id} data={data} showVi={showVi} lessonId={lesson.id}/>}
  {step===4&&<ScriptedRole data={data}/>}
  <div className="step-footer"><button className="btn" type="button" disabled={busy||step===0} onClick={()=>onStep(step-1)}>← Previous</button>{step<4?<button className="btn btn-primary" type="button" disabled={busy} onClick={()=>onStep(step+1)}>Next: {steps[step+1]} →</button>:next?<button className="btn btn-success" type="button" disabled={busy} onClick={next.open}>Next: {next.id} →</button>:<button className="btn btn-primary" type="button" disabled={busy} onClick={onFinish}>Finish</button>}</div>
  </section>

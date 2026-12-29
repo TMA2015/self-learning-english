@@ -1,0 +1,478 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798534193086,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 13780,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "acoustic_island_dp",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.747,
+  "wordConfidence": "medium",
+  "turnCount": 8,
+  "parsedSentenceCount": 8,
+  "detectedIslandCount": 10,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 8,
+  "wordReliableCount": 8,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 8,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.12,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "text": "I need a pen.",
+      "s": 0,
+      "e": 1315,
+      "p": 1750,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "text": "Take it to the desk.",
+      "s": 1750,
+      "e": 2910,
+      "p": 3340,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        1
+      ]
+    },
+    {
+      "i": 2,
+      "text": "We can start now.",
+      "s": 3340,
+      "e": 4470,
+      "p": 4890,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        2
+      ]
+    },
+    {
+      "i": 3,
+      "text": "A spoon and a fork.",
+      "s": 4890,
+      "e": 6445,
+      "p": 6875,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        3
+      ]
+    },
+    {
+      "i": 4,
+      "text": "This is for Pat.",
+      "s": 6875,
+      "e": 8020,
+      "p": 8445,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 5,
+      "text": "Yes, we can.",
+      "s": 8445,
+      "e": 9435,
+      "p": 9870,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        5
+      ]
+    },
+    {
+      "i": 6,
+      "text": "Bring a bottle of water.",
+      "s": 9870,
+      "e": 11305,
+      "p": 11725,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        6
+      ]
+    },
+    {
+      "i": 7,
+      "text": "I can help, but not today.",
+      "s": 11725,
+      "e": 13780,
+      "p": 13780,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        7
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "text": "I need a pen.",
+      "s": 0,
+      "e": 1315,
+      "p": 1750,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          0,
+          269,
+          0,
+          1
+        ],
+        [
+          269,
+          598,
+          2,
+          6
+        ],
+        [
+          598,
+          887,
+          7,
+          8
+        ],
+        [
+          887,
+          1315,
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "text": "Take it to the desk.",
+      "s": 1750,
+      "e": 2910,
+      "p": 3340,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          1750,
+          1960,
+          0,
+          4
+        ],
+        [
+          1960,
+          2170,
+          5,
+          7
+        ],
+        [
+          2170,
+          2390,
+          8,
+          10
+        ],
+        [
+          2390,
+          2610,
+          11,
+          14
+        ],
+        [
+          2610,
+          2910,
+          15,
+          20
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 2,
+      "text": "We can start now.",
+      "s": 3340,
+      "e": 4470,
+      "p": 4890,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          3340,
+          3530,
+          0,
+          2
+        ],
+        [
+          3530,
+          3780,
+          3,
+          6
+        ],
+        [
+          3780,
+          4130,
+          7,
+          12
+        ],
+        [
+          4130,
+          4470,
+          13,
+          17
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 3,
+      "text": "A spoon and a fork.",
+      "s": 4890,
+      "e": 6445,
+      "p": 6875,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          4890,
+          5199,
+          0,
+          1
+        ],
+        [
+          5199,
+          5538,
+          2,
+          7
+        ],
+        [
+          5538,
+          5797,
+          8,
+          11
+        ],
+        [
+          5797,
+          6056,
+          12,
+          13
+        ],
+        [
+          6056,
+          6445,
+          14,
+          19
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 4,
+      "text": "This is for Pat.",
+      "s": 6875,
+      "e": 8020,
+      "p": 8445,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          6875,
+          7156,
+          0,
+          4
+        ],
+        [
+          7156,
+          7397,
+          5,
+          7
+        ],
+        [
+          7397,
+          7638,
+          8,
+          11
+        ],
+        [
+          7638,
+          8020,
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 5,
+      "text": "Yes, we can.",
+      "s": 8445,
+      "e": 9435,
+      "p": 9870,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          8445,
+          8805,
+          0,
+          4
+        ],
+        [
+          8805,
+          9035,
+          5,
+          7
+        ],
+        [
+          9035,
+          9435,
+          8,
+          12
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "ti": 6,
+      "text": "Bring a bottle of water.",
+      "s": 9870,
+      "e": 11305,
+      "p": 11725,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          9870,
+          10159,
+          0,
+          5
+        ],
+        [
+          10159,
+          10338,
+          6,
+          7
+        ],
+        [
+          10338,
+          10787,
+          8,
+          14
+        ],
+        [
+          10787,
+          10996,
+          15,
+          17
+        ],
+        [
+          10996,
+          11305,
+          18,
+          24
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "ti": 7,
+      "text": "I can help, but not today.",
+      "s": 11725,
+      "e": 13780,
+      "p": 13780,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          11725,
+          11894,
+          0,
+          1
+        ],
+        [
+          11894,
+          12102,
+          2,
+          5
+        ],
+        [
+          12102,
+          12420,
+          6,
+          11
+        ],
+        [
+          12700,
+          12875,
+          12,
+          15
+        ],
+        [
+          13010,
+          13330,
+          16,
+          19
+        ],
+        [
+          13330,
+          13780,
+          20,
+          26
+        ]
+      ]
+    }
+  ],
+  "title": "PRN-A2-W-MODEL-v1",
+  "accent": "UK",
+  "mode": "single",
+  "audio_filename": "prn-a2-w-model-v1.mp3",
+  "speakers": [
+    {
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-29T08:47:14.757Z"
+}

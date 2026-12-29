@@ -1,0 +1,530 @@
+{
+  "packet_id": "SLE-PRO-B02-20261228-R0",
+  "source_sha256": "dba8b9039dd947bea7776794f5f510114675de69f9e4077dd28930205ca9474e",
+  "review_sha256": "df9528da810fa78ea0b1262465d1a01b5d29eb8146fd79946721972202798bf5",
+  "review_library_file_id": "libfile_104510ffb8288191bd8fc62a72d80b79",
+  "verdict": "ACADEMIC PASS, MUST_FIX NONE",
+  "audio_status": "NOT_GENERATED",
+  "tracks": [
+    {
+      "title": "PRN-A1-C1-MODEL-v1",
+      "workKey": "PRN-A1-C1",
+      "kind": "MODEL",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "M01",
+          "text": "Thin."
+        },
+        {
+          "id": "M02",
+          "text": "Tin."
+        },
+        {
+          "id": "M03",
+          "text": "Thank."
+        },
+        {
+          "id": "M04",
+          "text": "Tank."
+        },
+        {
+          "id": "M05",
+          "text": "Then."
+        },
+        {
+          "id": "M06",
+          "text": "Den."
+        },
+        {
+          "id": "M07",
+          "text": "They."
+        },
+        {
+          "id": "M08",
+          "text": "Day."
+        },
+        {
+          "id": "M09",
+          "text": "Thank you."
+        },
+        {
+          "id": "M10",
+          "text": "They are here."
+        }
+      ],
+      "script_sha256": "490eb2092c864735c9e01d39cb98428ac44af08a22fe4cc3d7153a60be7f3c05",
+      "filename": "PRN-A1-C1-MODEL-v1.txt"
+    },
+    {
+      "title": "PRN-A1-C1-BLIND-v1",
+      "workKey": "PRN-A1-C1",
+      "kind": "BLIND",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "H01",
+          "text": "Three."
+        },
+        {
+          "id": "H02",
+          "text": "Taught."
+        },
+        {
+          "id": "H03",
+          "text": "Those."
+        },
+        {
+          "id": "H04",
+          "text": "Dare."
+        },
+        {
+          "id": "H05",
+          "text": "Thigh."
+        },
+        {
+          "id": "H06",
+          "text": "Dough."
+        }
+      ],
+      "script_sha256": "86933acb166c7e537eddfc03a585e41da5cf35434153f80ec28f6accdfe033fb",
+      "filename": "PRN-A1-C1-BLIND-v1.txt"
+    },
+    {
+      "title": "PRN-A1-V1-MODEL-v1",
+      "workKey": "PRN-A1-V1",
+      "kind": "MODEL",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "M01",
+          "text": "Bed."
+        },
+        {
+          "id": "M02",
+          "text": "Bad."
+        },
+        {
+          "id": "M03",
+          "text": "Pen."
+        },
+        {
+          "id": "M04",
+          "text": "Pan."
+        },
+        {
+          "id": "M05",
+          "text": "Full."
+        },
+        {
+          "id": "M06",
+          "text": "Fool."
+        },
+        {
+          "id": "M07",
+          "text": "Pull."
+        },
+        {
+          "id": "M08",
+          "text": "Pool."
+        },
+        {
+          "id": "M09",
+          "text": "A red pen."
+        },
+        {
+          "id": "M10",
+          "text": "The bag is full."
+        }
+      ],
+      "script_sha256": "4ad00e20c76a2d8d0db2fbae17c8617e9a7c9be6bd3cfe0560d07446f9296306",
+      "filename": "PRN-A1-V1-MODEL-v1.txt"
+    },
+    {
+      "title": "PRN-A1-V1-BLIND-v1",
+      "workKey": "PRN-A1-V1",
+      "kind": "BLIND",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "H01",
+          "text": "Bat."
+        },
+        {
+          "id": "H02",
+          "text": "Met."
+        },
+        {
+          "id": "H03",
+          "text": "Sat."
+        },
+        {
+          "id": "H04",
+          "text": "Lend."
+        },
+        {
+          "id": "H05",
+          "text": "Look."
+        },
+        {
+          "id": "H06",
+          "text": "Suit."
+        }
+      ],
+      "script_sha256": "354c82832c6575f4b9491fdc100f68b36182b9040dc16c3dd8222e4784070cf7",
+      "filename": "PRN-A1-V1-BLIND-v1.txt"
+    },
+    {
+      "title": "PRN-A1-S-MODEL-v1",
+      "workKey": "PRN-A1-S",
+      "kind": "MODEL",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "M01",
+          "text": "Cups."
+        },
+        {
+          "id": "M02",
+          "text": "Books."
+        },
+        {
+          "id": "M03",
+          "text": "Hats."
+        },
+        {
+          "id": "M04",
+          "text": "Pens."
+        },
+        {
+          "id": "M05",
+          "text": "Bags."
+        },
+        {
+          "id": "M06",
+          "text": "Plays."
+        },
+        {
+          "id": "M07",
+          "text": "Buses."
+        },
+        {
+          "id": "M08",
+          "text": "Dishes."
+        },
+        {
+          "id": "M09",
+          "text": "Watches."
+        },
+        {
+          "id": "M10",
+          "text": "She reads books."
+        },
+        {
+          "id": "M11",
+          "text": "Ben's bike."
+        },
+        {
+          "id": "M12",
+          "text": "He washes the cups."
+        }
+      ],
+      "script_sha256": "72cdf3c1ba827f2a0345e83ea5d7abbc008d66a44c56ef6192a69554ed5e81c2",
+      "filename": "PRN-A1-S-MODEL-v1.txt"
+    },
+    {
+      "title": "PRN-A1-S-BLIND-v1",
+      "workKey": "PRN-A1-S",
+      "kind": "BLIND",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "H01",
+          "text": "Coats."
+        },
+        {
+          "id": "H02",
+          "text": "Lamp."
+        },
+        {
+          "id": "H03",
+          "text": "Doors."
+        },
+        {
+          "id": "H04",
+          "text": "Game."
+        },
+        {
+          "id": "H05",
+          "text": "Boxes."
+        },
+        {
+          "id": "H06",
+          "text": "Brush."
+        }
+      ],
+      "script_sha256": "826c099f92f0d58f86f2b458254a086bb34d6890efb90c0a6928cdfaad8d4d5c",
+      "filename": "PRN-A1-S-BLIND-v1.txt"
+    },
+    {
+      "title": "PRN-A1-C2-MODEL-v1",
+      "workKey": "PRN-A1-C2",
+      "kind": "MODEL",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "M01",
+          "text": "Sip."
+        },
+        {
+          "id": "M02",
+          "text": "Ship."
+        },
+        {
+          "id": "M03",
+          "text": "See."
+        },
+        {
+          "id": "M04",
+          "text": "She."
+        },
+        {
+          "id": "M05",
+          "text": "Shop."
+        },
+        {
+          "id": "M06",
+          "text": "Chop."
+        },
+        {
+          "id": "M07",
+          "text": "Cheap."
+        },
+        {
+          "id": "M08",
+          "text": "Jeep."
+        },
+        {
+          "id": "M09",
+          "text": "She can see the ship."
+        },
+        {
+          "id": "M10",
+          "text": "A cheap orange jacket."
+        }
+      ],
+      "script_sha256": "7ce97a46b70798bd4a6bb30648eec92ff3b3d0a54dc3c8cf2c62abc1fc6fa40b",
+      "filename": "PRN-A1-C2-MODEL-v1.txt"
+    },
+    {
+      "title": "PRN-A1-C2-BLIND-v1",
+      "workKey": "PRN-A1-C2",
+      "kind": "BLIND",
+      "suggested_speed": 0.9,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "H01",
+          "text": "Shell."
+        },
+        {
+          "id": "H02",
+          "text": "Sack."
+        },
+        {
+          "id": "H03",
+          "text": "Chair."
+        },
+        {
+          "id": "H04",
+          "text": "Wash."
+        },
+        {
+          "id": "H05",
+          "text": "Joke."
+        },
+        {
+          "id": "H06",
+          "text": "Chain."
+        }
+      ],
+      "script_sha256": "9f883a8f32128c92c5e9a784562c104b8aea9af5ec2738ba84a1a6ff7fc9acf2",
+      "filename": "PRN-A1-C2-BLIND-v1.txt"
+    },
+    {
+      "title": "PRN-A2-W-MODEL-v1",
+      "workKey": "PRN-A2-W",
+      "kind": "MODEL",
+      "suggested_speed": 0.95,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "M01",
+          "text": "I need a pen."
+        },
+        {
+          "id": "M02",
+          "text": "Take it to the desk."
+        },
+        {
+          "id": "M03",
+          "text": "We can start now."
+        },
+        {
+          "id": "M04",
+          "text": "A spoon and a fork."
+        },
+        {
+          "id": "M05",
+          "text": "This is for Pat."
+        },
+        {
+          "id": "M06",
+          "text": "Yes, we can."
+        },
+        {
+          "id": "M07",
+          "text": "Bring a bottle of water."
+        },
+        {
+          "id": "M08",
+          "text": "I can help, but not today."
+        }
+      ],
+      "script_sha256": "f26ebaf72d41683562e07dff523f9ad301cb17fde0b16ece107a89ff4deb3220",
+      "filename": "PRN-A2-W-MODEL-v1.txt"
+    },
+    {
+      "title": "PRN-A2-W-BLIND-v1",
+      "workKey": "PRN-A2-W",
+      "kind": "BLIND",
+      "suggested_speed": 0.95,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "H01",
+          "text": "Put it on a shelf."
+        },
+        {
+          "id": "H02",
+          "text": "Send it to Ben."
+        },
+        {
+          "id": "H03",
+          "text": "We can meet today."
+        },
+        {
+          "id": "H04",
+          "text": "Stay for lunch."
+        },
+        {
+          "id": "H05",
+          "text": "A cup or a plate."
+        },
+        {
+          "id": "H06",
+          "text": "I need the map."
+        }
+      ],
+      "script_sha256": "28b26517b7508ad4c668b1a5f3fae9b95787b5a903fca96cdd15f112b89036a4",
+      "filename": "PRN-A2-W-BLIND-v1.txt"
+    },
+    {
+      "title": "PRN-A2-K-MODEL-v1",
+      "workKey": "PRN-A2-K",
+      "kind": "MODEL",
+      "suggested_speed": 0.95,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "M01",
+          "text": "Pay."
+        },
+        {
+          "id": "M02",
+          "text": "Play."
+        },
+        {
+          "id": "M03",
+          "text": "Cool."
+        },
+        {
+          "id": "M04",
+          "text": "School."
+        },
+        {
+          "id": "M05",
+          "text": "Test."
+        },
+        {
+          "id": "M06",
+          "text": "Hand."
+        },
+        {
+          "id": "M07",
+          "text": "Lamp."
+        },
+        {
+          "id": "M08",
+          "text": "Next."
+        },
+        {
+          "id": "M09",
+          "text": "Switch on the lamp."
+        },
+        {
+          "id": "M10",
+          "text": "The next test is short."
+        },
+        {
+          "id": "M11",
+          "text": "Play after school."
+        }
+      ],
+      "script_sha256": "bac85072d6fa0c0fe67587430ba3acd7007a8dbfd5f398182d87408ee8f6eaef",
+      "filename": "PRN-A2-K-MODEL-v1.txt"
+    },
+    {
+      "title": "PRN-A2-K-BLIND-v1",
+      "workKey": "PRN-A2-K",
+      "kind": "BLIND",
+      "suggested_speed": 0.95,
+      "voice": "UK / Clara (same voice throughout if suitable)",
+      "cues": [
+        {
+          "id": "H01",
+          "text": "Spin."
+        },
+        {
+          "id": "H02",
+          "text": "Late."
+        },
+        {
+          "id": "H03",
+          "text": "Tree."
+        },
+        {
+          "id": "H04",
+          "text": "Ten."
+        },
+        {
+          "id": "H05",
+          "text": "Find."
+        },
+        {
+          "id": "H06",
+          "text": "Lip."
+        }
+      ],
+      "script_sha256": "29944d0c085fc54bc091ecedbd9344e4b2b8c68d0a63ec8318ca110b21738ad4",
+      "filename": "PRN-A2-K-BLIND-v1.txt"
+    }
+  ]
+}

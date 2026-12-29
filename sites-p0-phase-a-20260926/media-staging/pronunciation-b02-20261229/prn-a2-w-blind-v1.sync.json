@@ -1,0 +1,358 @@
+{
+  "schema": "lexivoice-sync-v2",
+  "syncedAt": 1798534008493,
+  "speed": 0.95,
+  "periodPauseSec": 0.4,
+  "durationMs": 10478,
+  "confidence": "medium",
+  "highlightGranularity": "w",
+  "sentenceMethod": "acoustic_island_dp",
+  "wordMethod": "estimated",
+  "wordAligner": "viterbi_phonetic",
+  "alignerScore": 0.678,
+  "wordConfidence": "medium",
+  "turnCount": 6,
+  "parsedSentenceCount": 6,
+  "detectedIslandCount": 7,
+  "rejectedNoiseCount": 0,
+  "rmsSegmentCount": 6,
+  "wordReliableCount": 6,
+  "sentenceFallbackCount": 0,
+  "verifiedSentenceCount": 6,
+  "unverifiedSentenceCount": 0,
+  "durationSource": "wav_processed",
+  "meanAbsLogErr": 0.085,
+  "subsplitCount": 0,
+  "crossTurnShareVerified": true,
+  "turns": [
+    {
+      "i": 0,
+      "text": "Put it on a shelf.",
+      "s": 0,
+      "e": 1370,
+      "p": 1805,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "text": "Send it to Ben.",
+      "s": 1805,
+      "e": 3005,
+      "p": 3425,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        1
+      ]
+    },
+    {
+      "i": 2,
+      "text": "We can meet today.",
+      "s": 3425,
+      "e": 4935,
+      "p": 5380,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        2
+      ]
+    },
+    {
+      "i": 3,
+      "text": "Stay for lunch.",
+      "s": 5380,
+      "e": 6465,
+      "p": 6890,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        3
+      ]
+    },
+    {
+      "i": 4,
+      "text": "A cup or a plate.",
+      "s": 6890,
+      "e": 8765,
+      "p": 9200,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        4
+      ]
+    },
+    {
+      "i": 5,
+      "text": "I need the map.",
+      "s": 9200,
+      "e": 10415,
+      "p": 10478,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "sentenceIndices": [
+        5
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "i": 0,
+      "ti": 0,
+      "text": "Put it on a shelf.",
+      "s": 0,
+      "e": 1370,
+      "p": 1805,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          0,
+          210,
+          0,
+          3
+        ],
+        [
+          210,
+          450,
+          4,
+          6
+        ],
+        [
+          450,
+          690,
+          7,
+          9
+        ],
+        [
+          690,
+          920,
+          10,
+          11
+        ],
+        [
+          920,
+          1370,
+          12,
+          18
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "ti": 1,
+      "text": "Send it to Ben.",
+      "s": 1805,
+      "e": 3005,
+      "p": 3425,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          1805,
+          2145,
+          0,
+          4
+        ],
+        [
+          2145,
+          2385,
+          5,
+          7
+        ],
+        [
+          2385,
+          2655,
+          8,
+          10
+        ],
+        [
+          2655,
+          3005,
+          11,
+          15
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "ti": 2,
+      "text": "We can meet today.",
+      "s": 3425,
+      "e": 4935,
+      "p": 5380,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          3425,
+          3675,
+          0,
+          2
+        ],
+        [
+          3675,
+          3965,
+          3,
+          6
+        ],
+        [
+          3965,
+          4325,
+          7,
+          11
+        ],
+        [
+          4325,
+          4935,
+          12,
+          18
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "ti": 3,
+      "text": "Stay for lunch.",
+      "s": 5380,
+      "e": 6465,
+      "p": 6890,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          5380,
+          5788,
+          0,
+          4
+        ],
+        [
+          5788,
+          6067,
+          5,
+          8
+        ],
+        [
+          6067,
+          6465,
+          9,
+          15
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "ti": 4,
+      "text": "A cup or a plate.",
+      "s": 6890,
+      "e": 8765,
+      "p": 9200,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          6890,
+          7325,
+          0,
+          1
+        ],
+        [
+          7425,
+          7775,
+          2,
+          5
+        ],
+        [
+          7775,
+          8085,
+          6,
+          8
+        ],
+        [
+          8085,
+          8325,
+          9,
+          10
+        ],
+        [
+          8325,
+          8765,
+          11,
+          17
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "ti": 5,
+      "text": "I need the map.",
+      "s": 9200,
+      "e": 10415,
+      "p": 10478,
+      "g": "w",
+      "c": "medium",
+      "m": "acoustic_island_dp",
+      "v": true,
+      "words": [
+        [
+          9200,
+          9501,
+          0,
+          1
+        ],
+        [
+          9501,
+          9883,
+          2,
+          6
+        ],
+        [
+          9883,
+          10144,
+          7,
+          10
+        ],
+        [
+          10144,
+          10415,
+          11,
+          15
+        ]
+      ]
+    }
+  ],
+  "title": "PRN-A2-W-BLIND-v1",
+  "accent": "UK",
+  "mode": "single",
+  "audio_filename": "prn-a2-w-blind-v1.mp3",
+  "speakers": [
+    {
+      "accent": "UK",
+      "id": "uk-female-1",
+      "name": "Clara",
+      "role": "Nữ người lớn 1",
+      "voice_model": "Aoede",
+      "pitch_profile": "Trung bình"
+    }
+  ],
+  "created_at": "2026-12-29T08:45:26.912Z"
+}
