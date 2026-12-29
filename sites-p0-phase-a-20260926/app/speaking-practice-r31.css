@@ -33,7 +33,7 @@
 
 .sle-r31 {container-type:inline-size;min-width:0; font-family:Arial, Helvetica, sans-serif; font-size:16px;line-height:1.55;color:var(--fg)}
 .sle-r31 *, .sle-r31 *::before,.sle-r31 *::after {box-sizing:border-box}
-.sle-r31 button,.sle-r31 input,.sle-r31 textarea,.sle-r31 select {font:inherit;color:inherit}
+.sle-r31 button:where(:not(.secondary-button,.primary-button)),.sle-r31 input,.sle-r31 textarea,.sle-r31 select {font:inherit;color:inherit}
 .sle-r31 button:focus-visible,.sle-r31 input:focus-visible,.sle-r31 textarea:focus-visible,.sle-r31 select:focus-visible,.sle-r31 summary:focus-visible {outline:2px solid var(--ring);outline-offset:2px}
 
 .sle-r31 .vi-text {
@@ -80,9 +80,9 @@
 
 .sle-r31 .filter-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-.sle-r31 .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted-fg); margin-bottom: 8px; }
-
-.sle-r31 .breadcrumb button { background: none; border: 0; padding: 0; color: var(--primary); font-weight: 600; cursor: pointer; }
+.sle-r31 .foundation-player-nav { margin-bottom: 10px; padding-bottom: 0; border-bottom: 0; }
+.sle-r31 .foundation-player-nav .secondary-button { min-height:44px; }
+.sle-r31 .sle-r31-steps { scroll-margin-top:94px; }
 
 .sle-r31 .lesson-header { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 18px; margin-bottom: 12px; box-shadow: var(--shadow); }
 
@@ -604,7 +604,7 @@
 .sle-r31 .role-details .rd-body p {margin:4px 0}
 .sle-r31 .role-details .rd-card p {margin:5px 0 0}
 .sle-r31 .reflection-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
-.sle-r31 .step-footer .btn {min-height:36px}
+.sle-r31 .step-footer .btn {min-height:36px;min-width:0;overflow-wrap:anywhere;text-align:center}
 .sle-r31 .chat-input {width:0;min-height:40px}
 .sle-r31 .check-item input {flex-shrink:0}
 .sle-r31 .shadow-controls {margin:8px 0}

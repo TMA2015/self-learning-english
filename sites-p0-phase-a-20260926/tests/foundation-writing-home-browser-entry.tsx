@@ -184,7 +184,7 @@ const skillOverview=async()=>{
     (document.querySelector<HTMLInputElement>('[aria-label="Formative speaking check"] input[type=radio]')!).click();
     await wait(()=>!!document.querySelector('.sle-r31 .q-feedback'),'formative feedback after choice');
     if(button('Submit my work')||state()!==before)throw Error('Formative Speaking must not save objective attempts or scores');
-    (document.querySelector<HTMLButtonElement>('.sle-r31 .breadcrumb button')!).click();
+    await click('← Back to lessons','.sle-r31 .foundation-player-nav button.secondary-button');
     await assertOverview(skill,count);
    }
   }
