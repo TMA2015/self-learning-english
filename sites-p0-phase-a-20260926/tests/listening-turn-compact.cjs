@@ -330,3 +330,58 @@ assert.equal(dict.wholeTrackSeekTarget(18,20,5),20);
 assert.equal(dict.wholeTrackSeekTarget(10,20,-5),5);
 assert.equal(dict.wholeTrackSeekTarget(0,NaN,5),null);
 console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R2_REVIEWED_WHOLE_TRACK',lessons:r2Lessons,light:r2Light,extra:r2Extra,segmentAlignment:'EXACT_METADATA_OR_FULL_TRACK_FALLBACK'}));
+
+// R3: exact Owner-delivered 8 additional whole-track registrations.
+// Keep the R1/R2 gates above, the reviewed packet and the canonical source
+// independent of the runtime offset-only registry. No new audio or replay ranges.
+const r3path='content/review-packets/SLE-LIS-DICTATION-R3-20261229-R0.md';
+const r3packet=read(r3path);
+assert.equal(crypto.createHash('sha256').update(r3packet).digest('hex'),'e6a2535848a5eaf23fe0300ec6f8f6c006ce9f829a14dff07dbaf7f3229cf8be');
+const r3Manifest={...require('../content/foundation-audio-1.41.0.json'),...require('../content/foundation-audio-1.42.0.json')};
+const active=require('../content/active-curriculum.json');
+const r3Counts={'LIS-A1-07':[4,6],'LIS-A1-08':[4,7],'LIS-A2-08':[5,9],'LIS-A2-09':[5,9],'LIS-A2-10':[5,9],'LIS-A2-11':[5,9],'LIS-B1-09':[5,10],'LIS-B2-05':[6,11]};
+let r3Light=0,r3Extra=0;const r3Ids=[];
+for(const section of r3packet.split(/^### (?=LIS-)/m).slice(1)){
+ const id=section.split(' ')[0],m=r3Manifest[id],spec=dict.dictationWholeTrackExtension(id);
+ const keys=[...section.matchAll(/^\| (G\d+) \| (.*?) \| (\d+) \| (\d+) \| (Yes|No) \|$/gm)];
+ assert(spec&&m&&r3Counts[id]&&keys.length,id+' exact reviewed R3 metadata');
+ r3Ids.push(id);
+ assert.equal(spec.url,m.url);assert.equal(spec.sha256,m.sha256);assert.equal(spec.duration,m.duration);
+ assert.equal(spec.sourceLength,m.source.length);
+ assert.equal(active.lessons.find(l=>l.id===id&&l.module==='listening').audio_asset.source_text,m.source);
+ const expectedKeys=keys.map(k=>[k[1],k[2],Number(k[3]),Number(k[4]),k[5]==='Yes']);
+ assert.deepEqual(Array.from(spec.gaps,g=>Array.from(g)),expectedKeys.map(k=>k.slice(2)),id+' exact reviewed offsets');
+ const mdMasked=section.match(/```text\n([\s\S]*?)\n```/)[1];
+ assert.equal(mdMasked.replace(/\[(G\d+)\]/g,(_,g)=>expectedKeys.find(k=>k[0]===g)[1]),m.source,id+' reviewed source restoration');
+ const right=rights.find(r=>r.asset_path==='public'+m.url);
+ assert.equal(right.release_clearance,'APPROVED');assert.equal(right.sha256,m.sha256);
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public'+m.url))).digest('hex'),m.sha256);
+ assert(dict.dictationPilotEligible(id,m.url));assert(!dict.dictationPilotEligible(id,'/wrong.mp3'));
+ assert.equal(dict.verifiedWholeTrackReplay(id,m.source,m.url),undefined,'R3 full-track only');
+ assert.equal(audio.ORIGINAL_TURN_ASSETS[id],undefined);
+ const all=dict.buildWholeTrackDictationSheet(m.source,id,'focus'),light=dict.buildWholeTrackDictationSheet(m.source,id,'light');
+ assert.deepEqual([light.gaps.length,all.gaps.length],r3Counts[id]);r3Light+=light.gaps.length;r3Extra+=all.gaps.length;
+ for(const [sheet,mode] of [[light,'light'],[all,'focus']]){
+  const k=expectedKeys.filter(x=>mode==='focus'||x[4]);
+  assert.deepEqual(Array.from(sheet.gaps,g=>[g.id,g.answer]),k.map(x=>x.slice(0,2)));
+  const answers=Object.fromEntries(sheet.gaps.map(g=>[g.id,g.answer]));
+  assert.equal(sheet.lines.map(l=>l.parts.map(p=>p.kind==='text'?p.text:answers[p.id]).join('')).join(''),m.source);
+  assert(dict.checkDictationAnswers(sheet,answers).every(x=>x.correct));
+  assert(dict.checkDictationAnswers(sheet,{}).every(x=>!x.correct));
+  assert(dict.checkDictationAnswers(sheet,Object.fromEntries(sheet.gaps.map(g=>[g.id,' '+g.answer.toLowerCase()+' ']))).every(x=>x.correct));
+ }
+ assert.throws(()=>dict.buildWholeTrackDictationSheet('x'+m.source.slice(1),id,'focus'));
+ assert.throws(()=>dict.buildWholeTrackDictationSheet(m.source+' ',id,'light'));
+}
+assert.deepEqual(r3Ids,Object.keys(r3Counts));assert.deepEqual([r3Light,r3Extra],[39,70]);
+const listening=active.lessons.filter(l=>l.module==='listening');
+const allAudio={...manifest,...r3Manifest};
+assert.equal(listening.length,41);
+for(const lesson of listening){
+ const entry=allAudio[lesson.id];
+ const exact=[entry,...(entry?.revisions??[])].find(m=>m?.source===lesson.audio_asset.source_text);
+ assert(exact&&dict.dictationPilotEligible(lesson.id,exact.url),lesson.id+' exact active version audio must resolve via runtime metadata');
+}
+assert.equal(listening.filter(l=>!r3Ids.includes(l.id)).length,33);
+assert.equal(active.lessons.length,265);assert.equal(active.lessons.flatMap(l=>l.activities).length,1678);
+console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R3_REVIEWED_WHOLE_TRACK',new:r3Ids.length,existing:33,total:listening.length,light:r3Light,extra:r3Extra,assetShaExact:true,scoredItemsChanged:0,verifiedReplayAdded:0}));
