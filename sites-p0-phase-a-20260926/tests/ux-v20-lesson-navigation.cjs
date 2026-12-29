@@ -49,3 +49,21 @@ assert.ok(page.includes('onNavigationGuard={registerFoundationNavigationGuard}')
 assert.ok(page.includes('disabled={navigating} onClick={()=>void navigate(n.key)}'),'every sidebar destination uses the serialized route gate');
 assert.ok(source.includes("await confirmLatestDraft(()=>draftRevision.current,()=>saveDraftRef.current())"),'route save confirms the latest edit before leaving');
 console.log('PASS: v20 catalog IDs retained, learner header simplified, bounded versioned lesson prefetch/reuse, nonblocking catalog refresh, safe draft gates.');
+
+// R3.1 navigation: one shared back control for standalone/Unit/embedded routes.
+const speaking=fs.readFileSync(path.join(root,'app/speaking-practice-r31.tsx'),'utf8');
+const pro=fs.readFileSync(path.join(root,'app/pronunciation-formative-r1.tsx'),'utf8');
+assert.ok(source.includes("backLabel={entryMode==='units'?'Back to Unit':'Back to lessons'}"));
+assert.ok(source.includes("onFinish={()=>void backToCatalog()}"));
+assert.ok(speaking.includes('className="secondary-button" disabled={busy} onClick={onFinish}>← {backLabel}'));
+assert.ok(speaking.includes('backLabel="Back to transfer"')&&speaking.includes('onFinish={close}'));
+assert.ok(speaking.includes('opener.current?.focus()')&&speaking.includes('previousStep.current===step||busy'));
+assert.ok(speaking.includes('nav.scrollIntoView')&&speaking.includes('focus({preventScroll:true})'));
+assert.ok(source.includes("attempt.lessonId===current.id&&attempt.version===version"));
+assert.ok(source.includes("const currentSpeakingNotes=(screen==='overview'?currentNotes?.lesson:undefined)??lesson"));
+assert.ok(source.includes("onClick={showPractice}>{editable?'Resume saved practice':'Review saved work'}"));
+assert.ok(source.includes("open(current.id,a,'practice')"));
+assert.ok(source.includes('title:nextSpeaking.title')&&speaking.includes('Next: {next.title}'));
+assert.ok(!speaking.includes('Unscored · weight 0')&&!speaking.includes('className="breadcrumb"'));
+assert.ok(pro.includes('onClick={onBack}>← {backLabel}')&&pro.includes('onClick={onBack}>{backLabel}'));
+console.log('PASS: R3.1 shared navigation, step focus, exact version guard, readable labels and PRO return.');
