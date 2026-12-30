@@ -30,6 +30,13 @@ class Store{p=[];a=new Map();e=new Map();states=new Map();async packages(){retur
  const active=require('../content/active-curriculum.json'),{interactiveReleases}=require('../.sites-runtime/academic-tests/domain/interactive-release.js');
  const latestStore=new Store(),latest=academicService(latestStore,latestStore,'current-owner',interactiveReleases);
  const preview=await latest.preview(active);assert.deepEqual(preview.errors,[]);await latest.importPackage(active,preview.token,true);
+ const listeningScope=active.lessons.filter(l=>l.module==='listening');assert.equal(listeningScope.length,41);
+ for(const target of [...listeningScope,active.lessons.find(l=>l.id==='WRI-C2-05')]){
+  const view=await latest.lesson(target.id,active.schema_version);
+  assert.equal(view.version,active.schema_version);assert.equal(view.lesson.id,target.id);
+  assert.ok(view.audio?.duration>0&&fs.existsSync('public'+view.audio.url),'exact active audio source '+target.id);
+ }
+ console.log('PASS: verified common audio service source for 41 Listening lessons + WRI-C2-05');
  const l=active.lessons.find(l=>l.id==='LIS-A2-07');
  const completeAnswers=Object.fromEntries(l.activities.map(q=>[q.id,q.answer.correct_option_id??q.answer.accepted_answers[0]]));
  const firstId=l.activities[0].id,attempt=await latest.start(l.id,'current-listening-guard');
@@ -38,6 +45,11 @@ class Store{p=[];a=new Map();e=new Map();states=new Map();async packages(){retur
  assert.equal((await latest.catalog()).attempts.find(a=>a.id===attempt.id).status,'started');
  assert.equal((await latestStore.readEvidence({ownerId:'current-owner'})).length,0);
  const token=await latest.play(attempt.id);
+ const beforeBadToken=structuredClone((await latestStore.attempts('current-owner')).find(a=>a.id===attempt.id));
+ for(const invalid of ['',null,'wrong-ticket',123])await assert.rejects(()=>latest.play(attempt.id,invalid),/Playback was not completed/);
+ assert.deepEqual((await latestStore.attempts('current-owner')).find(a=>a.id===attempt.id),beforeBadToken,'invalid completion must not start a new ticket or mark completed');
+ await assert.rejects(()=>latest.play(attempt.id,token.token),/Playback was not completed/);
+
  const originalClock=Date.now;try{Date.now=()=>originalClock()+60000;await latest.play(attempt.id,token.token);}finally{Date.now=originalClock;}
  for(const partial of [Object.fromEntries(Object.entries(completeAnswers).filter(([id])=>id!==firstId)),{...completeAnswers,[firstId]:'  '}]){
   await latest.draft(attempt.id,partial);

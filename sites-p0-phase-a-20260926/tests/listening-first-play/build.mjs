@@ -1,0 +1,4 @@
+import {build} from 'vite';
+import path from 'node:path';
+const root=process.cwd(),output=process.argv[2]??'.sites-runtime/listening-first-play';
+await build({root,configFile:false,publicDir:false,logLevel:'error',define:{'process.env':JSON.stringify({NODE_ENV:'production',NEXT_PUBLIC_LEARNING_RUNTIME:'browser'}),'process.env.NODE_ENV':JSON.stringify('production')},plugins:[{name:'listening-test-only-latency',enforce:'pre',resolveId(id,importer){if(id==='../infrastructure/browser/client-services'&&importer?.endsWith('/app/foundation.tsx'))return path.join(root,'tests/listening-first-play/client-delay.ts')}}],build:{outDir:output,emptyOutDir:true,target:'es2022',minify:false,lib:{entry:path.join(root,'tests/listening-first-play/entry.tsx'),formats:['iife'],name:'SleFirstPlay',fileName:()=> 'bundle.js',cssFileName:'app'}}});
