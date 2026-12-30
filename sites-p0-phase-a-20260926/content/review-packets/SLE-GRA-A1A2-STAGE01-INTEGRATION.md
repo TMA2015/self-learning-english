@@ -1,0 +1,4 @@
+# Grammar A1–A2 Stage 01 — development candidate only
+Base 1.42.1 / 210bc85079f2f314b22e222dfec4e1b5446d235a.
+Owner-supplied Academic PASS for B01 (10 lessons/79 items/8 extensions) and pilot GN03 (7 items): Issue #112 comments 8188572648, 8190314832.
+Exact B01 SHA c9f977f465824d527796b64bc8db51c7971c4c4c2faff5f165c97c9e8f30c819; pilot R1.1 SHA faaf019a15eb3e00bb36068d9b71e917d5fcfd1dfd782f4aad362dcff951c9eb; STAGING SHA 4a9561ad3dc533a9ed667ed5af087e85a08b3a29d3fdd04782e7c5779e5d5ef9. Candidate derived by compose-grammar-stage01.mjs; 265 original records unchanged. Only GN01-Q02 approved editorial clarification. Markdown converted to safe semantic blocks or plain practice text. No new academic verdict asserted on generated JSON. Candidate aliases on integration branch ONLY; not authorized LIVE or merge. GN04/GX09/GN12 held for separate authoring batches; GX18 HOLD.

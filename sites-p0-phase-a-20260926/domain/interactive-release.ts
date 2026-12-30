@@ -8,11 +8,14 @@ import q5Release from '../content/interactive-1.40.1.json';
 import batch01Release from '../content/interactive-1.41.0.json';
 import stage3Release from '../content/interactive-1.42.0.json';
 import authenticityRelease from '../content/interactive-1.42.1.json';
+import grammarStage01 from '../content/interactive-1.43.0.json';
+import grammarFinal from '../content/interactive-1.43.1.json';
+import vocabularyFinal from '../content/interactive-1.43.2.json';
 import type {InteractivePilotBinding,InteractiveBindingInput} from './interactive-pilot-runtime';
 import type {StoredAcademicPackage} from './storage-retention';
 
 export const interactiveRelease=release as unknown as InteractivePilotBinding;
-export const interactiveReleases:readonly InteractivePilotBinding[]=[interactiveRelease,nextRelease as unknown as InteractivePilotBinding,speProRelease as unknown as InteractivePilotBinding,speProUxRelease as unknown as InteractivePilotBinding,phase1Release as unknown as InteractivePilotBinding,phase2Release as unknown as InteractivePilotBinding,q5Release as unknown as InteractivePilotBinding,batch01Release as unknown as InteractivePilotBinding,stage3Release as unknown as InteractivePilotBinding,authenticityRelease as unknown as InteractivePilotBinding];
+export const interactiveReleases:readonly InteractivePilotBinding[]=[interactiveRelease,nextRelease as unknown as InteractivePilotBinding,speProRelease as unknown as InteractivePilotBinding,speProUxRelease as unknown as InteractivePilotBinding,phase1Release as unknown as InteractivePilotBinding,phase2Release as unknown as InteractivePilotBinding,q5Release as unknown as InteractivePilotBinding,batch01Release as unknown as InteractivePilotBinding,stage3Release as unknown as InteractivePilotBinding,authenticityRelease as unknown as InteractivePilotBinding,grammarStage01 as unknown as InteractivePilotBinding,grammarFinal as unknown as InteractivePilotBinding,vocabularyFinal as unknown as InteractivePilotBinding];
 const identities=[
  {version:'1.35.0',packageHash:'67dc9b63743df71b8929e32f3a1ba30ec1274210734273522f692a64fb4d91d9',manifestHash:'10dd4dabb9f62c744b180db554be9750757fb26c964a67407672cb7528b71061'},
  {version:'1.36.0',packageHash:'ece36dafe20cbd5f3c3b43b9f7aca901df3d8a2534ad63cf7b5f62c5939f9d92',manifestHash:'a56c60af70578330096b726a6cf671c008822fe9d492fe79a2532746ced4f25f'},
@@ -23,7 +26,10 @@ const identities=[
  {version:'1.40.1',packageHash:'7322657e67bf55d19e0f8fa16c1bf33f54c499f0ccf4daa003d584f30a5b7013',manifestHash:'eb0814aa1140a176a824f04f8c9c35f49fe4c57a6bf82f7f637695c7df239c31'},
  {version:'1.41.0',packageHash:'98604e785fab60d72f8293ec0d4b1c13e3437efe0b3247f3330c2ac74617401c',manifestHash:'8c38f1ca49c072188f61769e100282f55bc3055293d333c7ed039cebfed4a2e9'},
  {version:'1.42.0',packageHash:'65a8b220d73366bb325ad6389c5558e9f7bcab7d2ad47705308e60f6b1bca541',manifestHash:'15206c67ee18fc7810ba978236b25b7814c151123004fd498a4f3d4f1461ed67'},
- {version:'1.42.1',packageHash:'07964c8198713624375ebfa1347bfa052d78bb9997176a780da761aec646b2a8',manifestHash:'38a316748efab687e45c194d1223b7e81f84fb69336cdb9c0f78eb1142699d51'}
+ {version:'1.42.1',packageHash:'07964c8198713624375ebfa1347bfa052d78bb9997176a780da761aec646b2a8',manifestHash:'38a316748efab687e45c194d1223b7e81f84fb69336cdb9c0f78eb1142699d51'},
+ {version:'1.43.0',packageHash:'273a0ae27ca9fd803349689082cb5cc9bdf37ff3c7ef373ddae8d45bc41d86b8',manifestHash:'bfceb4572b95d96a0774c1314807fc21753f13f3e7ea3e7b1f12d2ce000f0c2d'},
+ {version:'1.43.1',packageHash:'0117e01ce7bdbe6aabc61fdef2b9fa3b2fe0bdbdad4759d96ce4cf47ad16788c',manifestHash:'e7d0d379e5a41cad8b009a5a680032b9fbf9bd51c8a8acd4aba00a051fe2d7ae'},
+ {version:'1.43.2',packageHash:'089f46cd76772fdae9699ff6175f297a4c7c625e4204f8b4bb5f65d985613f57',manifestHash:'f127b32a6f0978e7f718fd49799d02e71664cf47b2722cb111c12facf41b9de9'}
 ] as const;
 type Digest=(value:unknown)=>Promise<string>;
 export async function requireBinding(v:string,hash:string,input:InteractiveBindingInput|undefined,digest:Digest):Promise<InteractivePilotBinding|undefined>{

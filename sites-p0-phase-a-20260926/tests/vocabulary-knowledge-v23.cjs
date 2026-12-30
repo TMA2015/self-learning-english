@@ -1,9 +1,56 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript'),React=require('react');
 const {renderToStaticMarkup}=require('react-dom/server');
-require.extensions['.ts']=require.extensions['.tsx']=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,filename);
+require.extensions['.ts']=require.extensions['.tsx']=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,filename);
 const {VocabularyKnowledgeV23,vocabularyKnowledgeV23Available,normalizeVocabularyRecall}=require('../app/vocabulary-knowledge-v23.tsx');
 const data=require('../content/vocabulary-knowledge-v23.json'),base=require('../content/curriculum-1.28.0-candidate.json');
+// Completion-development delta only. The historic 22-mapping check below remains intact.
+if(process.argv[2]==='--completion'){
+ require.extensions['.css']=()=>{}; // SSR fixture only; actual styles verified in browser.
+ const crypto=require('node:crypto'),delta=require('../content/batches/voc-v23-approved-delta.json'),overlay=require('../content/vocabulary-knowledge-v23-completion.json'),candidate=require('../content/curriculum-1.43.2-candidate.json'),prior=require('../content/curriculum-1.43.1-candidate.json');
+ const {vocabularyCompletionAvailable,normalizeVocabularyCompletionRecall}=require('../app/vocabulary-knowledge-v23.tsx');
+ const {curriculum1KnowledgeAvailable,Curriculum1Knowledge}=require('../app/curriculum1-knowledge.tsx');
+ const {validateSeed,mapSeed}=require('../domain/academic.ts'),{validateContent}=require('../domain/content-model.ts');
+ const {interactiveReleases}=require('../domain/interactive-release.ts'),{academicService,sourceDigest}=require('../application/academic-service.ts');
+ const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts'),{formativePracticeCatalog}=require('../domain/formative-practice-catalog.ts');
+ const oldBytes=fs.readFileSync('content/vocabulary-knowledge-v23.json');
+ assert.equal(crypto.createHash('sha1').update('blob '+oldBytes.length+'\0').update(oldBytes).digest('hex'),'65f8c49441ca405581e53a75a0f3d1a82d063847');
+ assert.deepEqual(overlay.lessons,delta.lessons);assert.deepEqual(candidate,{...prior,schema_version:'1.43.2'});
+ assert.deepEqual(validateSeed(candidate),[]);assert.deepEqual(validateContent(mapSeed(candidate)),[]);
+ const ids=new Set(),voc=candidate.lessons.filter(l=>l.module==='vocabulary');assert.equal(voc.length,32);
+ let total=[0,0,0,0,0,0],primary=0;
+ for(const l of voc){
+  const current={...l,curriculum1Projection:candidate.schema_version},old={...l,curriculum1Projection:prior.schema_version};
+  assert(curriculum1KnowledgeAvailable(current,candidate.schema_version));
+  const d=overlay.lessons[l.id];
+  if(!d){assert(curriculum1KnowledgeAvailable(old,prior.schema_version));continue;}
+  assert(vocabularyCompletionAvailable(current,candidate.schema_version));
+  assert(!vocabularyCompletionAvailable(l,candidate.schema_version));assert(!vocabularyCompletionAvailable(old,candidate.schema_version));
+  for(const v of ['1.28.0','1.28.1','1.42.1','1.43.0','1.43.1','1.99.0'])assert(!vocabularyKnowledgeV23Available({...l,curriculum1Projection:v},v));
+  assert(!curriculum1KnowledgeAvailable(old,prior.schema_version));
+  assert.deepEqual(d.deck.map(x=>x.cardId),d.cards.map(x=>x.id));assert.deepEqual(d.groups.flatMap(x=>x.cardIds),d.cards.map(x=>x.id));
+  for(const item of [...d.cards,...d.recalls,...d.quickChecks]){assert(!ids.has(item.id));ids.add(item.id);}
+  assert(d.cards.every(c=>c.speech.length===2&&c.speech[1]===c.exampleEn));
+  for(const r of d.recalls)if(r.accepted){assert.equal(r.mode,'DETERMINISTIC_UNSCORED');for(const key of r.accepted){assert.equal(normalizeVocabularyCompletionRecall(' '+key.toUpperCase()+' '),key);assert.notEqual(normalizeVocabularyCompletionRecall(key+'!'),key);assert.notEqual(normalizeVocabularyCompletionRecall(key+' x'),key);}total[3]++;}else{assert.equal(r.mode,'OPEN_UNSCORED');assert(r.criteria&&r.model.en);total[4]++;}
+  for(const q of d.quickChecks){assert.equal(q.options.length,3);assert.equal(q.options.filter(o=>o.id===q.key).length,1);assert(q.options.every(o=>o.feedbackEn&&o.feedbackVi))}
+  for(const vi of [false,true]){const html=renderToStaticMarkup(React.createElement(Curriculum1Knowledge,{lesson:current,version:candidate.schema_version,showVi:vi}));assert.equal((html.match(/aria-label="Vocabulary Knowledge v2.3"/g)||[]).length,1);assert.equal((html.match(/class="sle-ms-card sle-voc-card"/g)||[]).length,d.cards.length);assert(html.includes('Original lesson notes')&&html.includes('Lesson notes'));assert.equal(html.includes('lang="vi"'),vi);if(!vi)for(const g of d.groups)assert(!html.includes(g.heading.split(' · ')[1]));assert(!html.includes('Correct choice')&&!html.includes('Self-comparison · no automatic grading'));assert(!html.includes('Vocabulary games'))}
+  total[0]+=d.cards.length;total[1]+=d.recalls.length;total[2]+=d.quickChecks.length;total[5]++;primary+=l.activities.length;
+ }
+ assert.deepEqual(total,[92,20,20,10,10,10]);assert.equal(ids.size,132);assert.equal(primary,72);
+ assert.equal(Object.keys(overlay.lessons).length+Object.keys(data.lessons).length,32);
+ const counts=['cards','recalls','quickChecks'].map(k=>Object.values({...data.lessons,...overlay.lessons}).reduce((n,l)=>n+l[k].length,0));assert.deepEqual(counts,[347,64,64]);
+ assert.deepEqual(require('../content/interactive-1.43.2.json').lessonDigests,require('../content/interactive-1.43.1.json').lessonDigests);
+ (async()=>{
+ const packages=[],attempts=new Map(),owner='synthetic-voc-completion',repo={packages:async()=>packages.slice(),addPackage:async x=>packages.push(x),attempts:async()=>[...attempts.values()],start:async(_,a)=>attempts.set(a.id,a),saveDraft:async(_,id,patch)=>attempts.set(id,{...attempts.get(id),...patch})};
+ const svc=academicService(repo,{},owner,interactiveReleases);
+ let preview=await svc.preview(prior);await svc.importPackage(prior,preview.token,true);
+ const old=await svc.lesson('VOC-A1-05',prior.schema_version),a=await svc.start('VOC-A1-05','voc-completion-old-attempt');await svc.draft(a.id,{'VOC-A1-05-Q1':'A'});const previous=structuredClone([...attempts.values()]);
+ preview=await svc.preview(candidate);assert.deepEqual(preview.errors,[]);assert.deepEqual(preview.counts,{add:0,update:0,skip:291,conflict:0});await svc.importPackage(candidate,preview.token,true);
+ assert.deepEqual([...attempts.values()],previous);assert.deepEqual(await svc.lesson('VOC-A1-05',prior.schema_version),old);const fresh=await svc.lesson('VOC-A1-05',candidate.schema_version);assert.equal(fresh.lesson.curriculum1Projection,candidate.schema_version);assert(fresh.lesson.activities.every(q=>!q.answer&&!q.feedback));
+ const catalog=await svc.catalog();assert.equal(catalog.lessons.length,291);const formative=formativePracticeCatalog(catalog.version);assert.deepEqual(formative,formativePracticeCatalog(prior.schema_version));const guide=unitGuideForCatalog([...catalog.lessons,...formative],catalog.course.sequence,catalog.curriculum1Projection);assert.equal(guide.units.length,60);assert.equal(guide.mappedLessonCount,323);assert.equal(guide.unmappedLessons.length,0);
+ console.log(JSON.stringify({result:'PASS',scope:'Vocabulary completion source SSR and exact-version import',newMappings:10,totalMappings:32,cards:92,recalls:20,quickChecks:20,transfers:10,primaryUnchanged:72,unchangedCanonical:291,oldDraft:'preserved',unitRoutes:323,grammarUnchanged:true}));
+ })().catch(e=>{console.error(e);process.exitCode=1});return;
+}
 const expected=base.lessons.filter(x=>x.module==='vocabulary').map(x=>x.id).sort();
 assert.deepEqual(Object.keys(data.lessons).sort(),expected);assert.equal(expected.length,22);
 let cards=0,recall=0,quick=0,renders=0,deterministic=0,open=0;
@@ -54,3 +101,7 @@ try{
 }finally{delete global.window;delete global.SpeechSynthesisUtterance}
 assert(foundation.includes('vocabularyKnowledgeV23Available(lesson,loadedLessonVersion.current)?<VocabularyKnowledgeV23'));
 console.log(JSON.stringify({gate:'VOCABULARY_V23_SOURCE_SSR',result:'PASS',lessons:22,cards,recall,quick,deterministic,open,renders,scope:'unscored version pinned'}));
+// The existing Vocabulary gate continues to exercise the historic mappings,
+// then the explicitly bound completion when it is the active package.
+if(require('../content/active-release.json').version===require('../content/vocabulary-knowledge-v23-completion.json').sourceVersion)
+ require('node:child_process').execFileSync(process.execPath,[__filename,'--completion'],{stdio:'inherit'});

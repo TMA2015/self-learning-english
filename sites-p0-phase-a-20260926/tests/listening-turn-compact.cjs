@@ -383,5 +383,7 @@ for(const lesson of listening){
  assert(exact&&dict.dictationPilotEligible(lesson.id,exact.url),lesson.id+' exact active version audio must resolve via runtime metadata');
 }
 assert.equal(listening.filter(l=>!r3Ids.includes(l.id)).length,33);
-assert.equal(active.lessons.length,265);assert.equal(active.lessons.flatMap(l=>l.activities).length,1678);
+const acceptedCounts={'1.42.1':[265,1678],'1.42.0':[265,1678],'1.43.0':[276,1764],'1.43.1':[291,1881],'1.43.2':[291,1881]};
+assert.deepEqual([active.lessons.length,active.lessons.flatMap(l=>l.activities).length],acceptedCounts[active.schema_version]);
+if(['1.43.0','1.43.1','1.43.2'].includes(active.schema_version))assert.deepEqual(listening,require('../content/curriculum-1.42.1-candidate.json').lessons.filter(l=>l.module==='listening'));
 console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R3_REVIEWED_WHOLE_TRACK',new:r3Ids.length,existing:33,total:listening.length,light:r3Light,extra:r3Extra,assetShaExact:true,scoredItemsChanged:0,verifiedReplayAdded:0}));

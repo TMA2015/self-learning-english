@@ -3,6 +3,8 @@ import {createElement,type ReactNode} from 'react';
 import {LearningFlow,LearningTimeline,LearningDiagram,type LearningTimelineKind,type LearningDiagramKind} from './learning-visual';
 import type {SeedLesson} from '../domain/academic';
 import {CompactGrammarSelfCheck,type GrammarQuickCheck} from './grammar-a1-02-notes';
+import stage01 from '../content/grammar-knowledge-v23-stage01.json';
+import finalGrammar from '../content/grammar-knowledge-v23-final.json';
 import authored from '../content/grammar-knowledge-v23-wave1.json';
 import wave2 from '../content/grammar-knowledge-v23-wave2-a1.json';
 import wave3b from '../content/grammar-knowledge-v23-wave3b-a2.json';
@@ -15,6 +17,17 @@ type Section={title:string;viTitle:string;step:string|null;blocks?:Block[];quiz?
 type Entry={title:string;baselineExplanation:string;sections:Section[]};
 const LESSONS={...authored.lessons,...wave2.lessons,...wave3b.lessons,...wave3a.lessons,...wave4a.lessons,...wave4b.lessons} as unknown as Record<string,Entry>;
 const VERSION=authored.source_curriculum_version;
+const STAGE_LESSONS=stage01.lessons as unknown as Record<string,Entry>;
+const STAGE_EXTENSIONS=stage01.extensions as unknown as Record<string,Section>;
+export const grammarStage01Version=stage01.sourceVersion;
+export const grammarFinalVersion=finalGrammar.sourceVersion;
+export const isGrammarFinalProjection=(version?:string)=>version===grammarFinalVersion||version==='1.43.2';
+const finalLessons=finalGrammar.lessons as unknown as Record<string,Entry>;
+const finalExtensions=finalGrammar.extensions as unknown as Record<string,Section>;
+const stageEntries=(version:string)=>isGrammarFinalProjection(version)?finalLessons:version===grammarStage01Version?STAGE_LESSONS:undefined;
+const extensionFor=(id:string,version?:string)=>isGrammarFinalProjection(version)?finalExtensions[id]:version===grammarStage01Version?STAGE_EXTENSIONS[id]:undefined;
+export const hasGrammarExtension=(id:string,version:string)=>!!extensionFor(id,version);
+
 // Only two reviewed source blocks with the same two-node SVG structure.
 // Keep the JSON and historical content untouched; derive all words from it.
 const reviewedFlowBlocks=new Map<Block,[string,string,string]>();
@@ -108,10 +121,10 @@ export function grammarKnowledgeV23Baseline(lesson:SeedLesson):string|undefined{
 /** Only the explicitly reviewed version and unchanged source lesson. Historical
  * notes and unknown future versions fall back to their original renderer. */
 export function grammarKnowledgeV23Available(lesson:SeedLesson,version:string){
- const entry=LESSONS[lesson.id];
- return lesson.module==='grammar'&&(version===VERSION||(VERSION==='1.28.0'&&version==='1.28.1'))&&!!entry&&lesson.title===entry.title&&lesson.explanation.en===entry.baselineExplanation;
+ const entry=stageEntries(version)?.[lesson.id]??(stageEntries(version)?undefined:LESSONS[lesson.id]);
+ return lesson.module==='grammar'&&(isGrammarFinalProjection(version)||version===grammarStage01Version||version===VERSION||(VERSION==='1.28.0'&&version==='1.28.1'))&&!!entry&&lesson.title===entry.title&&lesson.explanation.en===entry.baselineExplanation;
 }
-const tags=new Set('div p b span strong td h3 article text li tr h4 path th svg rect circle br ul table thead tbody small polygon em g'.split(' '));
+const tags=new Set('div p b span strong td h3 article text li tr h4 path th svg rect circle br ul table thead tbody small polygon em g s code details summary'.split(' '));
 const aliases:Record<string,string>={class:'className',viewbox:'viewBox',tabindex:'tabIndex','stroke-width':'strokeWidth','font-size':'fontSize','text-anchor':'textAnchor','font-weight':'fontWeight','stroke-dasharray':'strokeDasharray','font-family':'fontFamily'};
 const attrs=new Set('class lang fill role x y stroke aria-label stroke-width font-size d text-anchor scope viewbox viewBox height rx width cx cy r font-weight tabindex points stroke-dasharray font-family'.split(' '));
 /** Closed semantic HTML/SVG vocabulary; no executable markup or URLs. All
@@ -134,14 +147,29 @@ function BlockView({block,showVi}:{block:Block;showVi:boolean}):ReactNode{
  if(block.tag==='br')return createElement('br',props);
  return createElement(block.tag,props,...(block.children??[]).map((child,i)=><BlockView key={i} block={child} showVi={showVi}/>));
 }
-export function GrammarKnowledgeV23({lesson,version,showVi,afterContext}:{lesson:SeedLesson;version:string;showVi:boolean;afterContext?:ReactNode}){
+export function GrammarKnowledgeV23({lesson,version,showVi,afterContext,extensionVersion}:{lesson:SeedLesson;version:string;showVi:boolean;afterContext?:ReactNode;extensionVersion?:string}){
  if(!grammarKnowledgeV23Available(lesson,version))return null;
- const entry=LESSONS[lesson.id];
+ const entry=stageEntries(version)?.[lesson.id]??(stageEntries(version)?undefined:LESSONS[lesson.id]);
+ const extension=extensionFor(lesson.id,extensionVersion??version);
+ if(!entry)return null;
+ const sections=extension?[...entry.sections,extension]:entry.sections;
  return <section className="sle-gra02 sle-grammar-v23" aria-label="Grammar lesson notes" data-grammar-knowledge="v2.3" data-lesson-id={lesson.id}>
-  {entry.sections.map((s,i)=><section className={'sle-gra02-section'+(s.step===null?' sle-gra02-remember':'')} key={i}>
+  {sections.map((s,i)=><section className={'sle-gra02-section'+(s.step===null?' sle-gra02-remember':'')} key={i} data-grammar-extension={s===extension?lesson.id:undefined} tabIndex={s===extension?-1:undefined}>
    {s.step===null?<h3>{s.title}</h3>:<div className="sle-gra02-heading"><span className="sle-gra02-step" aria-hidden="true">{s.step}</span><div><h3>{s.title}</h3>{showVi&&s.viTitle&&<p lang="vi" className="sle-gra02-translation">{s.viTitle}</p>}</div></div>}
    {s.quiz?<CompactGrammarSelfCheck key={lesson.id+'@'+version} items={s.quiz} showVi={showVi}/>:s.blocks?.map((block,k)=><BlockView key={k} block={block} showVi={showVi}/>)}
    {s.title==='How to Use in Context'&&afterContext}
   </section>)}
  </section>;
 }
+
+export function GrammarOptionalExtension({lessonId,version,showVi}:{lessonId:string;version:string;showVi:boolean}){
+ const ext=extensionFor(lessonId,version);
+ if(!ext)return null;
+ return <section className="sle-gra02 sle-grammar-v23"><section className="sle-gra02-section sle-gra02-remember" data-grammar-extension={lessonId} tabIndex={-1}><h3>{ext.title}</h3>{ext.blocks?.map((block,i)=><BlockView key={i} block={block} showVi={showVi}/>)}</section></section>;
+}
+export function GrammarUnitRehearsal({unitId,version,showVi}:{unitId:string;version?:string;showVi:boolean}){
+ const note=isGrammarFinalProjection(version)?(finalGrammar.unitRehearsals as unknown as Record<string,Section>)[unitId]:undefined;
+ if(!note)return null;
+ return <section className="panel sle-gra02" aria-label="Optional Grammar rehearsal"><h3>{note.title}</h3>{note.blocks?.map((block,i)=><BlockView key={i} block={block} showVi={showVi}/>)}</section>;
+}
+export const grammarUnitLinks=(unitId:string,version?:string)=>isGrammarFinalProjection(version)?finalGrammar.unitLinks.filter(x=>x.unit===unitId):[];

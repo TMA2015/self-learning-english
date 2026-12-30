@@ -1,5 +1,6 @@
 'use client';
 import {useMemo} from 'react';
+import {GrammarUnitRehearsal,grammarUnitLinks} from './grammar-knowledge-v23';
 import type {AcademicAttempt} from '../domain/academic';
 import {formativeSupplement} from '../domain/speaking-formative-r31';
 import {isFormativePractice} from '../domain/formative-practice-catalog';
@@ -25,13 +26,14 @@ type Props={
  onSelectUnit:(id:string|null)=>void;
  disabled:boolean;
  onOpenLesson:(lessonId:string,attempt?:AcademicAttempt)=>void;
+ onOpenGrammarNote?:(lessonId:string)=>void;
 };
 /**
  * Dedicated Learn by Units destination.
  * Uses the SAME canonical player, attempts, rubrics and audio as Skill Library.
  * The Unit screen never writes a second learner-progress record.
  */
-export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson}:Props){
+export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson,onOpenGrammarNote}:Props){
  const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder,projectionVersion),[lessons,courseOrder,projectionVersion]);
  const selected=guide.units.find(u=>u.id===selectedId)??null;
  const levelUnits=guide.units.filter(u=>u.level===level);
@@ -112,6 +114,8 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
   </section>}
   {selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')?<section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>Open WRI-C2-05 below. It is the same transfer task, with one saved history and no separate Listening score.</p></section>:<UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion} showVi={showVi}/>}
   {selected.id==='A2-U05'&&formativeSupplement(selected.id,projectionVersion)&&<section className="panel"><h3>Optional Speaking rehearsal</h3><p>Change a confirmed study meeting in Speaking Role-play.</p><button type="button" className="secondary-button" disabled={disabled} onClick={()=>onOpenLesson('SPE-A2-01')}>Open Speaking · change a confirmed study meeting</button></section>}
+  <GrammarUnitRehearsal key={selected.id} unitId={selected.id} version={projectionVersion} showVi={showVi}/>
+  {grammarUnitLinks(selected.id,projectionVersion).filter(l=>lessons.some(x=>x.id===l.lessonId)).map(l=><section key={l.workKey} className="panel"><h3>Optional Grammar note</h3><button type="button" className="secondary-button" disabled={disabled} onClick={()=>onOpenGrammarNote?onOpenGrammarNote(l.lessonId):onOpenLesson(l.lessonId)}>{l.label}</button></section>)}
   <div className="unit-detail-grid">
    <section className="panel unit-lesson-list" aria-label={'Lessons in '+selected.id}>
     <h3>Study in a suggested order</h3>

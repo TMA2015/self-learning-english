@@ -1,9 +1,18 @@
 'use strict';
 // Exact independent-review delta AND service compatibility: no new scope, no real learner data.
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 const args=process.argv.slice(2);
 assert(args.length===0||(args.length===1&&args[0]==='--source-only'),'Invalid authenticity QA mode');
-const {source,manifest}=require('../scripts/active-release.cjs').verifyActiveRelease();
+const {source:activeSource,manifest}=require('../scripts/active-release.cjs').verifyActiveRelease();
+const grammarSuccessor=['1.43.0','1.43.1','1.43.2'].includes(manifest.version);
+const source=grammarSuccessor?require('../content/curriculum-1.42.1-candidate.json'):activeSource;
+if(grammarSuccessor){
+ assert.deepEqual(activeSource.lessons.slice(0,source.lessons.length),source.lessons);
+ assert.deepEqual(activeSource.course.sequence.filter(id=>source.course.sequence.includes(id)),source.course.sequence);
+ assert.deepEqual(activeSource.rubrics,source.rubrics);
+ const counts=['1.43.1','1.43.2'].includes(manifest.version)?[291,1881]:[276,1764];assert.deepEqual([manifest.lessons,manifest.activities],counts);
+}
 const base=require('../content/curriculum-1.42.0-candidate.json'), oldConv=require('../content/speaking-conversation-r1.json');
 const deltaPath=require.resolve('../content/review-packets/SLE_1.0_AUTHENTICITY_20261219_R0_delta.json');
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(deltaPath)).digest('hex'),'22423bc7da55ec5621b167d62c5530927faed1c1032b39162910b4cedefeccc9');
@@ -17,7 +26,7 @@ for(const o of delta.operations){
 assert.equal(touched.size,20);assert.equal(expected.lessons.filter((l,i)=>JSON.stringify(l)!==JSON.stringify(base.lessons[i])).length,19);
 expected.schema_version='1.42.1';conversations.version='1.42.1';conversations.academicPackets.push(delta.packet);
 assert.deepEqual(source,expected);assert.deepEqual(require('../content/speaking-conversation-1.42.1.json'),conversations);
-assert.equal(manifest.version,'1.42.1');assert.equal(manifest.lessons,265);assert.equal(manifest.activities,1678);
+assert.equal(source.schema_version,'1.42.1');assert.equal(source.lessons.length,265);assert.equal(source.lessons.flatMap(l=>l.activities).length,1678);if(!grammarSuccessor)assert.equal(manifest.version,'1.42.1');
 for(const [i,l] of source.lessons.entries()){
  const b=base.lessons[i];assert.equal(l.id,b.id);
  for(const [j,q] of l.activities.entries()){
@@ -28,7 +37,7 @@ for(const [i,l] of source.lessons.entries()){
 }
 const prevBinding=require('../content/interactive-1.42.0.json'),binding=require('../content/interactive-1.42.1.json');
 assert.deepEqual(binding.manifest,{...prevBinding.manifest,baseVersion:'1.42.0',baseDigest:prevBinding.packageDigest,version:'1.42.1'});
-assert.equal(binding.packageDigest,manifest.canonicalSha256);
+if(!grammarSuccessor)assert.equal(binding.packageDigest,manifest.canonicalSha256);else assert.equal(binding.packageDigest,crypto.createHash('sha256').update(JSON.stringify(canonical(source))).digest('hex'));
 // The production authorization preflight precedes the frozen dependency
 // install. Verify the whole reviewed source delta there, then require the
 // runtime contract in the unflagged post-install L3/scoped activation gate.
@@ -104,11 +113,25 @@ const {conversationsFor}=require('../domain/speaking-conversation-pilot.ts');
  assert.match(paused.warning??'',/could not be saved/i);assert.equal((await paused.service.catalog()).version,'1.42.0');
  assert.deepEqual(tight.map,beforeNative);assert.deepEqual(await paused.academic.attempts(runtime.LOCAL_OWNER_ID),beforeAttempts);
  global.window={localStorage:native};
- const upgraded=await runtime.localAcademicRuntime();
- assert.equal(upgraded.warning,undefined);assert.equal((await upgraded.service.catalog()).version,'1.42.1');
+ let upgraded=await runtime.localAcademicRuntime(),explicitRetention=false;
+ // The same 5 MiB native-shaped gate remains mandatory. If a cumulative
+ // package cannot fit two full versions, a warning is NOT a successful install.
+ // Exercise the approved backup-bound Retention V3 route before claiming fit.
+ if(grammarSuccessor&&upgraded.warning){
+  assert.match(upgraded.warning,/could not be saved/i);assert.equal((await upgraded.service.catalog()).version,'1.42.0');assert.deepEqual(native.map,beforeNative);
+  const recovery=require('../infrastructure/browser/local-recovery.ts');
+  const plan=await recovery.previewLocalRetentionV3();assert(plan.upgradeNeeded&&plan.canApply);assert.deepEqual(native.map,beforeNative);
+  const backup=await recovery.exportLocalRecoveryV2();await recovery.verifyLocalRecoveryV2(backup.text);
+  await assert.rejects(()=>recovery.applyLocalRetentionV3(plan.token,backup.text,false),/confirmation/i);assert.deepEqual(native.map,beforeNative);
+  await recovery.applyLocalRetentionV3(plan.token,backup.text,true);explicitRetention=true;
+  upgraded=await runtime.localAcademicRuntime();
+ }
+ assert.equal(upgraded.warning,undefined);assert.equal((await upgraded.service.catalog()).version,manifest.version);
  assert.deepEqual(await upgraded.academic.attempts(runtime.LOCAL_OWNER_ID),beforeAttempts);
- assert.deepEqual((await upgraded.academic.packages()).find(x=>x.version==='1.42.0').source,base);
+ const oldSource=(await upgraded.academic.packages()).find(x=>x.version==='1.42.0');
+ if(explicitRetention){assert(oldSource.archive);assert.deepEqual(oldSource.source.lessons,[base.lessons.find(l=>l.id==='VOC-A1-02')]);assert.deepEqual(oldSource.source.rubrics,base.rubrics);}
+ else assert.deepEqual(oldSource.source,base);
  for(const [k,v] of beforeNative)if(!k.endsWith(':academic:packages'))assert.equal(native.getItem(k),v);
  const installed=new Map(native.map);await runtime.localAcademicRuntime();assert.deepEqual(native.map,installed);
- console.log(JSON.stringify({gate:'AUTHENTICITY_DELTA',result:'PASS',fields:48,lessonsUpdated:19,roleCards:1,preview:preview.counts,unitCount:60,previousDraft:'preserved',mediaAndGuidance:'unchanged',automaticUpgrade:'PASS',quotaFallback:'PASS',reload:'idempotent'}));
+ console.log(JSON.stringify({gate:'AUTHENTICITY_DELTA',result:'PASS',fields:48,lessonsUpdated:19,roleCards:1,preview:preview.counts,unitCount:60,previousDraft:'preserved',mediaAndGuidance:'unchanged',automaticUpgrade:explicitRetention?'PAUSED_SAFELY':'PASS',confirmedRetentionUpgrade:explicitRetention?'PASS':'NOT_NEEDED',quotaFallback:'PASS',reload:'idempotent'}));
 })().catch(e=>{console.error(e);process.exitCode=1});

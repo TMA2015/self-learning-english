@@ -1,11 +1,9 @@
 "use client";
 import {useRef,useState} from 'react';
 import {browserLearningEnabled} from '../infrastructure/browser/client-services';
-import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2,clearLocalEnglishProgress,previewEmptyFoundationDrafts,removeEmptyFoundationDrafts,previewSingleVersion,applySingleVersion} from '../infrastructure/browser/local-recovery';
-import {localAcademicRuntime} from '../infrastructure/browser/local-runtime';
-import {estimateEnglishLocalStorage} from '../infrastructure/browser/lossless-browser-storage';
+import {exportLocalRecoveryV2,verifyLocalRecoveryV2,previewLocalRecoveryV2,restoreLocalRecoveryV2,clearLocalEnglishProgress,previewEmptyFoundationDrafts,removeEmptyFoundationDrafts,previewSingleVersion,applySingleVersion,previewLocalRetentionV3,applyLocalRetentionV3} from '../infrastructure/browser/local-recovery';
 
-type RetentionPreview=Awaited<ReturnType<Awaited<ReturnType<typeof localAcademicRuntime>>['academic']['previewRetention']>>;
+type RetentionPreview=Awaited<ReturnType<typeof previewLocalRetentionV3>>;
 type RecoveryPreview=Awaited<ReturnType<typeof previewLocalRecoveryV2>>;
 type EmptyDraftPreview=Awaited<ReturnType<typeof previewEmptyFoundationDrafts>>;
 function download(text:string,filename:string){
@@ -21,7 +19,8 @@ export function LocalBackupPanel(){
  const [single,setSingle]=useState<Awaited<ReturnType<typeof previewSingleVersion>>|null>(null);
  const singleVerify=useRef<HTMLInputElement>(null);
  const [emptyDrafts,setEmptyDrafts]=useState<EmptyDraftPreview|null>(null);
- const [storageUsage,setStorageUsage]=useState<{utf16Bytes:number;keys:number}|null>(null);
+ const [retentionComplete,setRetentionComplete]=useState(false);
+ const verifiedRetentionText=useRef('');
  const [recoveryText,setRecoveryText]=useState('');
  const [restorePreview,setRestorePreview]=useState<RecoveryPreview|null>(null);
  const [fullBackupExported,setFullBackupExported]=useState(false);
@@ -34,8 +33,7 @@ export function LocalBackupPanel(){
  const verifyInput=useRef<HTMLInputElement>(null);
  const emptyDraftVerifyInput=useRef<HTMLInputElement>(null);
  const restoreInput=useRef<HTMLInputElement>(null);
- const potentialSavings=retention?Math.max(0,retention.estimatedBeforeBytes-retention.estimatedAfterBytes):0;
- const cleanupUseful=potentialSavings>=1024;
+ const cleanupUseful=!!retention?.canApply;
  const notebookSummary=(n:{cards:number;notes:number}|null)=>n?' · Study Notebook: '+n.cards+' saved '+(n.cards===1?'reference':'references')+', '+n.notes+' '+(n.notes===1?'note':'notes'):' · No Study Notebook records in this file';
  if(!browserLearningEnabled())return null;
  async function run(action:()=>Promise<void>){
@@ -47,6 +45,7 @@ export function LocalBackupPanel(){
   await run(async()=>{
    const file=await exportLocalRecoveryV2();
    download(file.text,file.filename);
+   verifiedRetentionText.current='';
    setBackupExpected((JSON.parse(file.text) as {sha256:string}).sha256);
    setFullBackupExported(false);
    setVerifiedBackupName('');setClearPhrase('');
@@ -54,48 +53,49 @@ export function LocalBackupPanel(){
   });
  }
  async function verifyDownloaded(file:File|undefined){
-  setFullBackupExported(false);setVerifiedBackupName('');
+  verifiedRetentionText.current='';setFullBackupExported(false);setVerifiedBackupName('');
   if(!file)return;
   await run(async()=>{
-   const recovered=await verifyLocalRecoveryV2(await file.text());
+   const content=await file.text();
+   const recovered=await verifyLocalRecoveryV2(content);
    if(!backupExpected||recovered.sha256!==backupExpected)
     throw Error('Selected file is not the current downloaded backup. Download a new V2 recovery JSON and verify again.');
+   verifiedRetentionText.current=content;
    setFullBackupExported(true);setVerifiedBackupName(file.name);
    setStatus('Saved recovery file verified against the current export. The selected cleanup or reset can now be confirmed.');
   });
  }
  async function inspect(){
   await run(async()=>{
-   setSingle(null);setEmptyDrafts(null);
-   // Each cleanup session requires a fresh post-preview backup and verification.
-   setBackupExpected('');setFullBackupExported(false);setVerifiedBackupName('');
+   setRetention(null);setSingle(null);setEmptyDrafts(null);setRetentionComplete(false);
+   // Every preview is read-only, including when the bundled install has paused.
+   verifiedRetentionText.current='';setBackupExpected('');setFullBackupExported(false);setVerifiedBackupName('');
    if(verifyInput.current)verifyInput.current.value='';
-   const {academic}=await localAcademicRuntime();
-   const summary=await academic.previewRetention();
+   const summary=await previewLocalRetentionV3();
    setRetention(summary);
-   setStorageUsage(estimateEnglishLocalStorage(window.localStorage));
-   const saving=Math.max(0,summary.estimatedBeforeBytes-summary.estimatedAfterBytes);
-   setStatus(saving<1024
-    ?'Storage analysis complete. No additional curriculum versions can be removed safely. This does NOT mean Safari has room for new work. No data changed.'
-    :'Storage analysis complete. The three safe cleanup steps are below. No data changed.');
+   setStatus(summary.upgradeNeeded
+    ?'Có bản chương trình mới. Xem trước kết hợp học liệu và Retention V3; chưa ghi dữ liệu.'
+    :summary.canApply?'Storage analysis complete. The three safe cleanup steps are below. No data changed.'
+    :'Storage analysis complete. No additional curriculum versions can be removed safely. This does NOT mean Safari has room for new work. No data changed.');
   });
  }
+ function cancelRetention(){
+  setRetention(null);verifiedRetentionText.current='';setFullBackupExported(false);setBackupExpected('');setVerifiedBackupName('');
+  setStatus('Đã hủy. Không thay đổi dữ liệu trình duyệt.');
+ }
  async function compact(){
-  if(!retention||!fullBackupExported||!cleanupUseful)return;
+  if(!retention||!fullBackupExported||!cleanupUseful||!verifiedRetentionText.current)return;
+  if(!window.confirm('Xác nhận Retention V3 trên thiết bị này? Bản đầy đủ của chương trình sau cập nhật và nội dung lịch sử gắn với mọi bài làm, bản nháp sẽ được giữ; chỉ học liệu cũ chưa có bài làm không còn lưu cục bộ. Giữ file Recovery V2 đã xác minh và đóng các tab SLE khác.'))return;
   await run(async()=>{
-   const current=await exportLocalRecoveryV2();
-   if(!backupExpected||(JSON.parse(current.text) as {sha256:string}).sha256!==backupExpected)
-    throw Error('Learner data changed since backup. Download and verify a fresh complete V2 recovery file.');
-   const {academic}=await localAcademicRuntime();
-   await academic.compactRetention(retention.token,true);
-   setRetention(null);setFullBackupExported(false);setBackupExpected('');setVerifiedBackupName('');
-   const checked=await academic.previewRetention();
-   setStatus('Curriculum storage compacted safely. One current full version; '+checked.protectedLessonCount+' historical lessons protected. Saved attempts are unchanged. Keep the downloaded recovery JSON.');
+   const result=await applyLocalRetentionV3(retention.token,verifiedRetentionText.current,true);
+   setRetention(null);verifiedRetentionText.current='';setFullBackupExported(false);setBackupExpected('');setVerifiedBackupName('');
+   setRetentionComplete(result.upgraded);
+   setStatus('Curriculum storage compacted safely. Phiên bản '+result.version+'; '+result.protectedLessonCount+' bài học lịch sử được bảo toàn, '+result.attempts+' lượt làm và Study Notebook không thay đổi. '+(result.upgraded?'Bấm tải lại để mở chương trình mới. ':'')+'Giữ file Recovery V2 đã xác minh.');
   });
  }
  async function inspectSingle(){
   await run(async()=>{
-   setSingle(null);setRetention(null);setEmptyDrafts(null);setBackupExpected('');setFullBackupExported(false);setVerifiedBackupName('');
+   setSingle(null);setRetention(null);setEmptyDrafts(null);verifiedRetentionText.current='';setBackupExpected('');setFullBackupExported(false);setVerifiedBackupName('');
    const result=await previewSingleVersion();setSingle(result);
    setStatus(result.hasChanges?'Single-version preview complete. No data changed.':'This browser already has only the published current curriculum.');
   });
@@ -112,7 +112,7 @@ export function LocalBackupPanel(){
  }
  async function inspectEmptyDrafts(){
   await run(async()=>{
-   setBackupExpected('');setFullBackupExported(false);setVerifiedBackupName('');
+   verifiedRetentionText.current='';setBackupExpected('');setFullBackupExported(false);setVerifiedBackupName('');
    setSingle(null);setRetention(null);setEmptyDrafts(null);
    const result=await previewEmptyFoundationDrafts();
    setEmptyDrafts(result);
@@ -172,40 +172,19 @@ export function LocalBackupPanel(){
    </div>
   </div>
 
-  <div className="sle-storage-section" aria-label="Single-version curriculum conversion">
-   <div className="sle-storage-action-row">
-    <button type="button" className="secondary-button" disabled={busy} onClick={()=>void inspectSingle()}>Chỉ giữ phiên bản hiện hành</button>
-    <p>Giữ nguyên bài làm hiện hành; chuyển kết quả cũ thành số liệu tổng hợp riêng. Bài làm chi tiết và học liệu cũ chỉ còn trong bản sao lưu.</p>
-   </div>
-   {single&&<div className="foundation-storage-inspection sle-storage-preview">
-    <p><strong>Curriculum {single.activeVersion}</strong> · {single.oldVersions.length} phiên bản cũ sẽ bỏ.</p>
-    <p>{single.retainedAttempts} lượt làm hiện hành giữ nguyên · {single.submissions} lượt nộp cũ tổng hợp · {single.drafts} bản nháp cũ bỏ.</p>
-    <p>Dữ liệu JSON ước tính (chưa nén): {Math.ceil(single.estimatedBeforeBytes/1024)} → {Math.ceil(single.estimatedAfterBytes/1024)} KiB. Không phải dung lượng trống thực tế của Safari.</p>
-    {single.hasChanges&&<>
-     <p>Đóng các tab SLE khác. Tải bản Recovery V2, chọn lại đúng tệp vừa tải, sau đó xác nhận chuyển đổi trên thiết bị này.</p>
-     <div className="learning-choices">
-      <button type="button" className="secondary-button" disabled={busy} onClick={()=>void exportComplete()}>1. Tải bản sao lưu</button>
-      <button type="button" className="secondary-button" disabled={busy||!backupExpected} onClick={()=>singleVerify.current?.click()}>2. Xác minh file</button>
-      <button type="button" className="primary-button" disabled={busy||!fullBackupExported} onClick={()=>void convertSingle()}>3. Xác nhận chỉ giữ bản hiện hành</button>
-     </div>
-     <input ref={singleVerify} id="sle-v2-single-verify" className="sle-storage-hidden-file" tabIndex={-1} aria-label="Verify Recovery V2 before single-version conversion" type="file" accept=".json,application/json" disabled={busy||!backupExpected}
-      onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void verifyDownloaded(file)}}/>
-     {verifiedBackupName&&<small role="note">Đã xác minh: {verifiedBackupName}</small>}
-    </>}
-   </div>}
-  </div>
-
   <div className="sle-storage-section" aria-label="Storage cleanup">
    <div className="sle-storage-action-row">
     <button type="button" className="secondary-button" disabled={busy} onClick={()=>void inspect()}>Preview storage cleanup</button>
-    <p><strong>Dọn không mất dữ liệu (tùy chọn khác).</strong> Chỉ xem trước số phiên bản, bài học phải giữ và dung lượng có thể giảm; chưa xóa hoặc sửa bất kỳ dữ liệu nào. Chỉ nên dọn khi có dung lượng thực sự tiết kiệm được.</p>
+    <p><strong>Dọn dung lượng và cập nhật chương trình an toàn (Retention V3).</strong> Xem trước học liệu mới và nội dung lịch sử cần giữ. Không xóa bài làm, bản nháp, điểm hay ghi chú. Chỉ chuyển đổi sau khi xác minh bản sao lưu và xác nhận.</p>
    </div>
 
+   {retentionComplete&&<button type="button" className="primary-button" disabled={busy} onClick={()=>window.location.reload()}>Tải lại chương trình đã cập nhật</button>}
    {retention&&<div className="foundation-storage-inspection sle-storage-preview" aria-label="Storage cleanup preview">
     <h3>Kết quả xem trước</h3>
-    <p><strong>Curriculum hiện tại:</strong> {retention.activeVersion}. Số phiên bản đang có: {retention.beforeVersions.length}; cần giữ: {retention.retainedVersions.length}. Bài học lịch sử gắn với bài làm: {retention.protectedLessonCount}.</p>
-    <p><strong>Dung lượng curriculum ước tính:</strong> {Math.ceil(retention.estimatedBeforeBytes/1024)} → {Math.ceil(retention.estimatedAfterBytes/1024)} KiB; có thể giảm khoảng {Math.round(potentialSavings/1024)} KiB. Đây là mức giảm nguồn bài học cũ, <strong>không phải dung lượng trống của Safari</strong>.</p>
-    {storageUsage&&<p><strong>Tổng lưu trữ English hiện tại (ước tính UTF-16):</strong> {Math.ceil(storageUsage.utf16Bytes/1024)} KiB qua {storageUsage.keys} khóa. Giới hạn thực tế tùy Safari và thiết bị; dung lượng này không tính các website khác. Khi không thể lưu bài mới, giữ bản sao lưu V2 và không xóa dữ liệu Safari.</p>}
+    <p><strong>Curriculum hiện tại:</strong> {retention.currentVersion}. <strong>Phiên bản sau cập nhật:</strong> {retention.targetVersion}. {retention.attempts} lượt làm được giữ nguyên; {retention.protectedLessonCount} bài học lịch sử gắn với bài làm được bảo toàn.</p>
+    <p>{retention.beforeVersions.length} phiên bản đang lưu → {retention.retainedVersions.length} phiên bản cần giữ. {retention.omittedHistoricalLessons} bản nội dung bài học cũ không có bài làm sẽ không còn lưu cục bộ; vẫn có trong file Recovery V2 gốc.</p>
+    <p><strong>Tổng lưu trữ English ước tính sau mã hóa UTF-16:</strong> {Math.ceil(retention.beforeBytes/1024)} → {Math.ceil(retention.afterBytes/1024)} KiB (bao gồm phiên bản chương trình mới nếu có). Đây <strong>không phải dung lượng trống của Safari</strong>. Nếu thiết bị vẫn thiếu chỗ, hệ thống sẽ giữ dữ liệu cũ.</p>
+    {retention.upgradeNeeded&&<p role="note">Thiết bị có thể chưa tiết kiệm được dung lượng khi chỉ dọn bản hiện tại. Bước này ghép bản chương trình mới với nội dung lịch sử cần giữ và ghi một lần sau xác nhận, không ghi tạm hai bản đầy đủ.</p>}
     {!cleanupUseful
      ?<p className="sle-storage-no-savings" role="note"><strong>Không thể giảm thêm học liệu theo cách này:</strong> Những phiên bản/bài học cũ vẫn cần để mở các bài đã làm. <strong>Không có nghĩa thiết bị còn đủ chỗ để lưu bài mới.</strong> Việc nén không mất dữ liệu sẽ được áp dụng khi hệ thống ghi/khôi phục nội dung; giữ bản sao lưu V2 bên ngoài Safari.</p>
      :<div className="sle-cleanup-steps" aria-label="Three safe cleanup steps">
@@ -226,9 +205,33 @@ export function LocalBackupPanel(){
        <div className="sle-cleanup-step">
         <button type="button" className="secondary-button" disabled={busy||!fullBackupExported}
          onClick={()=>void compact()}>3. Confirm compact storage</button>
-        <p>Chỉ có thể xác nhận sau khi bước 2 kiểm tra thành công. Giữ nguyên tất cả bài làm, điểm số và nội dung lịch sử cần thiết.</p>
+        <button type="button" className="text-button" disabled={busy} onClick={cancelRetention}>Hủy xem trước</button>
+        <p>Chỉ có thể xác nhận sau khi bước 2 kiểm tra thành công. Giữ nguyên tất cả bài làm, điểm số và nội dung lịch sử cần thiết. Đóng các tab SLE khác trước khi xác nhận.</p>
        </div>
       </div>}
+   </div>}
+  </div>
+
+  <div className="sle-storage-section" aria-label="Single-version curriculum conversion">
+   <div className="sle-storage-action-row">
+    <button type="button" className="secondary-button" disabled={busy} onClick={()=>void inspectSingle()}>Chỉ giữ phiên bản hiện hành</button>
+    <p>Giữ nguyên bài làm hiện hành; chuyển kết quả cũ thành số liệu tổng hợp riêng. Bài làm chi tiết và học liệu cũ chỉ còn trong bản sao lưu.</p>
+   </div>
+   {single&&<div className="foundation-storage-inspection sle-storage-preview">
+    <p><strong>Curriculum {single.activeVersion}</strong> · {single.oldVersions.length} phiên bản cũ sẽ bỏ.</p>
+    <p>{single.retainedAttempts} lượt làm hiện hành giữ nguyên · {single.submissions} lượt nộp cũ tổng hợp · {single.drafts} bản nháp cũ bỏ.</p>
+    <p>Dữ liệu JSON ước tính (chưa nén): {Math.ceil(single.estimatedBeforeBytes/1024)} → {Math.ceil(single.estimatedAfterBytes/1024)} KiB. Không phải dung lượng trống thực tế của Safari.</p>
+    {single.hasChanges&&<>
+     <p>Đóng các tab SLE khác. Tải bản Recovery V2, chọn lại đúng tệp vừa tải, sau đó xác nhận chuyển đổi trên thiết bị này.</p>
+     <div className="learning-choices">
+      <button type="button" className="secondary-button" disabled={busy} onClick={()=>void exportComplete()}>1. Tải bản sao lưu</button>
+      <button type="button" className="secondary-button" disabled={busy||!backupExpected} onClick={()=>singleVerify.current?.click()}>2. Xác minh file</button>
+      <button type="button" className="primary-button" disabled={busy||!fullBackupExported} onClick={()=>void convertSingle()}>3. Xác nhận chỉ giữ bản hiện hành</button>
+     </div>
+     <input ref={singleVerify} id="sle-v2-single-verify" className="sle-storage-hidden-file" tabIndex={-1} aria-label="Verify Recovery V2 before single-version conversion" type="file" accept=".json,application/json" disabled={busy||!backupExpected}
+      onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void verifyDownloaded(file)}}/>
+     {verifiedBackupName&&<small role="note">Đã xác minh: {verifiedBackupName}</small>}
+    </>}
    </div>}
   </div>
 
@@ -297,7 +300,7 @@ export function LocalBackupPanel(){
    </div>}
   </div>
 
-  <p className="muted sle-storage-footnote">Các bài học mới được thêm tự động khi trình duyệt đủ chỗ. Nếu sau này có bản học liệu mới, chỉ chuyển đổi lịch sử khi anh xác nhận lại; không tự xóa bài làm. Nếu cập nhật bị chặn do thiếu dung lượng, tiến độ cũ phải được giữ nguyên; không xóa dữ liệu trang web để thử lại. Bản JSON tham chiếu cũ không khôi phục được nguồn bài lịch sử nên không còn là lựa chọn sao lưu chính.</p>
+  <p className="muted sle-storage-footnote">Các bài học mới được thêm tự động khi trình duyệt đủ chỗ. Sau khi bật Retention V3, các bản cập nhật tiếp theo áp dụng cùng cách giữ học liệu lịch sử gắn với bài làm; không tự xóa bài làm. Nếu chưa bật, trình duyệt chỉ cập nhật khi đủ chỗ. Nếu cập nhật bị chặn do thiếu dung lượng, tiến độ cũ phải được giữ nguyên; không xóa dữ liệu trang web để thử lại. Bản JSON tham chiếu cũ không khôi phục được nguồn bài lịch sử nên không còn là lựa chọn sao lưu chính.</p>
   {status&&<p role="status" aria-live="polite" className="sle-storage-status">{status}</p>}
  </section>;
 }

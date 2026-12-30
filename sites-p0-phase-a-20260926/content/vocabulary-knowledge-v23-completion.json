@@ -1,0 +1,2768 @@
+{
+  "sourceVersion": "1.43.2",
+  "packageDigest": "089f46cd76772fdae9699ff6175f297a4c7c625e4204f8b4bb5f65d985613f57",
+  "lessons": {
+    "VOC-A1-05": {
+      "goal": {
+        "en": "Choose a food or drink chunk and name the amount correctly. Ask politely.",
+        "vi": "Chọn cụm chỉ đồ ăn, thức uống và lượng phù hợp; hỏi lịch sự."
+      },
+      "context": {
+        "en": "At a school picnic, helpers are packing individual snacks and drinks.",
+        "vi": "Ở buổi dã ngoại của trường, các bạn chuẩn bị đồ ăn nhẹ và đồ uống."
+      },
+      "notice": {
+        "en": "Learn the whole chunk. Use of after the container or portion. Change the container word for more than one. Ask about price only if you need that information.",
+        "vi": "Học cả cụm. Dùng of sau vật đựng/phần ăn. Đổi vật đựng sang số nhiều khi cần; chỉ hỏi giá nếu chưa biết."
+      },
+      "worked": {
+        "en": "There are two closed containers of water and one serving of soup. Say two bottles of water and a bowl of soup. Bottles tells us how many containers, not how much water in litres.",
+        "vi": "Có hai chai nước và một bát súp. Nói two bottles of water và a bowl of soup; bottles chỉ số chai, không phải số lít."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "A helper is putting snacks on a table. You want a cup of tea and two slices of bread. Ask politely in one sentence.",
+          "vi": "Bạn muốn một tách trà và hai lát bánh mì. Yêu cầu lịch sự."
+        },
+        "criteria": "Name both items, correct plural slices and polite wording.",
+        "model": {
+          "en": "Can I have a cup of tea and two slices of bread, please?",
+          "vi": "Cho mình một tách trà và hai lát bánh mì được không?"
+        }
+      },
+      "groups": [
+        {
+          "heading": "Items and portions · Món và phần ăn",
+          "cardIds": [
+            "VOC-A1-05-CARD-01",
+            "VOC-A1-05-CARD-02",
+            "VOC-A1-05-CARD-03",
+            "VOC-A1-05-CARD-04",
+            "VOC-A1-05-CARD-05",
+            "VOC-A1-05-CARD-06",
+            "VOC-A1-05-CARD-07"
+          ]
+        },
+        {
+          "heading": "Useful requests · Yêu cầu",
+          "cardIds": [
+            "VOC-A1-05-CARD-08",
+            "VOC-A1-05-CARD-09",
+            "VOC-A1-05-CARD-10"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "a sandwich / an apple",
+          "meaningEn": "one food item",
+          "meaningVi": "một bánh mì kẹp / một quả táo",
+          "exampleEn": "I packed an apple for later.",
+          "speech": [
+            "a sandwich / an apple",
+            "I packed an apple for later."
+          ],
+          "id": "VOC-A1-05-CARD-01"
+        },
+        {
+          "term": "a bowl of soup",
+          "meaningEn": "a serving in a bowl",
+          "meaningVi": "một bát súp",
+          "exampleEn": "There is a bowl of soup on the lunch table.",
+          "speech": [
+            "a bowl of soup",
+            "There is a bowl of soup on the lunch table."
+          ],
+          "id": "VOC-A1-05-CARD-02"
+        },
+        {
+          "term": "a cup of tea",
+          "meaningEn": "tea served in a cup",
+          "meaningVi": "một tách trà",
+          "exampleEn": "Grandpa made a cup of tea.",
+          "speech": [
+            "a cup of tea",
+            "Grandpa made a cup of tea."
+          ],
+          "id": "VOC-A1-05-CARD-03"
+        },
+        {
+          "term": "a glass of milk",
+          "meaningEn": "milk served in a glass",
+          "meaningVi": "một cốc sữa",
+          "exampleEn": "Would you like a glass of milk?",
+          "speech": [
+            "a glass of milk",
+            "Would you like a glass of milk?"
+          ],
+          "id": "VOC-A1-05-CARD-04"
+        },
+        {
+          "term": "a bottle of water",
+          "meaningEn": "water in a bottle",
+          "meaningVi": "một chai nước",
+          "exampleEn": "Put a bottle of water in your bag.",
+          "speech": [
+            "a bottle of water",
+            "Put a bottle of water in your bag."
+          ],
+          "id": "VOC-A1-05-CARD-05"
+        },
+        {
+          "term": "a slice of bread",
+          "meaningEn": "one piece cut from a loaf",
+          "meaningVi": "một lát bánh mì",
+          "exampleEn": "She toasted a slice of bread.",
+          "speech": [
+            "a slice of bread",
+            "She toasted a slice of bread."
+          ],
+          "id": "VOC-A1-05-CARD-06"
+        },
+        {
+          "term": "two bottles of water",
+          "meaningEn": "two separate containers",
+          "meaningVi": "hai chai nước",
+          "exampleEn": "We shared two bottles of water.",
+          "speech": [
+            "two bottles of water",
+            "We shared two bottles of water."
+          ],
+          "id": "VOC-A1-05-CARD-07"
+        },
+        {
+          "term": "Can I have ... , please?",
+          "meaningEn": "ask for an item politely",
+          "meaningVi": "cho mình ... được không?",
+          "exampleEn": "Can I have some fruit, please?",
+          "speech": [
+            "Can I have ... , please?",
+            "Can I have some fruit, please?"
+          ],
+          "id": "VOC-A1-05-CARD-08"
+        },
+        {
+          "term": "I'd like ... , please.",
+          "meaningEn": "a polite way to say what you want",
+          "meaningVi": "mình muốn ...",
+          "exampleEn": "I'd like a sandwich, please.",
+          "speech": [
+            "I'd like ... , please.",
+            "I'd like a sandwich, please."
+          ],
+          "id": "VOC-A1-05-CARD-09"
+        },
+        {
+          "term": "How much is ... ? / How much are ... ?",
+          "meaningEn": "ask the price of one item or more than one",
+          "meaningVi": "... bao nhiêu tiền?",
+          "exampleEn": "How much are these two drinks?",
+          "speech": [
+            "How much is ... ? / How much are ... ?",
+            "How much are these two drinks?"
+          ],
+          "id": "VOC-A1-05-CARD-10"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-A1-05-CARD-01",
+          "front": "a sandwich / an apple"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-02",
+          "front": "a bowl of soup"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-03",
+          "front": "a cup of tea"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-04",
+          "front": "a glass of milk"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-05",
+          "front": "a bottle of water"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-06",
+          "front": "a slice of bread"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-07",
+          "front": "two bottles of water"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-08",
+          "front": "Can I have ... , please?"
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-09",
+          "front": "I'd like ... , please."
+        },
+        {
+          "cardId": "VOC-A1-05-CARD-10",
+          "front": "How much is ... ? / How much are ... ?"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "cup"
+          ],
+          "prompt": "Recall the missing container in the lesson phrase “a ___ of tea”: one word beginning with c, a small handled vessel.",
+          "hint": "",
+          "model": {
+            "en": "cup",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Một từ chỉ tách có quai.",
+          "id": "VOC-A1-05-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "You are at home. You want a drink in a glass. Ask a family member politely.",
+          "hint": "",
+          "model": {
+            "en": "Can I have a glass of water, please?",
+            "vi": ""
+          },
+          "criteria": "Include a natural drink request and a glass/container if useful. Other drinks are valid.",
+          "vi": "Xin đồ uống trong cốc.",
+          "id": "VOC-A1-05-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "Four guests each have a cup of tea. Which phrase names all the servings?",
+          "key": "B",
+          "options": [
+            {
+              "id": "A",
+              "text": "four tea",
+              "feedbackEn": "This does not use the requested container phrase.",
+              "feedbackVi": "Không dùng cụm vật đựng được yêu cầu."
+            },
+            {
+              "id": "B",
+              "text": "four cups of tea",
+              "feedbackEn": "Cups is plural after four.",
+              "feedbackVi": "Cups ở số nhiều sau four."
+            },
+            {
+              "id": "C",
+              "text": "four cup of tea",
+              "feedbackEn": "Use the plural cups.",
+              "feedbackVi": "Dùng cups số nhiều."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-A1-05-QC-01"
+        },
+        {
+          "prompt": "The price is printed clearly on the menu and you have decided you want a sandwich. What is the useful next phrase?",
+          "key": "C",
+          "options": [
+            {
+              "id": "A",
+              "text": "How much is the sandwich?",
+              "feedbackEn": "This asks for a price you already know.",
+              "feedbackVi": "Câu này hỏi giá đã biết."
+            },
+            {
+              "id": "B",
+              "text": "I can make a sandwich.",
+              "feedbackEn": "This describes ability, not a request.",
+              "feedbackVi": "Nói khả năng, không phải yêu cầu."
+            },
+            {
+              "id": "C",
+              "text": "I'd like a sandwich, please.",
+              "feedbackEn": "This makes the polite request.",
+              "feedbackVi": "Đây là yêu cầu lịch sự."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-A1-05-QC-02"
+        }
+      ]
+    },
+    "VOC-A1-06": {
+      "goal": {
+        "en": "Use natural hobby chunks and tell enjoyment apart from ability.",
+        "vi": "Dùng cụm sở thích tự nhiên; phân biệt thích và có thể."
+      },
+      "context": {
+        "en": "A library club makes a display of activities for the holidays.",
+        "vi": "Câu lạc bộ thư viện giới thiệu hoạt động nghỉ hè."
+      },
+      "notice": {
+        "en": "Learn verb + activity as a chunk; play chess, go cycling, take photos. Like doing or like to do may both be natural; can + base verb describes ability.",
+        "vi": "Học cả cụm động từ + hoạt động; like doing/like to do đều có thể đúng; can + động từ nguyên mẫu nói khả năng."
+      },
+      "worked": {
+        "en": "Tess enjoys drawing but cannot play chess yet. “I like drawing pictures. I can’t play chess yet.” The first is about enjoyment; the second is about ability.",
+        "vi": "Tess thích vẽ nhưng chưa biết chơi cờ. Hai câu nói về sở thích và khả năng khác nhau."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "A friend wants ideas for a rainy afternoon. Suggest two indoor hobbies and say which one you like.",
+          "vi": "Gợi ý hai sở thích trong nhà ngày mưa và nói mình thích hoạt động nào."
+        },
+        "criteria": "Use two natural activity chunks and a clear preference; many answers are acceptable.",
+        "model": {
+          "en": "We can read books or play chess. I like reading books.",
+          "vi": "Chúng ta có thể đọc sách hoặc chơi cờ. Mình thích đọc sách."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Activities · Hoạt động",
+          "cardIds": [
+            "VOC-A1-06-CARD-01",
+            "VOC-A1-06-CARD-02",
+            "VOC-A1-06-CARD-03",
+            "VOC-A1-06-CARD-04",
+            "VOC-A1-06-CARD-05",
+            "VOC-A1-06-CARD-06",
+            "VOC-A1-06-CARD-07"
+          ]
+        },
+        {
+          "heading": "Enjoyment and ability · Sở thích và khả năng",
+          "cardIds": [
+            "VOC-A1-06-CARD-08",
+            "VOC-A1-06-CARD-09"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "play football / play chess",
+          "meaningEn": "take part in a sport or game",
+          "meaningVi": "chơi bóng đá / cờ vua",
+          "exampleEn": "We play chess during the lunch break.",
+          "speech": [
+            "play football / play chess",
+            "We play chess during the lunch break."
+          ],
+          "id": "VOC-A1-06-CARD-01"
+        },
+        {
+          "term": "play the guitar",
+          "meaningEn": "make music with a guitar",
+          "meaningVi": "chơi đàn ghi-ta",
+          "exampleEn": "My dad plays the guitar at weekends.",
+          "speech": [
+            "play the guitar",
+            "My dad plays the guitar at weekends."
+          ],
+          "id": "VOC-A1-06-CARD-02"
+        },
+        {
+          "term": "go swimming / go cycling",
+          "meaningEn": "do an activity for exercise or fun",
+          "meaningVi": "đi bơi / đi xe đạp",
+          "exampleEn": "They go cycling on quiet paths.",
+          "speech": [
+            "go swimming / go cycling",
+            "They go cycling on quiet paths."
+          ],
+          "id": "VOC-A1-06-CARD-03"
+        },
+        {
+          "term": "draw pictures",
+          "meaningEn": "make pictures with a pencil or pen",
+          "meaningVi": "vẽ tranh",
+          "exampleEn": "I draw pictures of plants.",
+          "speech": [
+            "draw pictures",
+            "I draw pictures of plants."
+          ],
+          "id": "VOC-A1-06-CARD-04"
+        },
+        {
+          "term": "take photos",
+          "meaningEn": "make photographs",
+          "meaningVi": "chụp ảnh",
+          "exampleEn": "We take photos of our models.",
+          "speech": [
+            "take photos",
+            "We take photos of our models."
+          ],
+          "id": "VOC-A1-06-CARD-05"
+        },
+        {
+          "term": "listen to music",
+          "meaningEn": "hear music on purpose",
+          "meaningVi": "nghe nhạc",
+          "exampleEn": "I listen to music on the way home.",
+          "speech": [
+            "listen to music",
+            "I listen to music on the way home."
+          ],
+          "id": "VOC-A1-06-CARD-06"
+        },
+        {
+          "term": "read comics / read books",
+          "meaningEn": "follow written stories or information",
+          "meaningVi": "đọc truyện tranh / sách",
+          "exampleEn": "My cousin reads books before sleep.",
+          "speech": [
+            "read comics / read books",
+            "My cousin reads books before sleep."
+          ],
+          "id": "VOC-A1-06-CARD-07"
+        },
+        {
+          "term": "like doing something",
+          "meaningEn": "enjoy an activity",
+          "meaningVi": "thích làm gì",
+          "exampleEn": "I like making paper models.",
+          "speech": [
+            "like doing something",
+            "I like making paper models."
+          ],
+          "id": "VOC-A1-06-CARD-08"
+        },
+        {
+          "term": "can do something",
+          "meaningEn": "be able to do it",
+          "meaningVi": "có thể làm gì",
+          "exampleEn": "She can play football.",
+          "speech": [
+            "can do something",
+            "She can play football."
+          ],
+          "id": "VOC-A1-06-CARD-09"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-A1-06-CARD-01",
+          "front": "play football / play chess"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-02",
+          "front": "play the guitar"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-03",
+          "front": "go swimming / go cycling"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-04",
+          "front": "draw pictures"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-05",
+          "front": "take photos"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-06",
+          "front": "listen to music"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-07",
+          "front": "read comics / read books"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-08",
+          "front": "like doing something"
+        },
+        {
+          "cardId": "VOC-A1-06-CARD-09",
+          "front": "can do something"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "take photos"
+          ],
+          "prompt": "Use the exact lesson chunk for making photographs. Write two words: “___ ___”.",
+          "hint": "",
+          "model": {
+            "en": "take photos",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Điền cụm hai từ chỉ chụp ảnh.",
+          "id": "VOC-A1-06-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "Describe one hobby you like and one thing you can do. Use different verbs if appropriate.",
+          "hint": "",
+          "model": {
+            "en": "I like reading books, and I can draw pictures.",
+            "vi": ""
+          },
+          "criteria": "Use natural chunks; do not assume someone likes an activity just because they can do it.",
+          "vi": "Nói một sở thích và một khả năng.",
+          "id": "VOC-A1-06-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "Your friend knows how to play chess but says it is not enjoyable. Which version keeps both facts?",
+          "key": "A",
+          "options": [
+            {
+              "id": "A",
+              "text": "She can play chess, but she does not like playing it.",
+              "feedbackEn": "Can indicates ability; does not like indicates enjoyment.",
+              "feedbackVi": "Giữ khả năng và sở thích."
+            },
+            {
+              "id": "B",
+              "text": "She likes chess, but she cannot play.",
+              "feedbackEn": "This reverses both facts.",
+              "feedbackVi": "Đảo ngược hai sự việc."
+            },
+            {
+              "id": "C",
+              "text": "She likes playing chess.",
+              "feedbackEn": "This contradicts the stated preference.",
+              "feedbackVi": "Trái với sở thích đã cho."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-A1-06-QC-01"
+        },
+        {
+          "prompt": "A person spends time with novels, not a camera. Which activity fits?",
+          "key": "B",
+          "options": [
+            {
+              "id": "A",
+              "text": "take photos",
+              "feedbackEn": "This involves a camera or similar device.",
+              "feedbackVi": "Đây là chụp ảnh."
+            },
+            {
+              "id": "B",
+              "text": "read books",
+              "feedbackEn": "Novels are books you read.",
+              "feedbackVi": "Tiểu thuyết là sách để đọc."
+            },
+            {
+              "id": "C",
+              "text": "play the guitar",
+              "feedbackEn": "This is a musical activity.",
+              "feedbackVi": "Đây là chơi nhạc."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-A1-06-QC-02"
+        }
+      ]
+    },
+    "VOC-A1-07": {
+      "goal": {
+        "en": "Describe appearance or behaviour using the evidence you have.",
+        "vi": "Mô tả ngoại hình hoặc hành vi dựa trên thông tin đã biết."
+      },
+      "context": {
+        "en": "A friend looks for a character in a drawing of a festival.",
+        "vi": "Một bạn cần nhận ra nhân vật trong tranh lễ hội."
+      },
+      "notice": {
+        "en": "Use is/are for adjectives, has/have for hair, wears/is wearing for glasses. A single observation does not prove a habit or someone’s character.",
+        "vi": "Dùng is/are với tính từ, has/have với tóc, wears/is wearing với kính. Một quan sát không chứng minh thói quen hay tính cách."
+      },
+      "worked": {
+        "en": "A drawing shows a person with curly hair helping someone carry a box. “She has curly hair” helps identify her; “She is helping someone” reports the action. Hair does not tell us her character.",
+        "vi": "Tranh có người tóc xoăn đang giúp bê hộp. Tóc giúp nhận diện, hành động cho biết việc đang làm; ngoại hình không nói lên tính cách."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "Imagine a character with straight hair and a tall figure who helps someone find a seat. Give one appearance detail and one behaviour detail.",
+          "vi": "Tưởng tượng nhân vật tóc thẳng, cao, giúp người khác tìm ghế. Nêu ngoại hình và hành vi."
+        },
+        "criteria": "Choose facts and distinguish appearance from helpful action.",
+        "model": {
+          "en": "The character is tall and has straight hair. The character is helpful.",
+          "vi": "Nhân vật cao, tóc thẳng và hay giúp đỡ trong tình huống này."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Appearance · Ngoại hình",
+          "cardIds": [
+            "VOC-A1-07-CARD-01",
+            "VOC-A1-07-CARD-02",
+            "VOC-A1-07-CARD-03",
+            "VOC-A1-07-CARD-04",
+            "VOC-A1-07-CARD-05"
+          ]
+        },
+        {
+          "heading": "Behaviour · Hành vi",
+          "cardIds": [
+            "VOC-A1-07-CARD-06",
+            "VOC-A1-07-CARD-07",
+            "VOC-A1-07-CARD-08",
+            "VOC-A1-07-CARD-09",
+            "VOC-A1-07-CARD-10"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "tall / short",
+          "meaningEn": "height of a person",
+          "meaningVi": "cao / thấp",
+          "exampleEn": "The two figures are tall and short.",
+          "speech": [
+            "tall / short",
+            "The two figures are tall and short."
+          ],
+          "id": "VOC-A1-07-CARD-01"
+        },
+        {
+          "term": "long hair / short hair",
+          "meaningEn": "length of hair",
+          "meaningVi": "tóc dài / tóc ngắn",
+          "exampleEn": "Pat has long hair.",
+          "speech": [
+            "long hair / short hair",
+            "Pat has long hair."
+          ],
+          "id": "VOC-A1-07-CARD-02"
+        },
+        {
+          "term": "curly hair / straight hair",
+          "meaningEn": "hair with curls / without curls",
+          "meaningVi": "tóc xoăn / tóc thẳng",
+          "exampleEn": "My aunt has straight hair.",
+          "speech": [
+            "curly hair / straight hair",
+            "My aunt has straight hair."
+          ],
+          "id": "VOC-A1-07-CARD-03"
+        },
+        {
+          "term": "wear glasses",
+          "meaningEn": "have glasses on, usually or habitually",
+          "meaningVi": "đeo kính",
+          "exampleEn": "My uncle wears glasses for reading.",
+          "speech": [
+            "wear glasses",
+            "My uncle wears glasses for reading."
+          ],
+          "id": "VOC-A1-07-CARD-04"
+        },
+        {
+          "term": "is wearing glasses",
+          "meaningEn": "has glasses on right now",
+          "meaningVi": "đang đeo kính",
+          "exampleEn": "In the photo, I am wearing glasses.",
+          "speech": [
+            "is wearing glasses",
+            "In the photo, I am wearing glasses."
+          ],
+          "id": "VOC-A1-07-CARD-05"
+        },
+        {
+          "term": "friendly",
+          "meaningEn": "pleasant towards other people",
+          "meaningVi": "thân thiện",
+          "exampleEn": "They gave us a friendly welcome.",
+          "speech": [
+            "friendly",
+            "They gave us a friendly welcome."
+          ],
+          "id": "VOC-A1-07-CARD-06"
+        },
+        {
+          "term": "helpful",
+          "meaningEn": "willing to help",
+          "meaningVi": "hay giúp đỡ",
+          "exampleEn": "The volunteer was helpful when I lost my way.",
+          "speech": [
+            "helpful",
+            "The volunteer was helpful when I lost my way."
+          ],
+          "id": "VOC-A1-07-CARD-07"
+        },
+        {
+          "term": "quiet",
+          "meaningEn": "not making much noise or talking much",
+          "meaningVi": "yên lặng / ít nói",
+          "exampleEn": "The room became quiet during the story.",
+          "speech": [
+            "quiet",
+            "The room became quiet during the story."
+          ],
+          "id": "VOC-A1-07-CARD-08"
+        },
+        {
+          "term": "funny",
+          "meaningEn": "making people laugh in this sense",
+          "meaningVi": "hài hước",
+          "exampleEn": "That was a funny story.",
+          "speech": [
+            "funny",
+            "That was a funny story."
+          ],
+          "id": "VOC-A1-07-CARD-09"
+        },
+        {
+          "term": "kind",
+          "meaningEn": "caring about others",
+          "meaningVi": "tử tế",
+          "exampleEn": "It was kind of her to share.",
+          "speech": [
+            "kind",
+            "It was kind of her to share."
+          ],
+          "id": "VOC-A1-07-CARD-10"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-A1-07-CARD-01",
+          "front": "tall / short"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-02",
+          "front": "long hair / short hair"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-03",
+          "front": "curly hair / straight hair"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-04",
+          "front": "wear glasses"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-05",
+          "front": "is wearing glasses"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-06",
+          "front": "friendly"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-07",
+          "front": "helpful"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-08",
+          "front": "quiet"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-09",
+          "front": "funny"
+        },
+        {
+          "cardId": "VOC-A1-07-CARD-10",
+          "front": "kind"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "curly"
+          ],
+          "prompt": "Recall the adjective beginning with c for hair that forms curls.",
+          "hint": "",
+          "model": {
+            "en": "curly",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Tính từ bắt đầu bằng c, chỉ tóc có lọn xoăn.",
+          "id": "VOC-A1-07-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A cartoon shows someone with long hair and glasses at this moment. Describe only what you see.",
+          "hint": "",
+          "model": {
+            "en": "The person has long hair and is wearing glasses.",
+            "vi": ""
+          },
+          "criteria": "Use hair length and present appearance, not guesses about personality or habit.",
+          "vi": "Chỉ tả hình ảnh hiện tại.",
+          "id": "VOC-A1-07-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "A short-haired person is tall. Which statement is faithful?",
+          "key": "C",
+          "options": [
+            {
+              "id": "A",
+              "text": "Short hair means the person is short.",
+              "feedbackEn": "Hair length and height are different.",
+              "feedbackVi": "Chiều dài tóc khác chiều cao."
+            },
+            {
+              "id": "B",
+              "text": "The person must be unfriendly.",
+              "feedbackEn": "Appearance does not establish character.",
+              "feedbackVi": "Ngoại hình không cho biết tính cách."
+            },
+            {
+              "id": "C",
+              "text": "The person is tall and has short hair.",
+              "feedbackEn": "Both known details are preserved.",
+              "feedbackVi": "Giữ đúng hai chi tiết."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-A1-07-QC-01"
+        },
+        {
+          "prompt": "During a visit, a pupil speaks very little. Which word describes the observed behaviour without guessing why?",
+          "key": "A",
+          "options": [
+            {
+              "id": "A",
+              "text": "quiet",
+              "feedbackEn": "This describes little noise or speech in the context.",
+              "feedbackVi": "Mô tả ít nói trong tình huống."
+            },
+            {
+              "id": "B",
+              "text": "sad",
+              "feedbackEn": "No feeling is stated.",
+              "feedbackVi": "Chưa biết cảm xúc."
+            },
+            {
+              "id": "C",
+              "text": "unfriendly",
+              "feedbackEn": "Little speech does not prove unfriendliness.",
+              "feedbackVi": "Ít nói không chứng minh thiếu thân thiện."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-A1-07-QC-02"
+        }
+      ]
+    },
+    "VOC-B2-05": {
+      "goal": {
+        "en": "Use precise process, material-property and design vocabulary without overstating the result.",
+        "vi": "Dùng từ chính xác về quy trình, tính chất vật liệu và thiết kế, không nói quá kết quả."
+      },
+      "context": {
+        "en": "A design journal compares prototypes for a portable display board.",
+        "vi": "Nhật ký thiết kế so sánh mẫu bảng trưng bày di động."
+      },
+      "notice": {
+        "en": "Distinguish action, property, result and intention. A material may be designed to withstand heat; only actual evidence shows whether it did. Refine is not necessarily redesign.",
+        "vi": "Phân biệt hành động, tính chất, kết quả và mục tiêu. Thiết kế chịu nhiệt chưa chứng minh đã chịu được nhiệt. Refine không nhất thiết là redesign."
+      },
+      "worked": {
+        "en": "A maker rounds one corner on an existing metal sign, then tests a protective layer. She refined a detail and applied a coating. Neither sentence proves the new sign lasts longer.",
+        "vi": "Người làm bo một góc biển kim loại và thử lớp bảo vệ. Refined nói sửa chi tiết, applied a coating nói phủ lớp vật liệu; chưa chứng minh bền hơn."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "A prototype has a temporary cover while the maker adjusts one detail of the fastening. Write two accurate process notes without guaranteeing the final repair.",
+          "vi": "Mẫu thử có vỏ tạm, người làm chỉnh một chi tiết khóa. Viết hai ghi chú không bảo đảm kết quả."
+        },
+        "criteria": "Use a short-term solution and an existing-design refinement; no unsupported result.",
+        "model": {
+          "en": "The cover is a temporary fix. The maker is refining the fastening before the lasting repair is attempted.",
+          "vi": "Vỏ là giải pháp tạm. Người làm đang tinh chỉnh khóa trước khi thử sửa lâu bền."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Process and material · Quy trình và vật liệu",
+          "cardIds": [
+            "VOC-B2-05-CARD-01",
+            "VOC-B2-05-CARD-02",
+            "VOC-B2-05-CARD-03",
+            "VOC-B2-05-CARD-04",
+            "VOC-B2-05-CARD-05",
+            "VOC-B2-05-CARD-06"
+          ]
+        },
+        {
+          "heading": "Design and evaluation · Thiết kế và đánh giá",
+          "cardIds": [
+            "VOC-B2-05-CARD-07",
+            "VOC-B2-05-CARD-08",
+            "VOC-B2-05-CARD-09"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "shape a material",
+          "meaningEn": "give a material a particular form",
+          "meaningVi": "tạo hình vật liệu",
+          "exampleEn": "They shaped the foam into a curved support.",
+          "speech": [
+            "shape a material",
+            "They shaped the foam into a curved support."
+          ],
+          "id": "VOC-B2-05-CARD-01"
+        },
+        {
+          "term": "carve a pattern into wood",
+          "meaningEn": "cut into wood to make a design",
+          "meaningVi": "khắc hoa văn vào gỗ",
+          "exampleEn": "The artist carved a spiral into a wooden panel.",
+          "speech": [
+            "carve a pattern into wood",
+            "The artist carved a spiral into a wooden panel."
+          ],
+          "id": "VOC-B2-05-CARD-02"
+        },
+        {
+          "term": "apply a thin coat / coating",
+          "meaningEn": "put a thin layer of a substance on a surface",
+          "meaningVi": "phủ lớp mỏng",
+          "exampleEn": "Apply a thin coat of sealant to the edge.",
+          "speech": [
+            "apply a thin coat / coating",
+            "Apply a thin coat of sealant to the edge."
+          ],
+          "id": "VOC-B2-05-CARD-03"
+        },
+        {
+          "term": "absorb moisture",
+          "meaningEn": "take moisture into a substance",
+          "meaningVi": "hấp thụ ẩm",
+          "exampleEn": "The paper absorbs moisture from the air.",
+          "speech": [
+            "absorb moisture",
+            "The paper absorbs moisture from the air."
+          ],
+          "id": "VOC-B2-05-CARD-04"
+        },
+        {
+          "term": "absorbent / absorption",
+          "meaningEn": "able to take in liquid / the process of taking in",
+          "meaningVi": "có khả năng thấm / sự hấp thụ",
+          "exampleEn": "Absorbent fibres can reduce surface droplets.",
+          "speech": [
+            "absorbent / absorption",
+            "Absorbent fibres can reduce surface droplets."
+          ],
+          "id": "VOC-B2-05-CARD-05"
+        },
+        {
+          "term": "withstand pressure / heat",
+          "meaningEn": "resist a specified force or heat without failing",
+          "meaningVi": "chịu được áp lực / nhiệt",
+          "exampleEn": "The trial checks whether the cover can withstand heat.",
+          "speech": [
+            "withstand pressure / heat",
+            "The trial checks whether the cover can withstand heat."
+          ],
+          "id": "VOC-B2-05-CARD-06"
+        },
+        {
+          "term": "a temporary fix / a lasting repair",
+          "meaningEn": "a short-term solution / an intended durable repair",
+          "meaningVi": "sửa tạm / sửa lâu bền",
+          "exampleEn": "The tape is a temporary fix, not the intended lasting repair.",
+          "speech": [
+            "a temporary fix / a lasting repair",
+            "The tape is a temporary fix, not the intended lasting repair."
+          ],
+          "id": "VOC-B2-05-CARD-07"
+        },
+        {
+          "term": "refine a design",
+          "meaningEn": "improve details of an existing design",
+          "meaningVi": "tinh chỉnh thiết kế",
+          "exampleEn": "They refined the handle by rounding its edge.",
+          "speech": [
+            "refine a design",
+            "They refined the handle by rounding its edge."
+          ],
+          "id": "VOC-B2-05-CARD-08"
+        },
+        {
+          "term": "visually striking / practical to use",
+          "meaningEn": "noticeable in appearance / useful in operation",
+          "meaningVi": "ấn tượng thị giác / tiện dùng",
+          "exampleEn": "The sculpture is visually striking, but moving it is awkward.",
+          "speech": [
+            "visually striking / practical to use",
+            "The sculpture is visually striking, but moving it is awkward."
+          ],
+          "id": "VOC-B2-05-CARD-09"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-B2-05-CARD-01",
+          "front": "shape a material"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-02",
+          "front": "carve a pattern into wood"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-03",
+          "front": "apply a thin coat / coating"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-04",
+          "front": "absorb moisture"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-05",
+          "front": "absorbent / absorption"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-06",
+          "front": "withstand pressure / heat"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-07",
+          "front": "a temporary fix / a lasting repair"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-08",
+          "front": "refine a design"
+        },
+        {
+          "cardId": "VOC-B2-05-CARD-09",
+          "front": "visually striking / practical to use"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "refine"
+          ],
+          "prompt": "Recall the one-word verb from the lesson for improving details of an existing design, beginning with r.",
+          "hint": "",
+          "model": {
+            "en": "refine",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Động từ một từ bắt đầu bằng r.",
+          "id": "VOC-B2-05-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A cover is attractive, but nobody has yet tested how much heat it can resist. Describe this without claiming a successful test.",
+          "hint": "",
+          "model": {
+            "en": "The cover is visually striking, but it has not been tested to see whether it can withstand heat.",
+            "vi": ""
+          },
+          "criteria": "Keep observed appearance separate from an untested property.",
+          "vi": "Mô tả vẻ ngoài và tình trạng chưa thử nhiệt.",
+          "id": "VOC-B2-05-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "A builder adds a protective layer to a stand. Which wording states the process, not a proven result?",
+          "key": "A",
+          "options": [
+            {
+              "id": "A",
+              "text": "apply a coating to the stand",
+              "feedbackEn": "This names the application of a layer.",
+              "feedbackVi": "Nêu việc phủ lớp vật liệu."
+            },
+            {
+              "id": "B",
+              "text": "prove the stand will last",
+              "feedbackEn": "This claims success without evidence.",
+              "feedbackVi": "Khẳng định độ bền thiếu bằng chứng."
+            },
+            {
+              "id": "C",
+              "text": "absorb the stand",
+              "feedbackEn": "Absorb describes taking something in; it does not name the stated process.",
+              "feedbackVi": "Absorb là hấp thụ, không phải phủ lớp."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-B2-05-QC-01"
+        },
+        {
+          "prompt": "A report says a material is absorbent. What does this establish about the term itself?",
+          "key": "B",
+          "options": [
+            {
+              "id": "A",
+              "text": "The material is necessarily wet now.",
+              "feedbackEn": "Capacity does not establish current condition.",
+              "feedbackVi": "Khả năng không có nghĩa đang ướt."
+            },
+            {
+              "id": "B",
+              "text": "It is capable of taking in liquid.",
+              "feedbackEn": "Absorbent describes capacity.",
+              "feedbackVi": "Nêu khả năng thấm."
+            },
+            {
+              "id": "C",
+              "text": "It cannot be damaged by any liquid.",
+              "feedbackEn": "No such immunity is implied.",
+              "feedbackVi": "Không hàm ý miễn nhiễm hư hại."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-B2-05-QC-02"
+        }
+      ]
+    },
+    "VOC-C1-01": {
+      "goal": {
+        "en": "Choose conventional evidence-related collocations and preserve the strength and scope of a claim.",
+        "vi": "Chọn cụm từ tự nhiên về bằng chứng; giữ mức độ chắc chắn và phạm vi nhận định."
+      },
+      "context": {
+        "en": "An editorial group prepares a note on an experimental exhibition timetable.",
+        "vi": "Nhóm biên tập viết ghi chú về lịch trưng bày thử nghiệm."
+      },
+      "notice": {
+        "en": "Check the full verb–noun–preposition pattern, then paraphrase. A collocation may signal uncertainty, limitation or consequence without proving a cause.",
+        "vi": "Kiểm cả cụm động từ–danh từ–giới từ rồi diễn giải; cụm từ không tự chứng minh nguyên nhân."
+      },
+      "worked": {
+        "en": "A timed trial suggests two layouts differ in ease of use. It draws attention to a possible problem, but it does not establish a link between the layout and overall satisfaction. Acknowledge the observed distinction without inventing causality.",
+        "vi": "Thử nghiệm gợi ý hai bố cục khác nhau về độ thuận tiện; hướng chú ý đến vấn đề có thể có, chưa xác lập mối liên hệ với hài lòng chung."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "An initial map test revealed that a few visitors missed an entrance. Write a cautious recommendation using two taught combinations.",
+          "vi": "Một số khách bỏ qua lối vào trong thử nghiệm bản đồ. Viết đề xuất dè dặt với hai cụm đã học."
+        },
+        "criteria": "Retain limited evidence, distinguish possible implication from proven cause.",
+        "model": {
+          "en": "The feedback draws attention to a possible wayfinding issue. A further trial could help establish whether the revised map has implications for access.",
+          "vi": "Phản hồi hướng chú ý đến vấn đề tìm đường có thể có. Thử nghiệm thêm giúp xác định ảnh hưởng của bản đồ sửa đổi đối với tiếp cận."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Conventional combinations · Cụm từ",
+          "cardIds": [
+            "VOC-C1-01-CARD-01",
+            "VOC-C1-01-CARD-02",
+            "VOC-C1-01-CARD-03",
+            "VOC-C1-01-CARD-04",
+            "VOC-C1-01-CARD-05",
+            "VOC-C1-01-CARD-06"
+          ]
+        },
+        {
+          "heading": "Strength and limits · Mức độ và giới hạn",
+          "cardIds": [
+            "VOC-C1-01-CARD-07",
+            "VOC-C1-01-CARD-08",
+            "VOC-C1-01-CARD-09"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "draw a distinction between",
+          "meaningEn": "identify a relevant difference between things",
+          "meaningVi": "phân biệt giữa",
+          "exampleEn": "The editor draws a distinction between a forecast and a commitment.",
+          "speech": [
+            "draw a distinction between",
+            "The editor draws a distinction between a forecast and a commitment."
+          ],
+          "id": "VOC-C1-01-CARD-01"
+        },
+        {
+          "term": "establish a link between",
+          "meaningEn": "provide support for identifying a relationship; not automatically prove causation",
+          "meaningVi": "xác lập mối liên hệ giữa",
+          "exampleEn": "Further evidence is needed to establish a link between the measures.",
+          "speech": [
+            "establish a link between",
+            "Further evidence is needed to establish a link between the measures."
+          ],
+          "id": "VOC-C1-01-CARD-02"
+        },
+        {
+          "term": "cast doubt on",
+          "meaningEn": "make a claim seem less secure",
+          "meaningVi": "làm nảy sinh nghi ngờ về",
+          "exampleEn": "The missing date casts doubt on the proposed sequence of events.",
+          "speech": [
+            "cast doubt on",
+            "The missing date casts doubt on the proposed sequence of events."
+          ],
+          "id": "VOC-C1-01-CARD-03"
+        },
+        {
+          "term": "call into question",
+          "meaningEn": "challenge the adequacy or validity of something",
+          "meaningVi": "đặt nghi vấn về",
+          "exampleEn": "A discrepancy calls into question the reliability of the estimate.",
+          "speech": [
+            "call into question",
+            "A discrepancy calls into question the reliability of the estimate."
+          ],
+          "id": "VOC-C1-01-CARD-04"
+        },
+        {
+          "term": "have implications for",
+          "meaningEn": "have possible or actual consequences relevant to something",
+          "meaningVi": "có hệ quả đối với",
+          "exampleEn": "A shorter collection period may have implications for the comparison.",
+          "speech": [
+            "have implications for",
+            "A shorter collection period may have implications for the comparison."
+          ],
+          "id": "VOC-C1-01-CARD-05"
+        },
+        {
+          "term": "draw attention to",
+          "meaningEn": "direct notice towards something",
+          "meaningVi": "thu hút sự chú ý tới",
+          "exampleEn": "The note draws attention to two unresolved accessibility concerns.",
+          "speech": [
+            "draw attention to",
+            "The note draws attention to two unresolved accessibility concerns."
+          ],
+          "id": "VOC-C1-01-CARD-06"
+        },
+        {
+          "term": "suggest / demonstrate",
+          "meaningEn": "indicate a possibility / show something convincingly in an appropriate context",
+          "meaningVi": "gợi ý / chứng minh hoặc minh họa rõ",
+          "exampleEn": "The comments suggest a problem; they do not demonstrate its extent.",
+          "speech": [
+            "suggest / demonstrate",
+            "The comments suggest a problem; they do not demonstrate its extent."
+          ],
+          "id": "VOC-C1-01-CARD-07"
+        },
+        {
+          "term": "may constrain",
+          "meaningEn": "may limit the scope or freedom of an action",
+          "meaningVi": "có thể hạn chế",
+          "exampleEn": "The available space may constrain the design.",
+          "speech": [
+            "may constrain",
+            "The available space may constrain the design."
+          ],
+          "id": "VOC-C1-01-CARD-08"
+        },
+        {
+          "term": "point to a possible cause",
+          "meaningEn": "indicate a plausible explanation, not definitive proof",
+          "meaningVi": "chỉ ra nguyên nhân có thể",
+          "exampleEn": "The pattern points to a possible timing error.",
+          "speech": [
+            "point to a possible cause",
+            "The pattern points to a possible timing error."
+          ],
+          "id": "VOC-C1-01-CARD-09"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-C1-01-CARD-01",
+          "front": "draw a distinction between"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-02",
+          "front": "establish a link between"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-03",
+          "front": "cast doubt on"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-04",
+          "front": "call into question"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-05",
+          "front": "have implications for"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-06",
+          "front": "draw attention to"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-07",
+          "front": "suggest / demonstrate"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-08",
+          "front": "may constrain"
+        },
+        {
+          "cardId": "VOC-C1-01-CARD-09",
+          "front": "point to a possible cause"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "draw attention to"
+          ],
+          "prompt": "Recall the exact three-word expression taught here for directing notice toward an issue: “___ ___ ___”. Use the base form.",
+          "hint": "",
+          "model": {
+            "en": "draw attention to",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Ba từ ở dạng nguyên mẫu, chỉ hướng sự chú ý.",
+          "id": "VOC-C1-01-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A revised sign seems easier to understand to two readers, but there is no comparative test. Write one cautious claim and explain its limit.",
+          "hint": "",
+          "model": {
+            "en": "The comments suggest an improvement in clarity, but they do not establish a link between the changes and general comprehension.",
+            "vi": ""
+          },
+          "criteria": "Preserve the small source and do not assert a demonstrated general effect.",
+          "vi": "Nêu nhận định dè dặt và giới hạn.",
+          "id": "VOC-C1-01-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "Two reports give inconsistent dates for an event. What is a natural expression for the effect on confidence in the timeline?",
+          "key": "C",
+          "options": [
+            {
+              "id": "A",
+              "text": "make attention to the timeline",
+              "feedbackEn": "This is not the conventional expression.",
+              "feedbackVi": "Không phải cụm tự nhiên."
+            },
+            {
+              "id": "B",
+              "text": "demonstrate the timeline is false",
+              "feedbackEn": "Inconsistency alone does not establish the correct date or deliberate falsehood.",
+              "feedbackVi": "Mâu thuẫn chưa xác minh ngày đúng hoặc sai cố ý."
+            },
+            {
+              "id": "C",
+              "text": "cast doubt on the timeline",
+              "feedbackEn": "This expresses reduced confidence without declaring the facts settled.",
+              "feedbackVi": "Diễn đạt nghi ngờ, không khẳng định sự việc đã rõ."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-01-QC-01"
+        },
+        {
+          "prompt": "A change could affect access, but the effect has not been measured. Which wording keeps the relation open?",
+          "key": "B",
+          "options": [
+            {
+              "id": "A",
+              "text": "The change guarantees improved access.",
+              "feedbackEn": "Guarantees asserts certainty.",
+              "feedbackVi": "Guarantees khẳng định chắc chắn."
+            },
+            {
+              "id": "B",
+              "text": "The change may have implications for access.",
+              "feedbackEn": "This signals a potential consequence.",
+              "feedbackVi": "Diễn đạt hệ quả có thể."
+            },
+            {
+              "id": "C",
+              "text": "The change proves access was unequal.",
+              "feedbackEn": "This invents a finding.",
+              "feedbackVi": "Thêm kết luận không có căn cứ."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-01-QC-02"
+        }
+      ]
+    },
+    "VOC-C1-02": {
+      "goal": {
+        "en": "Adapt register to the reader while keeping facts, commitments, timing and uncertainty unchanged.",
+        "vi": "Điều chỉnh ngữ vực phù hợp người đọc mà giữ sự việc, cam kết, thời hạn và độ chắc chắn."
+      },
+      "context": {
+        "en": "A community arts group sends operational updates to volunteers, families and a venue partner.",
+        "vi": "Nhóm nghệ thuật cộng đồng gửi thông tin tới tình nguyện viên, gia đình và đối tác địa điểm."
+      },
+      "notice": {
+        "en": "A phrase is not universally more polite or formal in all contexts. Identify audience and action first; a neutral explicit request often beats ornate wording. Keep conditions, dates, actor and outcome unchanged.",
+        "vi": "Không xếp mọi cụm vào một thang lịch sự tuyệt đối. Xác định người đọc và việc cần làm; lời yêu cầu rõ ràng thường tốt hơn diễn đạt rườm rà. Giữ điều kiện, thời gian, tác nhân và kết quả."
+      },
+      "worked": {
+        "en": "Fact: a room might be unavailable next Monday, and the booking officer will check on Friday. To a teammate: “The room might be unavailable on Monday. The booking officer will check on Friday.” To a partner: “The room may be unavailable on Monday; the booking officer will confirm availability on Friday.” No confirmed closure or accusation is added.",
+        "vi": "Phòng có thể không rảnh thứ Hai; người phụ trách kiểm tra thứ Sáu. Hai cách phù hợp người đọc khác nhau nhưng đều chưa khẳng định đóng phòng hoặc quy lỗi."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "Facts: a new storage area may open on Saturday if a routine inspection is completed by Friday. Write a brief message to a teammate and a neutral update for a partner.",
+          "vi": "Kho mới có thể mở thứ Bảy nếu kiểm tra thường lệ hoàn tất thứ Sáu. Viết cho đồng đội và đối tác."
+        },
+        "criteria": "Both preserve possible opening, condition and dates; adapt tone only.",
+        "model": {
+          "en": "Teammate: The new storage area may open Saturday if the inspection is finished by Friday. Partner: Opening on Saturday is subject to completion of the routine inspection by Friday.",
+          "vi": "Đồng đội: Kho mới có thể mở thứ Bảy nếu kiểm tra xong thứ Sáu. Đối tác: Việc mở kho thứ Bảy phụ thuộc hoàn tất kiểm tra thường lệ vào thứ Sáu."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Requests and audience · Yêu cầu và người đọc",
+          "cardIds": [
+            "VOC-C1-02-CARD-01",
+            "VOC-C1-02-CARD-02",
+            "VOC-C1-02-CARD-03",
+            "VOC-C1-02-CARD-04"
+          ]
+        },
+        {
+          "heading": "Status and factual fidelity · Trạng thái và sự việc",
+          "cardIds": [
+            "VOC-C1-02-CARD-05",
+            "VOC-C1-02-CARD-06",
+            "VOC-C1-02-CARD-07",
+            "VOC-C1-02-CARD-08",
+            "VOC-C1-02-CARD-09"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "Can you ... ? / Could you ... ?",
+          "meaningEn": "both can make polite requests; could may sound more tentative in context",
+          "meaningVi": "bạn có thể ...? / anh/chị có thể ...?",
+          "exampleEn": "Could you confirm the delivery address?",
+          "speech": [
+            "Can you ... ? / Could you ... ?",
+            "Could you confirm the delivery address?"
+          ],
+          "id": "VOC-C1-02-CARD-01"
+        },
+        {
+          "term": "your bit / your section",
+          "meaningEn": "an informal reference to a contribution / a clearer neutral description of that contribution",
+          "meaningVi": "phần của bạn / phần nội dung của bạn",
+          "exampleEn": "Could you check your section before we combine the drafts?",
+          "speech": [
+            "your bit / your section",
+            "Could you check your section before we combine the drafts?"
+          ],
+          "id": "VOC-C1-02-CARD-02"
+        },
+        {
+          "term": "finalise the report",
+          "meaningEn": "complete its final version; not necessarily publish it",
+          "meaningVi": "hoàn thiện báo cáo",
+          "exampleEn": "We aim to finalise the report next Tuesday.",
+          "speech": [
+            "finalise the report",
+            "We aim to finalise the report next Tuesday."
+          ],
+          "id": "VOC-C1-02-CARD-03"
+        },
+        {
+          "term": "confirm availability",
+          "meaningEn": "check or establish whether something is available",
+          "meaningVi": "xác nhận tình trạng có thể sử dụng",
+          "exampleEn": "The booking officer will confirm availability after the inspection.",
+          "speech": [
+            "confirm availability",
+            "The booking officer will confirm availability after the inspection."
+          ],
+          "id": "VOC-C1-02-CARD-04"
+        },
+        {
+          "term": "a tentative plan",
+          "meaningEn": "a proposal not yet settled",
+          "meaningVi": "kế hoạch tạm thời",
+          "exampleEn": "The relocation is still a tentative plan.",
+          "speech": [
+            "a tentative plan",
+            "The relocation is still a tentative plan."
+          ],
+          "id": "VOC-C1-02-CARD-05"
+        },
+        {
+          "term": "subject to confirmation",
+          "meaningEn": "dependent on a further check or decision",
+          "meaningVi": "chờ xác nhận",
+          "exampleEn": "The venue is pencilled in, subject to confirmation.",
+          "speech": [
+            "subject to confirmation",
+            "The venue is pencilled in, subject to confirmation."
+          ],
+          "id": "VOC-C1-02-CARD-06"
+        },
+        {
+          "term": "preserve a deadline",
+          "meaningEn": "keep the original time requirement unchanged",
+          "meaningVi": "giữ nguyên hạn chót",
+          "exampleEn": "Please send the notes by noon, as agreed.",
+          "speech": [
+            "preserve a deadline",
+            "Please send the notes by noon, as agreed."
+          ],
+          "id": "VOC-C1-02-CARD-07"
+        },
+        {
+          "term": "a confirmed result",
+          "meaningEn": "an outcome established by the stated source",
+          "meaningVi": "kết quả đã xác nhận",
+          "exampleEn": "The supervisor confirmed that the copies had arrived.",
+          "speech": [
+            "a confirmed result",
+            "The supervisor confirmed that the copies had arrived."
+          ],
+          "id": "VOC-C1-02-CARD-08"
+        },
+        {
+          "term": "clear responsibility",
+          "meaningEn": "wording that identifies who is to act without adding blame",
+          "meaningVi": "trách nhiệm được nêu rõ",
+          "exampleEn": "The facilities team will check the display next week.",
+          "speech": [
+            "clear responsibility",
+            "The facilities team will check the display next week."
+          ],
+          "id": "VOC-C1-02-CARD-09"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-C1-02-CARD-01",
+          "front": "Can you ... ? / Could you ... ?"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-02",
+          "front": "your bit / your section"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-03",
+          "front": "finalise the report"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-04",
+          "front": "confirm availability"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-05",
+          "front": "a tentative plan"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-06",
+          "front": "subject to confirmation"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-07",
+          "front": "preserve a deadline"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-08",
+          "front": "a confirmed result"
+        },
+        {
+          "cardId": "VOC-C1-02-CARD-09",
+          "front": "clear responsibility"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "subject to confirmation"
+          ],
+          "prompt": "Use the exact three-word expression taught here for a plan that still depends on a further check: “___ ___ ___”.",
+          "hint": "",
+          "model": {
+            "en": "subject to confirmation",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Ba từ chỉ còn phụ thuộc xác nhận.",
+          "id": "VOC-C1-02-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A technician will inspect a device on Wednesday; there is no established fault. Write a concise update for a parent.",
+          "hint": "",
+          "model": {
+            "en": "The technician will inspect the device on Wednesday. No fault has been confirmed.",
+            "vi": ""
+          },
+          "criteria": "Keep actor, timing and unresolved condition; no needless alarm.",
+          "vi": "Viết cập nhật ngắn cho phụ huynh.",
+          "id": "VOC-C1-02-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "A friend can return a borrowed folder by Friday; a team leader asks for a clear neutral request to send to the whole team. Which is best?",
+          "key": "A",
+          "options": [
+            {
+              "id": "A",
+              "text": "Please return the borrowed folder by Friday.",
+              "feedbackEn": "The request and deadline are clear without adding blame.",
+              "feedbackVi": "Yêu cầu và hạn chót rõ ràng."
+            },
+            {
+              "id": "B",
+              "text": "Your irresponsible delay has caused serious problems.",
+              "feedbackEn": "No delay or blame was given.",
+              "feedbackVi": "Thêm quy lỗi và sự chậm trễ."
+            },
+            {
+              "id": "C",
+              "text": "Please return the folder whenever you can.",
+              "feedbackEn": "This removes the stated deadline.",
+              "feedbackVi": "Bỏ hạn chót đã cho."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-02-QC-01"
+        },
+        {
+          "prompt": "A team has a tentative plan to extend a session, pending venue approval. Choose a formal update that preserves its status.",
+          "key": "C",
+          "options": [
+            {
+              "id": "A",
+              "text": "The session has now been extended.",
+              "feedbackEn": "This treats a pending plan as completed.",
+              "feedbackVi": "Biến kế hoạch thành việc đã xong."
+            },
+            {
+              "id": "B",
+              "text": "We guarantee an extension.",
+              "feedbackEn": "No guarantee is given.",
+              "feedbackVi": "Thêm bảo đảm thiếu căn cứ."
+            },
+            {
+              "id": "C",
+              "text": "An extension is being considered, subject to venue approval.",
+              "feedbackEn": "The plan and condition remain explicit.",
+              "feedbackVi": "Giữ kế hoạch và điều kiện."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-02-QC-02"
+        }
+      ]
+    },
+    "VOC-C1-03": {
+      "goal": {
+        "en": "Interpret connotation, qualified support and figurative framing without converting them into unsupported facts.",
+        "vi": "Hiểu sắc thái, ủng hộ có điều kiện và cách nói hình ảnh mà không suy diễn thành sự thật."
+      },
+      "context": {
+        "en": "An editor compares reviews of a short trial of a community repair workshop.",
+        "vi": "Biên tập viên so sánh nhận xét về thử nghiệm xưởng sửa đồ cộng đồng."
+      },
+      "notice": {
+        "en": "Identify the target of evaluation and the speaker’s attitude. A metaphor such as turning point frames the event; it does not by itself establish the outcome. Use context, not a single universal sentiment scale.",
+        "vi": "Xác định đối tượng đánh giá và thái độ. Ẩn dụ như turning point định hình góc nhìn, không tự xác lập kết quả. Dựa vào ngữ cảnh."
+      },
+      "worked": {
+        "en": "A columnist calls a new booking form promising but says it has not been tested by first-time users. “The columnist sees potential, but its accessibility remains untested” preserves both optimism and reservation.",
+        "vi": "Người viết thấy biểu mẫu có triển vọng nhưng chưa thử với người dùng mới. Diễn giải giữ kỳ vọng lẫn hạn chế."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "A prototype receives enthusiastic comments about its appearance and reservations about durability. Write a balanced two-sentence summary without implying that durability has been tested.",
+          "vi": "Mẫu thử được khen vẻ ngoài và có băn khoăn về độ bền. Viết tóm tắt cân bằng."
+        },
+        "criteria": "Retain favourable reaction and reservations; no unsupported measured outcome.",
+        "model": {
+          "en": "The response to the prototype’s appearance was promising. Its durability remains a source of reservations and has not yet been established.",
+          "vi": "Phản ứng với vẻ ngoài có triển vọng. Độ bền vẫn là điều băn khoăn và chưa được xác lập."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Qualified evaluation · Đánh giá có giới hạn",
+          "cardIds": [
+            "VOC-C1-03-CARD-01",
+            "VOC-C1-03-CARD-02",
+            "VOC-C1-03-CARD-03",
+            "VOC-C1-03-CARD-04",
+            "VOC-C1-03-CARD-05",
+            "VOC-C1-03-CARD-06"
+          ]
+        },
+        {
+          "heading": "Connotation and figurative framing · Sắc thái và hình ảnh",
+          "cardIds": [
+            "VOC-C1-03-CARD-07",
+            "VOC-C1-03-CARD-08",
+            "VOC-C1-03-CARD-09",
+            "VOC-C1-03-CARD-10"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "promising",
+          "meaningEn": "showing potential, not demonstrated success",
+          "meaningVi": "có triển vọng",
+          "exampleEn": "Early responses look promising, though the sample is small.",
+          "speech": [
+            "promising",
+            "Early responses look promising, though the sample is small."
+          ],
+          "id": "VOC-C1-03-CARD-01"
+        },
+        {
+          "term": "tentative",
+          "meaningEn": "not firm, settled or final",
+          "meaningVi": "dè dặt / tạm thời",
+          "exampleEn": "This is a tentative interpretation of the results.",
+          "speech": [
+            "tentative",
+            "This is a tentative interpretation of the results."
+          ],
+          "id": "VOC-C1-03-CARD-02"
+        },
+        {
+          "term": "ambitious / overambitious",
+          "meaningEn": "having demanding aims / judged too demanding for the circumstances",
+          "meaningVi": "tham vọng / quá tham vọng",
+          "exampleEn": "A reviewer considers the schedule overambitious for the available staff.",
+          "speech": [
+            "ambitious / overambitious",
+            "A reviewer considers the schedule overambitious for the available staff."
+          ],
+          "id": "VOC-C1-03-CARD-03"
+        },
+        {
+          "term": "controversial",
+          "meaningEn": "provoking disagreement; not necessarily wrong",
+          "meaningVi": "gây tranh cãi",
+          "exampleEn": "The proposal remains controversial among local groups.",
+          "speech": [
+            "controversial",
+            "The proposal remains controversial among local groups."
+          ],
+          "id": "VOC-C1-03-CARD-04"
+        },
+        {
+          "term": "guarded welcome",
+          "meaningEn": "limited or cautious positive reception",
+          "meaningVi": "đón nhận dè dặt",
+          "exampleEn": "The proposal received a guarded welcome from organisers.",
+          "speech": [
+            "guarded welcome",
+            "The proposal received a guarded welcome from organisers."
+          ],
+          "id": "VOC-C1-03-CARD-05"
+        },
+        {
+          "term": "indicative / conclusive",
+          "meaningEn": "suggestive / sufficient to settle the question in context",
+          "meaningVi": "gợi dấu hiệu / mang tính kết luận",
+          "exampleEn": "The observations are indicative, not conclusive.",
+          "speech": [
+            "indicative / conclusive",
+            "The observations are indicative, not conclusive."
+          ],
+          "id": "VOC-C1-03-CARD-06"
+        },
+        {
+          "term": "a stopgap",
+          "meaningEn": "a temporary solution pending a fuller one",
+          "meaningVi": "giải pháp tạm thời",
+          "exampleEn": "The spare noticeboard is a stopgap until repairs are completed.",
+          "speech": [
+            "a stopgap",
+            "The spare noticeboard is a stopgap until repairs are completed."
+          ],
+          "id": "VOC-C1-03-CARD-07"
+        },
+        {
+          "term": "a turning point",
+          "meaningEn": "a point framed as an important change in direction",
+          "meaningVi": "bước ngoặt",
+          "exampleEn": "The author describes the agreement as a possible turning point.",
+          "speech": [
+            "a turning point",
+            "The author describes the agreement as a possible turning point."
+          ],
+          "id": "VOC-C1-03-CARD-08"
+        },
+        {
+          "term": "a welcome first step",
+          "meaningEn": "a positive beginning, not necessarily a complete solution",
+          "meaningVi": "bước đầu đáng hoan nghênh",
+          "exampleEn": "The small grant is a welcome first step towards better access.",
+          "speech": [
+            "a welcome first step",
+            "The small grant is a welcome first step towards better access."
+          ],
+          "id": "VOC-C1-03-CARD-09"
+        },
+        {
+          "term": "concede",
+          "meaningEn": "acknowledge a point, often despite earlier opposition",
+          "meaningVi": "thừa nhận một điểm",
+          "exampleEn": "He conceded that the first estimate was incomplete.",
+          "speech": [
+            "concede",
+            "He conceded that the first estimate was incomplete."
+          ],
+          "id": "VOC-C1-03-CARD-10"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-C1-03-CARD-01",
+          "front": "promising"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-02",
+          "front": "tentative"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-03",
+          "front": "ambitious / overambitious"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-04",
+          "front": "controversial"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-05",
+          "front": "guarded welcome"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-06",
+          "front": "indicative / conclusive"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-07",
+          "front": "a stopgap"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-08",
+          "front": "a turning point"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-09",
+          "front": "a welcome first step"
+        },
+        {
+          "cardId": "VOC-C1-03-CARD-10",
+          "front": "concede"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "tentative"
+          ],
+          "prompt": "Recall the taught single adjective starting with t for an interpretation that is not firm or final.",
+          "hint": "",
+          "model": {
+            "en": "tentative",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Một tính từ bắt đầu bằng t, chưa chắc chắn/chưa cuối cùng.",
+          "id": "VOC-C1-03-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A report describes an idea as controversial. Explain why that word does not establish whether the idea is good or bad.",
+          "hint": "",
+          "model": {
+            "en": "It signals disagreement about the idea; it does not settle which position is justified.",
+            "vi": ""
+          },
+          "criteria": "Distinguish disagreement from validity or an overall verdict.",
+          "vi": "Giải thích vì sao controversial chưa cho biết đúng sai.",
+          "id": "VOC-C1-03-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "A newsletter calls an early improvement “a welcome first step”. What is a faithful paraphrase?",
+          "key": "B",
+          "options": [
+            {
+              "id": "A",
+              "text": "The entire problem has been resolved.",
+              "feedbackEn": "That erases the limited nature of a first step.",
+              "feedbackVi": "Bỏ giới hạn của bước đầu."
+            },
+            {
+              "id": "B",
+              "text": "The writer welcomes some progress without saying the work is complete.",
+              "feedbackEn": "This preserves the favourable but bounded evaluation.",
+              "feedbackVi": "Giữ đánh giá tích cực có giới hạn."
+            },
+            {
+              "id": "C",
+              "text": "The writer opposes any further action.",
+              "feedbackEn": "That is not entailed.",
+              "feedbackVi": "Không hàm ý phản đối các bước sau."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-03-QC-01"
+        },
+        {
+          "prompt": "A team offers an initial explanation as tentative. Which wording keeps its status?",
+          "key": "C",
+          "options": [
+            {
+              "id": "A",
+              "text": "The team established the cause.",
+              "feedbackEn": "This upgrades certainty.",
+              "feedbackVi": "Nâng mức chắc chắn."
+            },
+            {
+              "id": "B",
+              "text": "The team knows the explanation is false.",
+              "feedbackEn": "Tentative does not mean known false.",
+              "feedbackVi": "Tentative không phải biết là sai."
+            },
+            {
+              "id": "C",
+              "text": "The team offers a possible explanation that remains open to revision.",
+              "feedbackEn": "This keeps the provisional nature.",
+              "feedbackVi": "Giữ trạng thái tạm thời."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-03-QC-02"
+        }
+      ]
+    },
+    "VOC-C1-04": {
+      "goal": {
+        "en": "Describe mechanisms, properties and conditions precisely; preserve causal direction and whether an outcome is established.",
+        "vi": "Mô tả cơ chế, tính chất và điều kiện chính xác; giữ chiều nguyên nhân và trạng thái kết quả."
+      },
+      "context": {
+        "en": "A fictional science display explains the behaviour of signals and structures to different audiences.",
+        "vi": "Mô hình khoa học giả định giải thích tín hiệu và cấu trúc cho nhiều người đọc."
+      },
+      "notice": {
+        "en": "Read the subject and complement; a condition may facilitate an outcome without guaranteeing it. Amplify, attenuate and propagate describe different changes. Choose a plain equivalent if specialist wording obscures meaning.",
+        "vi": "Xem chủ thể và bổ ngữ; điều kiện thuận lợi không bảo đảm kết quả. Amplify, attenuate và propagate khác nhau; diễn đạt đơn giản khi cần."
+      },
+      "worked": {
+        "en": "The display uses a screen that reduces a reflected signal rather than stopping it entirely. “The screen attenuates the reflection” can be explained as “It makes the reflected signal weaker.” It does not say the original signal was removed.",
+        "vi": "Màn chắn làm yếu tín hiệu phản xạ, không loại bỏ hoàn toàn; attenuate là giảm cường độ, không phải loại bỏ tín hiệu gốc."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "A sample is vulnerable to vibration, but no damage occurred during the short demonstration. A team tested a layer that made a sound weaker. Explain both facts to a general audience.",
+          "vi": "Mẫu dễ bị tác động bởi rung, chưa hỏng trong thử nghiệm ngắn; lớp vật liệu làm âm thanh yếu hơn. Giải thích cho người đọc phổ thông."
+        },
+        "criteria": "Preserve vulnerability vs event and reduction vs elimination.",
+        "model": {
+          "en": "The sample is susceptible to vibration, although it was not damaged during the brief test. The added layer attenuated the sound—it became weaker, not necessarily silent.",
+          "vi": "Mẫu dễ chịu tác động do rung dù không hỏng trong thử nghiệm ngắn. Lớp thêm làm âm thanh yếu đi, không nhất thiết mất hẳn."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Conditions and causal relationships · Điều kiện và nguyên nhân",
+          "cardIds": [
+            "VOC-C1-04-CARD-01",
+            "VOC-C1-04-CARD-02",
+            "VOC-C1-04-CARD-03",
+            "VOC-C1-04-CARD-04",
+            "VOC-C1-04-CARD-05"
+          ]
+        },
+        {
+          "heading": "Signal and vulnerability · Tín hiệu và tính dễ bị ảnh hưởng",
+          "cardIds": [
+            "VOC-C1-04-CARD-06",
+            "VOC-C1-04-CARD-07",
+            "VOC-C1-04-CARD-08",
+            "VOC-C1-04-CARD-09"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "give rise to + noun",
+          "meaningEn": "cause or produce something",
+          "meaningVi": "gây ra / tạo ra",
+          "exampleEn": "A change of angle can give rise to a different pattern.",
+          "speech": [
+            "give rise to + noun",
+            "A change of angle can give rise to a different pattern."
+          ],
+          "id": "VOC-C1-04-CARD-01"
+        },
+        {
+          "term": "result from + noun",
+          "meaningEn": "arise as a consequence of something",
+          "meaningVi": "là kết quả của",
+          "exampleEn": "The difference results from the change of angle.",
+          "speech": [
+            "result from + noun",
+            "The difference results from the change of angle."
+          ],
+          "id": "VOC-C1-04-CARD-02"
+        },
+        {
+          "term": "be conducive to + noun/-ing",
+          "meaningEn": "create favourable conditions, not guarantee an outcome",
+          "meaningVi": "thuận lợi cho",
+          "exampleEn": "Adequate space is conducive to safe movement.",
+          "speech": [
+            "be conducive to + noun/-ing",
+            "Adequate space is conducive to safe movement."
+          ],
+          "id": "VOC-C1-04-CARD-03"
+        },
+        {
+          "term": "lend itself to + noun/-ing",
+          "meaningEn": "be particularly suitable for a use or treatment",
+          "meaningVi": "phù hợp cho",
+          "exampleEn": "The modular structure lends itself to gradual expansion.",
+          "speech": [
+            "lend itself to + noun/-ing",
+            "The modular structure lends itself to gradual expansion."
+          ],
+          "id": "VOC-C1-04-CARD-04"
+        },
+        {
+          "term": "account for + noun",
+          "meaningEn": "explain or constitute a stated portion",
+          "meaningVi": "giải thích / chiếm một phần",
+          "exampleEn": "A difference in density may account for part of the observed variation.",
+          "speech": [
+            "account for + noun",
+            "A difference in density may account for part of the observed variation."
+          ],
+          "id": "VOC-C1-04-CARD-05"
+        },
+        {
+          "term": "amplify / amplification",
+          "meaningEn": "increase strength or magnitude / that increase",
+          "meaningVi": "khuếch đại / sự khuếch đại",
+          "exampleEn": "The device amplifies a weak signal.",
+          "speech": [
+            "amplify / amplification",
+            "The device amplifies a weak signal."
+          ],
+          "id": "VOC-C1-04-CARD-06"
+        },
+        {
+          "term": "attenuate / attenuation",
+          "meaningEn": "reduce intensity, not necessarily eliminate",
+          "meaningVi": "làm suy giảm / sự suy giảm",
+          "exampleEn": "The layer attenuates a reflected wave.",
+          "speech": [
+            "attenuate / attenuation",
+            "The layer attenuates a reflected wave."
+          ],
+          "id": "VOC-C1-04-CARD-07"
+        },
+        {
+          "term": "propagate / propagation",
+          "meaningEn": "spread or transmit onward, not necessarily become stronger",
+          "meaningVi": "lan truyền / sự lan truyền",
+          "exampleEn": "A disturbance propagates along the strip.",
+          "speech": [
+            "propagate / propagation",
+            "A disturbance propagates along the strip."
+          ],
+          "id": "VOC-C1-04-CARD-08"
+        },
+        {
+          "term": "susceptible to / susceptibility",
+          "meaningEn": "vulnerable to an influence / that vulnerability",
+          "meaningVi": "dễ bị tác động bởi / tính dễ bị tác động",
+          "exampleEn": "The material is susceptible to prolonged exposure.",
+          "speech": [
+            "susceptible to / susceptibility",
+            "The material is susceptible to prolonged exposure."
+          ],
+          "id": "VOC-C1-04-CARD-09"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-C1-04-CARD-01",
+          "front": "give rise to + noun"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-02",
+          "front": "result from + noun"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-03",
+          "front": "be conducive to + noun/-ing"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-04",
+          "front": "lend itself to + noun/-ing"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-05",
+          "front": "account for + noun"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-06",
+          "front": "amplify / amplification"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-07",
+          "front": "attenuate / attenuation"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-08",
+          "front": "propagate / propagation"
+        },
+        {
+          "cardId": "VOC-C1-04-CARD-09",
+          "front": "susceptible to / susceptibility"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "attenuate"
+          ],
+          "prompt": "Recall the lesson verb beginning with a for reducing intensity without necessarily eliminating a signal.",
+          "hint": "",
+          "model": {
+            "en": "attenuate",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Động từ bắt đầu bằng a, giảm cường độ.",
+          "id": "VOC-C1-04-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A vibration spreads along a surface; the data do not establish a change in intensity. Describe the propagation in plain English.",
+          "hint": "",
+          "model": {
+            "en": "The vibration moves along the surface; we do not know whether it becomes stronger or weaker.",
+            "vi": ""
+          },
+          "criteria": "Do not confuse spread with amplification or attenuation.",
+          "vi": "Mô tả hiện tượng lan truyền, chưa biết cường độ.",
+          "id": "VOC-C1-04-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "A shape is particularly suitable for comparing sections, but has not been used for a comparison. Choose the wording.",
+          "key": "A",
+          "options": [
+            {
+              "id": "A",
+              "text": "The shape lends itself to section-by-section comparison.",
+              "feedbackEn": "This expresses suitability rather than actual use.",
+              "feedbackVi": "Nêu tính phù hợp, không khẳng định đã dùng."
+            },
+            {
+              "id": "B",
+              "text": "The comparison has already established the difference.",
+              "feedbackEn": "No comparison has been made.",
+              "feedbackVi": "Chưa thực hiện so sánh."
+            },
+            {
+              "id": "C",
+              "text": "The shape guarantees every result will be accurate.",
+              "feedbackEn": "Suitability does not guarantee accuracy.",
+              "feedbackVi": "Phù hợp không bảo đảm chính xác."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-04-QC-01"
+        },
+        {
+          "prompt": "If cooling gives rise to contraction in a fictional demonstration, which wording preserves the stated direction?",
+          "key": "B",
+          "options": [
+            {
+              "id": "A",
+              "text": "Cooling results from contraction.",
+              "feedbackEn": "This reverses the cause and outcome.",
+              "feedbackVi": "Đảo chiều nguyên nhân/kết quả."
+            },
+            {
+              "id": "B",
+              "text": "Contraction results from cooling.",
+              "feedbackEn": "Contraction is the stated consequence.",
+              "feedbackVi": "Co lại là kết quả đã nêu."
+            },
+            {
+              "id": "C",
+              "text": "Cooling is unaffected by any condition.",
+              "feedbackEn": "This adds an unrestricted claim.",
+              "feedbackVi": "Thêm khẳng định không có giới hạn."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C1-04-QC-02"
+        }
+      ]
+    },
+    "VOC-C2-02": {
+      "goal": {
+        "en": "Diagnose what a lexical choice presupposes, commits the writer to, foregrounds or leaves unresolved.",
+        "vi": "Xác định tiền giả định, cam kết, điểm nhấn và điều chưa giải quyết của lựa chọn từ."
+      },
+      "context": {
+        "en": "A fictional archive records different stages of approval for a digital catalogue.",
+        "vi": "Một kho lưu trữ giả định ghi lại các giai đoạn phê duyệt danh mục số."
+      },
+      "notice": {
+        "en": "Use the four-part contrast ledger: stated proposition, background assumption, commitment/scope and contextual interpersonal effect. Near-synonyms are not freely interchangeable; keep exact authority and status.",
+        "vi": "Dùng bảng đối chiếu bốn yếu tố: nội dung, tiền giả định, mức/phạm vi cam kết, sắc thái giao tiếp. Giữ quyền hạn và trạng thái chính xác."
+      },
+      "worked": {
+        "en": "A group discontinued a trial last month, then authorised a discussion about restarting it. “The group agreed to consider resuming the trial.” Resuming presupposes earlier activity, and consider resuming does not state permission to restart. “The group agreed to resume” would strengthen the decision.",
+        "vi": "Nhóm dừng thử nghiệm tháng trước rồi chấp thuận thảo luận việc làm lại. Consider resuming chưa phải đồng ý tiếp tục; resuming hàm ý đã từng làm trước đó."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "A panel paused a project last year. It now supports examining whether to restart it and has not authorised a restart. Summarise the decision with precise commitment and explain one wording you rejected.",
+          "vi": "Hội đồng dừng dự án năm trước, nay ủng hộ xem xét làm lại nhưng chưa phê duyệt. Tóm tắt và giải thích một cách diễn đạt không chọn."
+        },
+        "criteria": "Retain previous pause, only examination approved, no added permission.",
+        "model": {
+          "en": "The panel agreed to consider resuming the project; it did not authorise a restart. “Agreed to resume” would overstate the commitment.",
+          "vi": "Hội đồng đồng ý xem xét tiếp tục dự án, chưa cho phép khởi động lại. Agreed to resume sẽ nói quá cam kết."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Assumptions and decisions · Tiền giả định và quyết định",
+          "cardIds": [
+            "VOC-C2-02-CARD-01",
+            "VOC-C2-02-CARD-02",
+            "VOC-C2-02-CARD-03",
+            "VOC-C2-02-CARD-04",
+            "VOC-C2-02-CARD-05"
+          ]
+        },
+        {
+          "heading": "Emphasis and restraint · Nhấn mạnh và tiết chế",
+          "cardIds": [
+            "VOC-C2-02-CARD-06",
+            "VOC-C2-02-CARD-07",
+            "VOC-C2-02-CARD-08",
+            "VOC-C2-02-CARD-09"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "resume / initiate",
+          "meaningEn": "restart something after a pause / begin an activity",
+          "meaningVi": "tiếp tục lại / khởi xướng",
+          "exampleEn": "The director authorised the team to resume cataloguing, not to initiate a new scheme.",
+          "speech": [
+            "resume / initiate",
+            "The director authorised the team to resume cataloguing, not to initiate a new scheme."
+          ],
+          "id": "VOC-C2-02-CARD-01"
+        },
+        {
+          "term": "stop short of",
+          "meaningEn": "not cross a specified limit, sometimes deliberately",
+          "meaningVi": "dừng lại trước mức / không đi đến mức",
+          "exampleEn": "The board welcomed the draft but stopped short of approving funding.",
+          "speech": [
+            "stop short of",
+            "The board welcomed the draft but stopped short of approving funding."
+          ],
+          "id": "VOC-C2-02-CARD-02"
+        },
+        {
+          "term": "fall short of",
+          "meaningEn": "fail to reach a target or expected standard",
+          "meaningVi": "không đạt mục tiêu / kỳ vọng",
+          "exampleEn": "The available stock fell short of the required quantity.",
+          "speech": [
+            "fall short of",
+            "The available stock fell short of the required quantity."
+          ],
+          "id": "VOC-C2-02-CARD-03"
+        },
+        {
+          "term": "agree in principle",
+          "meaningEn": "support the general idea without necessarily agreeing to details or implementation",
+          "meaningVi": "đồng ý về nguyên tắc",
+          "exampleEn": "Both groups agreed in principle to share equipment; the timetable is unsettled.",
+          "speech": [
+            "agree in principle",
+            "Both groups agreed in principle to share equipment; the timetable is unsettled."
+          ],
+          "id": "VOC-C2-02-CARD-04"
+        },
+        {
+          "term": "agree to consider",
+          "meaningEn": "commit to examining an option, not implementing it",
+          "meaningVi": "đồng ý xem xét",
+          "exampleEn": "They agreed to consider a longer opening period.",
+          "speech": [
+            "agree to consider",
+            "They agreed to consider a longer opening period."
+          ],
+          "id": "VOC-C2-02-CARD-05"
+        },
+        {
+          "term": "not least because",
+          "meaningEn": "identify an important reason without making it the sole or necessarily greatest reason",
+          "meaningVi": "đặc biệt vì / không kém phần vì",
+          "exampleEn": "The plan needs scrutiny, not least because it affects shared resources.",
+          "speech": [
+            "not least because",
+            "The plan needs scrutiny, not least because it affects shared resources."
+          ],
+          "id": "VOC-C2-02-CARD-06"
+        },
+        {
+          "term": "give someone the benefit of the doubt",
+          "meaningEn": "withhold an adverse conclusion despite uncertainty",
+          "meaningVi": "chưa vội quy kết khi còn nghi ngờ",
+          "exampleEn": "She gave the courier the benefit of the doubt while checking the tracking record.",
+          "speech": [
+            "give someone the benefit of the doubt",
+            "She gave the courier the benefit of the doubt while checking the tracking record."
+          ],
+          "id": "VOC-C2-02-CARD-07"
+        },
+        {
+          "term": "insofar as",
+          "meaningEn": "to the extent that; limits the claim",
+          "meaningVi": "trong phạm vi mà",
+          "exampleEn": "The change is useful insofar as it reduces duplication.",
+          "speech": [
+            "insofar as",
+            "The change is useful insofar as it reduces duplication."
+          ],
+          "id": "VOC-C2-02-CARD-08"
+        },
+        {
+          "term": "commitment / background assumption",
+          "meaningEn": "what a statement undertakes or asserts / what it takes for granted",
+          "meaningVi": "cam kết / tiền giả định",
+          "exampleEn": "The phrase “restart the trial” assumes there was an earlier trial.",
+          "speech": [
+            "commitment / background assumption",
+            "The phrase “restart the trial” assumes there was an earlier trial."
+          ],
+          "id": "VOC-C2-02-CARD-09"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-C2-02-CARD-01",
+          "front": "resume / initiate"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-02",
+          "front": "stop short of"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-03",
+          "front": "fall short of"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-04",
+          "front": "agree in principle"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-05",
+          "front": "agree to consider"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-06",
+          "front": "not least because"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-07",
+          "front": "give someone the benefit of the doubt"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-08",
+          "front": "insofar as"
+        },
+        {
+          "cardId": "VOC-C2-02-CARD-09",
+          "front": "commitment / background assumption"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "agree in principle"
+          ],
+          "prompt": "Recall the exact three-word taught phrase for approval of an idea at the general level, without necessarily agreeing to implementation: “agree ___ ___”. Enter the full three-word phrase.",
+          "hint": "",
+          "model": {
+            "en": "agree in principle",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Nhập toàn bộ cụm ba từ.",
+          "id": "VOC-C2-02-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A report says the board “stopped short of endorsing the recommendation”. Explain why this does not necessarily mean it failed to achieve a goal.",
+          "hint": "",
+          "model": {
+            "en": "It says endorsement was not reached or was deliberately withheld; it does not establish endorsement as a goal the board tried and failed to attain.",
+            "vi": ""
+          },
+          "criteria": "Retain the limit without inventing intention or failed target.",
+          "vi": "Giải thích sự khác biệt với fall short of.",
+          "id": "VOC-C2-02-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "Two clubs support the general idea of sharing a rehearsal room, but have not agreed on cost or hours. Which minute preserves the commitment?",
+          "key": "A",
+          "options": [
+            {
+              "id": "A",
+              "text": "The clubs agreed in principle to sharing the room; implementation details remain open.",
+              "feedbackEn": "This distinguishes general agreement from operational approval.",
+              "feedbackVi": "Phân biệt đồng ý nguyên tắc với phê duyệt triển khai."
+            },
+            {
+              "id": "B",
+              "text": "The clubs authorised immediate sharing on fixed terms.",
+              "feedbackEn": "This adds authority not given.",
+              "feedbackVi": "Thêm quyền triển khai chưa có."
+            },
+            {
+              "id": "C",
+              "text": "The clubs rejected the idea entirely.",
+              "feedbackEn": "This contradicts general support.",
+              "feedbackVi": "Trái với việc ủng hộ ý tưởng."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C2-02-QC-01"
+        },
+        {
+          "prompt": "An editor wants to mention one especially important consideration without ranking all reasons. Which formulation is appropriate?",
+          "key": "C",
+          "options": [
+            {
+              "id": "A",
+              "text": "The sole reason is cost.",
+              "feedbackEn": "Sole excludes other reasons.",
+              "feedbackVi": "Sole loại trừ lý do khác."
+            },
+            {
+              "id": "B",
+              "text": "Cost is necessarily the greatest reason.",
+              "feedbackEn": "This introduces an absolute ranking.",
+              "feedbackVi": "Thêm thứ hạng tuyệt đối."
+            },
+            {
+              "id": "C",
+              "text": "The proposal needs review, not least because of cost.",
+              "feedbackEn": "This foregrounds cost among relevant reasons.",
+              "feedbackVi": "Nhấn lý do chi phí, không nói duy nhất/cao nhất."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C2-02-QC-02"
+        }
+      ]
+    },
+    "VOC-C2-03": {
+      "goal": {
+        "en": "Interpret idiomatic evaluation in context, preserve its exact target and force, and paraphrase for accessibility.",
+        "vi": "Hiểu đánh giá thành ngữ theo ngữ cảnh, giữ đối tượng và mức độ, diễn giải dễ tiếp cận."
+      },
+      "context": {
+        "en": "Readers compare reviews of a small illustrated guide and its public presentation.",
+        "vi": "Người đọc so sánh nhận xét về sách hướng dẫn minh họa và cách trình bày."
+      },
+      "notice": {
+        "en": "Locate the target of praise or criticism, then separate conventional implication from further inference. A figurative phrase is not proof of motive, and a neutral paraphrase should not erase its judgment.",
+        "vi": "Xác định đối tượng khen/chê, phân biệt hàm ý quy ước với suy diễn. Thành ngữ không chứng minh động cơ; diễn giải trung tính vẫn giữ đánh giá."
+      },
+      "worked": {
+        "en": "A reviewer praises a confusing manual’s clear index but finds its explanations repetitive. The index is a saving grace; the explanations may feel heavy-handed. Neither judgment establishes that the author acted dishonestly or that the whole manual is useless.",
+        "vi": "Người nhận xét khen mục lục rõ của sách khó hiểu nhưng chê giải thích lặp. Saving grace nói điểm gỡ, heavy-handed chê cách trình bày; không suy ra gian dối hay sách vô dụng."
+      },
+      "transfer": {
+        "prompt": {
+          "en": "A short review praises the subtle ending of a performance but criticises large labels that repeat what the images already show. Write a neutral two-sentence paraphrase and optionally suggest two fitting idiomatic expressions.",
+          "vi": "Bản nhận xét khen kết thúc tinh tế nhưng chê nhãn to lặp nội dung hình. Diễn giải trung tính và có thể chọn hai thành ngữ."
+        },
+        "criteria": "Keep praise for ending and criticism of repetitive labels; do not assume overall failure.",
+        "model": {
+          "en": "The reviewer praises the understated ending as handled with a deft touch. The oversized, repetitive labels feel heavy-handed.",
+          "vi": "Người đánh giá khen đoạn kết tiết chế, xử lý khéo léo; các nhãn lớn và lặp lại gây cảm giác thiếu tinh tế."
+        }
+      },
+      "groups": [
+        {
+          "heading": "Mixed and changing judgments · Đánh giá hỗn hợp và thay đổi",
+          "cardIds": [
+            "VOC-C2-03-CARD-01",
+            "VOC-C2-03-CARD-02",
+            "VOC-C2-03-CARD-03",
+            "VOC-C2-03-CARD-04"
+          ]
+        },
+        {
+          "heading": "Subtle and excessive presentation · Tinh tế và quá mức",
+          "cardIds": [
+            "VOC-C2-03-CARD-05",
+            "VOC-C2-03-CARD-06",
+            "VOC-C2-03-CARD-07",
+            "VOC-C2-03-CARD-08"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "term": "a mixed blessing",
+          "meaningEn": "a benefit accompanied by a drawback, not necessarily equal in weight",
+          "meaningVi": "lợi ích đi kèm bất lợi",
+          "exampleEn": "Remote rehearsals were a mixed blessing: easier to attend, harder to coordinate.",
+          "speech": [
+            "a mixed blessing",
+            "Remote rehearsals were a mixed blessing: easier to attend, harder to coordinate."
+          ],
+          "id": "VOC-C2-03-CARD-01"
+        },
+        {
+          "term": "an acquired taste",
+          "meaningEn": "something appreciated after familiarity, not necessarily by everyone",
+          "meaningVi": "thứ cần thời gian mới cảm thấy thích",
+          "exampleEn": "For the reviewer, the unusual typography was an acquired taste.",
+          "speech": [
+            "an acquired taste",
+            "For the reviewer, the unusual typography was an acquired taste."
+          ],
+          "id": "VOC-C2-03-CARD-02"
+        },
+        {
+          "term": "a saving grace",
+          "meaningEn": "a positive feature that mitigates other shortcomings",
+          "meaningVi": "điểm gỡ / điểm tích cực cứu vãn phần nào",
+          "exampleEn": "The clear route markers were the exhibition’s saving grace.",
+          "speech": [
+            "a saving grace",
+            "The clear route markers were the exhibition’s saving grace."
+          ],
+          "id": "VOC-C2-03-CARD-03"
+        },
+        {
+          "term": "more style than substance",
+          "meaningEn": "appearance more impressive than content or underlying value",
+          "meaningVi": "hình thức lấn át nội dung",
+          "exampleEn": "The lavish website was judged to have more style than substance.",
+          "speech": [
+            "more style than substance",
+            "The lavish website was judged to have more style than substance."
+          ],
+          "id": "VOC-C2-03-CARD-04"
+        },
+        {
+          "term": "damn with faint praise",
+          "meaningEn": "give so little or limited praise that the effect is unfavourable; context matters",
+          "meaningVi": "khen lấy lệ với tác dụng chê",
+          "exampleEn": "The review’s only praise was for punctuality; the editor felt it damned the proposal with faint praise.",
+          "speech": [
+            "damn with faint praise",
+            "The review’s only praise was for punctuality; the editor felt it damned the proposal with faint praise."
+          ],
+          "id": "VOC-C2-03-CARD-05"
+        },
+        {
+          "term": "heavy-handed",
+          "meaningEn": "too forceful, unsubtle or obvious in treatment",
+          "meaningVi": "xử lý quá mạnh tay / thiếu tinh tế",
+          "exampleEn": "The repeated captions made the already clear warning feel heavy-handed.",
+          "speech": [
+            "heavy-handed",
+            "The repeated captions made the already clear warning feel heavy-handed."
+          ],
+          "id": "VOC-C2-03-CARD-06"
+        },
+        {
+          "term": "gild the lily",
+          "meaningEn": "embellish something already satisfactory unnecessarily",
+          "meaningVi": "tô điểm thừa cho thứ vốn đã tốt",
+          "exampleEn": "Extra flourishes would gild the lily of the simple layout.",
+          "speech": [
+            "gild the lily",
+            "Extra flourishes would gild the lily of the simple layout."
+          ],
+          "id": "VOC-C2-03-CARD-07"
+        },
+        {
+          "term": "a deft touch",
+          "meaningEn": "skilful and often subtle treatment of a detail",
+          "meaningVi": "cách xử lý khéo léo, tinh tế",
+          "exampleEn": "The writer handled the delicate transition with a deft touch.",
+          "speech": [
+            "a deft touch",
+            "The writer handled the delicate transition with a deft touch."
+          ],
+          "id": "VOC-C2-03-CARD-08"
+        }
+      ],
+      "deck": [
+        {
+          "cardId": "VOC-C2-03-CARD-01",
+          "front": "a mixed blessing"
+        },
+        {
+          "cardId": "VOC-C2-03-CARD-02",
+          "front": "an acquired taste"
+        },
+        {
+          "cardId": "VOC-C2-03-CARD-03",
+          "front": "a saving grace"
+        },
+        {
+          "cardId": "VOC-C2-03-CARD-04",
+          "front": "more style than substance"
+        },
+        {
+          "cardId": "VOC-C2-03-CARD-05",
+          "front": "damn with faint praise"
+        },
+        {
+          "cardId": "VOC-C2-03-CARD-06",
+          "front": "heavy-handed"
+        },
+        {
+          "cardId": "VOC-C2-03-CARD-07",
+          "front": "gild the lily"
+        },
+        {
+          "cardId": "VOC-C2-03-CARD-08",
+          "front": "a deft touch"
+        }
+      ],
+      "recalls": [
+        {
+          "mode": "DETERMINISTIC_UNSCORED",
+          "accepted": [
+            "gild the lily"
+          ],
+          "prompt": "Recall the taught three-word figurative expression for adding needless embellishment to something already satisfactory. Use the base form.",
+          "hint": "",
+          "model": {
+            "en": "gild the lily",
+            "vi": ""
+          },
+          "criteria": "",
+          "vi": "Cụm ba từ; dạng động từ nguyên mẫu.",
+          "id": "VOC-C2-03-RECALL-01"
+        },
+        {
+          "mode": "OPEN_UNSCORED",
+          "accepted": null,
+          "prompt": "A reviewer calls an elegant presentation “more style than substance”. Paraphrase the judgment for a general audience without accusing the creator of dishonesty.",
+          "hint": "",
+          "model": {
+            "en": "The presentation is impressive in appearance, but the reviewer thinks the content has relatively little depth.",
+            "vi": ""
+          },
+          "criteria": "Preserve the contrast between presentation and substance; no invented motive.",
+          "vi": "Diễn giải đánh giá mà không cáo buộc gian dối.",
+          "id": "VOC-C2-03-RECALL-02"
+        }
+      ],
+      "quickChecks": [
+        {
+          "prompt": "A reader says repeated reminders in a useful guide feel heavy-handed. Which paraphrase keeps the criticism directed at the right target?",
+          "key": "B",
+          "options": [
+            {
+              "id": "A",
+              "text": "The guide’s advice must be incorrect.",
+              "feedbackEn": "The phrase criticises the handling, not necessarily the advice.",
+              "feedbackVi": "Chê cách trình bày, không nhất thiết chê nội dung khuyên."
+            },
+            {
+              "id": "B",
+              "text": "The reader finds the repeated reminders too forceful or obvious.",
+              "feedbackEn": "This retains the target and evaluation.",
+              "feedbackVi": "Giữ đối tượng và sắc thái phê bình."
+            },
+            {
+              "id": "C",
+              "text": "The author deliberately misled the audience.",
+              "feedbackEn": "No motive is established.",
+              "feedbackVi": "Chưa xác lập động cơ."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C2-03-QC-01"
+        },
+        {
+          "prompt": "A reviewer calls the shorter rehearsal sessions a mixed blessing: travel is easier, but there is less practice. Which paraphrase preserves both effects?",
+          "key": "C",
+          "options": [
+            {
+              "id": "A",
+              "text": "All the drawbacks outweigh the travel benefit.",
+              "feedbackEn": "It does not specify relative weight.",
+              "feedbackVi": "Không định lượng mức lợi/hại."
+            },
+            {
+              "id": "B",
+              "text": "The change is entirely positive.",
+              "feedbackEn": "This erases drawbacks.",
+              "feedbackVi": "Bỏ bất lợi."
+            },
+            {
+              "id": "C",
+              "text": "The shorter sessions help with travel but leave less time for practice.",
+              "feedbackEn": "It preserves both parts of the judgment.",
+              "feedbackVi": "Giữ cả lợi ích và bất lợi."
+            }
+          ],
+          "evidenceWeight": 0,
+          "id": "VOC-C2-03-QC-02"
+        }
+      ]
+    }
+  }
+}

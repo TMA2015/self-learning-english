@@ -1,0 +1,3 @@
+# Grammar final cumulative — development candidate only
+Base Stage01 1.43.0 head 82231e3f8ed0f77d1258a8e9ea4d752452fa1a1d / digest 273a0ae27ca9fd803349689082cb5cc9bdf37ff3c7ef373ddae8d45bc41d86b8; parent main 210bc85079f2f314b22e222dfec4e1b5446d235a.
+Owner-supplied Academic PASS for Pilot, B01, B02 and B03 (Q1–Q5, MUST_FIX NONE). Issue #112 comment 8216089462. Approved final additive payload SHA256 8e4bc7d7171e3475fb023fb031f4a3ac6940da585e71a264da77bf4cc067cfb1, handoff SHA256 9002f76ddb6704a6619737d3821ca69785c070fbfe654f95856752c117e2bdec. Exactly 15 additional records/117 items, 9 extensions, 2 Unit rehearsals and GX19 link; Stage01 preserved. GX18 NO ADD; Advanced 4e mapping remains HOLD. No release authorization.

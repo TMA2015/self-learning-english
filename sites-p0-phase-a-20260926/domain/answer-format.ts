@@ -1,4 +1,4 @@
-import {normalizeAnswer,type SeedActivity} from './academic';
+import {normalizeObjectiveAnswer,type SeedActivity} from './academic';
 /** Not semantic grading. Accept only exact reconstruction of an unambiguous supplied gap context. */
 export function gapContext(prompt:string):string|null{
  if((prompt.match(/___/g)??[]).length!==1)return null;
@@ -22,7 +22,7 @@ const formatText=(s:string)=>s.trim().replace(/[‘’]/g,"'").replace(/\s+/g,' 
 export function answerFormat(q:SeedActivity,answer:string,module:string):'accepted'|'format-only'|'ordinary'{
  if(q.type!=='short_answer'||!['grammar','vocabulary'].includes(module))return 'ordinary';
  const accepted=q.answer?.accepted_answers??[];
- if(accepted.some(s=>normalizeAnswer(s)===normalizeAnswer(answer)))return 'accepted';
+ if(accepted.some(s=>normalizeObjectiveAnswer(q,s)===normalizeObjectiveAnswer(q,answer)))return 'accepted';
  const context=gapContext(q.prompt);if(!context)return 'ordinary';
  for(const value of accepted){
   // Contracted suffixes attach to the preceding subject without introducing a space.

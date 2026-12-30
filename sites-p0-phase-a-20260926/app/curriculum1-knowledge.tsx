@@ -1,8 +1,8 @@
 'use client';
 import type {SeedLesson} from '../domain/academic';
 import {hasCurriculum1Projection} from '../domain/curriculum1-knowledge-projection';
-import {GrammarKnowledgeV23,grammarKnowledgeV23Available,grammarKnowledgeV23Baseline} from './grammar-knowledge-v23';
-import {VocabularyKnowledgeV23,vocabularyKnowledgeV23Available} from './vocabulary-knowledge-v23';
+import {GrammarKnowledgeV23,grammarKnowledgeV23Available,grammarKnowledgeV23Baseline,grammarStage01Version,isGrammarFinalProjection,hasGrammarExtension,GrammarOptionalExtension} from './grammar-knowledge-v23';
+import {VocabularyKnowledgeV23,vocabularyKnowledgeV23Available,vocabularyCompletionAvailable} from './vocabulary-knowledge-v23';
 import {ReadingKnowledgeV23,readingKnowledgeV23Available} from './reading-knowledge-v23';
 import {LessonOverviewNotes} from './lesson-overview-notes';
 import {TeachingBlocks} from './teaching-blocks';
@@ -39,8 +39,8 @@ function GrammarSupplement({lesson,showVi}:{lesson:SeedLesson;showVi:boolean}){
 }
 export function curriculum1KnowledgeAvailable(lesson:SeedLesson,version:string){
  if(!hasCurriculum1Projection(lesson,version))return false;
- return grammarKnowledgeV23Available(grammarBase(lesson),overlayVersion)
-  ||vocabularyKnowledgeV23Available(lesson,overlayVersion)
+ return ((version===grammarStage01Version||isGrammarFinalProjection(version))&&grammarKnowledgeV23Available(lesson,version))||hasGrammarExtension(lesson.id,version)||grammarKnowledgeV23Available(grammarBase(lesson),overlayVersion)
+  ||vocabularyCompletionAvailable(lesson,version)||vocabularyKnowledgeV23Available(lesson,overlayVersion)
   ||readingKnowledgeV23Available(lesson,overlayVersion)
   ||(lesson.id==='SPE-A1-01'&&lesson.module==='speaking');
 }
@@ -48,10 +48,10 @@ export function Curriculum1Knowledge({lesson,version,showVi}:{lesson:SeedLesson;
  if(!curriculum1KnowledgeAvailable(lesson,version))return null;
  const base=grammarBase(lesson);
  return <div key={lesson.id+'@'+version} data-curriculum1-knowledge={version}>
-  {grammarKnowledgeV23Available(base,overlayVersion)?<GrammarKnowledgeV23 lesson={base} version={overlayVersion} showVi={showVi} afterContext={<GrammarSupplement lesson={lesson} showVi={showVi}/>}/>
-   :vocabularyKnowledgeV23Available(lesson,overlayVersion)?<VocabularyKnowledgeV23 lesson={lesson} version={overlayVersion} showVi={showVi} focusedTransfer={lesson.id==='VOC-B2-01'}/>
+  {(isGrammarFinalProjection(version)||version===grammarStage01Version)&&grammarKnowledgeV23Available(lesson,version)?<GrammarKnowledgeV23 lesson={lesson} version={version} showVi={showVi}/>:grammarKnowledgeV23Available(base,overlayVersion)?<GrammarKnowledgeV23 lesson={base} version={overlayVersion} showVi={showVi} extensionVersion={version} afterContext={<GrammarSupplement lesson={lesson} showVi={showVi}/>}/>
+   :vocabularyCompletionAvailable(lesson,version)?<><VocabularyKnowledgeV23 lesson={lesson} version={version} showVi={showVi}/><details className="panel" aria-label="Original lesson notes"><summary>Original lesson notes</summary><LessonOverviewNotes lesson={lesson} showVi={showVi}/></details></>:vocabularyKnowledgeV23Available(lesson,overlayVersion)?<VocabularyKnowledgeV23 lesson={lesson} version={overlayVersion} showVi={showVi} focusedTransfer={lesson.id==='VOC-B2-01'}/>
    :readingKnowledgeV23Available(lesson,overlayVersion)?<ReadingKnowledgeV23 lesson={lesson} version={overlayVersion} showVi={showVi}/>
-   :<LessonOverviewNotes lesson={lesson} showVi={showVi}/>}
+   :<><LessonOverviewNotes lesson={lesson} showVi={showVi}/><GrammarOptionalExtension lessonId={lesson.id} version={version} showVi={showVi}/></>}
   <Curriculum1MaterialTransfer lessonId={lesson.id} version={version} showVi={showVi}/>
  </div>;
 }
