@@ -2,7 +2,7 @@ import rights from '../content/audio-rights-register.json';
 import legacyAudio from '../content/pronunciation-audio.json';
 import {pronunciationModelReplay} from './pronunciation-model-replay';
 import packet from '../content/pronunciation-formative-r1.json';
-import {curriculum1BindingFor} from './curriculum1-knowledge-projection';
+import {matchesReviewedBaseProjection} from './curriculum1-knowledge-projection';
 import type {SeedLesson} from './academic';
 export type PilotTrack={url:string;duration:number;sha256:string;sourceJson:string;sourceJsonSha256:string;syncJson?:string;syncJsonSha256?:string;rangesMs:readonly (readonly number[])[]};
 export type PronunciationFormativeLesson={workKey:string;id:string;title:string;unit:string;level:string;minutes:number;sourceSha256:string;evidenceWeight:number;oralProficiencyWeight:number;objectives:string;learn:string;vi:string;modelDirection:string;hearDirection:string;sayBefore:string;selfCheck:string[];sayAfter:string;model:PilotTrack&{examples:readonly string[];focus?:readonly string[]};blind:PilotTrack;items:readonly {id:string;workId:string;options:readonly string[];key:string;feedback:string}[]};
@@ -15,7 +15,7 @@ function valid(x:PronunciationFormativeLesson){
 }
 // Local development projection. Release approval is independently enforced by the existing audio rights gate.
 export function pronunciationFormativeEntries(version?:string){
- return version===packet.baseVersion&&curriculum1BindingFor(version)?.digest===packet.baseDigest?records.filter(valid):[];
+ return matchesReviewedBaseProjection(version,packet.baseVersion,packet.baseDigest)?records.filter(valid):[];
 }
 export function pronunciationFormativeLesson(id:string,version?:string){return pronunciationFormativeEntries(version).find(x=>x.id===id)}
 export function pronunciationFormativeCatalog(version?:string){return pronunciationFormativeEntries(version).map(x=>({id:x.id,title:x.title,module:'pronunciation',cefr:x.level,minutes:x.minutes,formative:true as const}))}

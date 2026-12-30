@@ -3,14 +3,14 @@ import type {SpeakingPracticeR31,ScriptedTurn} from './speaking-practice-r31';
 import type {ConversationScenario} from './speaking-conversation-pilot';
 import type {LexiVoiceSync,TimedSentence} from './lexivoice-model-sync';
 import packet from '../content/speaking-r31-formative-20261227.json';
-import {curriculum1BindingFor} from './curriculum1-knowledge-projection';
+import {matchesReviewedBaseProjection} from './curriculum1-knowledge-projection';
 
 export type FormativeChoice={id:string;workId:string;prompt:string;options:{key:string;text:string}[];key:string;feedback:string};
 type RecordEntry={workKey:string;phase:string;lessonId:string;unit:string;title:string;level:string;disposition:string;sourceSha256:string;evidenceWeight:number;oralProficiencyWeight:number;checks:FormativeChoice[];scenarios:ConversationScenario[];rolesByScenario:Record<string,Record<string,ScriptedTurn[]>>;supplementTeaching?:string;minutes?:number;goal?:string;objectives?:string[];modelContext?:string;contextAcrossSteps?:boolean;wholeTurnFallback?:boolean;knowledge?:string;noticeCues?:{en:string;vi:string}[];echoInstructions?:string;echoChecks?:string[];echoVi?:string;guidedPrompt?:string;guidedFrames?:string[];guidedKeywords?:string[];guidedChecks?:string[];guidedVi?:string;guidedExtra?:string;guidedUpdate?:string;paceMin?:number;paceMax?:number;audio?:{id:string;url:string;duration:number;sha256:string;ownerAudioQA:string;ownerWebsiteUse:string;segments:TimedSentence[];sourceDuration:number}};
 const records=packet.anchors as unknown as readonly RecordEntry[];
 // Separate reviewed practice projection; no activity/attempt is registered with scoring or import.
 export const formativeProjectionVersion=packet.version;
-export function formativeAvailable(version?:string){return version===packet.baseVersion&&curriculum1BindingFor(version)?.digest===packet.baseDigest}
+export function formativeAvailable(version?:string){return matchesReviewedBaseProjection(version,packet.baseVersion,packet.baseDigest)}
 export function formativeEntries(version?:string){return formativeAvailable(version)?records:[]}
 export function formativeLesson(id:string,version?:string){return formativeEntries(version).find(x=>x.disposition==='new-lesson'&&x.lessonId===id)}
 export function formativeCatalog(version?:string){return formativeEntries(version).filter(x=>x.disposition==='new-lesson').map(x=>({id:x.lessonId,title:x.title,module:'speaking',cefr:x.level,minutes:x.minutes!,formative:true as const}))}

@@ -144,10 +144,13 @@ const pkg=async(version:string)=>{
    assert(!!document.querySelector('.sle-storage-verified-file'),'Selected and verified filename must be visible');
    assert(findButton('Xác nhận xóa tiến độ English')?.disabled,'Reset must remain blocked until XOA SLE is typed');
    const before=englishLosslessStore(localStorage).getItem(key)!.length;
+   window.confirm=()=>false;const beforeDecline=englishLosslessStore(localStorage).getItem(key);
    await action('Confirm compact storage');
+   assert(englishLosslessStore(localStorage).getItem(key)===beforeDecline,'Declining retention preserves data');
+   window.confirm=()=>true;await action('Confirm compact storage');
    await wait(()=>status().includes('Curriculum storage compacted safely'),'compact UI finished');
    const doc=JSON.parse(englishLosslessStore(localStorage).getItem(key)!);
-   assert(doc.schema===2&&doc.records.length===2,'legacy archive plus current complete');
+   assert(doc.schema===3&&doc.records.length===2,'legacy archive plus current complete');
    assert(doc.records.filter((v:any)=>!v.archive).length===1&&doc.records.some((v:any)=>!v.archive&&v.version===activeRelease.version),'one current full source');
    assert((await repo.attempts(owner)).length===1,'learner attempt intact');
    report('PASS_BACKUP_PANEL',{before,after:englishLosslessStore(localStorage).getItem(key)!.length,

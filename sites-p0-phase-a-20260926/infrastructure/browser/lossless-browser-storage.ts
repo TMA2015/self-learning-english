@@ -139,4 +139,14 @@ export function englishNativeBrowserStore(store:BrowserStore):BrowserStore{
  return typeof Storage!=='undefined'&&store instanceof Storage
   ?englishLosslessStore(store):store;
 }
+// Read-only projection of the same encoding used by the native wrapper.
+// This estimates the resulting English footprint, never browser free space.
+export function estimateEnglishStorageReplacement(native:BrowserStore,key:string,value:string){
+ const current=estimateEnglishLocalStorage(native);
+ const previous=native.getItem(key);
+ const stored=typeof Storage!=='undefined'&&native instanceof Storage&&compressible(key)?encode(value):value;
+ const oldBytes=previous===null?0:2*(key.length+previous.length);
+ const newBytes=2*(key.length+stored.length);
+ return {beforeBytes:current.utf16Bytes,afterBytes:current.utf16Bytes-oldBytes+newBytes,oldPackageBytes:oldBytes,newPackageBytes:newBytes};
+}
 export const __storageCodecTest={encode,decode,compressible};

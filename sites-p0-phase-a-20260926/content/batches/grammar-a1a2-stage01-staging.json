@@ -1,0 +1,2765 @@
+{
+  "schema": "SLE-GRA-staging-only-v1",
+  "notRuntimeImport": true,
+  "packetId": "SLE-GRA-A1A2-STAGE01-20261229",
+  "baseline": {
+    "main": "210bc85079f2f314b22e222dfec4e1b5446d235a",
+    "activeCurriculumBlob": "46bd0d8ad811017ef6f7f0225f28d54612c80a80",
+    "schemaVersion": "1.42.1",
+    "foundationalLessons": 265,
+    "foundationalActivities": 1678,
+    "grammarLessons": 50,
+    "grammarObjectiveActivities": 470,
+    "websiteInventory": 297
+  },
+  "academicApprovals": {
+    "batch01": {
+      "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sha256": "c9f977f465824d527796b64bc8db51c7971c4c4c2faff5f165c97c9e8f30c819",
+      "verdict": "ACADEMIC PASS",
+      "Q1-Q5": "PASS",
+      "mustFix": 0,
+      "scope": "10 NEW, 79 objective items, 8 EXTEND, 8 unscored checks"
+    },
+    "pilot": {
+      "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+      "sha256": "faaf019a15eb3e00bb36068d9b71e917d5fcfd1dfd782f4aad362dcff951c9eb",
+      "verdict": "ACADEMIC PASS",
+      "Q1-Q5": "PASS",
+      "mustFix": 0,
+      "scope": "GN03 and GN12 only; only GN03 in this stage"
+    }
+  },
+  "counts": {
+    "newLessons": 11,
+    "newObjectiveItems": 86,
+    "extensions": 8,
+    "single_choice": 72,
+    "short_answer": 14,
+    "optionalChecks": 8,
+    "foundationCandidateIfCoreImporter": 276,
+    "foundationActivitiesIfCoreImporter": 1764,
+    "grammarCandidate": 61,
+    "siteCandidateIfExistingSupplementCountsUnchanged": 308
+  },
+  "integrationPolicy": {
+    "proposalIdsRequireGlobalCollisionCheck": true,
+    "objectiveItems": "Existing validated core Grammar objective grading contract; evidence_weight 1 only where existing contract validates correct skill tags, independent evidence and safe persistence. No new scoring mechanism or weight policy. Keep weight zero for all guided/example/transfer/EXTEND.",
+    "normalization": "Stage trim + casefold; implement equivalent via existing engine; exact accepted words; no fuzzy/substring matching.",
+    "version": "Propose a new immutable cumulative curriculum version via existing version/import rules; no activation, no merge/deploy.",
+    "exclude": [
+      "GN04",
+      "GX09",
+      "GN12",
+      "all B1–C2 pending",
+      "GX18",
+      "Advanced 4e crosswalk"
+    ]
+  },
+  "lessons": [
+    {
+      "workKey": "GN01",
+      "proposedLessonId": "GRA-A1-13",
+      "targetUnitId": "A1-U02",
+      "module": "grammar",
+      "cefr_target": "A1",
+      "title": "Have and have got: talking about belongings",
+      "anchorAfter": "GRA-A1-10",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "0b8d7180731a6c41ecdbad57bc37bef5d59b6ba23186314baf121fd35256b0f8",
+      "objectives": [
+        "Choose have/has for present possession.",
+        "Use have got/has got for the same present possession in common British English.",
+        "Ask and answer possession questions with matching auxiliaries.",
+        "Choose a natural negative without mixing the two structures."
+      ],
+      "teaching": {
+        "context": "Packing a sketch kit for an outdoor drawing session",
+        "coreEN": "We use **have** for things that belong to us or that we have with us: *I have a pad. Mia has a ruler.* In everyday British English, **have got** is also common for this meaning. *I have got a pad. Mia has got a ruler.* Both patterns are useful. Keep each pattern together. They describe possession now; this lesson does not use have got for past or future possession.",
+        "helpVI": "Have/has và have/has got đều có thể diễn tả sự sở hữu hiện tại. Với have thông thường dùng do/does khi hỏi hoặc phủ định; với have got dùng have/has. Không ghép lẫn hai cấu trúc.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Present | I/you/we/they **have** a pad. / She **has** a ruler. | Possession now. |\n| Have got | I **have got** a pad. / She **has got** a ruler. | Same basic meaning in this context. |\n| Question | **Does** she **have** a ruler? / **Has** she **got** a ruler? | Do not mix patterns. |\n| Negative | He **doesn’t have** a brush. / He **hasn’t got** a brush. | No brush. |\n| Short answer | Do you have a pencil? — Yes, I do. / Have you got a pencil? — Yes, I have. | Match the auxiliary to the question. |",
+        "guidedSelfCheckMarkdown": "Lee has got a sharpener but no rubber. Choose: “Has Lee got a rubber?” — No, he hasn’t. Now ask with does: “Does Lee have a rubber?” — No, he doesn’t.",
+        "commonMistakesMarkdown": "- She have a pen → She **has** a pen.\n- Does she has a pen? → Does she **have** a pen?\n- Do you have got a pen? → **Have you got** a pen? / **Do you have** a pen?",
+        "transferMarkdown": "Imagine you are packing three items for a picnic or hobby. Say or write two statements about what you have and one question about an item a partner may have. Try the same question in the other pattern.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN01-Q01",
+          "proposedItemId": "GRA-A1-13-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Ben has a small easel. Choose the correct sentence about his sister, who owns a paint box.",
+          "approvedSourceRow": "| GN01-Q01 | 1 | single_choice | Ben has a small easel. Choose the correct sentence about his sister, who owns a paint box. | A. His sister have a paint box. / B. His sister has a paint box. / C. His sister haves a paint box. | **B. His sister has a paint box.**. “His sister” is one person, so use has. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "His sister have a paint box."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "His sister has a paint box."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "His sister haves a paint box."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "“His sister” is one person, so use has."
+        },
+        {
+          "workKey": "GN01-Q02",
+          "proposedItemId": "GRA-A1-13-Q2",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "Complete with the correct form of (have), one word: We ___ two water pots in our bag.",
+          "approvedSourceRow": "| GN01-Q02 | 1 | short_answer | Complete with the correct form of (have), one word: We ___ two water pots in our bag. | have | **have**. We takes have in a present possession statement. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "have"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "have"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "The subject “we” takes have in a present possession statement.",
+          "editorialNote": "Metalinguistic subject explicitly quoted; wording repair only, no change to key or instructional meaning. Source row retained verbatim."
+        },
+        {
+          "workKey": "GN01-Q03",
+          "proposedItemId": "GRA-A1-13-Q3",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "Lena owns a roll of tape. Choose the equivalent have got sentence.",
+          "approvedSourceRow": "| GN01-Q03 | 2 | single_choice | Lena owns a roll of tape. Choose the equivalent have got sentence. | A. Lena have got a roll of tape. / B. Lena got has a roll of tape. / C. Lena has got a roll of tape. | **C. Lena has got a roll of tape.**. Use has got with a singular third-person subject. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Lena have got a roll of tape."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Lena got has a roll of tape."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Lena has got a roll of tape."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Use has got with a singular third-person subject."
+        },
+        {
+          "workKey": "GN01-Q04",
+          "proposedItemId": "GRA-A1-13-Q4",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "You want to ask about possession using have got. Which question is correct?",
+          "approvedSourceRow": "| GN01-Q04 | 3 | single_choice | You want to ask about possession using have got. Which question is correct? | A. Have you got a folding chair? / B. Do you have got a folding chair? / C. Have got you a folding chair? | **A. Have you got a folding chair?**. Move have before you, then use got. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Have you got a folding chair?"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Do you have got a folding chair?"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Have got you a folding chair?"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Move have before you, then use got."
+        },
+        {
+          "workKey": "GN01-Q05",
+          "proposedItemId": "GRA-A1-13-Q5",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "“Does Amir have a sponge?” Choose the short answer if he does.",
+          "approvedSourceRow": "| GN01-Q05 | 3 | single_choice | “Does Amir have a sponge?” Choose the short answer if he does. | A. Yes, he has. / B. Yes, he does. / C. Yes, he is. | **B. Yes, he does.**. Match does in the question with does in the short answer. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Yes, he has."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Yes, he does."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Yes, he is."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Match does in the question with does in the short answer."
+        },
+        {
+          "workKey": "GN01-Q06",
+          "proposedItemId": "GRA-A1-13-Q6",
+          "objectiveOrdinal": 4,
+          "type": "short_answer",
+          "promptMarkdown": "Complete with the correct form of (have), one word: She does not ___ a cloth for the table.",
+          "approvedSourceRow": "| GN01-Q06 | 4 | short_answer | Complete with the correct form of (have), one word: She does not ___ a cloth for the table. | have | **have**. Does not is followed by the base form have. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "have"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "have"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Does not is followed by the base form have."
+        },
+        {
+          "workKey": "GN01-Q07",
+          "proposedItemId": "GRA-A1-13-Q7",
+          "objectiveOrdinal": 4,
+          "type": "single_choice",
+          "promptMarkdown": "Nina has no spare charcoal. Choose the negative using have got.",
+          "approvedSourceRow": "| GN01-Q07 | 4 | single_choice | Nina has no spare charcoal. Choose the negative using have got. | A. Nina doesn’t got any spare charcoal. / B. Nina haven’t got any spare charcoal. / C. Nina hasn’t got any spare charcoal. | **C. Nina hasn’t got any spare charcoal.**. Use hasn’t got with Nina, a singular subject. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Nina doesn’t got any spare charcoal."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Nina haven’t got any spare charcoal."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Nina hasn’t got any spare charcoal."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Use hasn’t got with Nina, a singular subject."
+        }
+      ]
+    },
+    {
+      "workKey": "GN02",
+      "proposedLessonId": "GRA-A1-14",
+      "targetUnitId": "A1-U02",
+      "module": "grammar",
+      "cefr_target": "A1",
+      "title": "Describe people and objects with adjectives",
+      "anchorAfter": "GN01",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "4c6244d0276a448f61d615ab54a8474171745c2543369d01971fdca4013b68f5",
+      "objectives": [
+        "Put an adjective before a noun or after a form of be.",
+        "Keep adjective forms unchanged for singular/plural nouns.",
+        "Use a common neutral size-before-colour order with two adjectives."
+      ],
+      "teaching": {
+        "context": "Organising a tiny lost-and-found exhibition",
+        "coreEN": "An adjective describes a person or a thing. Place it **before the noun** (*a warm scarf*) or use it **after be** (*The scarf is warm*). English adjectives usually do not change for plural nouns: *two warm scarves*. When two familiar adjectives describe size and colour, the neutral everyday order is often size first, colour second: *a small green case*. Other adjective orders can be possible with special emphasis; use this simple pattern for ordinary descriptions.",
+        "helpVI": "Tính từ đứng trước danh từ hoặc sau be; không thêm -s vào tính từ khi danh từ số nhiều. Khi mô tả kích thước và màu sắc theo cách thông thường, dùng kích thước trước màu.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Before noun | a clean glass | Clean describes glass. |\n| After be | The glass is clean. | Same description. |\n| Plural | two clean glasses / The glasses are clean. | Only noun and be change. |\n| Size + colour | a large brown envelope | Neutral order for this pair. |",
+        "guidedSelfCheckMarkdown": "Compare “a narrow shelf” and “The shelf is narrow.” Point out the adjective. Now change shelf to shelves: “narrow shelves” or “The shelves are narrow.”",
+        "commonMistakesMarkdown": "- a bag red → a **red bag**\n- The bags are reds → The bags are **red**.\n- In a neutral description, a blue small box → a **small blue box**.",
+        "transferMarkdown": "Choose a real or imaginary object in a lost-and-found box. Describe it in one noun phrase and one complete sentence. Add a second adjective for size or colour only if useful.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN02-Q01",
+          "proposedItemId": "GRA-A1-14-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Which label is a natural noun phrase for one hat?",
+          "approvedSourceRow": "| GN02-Q01 | 1 | single_choice | Which label is a natural noun phrase for one hat? | A. a hat thick / B. a thick hat / C. a thicks hat | **B. a thick hat**. An attributive adjective normally comes before the noun. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "a hat thick"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "a thick hat"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "a thicks hat"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "An attributive adjective normally comes before the noun."
+        },
+        {
+          "workKey": "GN02-Q02",
+          "proposedItemId": "GRA-A1-14-Q2",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "Complete using one word from (quiet): The waiting area is ___.",
+          "approvedSourceRow": "| GN02-Q02 | 1 | short_answer | Complete using one word from (quiet): The waiting area is ___. | quiet | **quiet**. After is, use the adjective quiet. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "quiet"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "quiet"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "After is, use the adjective quiet."
+        },
+        {
+          "workKey": "GN02-Q03",
+          "proposedItemId": "GRA-A1-14-Q3",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "Choose the sentence describing several wooden trays.",
+          "approvedSourceRow": "| GN02-Q03 | 2 | single_choice | Choose the sentence describing several wooden trays. | A. The tray are wooden. / B. The trays are woodens. / C. The trays are wooden. | **C. The trays are wooden.**. The plural subject takes are, and wooden has no plural ending. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "The tray are wooden."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "The trays are woodens."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "The trays are wooden."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "The plural subject takes are, and wooden has no plural ending."
+        },
+        {
+          "workKey": "GN02-Q04",
+          "proposedItemId": "GRA-A1-14-Q4",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "There are two chairs of the same colour. Choose the phrase.",
+          "approvedSourceRow": "| GN02-Q04 | 2 | single_choice | There are two chairs of the same colour. Choose the phrase. | A. two purple chairs / B. two purples chairs / C. two chairs purples | **A. two purple chairs**. English adjectives normally stay the same before plural nouns. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "two purple chairs"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "two purples chairs"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "two chairs purples"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "English adjectives normally stay the same before plural nouns."
+        },
+        {
+          "workKey": "GN02-Q05",
+          "proposedItemId": "GRA-A1-14-Q5",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "In an ordinary label, choose the neutral order for size and colour.",
+          "approvedSourceRow": "| GN02-Q05 | 3 | single_choice | In an ordinary label, choose the neutral order for size and colour. | A. a white tiny badge / B. a tiny white badge / C. a badge tiny white | **B. a tiny white badge**. Size usually comes before colour in this neutral description. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "a white tiny badge"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "a tiny white badge"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "a badge tiny white"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Size usually comes before colour in this neutral description."
+        },
+        {
+          "workKey": "GN02-Q06",
+          "proposedItemId": "GRA-A1-14-Q6",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Which sentence has the same meaning as “a soft blanket” in this situation?",
+          "approvedSourceRow": "| GN02-Q06 | 1 | single_choice | Which sentence has the same meaning as “a soft blanket” in this situation? | A. The blanket are soft. / B. The soft is blanket. / C. The blanket is soft. | **C. The blanket is soft.**. Be + adjective describes the same quality. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "The blanket are soft."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "The soft is blanket."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "The blanket is soft."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Be + adjective describes the same quality."
+        }
+      ]
+    },
+    {
+      "workKey": "GN03",
+      "proposedLessonId": "GRA-A1-15",
+      "targetUnitId": "A1-U05",
+      "module": "grammar",
+      "cefr_target": "A1",
+      "title": "Choose a/an, the or no article in everyday situations",
+      "anchorAfter": "GRA-A1-04",
+      "sourceFile": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+      "sourceSectionSha256": "3de0122571a9871d8b6d4c544be9bcc90a41253ed15f89c25e63680df7991fb4",
+      "objectives": [
+        "Use `a/an` to introduce one singular countable thing for the first time.",
+        "Use `the` when the listener knows which thing or group you mean (from earlier words or the situation).",
+        "Use no article when talking about a type of thing in general (plural or uncountable nouns).",
+        "Identify the context reason (`new`, `we know which one`, or `in general`) behind an article choice."
+      ],
+      "teaching": {
+        "context": null,
+        "decisionTableMarkdown": "| Situation | Choice | Simple clue |\n| :--- | :--- | :--- |\n| One countable thing, new to the listener | **a / an** + singular noun | The listener does **not** know which one yet. |\n| A specific thing or group we both know | **the** + noun | We can point to it from earlier words or the situation. |\n| Things as a whole group or general material | **no article** + plural / uncountable noun | We mean **that kind in general**, not a particular group. |",
+        "coreEN": "Little words like **a**, **an**, and **the** help your listener know what you are talking about. Read this short message: *“I found **a** scarf on a bench. **The** scarf had a yellow stripe.”* In sentence 1, you introduce one scarf for the first time. In sentence 2, the reader already knows which scarf you mean — the one on the bench. Sometimes the situation already tells us which one, even the first time we say it. If a desk has only one lamp, *“Please switch off **the** lamp”* is clear right away. When you talk about a kind of thing in general, you usually use **no article** with plural or uncountable nouns: *“Seeds need water.”* Compare that with *“**The** seeds in this tray need water”* (only the seeds here). With a singular countable noun, do not leave it alone: use a word like **a/an**, **the**, **my**, or **this** (do not put **a/an** or **the** before **my** or **this** in these patterns).",
+        "helpVI": "**`a/an`** dùng để giới thiệu *một* danh từ đếm được số ít người nghe chưa biết. **`the`** dùng khi người nghe xác định được *cái nào* nhờ câu trước hoặc tình huống xung quanh (vd: trong phòng chỉ có một cái đèn). Khi **nói chung về loại sự vật**, danh từ số nhiều hoặc không đếm được thường **không có mạo từ**. Không ghép **`a/an`** với danh từ số nhiều hoặc không đếm được theo nghĩa chung (vd: *milk*, *rice*, *paper*).",
+        "workedExamplesMarkdown": "- *“**A** bird landed on our balcony. **The** bird stayed for a minute.”* → Sentence 2 points back to the same bird.\n- A desk has one drawer: *“Put the clips in **the** drawer.”* → Only one drawer is possible in this situation.\n- *“**Paper** is useful for drawing. **The paper** on this shelf is for a display.”* → General material vs. specific material.\n- *“**An** orange”* / *“**a** peach”* → Quick reminder: choose `a/an` by the first sound. Never put `a/an` before a plural noun.",
+        "guidedSelfCheckMarkdown": "A visitor says: *“I borrowed a comic from the shelf. The comic is funny.”* Which comic does the second sentence mean? → *The borrowed one.* Now compare *“Cups can break”* and *“The cups beside the sink can break.”* Which sentence talks about particular cups? → *The second one.*",
+        "commonMistakesMarkdown": "- ~~*“I saw cat in the yard.”*~~ → *“I saw **a** cat in the yard.”* (One countable thing, new to the reader.)\n- For bicycles in general, say *“**Bicycles** are useful for getting around.”* Use *“The bicycles are useful”* if you mean particular bicycles the listener can identify.\n- ~~*“A milk is in the jug.”*~~ → *“There is **milk** in the jug.”* (General material; compare *a carton of milk* for one container.)\n- Not every first mention uses `a/an`: *“Close **the** door”* is natural when there is clearly one door in the room.",
+        "transferMarkdown": "Choose 2–3 objects around you (real or imagined). Write or say 3 short sentences: (1) introduce one object with `a/an`, (2) mention it again with `the`, (3) say one general fact about that kind of thing with no article. Self-check: *Did I show what is new, what we know, and what is general?* No recording, no grade, no CEFR claim.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN03-Q01",
+          "proposedItemId": "GRA-A1-15-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "On a walk I saw one animal I had never told my friend about. *“I saw ___ rabbit near the hedge.”*",
+          "approvedSourceRow": "| **GN03-Q01** | `single_choice` | On a walk I saw one animal I had never told my friend about. *“I saw ___ rabbit near the hedge.”* | A. `a` / B. `an` / C. `the` | **A.** New singular countable noun starting with a consonant sound (`/r/`). `an` is for vowel sounds; `the` suggests the friend already knows which rabbit. |",
+          "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "`a`"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "`an`"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "`the`"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "New singular countable noun starting with a consonant sound (`/r/`). `an` is for vowel sounds; `the` suggests the friend already knows which rabbit."
+        },
+        {
+          "workKey": "GN03-Q02",
+          "proposedItemId": "GRA-A1-15-Q2",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "*“We spotted a toy boat in the pond. ___ boat had a red sail.”*",
+          "approvedSourceRow": "| **GN03-Q02** | `single_choice` | *“We spotted a toy boat in the pond. ___ boat had a red sail.”* | A. `A` / B. `The` / C. *(no article)* | **B.** Same toy boat introduced in sentence 1 (`we know which one`). `A` does not clearly refer back to the already introduced boat; leaving out the article leaves a singular countable noun bare. |",
+          "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "`A`"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "`The`"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "*(no article)*"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Same toy boat introduced in sentence 1 (`we know which one`). `A` does not clearly refer back to the already introduced boat; leaving out the article leaves a singular countable noun bare."
+        },
+        {
+          "workKey": "GN03-Q03",
+          "proposedItemId": "GRA-A1-15-Q3",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "Choose the sentence about rabbits **as a type of animal in general**, not one particular group.",
+          "approvedSourceRow": "| **GN03-Q03** | `single_choice` | Choose the sentence about rabbits **as a type of animal in general**, not one particular group. | A. *The rabbits in that cage eat grass.* / B. *Rabbits eat grass.* / C. *A rabbits eat grass.* | **B.** General plural with no article. `A` points to a specific group (in that cage); `C` wrongly puts `a` before a plural noun. |",
+          "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "*The rabbits in that cage eat grass.*"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "*Rabbits eat grass.*"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "*A rabbits eat grass.*"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "General plural with no article. `A` points to a specific group (in that cage); `C` wrongly puts `a` before a plural noun."
+        },
+        {
+          "workKey": "GN03-Q04",
+          "proposedItemId": "GRA-A1-15-Q4",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "Choose the sentence about **rice as a food in general**.",
+          "approvedSourceRow": "| **GN03-Q04** | `single_choice` | Choose the sentence about **rice as a food in general**. | A. *The rice in that bowl is cold.* / B. *The rice is a popular food around the world.* / C. *Rice is a popular food around the world.* | **C.** General uncountable noun uses no article. `A` refers to specific rice (in that bowl); `B` wrongly adds `the` when speaking about rice in general. |",
+          "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "*The rice in that bowl is cold.*"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "*The rice is a popular food around the world.*"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "*Rice is a popular food around the world.*"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "General uncountable noun uses no article. `A` refers to specific rice (in that bowl); `B` wrongly adds `the` when speaking about rice in general."
+        },
+        {
+          "workKey": "GN03-Q05",
+          "proposedItemId": "GRA-A1-15-Q5",
+          "objectiveOrdinal": 2,
+          "type": "short_answer",
+          "promptMarkdown": "You and a partner see **only one** whiteboard in the room. You want your partner to clean that particular board. *“Please clean ___ whiteboard.”* Type the missing article (one word).",
+          "approvedSourceRow": "| **GN03-Q05** | `short_answer` | You and a partner see **only one** whiteboard in the room. You want your partner to clean that particular board. *“Please clean ___ whiteboard.”* Type the missing article (one word). | `the` *(variants: `The`)* | **`the`.** Both people can see and identify the single whiteboard in the situation. `a/an` would not point to that specific board. |",
+          "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+          "approvedVariants": [
+            "the",
+            "The"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "the"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Both people can see and identify the single whiteboard in the situation. `a/an` would not point to that specific board."
+        },
+        {
+          "workKey": "GN03-Q06",
+          "proposedItemId": "GRA-A1-15-Q6",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "This is the **first sentence** of a short story. Amina bought one instrument; the reader does not yet know which one. *“Amina bought ___ harmonica at the market.”* Type the missing article (one word).",
+          "approvedSourceRow": "| **GN03-Q06** | `short_answer` | This is the **first sentence** of a short story. Amina bought one instrument; the reader does not yet know which one. *“Amina bought ___ harmonica at the market.”* Type the missing article (one word). | `a` *(variants: `A`)* | **`a`.** First mention of a singular countable item; *harmonica* starts with the consonant sound `/h/`. `an` and `the` do not fit this introductory context. |",
+          "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+          "approvedVariants": [
+            "a",
+            "A"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "a"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "First mention of a singular countable item; *harmonica* starts with the consonant sound `/h/`. `an` and `the` do not fit this introductory context."
+        },
+        {
+          "workKey": "GN03-Q07",
+          "proposedItemId": "GRA-A1-15-Q7",
+          "objectiveOrdinal": 4,
+          "type": "single_choice",
+          "promptMarkdown": "*“My sister baked a lemon cake. We shared **the** cake after dinner.”* Why is **`the`** used in the second sentence?",
+          "approvedSourceRow": "| **GN03-Q07** | `single_choice` | *“My sister baked a lemon cake. We shared **the** cake after dinner.”* Why is **`the`** used in the second sentence? | A. Because *cake* is always a general food here. / B. Because we already know which cake from the first sentence. / C. Because we must always use *the* before every singular noun. | **B.** Second mention of the specific lemon cake just introduced. `A` ignores the specific link to sentence 1; `C` states a false rule (`a/an` is also used with singular countable nouns). |",
+          "source": "SLE-Grammar-Pilot-R1.1-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Because *cake* is always a general food here."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Because we already know which cake from the first sentence."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Because we must always use *the* before every singular noun."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Second mention of the specific lemon cake just introduced. `A` ignores the specific link to sentence 1; `C` states a false rule (`a/an` is also used with singular countable nouns)."
+        }
+      ]
+    },
+    {
+      "workKey": "GN09",
+      "proposedLessonId": "GRA-A2-17",
+      "targetUnitId": "A2-U02",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Describe feelings and actions: adjective or adverb",
+      "anchorAfter": "GRA-A2-08",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "484bff0ff31fce1a8458f084e89ab33bc4ffe64c20696257ca8b1050869825a1",
+      "objectives": [
+        "Distinguish common -ed feeling adjectives from -ing descriptions of the cause.",
+        "Choose an adjective after a linking verb when describing the subject.",
+        "Choose an adverb to describe how an action happens."
+      ],
+      "teaching": {
+        "context": "A small performance that went wrong",
+        "coreEN": "Some adjective pairs have **-ed** and **-ing** forms. In pairs such as interested/interesting and surprised/surprising, the -ed form often describes someone’s reaction, while the -ing form describes what causes that reaction. A person may be interesting to others, so this is not a “person vs thing” rule. Linking verbs such as be, feel, look and sound can connect the subject to an adjective (*The hall looked empty*). An adverb of manner tells us how an action happens (*The technician worked carefully*). Not every adverb ends in -ly: fast, for example, can be both an adjective and an adverb.",
+        "helpVI": "Các cặp bored/boring, surprised/surprising thường phân biệt cảm xúc của người trải nghiệm với điều gây ra cảm xúc. Sau động từ nối (be, feel, look, sound) dùng tính từ khi mô tả chủ ngữ. Trạng từ chỉ cách thức bổ nghĩa hành động; không phải trạng từ nào cũng có đuôi -ly.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Reaction | The audience was **surprised**. | They felt surprise. |\n| Cause | The sudden ending was **surprising**. | It caused surprise. |\n| Subject | The violin sounded **clear**. | Describes the violin’s sound. |\n| Action | The violinist played **clearly**. | Describes how the person played. |\n| Exception reminder | The train moved **fast**. | Fast can be an adverb without -ly. |",
+        "guidedSelfCheckMarkdown": "“The stage looked dark. A helper walked slowly.” Which word describes the stage? Dark. Which word says how the helper walked? Slowly.",
+        "commonMistakesMarkdown": "- I felt exciting because the performance was fun → I felt **excited**.\n- She looked nervously before the performance (meaning her appearance) → She looked **nervous**. If she looked around nervously, the adverb is natural.",
+        "transferMarkdown": "Describe an imagined performance or sports event in three sentences: one about what caused a feeling, one about how someone felt, one about how someone acted.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN09-Q01",
+          "proposedItemId": "GRA-A2-17-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The puppet show made Nhi laugh. She felt ___.",
+          "approvedSourceRow": "| GN09-Q01 | 1 | single_choice | The puppet show made Nhi laugh. She felt ___. | A. amusing / B. amused / C. amusement | **B. amused**. Amused describes her reaction. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "amusing"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "amused"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "amusement"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Amused describes her reaction."
+        },
+        {
+          "workKey": "GN09-Q02",
+          "proposedItemId": "GRA-A2-17-Q2",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "A sudden sound surprised the visitors. The sound was ___.",
+          "approvedSourceRow": "| GN09-Q02 | 1 | single_choice | A sudden sound surprised the visitors. The sound was ___. | A. surprised / B. surprise / C. surprising | **C. surprising**. Surprising names what caused the reaction. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "surprised"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "surprise"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "surprising"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Surprising names what caused the reaction."
+        },
+        {
+          "workKey": "GN09-Q03",
+          "proposedItemId": "GRA-A2-17-Q3",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "Use the correct form of (excite), one word: The children were ___ about their first dance show.",
+          "approvedSourceRow": "| GN09-Q03 | 1 | short_answer | Use the correct form of (excite), one word: The children were ___ about their first dance show. | excited | **excited**. Excited describes their feeling in this context. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "excited"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "excited"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Excited describes their feeling in this context."
+        },
+        {
+          "workKey": "GN09-Q04",
+          "proposedItemId": "GRA-A2-17-Q4",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "A costume looked neat and tidy. Complete: The costume looked ___.",
+          "approvedSourceRow": "| GN09-Q04 | 2 | single_choice | A costume looked neat and tidy. Complete: The costume looked ___. | A. neat / B. neatly / C. neatness | **A. neat**. Look is a linking verb here, and neat describes the costume. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "neat"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "neatly"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "neatness"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Look is a linking verb here, and neat describes the costume."
+        },
+        {
+          "workKey": "GN09-Q05",
+          "proposedItemId": "GRA-A2-17-Q5",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "The operator lowered a heavy curtain without rushing. Complete: He lowered it ___.",
+          "approvedSourceRow": "| GN09-Q05 | 3 | single_choice | The operator lowered a heavy curtain without rushing. Complete: He lowered it ___. | A. careful / B. carefully / C. carefulness | **B. carefully**. Carefully is a manner adverb describing the lowering. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "careful"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "carefully"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "carefulness"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Carefully is a manner adverb describing the lowering."
+        },
+        {
+          "workKey": "GN09-Q06",
+          "proposedItemId": "GRA-A2-17-Q6",
+          "objectiveOrdinal": 3,
+          "type": "short_answer",
+          "promptMarkdown": "Use one word from (quiet): The assistant closed the studio door ___.",
+          "approvedSourceRow": "| GN09-Q06 | 3 | short_answer | Use one word from (quiet): The assistant closed the studio door ___. | quietly | **quietly**. Quietly tells us how the assistant closed it. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "quietly"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "quietly"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Quietly tells us how the assistant closed it."
+        },
+        {
+          "workKey": "GN09-Q07",
+          "proposedItemId": "GRA-A2-17-Q7",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "Which sentence contains an adjective describing the subject rather than an adverb describing an action?",
+          "approvedSourceRow": "| GN09-Q07 | 2 | single_choice | Which sentence contains an adjective describing the subject rather than an adverb describing an action? | A. The guide spoke softly. / B. The guide waved slowly. / C. The guide sounded calm. | **C. The guide sounded calm.**. Sounded connects the guide to the adjective calm. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "The guide spoke softly."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "The guide waved slowly."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "The guide sounded calm."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Sounded connects the guide to the adjective calm."
+        }
+      ]
+    },
+    {
+      "workKey": "GN05a",
+      "proposedLessonId": "GRA-A2-18",
+      "targetUnitId": "A2-U03",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Quantify a defined set and two alternatives",
+      "anchorAfter": "GRA-A2-03",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "c2d85e8c7bdc633df619d3162e3d4f5b525deccbf96a95259242a8d5d0718cda",
+      "objectives": [
+        "Use all/most/some/none of for a known set with clear amounts.",
+        "Distinguish both/either/neither for exactly two choices.",
+        "Use the appropriate of pattern with a specified set or personal pronoun."
+      ],
+      "teaching": {
+        "context": "Choosing materials from a stall with defined stock",
+        "coreEN": "When we know which group we are talking about, we can show how much of that group we mean. **All** means the whole set; **most** means more than half; **some** means an unspecified positive part (often, but not always, less than all); **none** means no members or no amount. With a plural group or a mass quantity, use **all/most/some/none of** before phrases like the tickets, these boxes or them (all the tickets is also possible). For **two** choices: both = the two together; either = one or the other, when a choice is available; neither = not one and not the other. We use both + plural noun, either/neither + singular noun, or both/either/neither of + the two things/them. Do not infer complex agreement rules from this lesson.",
+        "helpVI": "All, most, some, none chỉ lượng của tập hợp đã xác định. Với hai lựa chọn, both = cả hai; either = một trong hai (cả hai phương án đều có thể chọn); neither = không cái nào. Ví dụ: most of these cards, neither of them. Some không khẳng định chính xác bao nhiêu.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| All | All four red tiles are intact. | 4 of 4. |\n| Most | Most of these six bowls are blue: four are blue. | More than half. |\n| Some | Some of the ribbon is wet, but part is dry. | A portion. |\n| None | None of the labels are readable. | Zero. |\n| Two | Both ribbons fit. Either ribbon is fine. Neither ribbon fits. | Two / choose one / zero. |",
+        "guidedSelfCheckMarkdown": "There are two working torches. You can borrow one; either torch is fine. There are five name cards; all five are printed. Say “All of the cards are printed.”",
+        "commonMistakesMarkdown": "- most of cards → most **of the cards** (specified set) or most cards (general)\n- both box → both **boxes**\n- neither of them cannot fit → neither of them fits (standard English; no extra negative).",
+        "transferMarkdown": "Invent a set of six craft items and two suitable containers. Say how many from the known set are usable, then say whether both, either or neither container suits a specific purpose.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN05a-Q01",
+          "proposedItemId": "GRA-A2-18-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "A tray has eight clay discs. Six are smooth and two are rough. Which word specifically says that more than half are smooth?",
+          "approvedSourceRow": "| GN05a-Q01 | 1 | single_choice | A tray has eight clay discs. Six are smooth and two are rough. Which word specifically says that more than half are smooth? | A. None / B. Most / C. All | **B. Most**. Six out of eight is more than half but not all. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "None"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Most"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "All"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Six out of eight is more than half but not all."
+        },
+        {
+          "workKey": "GN05a-Q02",
+          "proposedItemId": "GRA-A2-18-Q2",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The three jars on the counter are empty. Zero of them contain glue. Which statement is exact?",
+          "approvedSourceRow": "| GN05a-Q02 | 1 | single_choice | The three jars on the counter are empty. Zero of them contain glue. Which statement is exact? | A. None of the jars contain glue. / B. Some of the jars contain glue. / C. Most of the jars contain glue. | **A. None of the jars contain glue.**. None means zero. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "None of the jars contain glue."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Some of the jars contain glue."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Most of the jars contain glue."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "None means zero."
+        },
+        {
+          "workKey": "GN05a-Q03",
+          "proposedItemId": "GRA-A2-18-Q3",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Four selected bookmarks have all been stamped. Which phrase includes the entire set?",
+          "approvedSourceRow": "| GN05a-Q03 | 1 | single_choice | Four selected bookmarks have all been stamped. Which phrase includes the entire set? | A. Some of the four bookmarks / B. Most of the four bookmarks / C. All four of the bookmarks | **C. All four of the bookmarks**. All explicitly includes every member. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Some of the four bookmarks"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Most of the four bookmarks"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "All four of the bookmarks"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "All explicitly includes every member."
+        },
+        {
+          "workKey": "GN05a-Q04",
+          "proposedItemId": "GRA-A2-18-Q4",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "One part of the available string is green and another part is yellow. Choose the sentence with an unspecified positive part, not the whole.",
+          "approvedSourceRow": "| GN05a-Q04 | 1 | single_choice | One part of the available string is green and another part is yellow. Choose the sentence with an unspecified positive part, not the whole. | A. None of the string is green. / B. Some of the string is green. / C. All of the string is green. | **B. Some of the string is green.**. Some fits the portion described. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "None of the string is green."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Some of the string is green."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "All of the string is green."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Some fits the portion described."
+        },
+        {
+          "workKey": "GN05a-Q05",
+          "proposedItemId": "GRA-A2-18-Q5",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "There are two hooks; each can hold the frame. The customer may use just one, and it doesn’t matter which. Which word expresses that choice?",
+          "approvedSourceRow": "| GN05a-Q05 | 2 | single_choice | There are two hooks; each can hold the frame. The customer may use just one, and it doesn’t matter which. Which word expresses that choice? | A. Either / B. Neither / C. Both | **A. Either**. Either means either of the two alternatives is acceptable for this single choice. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Either"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Neither"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Both"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Either means either of the two alternatives is acceptable for this single choice."
+        },
+        {
+          "workKey": "GN05a-Q06",
+          "proposedItemId": "GRA-A2-18-Q6",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "A red clip and a black clip are broken. Which phrase says zero of those two work?",
+          "approvedSourceRow": "| GN05a-Q06 | 2 | single_choice | A red clip and a black clip are broken. Which phrase says zero of those two work? | A. Both clips work. / B. Either clip works. / C. Neither clip works. | **C. Neither clip works.**. Neither is used to exclude both alternatives. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Both clips work."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Either clip works."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Neither clip works."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Neither is used to exclude both alternatives."
+        },
+        {
+          "workKey": "GN05a-Q07",
+          "proposedItemId": "GRA-A2-18-Q7",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "Two pockets are open. Which word includes the two together in “___ pockets are open”?",
+          "approvedSourceRow": "| GN05a-Q07 | 2 | single_choice | Two pockets are open. Which word includes the two together in “___ pockets are open”? | A. Neither / B. Both / C. Either | **B. Both**. Both + plural noun includes exactly two. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Neither"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Both"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Either"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Both + plural noun includes exactly two."
+        },
+        {
+          "workKey": "GN05a-Q08",
+          "proposedItemId": "GRA-A2-18-Q8",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "A box contains ten numbered pencils. Choose the correct phrase about the specific group of pencils.",
+          "approvedSourceRow": "| GN05a-Q08 | 3 | single_choice | A box contains ten numbered pencils. Choose the correct phrase about the specific group of pencils. | A. most of pencils in this box / B. most of the pencils in this box / C. most of this pencils in this box | **B. most of the pencils in this box**. Of is followed by a specified group, here the pencils in this box. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "most of pencils in this box"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "most of the pencils in this box"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "most of this pencils in this box"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Of is followed by a specified group, here the pencils in this box."
+        }
+      ]
+    },
+    {
+      "workKey": "GN06",
+      "proposedLessonId": "GRA-A2-19",
+      "targetUnitId": "A2-U03",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Refer without repeating the noun",
+      "anchorAfter": "GN05a",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "292ac46cc403527f3efd7ceb8c5d2cc6bba5870d51ae0a72ee46677ea740d570",
+      "objectives": [
+        "Use one/ones in place of a previously understood countable noun, matching number.",
+        "Distinguish no + noun, none replacing a set, and not any.",
+        "Use someone/anyone/no one and corresponding thing/place forms in clear contexts."
+      ],
+      "teaching": {
+        "context": "Finding and choosing items at a repair counter",
+        "coreEN": "To avoid repeating a countable noun that your listener knows, use **one** for singular and **ones** for plural with a description: *the wide one* (= the wide handle); *the short ones* (= the short handles). Do not replace an uncountable noun like oil with one; say some, or name a countable container. **No** comes before a noun (*no screws*). **None** can stand alone or refer to a set (*None of them*). **Not any** uses a negative verb (*We don’t have any screws*). For unknown people, objects or places use someone/something/somewhere for an unspecified person, thing or place; anyone/anything/anywhere commonly in neutral questions and negatives; no one/nobody, nothing, nowhere for absence with an affirmative verb. Some-forms can also occur in offers or when a yes answer is expected; any-forms can express free choice. Focus here on neutral questions, positive statements and clear absence.",
+        "helpVI": "One/ones thay danh từ đếm được đã hiểu từ ngữ cảnh. No + danh từ; none thay cho cả nhóm; not any đi với động từ phủ định. Someone/something/somewhere chỉ người/vật/nơi chưa xác định; any- thường ở câu hỏi trung tính và phủ định; no- chỉ không có. Tránh phủ định kép trong tiếng Anh chuẩn.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| One | “Which wheel?” “The larger one.” | One wheel. |\n| Ones | “Which pads?” “The soft ones.” | Several pads. |\n| No/none | No pins are left. / How many are left? None. | No before noun, none stands alone. |\n| People | Someone called. Did anyone leave a message? No one left a message. | Positive, neutral question, absence. |\n| Thing/place | Something is loose. / We couldn’t find anything. / There is nowhere to sit. | Match the meaning. |",
+        "guidedSelfCheckMarkdown": "Two toolboxes are on a table, a light and a heavy toolbox. Say “The light one.” If all the bolts have been used, answer “How many bolts are left?” with “None.”",
+        "commonMistakesMarkdown": "- the red ones (one red handle) → the red **one**\n- I need glue. Give me a one. → I need glue. Give me **some** (or a bottle of glue).\n- Nobody didn’t call (meaning zero calls) → Nobody **called**.",
+        "transferMarkdown": "Practice an exchange at a repair counter: request a specific replacement by description, say that none of a specified group are available, and ask a neutral question about a person or thing.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN06-Q01",
+          "proposedItemId": "GRA-A2-19-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Two switches are shown: one round and one square. “Which switch do you want?” “The square ___.”",
+          "approvedSourceRow": "| GN06-Q01 | 1 | single_choice | Two switches are shown: one round and one square. “Which switch do you want?” “The square ___.” | A. one / B. ones / C. none | **A. one**. One replaces the singular countable noun switch. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "one"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "ones"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "none"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "One replaces the singular countable noun switch."
+        },
+        {
+          "workKey": "GN06-Q02",
+          "proposedItemId": "GRA-A2-19-Q2",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "Several narrow and several wide strips are available. Replace the repeated noun with one or ones: “I need the wide ___.”",
+          "approvedSourceRow": "| GN06-Q02 | 1 | short_answer | Several narrow and several wide strips are available. Replace the repeated noun with one or ones: “I need the wide ___.” | ones | **ones**. Ones replaces the plural countable noun strips. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "ones"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "ones"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Ones replaces the plural countable noun strips."
+        },
+        {
+          "workKey": "GN06-Q03",
+          "proposedItemId": "GRA-A2-19-Q3",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "You need uncountable grease, not a tube or other container. “Have you got any grease?” “Yes, here is ___.”",
+          "approvedSourceRow": "| GN06-Q03 | 1 | single_choice | You need uncountable grease, not a tube or other container. “Have you got any grease?” “Yes, here is ___.” | A. one / B. some / C. ones | **B. some**. Some can refer to an amount of grease without counting containers. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "one"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "some"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "ones"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Some can refer to an amount of grease without counting containers."
+        },
+        {
+          "workKey": "GN06-Q04",
+          "proposedItemId": "GRA-A2-19-Q4",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "A drawer contains zero spare springs. Choose the correct standard English response to “How many spare springs are left?”",
+          "approvedSourceRow": "| GN06-Q04 | 2 | single_choice | A drawer contains zero spare springs. Choose the correct standard English response to “How many spare springs are left?” | A. No. / B. Any. / C. None. | **C. None.**. None stands alone to say zero of the springs. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "No."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Any."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "None."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "None stands alone to say zero of the springs."
+        },
+        {
+          "workKey": "GN06-Q05",
+          "proposedItemId": "GRA-A2-19-Q5",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "There are zero replacement covers in the cupboard. Choose the correct word: There are ___ replacement covers.",
+          "approvedSourceRow": "| GN06-Q05 | 2 | single_choice | There are zero replacement covers in the cupboard. Choose the correct word: There are ___ replacement covers. | A. none / B. no / C. not any of | **B. no**. No comes before the noun phrase. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "none"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "no"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "not any of"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "No comes before the noun phrase."
+        },
+        {
+          "workKey": "GN06-Q06",
+          "proposedItemId": "GRA-A2-19-Q6",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "The staff do not know whether a visitor left a note for them. Choose the indefinite pronoun for an unknown person in a neutral question: Did ___ leave a note?",
+          "approvedSourceRow": "| GN06-Q06 | 3 | single_choice | The staff do not know whether a visitor left a note for them. Choose the indefinite pronoun for an unknown person in a neutral question: Did ___ leave a note? | A. anything / B. anyone / C. anywhere | **B. anyone**. Anyone refers to an unknown person in a neutral question. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "anything"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "anyone"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "anywhere"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Anyone refers to an unknown person in a neutral question."
+        },
+        {
+          "workKey": "GN06-Q07",
+          "proposedItemId": "GRA-A2-19-Q7",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "The screen shows an unknown message exists. Complete: There is ___ on the screen, but I can’t read it.",
+          "approvedSourceRow": "| GN06-Q07 | 3 | single_choice | The screen shows an unknown message exists. Complete: There is ___ on the screen, but I can’t read it. | A. nothing / B. anything / C. something | **C. something**. Something fits an existing but unidentified thing. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "nothing"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "anything"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "something"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Something fits an existing but unidentified thing."
+        },
+        {
+          "workKey": "GN06-Q08",
+          "proposedItemId": "GRA-A2-19-Q8",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "Every bench is occupied, and there is no other seating. Choose the statement.",
+          "approvedSourceRow": "| GN06-Q08 | 3 | single_choice | Every bench is occupied, and there is no other seating. Choose the statement. | A. There is nowhere to sit. / B. There is somewhere to sit. / C. There isn’t nowhere to sit. | **A. There is nowhere to sit.**. Nowhere means no place; do not add a second negative for that meaning. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "There is nowhere to sit."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "There is somewhere to sit."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "There isn’t nowhere to sit."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Nowhere means no place; do not add a second negative for that meaning."
+        },
+        {
+          "workKey": "GN06-Q09",
+          "proposedItemId": "GRA-A2-19-Q9",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "Zero spare keys are available. Which alternative has the same meaning as “We have no spare keys”?",
+          "approvedSourceRow": "| GN06-Q09 | 2 | single_choice | Zero spare keys are available. Which alternative has the same meaning as “We have no spare keys”? | A. We don’t have no spare keys. / B. We don’t have any spare keys. / C. We have any spare keys. | **B. We don’t have any spare keys.**. A negative verb with any gives the intended absence. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "We don’t have no spare keys."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "We don’t have any spare keys."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "We have any spare keys."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "A negative verb with any gives the intended absence."
+        }
+      ]
+    },
+    {
+      "workKey": "GN05b",
+      "proposedLessonId": "GRA-A2-20",
+      "targetUnitId": "A2-U04",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Each, every, whole and quantities",
+      "anchorAfter": "GRA-A2-04",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "0a9ef1ed90f55c3a6aa53856126ab45c65f8c7d241382c1055c612739f3d3846",
+      "objectives": [
+        "Choose each/every with a singular countable noun and whole with a single entire unit.",
+        "Use each of before a known plural set without forcing an each/every semantic contrast.",
+        "Interpret few/a few with countable plurals and little/a little with uncountable quantities; choose by the intended message."
+      ],
+      "teaching": {
+        "context": "Allocating display space and preparing refreshments",
+        "coreEN": "**Each** and **every** can both refer to all members of a group one at a time: *Each visitor has a badge; Every visitor has a badge.* Do not assume one is always right and the other wrong. Use each of + a specified plural group; use every + a singular noun, or every one of + a group. **The whole** + singular noun means the entire unit: *the whole sheet*. For quantities, **a few** = some countable items; **few** stresses that the number is small, often less than hoped. **A little** = some uncountable substance; **little** stresses a small amount, often not enough. Neither a few nor a little guarantees sufficiency; the context tells us. Focus on these everyday patterns; complex subject agreement comes later.",
+        "helpVI": "Each/every đi với danh từ đếm được số ít; cả hai có thể nói về từng người/vật. Each of + nhóm xác định; every one of cũng đúng. The whole chỉ toàn bộ một vật/đơn vị. A few/a little nhấn mạnh vẫn có một ít; few/little nhấn mạnh ít, thường không như mong muốn.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Each/every | Each artist has a tray. / Every artist has a tray. | Both possible here. |\n| Each of | Each of these three pictures has a label. | Known set. |\n| Whole | We used the whole sheet. | Entire sheet. |\n| Countable | We have a few clips, so we can fix the corners. / Few clips remain; we need more. | Positive amount vs scarcity. |\n| Uncountable | There is a little paint left, so we can finish this stripe. / There is little paint left; order more. | Same contrast with mass quantity. |",
+        "guidedSelfCheckMarkdown": "Four artists need one name card each. Say “Each artist needs a name card” or “Every artist needs a name card.” A small amount of flour remains, enough for dusting the table: “There is a little flour left.”",
+        "commonMistakesMarkdown": "- every visitors → every **visitor**\n- each of the visitor (several) → each of the **visitors**\n- a few water → a **little** water; a few bottles of water.",
+        "transferMarkdown": "Choose an imagined display task with a small supply of cards and glue. Give one each/every statement, one whole statement and two quantity statements: one emphasizing some remains, the other emphasizing scarcity.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN05b-Q01",
+          "proposedItemId": "GRA-A2-20-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "A guide checks every single pass in a group. Choose the grammatical phrase.",
+          "approvedSourceRow": "| GN05b-Q01 | 1 | single_choice | A guide checks every single pass in a group. Choose the grammatical phrase. | A. every passes / B. every pass / C. every of the passes | **B. every pass**. Every is followed directly by a singular countable noun. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "every passes"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "every pass"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "every of the passes"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Every is followed directly by a singular countable noun."
+        },
+        {
+          "workKey": "GN05b-Q02",
+          "proposedItemId": "GRA-A2-20-Q2",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "All four specific stands have a number. Which phrase correctly uses each of?",
+          "approvedSourceRow": "| GN05b-Q02 | 2 | single_choice | All four specific stands have a number. Which phrase correctly uses each of? | A. Each of the four stands / B. Each of stand four / C. Every of the four stands | **A. Each of the four stands**. Each of takes a specified plural group. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Each of the four stands"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Each of stand four"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Every of the four stands"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Each of takes a specified plural group."
+        },
+        {
+          "workKey": "GN05b-Q03",
+          "proposedItemId": "GRA-A2-20-Q3",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The pupils covered one poster completely, edge to edge. Choose the phrase for the entire single poster.",
+          "approvedSourceRow": "| GN05b-Q03 | 1 | single_choice | The pupils covered one poster completely, edge to edge. Choose the phrase for the entire single poster. | A. the each poster / B. the every poster / C. the whole poster | **C. the whole poster**. Whole with the singular noun means the entire poster. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "the each poster"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "the every poster"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "the whole poster"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Whole with the singular noun means the entire poster."
+        },
+        {
+          "workKey": "GN05b-Q04",
+          "proposedItemId": "GRA-A2-20-Q4",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "The team has three spare pegs; they are enough to hang the small sign. Which phrase emphasises that some pegs are available?",
+          "approvedSourceRow": "| GN05b-Q04 | 3 | single_choice | The team has three spare pegs; they are enough to hang the small sign. Which phrase emphasises that some pegs are available? | A. a few pegs / B. few pegs / C. a little pegs | **A. a few pegs**. A few presents a positive small countable amount. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "a few pegs"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "few pegs"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "a little pegs"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "A few presents a positive small countable amount."
+        },
+        {
+          "workKey": "GN05b-Q05",
+          "proposedItemId": "GRA-A2-20-Q5",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "Only a tiny number of visitor forms remain, much fewer than needed. Which phrase stresses the shortage?",
+          "approvedSourceRow": "| GN05b-Q05 | 3 | single_choice | Only a tiny number of visitor forms remain, much fewer than needed. Which phrase stresses the shortage? | A. a little forms / B. few forms / C. a few forms | **B. few forms**. Few stresses a small number, in context too few; forms are countable. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "a little forms"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "few forms"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "a few forms"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Few stresses a small number, in context too few; forms are countable."
+        },
+        {
+          "workKey": "GN05b-Q06",
+          "proposedItemId": "GRA-A2-20-Q6",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "Some varnish remains, enough for one small repair. Which phrase presents the useful remaining amount?",
+          "approvedSourceRow": "| GN05b-Q06 | 3 | single_choice | Some varnish remains, enough for one small repair. Which phrase presents the useful remaining amount? | A. little varnish / B. a few varnish / C. a little varnish | **C. a little varnish**. A little presents a positive small amount of an uncountable substance. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "little varnish"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "a few varnish"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "a little varnish"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "A little presents a positive small amount of an uncountable substance."
+        },
+        {
+          "workKey": "GN05b-Q07",
+          "proposedItemId": "GRA-A2-20-Q7",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "The jug contains very little juice and the host needs much more. Which phrase stresses scarcity?",
+          "approvedSourceRow": "| GN05b-Q07 | 3 | single_choice | The jug contains very little juice and the host needs much more. Which phrase stresses scarcity? | A. little juice / B. a little juice / C. few juice | **A. little juice**. Little without a stresses scarcity with an uncountable noun. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "little juice"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "a little juice"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "few juice"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Little without a stresses scarcity with an uncountable noun."
+        },
+        {
+          "workKey": "GN05b-Q08",
+          "proposedItemId": "GRA-A2-20-Q8",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Choose the grammatical way of saying that all twelve separate participants received a numbered seat.",
+          "approvedSourceRow": "| GN05b-Q08 | 1 | single_choice | Choose the grammatical way of saying that all twelve separate participants received a numbered seat. | A. Every participants received a numbered seat. / B. Every participant received a numbered seat. / C. Every of the participants received a numbered seat. | **B. Every participant received a numbered seat.**. Every is followed by the singular participant. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Every participants received a numbered seat."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Every participant received a numbered seat."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Every of the participants received a numbered seat."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Every is followed by the singular participant."
+        }
+      ]
+    },
+    {
+      "workKey": "GN08",
+      "proposedLessonId": "GRA-A2-21",
+      "targetUnitId": "A2-U04",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Compare degree, sufficiency and equality",
+      "anchorAfter": "GN05b",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "bdf605c4d06875d2b7b863734f368c3302358d35ad2bf1d097df894bdaa2c1c5",
+      "objectives": [
+        "Express equal and unequal degree with as...as and not as...as.",
+        "Interpret too + adjective as exceeding a useful or acceptable limit, not merely very.",
+        "Place enough after adjectives and before nouns; interpret adjective + enough + to-infinitive in context."
+      ],
+      "teaching": {
+        "context": "Comparing equipment for a school field project",
+        "coreEN": "To say two things have the same degree of a quality, use **as + adjective + as**. If one has less of that quality, use **not as + adjective + as**. Use the base adjective, not a comparative form inside this pattern. **Too** means a quality exceeds an acceptable limit for a purpose; **very** just makes a description stronger. **Enough** means sufficient for the purpose. Put enough **after** an adjective (*strong enough*) and **before** a noun (*enough space*). Too + adjective + to-infinitive and adjective + enough + to-infinitive explain the consequence or ability in context.",
+        "helpVI": "As…as diễn tả mức độ bằng nhau; not as…as là không bằng về đặc điểm đó. Too chỉ vượt mức phù hợp; very chỉ nhấn mạnh. Enough đứng sau tính từ, trước danh từ và nghĩa là đủ cho mục đích.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Equal | This cord is as long as that cord. | Same length. |\n| Unequal | This cord is not as long as that cord. | Shorter. |\n| Limit | The bench is too narrow for three people. | Three cannot fit as needed. |\n| Sufficient | The net is strong enough to hold the ball. | Meets the strength needed. |\n| Noun | We have enough space for the instruments. | Quantity meets need. |",
+        "guidedSelfCheckMarkdown": "Two folding tables are each 90 cm wide: “This table is as wide as that one.” A box holds four samples but we need to store six: “It is too small for six samples.”",
+        "commonMistakesMarkdown": "- as heavier as → as **heavy** as\n- enough wide → **wide enough**\n- very hot ≠ too hot in every context; specify the purpose or limit.",
+        "transferMarkdown": "Invent two bags for field equipment, with different capacity and weight. Write one equality or inequality sentence and one sentence explaining if a bag is suitable using too/enough.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN08-Q01",
+          "proposedItemId": "GRA-A2-21-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Two stands are both 1 metre tall. Choose the equality sentence.",
+          "approvedSourceRow": "| GN08-Q01 | 1 | single_choice | Two stands are both 1 metre tall. Choose the equality sentence. | A. Stand A is as taller as Stand B. / B. Stand A is as tall as Stand B. / C. Stand A is tall as Stand B. | **B. Stand A is as tall as Stand B.**. Use as + base adjective + as. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Stand A is as taller as Stand B."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Stand A is as tall as Stand B."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Stand A is tall as Stand B."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Use as + base adjective + as."
+        },
+        {
+          "workKey": "GN08-Q02",
+          "proposedItemId": "GRA-A2-21-Q2",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "A rod is 30 cm; another is 50 cm. Complete with the correct form of (long), one word: The first rod is not as ___ as the second.",
+          "approvedSourceRow": "| GN08-Q02 | 1 | short_answer | A rod is 30 cm; another is 50 cm. Complete with the correct form of (long), one word: The first rod is not as ___ as the second. | long | **long**. Not as long as compares length in this direction. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "long"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "long"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Not as long as compares length in this direction."
+        },
+        {
+          "workKey": "GN08-Q03",
+          "proposedItemId": "GRA-A2-21-Q3",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "A storage tube is 45 cm long; the required map is 60 cm and cannot bend. Which sentence states the problem?",
+          "approvedSourceRow": "| GN08-Q03 | 2 | single_choice | A storage tube is 45 cm long; the required map is 60 cm and cannot bend. Which sentence states the problem? | A. The tube is very long. / B. The tube is long enough for the map. / C. The tube is too short for the map. | **C. The tube is too short for the map.**. Too short signals an unsuitable limit. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "The tube is very long."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "The tube is long enough for the map."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "The tube is too short for the map."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Too short signals an unsuitable limit."
+        },
+        {
+          "workKey": "GN08-Q04",
+          "proposedItemId": "GRA-A2-21-Q4",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "The bag is heavy, but the person can carry it comfortably. Which sentence strengthens heavy without saying it exceeds a limit?",
+          "approvedSourceRow": "| GN08-Q04 | 2 | single_choice | The bag is heavy, but the person can carry it comfortably. Which sentence strengthens heavy without saying it exceeds a limit? | A. The bag is too heavy to carry. / B. The bag is very heavy. / C. The bag isn’t heavy. | **B. The bag is very heavy.**. Very intensifies without necessarily implying inability. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "The bag is too heavy to carry."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "The bag is very heavy."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "The bag isn’t heavy."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Very intensifies without necessarily implying inability."
+        },
+        {
+          "workKey": "GN08-Q05",
+          "proposedItemId": "GRA-A2-21-Q5",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "The locker is wide enough for a folded mat. Choose the grammatical adjective order.",
+          "approvedSourceRow": "| GN08-Q05 | 3 | single_choice | The locker is wide enough for a folded mat. Choose the grammatical adjective order. | A. It is wide enough for the folded mat. / B. It is enough wide for the folded mat. / C. It is wide for enough the folded mat. | **A. It is wide enough for the folded mat.**. Enough follows the adjective. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "It is wide enough for the folded mat."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "It is enough wide for the folded mat."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "It is wide for enough the folded mat."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Enough follows the adjective."
+        },
+        {
+          "workKey": "GN08-Q06",
+          "proposedItemId": "GRA-A2-21-Q6",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "There are twelve batteries and the device needs eight. Which word before batteries directly expresses that the quantity is sufficient?",
+          "approvedSourceRow": "| GN08-Q06 | 3 | single_choice | There are twelve batteries and the device needs eight. Which word before batteries directly expresses that the quantity is sufficient? | A. too / B. enough / C. very | **B. enough**. Enough before batteries means the quantity meets the requirement. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "too"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "enough"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "very"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Enough before batteries means the quantity meets the requirement."
+        },
+        {
+          "workKey": "GN08-Q07",
+          "proposedItemId": "GRA-A2-21-Q7",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "A pole reaches the handle only when it is at least 2 metres long. This pole is 2.2 metres. Which sentence explicitly expresses sufficiency?",
+          "approvedSourceRow": "| GN08-Q07 | 3 | single_choice | A pole reaches the handle only when it is at least 2 metres long. This pole is 2.2 metres. Which sentence explicitly expresses sufficiency? | A. It is enough long to reach the handle. / B. It is too short to reach the handle. / C. It is long enough to reach the handle. | **C. It is long enough to reach the handle.**. Long enough to describes sufficient length. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "It is enough long to reach the handle."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "It is too short to reach the handle."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "It is long enough to reach the handle."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Long enough to describes sufficient length."
+        }
+      ]
+    },
+    {
+      "workKey": "GN10",
+      "proposedLessonId": "GRA-A2-22",
+      "targetUnitId": "A2-U05",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Time relationships in plans and changes",
+      "anchorAfter": "GRA-A2-11",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "21abe25c7125141f9d5dabe85ed5976f87acd4211fd441811920acef99323525",
+      "objectives": [
+        "Use from/to, before/after and by/until to distinguish intervals, order and deadlines.",
+        "Choose during + noun phrase versus while + clause.",
+        "Distinguish for duration, since a starting point and ago a finished past time."
+      ],
+      "teaching": {
+        "context": "Scheduling a community workshop and delivery",
+        "coreEN": "Use **from ... to ...** for a start and end time, **before/after** to order events, **by** for a deadline (no later than), and **until** for an action or state continuing up to an endpoint. “Be there by 4” means arrive no later than 4. “Stay there until 4” means remain there up to 4. **During** is followed by a noun phrase naming a period or event; **while** commonly introduces a clause with a subject and verb (there are also reduced while clauses, outside this lesson). **For** introduces a duration, **since** a starting point for a continuing situation, and **ago** counts back from now, commonly in past-simple statements. Do not change the tense merely because a time word appears; use the given timeline.",
+        "helpVI": "From…to chỉ khoảng thời gian; before/after chỉ trước/sau; by là hạn chót, until là kéo dài đến mốc. During + cụm danh từ; while + mệnh đề. For + khoảng thời gian; since + mốc bắt đầu; ago lùi về một thời điểm trong quá khứ tính từ hiện tại.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Interval | The desk is open from 10 to 2. | Start and end. |\n| Order | Collect a token before the session. | Earlier. |\n| Deadline | Return the key by noon. | No later than noon. |\n| Continuation | Keep the desk open until noon. | Continue up to noon. |\n| During/while | During the break, we aired the room. / While people were waiting, we aired the room. | Noun phrase vs clause. |\n| Timeline | We have lived here for three years / since 2023 (if now 2026). | Duration vs start. |\n| Past point | They arrived two days ago. | Two days before now. |",
+        "guidedSelfCheckMarkdown": "A driver must deliver a parcel no later than 5; use by 5. A receptionist will remain at work up to 5; use until 5.",
+        "commonMistakesMarkdown": "- during we were eating → **while** we were eating\n- since two weeks → **for** two weeks (duration)\n- They arrived since an hour → They arrived an hour **ago**.",
+        "transferMarkdown": "Invent a one-day workshop schedule with an opening interval, a deadline and a period during which an activity happens. Add a continuing situation and a completed past event if you can.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN10-Q01",
+          "proposedItemId": "GRA-A2-22-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The pottery shelf is open between 11 a.m. and 3 p.m. Choose the interval.",
+          "approvedSourceRow": "| GN10-Q01 | 1 | single_choice | The pottery shelf is open between 11 a.m. and 3 p.m. Choose the interval. | A. from 11 a.m. to 3 p.m. / B. after 11 a.m. by 3 p.m. / C. since 11 a.m. ago 3 p.m. | **A. from 11 a.m. to 3 p.m.**. From and to name the start and end of the opening interval. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "from 11 a.m. to 3 p.m."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "after 11 a.m. by 3 p.m."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "since 11 a.m. ago 3 p.m."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "From and to name the start and end of the opening interval."
+        },
+        {
+          "workKey": "GN10-Q02",
+          "proposedItemId": "GRA-A2-22-Q2",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The final entry time is 12:00. Arriving at 11:55 is allowed. Complete: Arrive ___ 12:00.",
+          "approvedSourceRow": "| GN10-Q02 | 1 | single_choice | The final entry time is 12:00. Arriving at 11:55 is allowed. Complete: Arrive ___ 12:00. | A. after / B. by / C. since | **B. by**. By includes times up to the deadline. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "after"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "by"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "since"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "By includes times up to the deadline."
+        },
+        {
+          "workKey": "GN10-Q03",
+          "proposedItemId": "GRA-A2-22-Q3",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The technician must remain at the desk from 9 until closing time at 1. Complete: Stay at your desk ___ 1 p.m.",
+          "approvedSourceRow": "| GN10-Q03 | 1 | single_choice | The technician must remain at the desk from 9 until closing time at 1. Complete: Stay at your desk ___ 1 p.m. | A. by / B. ago / C. until | **C. until**. Until marks the endpoint of continued staying. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "by"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "ago"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "until"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Until marks the endpoint of continued staying."
+        },
+        {
+          "workKey": "GN10-Q04",
+          "proposedItemId": "GRA-A2-22-Q4",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The safety briefing takes place first. Everyone puts on gloves, and then the clay work begins. Which sentence says that gloves are on earlier than clay work?",
+          "approvedSourceRow": "| GN10-Q04 | 1 | single_choice | The safety briefing takes place first. Everyone puts on gloves, and then the clay work begins. Which sentence says that gloves are on earlier than clay work? | A. Put on gloves before the clay work begins. / B. Put on gloves after the clay work begins. / C. Put on gloves since the clay work begins. | **A. Put on gloves before the clay work begins.**. Before establishes the earlier action. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Put on gloves before the clay work begins."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Put on gloves after the clay work begins."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Put on gloves since the clay work begins."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Before establishes the earlier action."
+        },
+        {
+          "workKey": "GN10-Q05",
+          "proposedItemId": "GRA-A2-22-Q5",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "Photography was prohibited while the final demonstration was happening, not afterwards. Complete: No photographs were taken ___ the final demonstration.",
+          "approvedSourceRow": "| GN10-Q05 | 2 | single_choice | Photography was prohibited while the final demonstration was happening, not afterwards. Complete: No photographs were taken ___ the final demonstration. | A. while / B. during / C. since | **B. during**. During is followed by the noun phrase the final demonstration. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "while"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "during"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "since"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "During is followed by the noun phrase the final demonstration."
+        },
+        {
+          "workKey": "GN10-Q06",
+          "proposedItemId": "GRA-A2-22-Q6",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "The two activities happened at the same time. Complete: ___ the volunteers were stacking chairs, the organiser packed the forms.",
+          "approvedSourceRow": "| GN10-Q06 | 2 | single_choice | The two activities happened at the same time. Complete: ___ the volunteers were stacking chairs, the organiser packed the forms. | A. During / B. Until / C. While | **C. While**. While introduces the clause the volunteers were stacking chairs and expresses overlap. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "During"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Until"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "While"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "While introduces the clause the volunteers were stacking chairs and expresses overlap."
+        },
+        {
+          "workKey": "GN10-Q07",
+          "proposedItemId": "GRA-A2-22-Q7",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "A club began meeting in March and still meets now. It is December of the same year. Complete: It has met here ___ March.",
+          "approvedSourceRow": "| GN10-Q07 | 3 | single_choice | A club began meeting in March and still meets now. It is December of the same year. Complete: It has met here ___ March. | A. for / B. ago / C. since | **C. since**. Since + March names the starting point of a continuing situation. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "for"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "ago"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "since"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Since + March names the starting point of a continuing situation."
+        },
+        {
+          "workKey": "GN10-Q08",
+          "proposedItemId": "GRA-A2-22-Q8",
+          "objectiveOrdinal": 3,
+          "type": "short_answer",
+          "promptMarkdown": "Choose one of for, since and ago (one word): The display has been open ___ six hours.",
+          "approvedSourceRow": "| GN10-Q08 | 3 | short_answer | Choose one of for, since and ago (one word): The display has been open ___ six hours. | for | **for**. For introduces a duration. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "for"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "for"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "For introduces a duration."
+        },
+        {
+          "workKey": "GN10-Q09",
+          "proposedItemId": "GRA-A2-22-Q9",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "It is Monday. The event finished last Saturday, two days before now. Complete: The event finished two days ___.",
+          "approvedSourceRow": "| GN10-Q09 | 3 | single_choice | It is Monday. The event finished last Saturday, two days before now. Complete: The event finished two days ___. | A. ago / B. since / C. until | **A. ago**. Ago counts back from the present to a finished past time. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "ago"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "since"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "until"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Ago counts back from the present to a finished past time."
+        },
+        {
+          "workKey": "GN10-Q10",
+          "proposedItemId": "GRA-A2-22-Q10",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "The doors closed at 6. Cleaning started at 6:15. Choose the sentence preserving the order.",
+          "approvedSourceRow": "| GN10-Q10 | 1 | single_choice | The doors closed at 6. Cleaning started at 6:15. Choose the sentence preserving the order. | A. Cleaning started before the doors closed. / B. Cleaning started after the doors closed. / C. Cleaning ended by the doors closed. | **B. Cleaning started after the doors closed.**. After places cleaning later than door closing. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Cleaning started before the doors closed."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Cleaning started after the doors closed."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Cleaning ended by the doors closed."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "After places cleaning later than door closing."
+        }
+      ]
+    },
+    {
+      "workKey": "GN07",
+      "proposedLessonId": "GRA-A2-23",
+      "targetUnitId": "A2-U07",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Reflexive pronouns and doing things independently",
+      "anchorAfter": "GRA-A2-10",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "6ad4d9c4a307af3735418a77d4cc49811eef2043406ed6c9ac93ed582fcd1e2c",
+      "objectives": [
+        "Choose reflexive pronouns when the person acting and receiving the action are the same.",
+        "Distinguish object pronoun from reflexive by reference.",
+        "Use by + reflexive for alone/without help and an emphatic reflexive for personal involvement."
+      ],
+      "teaching": {
+        "context": "Learning a new practical skill without assistance",
+        "coreEN": "Use a reflexive pronoun when the subject and object refer to the same person or thing: *I cut myself*. If the object is another person, use an ordinary object pronoun: *She helped me*. Forms: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. **By myself** can mean alone or without help, depending on context. A reflexive can also emphasise the person who did something: *I made the model myself* means I personally made it. Do not automatically use a reflexive for everyday actions like wash or dress; ordinary usage often leaves the object out when it is understood.",
+        "helpVI": "Đại từ phản thân dùng khi chủ ngữ và tân ngữ cùng chỉ một người/vật (myself, yourself, himself, herself, itself, ourselves, yourselves, themselves). By + phản thân diễn tả một mình/không nhờ giúp đỡ; phản thân nhấn mạnh người tự thực hiện. Với hành động giữa hai người khác nhau dùng đại từ tân ngữ thường.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Same person | I saw myself in the mirror. | I = the person seen. |\n| Different people | Ana saw me in the mirror. | Ana and I are different people. |\n| Without help | She assembled the stand by herself. | Nobody helped. |\n| Emphasis | The coach herself repaired the net. | The coach personally did it. |",
+        "guidedSelfCheckMarkdown": "Two learners prepared a display; they did it without any help. “They prepared it by themselves.” If a tutor prepared it for them, “The tutor helped them.”",
+        "commonMistakesMarkdown": "- I saw me in the mirror (my own reflection) → I saw **myself** in the mirror.\n- They did it by theirselves → they did it by **themselves**.\n- Myself went there → **I** went there (standard subject pronoun).",
+        "transferMarkdown": "Describe one simple skill you have learnt or imagine learning: say what you did independently, who helped with another task, and who personally completed one part.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN07-Q01",
+          "proposedItemId": "GRA-A2-23-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Omar accidentally splashed water on his own face. Choose the sentence.",
+          "approvedSourceRow": "| GN07-Q01 | 1 | single_choice | Omar accidentally splashed water on his own face. Choose the sentence. | A. Omar splashed himself. / B. Omar splashed him. / C. Omar splashed themselves. | **A. Omar splashed himself.**. Himself refers back to Omar, the same person. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Omar splashed himself."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Omar splashed him."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Omar splashed themselves."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Himself refers back to Omar, the same person."
+        },
+        {
+          "workKey": "GN07-Q02",
+          "proposedItemId": "GRA-A2-23-Q2",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Two pupils saw their own reflections. Complete: They saw ___ in the mirror.",
+          "approvedSourceRow": "| GN07-Q02 | 1 | single_choice | Two pupils saw their own reflections. Complete: They saw ___ in the mirror. | A. ourselves / B. them / C. themselves | **C. themselves**. Themselves refers back to they. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "ourselves"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "them"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "themselves"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Themselves refers back to they."
+        },
+        {
+          "workKey": "GN07-Q03",
+          "proposedItemId": "GRA-A2-23-Q3",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "Complete using one word: I taught ___ to fold a paper crane. (No teacher helped me.)",
+          "approvedSourceRow": "| GN07-Q03 | 1 | short_answer | Complete using one word: I taught ___ to fold a paper crane. (No teacher helped me.) | myself | **myself**. Myself refers to the same speaker as I. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "myself"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "myself"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Myself refers to the same speaker as I."
+        },
+        {
+          "workKey": "GN07-Q04",
+          "proposedItemId": "GRA-A2-23-Q4",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "I asked my older cousin for help. She showed me the technique. Complete: She helped ___.",
+          "approvedSourceRow": "| GN07-Q04 | 2 | single_choice | I asked my older cousin for help. She showed me the technique. Complete: She helped ___. | A. herself / B. me / C. myself | **B. me**. The subject she and object me refer to different people. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "herself"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "me"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "myself"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "The subject she and object me refer to different people."
+        },
+        {
+          "workKey": "GN07-Q05",
+          "proposedItemId": "GRA-A2-23-Q5",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "Your group carried the empty trays without anyone helping. Complete: We carried them by ___.",
+          "approvedSourceRow": "| GN07-Q05 | 3 | single_choice | Your group carried the empty trays without anyone helping. Complete: We carried them by ___. | A. ourself / B. themselves / C. ourselves | **C. ourselves**. By ourselves means without help, and matches we. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "ourself"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "themselves"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "ourselves"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "By ourselves means without help, and matches we."
+        },
+        {
+          "workKey": "GN07-Q06",
+          "proposedItemId": "GRA-A2-23-Q6",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "The organiser personally printed the invitations, rather than a colleague. Which sentence emphasises that fact?",
+          "approvedSourceRow": "| GN07-Q06 | 3 | single_choice | The organiser personally printed the invitations, rather than a colleague. Which sentence emphasises that fact? | A. The organiser herself printed the invitations. / B. The organiser printed herself. / C. Herself printed the organiser. | **A. The organiser herself printed the invitations.**. The emphatic reflexive beside the subject highlights her personal involvement. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "The organiser herself printed the invitations."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "The organiser printed herself."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Herself printed the organiser."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "The emphatic reflexive beside the subject highlights her personal involvement."
+        },
+        {
+          "workKey": "GN07-Q07",
+          "proposedItemId": "GRA-A2-23-Q7",
+          "objectiveOrdinal": 3,
+          "type": "short_answer",
+          "promptMarkdown": "Two friends did not need assistance with the model. Complete one word: They finished it by ___.",
+          "approvedSourceRow": "| GN07-Q07 | 3 | short_answer | Two friends did not need assistance with the model. Complete one word: They finished it by ___. | themselves | **themselves**. By themselves expresses lack of assistance. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "themselves"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "themselves"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "By themselves expresses lack of assistance."
+        }
+      ]
+    },
+    {
+      "workKey": "GN11",
+      "proposedLessonId": "GRA-A2-24",
+      "targetUnitId": "A2-U08",
+      "module": "grammar",
+      "cefr_target": "A2",
+      "title": "Place, movement and practical directions",
+      "anchorAfter": null,
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "sourceSectionSha256": "1ff2028e99cc7f6006d33214e2d4d69f16cadaf98a153d2b0e8f458498f04ca6",
+      "objectives": [
+        "Distinguish at a point, in an area/enclosure, and on a surface in explicit contexts.",
+        "Choose movement to/into/out of and across/through/along based on route geometry.",
+        "Choose arrive at/in and get to in common destinations."
+      ],
+      "teaching": {
+        "context": "Directing a visitor through a public gardens route",
+        "coreEN": "Think about whether you describe a **position** or a **route**. At can locate someone at a point or meeting place; in puts someone inside an area or enclosure; on can put an object on a surface. Real English has fixed place phrases and alternative viewpoints, so this lesson uses clear physical contexts. To gives a destination; into highlights entering an enclosed area; out of highlights leaving it. Across highlights going from one side to the other; through highlights moving within and out of an enclosed space or among surroundings; along highlights following a line or path. We usually say arrive at a specific place such as a gate or station, arrive in a larger place such as a city, and get to either kind of destination. Do not use arrive to for these common patterns.",
+        "helpVI": "At chỉ điểm/địa điểm gặp; in chỉ bên trong khu vực; on chỉ trên bề mặt. To hướng đến đích; into đi vào; out of đi ra; across đi từ bên này sang bên kia; through xuyên qua không gian; along đi dọc. Arrive at + điểm, arrive in + khu vực lớn, get to + đích đến.",
+        "workedExamplesMarkdown": "| Pattern | Example | Meaning / decision |\n|---|---|---|\n| Position | Meet me at the main gate. / The tools are in the cabinet. / The map lies on the bench. | Point, inside, surface. |\n| Boundary | Walk into the greenhouse. Then come out of it. | Enter/leave. |\n| Route | Cross the flat lawn: walk across it. Follow the wall: walk along it. Pass through the arch: walk through it. | Three different paths. |\n| Arrival | We arrived at the entrance. / We arrived in Bristol. / We got to the entrance. | Common patterns. |",
+        "guidedSelfCheckMarkdown": "A visitor stands outside a glasshouse; she enters and later leaves. Say “She walks into the glasshouse, then comes out of it.” Another visitor follows a fence from start to end: “He walks along the fence.”",
+        "commonMistakesMarkdown": "- arrive to the station → arrive **at** the station / get **to** the station\n- go in the room when entering is intended → go **into** the room is the explicit direction; go in is also possible in ordinary speech.\n- walk across a path (meaning follow it lengthwise) → walk **along** the path.",
+        "transferMarkdown": "Imagine a small park with a gate, a path, a footbridge and an indoor shelter. Give directions for entering a place, following a line and reaching a destination; state a final position.\nCheck the intended meaning and form. No exact-match grading or proficiency inference.",
+        "evidence_weight": 0
+      },
+      "items": [
+        {
+          "workKey": "GN11-Q01",
+          "proposedItemId": "GRA-A2-24-Q1",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Meet your cousin at the entrance point (not inside the garden). Choose the sentence giving that point.",
+          "approvedSourceRow": "| GN11-Q01 | 1 | single_choice | Meet your cousin at the entrance point (not inside the garden). Choose the sentence giving that point. | A. Meet me in the garden. / B. Meet me at the gate. / C. Meet me on the gate. | **B. Meet me at the gate.**. At the gate locates the meeting point. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "Meet me in the garden."
+            },
+            {
+              "id": "B",
+              "textMarkdown": "Meet me at the gate."
+            },
+            {
+              "id": "C",
+              "textMarkdown": "Meet me on the gate."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "At the gate locates the meeting point."
+        },
+        {
+          "workKey": "GN11-Q02",
+          "proposedItemId": "GRA-A2-24-Q2",
+          "objectiveOrdinal": 1,
+          "type": "single_choice",
+          "promptMarkdown": "Keys are completely inside a closed tin. Complete: The keys are ___ the tin.",
+          "approvedSourceRow": "| GN11-Q02 | 1 | single_choice | Keys are completely inside a closed tin. Complete: The keys are ___ the tin. | A. in / B. on / C. at | **A. in**. In indicates the inside of the container. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "in"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "on"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "at"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "In indicates the inside of the container."
+        },
+        {
+          "workKey": "GN11-Q03",
+          "proposedItemId": "GRA-A2-24-Q3",
+          "objectiveOrdinal": 1,
+          "type": "short_answer",
+          "promptMarkdown": "The sign lies flat on the top surface of a table. Use at, in or on (one word): The sign is ___ the table.",
+          "approvedSourceRow": "| GN11-Q03 | 1 | short_answer | The sign lies flat on the top surface of a table. Use at, in or on (one word): The sign is ___ the table. | on | **on**. On indicates contact with the surface. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "on"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "on"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "On indicates contact with the surface."
+        },
+        {
+          "workKey": "GN11-Q04",
+          "proposedItemId": "GRA-A2-24-Q4",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "A worker goes from outside to the inside of a tool shed. Which phrase explicitly shows the entry?",
+          "approvedSourceRow": "| GN11-Q04 | 2 | single_choice | A worker goes from outside to the inside of a tool shed. Which phrase explicitly shows the entry? | A. walks out of the shed / B. walks along the shed / C. walks into the shed | **C. walks into the shed**. Into highlights crossing the boundary into the shed. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "walks out of the shed"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "walks along the shed"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "walks into the shed"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Into highlights crossing the boundary into the shed."
+        },
+        {
+          "workKey": "GN11-Q05",
+          "proposedItemId": "GRA-A2-24-Q5",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "The visitor leaves the shelter and steps outside. Complete: She walks ___ the shelter.",
+          "approvedSourceRow": "| GN11-Q05 | 2 | single_choice | The visitor leaves the shelter and steps outside. Complete: She walks ___ the shelter. | A. out of / B. across / C. towards | **A. out of**. Out of describes leaving the enclosed space. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "out of"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "across"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "towards"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Out of describes leaving the enclosed space."
+        },
+        {
+          "workKey": "GN11-Q06",
+          "proposedItemId": "GRA-A2-24-Q6",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "A path follows a canal beside the water from one end to the other, without crossing it. Complete: Walk ___ the canal path.",
+          "approvedSourceRow": "| GN11-Q06 | 2 | single_choice | A path follows a canal beside the water from one end to the other, without crossing it. Complete: Walk ___ the canal path. | A. through / B. across / C. along | **C. along**. Along indicates following the line of the path. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "through"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "across"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "along"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Along indicates following the line of the path."
+        },
+        {
+          "workKey": "GN11-Q07",
+          "proposedItemId": "GRA-A2-24-Q7",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "Go from one side of the square to the opposite side. Complete: Walk ___ the square.",
+          "approvedSourceRow": "| GN11-Q07 | 2 | single_choice | Go from one side of the square to the opposite side. Complete: Walk ___ the square. | A. across / B. along / C. into | **A. across**. Across highlights traversal from side to side. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "across"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "along"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "into"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedbackMarkdown": "Across highlights traversal from side to side."
+        },
+        {
+          "workKey": "GN11-Q08",
+          "proposedItemId": "GRA-A2-24-Q8",
+          "objectiveOrdinal": 2,
+          "type": "single_choice",
+          "promptMarkdown": "A covered passage has an opening at each end. Enter one opening, walk inside it and leave at the other. Complete: Walk ___ the covered passage.",
+          "approvedSourceRow": "| GN11-Q08 | 2 | single_choice | A covered passage has an opening at each end. Enter one opening, walk inside it and leave at the other. Complete: Walk ___ the covered passage. | A. alongside / B. through / C. out of | **B. through**. Through describes entering, traversing the interior and exiting. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "alongside"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "through"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "out of"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedbackMarkdown": "Through describes entering, traversing the interior and exiting."
+        },
+        {
+          "workKey": "GN11-Q09",
+          "proposedItemId": "GRA-A2-24-Q9",
+          "objectiveOrdinal": 3,
+          "type": "short_answer",
+          "promptMarkdown": "Complete with one word: Our group arrived ___ Manchester at 9 a.m. (the city)",
+          "approvedSourceRow": "| GN11-Q09 | 3 | short_answer | Complete with one word: Our group arrived ___ Manchester at 9 a.m. (the city) | in | **in**. Arrive in is the usual pattern for a city. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "approvedVariants": [
+            "in"
+          ],
+          "answer": {
+            "accepted_answers": [
+              "in"
+            ],
+            "normalization": [
+              "trim",
+              "casefold"
+            ]
+          },
+          "feedbackMarkdown": "Arrive in is the usual pattern for a city."
+        },
+        {
+          "workKey": "GN11-Q10",
+          "proposedItemId": "GRA-A2-24-Q10",
+          "objectiveOrdinal": 3,
+          "type": "single_choice",
+          "promptMarkdown": "Which pair follows the ordinary preposition patterns for reaching a particular ticket desk?",
+          "approvedSourceRow": "| GN11-Q10 | 3 | single_choice | Which pair follows the ordinary preposition patterns for reaching a particular ticket desk? | A. arrive to the desk / get at the desk / B. arrive in the desk / get in the desk / C. arrive at the desk / get to the desk | **C. arrive at the desk / get to the desk**. Arrive at a point; get to a destination. |",
+          "source": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+          "options": [
+            {
+              "id": "A",
+              "textMarkdown": "arrive to the desk / get at the desk"
+            },
+            {
+              "id": "B",
+              "textMarkdown": "arrive in the desk / get in the desk"
+            },
+            {
+              "id": "C",
+              "textMarkdown": "arrive at the desk / get to the desk"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedbackMarkdown": "Arrive at a point; get to a destination."
+        }
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "workKey": "GX01",
+      "title": "Possessive apostrophes in everyday labels",
+      "targetLessonId": "GRA-A1-10",
+      "targetUnitId": "A1-U02",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "For a singular owner, add ’s: *Lara’s camera*. For a regular plural ending in s, put the apostrophe after s: *the twins’ camera* (one shared camera). For an irregular plural without final s, use ’s: *children’s coats*. These forms name an owner before the noun; **hers/theirs** replace an understood noun instead.",
+      "helpVI": "Dấu sở hữu ’s với danh từ số ít và số nhiều bất quy tắc; với số nhiều đã có s, thêm dấu nháy sau s. Hers/theirs thay cả cụm danh từ.",
+      "workedContrast": "The cyclist’s helmet = one cyclist. The cyclists’ shared pump = several cyclists.",
+      "selfCheck": {
+        "workKey": "GX01-SC01",
+        "prompt": "Two teachers share a storage shelf. Which label signals both teachers: “the teacher’s shelf” or “the teachers’ shelf”?",
+        "reveal": "the teachers’ shelf — plural teachers already ends in s.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    },
+    {
+      "workKey": "GX02",
+      "title": "There is versus it is",
+      "targetLessonId": "GRA-A1-05",
+      "targetUnitId": "A1-U06",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "Use **there is/are** to introduce the existence or presence of something: *There is a clock on the wall*. Use **it is** to describe a known singular thing (*It is slow*) or to talk about time or weather (*It is quarter past eight; It is windy*). Do not use existential there merely to name the time or weather.",
+      "helpVI": "There is/are giới thiệu sự tồn tại; it is mô tả vật đã biết hoặc thời gian/thời tiết.",
+      "workedContrast": "There is a light by the door. It is bright. It is cold outside.",
+      "selfCheck": {
+        "workKey": "GX02-SC01",
+        "prompt": "Choose: “There is / It is” ten past six. Then introduce two available chairs.",
+        "reveal": "It is ten past six. There are two available chairs.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    },
+    {
+      "workKey": "GX03",
+      "title": "Can and could for everyday requests",
+      "targetLessonId": "GRA-A1-07",
+      "targetUnitId": "A1-U07",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "**Can you ...?** and **Could you ...?** both make requests about what you want someone to do now or later; could often sounds a little more tentative/polite. A response addresses the request: *Sure*, *Of course*, or *Sorry, I can’t right now*. Do not interpret every could as past ability. Keep the base verb after can/could.",
+      "helpVI": "Can you…?/Could you…? đều có thể là lời nhờ; could ở đây không nhất thiết chỉ quá khứ. Dùng động từ nguyên mẫu sau chúng.",
+      "workedContrast": "Could you move this stool, please? — Sure. Can you wait a moment? — Sorry, I need to leave.",
+      "selfCheck": {
+        "workKey": "GX03-SC01",
+        "prompt": "You want somebody to close the window now. Try asking with could and give a suitable reply.",
+        "reveal": "Could you close the window, please? — Of course. Other polite equivalent replies are fine.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    },
+    {
+      "workKey": "GX04",
+      "title": "Four useful question patterns",
+      "targetLessonId": "GRA-A1-08",
+      "targetUnitId": "A1-U08",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "**Whose + noun** asks about ownership; **which + noun** asks about a known choice; **how many + plural noun** asks for number; **how long** asks for duration (or length with context). In everyday questions a preposition can naturally come at the end: *Who is the parcel for?* Keep the existing be/do question order; no formal preposition-fronting needed here.",
+      "helpVI": "Whose hỏi sở hữu; which hỏi chọn trong các lựa chọn; how many hỏi số lượng; how long hỏi thời lượng/độ dài. Giới từ có thể ở cuối câu hỏi thường ngày.",
+      "workedContrast": "Whose sketch is this? Which path leads to the pond? How many tags do we need? How long is the tour? Who is the note for?",
+      "selfCheck": {
+        "workKey": "GX04-SC01",
+        "prompt": "You want to know the owner of a towel and the duration of an exercise session. Ask two questions.",
+        "reveal": "Whose towel is this? How long is the session? Other equivalent questions are fine.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    },
+    {
+      "workKey": "GX05",
+      "title": "Suggesting an activity with let’s",
+      "targetLessonId": "GRA-A1-11",
+      "targetUnitId": "A1-U08",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "Use **Let’s + base verb** to suggest something the speaker and others can do together: *Let’s check the route*. **Let’s not + base verb** is a negative suggestion. An instruction like *Open the bag* directs the listener; let’s invites shared action. Possible replies: *Good idea*, *OK*, *Sorry, not now*. Use first/then only if a sequence helps.",
+      "helpVI": "Let’s + động từ nguyên mẫu là đề xuất cùng làm; let’s not là đề xuất không làm. Khác với mệnh lệnh chỉ yêu cầu người nghe.",
+      "workedContrast": "Let’s clear the table first. Then let’s sort the cards. Let’s not throw those cards away.",
+      "selfCheck": {
+        "workKey": "GX05-SC01",
+        "prompt": "You and a friend need to prepare a board. Suggest checking the measurements first and not cutting the paper yet.",
+        "reveal": "Let’s check the measurements first. Let’s not cut the paper yet.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    },
+    {
+      "workKey": "GX06",
+      "title": "Timetables and future time clauses",
+      "targetLessonId": "GRA-A2-11",
+      "targetUnitId": "A2-U05",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "Use the present simple for a scheduled timetable: *The shuttle leaves at 8:15 tomorrow*. In ordinary future time clauses with **when, before, after, as soon as**, present simple can refer to a future time: *I’ll text you when I reach the station*. Do not insert will merely because the time is future. A present continuous arrangement or will in the main clause may still be appropriate to the meaning; this note is not a universal ban on will after when.",
+      "helpVI": "Hiện tại đơn có thể dùng cho lịch trình cố định và mệnh đề thời gian nói về tương lai. Mệnh đề chính có thể dùng will: I’ll call when I arrive. Không áp dụng quy tắc cứng cho mọi cấu trúc có when.",
+      "workedContrast": "The exhibition closes at 4 tomorrow. We’ll meet outside after it closes.",
+      "selfCheck": {
+        "workKey": "GX06-SC01",
+        "prompt": "A train timetable says 10:20 tomorrow. Say when it departs; then complete “I’ll call you when I ___ (arrive).”",
+        "reveal": "The train leaves at 10:20 tomorrow. I’ll call you when I arrive.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    },
+    {
+      "workKey": "GX07",
+      "title": "Not required is different from forbidden",
+      "targetLessonId": "GRA-A2-06",
+      "targetUnitId": "A2-U06",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "**Needn’t** and **don’t/doesn’t need to** mean something is not necessary, like don’t have to. **Mustn’t** means it is forbidden. **Can** can express permission when the situation makes that meaning clear. Lack of obligation does not by itself impose a ban or guarantee permission if another rule applies. Keep the base verb: needn’t bring, don’t need to bring, mustn’t bring.",
+      "helpVI": "Needn’t/don’t need to là không cần; mustn’t là cấm. Can có thể diễn tả được phép. Không tự coi mọi việc không bắt buộc đều được phép nếu còn quy định khác.",
+      "workedContrast": "You needn’t print a ticket; a digital ticket is accepted. You mustn’t enter a staff-only room.",
+      "selfCheck": {
+        "workKey": "GX07-SC01",
+        "prompt": "The organiser says a notebook is optional, and drinks are prohibited near electrical equipment. Write one sentence for each rule.",
+        "reveal": "You don’t need to bring a notebook / You needn’t bring a notebook. You mustn’t take drinks near the equipment.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    },
+    {
+      "workKey": "GX08",
+      "title": "Continuing states and changes: still, no longer and duration",
+      "targetLessonId": "GRA-A2-10",
+      "targetUnitId": "A2-U07",
+      "sourceFile": "SLE-Grammar-A1A2-B01-R0-For-NotebookLM.md",
+      "noteEN": "**Still** says a state/action continues; **no longer** says it has ended. Use “How long ...?” to ask about duration. With a state that began earlier and continues now, the present perfect can use for + duration or since + starting point: *I have known her for two years / since May 2024* (given a compatible current date). Compare the existing lesson’s just/already/yet contrasts only briefly. Still can occur with negative present perfect (*They still haven’t replied*), emphasizing continuation of the negative situation.",
+      "helpVI": "Still = vẫn; no longer = không còn. How long hỏi khoảng thời gian. Hiện tại hoàn thành với trạng thái còn tiếp diễn: for + khoảng thời gian, since + mốc bắt đầu. Already/yet đã có bài chính.",
+      "workedContrast": "I still use that notebook. I no longer use the old one. How long have you owned this one? — For six months.",
+      "selfCheck": {
+        "workKey": "GX08-SC01",
+        "prompt": "A bike-share card was valid last year but is invalid now. Say the change with no longer. An owner bought a new helmet six months ago and still has it; answer “How long have you had it?”",
+        "reveal": "The card is no longer valid. I’ve had it for six months.",
+        "evidence_weight": 0
+      },
+      "evidence_weight": 0
+    }
+  ]
+}

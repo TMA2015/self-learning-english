@@ -29,6 +29,8 @@ export const tagMap:Record<string,string>={
  'grammar.non_defining_relative_clauses':'non-defining-relative-clauses','grammar.gerund_infinitive':'gerund-infinitive','grammar.indirect_questions':'indirect-questions','grammar.question_tags':'question-tags',
  // Curriculum 1.0 reviewed C1/C2 Grammar source categories. Preserve the
  // distinctions as Foundation lesson tags; do not alter the diagnostic catalog.
+ 'grammar.adjectives':'adjectives','grammar.adverbs':'adverbs','grammar.degree':'degree','grammar.time_relationships':'time-relationships',
+ 'grammar.reason_purpose_result':'reason-purpose-result','grammar.causative':'causative','grammar.substitution_ellipsis':'substitution-ellipsis','grammar.mandative_subjunctive':'mandative-subjunctive',
  'grammar.discourse_reference':'discourse-reference','grammar.information_structure':'information-structure','grammar.concession':'concession',
  'vocabulary.collocations':'collocation','vocabulary.meaning_in_context':'meaning-in-context','vocabulary.word_formation':'word-formation',
  'reading.gist':'gist','reading.detail':'detail','reading.inference':'inference','reading.author_purpose':'inference','reading.vocabulary_in_context':'vocabulary-in-context',
@@ -89,4 +91,10 @@ export function mapSeed(s:Seed):ContentBundle{
  return {format:'ai-english-tutor.content',schemaVersion:1,courses:[{id:s.course.id,version:s.schema_version,title:s.course.title,unitIds:s.lessons.map(l=>l.id+'-unit'),cefrTargets:[...new Set(s.lessons.map(l=>l.cefr_target as CEFRTarget))],subskillTags:[...new Set(Object.values(tagMap))]}],units:s.lessons.map(l=>({id:l.id+'-unit',title:l.title,lessonIds:[l.id],prerequisiteSkills:[]})),lessons:s.lessons.map(l=>({id:l.id,title:l.title,objectiveIds:objectives.filter(o=>o.id.startsWith(l.id+'-')).map(o=>o.id),cefrTarget:l.cefr_target as CEFRTarget,subskillTags:[...new Set(l.activities.flatMap(a=>a.skill_tags.map(t=>tagMap[t])))],prerequisiteSkills:[],exerciseIds:l.activities.map(a=>a.id),status:'available'})),objectives,exercises:s.lessons.flatMap(l=>l.activities.map(q=>({id:q.id,type:q.type==='single_choice'?'multiple-choice' as const:q.type==='short_answer'?'short-answer' as const:l.module==='speaking'?'speaking' as const:l.module==='pronunciation'?'pronunciation' as const:'writing' as const,prompt:q.prompt,objectiveIds:objectives.filter(o=>o.id.startsWith(l.id+'-')).map(o=>o.id),subskillTags:q.skill_tags.map(t=>tagMap[t]),cefrTarget:l.cefr_target as CEFRTarget,prerequisiteSkills:[],options:q.options,answer:{correctOptionId:q.answer?.correct_option_id,acceptedAnswers:q.answer?.accepted_answers,rubricId:q.rubric_id,explanation:q.feedback.explanation_en??q.feedback.pending_message??''},evidence:{skill:skillFor(l.module),tag:tagMap[q.skill_tags[0]],maxScore:1,method:q.type==='extended_response'?'review-required' as const:'deterministic' as const,minimumObservations:2,setsCEFRDirectly:false as const}}))),rubrics:s.rubrics,skillTags:Object.fromEntries([...new Set(s.lessons.map(l=>l.module))].map(m=>[skillFor(m),[...new Set(Object.entries(tagMap).filter(([k])=>k.startsWith(m+'.')).map(([,v])=>v))]]))};
 }
 export function normalizeAnswer(s:string){return s.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/g,'').trim()}
+// Existing releases all use the legacy four-rule normalizer. A content
+// record declaring exactly trim+casefold must not accept punctuation changes.
+export function normalizeObjectiveAnswer(q:SeedActivity,s:string){
+ const n=q.answer?.normalization;
+ return n?.length===2&&n.includes('trim')&&n.includes('casefold')?s.trim().toLowerCase():normalizeAnswer(s);
+}
 export function compareVersions(a:string,b:string){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}

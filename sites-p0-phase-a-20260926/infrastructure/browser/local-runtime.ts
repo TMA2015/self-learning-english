@@ -106,7 +106,7 @@ async function ensureCurriculumOnce(){
     // old package versions or learner attempts as an automatic "recovery".
     const previous=await academic.packages();
     if(!previous.some(row=>Array.isArray(row.source?.lessons)&&row.source.lessons.length>0))throw error;
-    curriculumWarning='The automatic English lesson update was paused: the new curriculum could not be saved because this browser is short of storage space. Your existing lessons and scores are preserved. New saves may also fail. Do not clear this site’s data or use Restore for curriculum updates. Keep a complete Recovery backup before considering the optional one-time storage cleanup.';
+    curriculumWarning='The automatic English lesson update was paused: the new curriculum could not be saved because this browser is short of storage space. Your existing lessons and scores are preserved. New saves may also fail. Do not clear this site’s data or use Restore for curriculum updates. Open Parent Center → Preview storage cleanup to review the safe Retention V3 update. Download and verify a complete Recovery V2 before confirming.';
   }
 }
 

@@ -40,6 +40,214 @@ if(process.argv[2]==='--curriculum1-staging'){
  console.log(JSON.stringify({gate:'CURRICULUM1_AUTHORING_PREFLIGHT',result:'KNOWN_HOLD_ONLY_NOT_IMPORTABLE',lessons:source.lessons.length,activities:source.lessons.reduce((n,l)=>n+l.activities.length,0),advancedGrammar:advanced,heldListening:held.length,importable:false}));
  process.exit(0);
 }
+// Grammar Stage 01 candidate: actual importer, scoring and preserved projections.
+if(process.argv[2]==='--grammar-stage01'){
+ const base=require('../content/curriculum-1.42.1-candidate.json'),candidate=require('../content/curriculum-1.43.0-candidate.json'),staging=require('../content/batches/grammar-a1a2-stage01-staging.json'),knowledge=require('../content/grammar-knowledge-v23-stage01.json');
+ require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
+ const {validateSeed,mapSeed,normalizeObjectiveAnswer,tagMap}=require('../domain/academic.ts');
+ const {validateContent}=require('../domain/content-model.ts');
+ const {academicService,sourceDigest}=require('../application/academic-service.ts');
+ const {interactiveReleases}=require('../domain/interactive-release.ts');
+ const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
+ const {formativePracticeCatalog}=require('../domain/formative-practice-catalog.ts');
+ const {conversationsFor}=require('../domain/speaking-conversation-pilot.ts');
+ const {stage3TransferForUnit}=require('../domain/curriculum2-stage3-delivery.ts');
+ const {answerFormat}=require('../domain/answer-format.ts');
+ const plain=s=>s.replaceAll('**','').replaceAll('*','').replaceAll('`','').replaceAll('~~','');
+ assert.deepEqual(validateSeed(candidate),[]);assert.deepEqual(validateContent(mapSeed(candidate)),[]);
+ assert.deepEqual(candidate.lessons.slice(0,265),base.lessons);
+ assert.deepEqual(candidate.course.sequence.filter(id=>base.course.sequence.includes(id)),base.course.sequence);
+ const newLessons=candidate.lessons.slice(265);assert.equal(newLessons.length,11);
+ const rows=newLessons.flatMap(l=>l.activities);assert.equal(rows.length,86);assert.equal(rows.filter(q=>q.type==='single_choice').length,72);assert.equal(rows.filter(q=>q.type==='short_answer').length,14);
+ assert.equal(new Set(rows.map(q=>q.id)).size,86);assert.equal(Object.keys(knowledge.extensions).length,8);
+ const flatten=b=>typeof b==='string'?b:Array.isArray(b)?b.map(flatten).join(' '):flatten(b.children??[]);
+ const compact=s=>plain(s).replace(/\s+/g,'');
+ const contains=(block,text)=>assert(compact(flatten(block)).includes(compact(text)),text.slice(0,100));
+ for(const [i,l] of staging.lessons.entries()){
+  const n=newLessons[i];assert.equal(n.id,l.proposedLessonId);assert.equal(n.title,l.title);assert.deepEqual(n.objectives,l.objectives.map(plain));assert.equal(knowledge.navigation[n.id],l.targetUnitId);
+  const sec=knowledge.lessons[n.id].sections;
+  for(const key of ['coreEN','helpVI','guidedSelfCheckMarkdown','commonMistakesMarkdown','transferMarkdown','workedExamplesMarkdown','decisionTableMarkdown','context']){
+   if(!l.teaching[key])continue;
+   for(const line of l.teaching[key].split('\n').filter(x=>x.trim()&&!/^\|[ :|-]+\|$/.test(x))){
+    if(line.startsWith('|'))for(const cell of line.split('|').slice(1,-1))contains(sec.flatMap(s=>s.blocks),cell.trim());
+    else contains(sec.flatMap(s=>s.blocks),line.replace(/^- /,''));
+   }
+  }
+  for(const [j,q] of l.items.entries()){const a=n.activities[j];assert.equal(a.id,q.proposedItemId);assert.equal(a.prompt,plain(q.promptMarkdown));assert.deepEqual(a.answer,q.answer);assert.equal(a.feedback.explanation_en,plain(q.feedbackMarkdown));assert.equal(a.evidence_weight,1);assert(a.skill_tags.every(t=>tagMap[t]));
+   if(q.options)assert.deepEqual(a.options,q.options.map(o=>({id:o.id,text:plain(o.textMarkdown)})));
+   else for(const key of q.answer.accepted_answers){assert.equal(normalizeObjectiveAnswer(a,'  '+key.toUpperCase()+'  '),key);assert.notEqual(normalizeObjectiveAnswer(a,key+'.'),key);assert.notEqual(normalizeObjectiveAnswer(a,key+' extra'),key);assert.notEqual(answerFormat(a,'x '+key,'grammar'),'accepted');}
+  }
+ }
+ for(const e of staging.extensions){const ext=knowledge.extensions[e.targetLessonId];assert.equal(ext.title,e.title);for(const t of [e.noteEN,e.helpVI,e.workedContrast,e.selfCheck.prompt,e.selfCheck.reveal])contains(ext.blocks,t);}
+ class Store{p=[];a=new Map();e=new Map();states=new Map();async packages(){return structuredClone(this.p)}async addPackage(v){const old=this.p.find(x=>x.version===v.version);if(old){assert.equal(old.digest,v.digest);return}this.p.push(structuredClone(v))}async attempts(o){return structuredClone(this.a.get(o)??[])}async start(o,v){const a=this.a.get(o)??[];if(!a.some(x=>x.id===v.id))a.push(structuredClone(v));this.a.set(o,a)}async saveDraft(o,id,p){const a=this.a.get(o).find(x=>x.id===id);if(a.status==='started')Object.assign(a,structuredClone(p))}async finish(o,v){const a=this.a.get(o).find(x=>x.id===v.id);if(a.status==='started'){Object.assign(a,structuredClone(v));await this.appendEvidence({ownerId:o},v.evidence)}return structuredClone(a)}async readState(s){return this.states.get(s.ownerId)??null}async readEvidence(s){return this.e.get(s.ownerId)??[]}async appendEvidence(s,v){const a=this.e.get(s.ownerId)??[];for(const e of v)if(!a.some(x=>x.id===e.id))a.push(e);this.e.set(s.ownerId,a)}async readAssessments(){return []}async legacyImported(){return true}async markLegacyImported(){}async appendSnapshot(){}}
+ const correct=l=>Object.fromEntries(l.activities.map(q=>[q.id,q.answer.correct_option_id??' '+q.answer.accepted_answers[0].toUpperCase()+' ']));
+ (async()=>{
+  const db=new Store(),owner='synthetic-stage01',svc=academicService(db,db,owner,interactiveReleases);
+  let preview=await svc.preview(base);await svc.importPackage(base,preview.token,true);
+  const old=base.lessons.find(l=>l.id==='GRA-A1-10');
+  let a=await svc.start(old.id,'stage01-baseline-result');await svc.draft(a.id,correct(old));a=await svc.submit(a.id);assert(a.results.every(q=>q.correct));
+  const history=structuredClone(await db.attempts(owner)),oldView=await svc.lesson(old.id,base.schema_version);
+  preview=await svc.preview(candidate);assert.deepEqual(preview.counts,{add:11,update:0,skip:265,conflict:0});assert.deepEqual(preview.errors,[]);await svc.importPackage(candidate,preview.token,true);
+  preview=await svc.preview(candidate);assert.deepEqual(preview.counts,{add:0,update:0,skip:276,conflict:0});await svc.importPackage(candidate,preview.token,true);assert.equal(db.p.length,2);
+  assert.deepEqual(await db.attempts(owner),history);assert.deepEqual(await svc.lesson(old.id,base.schema_version),oldView);
+  const catalog=await svc.catalog(),formative=formativePracticeCatalog(catalog.version);
+  assert.equal(catalog.lessons.length,276);assert.equal(formative.length,32);assert.deepEqual(formative,formativePracticeCatalog(base.schema_version));
+  const guide=unitGuideForCatalog([...catalog.lessons,...formative],catalog.course.sequence,catalog.curriculum1Projection);
+  assert.equal(guide.units.length,60);assert.equal(guide.mappedLessonCount,308);assert.equal(guide.unmappedLessons.length,0);
+  const expectedIds=new Set(newLessons.map(l=>l.id));
+  for(const l of staging.lessons){assert(guide.units.find(u=>u.id===l.targetUnitId).lessons.some(x=>x.id===l.proposedLessonId));}
+  assert.deepEqual(conversationsFor('SPE-A2-01',candidate.schema_version),conversationsFor('SPE-A2-01',base.schema_version));
+  assert.deepEqual(stage3TransferForUnit('B2-U08',candidate.schema_version),stage3TransferForUnit('B2-U08',base.schema_version));
+  for(const id of ['LIS-A1-01','LIS-B2-05','SPE-A1-01','SPE-A2-02','PRO-A2-01','PRO-A2-03']){const o=await svc.lesson(id,base.schema_version),n=await svc.lesson(id,candidate.schema_version);assert.deepEqual(n.audio,o.audio);assert.deepEqual(n.pronunciationAudio,o.pronunciationAudio);for(const f of ['phase1Speaking','phase2Speaking','phase1Pronunciation','phase2Pronunciation','interactivePractice','hasGuidedPractice','stage3PrePlayback'])assert.deepEqual(n.lesson[f],o.lesson[f],id+' '+f);}
+  for(const l of newLessons){
+   const view=await svc.lesson(l.id);assert(view.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)));
+   let a=await svc.start(l.id,'stage01-correct-'+l.id);await svc.draft(a.id,correct(l));let stored=(await db.attempts(owner)).find(x=>x.id===a.id);assert.deepEqual(stored.answers,correct(l));assert.equal(stored.version,candidate.schema_version);
+   a=await svc.submit(a.id);assert(a.results.every(q=>q.correct),l.id);assert.equal(a.evidence.length,l.activities.length);assert.deepEqual(await svc.submit(a.id),a);
+   const w=await svc.start(l.id,'stage01-wrong-'+l.id,a.id);
+   const wrong=Object.fromEntries(l.activities.map(q=>[q.id,q.options?q.options.find(o=>o.id!==q.answer.correct_option_id).id:'wrong-word']));
+   await svc.draft(w.id,wrong);const r=await svc.submit(w.id);assert(r.results.every(q=>q.correct===false),l.id);
+  }
+  assert.deepEqual((await db.attempts(owner)).filter(a=>history.some(x=>x.id===a.id)),history);
+  // Native storage upgrade and Recovery use the actual candidate binding and
+  // a synthetic browser profile; no real learner storage is accessed.
+  const runtime=require('../infrastructure/browser/local-runtime.ts');
+  const recovery=require('../infrastructure/browser/local-recovery.ts');
+  const {englishNativeBrowserStore}=require('../infrastructure/browser/lossless-browser-storage.ts');
+  const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}=require('../infrastructure/storage/browser-local-repositories.ts');
+  class NativeStorage{
+   constructor(limit=20_000_000){this.map=new Map();this.limit=limit}
+   get length(){return this.map.size}
+   key(i){return [...this.map.keys()][i]??null}
+   getItem(k){return this.map.get(k)??null}
+   setItem(k,v){const next=new Map(this.map);next.set(k,String(v));if([...next].reduce((n,[key,val])=>n+2*(key.length+val.length),0)>this.limit){const e=Error('quota');e.name='QuotaExceededError';throw e}this.map=next}
+   removeItem(k){this.map.delete(k)}
+  }
+  global.Storage=NativeStorage;
+  const native=new NativeStorage(),storage=englishNativeBrowserStore(native),repo=new BrowserLocalAcademicRepository(storage);
+  await repo.addPackage({id:base.package_id,version:base.schema_version,digest:await sourceDigest(base),source:base,bundle:mapSeed(base),at:1});
+  const nativeSvc=academicService(repo,new BrowserLocalLearningRepository(storage),runtime.LOCAL_OWNER_ID,interactiveReleases);
+  let oldDraft=await nativeSvc.start(old.id,'stage01-native-old-draft');await nativeSvc.draft(oldDraft.id,{[old.activities[0].id]:'B'});
+  const oldRows=await repo.attempts(runtime.LOCAL_OWNER_ID),beforeNative=new Map(native.map);
+  const tight=new NativeStorage([...beforeNative].reduce((n,[k,v])=>n+2*(k.length+v.length),0)+1024);
+  tight.map=new Map(beforeNative);global.window={localStorage:tight};
+  const paused=await runtime.localAcademicRuntime();assert.match(paused.warning??'',/could not be saved/i);assert.equal((await paused.service.catalog()).version,base.schema_version);assert.deepEqual(tight.map,beforeNative);
+  global.window={localStorage:native};
+  const upgraded=await runtime.localAcademicRuntime();assert.equal(upgraded.warning,undefined);assert.equal((await upgraded.service.catalog()).version,candidate.schema_version);
+  assert.deepEqual(await upgraded.academic.attempts(runtime.LOCAL_OWNER_ID),oldRows);
+  for(const [k,v] of beforeNative)if(!k.endsWith(':academic:packages'))assert.equal(native.getItem(k),v);
+  const newer=await upgraded.service.start(newLessons[0].id,'stage01-native-new-draft');await upgraded.service.draft(newer.id,correct(newLessons[0]));
+  const installed=new Map(native.map);await runtime.localAcademicRuntime();assert.deepEqual(native.map,installed);
+  const allRows=await upgraded.academic.attempts(runtime.LOCAL_OWNER_ID),backup=await recovery.exportLocalRecoveryV2();
+  const verified=await recovery.verifyLocalRecoveryV2(backup.text);assert.equal(verified.versions,2);assert.equal(verified.attempts,2);
+  assert(!(await recovery.previewLocalRecoveryV2(backup.text)).valid);
+  const empty=new NativeStorage();global.window={localStorage:empty};const restore=await recovery.previewLocalRecoveryV2(backup.text);assert(restore.valid);
+  await recovery.restoreLocalRecoveryV2(backup.text,restore.token,true);
+  const restored=await runtime.localAcademicRuntime();assert.deepEqual(await restored.academic.attempts(runtime.LOCAL_OWNER_ID),allRows);
+  assert.equal((await restored.service.catalog()).version,candidate.schema_version);
+  console.log('PASS: native automatic upgrade, read-only quota fallback, exact old/new drafts, idempotent reload, Recovery V2 into empty synthetic profile.');
+  console.log('PASS: Stage01 exact source/86 keys and incorrect responses, 14 trim/casefold, 72 choices by stable ID, 11 add/265 skip, idempotent import/submit, history exact, 8 notes, 60 Units/308 routes, prior projections.');
+ })().catch(e=>{console.error(e);process.exitCode=1});return;
+}
+
+if(process.argv[2]==='--grammar-final'){
+ const base=require('../content/curriculum-1.43.0-candidate.json'),candidate=require('../content/curriculum-1.43.1-candidate.json'),staging=require('../content/batches/grammar-final-approved-delta.json'),knowledge=require('../content/grammar-knowledge-v23-final.json');
+ require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
+ const {validateSeed,mapSeed,normalizeObjectiveAnswer,tagMap}=require('../domain/academic.ts');
+ const {validateContent}=require('../domain/content-model.ts');
+ const {academicService,sourceDigest}=require('../application/academic-service.ts');
+ const {interactiveReleases}=require('../domain/interactive-release.ts');
+ const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
+ const {formativePracticeCatalog}=require('../domain/formative-practice-catalog.ts');
+ const {conversationsFor}=require('../domain/speaking-conversation-pilot.ts');
+ const {stage3TransferForUnit}=require('../domain/curriculum2-stage3-delivery.ts');
+ const {answerFormat}=require('../domain/answer-format.ts');
+ const plain=s=>s.replaceAll('**','').replaceAll('*','').replaceAll('`','').replaceAll('~~','');
+ assert.deepEqual(validateSeed(candidate),[]);assert.deepEqual(validateContent(mapSeed(candidate)),[]);
+ assert.deepEqual(candidate.lessons.slice(0,276),base.lessons);
+ assert.deepEqual(candidate.course.sequence.filter(id=>base.course.sequence.includes(id)),base.course.sequence);
+ const newLessons=candidate.lessons.slice(276),rows=newLessons.flatMap(l=>l.activities);
+ assert.deepEqual(newLessons,staging.newLessonRecords);assert.equal(rows.length,117);assert.equal(new Set(rows.map(q=>q.id)).size,117);
+ assert.equal(candidate.lessons.filter(l=>l.module==='grammar').length,76);
+ const old=require('../content/grammar-knowledge-v23-stage01.json');
+ for(const k of ['lessons','extensions','navigation']){assert.deepEqual(knowledge[k],{...old[k],...staging.overlayDelta[k]});}
+ assert.deepEqual(knowledge.unitRehearsals,staging.overlayDelta.unitRehearsals);assert.deepEqual(knowledge.unitLinks,staging.overlayDelta.unitLinks);
+ assert.equal(Object.keys(knowledge.lessons).length,26);assert.equal(Object.keys(knowledge.extensions).length,17);assert.equal(Object.keys(knowledge.unitRehearsals).length,2);
+ assert.equal(candidate.lessons.slice(265).flatMap(l=>l.activities).length,203);
+ assert.deepEqual(candidate.lessons.slice(0,265),require('../content/curriculum-1.42.1-candidate.json').lessons);
+ for(const q of rows){assert.equal(q.evidence_weight,1);assert(q.skill_tags.every(t=>tagMap[t]));if(q.type==='short_answer')for(const key of q.answer.accepted_answers){assert.equal(normalizeObjectiveAnswer(q,'  '+key.toUpperCase()+'  '),key);assert.notEqual(normalizeObjectiveAnswer(q,key+'.'),key);assert.notEqual(normalizeObjectiveAnswer(q,key+' extra'),key);}}
+ for(const [k,v] of Object.entries(staging.proposedTagMapAdditions))assert.equal(tagMap[k],v);
+ const oldSkills=require('../content/skills.json');assert(Object.values(staging.proposedTagMapAdditions).every(t=>!oldSkills.Grammar.includes(t)));
+ class Store{p=[];a=new Map();e=new Map();states=new Map();async packages(){return structuredClone(this.p)}async addPackage(v){const old=this.p.find(x=>x.version===v.version);if(old){assert.equal(old.digest,v.digest);return}this.p.push(structuredClone(v))}async attempts(o){return structuredClone(this.a.get(o)??[])}async start(o,v){const a=this.a.get(o)??[];if(!a.some(x=>x.id===v.id))a.push(structuredClone(v));this.a.set(o,a)}async saveDraft(o,id,p){const a=this.a.get(o).find(x=>x.id===id);if(a.status==='started')Object.assign(a,structuredClone(p))}async finish(o,v){const a=this.a.get(o).find(x=>x.id===v.id);if(a.status==='started'){Object.assign(a,structuredClone(v));await this.appendEvidence({ownerId:o},v.evidence)}return structuredClone(a)}async readState(s){return this.states.get(s.ownerId)??null}async readEvidence(s){return this.e.get(s.ownerId)??[]}async appendEvidence(s,v){const a=this.e.get(s.ownerId)??[];for(const e of v)if(!a.some(x=>x.id===e.id))a.push(e);this.e.set(s.ownerId,a)}async readAssessments(){return []}async legacyImported(){return true}async markLegacyImported(){}async appendSnapshot(){}}
+ const correct=l=>Object.fromEntries(l.activities.map(q=>[q.id,q.answer.correct_option_id??' '+q.answer.accepted_answers[0].toUpperCase()+' ']));
+ (async()=>{
+  const db=new Store(),owner='synthetic-grammar-final',svc=academicService(db,db,owner,interactiveReleases);
+  let preview=await svc.preview(base);await svc.importPackage(base,preview.token,true);
+  const old=base.lessons.find(l=>l.id==='GRA-A1-15');
+  let a=await svc.start(old.id,'grammar-final-baseline-result');await svc.draft(a.id,correct(old));a=await svc.submit(a.id);assert(a.results.every(q=>q.correct));
+  const history=structuredClone(await db.attempts(owner)),oldView=await svc.lesson(old.id,base.schema_version);
+  preview=await svc.preview(candidate);assert.deepEqual(preview.counts,{add:15,update:0,skip:276,conflict:0});assert.deepEqual(preview.errors,[]);await svc.importPackage(candidate,preview.token,true);
+  preview=await svc.preview(candidate);assert.deepEqual(preview.counts,{add:0,update:0,skip:291,conflict:0});await svc.importPackage(candidate,preview.token,true);assert.equal(db.p.length,2);
+  assert.deepEqual(await db.attempts(owner),history);assert.deepEqual(await svc.lesson(old.id,base.schema_version),oldView);
+  const catalog=await svc.catalog(),formative=formativePracticeCatalog(catalog.version);
+  assert.equal(catalog.lessons.length,291);assert.equal(formative.length,32);assert.deepEqual(formative,formativePracticeCatalog(base.schema_version));
+  const guide=unitGuideForCatalog([...catalog.lessons,...formative],catalog.course.sequence,catalog.curriculum1Projection);
+  assert.equal(guide.units.length,60);assert.equal(guide.mappedLessonCount,323);assert.equal(guide.unmappedLessons.length,0);
+  const expectedIds=new Set(newLessons.map(l=>l.id));
+  for(const [id,unit] of Object.entries(knowledge.navigation)){assert(guide.units.find(u=>u.id===unit).lessons.some(x=>x.id===id));}
+  assert.deepEqual(conversationsFor('SPE-A2-01',candidate.schema_version),conversationsFor('SPE-A2-01',base.schema_version));
+  assert.deepEqual(stage3TransferForUnit('B2-U08',candidate.schema_version),stage3TransferForUnit('B2-U08',base.schema_version));
+  for(const id of ['LIS-A1-01','LIS-B2-05','SPE-A1-01','SPE-A2-02','PRO-A2-01','PRO-A2-03']){const o=await svc.lesson(id,base.schema_version),n=await svc.lesson(id,candidate.schema_version);assert.deepEqual(n.audio,o.audio);assert.deepEqual(n.pronunciationAudio,o.pronunciationAudio);for(const f of ['phase1Speaking','phase2Speaking','phase1Pronunciation','phase2Pronunciation','interactivePractice','hasGuidedPractice','stage3PrePlayback'])assert.deepEqual(n.lesson[f],o.lesson[f],id+' '+f);}
+  for(const l of newLessons){
+   const view=await svc.lesson(l.id);assert(view.lesson.activities.every(q=>!('answer' in q)&&!('feedback' in q)));
+   let a=await svc.start(l.id,'grammar-final-correct-'+l.id);await svc.draft(a.id,correct(l));let stored=(await db.attempts(owner)).find(x=>x.id===a.id);assert.deepEqual(stored.answers,correct(l));assert.equal(stored.version,candidate.schema_version);
+   a=await svc.submit(a.id);assert(a.results.every(q=>q.correct),l.id);assert.equal(a.evidence.length,l.activities.length);assert.deepEqual(await svc.submit(a.id),a);
+   const w=await svc.start(l.id,'grammar-final-wrong-'+l.id,a.id);
+   const wrong=Object.fromEntries(l.activities.map(q=>[q.id,q.options?q.options.find(o=>o.id!==q.answer.correct_option_id).id:'wrong-word']));
+   await svc.draft(w.id,wrong);const r=await svc.submit(w.id);assert(r.results.every(q=>q.correct===false),l.id);
+  }
+  assert.deepEqual((await db.attempts(owner)).filter(a=>history.some(x=>x.id===a.id)),history);
+  // Native storage upgrade and Recovery use the actual candidate binding and
+  // a synthetic browser profile; no real learner storage is accessed.
+  const runtime=require('../infrastructure/browser/local-runtime.ts');
+  const recovery=require('../infrastructure/browser/local-recovery.ts');
+  const {englishNativeBrowserStore}=require('../infrastructure/browser/lossless-browser-storage.ts');
+  const {BrowserLocalAcademicRepository,BrowserLocalLearningRepository}=require('../infrastructure/storage/browser-local-repositories.ts');
+  class NativeStorage{
+   constructor(limit=20_000_000){this.map=new Map();this.limit=limit}
+   get length(){return this.map.size}
+   key(i){return [...this.map.keys()][i]??null}
+   getItem(k){return this.map.get(k)??null}
+   setItem(k,v){const next=new Map(this.map);next.set(k,String(v));if([...next].reduce((n,[key,val])=>n+2*(key.length+val.length),0)>this.limit){const e=Error('quota');e.name='QuotaExceededError';throw e}this.map=next}
+   removeItem(k){this.map.delete(k)}
+  }
+  global.Storage=NativeStorage;
+  const native=new NativeStorage(),storage=englishNativeBrowserStore(native),repo=new BrowserLocalAcademicRepository(storage);
+  await repo.addPackage({id:base.package_id,version:base.schema_version,digest:await sourceDigest(base),source:base,bundle:mapSeed(base),at:1});
+  const nativeSvc=academicService(repo,new BrowserLocalLearningRepository(storage),runtime.LOCAL_OWNER_ID,interactiveReleases);
+  let oldDraft=await nativeSvc.start(old.id,'grammar-final-native-old-draft');await nativeSvc.draft(oldDraft.id,{[old.activities[0].id]:'B'});
+  const oldRows=await repo.attempts(runtime.LOCAL_OWNER_ID),beforeNative=new Map(native.map);
+  const tight=new NativeStorage([...beforeNative].reduce((n,[k,v])=>n+2*(k.length+v.length),0)+1024);
+  tight.map=new Map(beforeNative);global.window={localStorage:tight};
+  const paused=await runtime.localAcademicRuntime();assert.match(paused.warning??'',/could not be saved/i);assert.equal((await paused.service.catalog()).version,base.schema_version);assert.deepEqual(tight.map,beforeNative);
+  global.window={localStorage:native};
+  const upgraded=await runtime.localAcademicRuntime();assert.equal(upgraded.warning,undefined);assert.equal((await upgraded.service.catalog()).version,candidate.schema_version);
+  assert.deepEqual(await upgraded.academic.attempts(runtime.LOCAL_OWNER_ID),oldRows);
+  for(const [k,v] of beforeNative)if(!k.endsWith(':academic:packages'))assert.equal(native.getItem(k),v);
+  const newer=await upgraded.service.start(newLessons[0].id,'grammar-final-native-new-draft');await upgraded.service.draft(newer.id,correct(newLessons[0]));
+  const installed=new Map(native.map);await runtime.localAcademicRuntime();assert.deepEqual(native.map,installed);
+  const allRows=await upgraded.academic.attempts(runtime.LOCAL_OWNER_ID),backup=await recovery.exportLocalRecoveryV2();
+  const verified=await recovery.verifyLocalRecoveryV2(backup.text);assert.equal(verified.versions,2);assert.equal(verified.attempts,2);
+  assert(!(await recovery.previewLocalRecoveryV2(backup.text)).valid);
+  const empty=new NativeStorage();global.window={localStorage:empty};const restore=await recovery.previewLocalRecoveryV2(backup.text);assert(restore.valid);
+  await recovery.restoreLocalRecoveryV2(backup.text,restore.token,true);
+  const restored=await runtime.localAcademicRuntime();assert.deepEqual(await restored.academic.attempts(runtime.LOCAL_OWNER_ID),allRows);
+  assert.equal((await restored.service.catalog()).version,candidate.schema_version);
+  console.log('PASS: native automatic upgrade, read-only quota fallback, exact old/new drafts, idempotent reload, Recovery V2 into empty synthetic profile.');
+  console.log('PASS: Final delta exact 117 keys and incorrect responses, 15 add/276 skip, all 203 cumulative items, 19 notes/bridges, 60 Units/323 routes, history exact and prior projections.');
+ })().catch(e=>{console.error(e);process.exitCode=1});return;
+}
+
+
 // Batch 01 candidate preflight: real importer/model checks, exact media, no active alias or learner writes.
 if(process.argv[2]==='--curriculum2-batch01'){
  const base=require('../content/curriculum-1.40.1-candidate.json');
@@ -357,7 +565,7 @@ for(const l of source.lessons){assert(!lessons.has(l.id));lessons.add(l.id);
 assert.equal(lessons.size,manifest.lessons);assert.equal(items.size,manifest.activities);
 const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
 const {matchesCurriculum1Package}=require('../domain/curriculum1-knowledge-projection.ts');
-if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1','1.41.0','1.42.0','1.42.1'].includes(manifest.version)){
+if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1','1.41.0','1.42.0','1.42.1','1.43.0','1.43.1','1.43.2'].includes(manifest.version)){
  assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256),'Exact package projection must be active');
  const catalog=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
  const guide=unitGuideForCatalog(catalog,source.course.sequence,manifest.version);

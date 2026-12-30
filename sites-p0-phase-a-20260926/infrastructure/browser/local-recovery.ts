@@ -1,13 +1,13 @@
-import {verifyInteractiveRecord} from '../../domain/interactive-release';
+import {requireBinding,interactiveReleases,verifyInteractiveRecord} from '../../domain/interactive-release';
 import {decodePackageDocument,retainReferencedLessons,verifyRetainedPackageDigests,encodeRetainedPackages} from '../../domain/storage-retention';
 import {planSingleVersionHistory,validateHistoricalResults,mergeHistoricalResults} from '../../domain/single-version-history';
 import type {AcademicAttempt,Seed} from '../../domain/academic';
-import {validateSeed} from '../../domain/academic';
+import {compareVersions,validateSeed} from '../../domain/academic';
 import activeCurriculum from '../../content/active-curriculum.json';
 import activeRelease from '../../content/active-release.json';
 import {sourceDigest} from '../../application/academic-service';
 import {emptyLessonDrafts} from '../../domain/empty-lesson-drafts';
-import {englishNativeBrowserStore} from './lossless-browser-storage';
+import {englishNativeBrowserStore,estimateEnglishStorageReplacement} from './lossless-browser-storage';
 import {STUDY_NOTEBOOK_KEY,STUDY_NOTEBOOK_MAX_BYTES,parseStudyNotebookJSON} from './study-notebook-storage';
 
 const PREFIX='g-learning:english:v1';
@@ -266,6 +266,80 @@ export async function restoreLocalRecoveryV2(text:string,token:string,confirmed:
      :'Recovery failed; earlier browser content was restored. The original browser error was not confirmed as storage quota. Keep the verified V2 backup and contact the project owner.'
    :'Recovery remains interrupted. Retry using the same verified V2 file; do not clear this browser profile.');
  }
+}
+
+/**
+ * Explicit, backup-bound V3 plan for both storage compaction and a bundled
+ * curriculum update that could not fit as a second full package. No temporary
+ * full write, no cleanup of attempts or other learner keys, no downgrade.
+ * All previews use the real decoded source and existing retention encoder.
+ */
+const RETENTION_PACKAGE_KEY=PREFIX+':academic:packages';
+function assertRetentionSnapshot(store:Store,entries:Entry[]){
+ assertNoUnknownEnglishKeys(store);
+ if(store.getItem(RECOVERY_MARKER)||JSON.stringify(entriesIn(store))!==JSON.stringify(entries))
+  throw Error('Learning data changed since preview or backup. Close other SLE tabs, preview and verify a fresh Recovery V2. No data was changed.');
+}
+async function retentionV3Candidate(store:Store){
+ if(store.getItem(RECOVERY_MARKER))throw Error('Interrupted Recovery V2 detected. Complete the original recovery first.');
+ assertNoUnknownEnglishKeys(store);
+ const entries=entriesIn(store),scope=assertSourceAvailable(entries);
+ const original=entries.find(e=>e.key===RETENTION_PACKAGE_KEY)!.value;
+ const raw=JSON.parse(original);
+ await verifyRetainedPackageDigests(raw);
+ const decoded=decodePackageDocument(raw),existing=decoded.records;
+ for(const row of existing)await verifyInteractiveRecord(row,sourceDigest);
+ const current=[...existing].sort((a,b)=>compareVersions(b.version,a.version))[0];
+ if(current.archive)throw Error('The current curriculum is incomplete. Preserve the original data.');
+ const source=activeCurriculum as unknown as Seed,digest=await sourceDigest(source);
+ if(validateSeed(source).length||source.schema_version!==activeRelease.version||digest!==activeRelease.canonicalSha256)
+  throw Error('Bundled curriculum could not be verified. No data was changed.');
+ await requireBinding(source.schema_version,digest,interactiveReleases,sourceDigest);
+ const local=existing.find(row=>row.version===source.schema_version);
+ if(local&&(!local.archive||compareVersions(current.version,source.schema_version)<=0)&&(local.archive||local.digest!==digest||await sourceDigest(local.source)!==digest))
+  throw Error('Local curriculum conflicts with bundled curriculum. Preserve the original data.');
+ const upgradeNeeded=compareVersions(current.version,source.schema_version)<0;
+ const packages=upgradeNeeded?[...existing,{id:source.package_id,version:source.schema_version,digest,source,at:Date.parse(activeRelease.bundledAt)}]:existing;
+ const attempts=entries.filter(e=>e.key.endsWith(':academic-attempts')).flatMap(e=>JSON.parse(e.value) as AcademicAttempt[]);
+ const retained=retainReferencedLessons(packages,attempts);
+ const document=await encodeRetainedPackages(retained.records);
+ await verifyRetainedPackageDigests(document);
+ const value=JSON.stringify(document);
+ // Independent validation of the complete projected Recovery source closure.
+ const projected=entries.map(e=>e.key===RETENTION_PACKAGE_KEY?{...e,value}:e);
+ const checked=assertSourceAvailable(projected);
+ if(checked.attempts!==scope.attempts)throw Error('Historical attempt closure changed. No data was changed.');
+ for(const row of decodePackageDocument(document).records)await verifyInteractiveRecord(row,sourceDigest);
+ const footprint=estimateEnglishStorageReplacement(window.localStorage,RETENTION_PACKAGE_KEY,value);
+ const omittedHistoricalLessons=existing.reduce((n,row)=>n+row.source.lessons.length-(retained.records.find(r=>r.version===row.version)?.source.lessons.length??0),0);
+ const canApply=upgradeNeeded||footprint.beforeBytes-footprint.afterBytes>=1024;
+ const token=await sha256(JSON.stringify({entries,value,target:retained.activeVersion}));
+ assertRetentionSnapshot(store,entries);
+ return {entries,value,token,summary:{token,currentVersion:current.version,targetVersion:retained.activeVersion,upgradeNeeded,canApply,
+  beforeVersions:existing.map(row=>row.version),retainedVersions:retained.retainedVersions,protectedLessonCount:retained.protectedLessonCount,
+  omittedHistoricalLessons,attempts:scope.attempts,notebook:scope.notebook,...footprint}};
+}
+export async function previewLocalRetentionV3(){
+ return (await retentionV3Candidate(currentStore())).summary;
+}
+export async function applyLocalRetentionV3(token:string,backupText:string,confirmed:boolean){
+ if(!confirmed||!token||!backupText)throw Error('Preview, verified Recovery V2 file, and explicit confirmation are required.');
+ const store=currentStore();
+ const candidate=await retentionV3Candidate(store);
+ if(!candidate.summary.canApply||token!==candidate.token)throw Error('Preview is stale or there is no applicable storage update. No data was changed.');
+ const {file}=await parseRecovery(backupText);
+ if(file.sha256!==await verifiedSnapshotHash(candidate.entries))throw Error('Learning data changed or the backup does not match. Download and verify a fresh Recovery V2 before upgrading.');
+ // No asynchronous gap between final snapshot check and atomic curriculum write.
+ assertRetentionSnapshot(store,candidate.entries);
+ try{store.setItem(RETENTION_PACKAGE_KEY,candidate.value)}
+ catch(error){
+  const quota=(error instanceof Error&&['QuotaExceededError','NS_ERROR_DOM_QUOTA_REACHED'].includes(error.name))
+   ||(!!error&&typeof error==='object'&&'code' in error&&[22,1014].includes(Number(error.code)));
+  throw Error(quota?'Storage is still too full to install the curriculum with Retention V3. Earlier content and learner data are unchanged. Keep the verified Recovery V2 file. Do not clear data.':'Retention V3 write failed. Keep the verified Recovery V2 file; the current browser data must be preserved.');
+ }
+ if(store.getItem(RETENTION_PACKAGE_KEY)!==candidate.value)throw Error('Curriculum write could not be verified. Keep the Recovery V2 file and stop saving until checked.');
+ return {version:candidate.summary.targetVersion,protectedLessonCount:candidate.summary.protectedLessonCount,
+  attempts:candidate.summary.attempts,notebook:candidate.summary.notebook,upgraded:candidate.summary.upgradeNeeded};
 }
 
 /**

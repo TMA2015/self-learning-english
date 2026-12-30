@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.42.1",
-  "sourcePath": "content/curriculum-1.42.1-candidate.json",
-  "reviewedPath": "content/review-packets/curriculum-1.42.1-composite-reviewed-source.json",
-  "reviewReceiptPath": "content/review-packets/SLE_1.0_AUTHENTICITY_20261219_R0_RECONCILIATION.md",
-  "reviewReceiptSha256": "67003db096881d0ab2e9794e102339a48801b3270c87729cd42277095268fb1e",
-  "rawSha256": "10127055c3fd65a294a04aa572d56969cf4a3b9fd5517a5bcb6dd5fafb9d196b",
-  "canonicalSha256": "07964c8198713624375ebfa1347bfa052d78bb9997176a780da761aec646b2a8",
-  "lessons": 265,
-  "activities": 1678,
-  "bundledAt": "2026-12-19T10:15:31.114Z"
+  "version": "1.43.2",
+  "sourcePath": "content/curriculum-1.43.2-candidate.json",
+  "reviewedPath": "content/review-packets/curriculum-1.43.2-composite-reviewed-source.json",
+  "reviewReceiptPath": "content/review-packets/SLE-VOC-V23-COMPLETE-INTEGRATION.md",
+  "reviewReceiptSha256": "d98144d12be71ce31f995dcc949220172dc378d6d7a19f3fcffbb0f90ce31e20",
+  "rawSha256": "7537969f130a4b5bb93197b220fd0ef6cd95fcc7d41f851ebfaddcc110776c14",
+  "canonicalSha256": "089f46cd76772fdae9699ff6175f297a4c7c625e4204f8b4bb5f65d985613f57",
+  "lessons": 291,
+  "activities": 1881,
+  "bundledAt": "2026-12-30T09:40:00.000Z"
 }
