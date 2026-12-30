@@ -15,6 +15,30 @@ for(const l of canonical.lessons){
  lessons++;scenarios+=bound.scenarios.length;for(const value of Object.values(bound.rolesByScenario)){roles+=Object.keys(value).length;turns+=Object.values(value).reduce((n,r)=>n+r.length,0)}mcq+=l.activities.filter(a=>a.type==='single_choice').length;
 }
 assert.deepEqual([lessons,scenarios,roles,turns,mcq],[6,24,48,122,27]);
+// The exact reviewed 1.42.1 Speaking records are unchanged in each additive
+// Grammar/Vocabulary successor. Require the real current binding, not a
+// relabelled fixture or a generic future-version allowlist.
+for(const version of ['1.43.0','1.43.1','1.43.2']){
+ const candidate=require('../content/curriculum-'+version+'-candidate.json');assert.equal(candidate.schema_version,version);
+ const ids=Object.keys(packet.lessons); const seen=candidate.lessons.filter(l=>l.module==='speaking');assert.deepEqual(seen.map(l=>l.id).sort(),ids.sort());
+ let currentScenarios=0;
+ for(const l of seen){
+  const historical=canonical.lessons.find(x=>x.id===l.id);assert.deepEqual(l,historical,'retained source '+l.id+'@'+version);
+  const a=assets.find(x=>x.lessonId===l.id),audio={url:a.url,duration:a.duration};
+  const bound=speakingPracticeR31For({...l,curriculum1Projection:version},version,audio);
+  const original=speakingPracticeR31For({...historical,curriculum1Projection:canonical.schema_version},canonical.schema_version,audio);
+  assert.ok(bound,l.id+'@'+version);assert.deepEqual(bound,original,'all approved practice unchanged');
+  assert.equal(speakingPracticeR31For({...l,curriculum1Projection:'1.42.1'},version,audio),null);
+  assert.equal(speakingPracticeR31For({...l,curriculum1Projection:'1.43.3'},'1.43.3',audio),null);
+  assert.equal(speakingPracticeR31For({...l,curriculum1Projection:version},version,{...audio,url:'/wrong.mp3'}),null);
+  assert.equal(a.ownerAudioQA,'PASS');assert.equal(a.ownerWebsiteUse,'APPROVED_EXACT_SHA_ONLY');
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public',a.url))).digest('hex'),bound.echo.sha);
+  currentScenarios+=bound.scenarios.length;
+ }
+ assert.equal(currentScenarios,24);
+ console.log('PASS exact retained Speaking R3.1 binding '+version+' 6 lessons / 24 scenarios / 6 verified audio assets');
+}
+
 // The separately bound, zero-weight curriculum extension must not be imported as scored SeedActivities.
 const {formativeEntries,formativeCatalog,formativeBinding,formativeLesson,formativeSupplement,formativeTextSupplement}=require('../'+out+'/domain/speaking-formative-r31.js');
 const {unitGuideForCatalog}=require('../'+out+'/domain/unit-guide-60.js');
