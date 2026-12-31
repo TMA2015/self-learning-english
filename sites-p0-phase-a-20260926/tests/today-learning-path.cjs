@@ -129,6 +129,26 @@ assert(!foundation.includes('section.attempted} attempted'),
  'Do not label unfinished/unassessed work as submitted');
 assert.equal((foundation.match(/<LessonProgressMark \{\.\.\.lessonProgressForLesson/g)||[]).length,3,
  'Catalog, grouped sections and Recent Work all expose the same historical submitted status');
+// The immutable 1.43.2 fixture includes 32 practice-only entries but
+// never treats them as an endlessly unattempted tracked lesson.
+const current=require('../content/curriculum-1.43.2-candidate.json');
+const currentLessons=current.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
+const {formativePracticeCatalog}=require('../'+out+'/domain/formative-practice-catalog.js');
+const practiceOnly=formativePracticeCatalog(current.schema_version);
+const currentCatalog={lessons:[...currentLessons,...practiceOnly],course:current.course,attempts:[],curriculum1Projection:current.schema_version};
+assert.equal(practiceOnly.length,32);
+assert.equal(todayLearningPath(currentCatalog,undefined,'auto','A2').focusUnit,'A2-U01');
+assert.equal(todayLearningPath(currentCatalog,undefined,'auto','B1').learn.lesson.cefr,'B1');
+assert.equal(todayLearningPath(currentCatalog,'speaking','auto','B2').learn,undefined,'Do not recommend A1 when only practice-only lessons are available at the B2 starting level');
+assert.match(todayLearningPath(currentCatalog,'speaking','auto','B2').emptyReason,/practice-only/);
+assert.equal(todayLearningPath(currentCatalog,undefined,'auto','Not assessed').focusUnit,'A1-U01');
+assert.equal(todayLearningPath(currentCatalog,undefined,'B2-U01','A2').focusUnit,'B2-U01');
+const previous={id:'prior',lessonId:'GRA-A1-01',createdAt:1,status:'started',version:current.schema_version};
+assert.equal(todayLearningPath({...currentCatalog,attempts:[previous]},undefined,'auto','B1').resume.attempt.id,'prior');
+assert.equal(todayLearningPath({...currentCatalog,attempts:[previous]},undefined,'auto','B1').focusUnit,'A1-U01');
+const allAttempted={...currentCatalog,attempts:currentLessons.map((l,i)=>({id:'completed-'+i,lessonId:l.id,status:'scored',createdAt:i,version:current.schema_version}))};
+assert.equal(todayLearningPath(allAttempted).learn,undefined);
+assert.equal(nextLessonAfterResult(allAttempted,currentLessons[0].id),undefined,'Practice-only entries cannot block completion of tracked recommendations');
 console.log(JSON.stringify({result:'PASS',gate:'read-only-today-learning-path',canonicalLessonMap:109,
  candidateGuard:12,pilotUnit:'A2-U09',historicalDraftVersionPreserved:true,
  oldMistakeNonCarryover:true,unassessedWritingNotProficiency:true,

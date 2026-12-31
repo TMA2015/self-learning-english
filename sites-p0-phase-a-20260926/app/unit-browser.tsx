@@ -4,7 +4,7 @@ import {GrammarUnitRehearsal,grammarUnitLinks} from './grammar-knowledge-v23';
 import type {AcademicAttempt} from '../domain/academic';
 import {formativeSupplement} from '../domain/speaking-formative-r31';
 import {isFormativePractice} from '../domain/formative-practice-catalog';
-import {UnitTransferPractice} from './curriculum1-unit-transfer';
+import {UnitTransferPractice,hasUnitTransferPractice} from './curriculum1-unit-transfer';
 import {LessonProgressMark} from './lesson-progress-mark';
 import {a2Unit10TransferSummary} from '../domain/a2-u10-transfer-summary';
 import {
@@ -39,10 +39,12 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
  const levelUnits=guide.units.filter(u=>u.level===level);
  const activeUnits=guide.units.filter(u=>u.available).length;
  const transfer=selected?.id==='A2-U10'?a2Unit10TransferSummary(selected.id,selected.lessons,attempts):null;
+ const reviewAvailable=!!selected&&(!!transfer?.available||hasUnitTransferPractice(selected.id,projectionVersion)||(selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')));
  function summary(items:UnitCatalogLesson[]){
   const submitted=items.filter(x=>lessonProgressForLesson(attempts,x.id).kind==='submitted').length;
   const draft=items.filter(x=>lessonProgressForLesson(attempts,x.id).hasDraft).length;
-  return {submitted,draft};
+  const practiceOnly=items.filter(x=>isFormativePractice(x.id,projectionVersion)).length;
+  return {submitted,draft,practiceOnly};
  }
  return <div className="sle-unit-browser" aria-label="Learn by Units">
   {!selected?<><div className="unit-browser-hero">
@@ -74,7 +76,7 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
      </span>
      <strong>{u.title}</strong>
      <small>{u.available?
-      count.submitted+' submitted · '+count.draft+' draft'+(count.draft===1?'':'s'):
+      count.submitted+' submitted · '+count.draft+' draft'+(count.draft===1?'':'s')+(count.practiceOnly?' · '+count.practiceOnly+' practice-only':''):
       u.isCheckpoint?'Transfer checkpoint · content to be reviewed':'Content not available yet'}
      </small>
     </button>;
@@ -94,28 +96,10 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
     <span>{selected.lessonCount} available lessons</span>
     <span>{summary(selected.lessons).submitted} submitted</span>
     <span>{summary(selected.lessons).draft} saved drafts</span>
+    {summary(selected.lessons).practiceOnly>0&&<span>{summary(selected.lessons).practiceOnly} practice-only</span>}
    </div>
    <small>Submitted means an attempt was saved, not that the Unit or CEFR level has been mastered.</small>
   </section>
-  {transfer&&<section className="panel" aria-label="A2-U10 transfer learning review">
-   <h3>A2-U10 · Review your transfer practice</h3>
-   <p>Use the existing Reading, Listening and Writing lessons together.
-    This is a summary of saved work, not a new test or a Unit pass grade.</p>
-   <p><strong>{transfer.available} of {transfer.total} reviewed lessons available</strong> in this device's imported catalog.</p>
-   <ul className="unit-transfer-summary-list">
-    {transfer.rows.map(row=><li key={row.id}>
-     <strong>{row.skill} · {row.id}</strong>
-     <p>{row.description}</p>
-     {row.hasDraft&&row.submitted&&<small>There is also an unfinished draft. An earlier submission is preserved.</small>}
-    </li>)}
-   </ul>
-   <p><strong>Suggested next step:</strong> {transfer.nextAction}</p>
-   <small>{transfer.boundary}</small>
-  </section>}
-  {selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')?<section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>Open WRI-C2-05 below. It is the same transfer task, with one saved history and no separate Listening score.</p></section>:<UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion} showVi={showVi}/>}
-  {selected.id==='A2-U05'&&formativeSupplement(selected.id,projectionVersion)&&<section className="panel"><h3>Optional Speaking rehearsal</h3><p>Change a confirmed study meeting in Speaking Role-play.</p><button type="button" className="secondary-button" disabled={disabled} onClick={()=>onOpenLesson('SPE-A2-01')}>Open Speaking · change a confirmed study meeting</button></section>}
-  <GrammarUnitRehearsal key={selected.id} unitId={selected.id} version={projectionVersion} showVi={showVi}/>
-  {grammarUnitLinks(selected.id,projectionVersion).filter(l=>lessons.some(x=>x.id===l.lessonId)).map(l=><section key={l.workKey} className="panel"><h3>Optional Grammar note</h3><button type="button" className="secondary-button" disabled={disabled} onClick={()=>onOpenGrammarNote?onOpenGrammarNote(l.lessonId):onOpenLesson(l.lessonId)}>{l.label}</button></section>)}
   <div className="unit-detail-grid">
    <section className="panel unit-lesson-list" aria-label={'Lessons in '+selected.id}>
     <h3>Study in a suggested order</h3>
@@ -128,7 +112,7 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
        <div className="unit-lesson-info">
         <span className="unit-lesson-status-head"><span className="unit-card-id">LESSON {index+1} · {item.id}</span>{isFormativePractice(item.id,projectionVersion)?<span className="muted">Unscored practice</span>:<LessonProgressMark {...progress}/>}</span>
         <strong>{item.title}</strong>
-        <small>{item.module} · {item.minutes} min · {attemptStatusLabel(latest)}
+        <small>{item.module} · {item.minutes} min · {isFormativePractice(item.id,projectionVersion)?'No saved submission':attemptStatusLabel(latest)}
          {progress.hasDraft&&progress.kind==='submitted'?' · previous submission also saved':''}
         </small>
        </div>
@@ -148,16 +132,33 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
       <li>Review feedback, mistakes and unfinished drafts.</li>
       <li>Use an integrated transfer checkpoint when reviewed content is available.</li>
      </ol>
-     <p className="unit-checkpoint-note">{selected.isCheckpoint?
-      'This is an integrated transfer Unit. An independent transfer checkpoint will be available after its materials are reviewed.':
-      'Transfer checkpoint: planned or awaiting academic review.'}
-     </p>
+     {reviewAvailable&&<p className="unit-checkpoint-note">Transfer practice is available below the lesson list.</p>}
     </section>
     <section className="panel">
      <h3>One learning history</h3>
      <p>The same Lesson ID, answers, draft, grading rubric and submission history are used whether a learner enters from this Unit or the Skill Library.</p>
     </section>
    </aside>
-  </div></>}
+  </div>
+  {transfer&&<section className="panel" aria-label="A2-U10 transfer learning review">
+   <h3>A2-U10 · Review your transfer practice</h3>
+   <p>Use the existing Reading, Listening and Writing lessons together.
+    This is a summary of saved work, not a new test or a Unit pass grade.</p>
+   <p><strong>{transfer.available} of {transfer.total} reviewed lessons available</strong> in this device's imported catalog.</p>
+   <ul className="unit-transfer-summary-list">
+    {transfer.rows.map(row=><li key={row.id}>
+     <strong>{row.skill} · {row.id}</strong>
+     <p>{row.description}</p>
+     {row.hasDraft&&row.submitted&&<small>There is also an unfinished draft. An earlier submission is preserved.</small>}
+    </li>)}
+   </ul>
+   <p><strong>Suggested next step:</strong> {transfer.nextAction}</p>
+   <small>{transfer.boundary}</small>
+  </section>}
+  {selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')?<section className="panel" aria-label="Integrated transfer status"><h3>Integrated report and revision</h3><p>Open WRI-C2-05 in the lesson list above. It is the same transfer task, with one saved history and no separate Listening score.</p></section>:<UnitTransferPractice unitId={selected.id} projectionVersion={projectionVersion} showVi={showVi}/>}
+  {selected.id==='A2-U05'&&formativeSupplement(selected.id,projectionVersion)&&<section className="panel"><h3>Optional Speaking rehearsal</h3><p>Change a confirmed study meeting in Speaking Role-play.</p><button type="button" className="secondary-button" disabled={disabled} onClick={()=>onOpenLesson('SPE-A2-01')}>Open Speaking · change a confirmed study meeting</button></section>}
+  <GrammarUnitRehearsal key={selected.id} unitId={selected.id} version={projectionVersion} showVi={showVi}/>
+  {grammarUnitLinks(selected.id,projectionVersion).filter(l=>lessons.some(x=>x.id===l.lessonId)).map(l=><section key={l.workKey} className="panel"><h3>Optional Grammar note</h3><button type="button" className="secondary-button" disabled={disabled} onClick={()=>onOpenGrammarNote?onOpenGrammarNote(l.lessonId):onOpenLesson(l.lessonId)}>{l.label}</button></section>)}
+ </>}
  </div>;
 }
