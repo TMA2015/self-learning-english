@@ -104,7 +104,7 @@ const css=fs.readFileSync(path.join(root,'app/globals.css'),'utf8');
 assert(home.includes('key:"units",label:"Learn by Units"'));
 assert(home.includes('heading:"SKILL LIBRARY"'));
 assert(home.includes('entryMode={view==="units"?"units":"lessons"}'));
-assert(foundation.includes('onOpenLesson={(id,entry)=>void open(id,entry)}'),
+assert(foundation.includes('onOpenLesson={(id,entry)=>{pendingGrammarNote.current=null;void open(id,entry)}}'),
  'Unit screen must open the original guarded academic player');
 assert(foundation.includes('routeScope=entryMode==='));
 assert(foundation.includes('selectedId={selectedUnit}')&&unitUi.includes('onSelectUnit:(id:string|null)=>void'),

@@ -6,6 +6,9 @@ import {stage3TransferForUnit} from '../domain/curriculum2-stage3-delivery';
 import {Stage3TransferPractice} from './curriculum2-stage3-practice';
 
 type Task=(typeof approved.tasks)[number];
+export function hasUnitTransferPractice(unitId:string,projectionVersion?:string){
+ return !!curriculum1BindingFor(projectionVersion)&&!!(stage3TransferForUnit(unitId,projectionVersion)||approved.tasks.find(t=>t.unit===unitId));
+}
 export function UnitTransferPractice({unitId,projectionVersion,showVi=false}:{unitId:string;projectionVersion?:string;showVi?:boolean}){
  if(!curriculum1BindingFor(projectionVersion))return null;
  const stage3=stage3TransferForUnit(unitId,projectionVersion);

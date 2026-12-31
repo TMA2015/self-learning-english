@@ -4,14 +4,15 @@ import type {Catalog} from './foundation';
 import type {PracticeProgress} from '../domain/practice-progress';
 import {attemptStatusLabel,recentSkillWork,summarizeLessonProgress} from '../domain/attempt-navigation';
 import {todayLearningPath} from '../domain/today-learning-path';
+import {formativePracticeCatalog} from '../domain/formative-practice-catalog';
 const skills=['grammar','vocabulary','reading','listening','writing','speaking','pronunciation'];
 const title=(skill:string)=>skill.charAt(0).toUpperCase()+skill.slice(1);
 type Props={
- name?:string;startingLevel?:string;catalog:Catalog|null;catalogLoading:boolean;catalogError:string;
+ name?:string;startingLevel?:string;suggestedLevel?:string;catalog:Catalog|null;catalogLoading:boolean;catalogError:string;
  course?:{title:string;nextActivity:string;progressLabel:string}|null;data:PracticeProgress|null;error:string;
  navigating:boolean;onNavigate:(view:string)=>void;onLesson:(id:string,skill:string,attemptId?:string)=>Promise<boolean>;onRefresh:()=>void;onRetryCatalog?:()=>void;
 };
-export function Dashboard({name,startingLevel,catalog,catalogLoading,catalogError,course,data,error,navigating,onNavigate,onLesson,onRefresh,onRetryCatalog}:Props){
+export function Dashboard({name,startingLevel,suggestedLevel,catalog,catalogLoading,catalogError,course,data,error,navigating,onNavigate,onLesson,onRefresh,onRetryCatalog}:Props){
  const opening=useRef(false);const [openingLesson,setOpeningLesson]=useState(false),[openError,setOpenError]=useState('');
  const catalogBusy=catalogLoading||navigating||openingLesson;
  async function openLesson(id:string,skill:string,attemptId?:string){
@@ -22,7 +23,8 @@ export function Dashboard({name,startingLevel,catalog,catalogLoading,catalogErro
   finally{opening.current=false;setOpeningLesson(false)}
  }
  const current=catalog?.imported?catalog:null;
- const plan=current?todayLearningPath(current):null;
+ const plan=current?todayLearningPath(current,undefined,'auto',suggestedLevel):null;
+ const practiceOnly=current?formativePracticeCatalog(current.curriculum1Projection):[];
  const resume=plan?.resume,learn=plan?.learn;
  const recent=current?recentSkillWork(current.attempts,current.lessons,undefined,3):[];
  const available=(id:string|null|undefined,skill:string)=>!!id&&!!current?.lessons.some(l=>l.id===id&&l.module===skill.toLowerCase());
@@ -34,11 +36,12 @@ export function Dashboard({name,startingLevel,catalog,catalogLoading,catalogErro
    <div className="sle-dashboard-actions">{resume?<button className="primary-button" disabled={catalogBusy} onClick={()=>void openLesson(resume.lesson.id,resume.lesson.module,resume.attempt?.id)}>Resume saved draft</button>:course?<button className="primary-button" onClick={()=>onNavigate('writing-course')}>Continue course</button>:learn?<button className="primary-button" disabled={catalogBusy} onClick={()=>void openLesson(learn.lesson.id,learn.lesson.module)}>Open lesson</button>:<button className="primary-button" onClick={()=>onNavigate('foundation')}>Browse lessons</button>}<button className="secondary-button" onClick={()=>onNavigate('units')}>Browse units</button>{resume&&course&&<button className="text-button" onClick={()=>onNavigate('writing-course')}>My active course</button>}</div>
   </section>
   <section className="panel" aria-label="Learning progress">
-   <div className="sle-dashboard-section"><h2>Learning progress</h2>{current&&<span>{current.lessons.length} {current.lessons.length===1?"lesson":"lessons"} available</span>}</div>
-   {catalogError?<><p role="alert">{catalogError}</p>{onRetryCatalog&&<button className="secondary-button" onClick={onRetryCatalog}>Retry lesson progress</button>}</>:catalogLoading&&!current?<p>Loading lesson progress…</p>:!current?<p>Lesson progress is not available.</p>:<div className="sle-dashboard-skills">{skills.map(skill=>{
+   <div className="sle-dashboard-section"><h2>Learning progress</h2>{current&&<span>{current.lessons.length+practiceOnly.length} lessons available</span>}</div>
+   {catalogError?<><p role="alert">{catalogError}</p>{onRetryCatalog&&<button className="secondary-button" onClick={onRetryCatalog}>Retry lesson progress</button>}</>:catalogLoading&&!current?<p>Loading lesson progress…</p>:!current?<p>Lesson progress is not available.</p>:<><div className="sle-dashboard-skills">{skills.map(skill=>{
       const progress=summarizeLessonProgress(current.lessons.filter(l=>l.module===skill),current.attempts);
-      return <button className="sle-dashboard-skill" key={skill} onClick={()=>onNavigate(skill)}><span><strong>{title(skill)}</strong><small>{progress.submitted}/{progress.total} submitted</small></span><progress max={Math.max(1,progress.total)} value={progress.submitted} aria-label={title(skill)+' lessons submitted'}/><small>{progress.draft} in progress · {progress.unassessed} saved, unassessed · {progress.notStarted} not started</small></button>
-    })}</div>}
+      const optional=practiceOnly.filter(l=>l.module===skill).length;
+      return <button className="sle-dashboard-skill" key={skill} onClick={()=>onNavigate(skill)}><span><strong>{title(skill)}</strong><small>{progress.submitted}/{progress.total} submitted</small></span><progress max={Math.max(1,progress.total)} value={progress.submitted} aria-label={title(skill)+' lessons submitted'}/><small>{progress.draft} in progress · {progress.unassessed} saved, unassessed · {progress.notStarted} not started{optional>0?' · '+optional+' practice-only':''}</small></button>
+    })}</div>{practiceOnly.length>0&&<p className="muted">Practice-only lessons are available in the Skill Library and Units but have no saved submission count.</p>}</>}
   </section>
   <div className="sle-dashboard-grid">
    <section className="panel" aria-label="Suggested practice"><h2>Suggested practice</h2>{error?<p role="alert">{error}</p>:data?.suggestions.length?<div className="sle-dashboard-list">{data.suggestions.slice(0,3).map(row=><div key={row.skill+':'+row.tag}><div><strong>{row.lessonTitle??title(row.skill)}</strong><p>{row.correct}/{row.total} correct on saved answers in this topic.</p></div><button className="secondary-button" disabled={catalogBusy} onClick={()=>available(row.lessonId,row.skill)?void openLesson(row.lessonId!,row.skill.toLowerCase()):onNavigate(skills.includes(row.skill.toLowerCase())?row.skill.toLowerCase():'foundation')}>{available(row.lessonId,row.skill)?'Open lesson':'Browse lessons'}</button></div>)}</div>:<p>{data?'No specific recommendation yet. Choose any available lesson.':'Loading saved results…'}</p>}{!!data?.repeatedMistakes.length&&<button className="text-button" onClick={()=>onNavigate('progress')}>Review repeated mistakes ({data.repeatedMistakes.length})</button>}</section>

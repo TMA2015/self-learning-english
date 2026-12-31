@@ -44,7 +44,7 @@ assert(!foundation.includes("' · Learning Path'"),'Use a skill name rather than
 assert(!foundation.includes('7 skill domains</p>'),'Global catalog count must not appear on a skill page');
 assert(!foundation.includes('Focus Unit <select'),'Remove long Focus Unit dropdown');
 assert(!foundation.includes('todayUnitValue'),'No stale Unit picker state');
-assert(foundation.includes('todayLearningPath(rawCatalog!,skill)')&&foundation.includes('sharedCatalog??null')&&foundation.includes('lessons:[...rawCatalog.lessons,...extraLessons]'),
+assert(foundation.includes("todayLearningPath(rawCatalog!,skill,'auto',suggestedLevel)")&&foundation.includes('sharedCatalog??null')&&foundation.includes('lessons:[...rawCatalog.lessons,...extraLessons]'),
  'Keep latest-saved-work recommendations canonical while displaying the separate unscored Speaking catalog');
 assert(foundation.includes("onClick={()=>void chooseSkill('units')}"),
  'Unit selection remains available via existing Learn by Units');
