@@ -55,23 +55,93 @@ assert.equal(r2ById.size,41);
 assert.deepEqual([...r2ById.keys()].sort(),listening.map(l=>l.id).sort());
 const block=text=>renderToStaticMarkup(React.createElement(TeachingBlocks,{text}));
 const render=(lesson,showVi,version)=>renderToStaticMarkup(React.createElement(LessonOverviewNotes,{lesson,showVi,version}));
-for(const lesson of listening){
- const row=r2ById.get(lesson.id),projected={...lesson,curriculum1Projection:r2.baseline_curriculum};
- for(const key of ['how_to_listen_en','what_to_listen_for_en','optional_support_vi','independent_example_en'])assert(typeof row[key]==='string'&&row[key].trim(),lesson.id+' '+key);
- for(const showVi of [false,true]){
-  const html=render(projected,showVi,r2.baseline_curriculum);
-  assert.equal((html.match(/data-listening-prelisten="r2"/g)||[]).length,1,lesson.id);
-  for(const title of ['Learning goals','How to listen','What to listen for','Independent example'])assert.equal((html.match(new RegExp('>'+title+'<','g'))||[]).length,1,lesson.id+' '+title);
-  for(const key of ['how_to_listen_en','what_to_listen_for_en','independent_example_en'])assert(html.includes(block(row[key])),lesson.id+' exact '+key);
-  assert.equal(html.includes(renderToStaticMarkup(React.createElement('div',{className:'sle-overview-vi',lang:'vi'},row.optional_support_vi))),showVi,lesson.id+' VN toggle');
-  assert(html.includes('The transcript is available after submission only')&&html.includes('Listening remains unassessed'),lesson.id+' safeguards');
-  assert(!html.includes('correct_option_id')&&!html.includes('accepted_answers')&&!html.includes('<audio'),lesson.id+' no alternate assessment/player');
-  assert(!html.includes('>Example 1<'),lesson.id+' no old example block');
+// Exercise the exact approved R2 projection on every registered retained
+// package, not just the original release: 1.43.2 exposed a real missing binding.
+const reviewedVersions=[r2.baseline_curriculum,'1.43.0','1.43.1','1.43.2'];
+let listeningRenders=0;
+for(const version of reviewedVersions){
+ const retained=require('../content/curriculum-'+version+'-candidate.json').lessons.filter(l=>l.module==='listening');
+ assert.deepEqual(retained,listening,version+' exact retained Listening records');
+ for(const lesson of retained){
+  const row=r2ById.get(lesson.id),projected={...lesson,curriculum1Projection:version};
+  for(const key of ['how_to_listen_en','what_to_listen_for_en','optional_support_vi','independent_example_en'])assert(typeof row[key]==='string'&&row[key].trim(),lesson.id+' '+key);
+  for(const showVi of [false,true]){
+   const html=render(projected,showVi,version);
+   assert.equal((html.match(/data-listening-prelisten="r2"/g)||[]).length,1,lesson.id+' '+version);
+   for(const title of ['Learning goals','How to listen','What to listen for','Independent example'])assert.equal((html.match(new RegExp('>'+title+'<','g'))||[]).length,1,lesson.id+' '+title);
+   for(const key of ['how_to_listen_en','what_to_listen_for_en','independent_example_en'])assert(html.includes(block(row[key])),lesson.id+' exact '+key);
+   assert.equal(html.includes(renderToStaticMarkup(React.createElement('div',{className:'sle-overview-vi',lang:'vi'},row.optional_support_vi))),showVi,lesson.id+' VN toggle');
+   assert(html.includes('The transcript is available after submission only')&&html.includes('Listening remains unassessed'),lesson.id+' safeguards');
+   assert(!html.includes('correct_option_id')&&!html.includes('accepted_answers')&&!html.includes('<audio'),lesson.id+' no alternate assessment/player');
+   assert(!html.includes('>Example 1<'),lesson.id+' no old example block');
+   listeningRenders++;
+  }
+  assert(!render(projected,false,'1.42.0').includes('data-listening-prelisten'));
+  assert(!render({...lesson,curriculum1Projection:'1.42.0'},false,'1.42.0').includes('data-listening-prelisten'));
+  assert(!render({...lesson,curriculum1Projection:'1.99.0'},false,'1.99.0').includes('data-listening-prelisten'));
+  assert(!render(lesson,false,version).includes('data-listening-prelisten'),'missing verified version marker');
  }
- assert(!render(projected,false,'1.42.0').includes('data-listening-prelisten'));
- assert(!render(lesson,false,r2.baseline_curriculum).includes('data-listening-prelisten'),'missing verified version marker');
 }
-console.log(JSON.stringify({gate:'SLE_LISTENING_PRELISTEN_R2',result:'PASS',lessonCount:listening.length,scoredItems:271,renders:82,scope:'Exact reviewed data and actual renderer in both languages; version rejection; active assessment source unchanged'}));
+console.log(JSON.stringify({gate:'SLE_LISTENING_PRELISTEN_R2',result:'PASS',lessonCount:listening.length,scoredItems:271,versions:reviewedVersions,renders:listeningRenders,scope:'Exact retained source and actual renderer in both languages; version rejection; assessment source unchanged'}));
+
+// Generic notes use the actual shared component. Exercise every canonical
+// explanation and example (not just the two screenshots) with content-fidelity
+// checks. Semantic formatting and authoring labels may change; words may not.
+const compact=x=>x.replace(/\s+/g,'');
+const visibleMarkup=x=>compact(x.replace(/<[^>]*>/g,''));
+const escapeText=x=>renderToStaticMarkup(React.createElement(React.Fragment,null,x));
+function expectedVisible(text){
+ return text.replace(/\r\n?/g,'\n').split('\n').map(line=>{
+  line=line.replace(/^(\s*(?:#{1,6}\s+)?(?:\*\*)?)CORE[- ]+[1-4]\s*[:—–-]\s*/i,'$1');
+  if(/^\|/.test(line)){
+   const cells=line.split('|').slice(1,-1).map(s=>s.trim());
+   if(cells.every(c=>/^:?-+:?$/.test(c)))return '';
+   line=cells.join(' ');
+  }
+  return (/^#{1,6}\s+/.test(line)?line.replace(/^#{1,6}\s+/,''):line.replace(/^[-*] |^\d{1,2}[.)] /,''))
+   .replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1');
+ }).join(' ');
+}
+let teachingBlocks=0;
+for(const lesson of source.lessons){
+ for(const raw of [lesson.explanation.en,lesson.explanation.vi,...lesson.examples]){
+  const text=learnerLessonText(raw||'');
+  const html=renderToStaticMarkup(React.createElement(TeachingBlocks,{text,overview:true}));
+  assert.equal(visibleMarkup(html).replace(/\*/g,''),compact(escapeText(expectedVisible(text))).replace(/\*/g,''),lesson.id+' no wording or punctuation (other than Markdown asterisks) lost in formatted teaching blocks');
+  assert(!/(?:^|>)\s*(?:<strong>)?CORE[- ]+[1-4]\s*[:—–-]/i.test(html),lesson.id+' authoring marker');
+  teachingBlocks++;
+ }
+}
+// A literal asterisk and HTML must be preserved as inert text, not interpreted.
+const safe=renderToStaticMarkup(React.createElement(TeachingBlocks,{overview:true,text:'### Heading\n**CORE-2 — Model.** *example*\n| A | B |\n|---|---|\n| * | <script>alert(1)</script> |\n- One\n- Two\n1. First'}));
+for(const token of ['<h4 class="sle-overview-subheading">Heading</h4>','<strong>Model.</strong>','<em>example</em>','<table>','<td>*</td>','&lt;script&gt;','<ul','<ol'])assert(safe.includes(token),token);
+assert(!safe.includes('<script>')&&!safe.includes('CORE-2'));
+assert(block('### Heading').includes('### Heading'),'specialised TeachingBlocks default remains unchanged');
+
+const {curriculum1KnowledgeAvailable,Curriculum1Knowledge}=require('../app/curriculum1-knowledge.tsx');
+const {structuredGrammarAvailable,StructuredGrammarNotes}=require('../app/structured-grammar.tsx');
+const {readingKnowledgeV23Available,ReadingKnowledgeV23}=require('../app/reading-knowledge-v23.tsx');
+const {vocabularyKnowledgeV23Available,VocabularyKnowledgeV23}=require('../app/vocabulary-knowledge-v23.tsx');
+let routeRenders=0,genericRoutes=0,originalNotes=0;
+for(const lesson of source.lessons.filter(l=>!['speaking','pronunciation'].includes(l.module))){
+ const version=source.schema_version,projected={...lesson,curriculum1Projection:version};
+ // The same ordered projection predicates used by FoundationPlayer; no
+ // substitute sample data. Oral Golden routes are protected separately.
+ const View=curriculum1KnowledgeAvailable(projected,version)?Curriculum1Knowledge:structuredGrammarAvailable(projected,version)?StructuredGrammarNotes:vocabularyKnowledgeV23Available(projected,version)?VocabularyKnowledgeV23:readingKnowledgeV23Available(projected,version)?ReadingKnowledgeV23:LessonOverviewNotes;
+ for(const showVi of [false,true]){
+  const html=renderToStaticMarkup(React.createElement(View,{lesson:projected,showVi,version}));
+  assert(html.length>100,lesson.id+' nonempty notes');
+  if(lesson.module==='listening')assert(html.includes('data-listening-prelisten="r2"'),lesson.id+' current pre-listening projection');
+  if(['GRA-B2-03','GRA-B2-04','GRA-C1-02','GRA-C1-03','GRA-C1-04'].includes(lesson.id)){
+   assert(html.includes('sle-overview-teaching')&&html.includes('<table>')&&!html.includes('CORE-1')&&!html.includes('|---'),lesson.id+' screenshot bug regression');
+  }
+  if(html.includes('sle-overview-teaching'))assert(!/(?:^|>)\s*(?:<strong>)?CORE[- ]+[1-4]\s*[:—–-]/i.test(html),lesson.id+' no raw author labels in generic notes');
+  if(!showVi&&html.includes('sle-overview-teaching'))genericRoutes++;
+  if(!showVi&&html.includes('Original lesson notes'))originalNotes++;
+  routeRenders++;
+ }
+}
+console.log(JSON.stringify({gate:'SLE_GENERIC_NOTE_FORMAT',result:'PASS',canonicalLessons:source.lessons.length,teachingBlocks,routeRenders,genericRoutes,originalNotes,scope:'Actual React SSR, canonical text fidelity, projection predicates, no executable markup'}));
 
 // Historical fixed demos are valid only for their unchanged source fixture.
 const historical=require('../content/curriculum-1.28.1-candidate.json');
