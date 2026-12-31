@@ -333,7 +333,7 @@ console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R2_REVIEWED_WHOLE_
 
 // R3: exact Owner-delivered 8 additional whole-track registrations.
 // Keep the R1/R2 gates above, the reviewed packet and the canonical source
-// independent of the runtime offset-only registry. No new audio or replay ranges.
+// independent of the runtime offset-only registry. R4 adds only verified playback ranges.
 const r3path='content/review-packets/SLE-LIS-DICTATION-R3-20261229-R0.md';
 const r3packet=read(r3path);
 assert.equal(crypto.createHash('sha256').update(r3packet).digest('hex'),'e6a2535848a5eaf23fe0300ec6f8f6c006ce9f829a14dff07dbaf7f3229cf8be');
@@ -357,7 +357,36 @@ for(const section of r3packet.split(/^### (?=LIS-)/m).slice(1)){
  assert.equal(right.release_clearance,'APPROVED');assert.equal(right.sha256,m.sha256);
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public'+m.url))).digest('hex'),m.sha256);
  assert(dict.dictationPilotEligible(id,m.url));assert(!dict.dictationPilotEligible(id,'/wrong.mp3'));
- assert.equal(dict.verifiedWholeTrackReplay(id,m.source,m.url),undefined,'R3 full-track only');
+ // R4: exact R3 producer MP3/sync, matched source and complete groups.
+ const approvedReplay=dict.verifiedWholeTrackReplay(id,m.source,m.url);
+ const expectedReplayCounts={'LIS-A1-07':8,'LIS-A1-08':8,'LIS-A2-08':8,'LIS-A2-09':8,'LIS-A2-10':9,'LIS-A2-11':8,'LIS-B1-09':8,'LIS-B2-05':5};
+ assert(approvedReplay,id+' R4 exact replay binding');
+ assert.equal(approvedReplay.mode,['LIS-A2-09','LIS-B2-05'].includes(id)?'segment':'turn');
+ assert.equal(approvedReplay.rangesMs.length,expectedReplayCounts[id]);
+ assert.equal(approvedReplay.sha256,m.sha256);
+ assert.equal(dict.verifiedWholeTrackReplay(id,m.source+' ',m.url),undefined);
+ assert.equal(dict.verifiedWholeTrackReplay(id,m.source,m.url+'?wrong'),undefined);
+ const producerBase='media-staging/curriculum2/'+id.toLowerCase();
+ const producer=JSON.parse(read(producerBase+'.json')),sync=JSON.parse(read(producerBase+'.sync.json'));
+ assert.equal(producer.script.text,m.source);
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,producerBase+'.mp3'))).digest('hex'),m.sha256);
+ assert(Math.abs(sync.duration_sec-m.duration)<=.15);
+ // Boundaries must be supported by original producer sentence transitions and exact source, never length-proportional.
+ let cursor=0,speaker='',offsets=[0],cuts=[0];
+ for(const [i,sentence] of sync.sentences.entries()){
+  const match=m.source.slice(cursor).match(/^\s*(?:([A-Z]):\s*)?/);
+  const separator=match[0],newSpeaker=match[1],start=cursor+separator.length;
+  if(newSpeaker)speaker=newSpeaker;
+  if(sync.mode==='dialogue')assert.equal(sentence.speaker,speaker,id+' matched role');
+  assert(m.source.startsWith(sentence.text,start),id+' exact sentence '+i);
+  const split=i>0&&(sync.mode==='dialogue'?!!newSpeaker:id==='LIS-A2-09'||separator.includes('\n'));
+  if(split){offsets.push(cursor+separator.length-separator.trimStart().length);cuts.push(Math.round((sync.sentences[i-1].speechEndSec+sentence.speechStartSec)*500));}
+  cursor=start+sentence.text.length;
+ }
+ assert.equal(cursor,m.source.length);
+ offsets.push(cursor);cuts.push(Math.round(m.duration*1000));
+ assert.deepEqual(Array.from(approvedReplay.textOffsets),offsets);
+ assert.deepEqual(Array.from(approvedReplay.rangesMs,r=>Array.from(r)),cuts.slice(1).map((end,i)=>[cuts[i],end]));
  assert.equal(audio.ORIGINAL_TURN_ASSETS[id],undefined);
  const all=dict.buildWholeTrackDictationSheet(m.source,id,'focus'),light=dict.buildWholeTrackDictationSheet(m.source,id,'light');
  assert.deepEqual([light.gaps.length,all.gaps.length],r3Counts[id]);r3Light+=light.gaps.length;r3Extra+=all.gaps.length;
@@ -383,7 +412,11 @@ for(const lesson of listening){
  assert(exact&&dict.dictationPilotEligible(lesson.id,exact.url),lesson.id+' exact active version audio must resolve via runtime metadata');
 }
 assert.equal(listening.filter(l=>!r3Ids.includes(l.id)).length,33);
+const segmentEligible=listening.filter(l=>{const entry=allAudio[l.id],recording=[entry,...(entry?.revisions??[])].find(m=>m?.source===l.audio_asset.source_text);return !!audio.ORIGINAL_TURN_ASSETS[l.id]||!!dict.verifiedWholeTrackReplay(l.id,recording.source,recording.url)});
+assert.equal(segmentEligible.length,29);
+const fullOnly=listening.filter(l=>!segmentEligible.includes(l));assert.equal(fullOnly.length,12);
+assert(fullOnly.every(l=>l.audio_asset.roles.length===1),'Remaining whole-track lessons are monologues, never fabricate turns');
 const acceptedCounts={'1.42.1':[265,1678],'1.42.0':[265,1678],'1.43.0':[276,1764],'1.43.1':[291,1881],'1.43.2':[291,1881]};
 assert.deepEqual([active.lessons.length,active.lessons.flatMap(l=>l.activities).length],acceptedCounts[active.schema_version]);
 if(['1.43.0','1.43.1','1.43.2'].includes(active.schema_version))assert.deepEqual(listening,require('../content/curriculum-1.42.1-candidate.json').lessons.filter(l=>l.module==='listening'));
-console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R3_REVIEWED_WHOLE_TRACK',new:r3Ids.length,existing:33,total:listening.length,light:r3Light,extra:r3Extra,assetShaExact:true,scoredItemsChanged:0,verifiedReplayAdded:0}));
+console.log(JSON.stringify({result:'PASS',gate:'SLE_DICTATION_R3_REVIEWED_WHOLE_TRACK',new:r3Ids.length,existing:33,total:listening.length,light:r3Light,extra:r3Extra,assetShaExact:true,scoredItemsChanged:0,verifiedReplayAdded:8}));
