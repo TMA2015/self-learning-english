@@ -1,6 +1,6 @@
 import {pronunciationFormativeLesson} from './pronunciation-formative-r1';
 import {primaryUnitForLessonId} from './unit-guide-60';
-import manifest from '../content/lesson-groups-v1.json';
+import manifest from '../content/lesson-groups-v2.json';
 
 export type CatalogLesson = {id:string;title:string;module:string;cefr:string;minutes:number};
 export type CatalogSection = {id:string;title:{en:string;vi:string}|null;lessons:CatalogLesson[];attempted:number};
