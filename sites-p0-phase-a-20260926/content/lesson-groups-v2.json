@@ -1,0 +1,818 @@
+{
+  "taxonomy_version": "2.0.0",
+  "source_package_id": "ai-english-tutor-academic-seed-2026-09-v1",
+  "source_content_version": "1.43.2",
+  "purpose": "catalog_navigation_only",
+  "immutable_content_note": "Navigation-only taxonomy for 1.43.2 and its reviewed Speaking formative projection. Earlier course versions display only their available lessons. Pronunciation retains Unit ordering. No lesson payload, course sequence, CEFR, attempt or evidence changes.",
+  "organization_policy": {
+    "skill_is_primary_nav": true,
+    "cefr_is_independent_filter": true,
+    "primary_group_per_lesson": 1,
+    "course_sequence_is_independent_recommended_route": true,
+    "group_order_does_not_impose_prerequisites": true,
+    "show_group_headers_only_when": {
+      "min_lessons_in_skill": 4,
+      "min_nonempty_groups": 2
+    },
+    "grammar_always_grouped": true,
+    "hide_empty_future_groups": true,
+    "bilingual_labels_follow_vietnamese_support_toggle": true
+  },
+  "groups": {
+    "grammar": [
+      {
+        "id": "GRA-FOUND",
+        "title": {
+          "en": "Sentence foundations and questions",
+          "vi": "Nền tảng câu và câu hỏi"
+        },
+        "order": 1,
+        "lesson_ids": [
+          "GRA-A1-01",
+          "GRA-A1-05",
+          "GRA-A1-08",
+          "GRA-A1-11",
+          "GRA-A1-13",
+          "GRA-B1-12"
+        ]
+      },
+      {
+        "id": "GRA-NOUNS",
+        "title": {
+          "en": "Nouns, articles and pronouns",
+          "vi": "Danh từ, mạo từ và đại từ"
+        },
+        "order": 2,
+        "lesson_ids": [
+          "GRA-A1-02",
+          "GRA-A1-04",
+          "GRA-A1-09",
+          "GRA-A1-10",
+          "GRA-A1-15",
+          "GRA-A2-19",
+          "GRA-A2-23",
+          "GRA-A2-25"
+        ]
+      },
+      {
+        "id": "GRA-QUANTITY",
+        "title": {
+          "en": "Quantity and agreement",
+          "vi": "Lượng từ và sự hòa hợp"
+        },
+        "order": 3,
+        "lesson_ids": [
+          "GRA-A2-03",
+          "GRA-A2-18",
+          "GRA-A2-20",
+          "GRA-B2-07"
+        ]
+      },
+      {
+        "id": "GRA-TENSE",
+        "title": {
+          "en": "Tenses, time and aspect",
+          "vi": "Thì, thời gian và thể"
+        },
+        "order": 4,
+        "lesson_ids": [
+          "GRA-A1-03",
+          "GRA-A2-01",
+          "GRA-A2-02",
+          "GRA-A2-05",
+          "GRA-A2-07",
+          "GRA-A2-08",
+          "GRA-A2-09",
+          "GRA-A2-10",
+          "GRA-A2-11",
+          "GRA-B1-01",
+          "GRA-B1-02",
+          "GRA-B1-03",
+          "GRA-B1-04",
+          "GRA-B2-03"
+        ]
+      },
+      {
+        "id": "GRA-MODAL",
+        "title": {
+          "en": "Modals, requests and deduction",
+          "vi": "Động từ tình thái, yêu cầu và suy đoán"
+        },
+        "order": 5,
+        "lesson_ids": [
+          "GRA-A1-07",
+          "GRA-A2-06",
+          "GRA-A2-12",
+          "GRA-A2-13",
+          "GRA-B1-05",
+          "GRA-B2-01"
+        ]
+      },
+      {
+        "id": "GRA-COMPARISON",
+        "title": {
+          "en": "Description, comparison and degree",
+          "vi": "Miêu tả, so sánh và mức độ"
+        },
+        "order": 6,
+        "lesson_ids": [
+          "GRA-A1-14",
+          "GRA-A2-04",
+          "GRA-A2-17",
+          "GRA-A2-21"
+        ]
+      },
+      {
+        "id": "GRA-PLACE",
+        "title": {
+          "en": "Prepositions and particle patterns",
+          "vi": "Giới từ và tiểu từ"
+        },
+        "order": 7,
+        "lesson_ids": [
+          "GRA-A1-06",
+          "GRA-A1-12",
+          "GRA-A2-22",
+          "GRA-A2-24",
+          "GRA-B1-14",
+          "GRA-B1-19"
+        ]
+      },
+      {
+        "id": "GRA-CONDITION",
+        "title": {
+          "en": "Conditions, wishes and alternatives",
+          "vi": "Điều kiện, ước muốn và giả định"
+        },
+        "order": 8,
+        "lesson_ids": [
+          "GRA-A2-14",
+          "GRA-B1-06",
+          "GRA-B1-07",
+          "GRA-B1-15",
+          "GRA-B2-02",
+          "GRA-C1-02"
+        ]
+      },
+      {
+        "id": "GRA-VERB",
+        "title": {
+          "en": "Verb patterns, passive and causative",
+          "vi": "Dạng động từ, bị động và sai khiến"
+        },
+        "order": 9,
+        "lesson_ids": [
+          "GRA-A2-15",
+          "GRA-B1-08",
+          "GRA-B1-11",
+          "GRA-B1-13",
+          "GRA-B1-16",
+          "GRA-B1-20",
+          "GRA-B2-05"
+        ]
+      },
+      {
+        "id": "GRA-REPORT",
+        "title": {
+          "en": "Reported speech and attribution",
+          "vi": "Câu tường thuật và dẫn nguồn"
+        },
+        "order": 10,
+        "lesson_ids": [
+          "GRA-B1-09",
+          "GRA-B1-18",
+          "GRA-B2-06",
+          "GRA-C1-05"
+        ]
+      },
+      {
+        "id": "GRA-CLAUSE",
+        "title": {
+          "en": "Clauses and logical connections",
+          "vi": "Mệnh đề và liên kết ý"
+        },
+        "order": 11,
+        "lesson_ids": [
+          "GRA-A2-16",
+          "GRA-B1-10",
+          "GRA-B1-17",
+          "GRA-B2-04"
+        ]
+      },
+      {
+        "id": "GRA-DISCOURSE",
+        "title": {
+          "en": "Reference, emphasis and cohesion",
+          "vi": "Quy chiếu, nhấn mạnh và liên kết văn bản"
+        },
+        "order": 12,
+        "lesson_ids": [
+          "GRA-C1-01",
+          "GRA-C1-03",
+          "GRA-C1-04",
+          "GRA-C2-01",
+          "GRA-C2-02",
+          "GRA-B2-08",
+          "GRA-C1-06"
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "VOC-SCHOOL-TOWN",
+        "title": {
+          "en": "School, places and learning",
+          "vi": "Trường học, địa điểm và học tập"
+        },
+        "order": 1,
+        "lesson_ids": [
+          "VOC-A1-01",
+          "VOC-A1-03",
+          "VOC-B1-02",
+          "VOC-B1-05"
+        ]
+      },
+      {
+        "id": "VOC-DAILY",
+        "title": {
+          "en": "Daily life, people and feelings",
+          "vi": "Đời sống, con người và cảm xúc"
+        },
+        "order": 2,
+        "lesson_ids": [
+          "VOC-A1-02",
+          "VOC-A2-01",
+          "VOC-A1-04",
+          "VOC-A1-06",
+          "VOC-A1-07",
+          "VOC-A2-04"
+        ]
+      },
+      {
+        "id": "VOC-TRAVEL",
+        "title": {
+          "en": "Food, shopping, travel and events",
+          "vi": "Ẩm thực, mua sắm, du lịch và sự kiện"
+        },
+        "order": 3,
+        "lesson_ids": [
+          "VOC-A1-05",
+          "VOC-A2-02",
+          "VOC-A2-03",
+          "VOC-A2-05"
+        ]
+      },
+      {
+        "id": "VOC-THEMES",
+        "title": {
+          "en": "Environment, processes and explanation",
+          "vi": "Môi trường, quy trình và giải thích"
+        },
+        "order": 4,
+        "lesson_ids": [
+          "VOC-B1-01",
+          "VOC-B1-07",
+          "VOC-B2-05",
+          "VOC-C1-04"
+        ]
+      },
+      {
+        "id": "VOC-DECISION",
+        "title": {
+          "en": "Plans, decisions and recommendations",
+          "vi": "Kế hoạch, quyết định và đề xuất"
+        },
+        "order": 5,
+        "lesson_ids": [
+          "VOC-B1-03",
+          "VOC-A2-06",
+          "VOC-B1-06",
+          "VOC-B2-02"
+        ]
+      },
+      {
+        "id": "VOC-EVIDENCE",
+        "title": {
+          "en": "Evidence, stance and argument",
+          "vi": "Bằng chứng, lập trường và lập luận"
+        },
+        "order": 6,
+        "lesson_ids": [
+          "VOC-B1-04",
+          "VOC-B2-01",
+          "VOC-B2-04",
+          "VOC-C1-01",
+          "VOC-C2-02"
+        ]
+      },
+      {
+        "id": "VOC-REGISTER",
+        "title": {
+          "en": "Register, nuance and idiomatic language",
+          "vi": "Ngữ vực, sắc thái và thành ngữ"
+        },
+        "order": 7,
+        "lesson_ids": [
+          "VOC-B2-03",
+          "VOC-C1-02",
+          "VOC-C1-03",
+          "VOC-C2-01",
+          "VOC-C2-03"
+        ]
+      }
+    ],
+    "reading": [
+      {
+        "id": "REA-NOTICES",
+        "title": {
+          "en": "Notices, schedules and practical instructions",
+          "vi": "Thông báo, lịch trình và hướng dẫn thực tế"
+        },
+        "order": 1,
+        "lesson_ids": [
+          "REA-A1-01",
+          "REA-A1-02",
+          "REA-A2-02",
+          "REA-A1-04",
+          "REA-A1-05",
+          "REA-A1-06",
+          "REA-A1-07",
+          "REA-A1-08",
+          "REA-A1-09"
+        ]
+      },
+      {
+        "id": "REA-MESSAGES",
+        "title": {
+          "en": "Messages, updates and practical choices",
+          "vi": "Tin nhắn, cập nhật và lựa chọn thực tế"
+        },
+        "order": 2,
+        "lesson_ids": [
+          "REA-A1-03",
+          "REA-A2-04",
+          "REA-A2-05",
+          "REA-A2-06",
+          "REA-A2-07",
+          "REA-A2-08",
+          "REA-A2-09",
+          "REA-A2-10",
+          "REA-A2-12",
+          "REA-B1-11",
+          "REA-B1-12"
+        ]
+      },
+      {
+        "id": "REA-INFO",
+        "title": {
+          "en": "Informational texts, events and explanations",
+          "vi": "Văn bản thông tin, sự kiện và giải thích"
+        },
+        "order": 3,
+        "lesson_ids": [
+          "REA-A2-01",
+          "REA-A2-03",
+          "REA-B1-02",
+          "REA-B1-04",
+          "REA-B1-05",
+          "REA-A2-11",
+          "REA-B1-09"
+        ]
+      },
+      {
+        "id": "REA-ARGUMENT",
+        "title": {
+          "en": "Arguments, claims and counterarguments",
+          "vi": "Lập luận, nhận định và phản biện"
+        },
+        "order": 4,
+        "lesson_ids": [
+          "REA-B1-01",
+          "REA-B1-03",
+          "REA-B1-06",
+          "REA-B2-01",
+          "REA-B2-04",
+          "REA-B2-08",
+          "REA-B2-09",
+          "REA-C1-01",
+          "REA-C1-05",
+          "REA-C1-06",
+          "REA-C2-04",
+          "REA-C2-05"
+        ]
+      },
+      {
+        "id": "REA-SOURCES",
+        "title": {
+          "en": "Comparing, evaluating and synthesising sources",
+          "vi": "So sánh, đánh giá và tổng hợp nguồn"
+        },
+        "order": 5,
+        "lesson_ids": [
+          "REA-B1-07",
+          "REA-B1-08",
+          "REA-B2-05",
+          "REA-B2-06",
+          "REA-B2-07",
+          "REA-B2-13",
+          "REA-B2-14",
+          "REA-B2-15",
+          "REA-C1-04",
+          "REA-C1-07",
+          "REA-C1-12",
+          "REA-C2-06",
+          "REA-C2-10"
+        ]
+      },
+      {
+        "id": "REA-DECISIONS",
+        "title": {
+          "en": "Reports, proposals and decisions",
+          "vi": "Báo cáo, đề xuất và quyết định"
+        },
+        "order": 6,
+        "lesson_ids": [
+          "REA-B1-10",
+          "REA-B2-02",
+          "REA-B2-10",
+          "REA-B2-11",
+          "REA-B2-12",
+          "REA-C1-09",
+          "REA-C2-09"
+        ]
+      },
+      {
+        "id": "REA-DISCOURSE",
+        "title": {
+          "en": "Discourse, tone and indirect meaning",
+          "vi": "Diễn ngôn, giọng điệu và hàm ý"
+        },
+        "order": 7,
+        "lesson_ids": [
+          "REA-B2-03",
+          "REA-B2-16",
+          "REA-C1-02",
+          "REA-C1-03",
+          "REA-C1-10",
+          "REA-C1-11",
+          "REA-C2-01",
+          "REA-C2-03",
+          "REA-C2-08"
+        ]
+      },
+      {
+        "id": "REA-MEDIATION",
+        "title": {
+          "en": "Technical information and mediation",
+          "vi": "Thông tin kỹ thuật và truyền đạt"
+        },
+        "order": 8,
+        "lesson_ids": [
+          "REA-C1-08",
+          "REA-C2-07"
+        ]
+      },
+      {
+        "id": "REA-NARRATIVE",
+        "title": {
+          "en": "Narrative, reflection and interpretation",
+          "vi": "Tự sự, suy ngẫm và diễn giải"
+        },
+        "order": 9,
+        "lesson_ids": [
+          "REA-C1-13",
+          "REA-C2-02",
+          "REA-C2-11"
+        ]
+      }
+    ],
+    "listening": [
+      {
+        "id": "LIS-DIALOGUE",
+        "title": {
+          "en": "Everyday conversations and personal information",
+          "vi": "Hội thoại thường ngày và thông tin cá nhân"
+        },
+        "order": 1,
+        "lesson_ids": [
+          "LIS-A1-03",
+          "LIS-A1-04",
+          "LIS-A1-05",
+          "LIS-A1-07",
+          "LIS-A2-06",
+          "LIS-A2-08",
+          "LIS-A2-09",
+          "LIS-A2-10",
+          "LIS-A2-11"
+        ]
+      },
+      {
+        "id": "LIS-NOTICES",
+        "title": {
+          "en": "Announcements, schedules and travel updates",
+          "vi": "Thông báo, lịch trình và thay đổi chuyến đi"
+        },
+        "order": 2,
+        "lesson_ids": [
+          "LIS-A1-01",
+          "LIS-A1-02",
+          "LIS-A2-01",
+          "LIS-A2-02",
+          "LIS-A2-04",
+          "LIS-A2-05",
+          "LIS-A1-08",
+          "LIS-B1-09"
+        ]
+      },
+      {
+        "id": "LIS-DISCUSSION",
+        "title": {
+          "en": "Planning, options and group discussions",
+          "vi": "Lập kế hoạch, lựa chọn và thảo luận nhóm"
+        },
+        "order": 3,
+        "lesson_ids": [
+          "LIS-A2-03",
+          "LIS-A1-06",
+          "LIS-A2-07",
+          "LIS-B1-01",
+          "LIS-B1-02",
+          "LIS-B1-03",
+          "LIS-B1-04",
+          "LIS-B1-08",
+          "LIS-B2-01",
+          "LIS-B2-04",
+          "LIS-C1-02",
+          "LIS-C2-04"
+        ]
+      },
+      {
+        "id": "LIS-EXPLANATION",
+        "title": {
+          "en": "Explanations, lectures and note-taking",
+          "vi": "Giải thích, bài giảng và ghi chú"
+        },
+        "order": 4,
+        "lesson_ids": [
+          "LIS-B1-05",
+          "LIS-B1-06",
+          "LIS-B2-02",
+          "LIS-B2-05",
+          "LIS-C1-01",
+          "LIS-C2-01"
+        ]
+      },
+      {
+        "id": "LIS-EVIDENCE",
+        "title": {
+          "en": "Evidence, implied meaning and synthesis",
+          "vi": "Bằng chứng, hàm ý và tổng hợp"
+        },
+        "order": 5,
+        "lesson_ids": [
+          "LIS-B1-07",
+          "LIS-B2-03",
+          "LIS-C1-03",
+          "LIS-C1-04",
+          "LIS-C2-02",
+          "LIS-C2-03"
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "id": "WRI-MESSAGES",
+        "title": {
+          "en": "Messages, emails and requests",
+          "vi": "Tin nhắn, email và yêu cầu"
+        },
+        "order": 1,
+        "lesson_ids": [
+          "WRI-A1-02",
+          "WRI-A2-01",
+          "WRI-A2-02",
+          "WRI-A2-04",
+          "WRI-A1-05",
+          "WRI-A2-07",
+          "WRI-A1-06",
+          "WRI-A2-08",
+          "WRI-A1-07",
+          "WRI-A2-09",
+          "WRI-A1-08",
+          "WRI-A1-09",
+          "WRI-B2-02"
+        ]
+      },
+      {
+        "id": "WRI-PARAGRAPHS",
+        "title": {
+          "en": "Descriptions, narratives and recounts",
+          "vi": "Miêu tả, tự sự và kể lại"
+        },
+        "order": 2,
+        "lesson_ids": [
+          "WRI-A1-01",
+          "WRI-A1-03",
+          "WRI-A1-04",
+          "WRI-A2-10",
+          "WRI-B1-10",
+          "WRI-C1-08"
+        ]
+      },
+      {
+        "id": "WRI-PROCESS",
+        "title": {
+          "en": "Planning, linking and revising a draft",
+          "vi": "Lập kế hoạch, liên kết ý và chỉnh sửa"
+        },
+        "order": 3,
+        "lesson_ids": [
+          "WRI-A2-05",
+          "WRI-A2-06",
+          "WRI-B1-05",
+          "WRI-B1-06",
+          "WRI-B1-07",
+          "WRI-B2-09"
+        ]
+      },
+      {
+        "id": "WRI-OPINION",
+        "title": {
+          "en": "Opinions, reasons and essays",
+          "vi": "Ý kiến, lý do và bài luận"
+        },
+        "order": 4,
+        "lesson_ids": [
+          "WRI-B1-01",
+          "WRI-B1-02",
+          "WRI-B1-04",
+          "WRI-B2-06",
+          "WRI-B2-07",
+          "WRI-B2-13",
+          "WRI-C1-02",
+          "WRI-C2-03"
+        ]
+      },
+      {
+        "id": "WRI-RECOMMEND",
+        "title": {
+          "en": "Comparisons, recommendations and proposals",
+          "vi": "So sánh, khuyến nghị và đề xuất"
+        },
+        "order": 5,
+        "lesson_ids": [
+          "WRI-A2-03",
+          "WRI-B1-03",
+          "WRI-B1-08",
+          "WRI-B1-09",
+          "WRI-A2-11",
+          "WRI-B1-11",
+          "WRI-B2-01",
+          "WRI-B2-03",
+          "WRI-B1-12",
+          "WRI-B2-11",
+          "WRI-B2-12",
+          "WRI-C1-05",
+          "WRI-C2-04"
+        ]
+      },
+      {
+        "id": "WRI-REPORT",
+        "title": {
+          "en": "Evidence synthesis, reports and briefings",
+          "vi": "Tổng hợp bằng chứng, báo cáo và tóm lược"
+        },
+        "order": 6,
+        "lesson_ids": [
+          "WRI-B2-04",
+          "WRI-B2-05",
+          "WRI-B2-08",
+          "WRI-C1-01",
+          "WRI-B2-10",
+          "WRI-C1-04",
+          "WRI-C1-07",
+          "WRI-C2-05"
+        ]
+      },
+      {
+        "id": "WRI-MEDIATION",
+        "title": {
+          "en": "Audience adaptation and negotiation",
+          "vi": "Điều chỉnh theo người đọc và thương lượng"
+        },
+        "order": 7,
+        "lesson_ids": [
+          "WRI-C1-03",
+          "WRI-C1-06",
+          "WRI-C2-01",
+          "WRI-C2-02"
+        ]
+      }
+    ],
+    "speaking": [
+      {
+        "id": "SPE-EVERYDAY",
+        "title": {
+          "en": "Personal information, routines and social talk",
+          "vi": "Thông tin cá nhân, thói quen và giao tiếp xã hội"
+        },
+        "order": 1,
+        "lesson_ids": [
+          "SPE-A1-01",
+          "SPE-A1-02",
+          "SPE-A1-03",
+          "SPE-A1-07",
+          "SPE-A2-01",
+          "SPE-A2-07"
+        ]
+      },
+      {
+        "id": "SPE-TRANSACTIONS",
+        "title": {
+          "en": "Food, shopping, directions and travel",
+          "vi": "Ăn uống, mua sắm, chỉ đường và đi lại"
+        },
+        "order": 2,
+        "lesson_ids": [
+          "SPE-A1-05",
+          "SPE-A1-06",
+          "SPE-A2-03",
+          "SPE-A2-08"
+        ]
+      },
+      {
+        "id": "SPE-STORY",
+        "title": {
+          "en": "Stories, notices and information handovers",
+          "vi": "Kể chuyện, thông báo và bàn giao thông tin"
+        },
+        "order": 3,
+        "lesson_ids": [
+          "SPE-A1-09",
+          "SPE-A2-09",
+          "SPE-B1-08",
+          "SPE-B1-07",
+          "SPE-C1-01"
+        ]
+      },
+      {
+        "id": "SPE-OPINION",
+        "title": {
+          "en": "Opinions, comparisons and argument",
+          "vi": "Ý kiến, so sánh và lập luận"
+        },
+        "order": 4,
+        "lesson_ids": [
+          "SPE-B1-01",
+          "SPE-B1-02",
+          "SPE-A2-04",
+          "SPE-B2-06",
+          "SPE-C1-06",
+          "SPE-C2-02"
+        ]
+      },
+      {
+        "id": "SPE-PROBLEM",
+        "title": {
+          "en": "Problems, help and collaborative decisions",
+          "vi": "Vấn đề, nhờ giúp đỡ và quyết định cùng nhau"
+        },
+        "order": 5,
+        "lesson_ids": [
+          "SPE-A2-02",
+          "SPE-B1-03",
+          "SPE-B1-04"
+        ]
+      },
+      {
+        "id": "SPE-PRESENT",
+        "title": {
+          "en": "Presentations, explanations and mediation",
+          "vi": "Thuyết trình, giải thích và truyền đạt"
+        },
+        "order": 6,
+        "lesson_ids": [
+          "SPE-B1-06",
+          "SPE-B2-04",
+          "SPE-B2-05",
+          "SPE-C1-07",
+          "SPE-C2-04",
+          "SPE-C2-07"
+        ]
+      }
+    ],
+    "pronunciation": [
+      {
+        "id": "PRO-VOWEL",
+        "title": {
+          "en": "Vowel contrasts",
+          "vi": "Phân biệt nguyên âm"
+        },
+        "order": 1,
+        "lesson_ids": [
+          "PRO-A2-01"
+        ]
+      }
+    ]
+  }
+}
