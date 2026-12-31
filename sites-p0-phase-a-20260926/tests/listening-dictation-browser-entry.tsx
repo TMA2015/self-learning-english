@@ -84,7 +84,7 @@ const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '
  const extendedCheck=[...extended.querySelectorAll<HTMLButtonElement>('button')].find(x=>x.textContent?.includes('Check exact words'));
  extendedCheck!.click();
  await wait(()=>!!extended.textContent?.includes('/9 correct words'),'Full-track fallback does not block practice check');
- // R3 full-track-only post-submit fixture, exact reviewed source, no generated audio.
+ // R3/R4 post-submit fixture, exact reviewed source; intentionally no playable audio.
  const r3=r3Media['LIS-A1-08'];
  for(const [label,transcript,url,duration] of [
   ['source mismatch','x'+r3.source.slice(1),r3.url,r3.duration],
@@ -100,7 +100,9 @@ const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '
  const r3Widget=root.querySelector('.sle-whole-track') as HTMLElement;
  check(r3Widget.querySelector('audio')?.getAttribute('src')===r3.url,'R3 exact source audio');
  check(r3Widget.querySelectorAll('input.sle-turn-gap').length===4,'R3 4 Light gaps');
- check(!r3Widget.querySelector('.sle-turn-line-controls'),'No invented per-turn replay');
+ const r4Controls=[...r3Widget.querySelectorAll<HTMLButtonElement>('.sle-turn-line-controls button')];
+ check(r4Controls.length===16&&r4Controls.every(b=>b.disabled),'R4 eight exact turns; missing asset prevents all playback');
+ check(r3Widget.querySelector<HTMLAudioElement>('audio')?.controls,'Whole-track fallback retained');
  const r3Modes=[...r3Widget.querySelectorAll<HTMLButtonElement>('.sle-turn-modes button')];
  r3Modes[1].click();await wait(()=>r3Widget.querySelectorAll('input.sle-turn-gap').length===7,'R3 7 Extra gaps');
  const sat=r3Widget.querySelector<HTMLInputElement>('input[aria-label="Missing word G02"]')!;
@@ -110,7 +112,7 @@ const check=(x:unknown,meaning:string)=>{if(!x)throw Error('DICTATION_BROWSER: '
  [...r3Widget.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.includes('Check exact words'))!.click();
  await wait(()=>sat.classList.contains('correct')&&wrong.classList.contains('wrong'),'R3 literal feedback case normalization');
  check(wrong.parentElement?.querySelector('.sle-turn-correct-word')?.textContent==='afternoon','Exact reviewed feedback');
- [...r3Widget.querySelectorAll<HTMLButtonElement>('button')].find(b=>b.textContent?.includes('Try again'))!.click();
+ r3Widget.querySelector<HTMLButtonElement>('.sle-turn-clear')!.click();
  await wait(()=>!r3Widget.querySelector('.sle-turn-result')&&[...r3Widget.querySelectorAll<HTMLInputElement>('input.sle-turn-gap')].every(i=>!i.value),'R3 reset');
  status.textContent='PASS_DICTATION_BROWSER';
 })().catch(e=>status.textContent='FAIL_DICTATION_BROWSER '+String(e)+' '+(e as Error).stack?.slice(0,700));

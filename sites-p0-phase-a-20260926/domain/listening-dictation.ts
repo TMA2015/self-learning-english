@@ -402,13 +402,13 @@ export function dictationWholeTrackExtension(id:string):WholeTrackExtension|unde
 /** Exact original-media evidence only; no transcript or answer text is bundled. */
 export type VerifiedWholeTrackReplay={
  url:string;sha256:string;duration:number;sourceLength:number;sourceFingerprint:number;
- mode:'turn';textOffsets:readonly number[];rangesMs:readonly (readonly number[])[];
+ mode:'turn'|'segment';textOffsets:readonly number[];rangesMs:readonly (readonly number[])[];
 };
 export function verifiedWholeTrackReplay(id:string,source:string,audioUrl?:string):VerifiedWholeTrackReplay|undefined{
  const records=replayMetadata as Readonly<Record<string,VerifiedWholeTrackReplay>>;
  const spec=dictationWholeTrackExtension(id);
  const replay=Object.prototype.hasOwnProperty.call(records,id)?records[id]:undefined;
- if(!replay||!spec||replay.mode!=='turn'||replay.url!==spec.url||
+ if(!replay||!spec||!['turn','segment'].includes(replay.mode)||replay.url!==spec.url||
   (audioUrl!==undefined&&audioUrl!==replay.url)||replay.sha256!==spec.sha256||
   replay.duration!==spec.duration||replay.sourceLength!==source.length||
   replay.sourceFingerprint!==stableRank(source)||replay.sourceFingerprint!==spec.sourceFingerprint)return;

@@ -35,6 +35,8 @@ export function ListeningDictationPractice({
  const [seekReady,setSeekReady]=useState(false);
  const wholeTrack=dictationWholeTrackExtension(lessonId);
  const verifiedReplay=wholeTrack?verifiedWholeTrackReplay(lessonId,transcript,audioUrl):undefined;
+ const segmentReplay=verifiedReplay?.mode==='segment';
+ const replayUnit=segmentReplay?'segment':'speaker turn';
  const [verifiedDurationReady,setVerifiedDurationReady]=useState(false);
  const expected=ORIGINAL_TURN_ASSETS[lessonId];
  const extension=dictationDialogueExtension(lessonId);
@@ -165,7 +167,7 @@ export function ListeningDictationPractice({
   <header className="sle-turn-header">
    <div className="sle-turn-heading">
     <strong>✎ Listening practice · Fill the gaps</strong>
-    <span>{lessonId} · {wholeTrack?(verifiedReplay?sheet.lines.length+' speaker turns':'Full recording'):turns.length+' speaker turns'}</span>
+    <span>{lessonId} · {wholeTrack?(verifiedReplay?sheet.lines.length+(segmentReplay?' segments':' speaker turns'):'Full recording'):turns.length+' speaker turns'}</span>
    </div>
    <div className="sle-turn-modes" role="group" aria-label="Practice difficulty">
     <button type="button" aria-pressed={mode==='light'} onClick={()=>setMode('light')}
@@ -175,7 +177,7 @@ export function ListeningDictationPractice({
    </div>
   </header>
   {wholeTrack?<div className="sle-turn-tools sle-whole-tools">
-   <span role="status" className="sle-turn-media-status">{verifiedReplay&&playbackReady?'✓ Speaker turns ready':verifiedReplay&&mediaState==='preparing'?'Checking audio…':'Full recording only'}</span>
+   <span role="status" className="sle-turn-media-status">{verifiedReplay&&playbackReady?(segmentReplay?'✓ Segments ready':'✓ Speaker turns ready'):verifiedReplay&&mediaState==='preparing'?'Checking audio…':'Full recording only'}</span>
    {verifiedReplay&&mediaState==='unavailable'&&<button type="button" className="sle-turn-retry" onClick={()=>setRetrySeq(v=>v+1)}>Try again</button>}
    <button type="button" className="sle-turn-whole" disabled={!seekReady} onClick={()=>seekWhole(-5)} aria-label="Back 5 seconds">Back 5 s</button>
    <button type="button" className="sle-turn-whole" disabled={!seekReady} onClick={()=>seekWhole(5)} aria-label="Forward 5 seconds">Forward 5 s</button>
@@ -192,7 +194,7 @@ export function ListeningDictationPractice({
   </div>}
   {mediaMessage&&<p className="sle-turn-helper" role="status">{mediaMessage}{wholeTrack&&<button type="button" className="sle-turn-retry" onClick={()=>{setMediaMessage('');audio.current?.load()}}>Retry audio</button>}</p>}
   <p className="sle-turn-instruction">
-   <strong>Type the exact word spoken in the recording.</strong> {wholeTrack&&!verifiedReplay?'Listen and use the player to revisit words.':'Listen to the full recording or a turn.'} <strong>Literal Word Match</strong>.
+   <strong>Type the exact word spoken in the recording.</strong> {wholeTrack&&!verifiedReplay?'Listen and use the player to revisit words.':segmentReplay?'Listen to the full recording or a segment.':'Listen to the full recording or a turn.'} <strong>Literal Word Match</strong>.
   </p>
   <audio ref={audio} preload="metadata" src={audioUrl} controls={Boolean(wholeTrack)}
    aria-label={wholeTrack?'Original full recording':undefined} className={wholeTrack?'sle-whole-audio':undefined}
@@ -230,11 +232,11 @@ export function ListeningDictationPractice({
       })}
      </div>
      {(!wholeTrack||verifiedReplay)&&<div className="sle-turn-line-controls">
-      <button className="sle-turn-speaker-btn" type="button" title={'Play speaker turn '+(i+1)}
-       aria-label={'Play speaker turn '+(i+1)} disabled={!playbackReady}
+      <button className="sle-turn-speaker-btn" type="button" title={'Play '+replayUnit+' '+(i+1)}
+       aria-label={'Play '+replayUnit+' '+(i+1)} disabled={!playbackReady}
        onClick={()=>void playTurn(i)}>{activeLine===line.id&&repeatLine!==line.id?'■':'▶'}</button>
-      <button className="sle-turn-repeat-btn" type="button" title={'Repeat speaker turn '+(i+1)}
-       aria-label={'Repeat speaker turn '+(i+1)} aria-pressed={repeatLine===line.id} disabled={!playbackReady}
+      <button className="sle-turn-repeat-btn" type="button" title={'Repeat '+replayUnit+' '+(i+1)}
+       aria-label={'Repeat '+replayUnit+' '+(i+1)} aria-pressed={repeatLine===line.id} disabled={!playbackReady}
        onClick={()=>void playTurn(i,true)}>↻</button>
      </div>}
     </div>;

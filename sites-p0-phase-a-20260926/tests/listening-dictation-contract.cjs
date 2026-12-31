@@ -107,7 +107,10 @@ assert(parent.includes("lessonId={lesson.id}"),'The scored lesson ID must bind t
 assert(parent.includes("key={'post-submit-dictation-'+attempt.id+'-'+attempt.version}"),'Attempt pinned');
 assert(parent.includes("Read transcript after submission"));
 assert(parent.includes("Play full audio"));
-assert(parent.includes("audio.current?.pause()"),'Existing playback control unchanged');
+// #305 now owns the exact media element inside the attempt-bound playback
+// session. Verify cancellation still clears that session and pauses its element.
+assert(parent.includes("function resetPlayback(){const prior=playbackSession.current;playbackSession.current=null;prior?.element.pause()"),
+ 'Exact attempt-bound playback cancellation remains present');
 assert(!app.includes("from '../content/foundation-audio.json'"),'Never bundle transcript in client');
 assert(st.includes('listening-dictation-contract.cjs'),'Mandatory core QA registered');
 assert(st.includes('listening-turn-compact.cjs'),'Owner-approved turn replay core QA registered');
