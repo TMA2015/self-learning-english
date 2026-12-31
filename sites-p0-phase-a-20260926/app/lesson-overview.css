@@ -61,3 +61,14 @@
 /* Reviewed Listening preparation uses existing cards and typography; retain real bullets under the reset. */
 .sle-overview [data-listening-prelisten] .gdp-items{list-style:disc;padding-inline-start:20px;margin:0 0 8px;font-size:14px;line-height:1.7}
 .sle-overview [data-listening-prelisten] .gdp-items:last-child{margin-bottom:0}
+
+/* Generic lesson teaching: reuse readable, semantic blocks without changing specialised Golden layouts. */
+.sle-overview-teaching h4.sle-overview-subheading{margin:14px 0 6px;font-size:15px;line-height:1.45;font-weight:750;color:#24518d}
+.sle-overview-teaching h4.sle-overview-subheading:first-child{margin-top:0}
+.sle-overview-teaching p,.sle-overview-teaching .gdp-items{font-size:14px;line-height:1.7;margin:0 0 8px}
+.sle-overview-teaching ul.gdp-items{list-style:disc;padding-inline-start:20px}
+.sle-overview-teaching ol.gdp-items{list-style:decimal;padding-inline-start:24px}
+.sle-overview-teaching .gdp-table-scroll{max-width:100%;min-width:0;overflow-x:auto;margin:10px 0 12px}
+.sle-overview-teaching .gdp-table-scroll table{min-width:100%;font-size:14px}
+.sle-overview-teaching .gdp-table-scroll th,.sle-overview-teaching .gdp-table-scroll td{padding:9px 11px;min-width:110px;vertical-align:top;overflow-wrap:normal}
+.sle-overview-teaching>:last-child{margin-bottom:0}
