@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {REFERENCE_ENTRIES,ReferenceAnswer,referenceKindLabel} from './reference-library';
 import {
  type StudyNotebookData,type StudyNote,type ReviewChoice,
- upsertStudyNote,deleteStudyNote,markReview,removeReviewCard
+ upsertStudyNote,deleteStudyNote,markReview,removeReviewCard,quickReviewCandidates,reviewPriority,QUICK_REVIEW_LIMIT
 } from '../domain/study-notebook';
 import {
  loadStudyNotebook,persistStudyNotebook,exportStudyNotebookJSON,previewStudyNotebookImport,importStudyNotebookJSON
@@ -14,6 +14,7 @@ const referenceById=new Map(REFERENCE_ENTRIES.map(e=>[e.id,e]));
 const friendly=(err:unknown)=>err instanceof Error?err.message:'Study Notebook action failed; no changes saved.';
 const now=()=>new Date().toISOString();
 type Section='saved'|'cards'|'notes';
+type QuickRound={ids:string[];done:number;again:number};
 
 export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(search:string)=>void;showVi?:boolean}){
  const [data,setData]=useState<StudyNotebookData|null>(null);
@@ -23,6 +24,9 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
  const [selectedId,setSelectedId]=useState('');
  const [kind,setKind]=useState('all');
  const [showBack,setShowBack]=useState(false);
+ const [round,setRound]=useState<QuickRound|null>(null);
+ const [savedQuery,setSavedQuery]=useState('');
+ const [reviewClock,setReviewClock]=useState(()=>Date.now());
  const [noteText,setNoteText]=useState('');
  const [noteLink,setNoteLink]=useState('');
  const [editingId,setEditingId]=useState<string|null>(null);
@@ -31,15 +35,32 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
  useEffect(()=>{
   try{setData(loadStudyNotebook(window.localStorage));setError('')}
   catch(err){setData(null);setError(friendly(err))}
+  const refreshClock=()=>setReviewClock(Date.now());
+  window.addEventListener('focus',refreshClock);
+  const timer=window.setInterval(refreshClock,60000);
+  return()=>{window.removeEventListener('focus',refreshClock);window.clearInterval(timer)};
  },[]);
  const cards=data?.cards??[];
  const filtered=cards.filter(c=>kind==='all'||referenceById.get(c.referenceId)?.kind===kind);
  const kinds=[...new Set(cards.map(c=>referenceById.get(c.referenceId)?.kind).filter(x=>x!==undefined))];
- const currentCard=filtered.find(c=>c.referenceId===selectedId)??filtered[0];
+ const at=Math.max(reviewClock,Date.now());
+ const candidates=quickReviewCandidates(cards,approvedIds,at);
+ const savedFiltered=filtered.filter(c=>{
+  const q=savedQuery.trim().toLocaleLowerCase('en');
+  const ref=referenceById.get(c.referenceId);
+  return !q||[ref?.term,ref?.meaning,ref?.vi,c.referenceId].some(x=>x?.toLocaleLowerCase('en').includes(q));
+ });
+ const currentCard=round?cards.find(c=>c.referenceId===round.ids[round.done]):filtered.find(c=>c.referenceId===selectedId)??filtered[0];
  const currentRef=currentCard?referenceById.get(currentCard.referenceId):undefined;
  const index=filtered.findIndex(c=>c.referenceId===currentCard?.referenceId);
  const changeCard=(id:string,focus=false)=>{setSelectedId(id);setShowBack(false);if(focus)requestAnimationFrame(()=>document.getElementById('notebook-card-heading')?.focus())};
- const changeSection=(next:Section)=>{setSection(next);setShowBack(false)};
+ const changeSection=(next:Section)=>{setSection(next);setShowBack(false);setRound(null)};
+ const startRound=()=>{
+  const ids=quickReviewCandidates(cards,approvedIds,Date.now()).slice(0,QUICK_REVIEW_LIMIT).map(c=>c.referenceId);
+  if(!ids.length)return;
+  setRound({ids,done:0,again:0});setSection('cards');setShowBack(false);setMessage('');setError('');
+  requestAnimationFrame(()=>document.getElementById('notebook-card-heading')?.focus());
+ };
  const filterControl=<label>Reference type<select aria-label="Reference type" value={kind} onChange={e=>{setKind(e.target.value);setSelectedId('');setShowBack(false)}}><option value="all">All types</option>{kinds.map(k=><option key={k} value={k}>{referenceKindLabel(k)}</option>)}</select></label>;
  const notes=data?.notes??[];
  const counts=useMemo(()=>({reviewed:cards.filter(x=>x.reviews>0).length,again:cards.filter(x=>x.lastChoice==='again').length}),[cards]);
@@ -55,12 +76,13 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
   }catch(err){setError(friendly(err));setMessage('');return false}
  };
  const review=(choice:ReviewChoice)=>{
-  if(!currentCard)return;
+  if(!currentCard||!currentRef||!showBack)return;
   const i=filtered.findIndex(c=>c.referenceId===currentCard.referenceId);
   if(apply(d=>markReview(d,currentCard.referenceId,choice,now()),
      choice==='again'?'Marked Again — review record saved locally.':'Marked Practised — this is not a test score.')){
    setShowBack(false);
-   if(filtered.length>1)setSelectedId(filtered[(i+1)%filtered.length].referenceId);
+   if(round){setRound({...round,done:round.done+1,again:round.again+(choice==='again'?1:0)});requestAnimationFrame(()=>document.getElementById(round.done+1===round.ids.length?'notebook-round-end':'notebook-card-heading')?.focus());}
+   else if(filtered.length>1)setSelectedId(filtered[(i+1)%filtered.length].referenceId);
   }
  };
  const edit=(item:StudyNote)=>{
@@ -97,7 +119,7 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
   if(!pendingImport)return;
   try{
    const saved=importStudyNotebookJSON(window.localStorage,pendingImport.text,pendingImport.current,true);
-   setData(saved);setSelectedId('');setShowBack(false);setPendingImport(null);setError('');setExportError('');
+   setData(saved);setSelectedId('');setShowBack(false);setRound(null);setPendingImport(null);setError('');setExportError('');
    setMessage('Study Notebook import verified. Existing saved references and notes were preserved.');
   }catch(err){setPendingImport(null);setExportError(friendly(err))}
  }
@@ -106,30 +128,28 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
   <div className="page-heading"><div><h1>Study Notebook</h1>
    <p>Save reviewed references, write your own notes, and practise recall with unscored flashcards.</p>
   </div></div>
-  <section className="panel study-notebook-info">
-   <strong>Stored only on this browser</strong>
-   <p>Notes and review choices are not synced between your iPad and desktop and are not proficiency scores. Complete Recovery V2 in Parent Center now includes Study Notebook. You can also export or import a compatible Notebook JSON file. Do not clear browser data without a verified backup.</p>
-  </section>
+  {!round&&<section className="panel notebook-quick-review" aria-label="Quick review">
+   <div><h2>Quick review</h2><p>{data?candidates.length+' ready to review':'Review unavailable until your notebook loads'}{data&&cards.length>candidates.length?' · '+(cards.length-candidates.length)+' other saved':''}</p>
+   <small>Again first, then older and new cards. Practised cards return after 3 days. No score.</small></div>
+   <button type="button" className="primary-button" disabled={!data||!candidates.length} onClick={startRound}>Start quick review{candidates.length?' · '+Math.min(candidates.length,QUICK_REVIEW_LIMIT)+' cards':''}</button>
+  </section>}
   {error&&<p className="notice" role="alert">{error}</p>}
   {message&&<p role="status" className="study-notebook-saved">{message}</p>}
   <div className="notebook-tabs" role="tablist" aria-label="Study Notebook sections">
    {(['saved','cards','notes'] as const).map((tab,i)=><button key={tab} type="button" role="tab" id={'notebook-tab-'+tab} aria-controls={'notebook-panel-'+tab} aria-selected={section===tab} tabIndex={section===tab?0:-1} onClick={()=>changeSection(tab)} onKeyDown={e=>{const tabs=['saved','cards','notes'] as const;const next=e.key==='Home'?0:e.key==='End'?2:e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:-1;if(next>=0){e.preventDefault();changeSection(tabs[next]);document.getElementById('notebook-tab-'+tabs[next])?.focus()}}}>{tab==='saved'?'Saved ('+cards.length+')':tab==='cards'?'Flashcards ('+cards.length+')':'My Notes ('+notes.length+')'}</button>)}
   </div>
   {(['saved','cards','notes'] as const).filter(tab=>tab!==section).map(tab=><div key={tab} hidden role="tabpanel" id={'notebook-panel-'+tab} aria-labelledby={'notebook-tab-'+tab}/>)}
-  <div className="study-notebook-actions">
-   <button className="secondary-button" type="button" onClick={exportData} disabled={!data}>Export my Study Notebook</button>
-   <label className="field">Import Study Notebook JSON<input type="file" aria-label="Import Study Notebook JSON" accept=".json,application/json" disabled={!data} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void chooseImport(file)}}/></label>
-  </div>
-  {pendingImport&&<section className="panel" aria-label="Study Notebook import preview"><p>Add {pendingImport.addedCards} saved {pendingImport.addedCards===1?'reference':'references'} and {pendingImport.addedNotes} {pendingImport.addedNotes===1?'note':'notes'}. Identical records are kept once; conflicting records are not overwritten.</p><div className="study-notebook-actions"><button type="button" onClick={confirmImport}>Confirm import</button><button className="secondary-button" type="button" onClick={()=>setPendingImport(null)}>Cancel import</button></div></section>}
-  {exportError&&<p className="notice" role="alert">{exportError}</p>}
-  {section==='saved'&&<section className="panel" role="tabpanel" id="notebook-panel-saved" aria-labelledby="notebook-tab-saved"><h2>Saved references</h2>{filterControl}<p>{filtered.length} of {cards.length} saved</p><div className="ref2-results">{filtered.map(c=><article key={c.referenceId} className="entry-group"><span><strong>{referenceById.get(c.referenceId)?.term??c.referenceId}</strong></span><div className="study-notebook-actions">{referenceById.has(c.referenceId)&&onOpenReference&&<button className="secondary-button" onClick={()=>onOpenReference(c.referenceId)}>View</button>}<button className="secondary-button" onClick={()=>{changeCard(c.referenceId);changeSection('cards')}}>Review</button><button className="secondary-button" onClick={()=>{if(apply(d=>removeReviewCard(d,c.referenceId),'Flashcard removed; linked notes retained.'))setShowBack(false)}}>Remove</button></div></article>)}</div>{!filtered.length&&<p>No saved references in this group.</p>}</section>}
+  {section==='saved'&&<section className="panel" role="tabpanel" id="notebook-panel-saved" aria-labelledby="notebook-tab-saved"><h2>Saved references</h2>{filterControl}<label>Find saved references<input type="search" aria-label="Find saved references" value={savedQuery} onChange={e=>setSavedQuery(e.target.value)} placeholder="Search your saved words or phrases"/></label><p>{savedFiltered.length} of {cards.length} saved</p><div className="ref2-results">{savedFiltered.map(c=><article key={c.referenceId} className="entry-group"><span><strong>{referenceById.get(c.referenceId)?.term??c.referenceId}</strong><small>{!referenceById.has(c.referenceId)?'Unavailable':reviewPriority(c,at)==='again'?'Review again':reviewPriority(c,at)==='new'?'New':reviewPriority(c,at)==='due'?'Ready to review':'Practised recently'}</small></span><div className="study-notebook-actions">{referenceById.has(c.referenceId)&&onOpenReference&&<button className="secondary-button" onClick={()=>onOpenReference(c.referenceId)}>View</button>}<button className="secondary-button" onClick={()=>{changeCard(c.referenceId);changeSection('cards')}}>Review</button><button className="secondary-button" onClick={()=>{if(apply(d=>removeReviewCard(d,c.referenceId),'Flashcard removed; linked notes retained.'))setShowBack(false)}}>Remove</button></div></article>)}</div>{!savedFiltered.length&&<p>No saved references in this group.</p>}</section>}
   {section==='cards'&&<section className="panel" role="tabpanel" id="notebook-panel-cards" aria-labelledby="notebook-tab-cards" aria-label="Unscored flashcard review">
-   <h2>Review saved references</h2>
-   <p className="muted">{cards.length} saved · {counts.reviewed} practised at least once · {counts.again} most recently marked Again.
-    These are personal review markers, not assessed proficiency or a scheduled spaced-repetition algorithm.</p>
+   <h2>{round?'Quick review':'Review saved references'}</h2>
+   <p className="muted">{cards.length} saved · {counts.reviewed} reviewed at least once · {counts.again} most recently marked Again.
+    These are personal review markers, not assessed proficiency.</p>
    {!cards.length&&<p>There are no flashcards yet. Open <strong>Reference Library</strong> and choose “Save to review” on a reference.</p>}
-   {filterControl}
-   {filtered.length>0&&<>
+   {!round&&filterControl}
+   {round&&<div className="notebook-progress"><progress aria-label="Quick review progress" value={round.done} max={round.ids.length}/><span>{round.done} / {round.ids.length} reviewed</span></div>}
+   {round&&round.done===round.ids.length&&<div className="notebook-round-complete"><h3 id="notebook-round-end" tabIndex={-1}>Review complete</h3><p>{round.done} cards reviewed · {round.again} to revisit · {round.done-round.again} practised.</p><p>{candidates.length?'Stop here or start another short round.':'No cards are currently due. You can practise any saved card if you wish.'}</p><div className="study-notebook-actions">{candidates.length>0&&<button type="button" onClick={startRound}>Start another round</button>}<button className="secondary-button" type="button" onClick={()=>changeSection('cards')}>Back to all flashcards</button></div></div>}
+   {round&&round.done<round.ids.length&&<button className="secondary-button" type="button" onClick={()=>changeSection('cards')}>End round</button>}
+   {!round&&filtered.length>0&&<>
     <label>Choose a saved reference
      <select aria-label="Choose flashcard" value={currentCard?.referenceId??''}
       onChange={e=>{setSelectedId(e.target.value);setShowBack(false)}}>
@@ -139,18 +159,19 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
     </label>
     <div className="notebook-progress"><progress aria-label="Flashcard position" value={index+1} max={filtered.length}/><span>{index+1} / {filtered.length}</span></div>
     <div className="study-notebook-actions"><button className="secondary-button" disabled={index<=0} onClick={()=>changeCard(filtered[index-1].referenceId,true)}>Previous</button><button className="secondary-button" disabled={index>=filtered.length-1} onClick={()=>changeCard(filtered[index+1].referenceId,true)}>Next</button></div>
-    {currentCard&&<div className="study-flashcard" aria-label="Selected flashcard">
+   </>}
+   {currentCard&&<div className="study-flashcard" aria-label="Selected flashcard">
      <span className="eyebrow">{currentRef?.kind.replaceAll('_',' ')??'Previously saved reference'}</span>
      <h3 id="notebook-card-heading" tabIndex={-1}>{currentRef?.term??currentCard.referenceId}</h3>
-     {!showBack?<button type="button" onClick={()=>setShowBack(true)}>Reveal explanation</button>:
+     {!currentRef?<p>This reference is unavailable in this library version.</p>:!showBack?<><p className="muted">Recall the meaning or rule and think of an example before revealing.</p><button type="button" onClick={()=>setShowBack(true)}>Reveal explanation</button></>:
       <div className="study-flashcard-back">
-       {currentRef?<ReferenceAnswer entry={currentRef} showVi={showVi}/>:<p>This reference is unavailable in this library version.</p>}
+       <ReferenceAnswer entry={currentRef} showVi={showVi}/>
        <div className="study-notebook-actions">
         <button type="button" onClick={()=>review('again')}>Again</button>
         <button type="button" onClick={()=>review('practised')}>Practised</button>
        </div>
       </div>}
-     <div className="study-notebook-actions">
+     {!round&&<div className="study-notebook-actions">
       {currentRef&&onOpenReference&&<button type="button" className="secondary-button"
        onClick={()=>onOpenReference(currentRef.id)}>View in Reference Library</button>}
       <button type="button" className="secondary-button"
@@ -160,10 +181,9 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
         if(apply(d=>removeReviewCard(d,currentCard.referenceId),'Flashcard removed; linked notes retained.'))setShowBack(false);
        }
       }}>Remove from review</button>
-     </div>
+     </div>}
      <small>Reviewed here: {currentCard.reviews} time(s). This counter is not a lesson score.</small>
     </div>}
-   </>}
   </section>}
   {section==='notes'&&<section className="panel" role="tabpanel" id="notebook-panel-notes" aria-labelledby="notebook-tab-notes" aria-label="Learner-created study notes">
    <h2>{editingId?'Edit your note':'Write your own note'}</h2>
@@ -207,5 +227,15 @@ export function StudyNotebook({onOpenReference,showVi=false}:{onOpenReference?:(
     </article>)}
    </div>
   </section>}
+  <section className="panel study-notebook-info">
+   <strong>Stored only on this browser</strong>
+   <p>Notes and review choices are not synced between your iPad and desktop and are not proficiency scores. Complete Recovery V2 in Parent Center now includes Study Notebook. You can also export or import a compatible Notebook JSON file. Do not clear browser data without a verified backup.</p>
+  </section>
+  <div className="study-notebook-actions">
+   <button className="secondary-button" type="button" onClick={exportData} disabled={!data}>Export my Study Notebook</button>
+   <label className="field">Import Study Notebook JSON<input type="file" aria-label="Import Study Notebook JSON" accept=".json,application/json" disabled={!data} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void chooseImport(file)}}/></label>
+  </div>
+  {pendingImport&&<section className="panel" aria-label="Study Notebook import preview"><p>Add {pendingImport.addedCards} saved {pendingImport.addedCards===1?'reference':'references'} and {pendingImport.addedNotes} {pendingImport.addedNotes===1?'note':'notes'}. Identical records are kept once; conflicting records are not overwritten.</p><div className="study-notebook-actions"><button type="button" onClick={confirmImport}>Confirm import</button><button className="secondary-button" type="button" onClick={()=>setPendingImport(null)}>Cancel import</button></div></section>}
+  {exportError&&<p className="notice" role="alert">{exportError}</p>}
  </div>;
 }

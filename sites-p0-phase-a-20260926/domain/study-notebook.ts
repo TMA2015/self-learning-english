@@ -72,6 +72,26 @@ export function saveReviewedReference(
   cards:[...data.cards,{referenceId:id,reviews:0,againCount:0,lastChoice:null,lastReviewedAt:null}]};
 }
 
+/** Optional short review, derived entirely from v1 review markers; never a proficiency score.
+ * Again first, then practised cards due after 3 days, then new cards.
+ * A round takes a fixed snapshot so an Again card cannot loop within that round.
+ */
+export const QUICK_REVIEW_LIMIT=8;
+export const REVIEW_AFTER_MS=3*24*60*60*1000;
+export type ReviewPriority='again'|'due'|'new'|'later';
+export function reviewPriority(card:SavedReviewCard,at:number):ReviewPriority{
+ if(card.lastChoice==='again')return 'again';
+ if(card.reviews===0||card.lastChoice===null)return 'new';
+ const last=card.lastReviewedAt===null?NaN:Date.parse(card.lastReviewedAt);
+ return !Number.isFinite(last)||last>at||at-last>=REVIEW_AFTER_MS?'due':'later';
+}
+export function quickReviewCandidates(cards:readonly SavedReviewCard[],available:ReadonlySet<string>,at:number):SavedReviewCard[]{
+ const order:Record<ReviewPriority,number>={again:0,due:1,new:2,later:3};
+ return cards.filter(c=>available.has(c.referenceId)&&reviewPriority(c,at)!=='later')
+  .sort((a,b)=>order[reviewPriority(a,at)]-order[reviewPriority(b,at)]||
+   (a.lastReviewedAt??'').localeCompare(b.lastReviewedAt??''));
+}
+
 export function removeReviewCard(data:StudyNotebookData,id:string):StudyNotebookData{
  if(!data.cards.some(x=>x.referenceId===id))return data;
  // Learner-authored linked Notes are preserved when a review card is removed.

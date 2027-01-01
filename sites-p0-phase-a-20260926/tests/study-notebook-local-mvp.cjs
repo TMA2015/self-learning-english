@@ -69,6 +69,25 @@ assert.equal(a.cards[0].againCount,1);
 assert.equal(a.cards[0].lastChoice,'practised');
 assert.throws(()=>model.markReview(a,'REF3-LIS-001','again',t),/not been saved/);
 assert.throws(()=>model.markReview(a,'REF4-DEG-001','incorrect',t),/Unknown review/);
+// Quick review is a read-only projection of v1 cards: Again, due, new; no write or schema migration.
+const at=Date.parse('2026-12-29T12:00:00.000Z'),stamp=delta=>new Date(at+delta).toISOString();
+const fixtures=[
+ {referenceId:'REF4-DEG-001',reviews:1,againCount:0,lastChoice:'practised',lastReviewedAt:stamp(-model.REVIEW_AFTER_MS+1)},
+ {referenceId:'REF2-IRR-001',reviews:0,againCount:0,lastChoice:null,lastReviewedAt:null},
+ {referenceId:'REF2-IRR-002',reviews:1,againCount:0,lastChoice:'practised',lastReviewedAt:stamp(-model.REVIEW_AFTER_MS)},
+ {referenceId:'REF2-IRR-003',reviews:2,againCount:1,lastChoice:'again',lastReviewedAt:stamp(-1000)},
+ {referenceId:'REF2-IRR-004',reviews:2,againCount:1,lastChoice:'again',lastReviewedAt:stamp(-2000)},
+ {referenceId:'REF2-IRR-005',reviews:1,againCount:0,lastChoice:'practised',lastReviewedAt:stamp(1000)},
+ {referenceId:'REF-UNKNOWN-01',reviews:0,againCount:0,lastChoice:null,lastReviewedAt:null}
+];
+const originalQuickFixtures=JSON.stringify(fixtures);
+assert.deepEqual(model.quickReviewCandidates(fixtures,ids,at).map(c=>c.referenceId),['REF2-IRR-004','REF2-IRR-003','REF2-IRR-002','REF2-IRR-005','REF2-IRR-001']);
+assert.equal(JSON.stringify(fixtures),originalQuickFixtures);
+assert.equal(model.reviewPriority(fixtures[0],at),'later');
+assert.equal(model.reviewPriority(fixtures[0],at+1),'due');
+assert.equal(model.QUICK_REVIEW_LIMIT,8);
+assert.deepEqual(model.quickReviewCandidates([],ids,at),[]);
+
 const note={id:'study-note-abc123',referenceId:'REF4-DEG-001',text:'My own example is not a quiz key.'};
 a=io.persistStudyNotebook(store,model.upsertStudyNote(a,note,t,ids));
 assert.equal(a.notes.length,1);
