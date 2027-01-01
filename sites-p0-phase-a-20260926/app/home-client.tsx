@@ -411,7 +411,7 @@ export default function Home(){
    setStudyNotice('Not saved: '+(err instanceof Error?err.message:'Device storage unavailable.'));
   }
  }
- async function openReferenceLesson(id:string,skill:"grammar"|"reading"|"vocabulary"|"writing"){
+ async function openReferenceLesson(id:string,skill:string){
   await openCatalogLesson(id,skill);
  }
  const current=state.week;const lessonDone=state.completed.filter(x=>x<4).length;const percent=Math.min(100,Math.round(lessonDone/4*100));
@@ -488,7 +488,7 @@ export default function Home(){
  {view==="reference"&&<ReferenceLibrary key={referenceLookup} initialSearch={referenceLookup} navigationMemory={referenceMemory}
   catalog={foundationCatalog} onCatalog={setFoundationCatalog} saveStatus={studyNotice} showVi={!!state.vietnameseSupport} onNotebook={()=>void navigate("study-notebook")}
   onSaveForReview={saveReferenceForReview} onOpenPronunciation={id=>void openCatalogLesson(id,"pronunciation")}
-  onOpenLesson={(id,skill)=>{if(skill!=="listening")void openReferenceLesson(id,skill)}}/>}
+  onOpenLesson={(id,skill)=>void openReferenceLesson(id,skill)}/>}
  {view==="study-notebook"&&<StudyNotebook showVi={!!state.vietnameseSupport} onOpenReference={term=>{
   setReferenceLookup(term);void navigate("reference");
  }}/>}

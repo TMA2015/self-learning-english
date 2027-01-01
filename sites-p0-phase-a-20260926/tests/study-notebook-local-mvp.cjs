@@ -137,6 +137,18 @@ const b04Initial=io.loadStudyNotebook(newStore);const savedNew=io.persistStudyNo
 assert.equal(io.loadStudyNotebook(newStore).cards[0].referenceId,newId);
 assert.equal(model.saveReviewedReference(savedNew,newId,allIds),savedNew);
 assert.throws(()=>model.saveReviewedReference(savedNew,reused[0].entry_id,allIds),/Only an existing/);
+// R3 new reviewed IDs remain saveable; linked Vocabulary cards are read-only.
+const r3=JSON.parse(fs.readFileSync(path.join(root,'content/reference-library-r3-reviewed.json'),'utf8'));
+assert.equal(r3.entries.length,67);
+const r3ids=new Set([...allIds,...r3.entries.map(e=>e.id)]);
+assert.equal(r3ids.size,839);
+assert(r3.entries.every(e=>model.isReferenceId(e.id)&&e.evidence_weight===0&&e.oral_proficiency_weight===0));
+const r3store=fakeStore();let r3state=io.loadStudyNotebook(r3store);
+for(const e of r3.entries)r3state=io.persistStudyNotebook(r3store,model.saveReviewedReference(r3state,e.id,r3ids));
+assert.equal(io.loadStudyNotebook(r3store).cards.length,67);
+assert.deepEqual(io.parseStudyNotebookJSON(io.exportStudyNotebookJSON(r3store)),r3state);
+assert.throws(()=>model.saveReviewedReference(r3state,r3.linkedCardSupplement.id,r3ids),/Only an existing/);
+assert.throws(()=>model.saveReviewedReference(r3state,'REF-R3B02-CON-02',r3ids),/Only an existing/);
 // Standalone legacy Export Notebook import is additive, exact and idempotent.
 const importTarget=fakeStore();
 const incoming={...savedNew,notes:[{id:'import-note-001',referenceId:newId,text:'Synthetic imported note',updatedAt:t}],cards:[{...savedNew.cards[0],reviews:2,againCount:1,lastChoice:'practised',lastReviewedAt:t2}]};

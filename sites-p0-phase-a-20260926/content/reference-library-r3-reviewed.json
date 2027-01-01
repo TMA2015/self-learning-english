@@ -1,0 +1,2447 @@
+{
+  "dataset_id": "SLE-REF-R3-COVERAGE-20270101",
+  "baseline_tree": "dc091b7717d4ba1b171b18f051999ca2757be2f7",
+  "academic": {
+    "B01_packet": "cb95f879db1d81fa2d5b628a7dad19856367d4dae2916442aae2f5d7fd744dfb",
+    "B01_verdict": "d9a87fc89f30a818096678831ec4a86c4ed056a7b81e45771d4f3aed5a0dddda",
+    "B02_packet": "e18ba1d1f5e6efc233d4e54aa96e81b67128438dd697e557fdabc61a1d0fc633",
+    "B02_verdict": "eb7875c2da705849ad4afa57eea8f71aadc90eb36d97e89c8bbfff1162941bc6",
+    "result": "PASS — 67 ADD / 1 LINK; source card views only"
+  },
+  "entries": [
+    {
+      "id": "REF-R3B01-PHR-01",
+      "workKey": "PHR-01",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "put away",
+      "meaning": "Put something back in the place where it belongs.",
+      "pattern_or_procedure": "put away + noun / put + noun + away; put it away",
+      "example": "Please put the paintbrushes away after the workshop.",
+      "note": "Do not put a personal object pronoun after away: put them away.",
+      "vi": "cất đồ vào chỗ của nó",
+      "anchors": [
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-PHR-02",
+      "workKey": "PHR-02",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "pick up (lift or collect)",
+      "meaning": "Lift an object from a surface, or collect a person or thing from a place.",
+      "pattern_or_procedure": "pick up + noun / pick + noun + up; pick it/them up",
+      "example": "Pick up your scarf from the floor. / I'll pick my cousin up outside the station.",
+      "note": "Keep the intended sense clear from the context; pick up it is not the standard pronoun order.",
+      "vi": "nhặt lên; đón hoặc lấy ở một nơi",
+      "anchors": [
+        "GRA-B1-14",
+        "SPE-A2-08"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-PHR-03",
+      "workKey": "PHR-03",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "break down (machine/vehicle)",
+      "meaning": "Stop working because of a fault.",
+      "pattern_or_procedure": "vehicle/machine + break down; broke down; has broken down",
+      "example": "The lift broke down just before the visitors arrived.",
+      "note": "This vehicle-failure sense takes no direct object; breaking something down can have other meanings.",
+      "vi": "hỏng, ngừng hoạt động (máy móc, phương tiện)",
+      "anchors": [
+        "GRA-B1-14",
+        "SPE-A2-02"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-PHR-04",
+      "workKey": "PHR-04",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "go out (light/fire)",
+      "meaning": "Stop giving light or burning.",
+      "pattern_or_procedure": "light/fire + go out; went out",
+      "example": "The lamp went out during the rehearsal.",
+      "note": "Going out socially is a different use; distinguish go out from turn a light off deliberately.",
+      "vi": "tắt (đèn hoặc lửa tự tắt)",
+      "anchors": [
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-PHR-05",
+      "workKey": "PHR-05",
+      "kind": "phrasal_verbs",
+      "level": "B1",
+      "term": "bring up (topic)",
+      "meaning": "Introduce a subject for discussion.",
+      "pattern_or_procedure": "bring up + topic / bring + topic + up; bring it up",
+      "example": "Could we bring the new timetable up at tomorrow's meeting?",
+      "note": "The topic sense differs from bringing up a child; with it, use bring it up.",
+      "vi": "nêu một chủ đề để thảo luận",
+      "anchors": [
+        "SPE-B1-04",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-PHR-06",
+      "workKey": "PHR-06",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "find out",
+      "meaning": "Discover information that was not known before.",
+      "pattern_or_procedure": "find out + information; find out whether/why/how",
+      "example": "Let's find out whether the sports hall is open on Sunday.",
+      "note": "Distinguish finding an object from finding out information. For a topic, find out about it is natural; learn each object pattern separately.",
+      "vi": "tìm hiểu, phát hiện thông tin",
+      "anchors": [
+        "SPE-A1-09",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-PHR-07",
+      "workKey": "PHR-07",
+      "kind": "phrasal_verbs",
+      "level": "B1",
+      "term": "give up",
+      "meaning": "Stop an activity or stop trying to do something.",
+      "pattern_or_procedure": "give up + noun/-ing; give it up; give up (without object)",
+      "example": "He didn't give up after the first model failed.",
+      "note": "Give up doing something is not the same as give something to another person.",
+      "vi": "từ bỏ, ngừng cố gắng",
+      "anchors": [
+        "VOC-B1-05",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-PHR-08",
+      "workKey": "PHR-08",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "fill in / fill out (a form)",
+      "meaning": "Write the information requested on a form.",
+      "pattern_or_procedure": "fill in/out + form; fill it in/out",
+      "example": "Please fill in the booking form before your visit.",
+      "note": "Both forms are used; fill out is especially common in American English. Do not confuse with fill a bottle with water.",
+      "vi": "điền thông tin vào biểu mẫu",
+      "anchors": [
+        "SPE-A2-08",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-COL-01",
+      "workKey": "COL-01",
+      "kind": "collocations",
+      "level": "A1",
+      "term": "make a mistake",
+      "meaning": "Do or say something incorrectly.",
+      "pattern_or_procedure": "make a mistake; make mistakes",
+      "example": "I made a mistake when I copied the room number.",
+      "note": "The usual combination in this sense is make a mistake, not do a mistake.",
+      "vi": "mắc lỗi",
+      "anchors": [
+        "VOC-A1-01",
+        "VOC-B1-05"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-COL-02",
+      "workKey": "COL-02",
+      "kind": "collocations",
+      "level": "B1",
+      "term": "make an effort",
+      "meaning": "Try actively to achieve or improve something.",
+      "pattern_or_procedure": "make an effort to + verb; make an effort with + noun",
+      "example": "We made an effort to include the quieter members of the group.",
+      "note": "Effort describes trying, not necessarily success.",
+      "vi": "cố gắng, nỗ lực",
+      "anchors": [
+        "VOC-B1-05",
+        "SPE-B1-04"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-COL-03",
+      "workKey": "COL-03",
+      "kind": "collocations",
+      "level": "A2",
+      "term": "keep a promise",
+      "meaning": "Do what you said you would do.",
+      "pattern_or_procedure": "make a promise; keep/break a promise",
+      "example": "I promised to return the keys, and I kept my promise.",
+      "note": "Making a promise is saying you will do something; keeping it is following through.",
+      "vi": "giữ lời hứa",
+      "anchors": [
+        "SPE-A1-07",
+        "VOC-B1-03"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-COL-04",
+      "workKey": "COL-04",
+      "kind": "collocations",
+      "level": "A2",
+      "term": "take part in",
+      "meaning": "Participate in an activity or event.",
+      "pattern_or_procedure": "take part in + activity/event",
+      "example": "Several pupils took part in the model-building competition.",
+      "note": "Use in before the activity; don't say take a part in for ordinary participation.",
+      "vi": "tham gia",
+      "anchors": [
+        "VOC-A1-06",
+        "SPE-A1-07"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-CON-01",
+      "workKey": "CON-01",
+      "kind": "confusable_words",
+      "level": "A1",
+      "term": "every day vs everyday",
+      "meaning": "Every day means each day; everyday is an adjective describing ordinary, usual things.",
+      "pattern_or_procedure": "every day / every week (time phrase); everyday + noun",
+      "example": "I walk to the station every day. / These are my everyday shoes.",
+      "note": "Do not write everyday as one word when it means on each day. Every + time period indicates a schedule, not a position on the qualitative frequency ladder.",
+      "vi": "every day: mỗi ngày; everyday: thường ngày",
+      "anchors": [
+        "GRA-A1-03",
+        "VOC-A1-02"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "frequency_expressions"
+      ]
+    },
+    {
+      "id": "REF-R3B01-CON-02",
+      "workKey": "CON-02",
+      "kind": "confusable_words",
+      "level": "A2",
+      "term": "bring vs take (movement)",
+      "meaning": "Bring typically moves something towards the speaker, listener or relevant destination; take typically moves it away or to another place.",
+      "pattern_or_procedure": "bring/take + person/thing + to + place",
+      "example": "Please bring your notebook to our meeting. / Take this parcel to the post office on your way home.",
+      "note": "The choice can depend on viewpoint; don't treat office/home as fixed bring or take destinations.",
+      "vi": "bring: mang đến; take: mang đi (tùy góc nhìn)",
+      "anchors": [
+        "SPE-A1-06",
+        "VOC-A1-03"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-CON-03",
+      "workKey": "CON-03",
+      "kind": "confusable_words",
+      "level": "B1",
+      "term": "remember vs remind",
+      "meaning": "Remember is recalling something or not forgetting; remind makes someone remember.",
+      "pattern_or_procedure": "remember + noun/to-verb/-ing; remind + person + of/about + noun or remind + person + to-verb",
+      "example": "I remembered the meeting. / Please remind me to print the agenda.",
+      "note": "Remind normally needs the person who is prompted; I reminded to print is incomplete in this meaning.",
+      "vi": "remember: nhớ; remind: nhắc ai nhớ",
+      "anchors": [
+        "GRA-B1-20",
+        "GRA-B1-18"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-FRQ-02",
+      "workKey": "FRQ-02",
+      "kind": "frequency_expressions",
+      "level": "A2",
+      "term": "daily / weekly / monthly",
+      "meaning": "Describe events that recur each day, week or month; these forms can be adjectives or adverbs.",
+      "pattern_or_procedure": "daily updates / update daily; weekly meeting / meet weekly",
+      "example": "The club publishes a monthly newsletter and meets weekly.",
+      "note": "A monthly report is a report issued each month; these words indicate interval, not a universal intensity ranking.",
+      "vi": "hằng ngày / hằng tuần / hằng tháng",
+      "anchors": [
+        "GRA-A1-12",
+        "GRA-A1-03"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "frequency_type": "definite_frequency"
+    },
+    {
+      "id": "REF-R3B01-FRQ-03",
+      "workKey": "FRQ-03",
+      "kind": "frequency_expressions",
+      "level": "B1",
+      "term": "regularly",
+      "meaning": "Repeatedly in a recurring or reasonably consistent pattern; the exact interval depends on context.",
+      "pattern_or_procedure": "regularly + main verb / main verb + regularly; be + regularly + complement where suitable",
+      "example": "We regularly check the library equipment, but not always on the same day.",
+      "note": "Regularly does not give a fixed frequency or establish a strict position relative to often. Keep it outside the ordered indefinite ladder.",
+      "vi": "đều đặn, thường xuyên theo một nhịp lặp",
+      "anchors": [
+        "GRA-A1-03",
+        "VOC-B1-05"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "frequency_type": "indefinite_frequency"
+    },
+    {
+      "id": "REF-R3B01-GRM-01",
+      "workKey": "GRM-01",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "by vs until",
+      "meaning": "By gives a deadline; until gives the endpoint of a continuing state or action.",
+      "pattern_or_procedure": "finish by + time; stay until + time",
+      "example": "Send the poster by six. / The help desk stays open until six.",
+      "note": "Do not treat until as a deadline for completing a single positive action.",
+      "vi": "by: muộn nhất vào; until: tiếp tục đến",
+      "anchors": [
+        "GRA-A2-22"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-GRM-02",
+      "workKey": "GRM-02",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "during vs while",
+      "meaning": "During introduces an event or period expressed as a noun phrase; while ordinarily connects a simultaneous clause.",
+      "pattern_or_procedure": "during + noun phrase; while + subject + verb",
+      "example": "During the concert, the doors stayed closed. / While the band was playing, the doors stayed closed.",
+      "note": "While can also introduce reduced clauses at higher levels; don't teach a universal ban on while + -ing.",
+      "vi": "during + cụm danh từ; while + mệnh đề",
+      "anchors": [
+        "GRA-A2-22"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-GRM-03",
+      "workKey": "GRM-03",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "remember to do vs remember doing",
+      "meaning": "Remember to do is not forgetting a task; remember doing is recalling an earlier experience.",
+      "pattern_or_procedure": "remember + to-infinitive / remember + -ing",
+      "example": "Remember to unplug the speaker. / I remember unplugging it before we left.",
+      "note": "Do not choose just by tense; choose the intended meaning.",
+      "vi": "nhớ phải làm / nhớ đã từng làm",
+      "anchors": [
+        "GRA-B1-20"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-GRM-04",
+      "workKey": "GRM-04",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "stop doing vs stop to do",
+      "meaning": "Stop doing ends that activity; stop to do pauses or ends a different activity for a purpose.",
+      "pattern_or_procedure": "stop + -ing / stop + to-infinitive",
+      "example": "She stopped sketching. / She stopped to sketch the view on her walk.",
+      "note": "The action after to is the purpose of stopping, not the action discontinued.",
+      "vi": "ngừng làm / dừng lại để làm",
+      "anchors": [
+        "GRA-B1-20"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-GRM-05",
+      "workKey": "GRM-05",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "try to do vs try doing",
+      "meaning": "Try to do expresses an effort to achieve a goal; try doing tests a possible method.",
+      "pattern_or_procedure": "try + to-infinitive / try + -ing",
+      "example": "I tried to open the stiff window. / Try pressing the button twice.",
+      "note": "Trying does not establish that an action succeeded or a method worked.",
+      "vi": "cố làm / thử làm như một cách",
+      "anchors": [
+        "GRA-B1-20"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-GRM-06",
+      "workKey": "GRM-06",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "need to do vs need doing",
+      "meaning": "Need to do commonly expresses a required action; need doing can have a passive meaning when something needs an action performed on it.",
+      "pattern_or_procedure": "person + need(s) to + verb; thing + need(s) + -ing (= needs to be done)",
+      "example": "We need to clean the mats. / The mats need cleaning.",
+      "note": "Choose the subject and intended meaning. Need doing is especially common in British English; needs to be cleaned is a widely available alternative.",
+      "vi": "cần làm / cần được làm",
+      "anchors": [
+        "GRA-B1-20"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-GRM-07",
+      "workKey": "GRM-07",
+      "kind": "grammar_comparisons",
+      "level": "B2",
+      "term": "a number of vs the number of",
+      "meaning": "A number of means several and ordinarily takes plural agreement; the number of refers to the count and takes singular agreement.",
+      "pattern_or_procedure": "a number of + plural noun + plural verb; the number of + plural noun + singular verb",
+      "example": "A number of seats are available. / The number of seats is limited.",
+      "note": "Locate the grammatical subject; do not agree automatically with the closest plural noun.",
+      "vi": "a number of: một số; the number of: số lượng",
+      "anchors": [
+        "GRA-B2-07"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-GRM-08",
+      "workKey": "GRM-08",
+      "kind": "grammar_comparisons",
+      "level": "B2",
+      "term": "reporting passive: to be vs to have done",
+      "meaning": "A simple infinitive can report a situation at the reporting time; a perfect infinitive can locate an event earlier than the report.",
+      "pattern_or_procedure": "subject + be reported/believed + to + verb; to have + past participle",
+      "example": "The bridge is reported to be open. / The bridge is reported to have reopened on Tuesday.",
+      "note": "Reported information is not necessarily independently verified. Use the source's degree of certainty; the time is relative to the reporting point.",
+      "vi": "bị động tường thuật: thời điểm của sự việc so với thời điểm tường thuật",
+      "anchors": [
+        "GRA-B2-06"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B01-EXL-01",
+      "workKey": "EXL-01",
+      "kind": "lexical",
+      "level": "B1",
+      "term": "remain stable vs level off",
+      "meaning": "Remain stable describes little or no change over a period; level off describes becoming approximately stable after a change.",
+      "pattern_or_procedure": "remain stable at/around + value; level off at/around + value",
+      "example": "Attendance rose to 240 and then levelled off. / In April, attendance remained stable at around 240.",
+      "note": "Do not infer stability if the provided data does not support it; not all small changes are significant.",
+      "vi": "duy trì ổn định / chững lại sau khi thay đổi",
+      "anchors": [
+        "EXR-IEL-05-overview-and-compare-figures",
+        "VOC-B1-04"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "ielts_language"
+      ]
+    },
+    {
+      "id": "REF-R3B01-EXL-02",
+      "workKey": "EXL-02",
+      "kind": "lexical",
+      "level": "B1",
+      "term": "peak at / reach a peak of",
+      "meaning": "Describe a highest value within a stated time period or comparison.",
+      "pattern_or_procedure": "peak at + value; reach a peak of + value; peak in + time",
+      "example": "In this fictional series, visits peaked at 360 in July.",
+      "note": "State the scope; an observed peak in one year is not necessarily an all-time record.",
+      "vi": "đạt đỉnh ở mức / đạt mức cao nhất là",
+      "anchors": [
+        "EXR-IEL-05-overview-and-compare-figures"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "ielts_language"
+      ]
+    },
+    {
+      "id": "REF-R3B01-EXL-03",
+      "workKey": "EXL-03",
+      "kind": "lexical",
+      "level": "B2",
+      "term": "fluctuate",
+      "meaning": "Move up and down over time rather than change in only one direction.",
+      "pattern_or_procedure": "fluctuate between A and B / around X; fluctuated",
+      "example": "In the fictional weekly data, sales fluctuated between 45 and 60 units.",
+      "note": "A single rise followed by no other movement does not establish repeated fluctuations.",
+      "vi": "dao động",
+      "anchors": [
+        "EXR-IEL-05-overview-and-compare-figures"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "ielts_language"
+      ]
+    },
+    {
+      "id": "REF-R3B01-EXL-04",
+      "workKey": "EXL-04",
+      "kind": "lexical",
+      "level": "B1",
+      "term": "approximately / just over / just under",
+      "meaning": "Approximately signals closeness to a value; just over and just under specify the direction of a small difference.",
+      "pattern_or_procedure": "approximately + number; just over/under + number",
+      "example": "The fictional chart shows 98 visits: just under 100. A value of 103 is just over 100.",
+      "note": "Use approximation when the chart permits or requires it; retain units and avoid changes that distort exact values.",
+      "vi": "xấp xỉ / nhỉnh hơn / kém một chút",
+      "anchors": [
+        "EXR-IEL-05-by-vs-to-percent-traps"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "ielts_language"
+      ]
+    },
+    {
+      "id": "REF-R3B01-EXL-05",
+      "workKey": "EXL-05",
+      "kind": "lexical",
+      "level": "B2",
+      "term": "respectively",
+      "meaning": "Match two or more values to previously listed entities in the same order.",
+      "pattern_or_procedure": "A and B recorded X and Y, respectively.",
+      "example": "The fictional North and South branches received 180 and 230 visitors, respectively.",
+      "note": "Keep the order of entities and values identical; split the sentence if many pairings make the mapping unclear.",
+      "vi": "lần lượt theo thứ tự được nêu",
+      "anchors": [
+        "EXR-IEL-05-overview-and-compare-figures"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "ielts_language"
+      ]
+    },
+    {
+      "id": "REF-R3B02-PHR-01",
+      "workKey": "B02-PHR-01",
+      "kind": "phrasal_verbs",
+      "level": "A1",
+      "term": "wake up",
+      "meaning": "Stop sleeping.",
+      "pattern_or_procedure": "wake up; woke up",
+      "example": "I woke up at seven but stayed in bed for ten more minutes.",
+      "note": "Wake up is not the same as get up (leave the bed).",
+      "vi": "thức giấc",
+      "anchors": [
+        "VOC-A1-02",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [
+        "VOC-A1-02-CARD-01"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-PHR-02",
+      "workKey": "B02-PHR-02",
+      "kind": "phrasal_verbs",
+      "level": "A1",
+      "term": "put on (clothing)",
+      "meaning": "Place clothes or accessories on your body.",
+      "pattern_or_procedure": "put on + noun / put + noun + on; put it on",
+      "example": "Put your scarf on before you leave.",
+      "note": "Wear describes having it on; put on describes the action. Pronoun: put it on.",
+      "vi": "mặc, đeo vào",
+      "anchors": [
+        "VOC-A1-07",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-PHR-03",
+      "workKey": "B02-PHR-03",
+      "kind": "phrasal_verbs",
+      "level": "A1",
+      "term": "take off (clothing)",
+      "meaning": "Remove clothes or accessories from your body.",
+      "pattern_or_procedure": "take off + noun / take + noun + off; take them off",
+      "example": "Please take your muddy boots off at the door.",
+      "note": "A plane taking off is a different meaning. With a pronoun: take them off.",
+      "vi": "cởi, tháo ra",
+      "anchors": [
+        "VOC-A1-07",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-PHR-04",
+      "workKey": "B02-PHR-04",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "look for",
+      "meaning": "Try to find someone or something.",
+      "pattern_or_procedure": "look for + noun/pronoun; look for it",
+      "example": "We're looking for the missing key.",
+      "note": "Look at means direct your eyes towards something; look for means search. Not look it for.",
+      "vi": "tìm kiếm",
+      "anchors": [
+        "GRA-B1-14",
+        "GRA-B1-19"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-PHR-05",
+      "workKey": "B02-PHR-05",
+      "kind": "phrasal_verbs",
+      "level": "A2",
+      "term": "get on (a bus or train)",
+      "meaning": "Enter a bus, train or similar vehicle.",
+      "pattern_or_procedure": "get on + vehicle; get on it",
+      "example": "We got on the train at the next station.",
+      "note": "Get off is the reverse. With a car, normally get in / get out of.",
+      "vi": "lên xe buýt, tàu",
+      "anchors": [
+        "VOC-A2-02",
+        "GRA-A2-24"
+      ],
+      "relatedIds": [
+        "VOC-A2-02-CARD-07"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-PHR-06",
+      "workKey": "B02-PHR-06",
+      "kind": "phrasal_verbs",
+      "level": "B1",
+      "term": "call off",
+      "meaning": "Cancel a planned event or action.",
+      "pattern_or_procedure": "call off + event / call + event + off; call it off",
+      "example": "They called the match off because the pitch was flooded.",
+      "note": "Put off means postpone; call off means cancel that planned occurrence.",
+      "vi": "hủy bỏ",
+      "anchors": [
+        "VOC-A2-02",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [
+        "VOC-A2-02-CARD-11"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-PHR-07",
+      "workKey": "B02-PHR-07",
+      "kind": "phrasal_verbs",
+      "level": "B1",
+      "term": "look into",
+      "meaning": "Investigate something to find out more.",
+      "pattern_or_procedure": "look into + issue; look into it",
+      "example": "The organiser promised to look into the missing booking.",
+      "note": "This meaning is different from literally looking inside something. Not look it into.",
+      "vi": "xem xét, điều tra",
+      "anchors": [
+        "VOC-B1-03",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-PHR-08",
+      "workKey": "B02-PHR-08",
+      "kind": "phrasal_verbs",
+      "level": "B1",
+      "term": "come up with",
+      "meaning": "Think of an idea, answer or plan.",
+      "pattern_or_procedure": "come up with + idea; come up with it",
+      "example": "Our group came up with a simpler way to label the boxes.",
+      "note": "Keep the three-word expression together in this sense.",
+      "vi": "nghĩ ra",
+      "anchors": [
+        "VOC-B1-03",
+        "GRA-B1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-COL-01",
+      "workKey": "B02-COL-01",
+      "kind": "collocations",
+      "level": "A1",
+      "term": "take a seat",
+      "meaning": "Sit down; often used as a polite invitation.",
+      "pattern_or_procedure": "take a seat; please take a seat",
+      "example": "Please take a seat near the window.",
+      "note": "This is a polite everyday expression; have a seat is also natural.",
+      "vi": "mời ngồi; ngồi xuống",
+      "anchors": [
+        "VOC-A1-03",
+        "GRA-A1-11"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-COL-02",
+      "workKey": "B02-COL-02",
+      "kind": "collocations",
+      "level": "A2",
+      "term": "ask for directions",
+      "meaning": "Ask someone how to get to a place.",
+      "pattern_or_procedure": "ask someone for directions; ask for directions to + place",
+      "example": "We asked a shop assistant for directions to the theatre.",
+      "note": "Use ask for directions, or ask how to get somewhere.",
+      "vi": "hỏi đường",
+      "anchors": [
+        "VOC-A1-03",
+        "GRA-B1-19"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-COL-03",
+      "workKey": "B02-COL-03",
+      "kind": "collocations",
+      "level": "A2",
+      "term": "make a phone call",
+      "meaning": "Telephone someone.",
+      "pattern_or_procedure": "make a phone call; make a call to + person/place",
+      "example": "I need to make a quick phone call before lunch.",
+      "note": "Do a phone call is not the usual combination in this sense.",
+      "vi": "gọi điện thoại",
+      "anchors": [
+        "GRA-A1-03",
+        "VOC-A2-06"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-COL-04",
+      "workKey": "B02-COL-04",
+      "kind": "collocations",
+      "level": "A2",
+      "term": "heavy rain",
+      "meaning": "Rain falling in a large amount or with great intensity.",
+      "pattern_or_procedure": "heavy rain; rain heavily",
+      "example": "Heavy rain delayed the outdoor rehearsal.",
+      "note": "Use heavy rain, not strong rain as the ordinary combination.",
+      "vi": "mưa lớn",
+      "anchors": [
+        "LIS-A2-09",
+        "VOC-A2-02"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-CON-01",
+      "workKey": "B02-CON-01",
+      "kind": "confusable_words",
+      "level": "A2",
+      "term": "on time vs in time",
+      "meaning": "On time: at the expected or scheduled time. In time: early enough for something.",
+      "pattern_or_procedure": "on time for + event; in time for + event / in time to + verb",
+      "example": "The bus arrived on time at eight. / We reached the hall in time to hear the opening speech.",
+      "note": "In time does not necessarily mean exactly at the scheduled time.",
+      "vi": "đúng giờ / kịp lúc",
+      "anchors": [
+        "GRA-A2-22",
+        "VOC-A2-02"
+      ],
+      "relatedIds": [
+        "REF-R3B01-GRM-01"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-CON-03",
+      "workKey": "B02-CON-03",
+      "kind": "confusable_words",
+      "level": "A2",
+      "term": "alone vs lonely",
+      "meaning": "Alone: without other people. Lonely: unhappy because of lack of companionship.",
+      "pattern_or_procedure": "be alone; feel lonely",
+      "example": "I enjoy reading alone. / She felt lonely at her new school.",
+      "note": "Being alone does not always mean feeling lonely.",
+      "vi": "một mình / cô đơn",
+      "anchors": [
+        "VOC-A2-04",
+        "GRA-A2-17"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-WFM-01",
+      "workKey": "B02-WFM-01",
+      "kind": "word_families",
+      "level": "A2",
+      "term": "safe / safety / safely",
+      "meaning": "Safe describes lack of danger; safety is protection from danger; safely describes how an action is done.",
+      "pattern_or_procedure": "N: safety; V: —; Adj: safe; Adv: safely",
+      "example": "Wear a helmet for safety. / We arrived safely.",
+      "note": "Safe and safety are not interchangeable after an article or linking verb.",
+      "vi": "an toàn / sự an toàn / một cách an toàn",
+      "anchors": [
+        "GRA-A2-17",
+        "VOC-B1-02"
+      ],
+      "relatedIds": [
+        "EXR-COM-11-safety-rules"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "wordForms": {
+        "N": "safety",
+        "V": "—",
+        "Adj": "safe",
+        "Adv": "safely"
+      }
+    },
+    {
+      "id": "REF-R3B02-WFM-02",
+      "workKey": "B02-WFM-02",
+      "kind": "word_families",
+      "level": "B1",
+      "term": "strong / strength / strengthen / strongly",
+      "meaning": "Strong describes power or firmness; strength names a quality; strengthen means make or become stronger; strongly describes degree.",
+      "pattern_or_procedure": "N: strength; V: strengthen; Adj: strong; Adv: strongly",
+      "example": "These exercises improve leg strength. / The new support strengthens the shelf.",
+      "note": "Strongly is natural with some verbs (strongly agree); do not assume every adjective-adverb combination transfers unchanged.",
+      "vi": "mạnh / sức mạnh / làm mạnh hơn / một cách mạnh mẽ",
+      "anchors": [
+        "VOC-B1-02",
+        "GRA-A2-17"
+      ],
+      "relatedIds": [
+        "REF-COL-05"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "wordForms": {
+        "N": "strength",
+        "V": "strengthen",
+        "Adj": "strong",
+        "Adv": "strongly"
+      }
+    },
+    {
+      "id": "REF-R3B02-WFM-03",
+      "workKey": "B02-WFM-03",
+      "kind": "word_families",
+      "level": "A2",
+      "term": "choose / choice",
+      "meaning": "Choose means select; choice can mean the act of choosing or an option.",
+      "pattern_or_procedure": "N: choice; V: choose; Adj: —; Adv: —",
+      "example": "We have a choice of two routes. / Choose the shorter one if you're tired.",
+      "note": "Choose–chose–chosen; choice is a noun, not the past tense.",
+      "vi": "chọn / sự lựa chọn",
+      "anchors": [
+        "VOC-A2-06",
+        "GRA-A2-02"
+      ],
+      "relatedIds": [
+        "REF-IRR-05"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "wordForms": {
+        "N": "choice",
+        "V": "choose",
+        "Adj": "—",
+        "Adv": "—"
+      }
+    },
+    {
+      "id": "REF-R3B02-WFM-04",
+      "workKey": "B02-WFM-04",
+      "kind": "word_families",
+      "level": "B1",
+      "term": "describe / description / descriptive",
+      "meaning": "Describe means say what something is like; a description gives details; descriptive means giving or concerned with description.",
+      "pattern_or_procedure": "N: description; V: describe; Adj: descriptive; Adv: —",
+      "example": "Describe the missing bag. / Her description includes its colour and size.",
+      "note": "Descriptive does not automatically mean evaluative or imaginative. The dash means not taught here.",
+      "vi": "miêu tả / sự miêu tả / mang tính miêu tả",
+      "anchors": [
+        "VOC-B1-02",
+        "VOC-A1-07"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "wordForms": {
+        "N": "description",
+        "V": "describe",
+        "Adj": "descriptive",
+        "Adv": "—"
+      }
+    },
+    {
+      "id": "REF-R3B02-WFM-05",
+      "workKey": "B02-WFM-05",
+      "kind": "word_families",
+      "level": "B1",
+      "term": "possible / possibility / possibly",
+      "meaning": "Possible means able to happen or be true; possibility names such an option or chance; possibly signals uncertainty.",
+      "pattern_or_procedure": "N: possibility; V: —; Adj: possible; Adv: possibly",
+      "example": "There is a possibility of a delay. / Could we possibly move the meeting to Friday?",
+      "note": "Possible does not mean probable; do not turn uncertainty into certainty.",
+      "vi": "có thể / khả năng / có lẽ",
+      "anchors": [
+        "GRA-A2-13",
+        "GRA-B1-05"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "wordForms": {
+        "N": "possibility",
+        "V": "—",
+        "Adj": "possible",
+        "Adv": "possibly"
+      }
+    },
+    {
+      "id": "REF-R3B02-FIX-01",
+      "workKey": "B02-FIX-01",
+      "kind": "idioms",
+      "level": "A2",
+      "term": "out of order",
+      "meaning": "Not working (a machine or service device).",
+      "pattern_or_procedure": "be out of order",
+      "example": "The ticket machine is out of order.",
+      "note": "This is the equipment-failure sense; other contexts may refer to unacceptable conduct or sequence.",
+      "vi": "bị hỏng, không hoạt động",
+      "anchors": [
+        "VOC-A2-02",
+        "SPE-A2-02"
+      ],
+      "relatedIds": [
+        "REF-R3B01-PHR-03"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-FIX-02",
+      "workKey": "B02-FIX-02",
+      "kind": "idioms",
+      "level": "A2",
+      "term": "in a hurry",
+      "meaning": "Having little time and needing to act quickly.",
+      "pattern_or_procedure": "be in a hurry",
+      "example": "I'm in a hurry, so I'll send the details later.",
+      "note": "Say in a hurry, not in hurry.",
+      "vi": "đang vội",
+      "anchors": [
+        "VOC-A2-01",
+        "GRA-A2-22"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-01",
+      "workKey": "B02-GRM-01",
+      "kind": "grammar_comparisons",
+      "level": "A1",
+      "term": "there is / there are vs it is",
+      "meaning": "There is/are introduces existence; it is can describe a known thing or situation.",
+      "pattern_or_procedure": "there is + singular/uncountable; there are + plural; it is + description",
+      "example": "There is a bench near the gate. It is green.",
+      "note": "It is also has uses such as time or weather; the contrast here is introducing versus describing a known thing.",
+      "vi": "có / nó là, nó thì",
+      "anchors": [
+        "GRA-A1-05",
+        "GRA-A1-01"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-02",
+      "workKey": "B02-GRM-02",
+      "kind": "grammar_comparisons",
+      "level": "A1",
+      "term": "have vs have got",
+      "meaning": "Both can express present possession.",
+      "pattern_or_procedure": "I have / I've got; Do you have ...? / Have you got ...?",
+      "example": "I have a spare ruler. / I've got a spare ruler.",
+      "note": "Have got is common in British conversational English. Do not mix do and have got; this comparison is for possession.",
+      "vi": "có, sở hữu",
+      "anchors": [
+        "GRA-A1-13"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-03",
+      "workKey": "B02-GRM-03",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "both / either / neither",
+      "meaning": "Both includes the two; either offers one of two; neither excludes both.",
+      "pattern_or_procedure": "both + plural noun; either/neither + singular noun; both/either/neither of + the two ...",
+      "example": "Both paths are open. You can take either path. Neither path goes past the café.",
+      "note": "The choices are exactly two in this contrast. Either can also occur in negative and other constructions.",
+      "vi": "cả hai / một trong hai / không cái nào trong hai",
+      "anchors": [
+        "GRA-A2-18"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-04",
+      "workKey": "B02-GRM-04",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "no vs none",
+      "meaning": "No comes before a noun; none replaces a noun or a known set.",
+      "pattern_or_procedure": "no + noun; none; none of + determiner/pronoun",
+      "example": "There are no clean cups. / None of these cups is clean.",
+      "note": "Do not use none cups; use no cups. None of with plural sets may take singular or plural agreement depending on context and usage.",
+      "vi": "không có + danh từ / không cái nào",
+      "anchors": [
+        "GRA-A2-19"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-05",
+      "workKey": "B02-GRM-05",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "one / ones vs it / them",
+      "meaning": "One/ones substitute for a countable noun; it/them refer back to an identified thing or group.",
+      "pattern_or_procedure": "a red one; the larger ones; take it/them",
+      "example": "I don't want this blue mug; I'd prefer a green one. / This is my mug. Please leave it here.",
+      "note": "Do not use one to substitute for an uncountable noun in this use.",
+      "vi": "một cái, những cái cùng loại / nó, chúng cụ thể",
+      "anchors": [
+        "GRA-A2-19",
+        "GRA-B2-08"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-06",
+      "workKey": "B02-GRM-06",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "go to school vs go to the school",
+      "meaning": "No article can express normal institutional activity; the identifies a particular school as a place.",
+      "pattern_or_procedure": "go to school; go to the school to + verb",
+      "example": "The children go to school each weekday. / Their father went to the school to collect a form.",
+      "note": "Context decides. Do not assume everyone visiting an institution must use the article or that every institution behaves identically.",
+      "vi": "đi học / đi đến trường cụ thể",
+      "anchors": [
+        "GRA-A2-25",
+        "GRA-A1-15"
+      ],
+      "relatedIds": [
+        "REF2-GRM-007",
+        "REF2-GRM-008"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-07",
+      "workKey": "B02-GRM-07",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "unless vs in case",
+      "meaning": "Unless sets a negative condition or exception; in case introduces a precaution.",
+      "pattern_or_procedure": "unless + clause; in case + clause",
+      "example": "We'll use the garden unless it rains. / Take an umbrella in case it rains.",
+      "note": "In case is not simply if; the precaution can happen before the possible event.",
+      "vi": "trừ khi / phòng khi",
+      "anchors": [
+        "GRA-B1-15"
+      ],
+      "relatedIds": [
+        "REF2-LNK-036"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-08",
+      "workKey": "B02-GRM-08",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "so vs so that",
+      "meaning": "So can introduce a result; so that commonly introduces a purpose.",
+      "pattern_or_procedure": "cause, so + result; action + so that + intended outcome",
+      "example": "The hall was full, so we waited outside. / We moved the chairs so that everyone could see.",
+      "note": "So can also express purpose in colloquial contexts, and so that can have other uses; this entry teaches the contrast in these examples.",
+      "vi": "vì vậy / để mà",
+      "anchors": [
+        "GRA-B1-17"
+      ],
+      "relatedIds": [
+        "REF2-LNK-027"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-09",
+      "workKey": "B02-GRM-09",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "ask / tell someone to do",
+      "meaning": "Ask reports a request; tell often reports an instruction.",
+      "pattern_or_procedure": "ask/tell + person + (not) to + base verb",
+      "example": "Maya asked us to speak quietly. / The caretaker told us not to block the door.",
+      "note": "Include the object in these reported-request or instruction patterns; tell can also report information.",
+      "vi": "nhờ, yêu cầu / bảo ai làm",
+      "anchors": [
+        "GRA-B1-18"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-10",
+      "workKey": "B02-GRM-10",
+      "kind": "grammar_comparisons",
+      "level": "B2",
+      "term": "have / get something done",
+      "meaning": "Arrange for an action to be done to an object, rather than necessarily doing it yourself.",
+      "pattern_or_procedure": "have/get + object + past participle",
+      "example": "We had the projector repaired before the meeting. / I'll get the screen replaced next week.",
+      "note": "Have + object + past participle can also describe an unwanted experience; do not infer that it was arranged in every context.",
+      "vi": "nhờ, thuê người làm việc gì; có việc được thực hiện",
+      "anchors": [
+        "GRA-B2-05"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-GRM-11",
+      "workKey": "B02-GRM-11",
+      "kind": "grammar_comparisons",
+      "level": "C1",
+      "term": "even (focus)",
+      "meaning": "Marks a surprising or less expected member of a set or scale.",
+      "pattern_or_procedure": "even + focused expression; position near the intended focus",
+      "example": "Even the smallest room has a window. / The room is even larger than we expected.",
+      "note": "Unlike only, even does not exclude alternatives. Context and stress can affect focus.",
+      "vi": "thậm chí, ngay cả",
+      "anchors": [
+        "GRA-C1-06"
+      ],
+      "relatedIds": [
+        "REF4-DEG-008"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-STA-01",
+      "workKey": "B02-STA-01",
+      "kind": "confusable_words",
+      "level": "B2",
+      "term": "apparently vs reportedly",
+      "meaning": "Apparently can signal an impression or information received; reportedly specifically signals reporting by a source.",
+      "pattern_or_procedure": "Apparently, + clause; reportedly + verb/adjective",
+      "example": "Apparently, the lift is working again; the doors are opening. / The lift is reportedly due for inspection on Tuesday.",
+      "note": "Neither word guarantees that a statement is true. When evidence matters, identify the source if known.",
+      "vi": "có vẻ, theo thông tin có được / theo báo cáo",
+      "anchors": [
+        "GRA-B2-06",
+        "GRA-C1-05"
+      ],
+      "relatedIds": [
+        "REF-R3B01-GRM-08"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "academic_language"
+      ]
+    },
+    {
+      "id": "REF-R3B02-STA-02",
+      "workKey": "B02-STA-02",
+      "kind": "confusable_words",
+      "level": "B2",
+      "term": "strong evidence vs sufficient evidence",
+      "meaning": "Strong evidence gives convincing support; sufficient evidence meets the amount or standard required for a decision.",
+      "pattern_or_procedure": "strong evidence for + claim; sufficient evidence to + verb",
+      "example": "The report presents strong evidence for the proposed link. / The panel needs sufficient evidence to approve the change.",
+      "note": "What counts as sufficient depends on the decision and standard. Do not equate either expression with proof.",
+      "vi": "bằng chứng thuyết phục / bằng chứng đủ",
+      "anchors": [
+        "VOC-B2-01",
+        "GRA-C1-05"
+      ],
+      "relatedIds": [
+        "REF4-WFN-003"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0,
+      "secondary": [
+        "academic_language"
+      ]
+    },
+    {
+      "id": "REF-R3B02-COL-05",
+      "workKey": "B02-COL-05",
+      "kind": "collocations",
+      "level": "A1",
+      "term": "have a headache",
+      "meaning": "Feel pain in your head.",
+      "pattern_or_procedure": "have a headache; I've got a headache",
+      "example": "I've got a headache, so I'd like to sit down for a moment.",
+      "note": "Use a headache, not have headache in the ordinary countable sense.",
+      "vi": "bị đau đầu",
+      "anchors": [
+        "EXR-COM-04-book-an-appointment",
+        "GRA-A1-13"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-COL-06",
+      "workKey": "B02-COL-06",
+      "kind": "collocations",
+      "level": "A2",
+      "term": "have a sore throat",
+      "meaning": "Have pain or discomfort in your throat.",
+      "pattern_or_procedure": "have a sore throat; a sore throat",
+      "example": "I couldn't sing at rehearsal because I had a sore throat.",
+      "note": "A symptom expression is not a diagnosis.",
+      "vi": "bị đau họng",
+      "anchors": [
+        "EXR-COM-04-book-an-appointment",
+        "GRA-A1-13"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B02-COL-07",
+      "workKey": "B02-COL-07",
+      "kind": "collocations",
+      "level": "A2",
+      "term": "take medicine",
+      "meaning": "Use a medicine, especially by swallowing it.",
+      "pattern_or_procedure": "take medicine; take a medicine",
+      "example": "She said she needed to take her medicine before leaving home.",
+      "note": "This teaches the word combination only, not what or when to take. Medicine can be countable or uncountable.",
+      "vi": "uống, dùng thuốc",
+      "anchors": [
+        "EXR-COM-04-book-an-appointment",
+        "GRA-A1-03"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    }
+  ],
+  "linkedCardSupplement": {
+    "id": "VOC-A1-03-CARD-12",
+    "workKey": "B02-CON-02",
+    "kind": "confusable_words",
+    "level": "A1",
+    "term": "excuse me vs sorry",
+    "meaning": "Excuse me often gets attention politely; sorry often expresses an apology.",
+    "pattern_or_procedure": "Excuse me, ...? / Sorry about + noun",
+    "example": "Excuse me, is this seat free? / Sorry I moved your bag.",
+    "note": "Both can be used in some apology or interruption contexts; this is a useful default, not an absolute rule.",
+    "vi": "xin phép, xin hỏi / xin lỗi",
+    "anchors": [
+      "VOC-A1-03",
+      "VOC-A1-01"
+    ],
+    "relatedIds": [
+      "VOC-A1-03-CARD-12"
+    ],
+    "evidence_weight": 0,
+    "oral_proficiency_weight": 0
+  },
+  "secondaryViews": {
+    "phrasal_verbs": [
+      "EXR-COM-01-keep-up-with-workload",
+      "EXR-COM-02-follow-up-interview",
+      "EXR-COM-03-restart-backup",
+      "EXR-COM-03-turn-on-captions",
+      "EXR-COM-04-wind-down-before-bed",
+      "EXR-COM-04-reach-out-to-friend",
+      "EXR-COM-05-cut-down-on-waste",
+      "EXR-COM-06-check-in-out",
+      "EXR-COM-07-tidy-up",
+      "EXR-COM-07-catch-up-soon",
+      "EXR-COM-07-get-along-with",
+      "EXR-COM-07-polite-noise-ask",
+      "EXR-COM-07-talk-it-through",
+      "EXR-COM-07-help-out",
+      "EXR-COM-07-library-card",
+      "EXR-COM-08-pass-down-traditions",
+      "EXR-COM-08-catch-on",
+      "EXR-COM-09-compare-prices",
+      "EXR-COM-09-put-money-aside",
+      "EXR-COM-09-stretching-budget",
+      "EXR-COM-11-attend-local-meeting",
+      "VOC-A1-01-CARD-09",
+      "VOC-A1-02-CARD-01",
+      "VOC-A2-02-CARD-07",
+      "VOC-A2-03-CARD-03",
+      "VOC-B1-01-CARD-09",
+      "VOC-B1-03-CARD-11"
+    ],
+    "collocations": [
+      "EXR-COM-01-get-constructive-feedback",
+      "EXR-COM-01-build-confidence",
+      "EXR-COM-01-continuous-assessment",
+      "EXR-COM-01-tuition-fees",
+      "EXR-COM-01-stay-focused-online",
+      "EXR-COM-01-critical-thinking-skills",
+      "EXR-COM-01-set-realistic-goals",
+      "EXR-COM-01-request-an-extension",
+      "EXR-COM-02-competitive-salary",
+      "EXR-COM-02-paid-leave",
+      "EXR-COM-02-delegate-tasks",
+      "EXR-COM-02-work-life-balance",
+      "EXR-COM-02-set-boundaries",
+      "EXR-COM-03-verify-a-source",
+      "EXR-COM-04-balanced-meal",
+      "EXR-COM-04-book-an-appointment",
+      "EXR-COM-05-renewable-energy",
+      "EXR-COM-05-energy-efficiency",
+      "EXR-COM-05-reduce-emissions",
+      "EXR-COM-05-natural-habitat",
+      "EXR-COM-06-traffic-congestion",
+      "EXR-COM-06-affordable-housing",
+      "EXR-COM-06-daily-commute",
+      "EXR-COM-07-reach-a-compromise",
+      "EXR-COM-07-sense-of-belonging",
+      "EXR-COM-08-artistic-expression",
+      "EXR-COM-08-in-depth-coverage",
+      "EXR-COM-08-gain-popularity",
+      "EXR-COM-09-cost-of-living",
+      "EXR-COM-09-profit-margin",
+      "EXR-COM-10-sample-size",
+      "EXR-COM-10-control-group",
+      "EXR-COM-10-record-results",
+      "EXR-COM-10-peer-review",
+      "EXR-COM-10-overstate-the-findings",
+      "EXR-COM-11-allocate-resources",
+      "EXR-COM-11-unintended-consequences",
+      "VOC-A1-01-CARD-08",
+      "VOC-A1-02-CARD-06",
+      "VOC-A1-02-CARD-08",
+      "VOC-A2-01-CARD-02",
+      "VOC-A2-01-CARD-07",
+      "VOC-A2-01-CARD-09",
+      "VOC-A2-02-CARD-01",
+      "VOC-A2-02-CARD-09",
+      "VOC-A2-03-CARD-12",
+      "VOC-B1-03-CARD-02",
+      "VOC-B1-03-CARD-03",
+      "VOC-B1-03-CARD-06",
+      "VOC-B1-03-CARD-08",
+      "VOC-B1-03-CARD-09",
+      "VOC-B1-05-CARD-04",
+      "VOC-B1-05-CARD-05",
+      "VOC-B1-05-CARD-06",
+      "VOC-B1-07-CARD-12",
+      "VOC-B2-02-CARD-02",
+      "VOC-B2-02-CARD-05",
+      "VOC-B2-02-CARD-07",
+      "VOC-C1-01-CARD-02",
+      "VOC-C1-01-CARD-03",
+      "VOC-C1-01-CARD-04"
+    ],
+    "idioms": [
+      "EXR-COM-02-pull-your-weight",
+      "EXR-COM-02-give-heads-up",
+      "EXR-COM-07-lend-a-hand",
+      "EXR-COM-08-clear-my-head",
+      "EXR-COM-09-stick-to-budget",
+      "EXR-COM-09-live-within-means",
+      "EXR-COM-09-break-even",
+      "EXR-COM-11-weigh-pros-cons",
+      "VOC-C2-02-CARD-07",
+      "VOC-C2-03-CARD-01",
+      "VOC-C2-03-CARD-02",
+      "VOC-C2-03-CARD-03",
+      "VOC-C2-03-CARD-04",
+      "VOC-C2-03-CARD-05",
+      "VOC-C2-03-CARD-07"
+    ],
+    "confusable_words": [
+      "EXR-COM-01-academic-advisor-vs-tutor",
+      "EXR-COM-05-weather-vs-climate",
+      "VOC-A2-03-CARD-01",
+      "VOC-A2-03-CARD-05",
+      "VOC-A2-03-CARD-11",
+      "VOC-C2-02-CARD-01",
+      "VOC-A1-03-CARD-12"
+    ],
+    "word_families": [
+      "EXR-COM-01-adaptable-adaptability",
+      "EXR-COM-02-mentorship",
+      "VOC-B1-02-CARD-02",
+      "VOC-B1-02-CARD-03",
+      "VOC-B1-02-CARD-04",
+      "VOC-B1-02-CARD-05",
+      "VOC-B1-02-CARD-06",
+      "VOC-B1-02-CARD-07",
+      "VOC-B1-02-CARD-08",
+      "VOC-B1-02-CARD-09",
+      "VOC-C1-04-CARD-06",
+      "VOC-C1-04-CARD-07",
+      "VOC-C1-04-CARD-08",
+      "VOC-C1-04-CARD-09",
+      "VOC-B2-05-CARD-05"
+    ],
+    "preposition_patterns": [
+      "EXR-COM-01-adjust-to-university",
+      "EXR-COM-01-act-on-feedback",
+      "EXR-COM-02-apply-for-position",
+      "EXR-COM-11-comply-with-regulations",
+      "EXR-COM-10-might-be-linked",
+      "VOC-A2-04-CARD-03",
+      "VOC-A2-04-CARD-04",
+      "VOC-A2-04-CARD-07",
+      "VOC-A2-04-CARD-08",
+      "VOC-A2-04-CARD-09",
+      "VOC-A2-04-CARD-10",
+      "VOC-A2-04-CARD-11",
+      "VOC-C1-04-CARD-01",
+      "VOC-C1-04-CARD-02",
+      "VOC-C1-04-CARD-03",
+      "VOC-C1-04-CARD-04"
+    ],
+    "common_mistakes": [
+      "REF2-GRM-007",
+      "REF2-GRM-009",
+      "REF2-GRM-010",
+      "REF2-GRM-013",
+      "REF2-GRM-018",
+      "REF2-GRM-020",
+      "REF4-DEG-001",
+      "REF4-DEG-003",
+      "REF4-DEG-007",
+      "REF4-PRE-003"
+    ],
+    "ielts_language": [
+      "EXR-IEL-05-overview-and-compare-figures",
+      "EXR-IEL-05-by-vs-to-percent-traps",
+      "EXR-IEL-06-map-spatial-changes",
+      "EXR-IEL-06-natural-vs-manufactured-voice"
+    ],
+    "academic_language": [
+      "VOC-B1-04-CARD-06",
+      "VOC-B1-04-CARD-07",
+      "VOC-B1-04-CARD-08",
+      "VOC-B1-04-CARD-09",
+      "VOC-B1-04-CARD-10",
+      "VOC-B2-01-CARD-05",
+      "VOC-B2-01-CARD-06",
+      "VOC-C1-04-CARD-05"
+    ]
+  },
+  "cardLinks": [
+    {
+      "cardId": "VOC-A1-02-CARD-10",
+      "referenceId": "REF2-FRQ-003",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A1-02-CARD-11",
+      "referenceId": "REF2-FRQ-004",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A1-02-CARD-12",
+      "referenceId": "REF2-FRQ-008",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A2-01-CARD-10",
+      "referenceId": "REF-COL-02",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A2-06-CARD-01",
+      "referenceId": "REF2-LNK-002",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A2-06-CARD-02",
+      "referenceId": "REF2-LNK-027",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-03-CARD-01",
+      "referenceId": "REF3-COL-001",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-03-CARD-04",
+      "referenceId": "REF-COL-04",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-03-CARD-05",
+      "referenceId": "REF3-COL-003",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-04-CARD-01",
+      "referenceId": "REF2-IRR-129",
+      "disposition": "related-distinct"
+    },
+    {
+      "cardId": "VOC-B1-04-CARD-03",
+      "referenceId": "REF2-IRR-105",
+      "disposition": "related-distinct"
+    },
+    {
+      "cardId": "VOC-B1-05-CARD-02",
+      "referenceId": "REF-COL-03",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-05-CARD-03",
+      "referenceId": "REF3-COL-002",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-05-CARD-10",
+      "referenceId": "EXR-COM-01-act-on-feedback",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-06-CARD-01",
+      "referenceId": "REF2-LNK-004",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-06-CARD-02",
+      "referenceId": "REF2-LNK-006",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-06-CARD-05",
+      "referenceId": "REF2-LNK-037",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B2-01-CARD-04",
+      "referenceId": "REF2-IRR-105",
+      "disposition": "related-distinct"
+    },
+    {
+      "cardId": "VOC-A1-01-CARD-06",
+      "referenceId": "REF-MIS-03",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A1-01-CARD-07",
+      "referenceId": "REF-MIS-03",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-02-CARD-01",
+      "referenceId": "REF3-WFM-001",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-02-CARD-10",
+      "referenceId": "REF3-WFM-002",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A2-04-CARD-01",
+      "referenceId": "REF4-PRE-001",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A2-04-CARD-06",
+      "referenceId": "REF4-PRE-001",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A2-04-CARD-05",
+      "referenceId": "REF4-PRE-005",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-A2-04-CARD-02",
+      "referenceId": "REF4-PRE-005",
+      "disposition": "reviewed-link"
+    },
+    {
+      "cardId": "VOC-B1-07-CARD-08",
+      "referenceId": "EXR-COM-05-cut-down-on-waste",
+      "disposition": "reviewed-link"
+    }
+  ],
+  "topics": [
+    {
+      "title": "School & study",
+      "relatedGroups": [
+        "EXR-COM-01"
+      ],
+      "lessons": [
+        "VOC-A1-01",
+        "VOC-B1-02",
+        "VOC-B1-05"
+      ],
+      "cardIds": [
+        "VOC-A1-01-CARD-01",
+        "VOC-A1-01-CARD-02",
+        "VOC-A1-01-CARD-03",
+        "VOC-A1-01-CARD-04",
+        "VOC-A1-01-CARD-05",
+        "VOC-A1-01-CARD-06",
+        "VOC-A1-01-CARD-07",
+        "VOC-A1-01-CARD-08",
+        "VOC-A1-01-CARD-09",
+        "VOC-A1-01-CARD-10",
+        "VOC-A1-01-CARD-11",
+        "VOC-B1-02-CARD-01",
+        "VOC-B1-02-CARD-02",
+        "VOC-B1-02-CARD-03",
+        "VOC-B1-02-CARD-04",
+        "VOC-B1-02-CARD-05",
+        "VOC-B1-02-CARD-06",
+        "VOC-B1-02-CARD-07",
+        "VOC-B1-02-CARD-08",
+        "VOC-B1-02-CARD-09",
+        "VOC-B1-02-CARD-10",
+        "VOC-B1-05-CARD-01",
+        "VOC-B1-05-CARD-02",
+        "VOC-B1-05-CARD-03",
+        "VOC-B1-05-CARD-04",
+        "VOC-B1-05-CARD-05",
+        "VOC-B1-05-CARD-06",
+        "VOC-B1-05-CARD-07",
+        "VOC-B1-05-CARD-08",
+        "VOC-B1-05-CARD-09",
+        "VOC-B1-05-CARD-10",
+        "VOC-B1-05-CARD-11"
+      ]
+    },
+    {
+      "title": "Daily routines & time",
+      "relatedGroups": [
+        "EXR-COM-04"
+      ],
+      "lessons": [
+        "VOC-A1-02",
+        "VOC-A2-01"
+      ],
+      "cardIds": [
+        "VOC-A1-02-CARD-01",
+        "VOC-A1-02-CARD-02",
+        "VOC-A1-02-CARD-03",
+        "VOC-A1-02-CARD-04",
+        "VOC-A1-02-CARD-05",
+        "VOC-A1-02-CARD-06",
+        "VOC-A1-02-CARD-07",
+        "VOC-A1-02-CARD-08",
+        "VOC-A1-02-CARD-09",
+        "VOC-A1-02-CARD-10",
+        "VOC-A1-02-CARD-11",
+        "VOC-A1-02-CARD-12",
+        "VOC-A2-01-CARD-01",
+        "VOC-A2-01-CARD-02",
+        "VOC-A2-01-CARD-03",
+        "VOC-A2-01-CARD-04",
+        "VOC-A2-01-CARD-05",
+        "VOC-A2-01-CARD-06",
+        "VOC-A2-01-CARD-07",
+        "VOC-A2-01-CARD-08",
+        "VOC-A2-01-CARD-09",
+        "VOC-A2-01-CARD-10",
+        "VOC-A2-01-CARD-11",
+        "VOC-A2-01-CARD-12"
+      ]
+    },
+    {
+      "title": "Travel & directions",
+      "relatedGroups": [
+        "EXR-COM-06"
+      ],
+      "lessons": [
+        "VOC-A1-03",
+        "VOC-A2-02"
+      ],
+      "cardIds": [
+        "VOC-A1-03-CARD-01",
+        "VOC-A1-03-CARD-02",
+        "VOC-A1-03-CARD-03",
+        "VOC-A1-03-CARD-04",
+        "VOC-A1-03-CARD-05",
+        "VOC-A1-03-CARD-06",
+        "VOC-A1-03-CARD-07",
+        "VOC-A1-03-CARD-08",
+        "VOC-A1-03-CARD-09",
+        "VOC-A1-03-CARD-10",
+        "VOC-A1-03-CARD-11",
+        "VOC-A1-03-CARD-12",
+        "VOC-A2-02-CARD-01",
+        "VOC-A2-02-CARD-02",
+        "VOC-A2-02-CARD-03",
+        "VOC-A2-02-CARD-04",
+        "VOC-A2-02-CARD-05",
+        "VOC-A2-02-CARD-06",
+        "VOC-A2-02-CARD-07",
+        "VOC-A2-02-CARD-08",
+        "VOC-A2-02-CARD-09",
+        "VOC-A2-02-CARD-10",
+        "VOC-A2-02-CARD-11"
+      ]
+    },
+    {
+      "title": "Home, family & people",
+      "relatedGroups": [
+        "EXR-COM-07"
+      ],
+      "lessons": [
+        "VOC-A1-04",
+        "VOC-A1-07"
+      ],
+      "cardIds": [
+        "VOC-A1-04-CARD-01",
+        "VOC-A1-04-CARD-02",
+        "VOC-A1-04-CARD-03",
+        "VOC-A1-04-CARD-04",
+        "VOC-A1-04-CARD-05",
+        "VOC-A1-04-CARD-06",
+        "VOC-A1-04-CARD-07",
+        "VOC-A1-04-CARD-08",
+        "VOC-A1-04-CARD-09",
+        "VOC-A1-04-CARD-10",
+        "VOC-A1-04-CARD-11",
+        "VOC-A1-04-CARD-12",
+        "VOC-A1-07-CARD-01",
+        "VOC-A1-07-CARD-02",
+        "VOC-A1-07-CARD-03",
+        "VOC-A1-07-CARD-04",
+        "VOC-A1-07-CARD-05",
+        "VOC-A1-07-CARD-06",
+        "VOC-A1-07-CARD-07",
+        "VOC-A1-07-CARD-08",
+        "VOC-A1-07-CARD-09",
+        "VOC-A1-07-CARD-10"
+      ]
+    },
+    {
+      "title": "Food & cooking",
+      "relatedGroups": [
+        "EXR-COM-04"
+      ],
+      "lessons": [
+        "VOC-A1-05",
+        "VOC-A2-05"
+      ],
+      "cardIds": [
+        "VOC-A1-05-CARD-01",
+        "VOC-A1-05-CARD-02",
+        "VOC-A1-05-CARD-03",
+        "VOC-A1-05-CARD-04",
+        "VOC-A1-05-CARD-05",
+        "VOC-A1-05-CARD-06",
+        "VOC-A1-05-CARD-07",
+        "VOC-A1-05-CARD-08",
+        "VOC-A1-05-CARD-09",
+        "VOC-A1-05-CARD-10",
+        "VOC-A2-05-CARD-01",
+        "VOC-A2-05-CARD-02",
+        "VOC-A2-05-CARD-03",
+        "VOC-A2-05-CARD-04",
+        "VOC-A2-05-CARD-05",
+        "VOC-A2-05-CARD-06",
+        "VOC-A2-05-CARD-07",
+        "VOC-A2-05-CARD-08",
+        "VOC-A2-05-CARD-09",
+        "VOC-A2-05-CARD-10",
+        "VOC-A2-05-CARD-11"
+      ]
+    },
+    {
+      "title": "Leisure & hobbies",
+      "relatedGroups": [
+        "EXR-COM-08"
+      ],
+      "lessons": [
+        "VOC-A1-06"
+      ],
+      "cardIds": [
+        "VOC-A1-06-CARD-01",
+        "VOC-A1-06-CARD-02",
+        "VOC-A1-06-CARD-03",
+        "VOC-A1-06-CARD-04",
+        "VOC-A1-06-CARD-05",
+        "VOC-A1-06-CARD-06",
+        "VOC-A1-06-CARD-07",
+        "VOC-A1-06-CARD-08",
+        "VOC-A1-06-CARD-09"
+      ]
+    },
+    {
+      "title": "Shopping & services",
+      "relatedGroups": [
+        "EXR-COM-09"
+      ],
+      "lessons": [
+        "VOC-A2-03"
+      ],
+      "cardIds": [
+        "VOC-A2-03-CARD-01",
+        "VOC-A2-03-CARD-02",
+        "VOC-A2-03-CARD-03",
+        "VOC-A2-03-CARD-04",
+        "VOC-A2-03-CARD-05",
+        "VOC-A2-03-CARD-06",
+        "VOC-A2-03-CARD-07",
+        "VOC-A2-03-CARD-08",
+        "VOC-A2-03-CARD-09",
+        "VOC-A2-03-CARD-10",
+        "VOC-A2-03-CARD-11",
+        "VOC-A2-03-CARD-12"
+      ]
+    },
+    {
+      "title": "Feelings & relationships",
+      "relatedGroups": [
+        "EXR-COM-07"
+      ],
+      "lessons": [
+        "VOC-A2-04"
+      ],
+      "cardIds": [
+        "VOC-A2-04-CARD-01",
+        "VOC-A2-04-CARD-02",
+        "VOC-A2-04-CARD-03",
+        "VOC-A2-04-CARD-04",
+        "VOC-A2-04-CARD-05",
+        "VOC-A2-04-CARD-06",
+        "VOC-A2-04-CARD-07",
+        "VOC-A2-04-CARD-08",
+        "VOC-A2-04-CARD-09",
+        "VOC-A2-04-CARD-10",
+        "VOC-A2-04-CARD-11"
+      ]
+    },
+    {
+      "title": "Plans & decisions",
+      "relatedGroups": [
+        "EXR-COM-02",
+        "EXR-COM-07"
+      ],
+      "lessons": [
+        "VOC-A2-06",
+        "VOC-B1-03",
+        "VOC-B2-02"
+      ],
+      "cardIds": [
+        "VOC-A2-06-CARD-01",
+        "VOC-A2-06-CARD-02",
+        "VOC-A2-06-CARD-03",
+        "VOC-A2-06-CARD-04",
+        "VOC-A2-06-CARD-05",
+        "VOC-A2-06-CARD-06",
+        "VOC-A2-06-CARD-07",
+        "VOC-A2-06-CARD-08",
+        "VOC-A2-06-CARD-09",
+        "VOC-A2-06-CARD-10",
+        "VOC-A2-06-CARD-11",
+        "VOC-B1-03-CARD-01",
+        "VOC-B1-03-CARD-02",
+        "VOC-B1-03-CARD-03",
+        "VOC-B1-03-CARD-04",
+        "VOC-B1-03-CARD-05",
+        "VOC-B1-03-CARD-06",
+        "VOC-B1-03-CARD-07",
+        "VOC-B1-03-CARD-08",
+        "VOC-B1-03-CARD-09",
+        "VOC-B1-03-CARD-10",
+        "VOC-B1-03-CARD-11",
+        "VOC-B2-02-CARD-01",
+        "VOC-B2-02-CARD-02",
+        "VOC-B2-02-CARD-03",
+        "VOC-B2-02-CARD-04",
+        "VOC-B2-02-CARD-05",
+        "VOC-B2-02-CARD-06",
+        "VOC-B2-02-CARD-07",
+        "VOC-B2-02-CARD-08",
+        "VOC-B2-02-CARD-09",
+        "VOC-B2-02-CARD-10",
+        "VOC-B2-02-CARD-11",
+        "VOC-B2-02-CARD-12"
+      ]
+    },
+    {
+      "title": "Environment",
+      "relatedGroups": [
+        "EXR-COM-05"
+      ],
+      "lessons": [
+        "VOC-B1-01",
+        "VOC-B1-07"
+      ],
+      "cardIds": [
+        "VOC-B1-01-CARD-01",
+        "VOC-B1-01-CARD-02",
+        "VOC-B1-01-CARD-03",
+        "VOC-B1-01-CARD-04",
+        "VOC-B1-01-CARD-05",
+        "VOC-B1-01-CARD-06",
+        "VOC-B1-01-CARD-07",
+        "VOC-B1-01-CARD-08",
+        "VOC-B1-01-CARD-09",
+        "VOC-B1-01-CARD-10",
+        "VOC-B1-07-CARD-01",
+        "VOC-B1-07-CARD-02",
+        "VOC-B1-07-CARD-03",
+        "VOC-B1-07-CARD-04",
+        "VOC-B1-07-CARD-05",
+        "VOC-B1-07-CARD-06",
+        "VOC-B1-07-CARD-07",
+        "VOC-B1-07-CARD-08",
+        "VOC-B1-07-CARD-09",
+        "VOC-B1-07-CARD-10",
+        "VOC-B1-07-CARD-11",
+        "VOC-B1-07-CARD-12",
+        "VOC-B1-07-CARD-13",
+        "VOC-B1-07-CARD-14"
+      ]
+    },
+    {
+      "title": "Evidence, research & phenomena",
+      "relatedGroups": [
+        "EXR-COM-10"
+      ],
+      "lessons": [
+        "VOC-B1-04",
+        "VOC-B2-01",
+        "VOC-C1-01",
+        "VOC-C1-04"
+      ],
+      "cardIds": [
+        "VOC-B1-04-CARD-01",
+        "VOC-B1-04-CARD-02",
+        "VOC-B1-04-CARD-03",
+        "VOC-B1-04-CARD-04",
+        "VOC-B1-04-CARD-05",
+        "VOC-B1-04-CARD-06",
+        "VOC-B1-04-CARD-07",
+        "VOC-B1-04-CARD-08",
+        "VOC-B1-04-CARD-09",
+        "VOC-B1-04-CARD-10",
+        "VOC-B1-04-CARD-11",
+        "VOC-B2-01-CARD-01",
+        "VOC-B2-01-CARD-02",
+        "VOC-B2-01-CARD-03",
+        "VOC-B2-01-CARD-04",
+        "VOC-B2-01-CARD-05",
+        "VOC-B2-01-CARD-06",
+        "VOC-B2-01-CARD-07",
+        "VOC-B2-01-CARD-08",
+        "VOC-B2-01-CARD-09",
+        "VOC-B2-01-CARD-10",
+        "VOC-B2-01-CARD-11",
+        "VOC-B2-01-CARD-12",
+        "VOC-C1-01-CARD-01",
+        "VOC-C1-01-CARD-02",
+        "VOC-C1-01-CARD-03",
+        "VOC-C1-01-CARD-04",
+        "VOC-C1-01-CARD-05",
+        "VOC-C1-01-CARD-06",
+        "VOC-C1-01-CARD-07",
+        "VOC-C1-01-CARD-08",
+        "VOC-C1-01-CARD-09",
+        "VOC-C1-04-CARD-01",
+        "VOC-C1-04-CARD-02",
+        "VOC-C1-04-CARD-03",
+        "VOC-C1-04-CARD-04",
+        "VOC-C1-04-CARD-05",
+        "VOC-C1-04-CARD-06",
+        "VOC-C1-04-CARD-07",
+        "VOC-C1-04-CARD-08",
+        "VOC-C1-04-CARD-09"
+      ]
+    },
+    {
+      "title": "Communication, register & nuance",
+      "relatedGroups": [
+        "EXR-COM-01",
+        "EXR-COM-07",
+        "EXR-COM-08"
+      ],
+      "lessons": [
+        "VOC-B2-03",
+        "VOC-C1-02",
+        "VOC-C1-03",
+        "VOC-C2-01",
+        "VOC-C2-02",
+        "VOC-C2-03"
+      ],
+      "cardIds": [
+        "VOC-B2-03-CARD-01",
+        "VOC-B2-03-CARD-02",
+        "VOC-B2-03-CARD-03",
+        "VOC-B2-03-CARD-04",
+        "VOC-B2-03-CARD-05",
+        "VOC-B2-03-CARD-06",
+        "VOC-B2-03-CARD-07",
+        "VOC-B2-03-CARD-08",
+        "VOC-B2-03-CARD-09",
+        "VOC-B2-03-CARD-10",
+        "VOC-B2-03-CARD-11",
+        "VOC-B2-03-CARD-12",
+        "VOC-C1-02-CARD-01",
+        "VOC-C1-02-CARD-02",
+        "VOC-C1-02-CARD-03",
+        "VOC-C1-02-CARD-04",
+        "VOC-C1-02-CARD-05",
+        "VOC-C1-02-CARD-06",
+        "VOC-C1-02-CARD-07",
+        "VOC-C1-02-CARD-08",
+        "VOC-C1-02-CARD-09",
+        "VOC-C1-03-CARD-01",
+        "VOC-C1-03-CARD-02",
+        "VOC-C1-03-CARD-03",
+        "VOC-C1-03-CARD-04",
+        "VOC-C1-03-CARD-05",
+        "VOC-C1-03-CARD-06",
+        "VOC-C1-03-CARD-07",
+        "VOC-C1-03-CARD-08",
+        "VOC-C1-03-CARD-09",
+        "VOC-C1-03-CARD-10",
+        "VOC-C2-01-CARD-01",
+        "VOC-C2-01-CARD-02",
+        "VOC-C2-01-CARD-03",
+        "VOC-C2-01-CARD-04",
+        "VOC-C2-01-CARD-05",
+        "VOC-C2-01-CARD-06",
+        "VOC-C2-01-CARD-07",
+        "VOC-C2-01-CARD-08",
+        "VOC-C2-01-CARD-09",
+        "VOC-C2-01-CARD-10",
+        "VOC-C2-01-CARD-11",
+        "VOC-C2-01-CARD-12",
+        "VOC-C2-01-CARD-13",
+        "VOC-C2-01-CARD-14",
+        "VOC-C2-02-CARD-01",
+        "VOC-C2-02-CARD-02",
+        "VOC-C2-02-CARD-03",
+        "VOC-C2-02-CARD-04",
+        "VOC-C2-02-CARD-05",
+        "VOC-C2-02-CARD-06",
+        "VOC-C2-02-CARD-07",
+        "VOC-C2-02-CARD-08",
+        "VOC-C2-02-CARD-09",
+        "VOC-C2-03-CARD-01",
+        "VOC-C2-03-CARD-02",
+        "VOC-C2-03-CARD-03",
+        "VOC-C2-03-CARD-04",
+        "VOC-C2-03-CARD-05",
+        "VOC-C2-03-CARD-06",
+        "VOC-C2-03-CARD-07",
+        "VOC-C2-03-CARD-08"
+      ]
+    },
+    {
+      "title": "Argument & reasoning",
+      "relatedGroups": [
+        "EXR-COM-01",
+        "EXR-COM-11"
+      ],
+      "lessons": [
+        "VOC-B1-06",
+        "VOC-B2-04"
+      ],
+      "cardIds": [
+        "VOC-B1-06-CARD-01",
+        "VOC-B1-06-CARD-02",
+        "VOC-B1-06-CARD-03",
+        "VOC-B1-06-CARD-04",
+        "VOC-B1-06-CARD-05",
+        "VOC-B1-06-CARD-06",
+        "VOC-B1-06-CARD-07",
+        "VOC-B1-06-CARD-08",
+        "VOC-B1-06-CARD-09",
+        "VOC-B1-06-CARD-10",
+        "VOC-B1-06-CARD-11",
+        "VOC-B2-04-CARD-01",
+        "VOC-B2-04-CARD-02",
+        "VOC-B2-04-CARD-03",
+        "VOC-B2-04-CARD-04",
+        "VOC-B2-04-CARD-05",
+        "VOC-B2-04-CARD-06",
+        "VOC-B2-04-CARD-07",
+        "VOC-B2-04-CARD-08",
+        "VOC-B2-04-CARD-09",
+        "VOC-B2-04-CARD-10",
+        "VOC-B2-04-CARD-11",
+        "VOC-B2-04-CARD-12"
+      ]
+    },
+    {
+      "title": "Creative processes",
+      "relatedGroups": [
+        "EXR-COM-08"
+      ],
+      "lessons": [
+        "VOC-B2-05"
+      ],
+      "cardIds": [
+        "VOC-B2-05-CARD-01",
+        "VOC-B2-05-CARD-02",
+        "VOC-B2-05-CARD-03",
+        "VOC-B2-05-CARD-04",
+        "VOC-B2-05-CARD-05",
+        "VOC-B2-05-CARD-06",
+        "VOC-B2-05-CARD-07",
+        "VOC-B2-05-CARD-08",
+        "VOC-B2-05-CARD-09"
+      ]
+    }
+  ],
+  "grammarIndex": {
+    "GRA-A1-01": [
+      "REF-R3B02-GRM-01"
+    ],
+    "GRA-A1-02": [],
+    "GRA-A1-03": [
+      "REF2-FRQ-001",
+      "REF2-FRQ-002",
+      "REF2-FRQ-003",
+      "REF2-FRQ-004",
+      "REF2-FRQ-008",
+      "REF-R3B01-CON-01"
+    ],
+    "GRA-A1-04": [
+      "REF2-GRM-007"
+    ],
+    "GRA-A1-05": [
+      "REF-R3B02-GRM-01"
+    ],
+    "GRA-A1-06": [],
+    "GRA-A1-07": [
+      "REF2-GRM-014"
+    ],
+    "GRA-A1-08": [
+      "REF2-GRM-020"
+    ],
+    "GRA-A1-09": [],
+    "GRA-A1-10": [],
+    "GRA-A1-11": [],
+    "GRA-A1-12": [],
+    "GRA-A1-13": [
+      "REF-R3B02-GRM-02"
+    ],
+    "GRA-A1-14": [],
+    "GRA-A1-15": [
+      "REF2-GRM-007",
+      "REF2-GRM-008"
+    ],
+    "GRA-A2-01": [
+      "REF2-GRM-001"
+    ],
+    "GRA-A2-02": [],
+    "GRA-A2-03": [
+      "REF2-GRM-009",
+      "REF-MIS-01"
+    ],
+    "GRA-A2-04": [
+      "REF2-GRM-017"
+    ],
+    "GRA-A2-05": [
+      "REF2-GRM-005"
+    ],
+    "GRA-A2-06": [
+      "REF2-GRM-012",
+      "REF2-GRM-013"
+    ],
+    "GRA-A2-07": [
+      "REF2-GRM-001"
+    ],
+    "GRA-A2-08": [
+      "REF2-GRM-003"
+    ],
+    "GRA-A2-09": [
+      "REF2-GRM-002"
+    ],
+    "GRA-A2-10": [],
+    "GRA-A2-11": [
+      "REF2-GRM-005",
+      "REF2-GRM-006"
+    ],
+    "GRA-A2-12": [
+      "REF2-GRM-012",
+      "REF2-GRM-013"
+    ],
+    "GRA-A2-13": [],
+    "GRA-A2-14": [
+      "REF2-GRM-015"
+    ],
+    "GRA-A2-15": [
+      "REF2-GRM-018"
+    ],
+    "GRA-A2-16": [
+      "REF2-GRM-019"
+    ],
+    "GRA-A2-17": [],
+    "GRA-A2-18": [
+      "REF-R3B02-GRM-03"
+    ],
+    "GRA-A2-19": [
+      "REF-R3B02-GRM-04",
+      "REF-R3B02-GRM-05"
+    ],
+    "GRA-A2-20": [
+      "REF2-GRM-010",
+      "REF2-GRM-011"
+    ],
+    "GRA-A2-21": [
+      "REF4-DEG-001",
+      "REF4-DEG-002",
+      "REF4-DEG-003",
+      "REF4-DEG-010"
+    ],
+    "GRA-A2-22": [
+      "REF-R3B01-GRM-01",
+      "REF-R3B01-GRM-02",
+      "REF-MIS-02",
+      "REF-R3B02-CON-01"
+    ],
+    "GRA-A2-23": [],
+    "GRA-A2-24": [
+      "REF4-PRE-003"
+    ],
+    "GRA-A2-25": [
+      "REF-R3B02-GRM-06"
+    ],
+    "GRA-B1-01": [
+      "REF2-GRM-002",
+      "REF-MIS-02"
+    ],
+    "GRA-B1-02": [
+      "REF2-GRM-004",
+      "REF-MIS-02"
+    ],
+    "GRA-B1-03": [],
+    "GRA-B1-04": [
+      "REF4-PRE-010"
+    ],
+    "GRA-B1-05": [],
+    "GRA-B1-06": [
+      "REF2-GRM-016"
+    ],
+    "GRA-B1-07": [],
+    "GRA-B1-08": [],
+    "GRA-B1-09": [
+      "REF2-GRM-020"
+    ],
+    "GRA-B1-10": [
+      "REF2-GRM-019"
+    ],
+    "GRA-B1-11": [
+      "REF2-GRM-018"
+    ],
+    "GRA-B1-12": [
+      "REF2-GRM-020"
+    ],
+    "GRA-B1-13": [
+      "REF4-PRE-010",
+      "REF4-PRE-009"
+    ],
+    "GRA-B1-14": [
+      "REF-R3B01-PHR-01",
+      "REF-R3B01-PHR-02",
+      "REF-R3B01-PHR-03",
+      "REF-R3B01-PHR-05",
+      "REF-R3B01-PHR-08",
+      "REF-R3B02-PHR-01",
+      "REF-R3B02-PHR-02",
+      "REF-R3B02-PHR-03",
+      "REF-R3B02-PHR-04",
+      "REF-R3B02-PHR-06",
+      "REF-R3B02-PHR-07",
+      "REF-R3B02-PHR-08"
+    ],
+    "GRA-B1-15": [
+      "REF2-LNK-036",
+      "REF2-LNK-037",
+      "REF-R3B02-GRM-07"
+    ],
+    "GRA-B1-16": [],
+    "GRA-B1-17": [
+      "REF2-LNK-002",
+      "REF2-LNK-003",
+      "REF2-LNK-027",
+      "REF-R3B02-GRM-08"
+    ],
+    "GRA-B1-18": [
+      "REF-R3B02-GRM-09"
+    ],
+    "GRA-B1-19": [
+      "REF4-PRE-002",
+      "REF4-PRE-004",
+      "REF4-PRE-006",
+      "REF4-PRE-007"
+    ],
+    "GRA-B1-20": [
+      "REF-R3B01-GRM-03",
+      "REF-R3B01-GRM-04",
+      "REF-R3B01-GRM-05",
+      "REF-R3B01-GRM-06"
+    ],
+    "GRA-B2-01": [],
+    "GRA-B2-02": [],
+    "GRA-B2-03": [
+      "REF2-GRM-004"
+    ],
+    "GRA-B2-04": [],
+    "GRA-B2-05": [
+      "REF-R3B02-GRM-10"
+    ],
+    "GRA-B2-06": [
+      "REF-R3B01-GRM-08",
+      "REF-R3B02-STA-01"
+    ],
+    "GRA-B2-07": [
+      "REF-R3B01-GRM-07",
+      "REF2-GRM-010"
+    ],
+    "GRA-B2-08": [
+      "REF-R3B02-GRM-05"
+    ],
+    "GRA-C1-01": [
+      "REF4-DEG-008",
+      "REF4-WFN-003"
+    ],
+    "GRA-C1-02": [
+      "REF4-WFN-003",
+      "REF2-LNK-037"
+    ],
+    "GRA-C1-03": [],
+    "GRA-C1-04": [],
+    "GRA-C1-05": [
+      "REF4-WFN-003",
+      "REF-R3B02-STA-01",
+      "REF-R3B02-STA-02"
+    ],
+    "GRA-C1-06": [
+      "REF4-DEG-008",
+      "REF-R3B02-GRM-11"
+    ],
+    "GRA-C2-01": [],
+    "GRA-C2-02": []
+  }
+}

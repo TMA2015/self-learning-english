@@ -105,7 +105,7 @@ const player=read('app/foundation.tsx');
 const css=read('app/globals.css');
 assert(ui.includes("foundationRequest<Catalog>('/api/foundation')")&&ui.includes('catalog?.imported'),
  'Links grounded in live/local imported catalog, not optimistic hardcoded data');
-assert(ui.includes('openLesson(linked.id,e.skill)'),'Linked lesson IDs must come from real catalog');
+assert(ui.includes('catalog.lessons.filter(l=>(e.lessonIds??[]).includes(l.id)&&!!l.title)')&&ui.includes('openLesson(linked.id,linked.module)'),'Linked lesson IDs and module must come from the actual catalog and reviewed links');
 assert(home.includes('key:"reference",label:"Reference Library"'),'Existing sidebar integration');
 assert(home.includes('await navigateRoute({view:skill as View,lessonId:id')&&home.includes('navigationGate.current(next.view,confirmLeave'),
  'Full navigation guard before any canonical lesson jump');
