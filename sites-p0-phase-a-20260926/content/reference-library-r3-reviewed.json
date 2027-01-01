@@ -6,7 +6,10 @@
     "B01_verdict": "d9a87fc89f30a818096678831ec4a86c4ed056a7b81e45771d4f3aed5a0dddda",
     "B02_packet": "e18ba1d1f5e6efc233d4e54aa96e81b67128438dd697e557fdabc61a1d0fc633",
     "B02_verdict": "eb7875c2da705849ad4afa57eea8f71aadc90eb36d97e89c8bbfff1162941bc6",
-    "result": "PASS — 67 ADD / 1 LINK; source card views only"
+    "result": "PASS — 67 ADD / 1 LINK; source card views only",
+    "B03_packet": "76a30ce171e9ebafbb3b0c4c91d879cfee6492babfe9ab311b4d3f29d7691491",
+    "B03_verdict": "83ff37b894fa31810537b75dc3583fa4aca5f6fb77a246866ea135354a9405c7",
+    "B03_result": "PASS — 24 ADD / 7 communication collections / 41 pointer placements; zero evidence"
   },
   "entries": [
     {
@@ -1344,6 +1347,505 @@
       "relatedIds": [],
       "evidence_weight": 0,
       "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-01",
+      "workKey": "B03-PRON",
+      "kind": "grammar_comparisons",
+      "level": "A1",
+      "term": "Subject, object and possessive pronouns",
+      "meaning": "Subject pronouns act as subjects; object pronouns follow verbs or prepositions in object position. Possessive determiners go before a noun; possessive pronouns stand in place of a noun phrase.",
+      "pattern_or_procedure": "I/me/my/mine; you/you/your/yours; he/him/his/his; she/her/her/hers; it/it/its/—; we/us/our/ours; they/them/their/theirs.",
+      "example": "She lent me her ruler. This blue ruler is mine.",
+      "note": "Do not put a noun after mine or yours. Its shows possession; it’s means it is or it has. No normal standalone possessive pronoun its.",
+      "vi": "Đại từ chủ ngữ, tân ngữ; từ sở hữu đứng trước danh từ và đại từ sở hữu thay cụm danh từ.",
+      "anchors": [
+        "GRA-A1-02",
+        "GRA-A1-10"
+      ],
+      "relatedIds": [
+        "REF-R3B02-GRM-05"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-PRE-01",
+      "workKey": "B03-PLACE",
+      "kind": "preposition_patterns",
+      "level": "A1",
+      "term": "in / on / under; next to / between",
+      "meaning": "Describe an object's physical position relative to another object.",
+      "pattern_or_procedure": "in = inside; on = on a surface; under = below; next to = beside; between = in the space separating reference points; in front of / behind = front/back.",
+      "example": "The key is in the bowl. The note is under the bowl. The bowl is between two cups.",
+      "note": "These are basic physical uses, not every use of the prepositions.",
+      "vi": "Giới từ vị trí: trong, trên, dưới, bên cạnh, ở giữa, phía trước, phía sau.",
+      "anchors": [
+        "GRA-A1-06",
+        "GRA-A2-24"
+      ],
+      "relatedIds": [
+        "REF4-PRE-003"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-02",
+      "workKey": "B03-DEMO",
+      "kind": "grammar_comparisons",
+      "level": "A1",
+      "term": "this / that / these / those",
+      "meaning": "Point to one or more things; choice reflects distance or the speaker's viewpoint.",
+      "pattern_or_procedure": "Near: this + singular / these + plural. Farther: that + singular / those + plural. They can stand without a noun.",
+      "example": "This sketch here is mine. Those sketches over there are yours.",
+      "note": "Not these sketch; use these sketches or this sketch.",
+      "vi": "This/that cho số ít, these/those cho số nhiều; chọn theo khoảng cách trong ngữ cảnh.",
+      "anchors": [
+        "GRA-A1-09"
+      ],
+      "relatedIds": [
+        "REF-R3B02-GRM-05"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-03",
+      "workKey": "B03-IMP",
+      "kind": "grammar_comparisons",
+      "level": "A1",
+      "term": "Positive and negative imperatives",
+      "meaning": "Give an instruction, direction or simple request.",
+      "pattern_or_procedure": "Base verb; don’t + base verb; please + base verb or base verb ... please.",
+      "example": "Please fold the map. Don't put it in the wet bag.",
+      "note": "Not don't folding. Please softens a request, but tone and context matter.",
+      "vi": "Mệnh lệnh: động từ nguyên thể; phủ định dùng don't + nguyên thể.",
+      "anchors": [
+        "GRA-A1-11"
+      ],
+      "relatedIds": [
+        "REF2-GRM-014"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-PRE-02",
+      "workKey": "B03-TIME",
+      "kind": "preposition_patterns",
+      "level": "A1",
+      "term": "at / on / in (time)",
+      "meaning": "Choose the preposition for a clock time, day/date or longer period.",
+      "pattern_or_procedure": "at 6:30 / at night; on Thursday / on 12 May; in June / in 2028 / in the afternoon. On Thursday afternoon.",
+      "example": "The rehearsal is on Wednesday at 4:15 in the afternoon.",
+      "note": "Usually no preposition before next Monday, last week, this morning or every Friday. Fixed expressions and regional variants exist.",
+      "vi": "At cho giờ; on cho ngày/ngày tháng; in cho tháng, năm, buổi; chú ý cụm cố định.",
+      "anchors": [
+        "GRA-A1-12",
+        "GRA-A2-22"
+      ],
+      "relatedIds": [
+        "REF-R3B01-GRM-01",
+        "REF-R3B01-GRM-02"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-04",
+      "workKey": "B03-DID",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "did / didn't vs was / were",
+      "meaning": "Use did for most past simple action-verb questions and negatives; past be forms its own questions and negatives.",
+      "pattern_or_procedure": "Did + subject + base verb? Subject didn't + base verb. Was/Were + subject ...? Subject wasn't/weren't ...",
+      "example": "Did the bus stop here? It didn't stop here. Was the stop crowded? No, it wasn't.",
+      "note": "Not did it stopped or did she was late. Positive action statements normally use the past form.",
+      "vi": "Did/didn't đi với động từ nguyên thể; was/were tự tạo câu hỏi và phủ định với be.",
+      "anchors": [
+        "GRA-A2-02"
+      ],
+      "relatedIds": [
+        "REF2-GRM-002",
+        "REF-R3B02-GRM-01"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-05",
+      "workKey": "B03-YET",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "just / already / yet (present perfect)",
+      "meaning": "Express a very recent event, something completed by now, or an expected event not completed or confirmed.",
+      "pattern_or_procedure": "have/has + just/already + past participle; yet commonly at the end of present-perfect questions and negatives.",
+      "example": "I've just arrived. They've already opened the hall. Has the band arrived yet?",
+      "note": "Already can appear in questions, often with surprise. These are common patterns, not rules excluding all other tenses or positions.",
+      "vi": "Just: vừa mới; already: đã rồi; yet: đã/chưa tính đến thời điểm nói.",
+      "anchors": [
+        "GRA-A2-10"
+      ],
+      "relatedIds": [
+        "REF2-GRM-002"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-06",
+      "workKey": "B03-POSS",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "may / might / could (possibility)",
+      "meaning": "Say that a present or future situation is possible without claiming certainty.",
+      "pattern_or_procedure": "may/might/could + base verb; may not / might not + base verb for negative possibility.",
+      "example": "The hall could be busy tomorrow. The poster might not be ready.",
+      "note": "Do not assign fixed confidence percentages. May not can express prohibition in other contexts.",
+      "vi": "May/might/could diễn tả khả năng chưa chắc chắn; không có tỉ lệ xác suất cố định.",
+      "anchors": [
+        "GRA-A2-13",
+        "GRA-B1-05"
+      ],
+      "relatedIds": [
+        "REF2-GRM-014"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-07",
+      "workKey": "B03-DEDUC",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "must / might / can't (deduction)",
+      "meaning": "Use evidence to express a strong positive, possible or strong negative conclusion about now. For earlier events, use a perfect infinitive.",
+      "pattern_or_procedure": "B1 present: must/might/could/can't + base verb. B2 extension, earlier events: must/might/could/can't + have + past participle.",
+      "example": "The doors are locked and the sign says the hall closes at six. It must be closed now. The caretaker might have locked it early.",
+      "note": "Deduction is not proof. Distinguish must for obligation from must for deduction; earlier deductions are an extension toward B2.",
+      "vi": "Suy luận theo chứng cứ: kết luận mạnh, khả năng, kết luận phủ định mạnh; have + phân từ chỉ sự việc trước đó.",
+      "anchors": [
+        "GRA-B1-05",
+        "GRA-B2-01"
+      ],
+      "relatedIds": [
+        "REF2-GRM-012",
+        "REF-R3B02-STA-01"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-08",
+      "workKey": "B03-PAST",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "Past perfect vs past simple",
+      "meaning": "Mark an event or situation before a later past reference point; past simple normally moves a narrative forward.",
+      "pattern_or_procedure": "Earlier: had + past participle. Later: past simple. Use past perfect where earlier order needs establishing.",
+      "example": "When the volunteer arrived, the team had moved the chairs. She opened the door and switched on the lights.",
+      "note": "Do not use past perfect mechanically for every earlier event. Context and time words may already establish order.",
+      "vi": "Quá khứ hoàn thành làm rõ sự việc trước mốc quá khứ; quá khứ đơn kể bước tiếp theo.",
+      "anchors": [
+        "GRA-B1-03",
+        "GRA-B2-03"
+      ],
+      "relatedIds": [
+        "REF2-GRM-002",
+        "REF2-GRM-004"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-09",
+      "workKey": "B03-WISH",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "wish / if only (present situation)",
+      "meaning": "Express a wish that a present situation were different; if only can make the feeling stronger.",
+      "pattern_or_procedure": "wish/if only + past form; wish + could + base verb for a desired present ability or possibility.",
+      "example": "I wish my desk were larger. If only we had another chair! I wish I could stay longer.",
+      "note": "The past form here indicates unreality, not past time. Was is common in informal singular contexts; were is also used. Past regret has a different pattern.",
+      "vi": "Ước điều ở hiện tại khác đi; if only nhấn mạnh hơn; wish + could cho khả năng mong muốn.",
+      "anchors": [
+        "GRA-B1-07"
+      ],
+      "relatedIds": [
+        "REF2-GRM-016"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-10",
+      "workKey": "B03-PASS",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "Active vs simple passive",
+      "meaning": "Choose active for the doer or passive for the receiver/action when that focus is appropriate.",
+      "pattern_or_procedure": "Active: subject + verb + object. Passive: receiver + am/is/are or was/were + past participle (+ by + agent if relevant).",
+      "example": "The caretaker checks the doors each evening. The doors are checked each evening. Yesterday they were checked by a volunteer.",
+      "note": "Keep the agent if responsibility matters. Not every verb or intended meaning permits a natural passive.",
+      "vi": "Chủ động nêu người thực hiện; bị động nêu đối tượng chịu tác động; giữ tác nhân khi cần.",
+      "anchors": [
+        "GRA-B1-08",
+        "GRA-B1-16"
+      ],
+      "relatedIds": [
+        "REF-R3B02-GRM-10"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-11",
+      "workKey": "B03-BEEN",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "been vs being in passive forms",
+      "meaning": "Keep time, aspect and modality while focusing on the receiver of an action.",
+      "pattern_or_procedure": "Modal: must be checked. Perfect: has/had been checked. Progressive: is/was being checked. Infinitive: to be checked.",
+      "example": "The parcel has been labelled. The second parcel is being labelled. Both must be checked before collection.",
+      "note": "Been marks the perfect; being marks progressive passive here. Do not omit the main past participle.",
+      "vi": "Been trong bị động hoàn thành; being trong bị động tiếp diễn; be sau động từ tình thái.",
+      "anchors": [
+        "GRA-B1-16"
+      ],
+      "relatedIds": [
+        "REF-R3B02-GRM-10",
+        "REF-R3B01-GRM-08"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-12",
+      "workKey": "B03-COND",
+      "kind": "grammar_comparisons",
+      "level": "B2",
+      "term": "Third vs mixed conditionals",
+      "meaning": "Distinguish an imagined earlier consequence from an imagined present consequence of an unreal earlier condition.",
+      "pattern_or_procedure": "If + had + past participle, would/could/might have + past participle (earlier outcome); if + had + past participle, would/could/might + base verb (present outcome).",
+      "example": "If we had booked the studio yesterday, we might have rehearsed then. If we had booked it for the whole month, we could use it now.",
+      "note": "Hypothetical relationships are not evidence that an outcome was inevitable. Other mixed patterns also exist.",
+      "vi": "Điều kiện loại ba nói kết quả giả định quá khứ; hỗn hợp quá khứ–hiện tại nói hệ quả giả định hiện nay.",
+      "anchors": [
+        "GRA-B2-02"
+      ],
+      "relatedIds": [
+        "REF2-GRM-016",
+        "REF2-GRM-015"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-13",
+      "workKey": "B03-RED",
+      "kind": "grammar_comparisons",
+      "level": "B2",
+      "term": "Reduced relative vs adverbial participle clause",
+      "meaning": "A reduced relative modifies a noun; an adverbial participle clause adds a circumstance, usually sharing the main-clause subject.",
+      "pattern_or_procedure": "The boxes stored upstairs = boxes that are/were stored upstairs, as context permits. Having checked the labels, the assistant put them away (same subject).",
+      "example": "The volunteers waiting by the gate entered first. Having signed the list, they collected their badges.",
+      "note": "Avoid a dangling subject: “Having signed the list, the badges were collected” wrongly implies the badges signed it. Retain a full clause if time or concession would become unclear.",
+      "vi": "Mệnh đề rút gọn bổ nghĩa danh từ khác với mệnh đề phân từ trạng ngữ; tránh chủ ngữ lơ lửng.",
+      "anchors": [
+        "GRA-B2-04",
+        "GRA-C2-02"
+      ],
+      "relatedIds": [
+        "REF2-GRM-019"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-14",
+      "workKey": "B03-INV",
+      "kind": "grammar_comparisons",
+      "level": "C1",
+      "term": "Negative and restrictive inversion",
+      "meaning": "Formal fronting of certain negative or restrictive adverbials can foreground emphasis and trigger auxiliary–subject order in the main clause.",
+      "pattern_or_procedure": "Never + auxiliary + subject ...; Only after + time/clause + auxiliary + subject ...; use do-support when required. No inversion when only modifies the subject.",
+      "example": "Only after the inspection did the librarian reopen the room. Only the librarian could reopen it.",
+      "note": "Do not invert inside the subordinate time clause. Marked emphasis must not change scope or exaggerate a fact.",
+      "vi": "Đảo trợ động từ–chủ ngữ sau trạng ngữ phủ định/hạn định được đưa đầu câu; không đảo khi only bổ nghĩa chủ ngữ.",
+      "anchors": [
+        "GRA-C1-03"
+      ],
+      "relatedIds": [
+        "REF4-DEG-008"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-15",
+      "workKey": "B03-NOM",
+      "kind": "grammar_comparisons",
+      "level": "C1",
+      "term": "Nominalisation vs a full clause",
+      "meaning": "A noun phrase can carry established information forward; a full clause often makes actor, time and claim status clearer.",
+      "pattern_or_procedure": "Verb clause → related noun phrase where meaning survives; use by/of or a clause to specify roles; retain proposed/reported if needed.",
+      "example": "The curator inspected the display. This inspection revealed a loose panel. The proposed inspection is not an inspection that has already taken place.",
+      "note": "Do not treat a proposal or hypothesis as a completed event; avoid modifiers with unclear attachment.",
+      "vi": "Danh hóa giúp liên kết ý, nhưng cần giữ người thực hiện, thời điểm và trạng thái thông tin.",
+      "anchors": [
+        "GRA-C1-04",
+        "GRA-C2-01"
+      ],
+      "relatedIds": [
+        "REF-R3B01-GRM-08"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-16",
+      "workKey": "B03-ADJ",
+      "kind": "grammar_comparisons",
+      "level": "A1",
+      "term": "Adjective before noun vs after be",
+      "meaning": "Describe people and things; adjectives do not take a plural ending in these uses.",
+      "pattern_or_procedure": "adjective + noun; subject + be + adjective. Size commonly precedes colour in neutral combinations.",
+      "example": "A small green bag. Two small green bags. The bags are green.",
+      "note": "Not greens bags. Size-before-colour is a common order, not an exhaustive adjective-order rule.",
+      "vi": "Tính từ trước danh từ hoặc sau be; không chia số nhiều; kích thước thường đứng trước màu sắc.",
+      "anchors": [
+        "GRA-A1-14"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-17",
+      "workKey": "B03-FEEL",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "-ed feeling vs -ing cause",
+      "meaning": "Many paired adjectives use -ed for how someone feels and -ing for what causes that feeling.",
+      "pattern_or_procedure": "bored/boring; interested/interesting; excited/exciting. The noun described determines the intended meaning.",
+      "example": "The children were excited about the trip. The trip sounded exciting.",
+      "note": "A person can be boring if they cause boredom. Not a universal rule for all adjectives.",
+      "vi": "Nhiều cặp tính từ -ed chỉ cảm giác, -ing chỉ tác nhân gây cảm giác.",
+      "anchors": [
+        "GRA-A2-17"
+      ],
+      "relatedIds": [
+        "REF4-PRE-001"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-18",
+      "workKey": "B03-ADV",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "Adjective after linking verb vs manner adverb",
+      "meaning": "An adjective describes the subject after a linking verb; a manner adverb describes how an action is performed.",
+      "pattern_or_procedure": "look/sound/feel + adjective in linking uses; action verb + manner adverb.",
+      "example": "The room looks bright. She spoke quietly. He looked carefully at the label.",
+      "note": "Look can be an action verb too. Not all adverbs end in -ly; some -ly words are adjectives.",
+      "vi": "Sau động từ nối dùng tính từ tả chủ ngữ; trạng từ chỉ cách thực hiện hành động.",
+      "anchors": [
+        "GRA-A2-17"
+      ],
+      "relatedIds": [
+        "REF4-DEG-007"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-19",
+      "workKey": "B03-SELF",
+      "kind": "grammar_comparisons",
+      "level": "A2",
+      "term": "Reflexive pronouns: myself / yourself / themselves",
+      "meaning": "Use a reflexive when subject and object refer to the same participant; by + reflexive can mean alone or without help.",
+      "pattern_or_procedure": "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves; by + reflexive; emphatic reflexive after the noun/pronoun or later.",
+      "example": "Mina taught herself a card trick. The twins made the decorations by themselves. I checked the list myself.",
+      "note": "Do not use myself merely as a more formal substitute for I/me. Compare She helped me and She helped herself.",
+      "vi": "Đại từ phản thân khi cùng người thực hiện và nhận tác động; by + phản thân chỉ tự mình; có thể dùng nhấn mạnh.",
+      "anchors": [
+        "GRA-A2-23",
+        "GRA-A1-10"
+      ],
+      "relatedIds": [],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-DEG-01",
+      "workKey": "B03-EQUAL",
+      "kind": "degree_expressions",
+      "level": "A2",
+      "term": "as ... as vs not as ... as",
+      "meaning": "Compare equality or lower degree on the same scale.",
+      "pattern_or_procedure": "as + adjective/adverb + as; not as + adjective/adverb + as.",
+      "example": "The blue case is as light as the grey one. The red case is not as light as the blue one.",
+      "note": "Use the base adjective/adverb: not as lighter as is incorrect. Comparison does not describe a cause.",
+      "vi": "So sánh bằng as…as và không bằng not as…as.",
+      "anchors": [
+        "GRA-A2-21"
+      ],
+      "relatedIds": [
+        "REF2-GRM-017",
+        "REF4-DEG-010"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-GRM-20",
+      "workKey": "B03-PHR",
+      "kind": "grammar_comparisons",
+      "level": "B1",
+      "term": "Separable vs inseparable multi-word verbs",
+      "meaning": "Learn the object pattern with each sense. A noun can occur on either side of some separable particles, but an object pronoun must go before that particle. Other expressions keep the object after the whole expression; some need no object.",
+      "pattern_or_procedure": "turn off the lamp / turn the lamp off / turn it off; look after the plants / look after them; the lights went out.",
+      "example": "Please put the folders away. Put them away before lunch. I'll look after the plants.",
+      "note": "Not put away them or look them after. Learn each meaning and pattern, not a universal rule for a particle.",
+      "vi": "Cụm động từ tách được: đại từ ở giữa; không tách: tân ngữ sau cả cụm; có cụm không cần tân ngữ.",
+      "anchors": [
+        "GRA-B1-14"
+      ],
+      "relatedIds": [
+        "REF3-PHR-001",
+        "REF-R3B01-PHR-01",
+        "REF-R3B01-PHR-04",
+        "VOC-B1-01-CARD-09"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "REF-R3B03-WFN-01",
+      "workKey": "B03-INVITE",
+      "kind": "writing_functions",
+      "level": "A1",
+      "term": "Would you like to ...? / How about ...?",
+      "meaning": "Invite someone to an activity or offer an option to discuss. Both can be used in friendly conversations and messages.",
+      "pattern_or_procedure": "Would you like to + base verb? How about + noun / -ing? Reply with acceptance, decline or an alternative.",
+      "example": "Would you like to visit the craft fair? How about going on Sunday instead? Sunday sounds good.",
+      "note": "How about to go is not the normal pattern. A suggestion is not an agreed plan until confirmed.",
+      "vi": "Mời ai bằng Would you like to…?; gợi ý bằng How about + danh từ/V-ing.",
+      "anchors": [
+        "SPE-A1-07",
+        "WRI-A1-02",
+        "WRI-A1-05"
+      ],
+      "relatedIds": [
+        "VOC-A2-06-CARD-05",
+        "REF4-WFN-004"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
     }
   ],
   "linkedCardSupplement": {
@@ -2216,7 +2718,9 @@
     "GRA-A1-01": [
       "REF-R3B02-GRM-01"
     ],
-    "GRA-A1-02": [],
+    "GRA-A1-02": [
+      "REF-R3B03-GRM-01"
+    ],
     "GRA-A1-03": [
       "REF2-FRQ-001",
       "REF2-FRQ-002",
@@ -2231,21 +2735,34 @@
     "GRA-A1-05": [
       "REF-R3B02-GRM-01"
     ],
-    "GRA-A1-06": [],
+    "GRA-A1-06": [
+      "REF-R3B03-PRE-01"
+    ],
     "GRA-A1-07": [
       "REF2-GRM-014"
     ],
     "GRA-A1-08": [
       "REF2-GRM-020"
     ],
-    "GRA-A1-09": [],
-    "GRA-A1-10": [],
-    "GRA-A1-11": [],
-    "GRA-A1-12": [],
+    "GRA-A1-09": [
+      "REF-R3B03-GRM-02"
+    ],
+    "GRA-A1-10": [
+      "REF-R3B03-GRM-01",
+      "REF-R3B03-GRM-19"
+    ],
+    "GRA-A1-11": [
+      "REF-R3B03-GRM-03"
+    ],
+    "GRA-A1-12": [
+      "REF-R3B03-PRE-02"
+    ],
     "GRA-A1-13": [
       "REF-R3B02-GRM-02"
     ],
-    "GRA-A1-14": [],
+    "GRA-A1-14": [
+      "REF-R3B03-GRM-16"
+    ],
     "GRA-A1-15": [
       "REF2-GRM-007",
       "REF2-GRM-008"
@@ -2253,7 +2770,9 @@
     "GRA-A2-01": [
       "REF2-GRM-001"
     ],
-    "GRA-A2-02": [],
+    "GRA-A2-02": [
+      "REF-R3B03-GRM-04"
+    ],
     "GRA-A2-03": [
       "REF2-GRM-009",
       "REF-MIS-01"
@@ -2277,7 +2796,9 @@
     "GRA-A2-09": [
       "REF2-GRM-002"
     ],
-    "GRA-A2-10": [],
+    "GRA-A2-10": [
+      "REF-R3B03-GRM-05"
+    ],
     "GRA-A2-11": [
       "REF2-GRM-005",
       "REF2-GRM-006"
@@ -2286,7 +2807,9 @@
       "REF2-GRM-012",
       "REF2-GRM-013"
     ],
-    "GRA-A2-13": [],
+    "GRA-A2-13": [
+      "REF-R3B03-GRM-06"
+    ],
     "GRA-A2-14": [
       "REF2-GRM-015"
     ],
@@ -2296,7 +2819,10 @@
     "GRA-A2-16": [
       "REF2-GRM-019"
     ],
-    "GRA-A2-17": [],
+    "GRA-A2-17": [
+      "REF-R3B03-GRM-17",
+      "REF-R3B03-GRM-18"
+    ],
     "GRA-A2-18": [
       "REF-R3B02-GRM-03"
     ],
@@ -2312,17 +2838,22 @@
       "REF4-DEG-001",
       "REF4-DEG-002",
       "REF4-DEG-003",
-      "REF4-DEG-010"
+      "REF4-DEG-010",
+      "REF-R3B03-DEG-01"
     ],
     "GRA-A2-22": [
       "REF-R3B01-GRM-01",
       "REF-R3B01-GRM-02",
       "REF-MIS-02",
-      "REF-R3B02-CON-01"
+      "REF-R3B02-CON-01",
+      "REF-R3B03-PRE-02"
     ],
-    "GRA-A2-23": [],
+    "GRA-A2-23": [
+      "REF-R3B03-GRM-19"
+    ],
     "GRA-A2-24": [
-      "REF4-PRE-003"
+      "REF4-PRE-003",
+      "REF-R3B03-PRE-01"
     ],
     "GRA-A2-25": [
       "REF-R3B02-GRM-06"
@@ -2335,16 +2866,25 @@
       "REF2-GRM-004",
       "REF-MIS-02"
     ],
-    "GRA-B1-03": [],
+    "GRA-B1-03": [
+      "REF-R3B03-GRM-08"
+    ],
     "GRA-B1-04": [
       "REF4-PRE-010"
     ],
-    "GRA-B1-05": [],
+    "GRA-B1-05": [
+      "REF-R3B03-GRM-06",
+      "REF-R3B03-GRM-07"
+    ],
     "GRA-B1-06": [
       "REF2-GRM-016"
     ],
-    "GRA-B1-07": [],
-    "GRA-B1-08": [],
+    "GRA-B1-07": [
+      "REF-R3B03-GRM-09"
+    ],
+    "GRA-B1-08": [
+      "REF-R3B03-GRM-10"
+    ],
     "GRA-B1-09": [
       "REF2-GRM-020"
     ],
@@ -2373,14 +2913,18 @@
       "REF-R3B02-PHR-04",
       "REF-R3B02-PHR-06",
       "REF-R3B02-PHR-07",
-      "REF-R3B02-PHR-08"
+      "REF-R3B02-PHR-08",
+      "REF-R3B03-GRM-20"
     ],
     "GRA-B1-15": [
       "REF2-LNK-036",
       "REF2-LNK-037",
       "REF-R3B02-GRM-07"
     ],
-    "GRA-B1-16": [],
+    "GRA-B1-16": [
+      "REF-R3B03-GRM-10",
+      "REF-R3B03-GRM-11"
+    ],
     "GRA-B1-17": [
       "REF2-LNK-002",
       "REF2-LNK-003",
@@ -2402,12 +2946,19 @@
       "REF-R3B01-GRM-05",
       "REF-R3B01-GRM-06"
     ],
-    "GRA-B2-01": [],
-    "GRA-B2-02": [],
-    "GRA-B2-03": [
-      "REF2-GRM-004"
+    "GRA-B2-01": [
+      "REF-R3B03-GRM-07"
     ],
-    "GRA-B2-04": [],
+    "GRA-B2-02": [
+      "REF-R3B03-GRM-12"
+    ],
+    "GRA-B2-03": [
+      "REF2-GRM-004",
+      "REF-R3B03-GRM-08"
+    ],
+    "GRA-B2-04": [
+      "REF-R3B03-GRM-13"
+    ],
     "GRA-B2-05": [
       "REF-R3B02-GRM-10"
     ],
@@ -2430,8 +2981,12 @@
       "REF4-WFN-003",
       "REF2-LNK-037"
     ],
-    "GRA-C1-03": [],
-    "GRA-C1-04": [],
+    "GRA-C1-03": [
+      "REF-R3B03-GRM-14"
+    ],
+    "GRA-C1-04": [
+      "REF-R3B03-GRM-15"
+    ],
     "GRA-C1-05": [
       "REF4-WFN-003",
       "REF-R3B02-STA-01",
@@ -2441,7 +2996,163 @@
       "REF4-DEG-008",
       "REF-R3B02-GRM-11"
     ],
-    "GRA-C2-01": [],
-    "GRA-C2-02": []
-  }
+    "GRA-C2-01": [
+      "REF-R3B03-GRM-15"
+    ],
+    "GRA-C2-02": [
+      "REF-R3B03-GRM-13"
+    ]
+  },
+  "communicationCollections": [
+    {
+      "id": "COMM-01",
+      "title": "Request an item and check a price",
+      "anchors": [
+        "SPE-A1-05",
+        "SPE-A2-03",
+        "WRI-A1-06",
+        "WRI-A2-08"
+      ],
+      "entryIds": [
+        "REF4-WFN-001",
+        "VOC-A1-05-CARD-08",
+        "VOC-A1-05-CARD-09",
+        "VOC-A1-05-CARD-10",
+        "VOC-A2-03-CARD-09",
+        "VOC-C1-02-CARD-01"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "COMM-02",
+      "title": "Ask for clarification and confirm",
+      "anchors": [
+        "SPE-A1-03",
+        "SPE-A1-06",
+        "SPE-A2-08",
+        "WRI-A1-07",
+        "WRI-A2-07"
+      ],
+      "entryIds": [
+        "REF4-WFN-002",
+        "VOC-A1-01-CARD-10",
+        "VOC-A1-03-CARD-12",
+        "EXR-COM-03-just-to-clarify",
+        "VOC-C1-02-CARD-04",
+        "VOC-C1-02-CARD-06"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "COMM-03",
+      "title": "Suggest, arrange and negotiate",
+      "anchors": [
+        "SPE-A1-07",
+        "SPE-B1-04",
+        "WRI-A1-02",
+        "WRI-A1-05",
+        "WRI-C1-06"
+      ],
+      "entryIds": [
+        "REF-R3B03-WFN-01",
+        "EXR-COM-07-could-we-split",
+        "VOC-A2-06-CARD-05",
+        "VOC-B1-03-CARD-02",
+        "VOC-A2-01-CARD-09",
+        "VOC-C2-02-CARD-04",
+        "VOC-C2-02-CARD-05"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "COMM-04",
+      "title": "Sequence events and explain a process",
+      "anchors": [
+        "SPE-A2-09",
+        "SPE-B1-08",
+        "SPE-B2-04",
+        "WRI-A2-10",
+        "WRI-B1-10"
+      ],
+      "entryIds": [
+        "REF2-LNK-010",
+        "REF2-LNK-042",
+        "REF2-LNK-011",
+        "REF2-GRM-003",
+        "REF-R3B03-GRM-08"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "COMM-05",
+      "title": "Compare, recommend and respond to objections",
+      "anchors": [
+        "SPE-A2-04",
+        "SPE-B2-06",
+        "SPE-C1-06",
+        "WRI-B1-03",
+        "WRI-B2-06",
+        "WRI-B2-13"
+      ],
+      "entryIds": [
+        "REF4-WFN-004",
+        "REF2-WTK-007",
+        "REF2-LNK-004",
+        "REF2-LNK-019",
+        "REF2-LNK-037",
+        "VOC-B2-02-CARD-07"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "COMM-06",
+      "title": "Report evidence and qualify a claim",
+      "anchors": [
+        "SPE-B1-06",
+        "SPE-B1-07",
+        "SPE-B2-05",
+        "SPE-C1-01",
+        "WRI-B1-09",
+        "WRI-B2-01",
+        "WRI-C1-04"
+      ],
+      "entryIds": [
+        "REF4-WFN-003",
+        "REF4-WFN-005",
+        "REF-R3B02-STA-01",
+        "REF-R3B02-STA-02",
+        "EXR-COM-10-not-sure-yet",
+        "VOC-B2-04-CARD-04"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    },
+    {
+      "id": "COMM-07",
+      "title": "Explain or reformulate for another audience",
+      "anchors": [
+        "SPE-B2-04",
+        "SPE-C1-07",
+        "SPE-C2-04",
+        "SPE-C2-07",
+        "WRI-B2-02",
+        "WRI-C1-03",
+        "WRI-C2-01"
+      ],
+      "entryIds": [
+        "REF2-LNK-038",
+        "EXR-COM-10-in-simple-terms",
+        "REF2-WTK-009",
+        "REF4-WFN-002",
+        "REF4-WFN-003"
+      ],
+      "evidence_weight": 0,
+      "oral_proficiency_weight": 0
+    }
+  ]
 }

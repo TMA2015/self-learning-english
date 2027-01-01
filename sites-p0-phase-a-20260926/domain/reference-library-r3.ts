@@ -8,6 +8,7 @@ type Authored={id:string;kind:ReferenceKind;term:string;meaning:string;pattern_o
 type Card={id:string;term:string;meaningEn:string;meaningVi:string;exampleEn:string;exampleVi?:string};
 const originalLessons={...vocab.lessons,...completion.lessons} as Record<string,{cards:Card[]}>;
 export const r3Topics=source.topics;
+export const r3CommunicationCollections=source.communicationCollections;
 export const r3GrammarIndex=source.grammarIndex as Record<string,string[]>;
 export const r3LinkSupplement=source.linkedCardSupplement;
 export const r3CardLinks=source.cardLinks;
@@ -17,7 +18,7 @@ for(const [kind,ids] of Object.entries(source.secondaryViews))for(const id of id
 const entries=source.entries as Authored[];
 export const r3Entries:ReferenceEntry[]=entries.map(e=>{
  for(const k of e.secondary??[])tag(e.id,k);
- const skill:ReferenceSkill=['grammar_comparisons','frequency_expressions','preposition_patterns'].includes(e.kind)?'grammar':'vocabulary';
+ const skill:ReferenceSkill=['grammar_comparisons','frequency_expressions','preposition_patterns','degree_expressions'].includes(e.kind)?'grammar':e.kind==='writing_functions'?'writing':'vocabulary';
  const {anchors,secondary,...rest}=e;
  return {...rest,skill,register:'not_tagged',level:e.level,lessonIds:anchors.filter(x=>/^(GRA|VOC|REA|WRI|LIS|SPE|PRO)-/.test(x)),relatedIds:[...new Set([...e.relatedIds,...anchors.filter(x=>/^(REF|EXR)-/.test(x))])]};
 });

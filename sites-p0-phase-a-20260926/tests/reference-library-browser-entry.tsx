@@ -1,7 +1,7 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {ReferenceLibrary,REFERENCE_ENTRIES,REFERENCE_GROUPS} from '../app/reference-library';
-import {r3CardEntries,r3Topics,r3GrammarIndex,r3LinkSupplement,r3CardLinks,referenceHasKind} from '../domain/reference-library-r3';
+import {r3CardEntries,r3Topics,r3CommunicationCollections,r3GrammarIndex,r3LinkSupplement,r3CardLinks,referenceHasKind} from '../domain/reference-library-r3';
 import {referenceRank,availableRelatedLessons} from '../domain/reference-library';
 import {saveReviewedReference,removeReviewCard} from '../domain/study-notebook';
 import {loadStudyNotebook,persistStudyNotebook} from '../infrastructure/browser/study-notebook-storage';
@@ -24,7 +24,7 @@ let selection='';
 (async()=>{
  createRoot(document.getElementById('app')!).render(<ReferenceLibrary catalog={catalog} onCatalog={()=>{throw Error('Unexpected catalog fetch')}} onOpenLesson={(id,skill)=>{selection=id+' '+skill}} onSaveForReview={id=>{const current=loadStudyNotebook(localStorage);persistStudyNotebook(localStorage,current.cards.some(c=>c.referenceId===id)?removeReviewCard(current,id):saveReviewedReference(current,id,new Set(REFERENCE_ENTRIES.map(e=>e.id))))}}/>);
  await wait(()=>!!input(),'mounted');
- assert(REFERENCE_ENTRIES.length===839&&new Set(REFERENCE_ENTRIES.map(e=>e.id)).size===839&&REFERENCE_ENTRIES.filter(e=>!e.id.startsWith('REF-R3B')).length===772,'772 immutable baseline plus 67 reviewed ADD');
+ assert(REFERENCE_ENTRIES.length===863&&new Set(REFERENCE_ENTRIES.map(e=>e.id)).size===863&&REFERENCE_ENTRIES.filter(e=>!e.id.startsWith('REF-R3B')).length===772,'772 immutable baseline plus 91 reviewed ADD');
  assert(REFERENCE_GROUPS.length===36&&REFERENCE_GROUPS.flatMap(g=>g.entries).length===454,'All 36 groups, 454 placements');
  assert(REFERENCE_GROUPS.flatMap(g=>g.entries).filter(e=>e.decision==='REUSE').length===46,'46 canonical reuse placements');
  assert(!document.querySelector('.ref2 .result'),'No eager full corpus');
@@ -95,6 +95,22 @@ let selection='';
   saveButton.click();await wait(()=>loadStudyNotebook(localStorage).cards.some(c=>c.referenceId==='REF-R3B01-EXL-03'),'persist new canonical ID');
   await wait(()=>!!document.querySelector('dialog button[aria-pressed=true]'),'Save state synchronized');
   document.querySelector<HTMLButtonElement>('dialog button[aria-label^="Remove "]')!.click();await wait(()=>!loadStudyNotebook(localStorage).cards.some(c=>c.referenceId==='REF-R3B01-EXL-03'),'remove new canonical ID');await back();
+  await click('‹ Reference Library');
+  await click('Communication');
+  for(const collection of r3CommunicationCollections){
+   await click(collection.title);
+   const rendered=[...document.querySelectorAll('.result .ref2-open')].map(b=>b.id.replace('reference-open-',''));
+   assert(rendered.length===collection.entryIds.length&&collection.entryIds.every(id=>rendered.includes(id)),'Exact collection pointers '+collection.title);
+   await click('Communication');
+  }
+  await click('Suggest, arrange and negotiate');
+  await open('REF-R3B03-WFN-01');
+  document.querySelector<HTMLButtonElement>('dialog button[aria-label^="Save "]')!.click();
+  await wait(()=>loadStudyNotebook(localStorage).cards.some(c=>c.referenceId==='REF-R3B03-WFN-01'),'B03 stored');
+  await back();await open('VOC-A2-06-CARD-05');
+  assert(!document.querySelector('dialog button[aria-label^="Save "]'),'Communication source card read-only');
+  await back();await click('‹ Reference Library');await click('Grammar & Usage');await click('Grammar index');
+  assert(!document.querySelector('.ref3-index tbody')?.textContent?.includes('Lesson only')&&Object.values(r3GrammarIndex).every(ids=>ids.length),'All 76 Grammar rows linked');
   out.textContent='PASS_R3_REVIEWED_CUMULATIVE';
  }else if(phase==='catalog'||phase==='missing'){
   await search('Past simple vs present perfect');await open('REF2-GRM-002');
