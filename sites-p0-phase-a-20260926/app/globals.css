@@ -1113,3 +1113,13 @@ body:has(.ref3-dialog[open]){overflow:hidden}
  .ref2 .ref3-dialog-foot{padding:8px 14px}
  .ref2 .ref3-bookmark{min-height:40px}
 }
+
+/* Study Notebook quick review: retain existing SLE controls and compact responsive layout. */
+.study-notebook .notebook-quick-review{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:10px 0 14px}
+.study-notebook .notebook-quick-review h2{margin:0 0 4px;font-size:18px}
+.study-notebook .notebook-quick-review p{margin:0 0 4px}
+.study-notebook .notebook-quick-review small{color:#526781;display:block}
+.study-notebook .notebook-quick-review button{min-height:44px}
+.study-notebook input[type=search]{display:block;width:100%;max-width:100%;box-sizing:border-box;border:1px solid #c2d3e7;border-radius:9px;padding:10px 12px;margin-top:7px;background:#fff;font:inherit;font-weight:400}
+.study-notebook .notebook-round-complete{padding:12px 0}
+@media(max-width:480px){.study-notebook .notebook-quick-review button{width:100%}}

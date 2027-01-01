@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {ReferenceLibrary} from '../app/reference-library';
 import {StudyNotebook} from '../app/study-notebook';
 import {loadStudyNotebook,persistStudyNotebook,STUDY_NOTEBOOK_KEY} from '../infrastructure/browser/study-notebook-storage';
-import {saveReviewedReference} from '../domain/study-notebook';
+import {saveReviewedReference,markReview} from '../domain/study-notebook';
 import {REFERENCE_ENTRIES} from '../app/reference-library';
 import type {Catalog} from '../app/foundation';
 const result=document.getElementById('sle-test-result')!;
@@ -144,5 +144,42 @@ const catalog={
    assert(rect.left>=-2&&rect.right<=width+3,selector+' overflows '+width+'px');
   }
  }
+ // Quick round: use existing synthetic profile; old notes and academic keys must not change.
+ const beforeQuick=loadStudyNotebook(window.localStorage);
+ const extra=REFERENCE_ENTRIES.filter(e=>!beforeQuick.cards.some(c=>c.referenceId===e.id)).slice(0,10);
+ for(const e of extra)saver(e.id);
+ let current=loadStudyNotebook(window.localStorage);
+ current=persistStudyNotebook(window.localStorage,markReview(current,extra[1].id,'again',new Date().toISOString()));
+ current=persistStudyNotebook(window.localStorage,markReview(current,extra[2].id,'practised',new Date(Date.now()-4*86400000).toISOString()));
+ current=persistStudyNotebook(window.localStorage,markReview(current,extra[3].id,'practised',new Date().toISOString()));
+ root.render(<StudyNotebook key="quick"/>);
+ await wait(()=>!!find('input[aria-label="Find saved references"]'),'Saved search');
+ setInput('input[aria-label="Find saved references"]',extra[1].term);
+ await wait(()=>!![...document.querySelectorAll('.entry-group')].find(n=>n.textContent?.includes(extra[1].term)&&n.textContent?.includes('Review again')),'Saved search and Again status');
+ setInput('input[aria-label="Find saved references"]','');
+ const beforeStart=window.localStorage.getItem(STUDY_NOTEBOOK_KEY);
+ clickText('Start quick review · 8 cards');
+ await wait(()=>find('#notebook-card-heading')?.textContent===extra[1].term,'Again first');
+ assert(window.localStorage.getItem(STUDY_NOTEBOOK_KEY)===beforeStart,'Starting a round makes no writes');
+ const idsSeen=new Set<string>();
+ for(let i=0;i<8;i++){
+  const heading=find('#notebook-card-heading')!.textContent!;
+  assert(!idsSeen.has(heading),'No immediate repeat in a bounded round');
+  idsSeen.add(heading);
+  clickText('Reveal explanation');await wait(()=>!!find('.study-flashcard-back'),'Reveal');
+  const prior=loadStudyNotebook(window.localStorage).revision;
+  clickText(i===0?'Again':'Practised');
+  await wait(()=>loadStudyNotebook(window.localStorage).revision===prior+1&&Number((find('progress[aria-label="Quick review progress"]') as HTMLProgressElement)?.value)===i+1,'One persisted choice and progress');
+  if(i===0)assert(find('#notebook-card-heading')?.textContent===extra[2].term,'Due before new');
+ }
+ await wait(()=>!!find('#notebook-round-end'),'Finite round completion');
+ assert(find('.notebook-round-complete')?.textContent?.includes('8 cards reviewed · 1 to revisit · 7 practised'),'Exact self-review summary');
+ assert(loadStudyNotebook(window.localStorage).cards.find(c=>c.referenceId===extra[3].id)?.reviews===1,'Recently practised card not selected');
+ assert(JSON.stringify(loadStudyNotebook(window.localStorage).notes)===JSON.stringify(beforeQuick.notes),'Notes preserved');
+ assert(window.localStorage.getItem(old)==='{"immutable":"yes"}','Quick review has no academic writes');
+ clickText('Start another round');await wait(()=>find('#notebook-card-heading')?.textContent===extra[1].term,'Again available in a new round');
+ const beforeEnd=window.localStorage.getItem(STUDY_NOTEBOOK_KEY);
+ clickText('End round');await wait(()=>!!find('select[aria-label="Choose flashcard"]'),'End returns to manual flashcards');
+ assert(window.localStorage.getItem(STUDY_NOTEBOOK_KEY)===beforeEnd,'Ending a round does not mark a card');
  result.textContent='PASS_STUDY_NOTEBOOK_LOCAL_UI';
 })().catch(error=>{result.textContent='FAIL '+String(error)+' '+String((error as Error).stack).slice(0,950)});
