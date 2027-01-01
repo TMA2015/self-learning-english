@@ -139,13 +139,27 @@ assert.equal(model.saveReviewedReference(savedNew,newId,allIds),savedNew);
 assert.throws(()=>model.saveReviewedReference(savedNew,reused[0].entry_id,allIds),/Only an existing/);
 // R3 new reviewed IDs remain saveable; linked Vocabulary cards are read-only.
 const r3=JSON.parse(fs.readFileSync(path.join(root,'content/reference-library-r3-reviewed.json'),'utf8'));
-assert.equal(r3.entries.length,67);
+assert.equal(r3.entries.length,91);
+assert.equal(r3.communicationCollections.length,7);
+assert.equal(r3.communicationCollections.reduce((n,c)=>n+c.entryIds.length,0),41);
+assert(Object.values(r3.grammarIndex).every(ids=>ids.length));
 const r3ids=new Set([...allIds,...r3.entries.map(e=>e.id)]);
-assert.equal(r3ids.size,839);
+assert.equal(r3ids.size,863);
+const sourceCards=new Set(['vocabulary-knowledge-v23.json','vocabulary-knowledge-v23-completion.json'].flatMap(f=>Object.values(JSON.parse(fs.readFileSync(path.join(root,'content',f),'utf8')).lessons).flatMap(l=>l.cards.map(c=>c.id))));
+assert.equal(sourceCards.size,347);
+for(const c of r3.communicationCollections){
+ assert.equal(c.evidence_weight,0);assert.equal(c.oral_proficiency_weight,0);
+ assert.equal(new Set(c.entryIds).size,c.entryIds.length);
+ assert(c.entryIds.every(id=>r3ids.has(id)||sourceCards.has(id)));
+}
+assert.equal(Object.values(r3.grammarIndex).flat().length,135);
+assert(Object.values(r3.grammarIndex).flat().every(id=>r3ids.has(id)));
+
 assert(r3.entries.every(e=>model.isReferenceId(e.id)&&e.evidence_weight===0&&e.oral_proficiency_weight===0));
 const r3store=fakeStore();let r3state=io.loadStudyNotebook(r3store);
 for(const e of r3.entries)r3state=io.persistStudyNotebook(r3store,model.saveReviewedReference(r3state,e.id,r3ids));
-assert.equal(io.loadStudyNotebook(r3store).cards.length,67);
+assert.equal(io.loadStudyNotebook(r3store).cards.length,91);
+assert.throws(()=>model.saveReviewedReference(r3state,"REF-R3B03-GRM-99",r3ids),/Only an existing/);
 assert.deepEqual(io.parseStudyNotebookJSON(io.exportStudyNotebookJSON(r3store)),r3state);
 assert.throws(()=>model.saveReviewedReference(r3state,r3.linkedCardSupplement.id,r3ids),/Only an existing/);
 assert.throws(()=>model.saveReviewedReference(r3state,'REF-R3B02-CON-02',r3ids),/Only an existing/);
