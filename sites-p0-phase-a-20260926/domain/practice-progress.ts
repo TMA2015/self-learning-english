@@ -39,11 +39,26 @@ export function derivePracticeProgress(attempts:AcademicAttempt[],packages:Acade
   }
  }
  const current=[...packages].sort((a,b)=>b.at-a.at)[0];
- const suggestions=[...tags].filter(([,b])=>b.total>=2&&b.correct/b.total<.7).map(([key,b])=>{
-  const [skill,tag]=key.split(':');
-  const lesson=current?.source.lessons.find(l=>l.module.toLowerCase()===skill.toLowerCase()&&l.activities.some(q=>q.skill_tags.some(t=>(tagMap[t]??t)===tag)));
-  return {skill,tag,correct:b.correct,total:b.total,lessonId:lesson?.id??null,lessonTitle:lesson?.title??null,reason:`${b.correct}/${b.total} correct across ${b.questions.size} distinct question(s) tagged ${tag}.`};
- }).sort((a,b)=>a.correct/a.total-b.correct/b.total||b.total-a.total||a.tag.localeCompare(b.tag)).slice(0,3);
+ // Guidance uses the latest submitted result per lesson, not cumulative tag accuracy.
+ // A newer draft does not replace a submitted result; newer unassessed work does.
+ const latest=new Map<string,AcademicAttempt>();
+ for(const attempt of sorted)if(attempt.status!=='started')latest.set(attempt.lessonId,attempt);
+ const currentLessons=new Map(current?.source.lessons.map(l=>[l.id,l]));
+ const suggestions=[...latest.values()].sort((a,b)=>(b.submittedAt??b.createdAt)-(a.submittedAt??a.createdAt)||b.id.localeCompare(a.id)).flatMap(attempt=>{
+  if(attempt.status!=='scored'&&attempt.status!=='approved')return [];
+  const lesson=byPackage.get(`${attempt.packageId}\u001f${attempt.version}`)?.source.lessons.find(l=>l.id===attempt.lessonId);
+  if(!lesson||currentLessons.get(lesson.id)?.module!==lesson.module)return [];
+  const eligible=new Set(lesson.activities.filter(q=>q.answer&&q.evidence_weight>0).map(q=>q.id));
+  const seen=new Set<string>();let correct=0,total=0;
+  for(const result of attempt.results??[]){
+   if(!eligible.has(result.id)||seen.has(result.id))continue;
+   seen.add(result.id);
+   if(result.outcome==='format-only'||typeof result.correct!=='boolean')continue;
+   total++;correct+=Number(result.correct);
+  }
+  if(correct===total)return [];
+  return [{skill:lesson.module,lessonId:lesson.id,lessonTitle:lesson.title,attemptId:attempt.id,version:attempt.version,correct,total}];
+ }).slice(0,3);
  const latestEvaluation=new Map<string,WritingEvaluation>();
  for(const evaluation of [...evaluations].sort((a,b)=>a.at-b.at))latestEvaluation.set(evaluation.submissionId,evaluation);
  const writingLegacy={submitted:submissions.length,approved:0,pending:0};
