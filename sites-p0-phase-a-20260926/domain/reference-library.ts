@@ -40,6 +40,8 @@ export type ReferenceEntry={
  relatedIds?:string[]; lessonIds?:string[]; aliases?:string[];
  term:string;meaning:string;example:string;note:string;skill:ReferenceSkill;
  forms?:{base:string;past:string;participle:string};
+ sourceCard?:{lessonId:string;level:string;exampleVi?:string};
+ wordForms?:Partial<Record<'N'|'V'|'Adj'|'Adv',string>>;
  search_keywords?:string[];
  // Reviewed v2 specialist fields; legacy 26 references do not require them.
  pattern_group?:string;common_error?:string;

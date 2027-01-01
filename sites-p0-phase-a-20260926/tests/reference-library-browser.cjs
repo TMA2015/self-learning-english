@@ -58,7 +58,7 @@ const root=path.resolve(__dirname,'..');
   });
   const host='http://127.0.0.1:'+server.address().port;
   const results=[];
-  for(const phase of ['search','v2','wave2','wave3','wave4','catalog','missing']){
+  for(const phase of ['search','v2','wave2','wave3','wave4','catalog','missing','r3']){
    const result=await run(host+'/?phase='+phase);
    results.push(result);
   }
@@ -69,6 +69,7 @@ const root=path.resolve(__dirname,'..');
   assert.match(results[4],/^PASS_W4_DEGREE_USAGE_35/);
   assert.match(results[5],/^PASS_CATALOG_LINK/);
   assert.match(results[6],/^PASS_MISSING_CATALOG/);
+  assert.match(results[7],/^PASS_R3_REVIEWED_CUMULATIVE/);
   console.log(JSON.stringify({result:'PASS',gate:'ReferenceLibrary-real-Chromium',
    syntheticCatalog:true,searchAndFilters:true,reviewedV2Wave1:true,
    canonicalRelatedLessonCallback:true,missingCatalogBlocked:true,
