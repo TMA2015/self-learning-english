@@ -1,0 +1,3 @@
+# SLE Authenticity Audit R2 — integration receipt
+
+Owner instruction 02 Jan 2027: Academic PASS B01/B02/B03; integrate exact 105 edits. Independent verdict and full guarded delta: https://github.com/TMA2015/self-learning-english/issues/112#issuecomment-8304259751 (B01 8303561313; B02 8304136426; B03 8303951057). Scope 31+13+61, 10 original source blobs, guards verified by supplied program; no academic changes beyond exact delta. Baseline #316 b4aefee53c369d984f6f3f5d16fa571082cdf644. Exact guarded delta SHA256 1cf28a4f5e11225ae712c94868aee308ae7521d98b54ebb043cf9d5078e8cd52. Candidate curriculum 1.43.3; old package 1.43.2 retained, four exact old overlays archived. Historical bindings retain old content. No release authorization in this receipt.

@@ -585,11 +585,8 @@
             {
               "partner": "I usually work mornings from 8 to 12, but on Thursday I finish at 2 pm. Could I take Thursday at 3 pm?",
               "partner_label": "Caller",
-              "goal": "Confirm the appointment clearly without asking for private details.",
-              "hints": [
-                "Of course. Thursday at three pm is booked.",
-                "Is there anything else?"
-              ]
+              "goal": "Confirm the selected slot clearly without asking for private details.",
+              "hints": ["Of course. I'll note Thursday at three pm for you.","Is there anything else?"]
             },
             {
               "partner": "No, that's everything. Thank you very much!",
@@ -967,14 +964,10 @@
               "partner": "Good question! The soup is made with chicken stock. Our vegetable pasta has no meat or chicken stock.",
               "partner_label": "Waiter",
               "goal": "Thank the waiter and order a suitable alternative (plus a drink if you like).",
-              "hints": [
-                "Thanks for checking.",
-                "Could I have the vegetable pasta instead, please?",
-                "And a glass of water / juice, please."
-              ]
+              "hints": ["Thanks for checking.","Could I have the vegetable pasta instead, please?","And a tea / a glass of water, please."]
             },
             {
-              "partner": "Sure—one vegetable pasta coming right up. Anything else for now?",
+              "partner": "Certainly. I'll get that for you. Anything else for now?",
               "partner_label": "Waiter",
               "goal": "Confirm your order politely.",
               "hints": [

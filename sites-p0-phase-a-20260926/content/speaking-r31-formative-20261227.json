@@ -7049,16 +7049,14 @@
           "id": "SPE-A2-03-R31-S01",
           "lessonId": "SPE-A2-03",
           "level": "A2",
-          "title": "Correct a receipt",
-          "shared": [
-            "Facts: fictional stationery kiosk. Customer bought 2 notebooks at £2 each and 1 pencil at £1. Items are correct; printed receipt lists 3 notebooks (£6) and 1 pencil (£1), total £7. Assistant can correct receipt before payment to 2 notebooks + 1 pencil, £5. All numbers given; not a maths test. No real payment or data."
-          ],
+          "title": "Correct the total before paying",
+          "shared": ["Facts: fictional stationery kiosk. Customer is buying 2 notebooks at £2 each and 1 pencil at £1. Items in the bag are correct; the till display shows 3 notebooks (£6) and 1 pencil (£1), total £7. Customer has not paid. Assistant can correct the quantity to 2 notebooks + 1 pencil, £5, before payment. All numbers given; not a maths test. No real payment or data."],
           "roles": [
             {
               "id": "customer",
               "label": "customer",
-              "card": "Check printed receipt; ask to correct only notebook quantity; final total given £5.",
-              "opening": "Here's your receipt. The total is seven pounds.",
+              "card": "Check the till display before paying; ask to correct only notebook quantity; final total given £5.",
+              "opening": "The total on the screen is seven pounds.",
               "criteria": [
                 "Role self-check: differentiate correct items from wrong charge, exact quantity and resolution, polite repair. Reflection: Which detail made the mistake clear?"
               ]
@@ -7066,8 +7064,8 @@
             {
               "id": "assistant",
               "label": "assistant",
-              "card": "Clarify what is actually in bag, correct receipt to 2 notebooks + pencil, confirm £5.",
-              "opening": "Excuse me. I bought two notebooks and one pencil, but the receipt lists three notebooks.",
+              "card": "Clarify what is actually in the bag, correct the till display to 2 notebooks + pencil, confirm £5 before payment.",
+              "opening": "Excuse me. I'm buying two notebooks and one pencil, but the screen shows three notebooks.",
               "criteria": [
                 "Role self-check: differentiate correct items from wrong charge, exact quantity and resolution, polite repair. Reflection: Which detail made the mistake clear?"
               ]
@@ -7079,25 +7077,21 @@
         "SPE-A2-03-R31-S01": {
           "customer": [
             {
-              "partner": "Here's your receipt. The total is seven pounds.",
+              "partner": "The total on the screen is seven pounds.",
               "partner_label": "assistant",
-              "goal": "Explain receipt shows 3 notebooks but you bought 2; pencil correct.",
-              "hints": [
-                "I bought … but the receipt …"
-              ]
+              "goal": "Explain the till display shows 3 notebooks but you are buying 2; pencil correct.",
+              "hints": ["I'm buying … but the screen shows …"]
             },
             {
               "partner": "Let me check. Are there two notebooks and one pencil in the bag?",
               "partner_label": "assistant",
-              "goal": "Confirm actual items and ask for corrected receipt.",
-              "hints": [
-                "Yes … / Could you correct …?"
-              ]
+              "goal": "Confirm actual items and ask for the total to be corrected before paying.",
+              "hints": ["Yes … / Could you correct the total, please?"]
             },
             {
-              "partner": "I've corrected it: two notebooks, one pencil, five pounds in total.",
+              "partner": "I've updated it: two notebooks, one pencil, five pounds in total.",
               "partner_label": "assistant",
-              "goal": "Confirm receipt/total and thank.",
+              "goal": "Confirm the corrected total and thank.",
               "hints": [
                 "That's right now."
               ]
@@ -7105,7 +7099,7 @@
           ],
           "assistant": [
             {
-              "partner": "Excuse me. I bought two notebooks and one pencil, but the receipt lists three notebooks.",
+              "partner": "Excuse me. I'm buying two notebooks and one pencil, but the screen shows three notebooks.",
               "partner_label": "customer",
               "goal": "Acknowledge and check bag items.",
               "hints": [
@@ -7113,9 +7107,9 @@
               ]
             },
             {
-              "partner": "Yes, two notebooks and one pencil. The items are right; it's the receipt.",
+              "partner": "Yes, two notebooks and one pencil. The items are right; it's the total that's wrong.",
               "partner_label": "customer",
-              "goal": "Explain correction, new total £5.",
+              "goal": "Explain the correction, new total £5 before payment.",
               "hints": [
                 "I'll correct … / The total is …"
               ]

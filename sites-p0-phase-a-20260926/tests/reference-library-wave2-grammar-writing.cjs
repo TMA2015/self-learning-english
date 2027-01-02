@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const source=read('notebooklm/SLE_REF_W2_GRAMMAR_WRITING_R1_20261121.md');
 const verdict=read('notebooklm/SLE_REF_W2_GRAMMAR_WRITING_R1_VERDICT_RECONCILIATION_20261121.md');
-const reviewed=JSON.parse(read('content/reference-library-v2-grammar-writing-reviewed.json'));
+const reviewed=JSON.parse(read('content/review-packets/reference-library-v2-grammar-writing-reviewed-1.43.2.json'));
 assert(source.includes('PACKET_ID:** '+String.fromCharCode(96)+'SLE-REF-W2-GRAMMAR-WRITING-R1-20261121'),'reviewed source packet ID');
 assert(verdict.includes('ACADEMIC_VERDICT: PASS')&&verdict.includes('NO_TOPIC_LINKS_AUTHORIZED'),'owner verdict and no topic links');
 assert.equal(reviewed.review_status,'NOTEBOOKLM_PASS_30_OF_30');
@@ -63,19 +63,19 @@ for(const row of reviewed.entries){
 }
 const immutable={
  'content/reference-library-pilot-v1.json':'789033dad2b99790b5b4dd3a98c4a3ce28ebeecc',
- 'content/reference-library-v2-wave1-reviewed.json':'9ce5e56951da0bfb3e9d43c12240a1ebeb74ab16',
+ 'content/review-packets/reference-library-v2-wave1-reviewed-1.43.2.json':'9ce5e56951da0bfb3e9d43c12240a1ebeb74ab16',
  'content/reference-library-v2-writing-connectors-wave2-reviewed.json':'465e75e5fe3720ea26ebec4ca51ca48c0cadbd34',
- 'content/reference-library-v2-irregular-candidate.json':'4055186bbb56ba350f410bb3401b905ab8d29cef'
+ 'content/review-packets/reference-library-v2-irregular-candidate-1.43.2.json':'4055186bbb56ba350f410bb3401b905ab8d29cef'
 };
 for(const [file,sha] of Object.entries(immutable)){
- const bytes=Buffer.from(file.endsWith('reference-library-v2-irregular-candidate.json')?read(file).replace('abide by: obey or follow a rule, decision or agreement','continue or tolerate'):read(file),'utf8');
+ const bytes=Buffer.from(file.endsWith('reference-library-v2-irregular-candidate-1.43.2.json')?read(file).replace('abide by: obey or follow a rule, decision or agreement','continue or tolerate'):read(file),'utf8');
  const gitHash=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
  assert.equal(gitHash,sha,'Do not edit or silently regenerate reviewed legacy reference: '+file);
 }
 const pilot=JSON.parse(read('content/reference-library-pilot-v1.json'));
-const wave1=JSON.parse(read('content/reference-library-v2-wave1-reviewed.json'));
+const wave1=JSON.parse(read('content/review-packets/reference-library-v2-wave1-reviewed-1.43.2.json'));
 const connectorWave2=JSON.parse(read('content/reference-library-v2-writing-connectors-wave2-reviewed.json'));
-const corpus=JSON.parse(read('content/reference-library-v2-irregular-candidate.json'));
+const corpus=JSON.parse(read('content/review-packets/reference-library-v2-irregular-candidate-1.43.2.json'));
 const existing=[...pilot.entries,...wave1.entries.filter(e=>e.kind!=='irregular_verbs'),
  ...connectorWave2.entries,...corpus.new_entries.map(x=>({...x,term:x.base}))];
 assert.equal(existing.length,264,'All previous reviewed records must be present.');

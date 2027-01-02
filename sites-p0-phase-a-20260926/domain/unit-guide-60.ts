@@ -41,7 +41,7 @@ export const UNIT_DEFINITIONS=authoredUnits.units;
 // digest. Keep the two previously unmapped historical pilot IDs unmapped for
 // older packages, and never display lessons absent from the available catalog.
 function assignmentsForProjection(projectionVersion?:string,binding:Curriculum1Binding|null=curriculum1BindingFor(projectionVersion)):Record<string,string>{
- if(projectionVersion&&binding&&projectionVersion===binding.version&&matchesStage3Package(projectionVersion,binding.digest))return (projectionVersion===grammarFinal.sourceVersion||projectionVersion==='1.43.2')?{...stage3.navigation,...grammarFinal.navigation}:projectionVersion===grammarStage01.sourceVersion?{...stage3.navigation,...grammarStage01.navigation}:stage3.navigation;
+ if(projectionVersion&&binding&&projectionVersion===binding.version&&matchesStage3Package(projectionVersion,binding.digest))return (projectionVersion===grammarFinal.sourceVersion||projectionVersion==='1.43.2'||projectionVersion==='1.43.3')?{...stage3.navigation,...grammarFinal.navigation}:projectionVersion===grammarStage01.sourceVersion?{...stage3.navigation,...grammarStage01.navigation}:stage3.navigation;
  return binding&&projectionVersion===binding.version&&matchesCurriculum1Package(projectionVersion,binding.digest,binding)
   ?{...assignments,...primaryAssignments.confirmed_curriculum1,...(projectionVersion==='1.41.0'?primaryAssignments.confirmed_curriculum2_batch01:{})}:assignments;
 }

@@ -18,8 +18,8 @@ const packageDigest=digest(source),manifestDigest=digest(manifest),lessonDigests
 assert.deepEqual(lessonDigests,prior.lessonDigests);
 const sourcePath='content/curriculum-'+version+'-candidate.json',reviewedPath='content/review-packets/curriculum-'+version+'-composite-reviewed-source.json',reviewReceiptPath='content/review-packets/SLE-VOC-V23-COMPLETE-INTEGRATION.md';
 const bytes=JSON.stringify(source)+'\n',emit=(p,v)=>process.argv.includes('--write')?write(p,v):assert(read(p).equals(Buffer.from(v)),p);
-emit(sourcePath,bytes);emit(reviewedPath,bytes);emit('content/active-curriculum.json',bytes);
+emit(sourcePath,bytes);emit(reviewedPath,bytes);if(!process.argv.includes('--historical'))emit('content/active-curriculum.json',bytes);
 emit('content/interactive-'+version+'.json',JSON.stringify({manifest,manifestDigest,packageDigest,lessonDigests},null,2)+'\n');
 emit('content/vocabulary-knowledge-v23-completion.json',JSON.stringify({sourceVersion:version,packageDigest,lessons:d.lessons},null,2)+'\n');
-emit('content/active-release.json',JSON.stringify({schema:1,version,sourcePath,reviewedPath,reviewReceiptPath,reviewReceiptSha256:sha(read(reviewReceiptPath)),rawSha256:sha(bytes),canonicalSha256:packageDigest,lessons:source.lessons.length,activities:source.lessons.flatMap(l=>l.activities).length,bundledAt:'2026-12-30T09:40:00.000Z'},null,2)+'\n');
+if(!process.argv.includes('--historical'))emit('content/active-release.json',JSON.stringify({schema:1,version,sourcePath,reviewedPath,reviewReceiptPath,reviewReceiptSha256:sha(read(reviewReceiptPath)),rawSha256:sha(bytes),canonicalSha256:packageDigest,lessons:source.lessons.length,activities:source.lessons.flatMap(l=>l.activities).length,bundledAt:'2026-12-30T09:40:00.000Z'},null,2)+'\n');
 console.log({version,packageDigest,manifestDigest,lessons:source.lessons.length,activities:source.lessons.flatMap(l=>l.activities).length});

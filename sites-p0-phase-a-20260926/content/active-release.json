@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.43.2",
-  "sourcePath": "content/curriculum-1.43.2-candidate.json",
-  "reviewedPath": "content/review-packets/curriculum-1.43.2-composite-reviewed-source.json",
-  "reviewReceiptPath": "content/review-packets/SLE-VOC-V23-COMPLETE-INTEGRATION.md",
-  "reviewReceiptSha256": "d98144d12be71ce31f995dcc949220172dc378d6d7a19f3fcffbb0f90ce31e20",
-  "rawSha256": "7537969f130a4b5bb93197b220fd0ef6cd95fcc7d41f851ebfaddcc110776c14",
-  "canonicalSha256": "089f46cd76772fdae9699ff6175f297a4c7c625e4204f8b4bb5f65d985613f57",
+  "version": "1.43.3",
+  "sourcePath": "content/curriculum-1.43.3-candidate.json",
+  "reviewedPath": "content/review-packets/curriculum-1.43.3-composite-reviewed-source.json",
+  "reviewReceiptPath": "content/review-packets/SLE-AUTHENTICITY-R2-INTEGRATION.md",
+  "reviewReceiptSha256": "4c197bb67d3650453bedc75cd41c37558932022e02e57e16e3b6a500ff66589d",
+  "rawSha256": "1d898b729bd3097d3b41169abaef792ffff2a8ac869384de611ea023f56a570b",
+  "canonicalSha256": "673f09f507634d563c85be8f1f9c167622cb246a88f844afb0b1ace8b972b40f",
   "lessons": 291,
   "activities": 1881,
-  "bundledAt": "2026-12-30T09:40:00.000Z"
+  "bundledAt": "2027-01-02T10:13:00.000Z"
 }

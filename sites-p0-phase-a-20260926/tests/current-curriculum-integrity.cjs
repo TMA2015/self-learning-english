@@ -150,7 +150,7 @@ if(process.argv[2]==='--grammar-stage01'){
 }
 
 if(process.argv[2]==='--grammar-final'){
- const base=require('../content/curriculum-1.43.0-candidate.json'),candidate=require('../content/curriculum-1.43.1-candidate.json'),staging=require('../content/batches/grammar-final-approved-delta.json'),knowledge=require('../content/grammar-knowledge-v23-final.json');
+ const base=require('../content/curriculum-1.43.0-candidate.json'),candidate=require('../content/curriculum-1.43.1-candidate.json'),staging=require('../content/batches/grammar-final-approved-delta.json'),knowledge=require('../content/grammar-knowledge-v23-final-1.43.2.json');
  require.extensions['.ts']=(mod,name)=>mod._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,name);
  const {validateSeed,mapSeed,normalizeObjectiveAnswer,tagMap}=require('../domain/academic.ts');
  const {validateContent}=require('../domain/content-model.ts');
@@ -565,7 +565,7 @@ for(const l of source.lessons){assert(!lessons.has(l.id));lessons.add(l.id);
 assert.equal(lessons.size,manifest.lessons);assert.equal(items.size,manifest.activities);
 const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
 const {matchesCurriculum1Package}=require('../domain/curriculum1-knowledge-projection.ts');
-if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1','1.41.0','1.42.0','1.42.1','1.43.0','1.43.1','1.43.2'].includes(manifest.version)){
+if(['1.34.0','1.35.0','1.36.0','1.37.0','1.38.0','1.39.0','1.40.0','1.40.1','1.41.0','1.42.0','1.42.1','1.43.0','1.43.1','1.43.2','1.43.3'].includes(manifest.version)){
  assert(matchesCurriculum1Package(manifest.version,manifest.canonicalSha256),'Exact package projection must be active');
  const catalog=source.lessons.map(l=>({id:l.id,title:l.title,module:l.module,cefr:l.cefr_target,minutes:l.estimated_minutes}));
  const guide=unitGuideForCatalog(catalog,source.course.sequence,manifest.version);

@@ -29,7 +29,7 @@ for(const version of ['1.43.0','1.43.1','1.43.2']){
   const original=speakingPracticeR31For({...historical,curriculum1Projection:canonical.schema_version},canonical.schema_version,audio);
   assert.ok(bound,l.id+'@'+version);assert.deepEqual(bound,original,'all approved practice unchanged');
   assert.equal(speakingPracticeR31For({...l,curriculum1Projection:'1.42.1'},version,audio),null);
-  assert.equal(speakingPracticeR31For({...l,curriculum1Projection:'1.43.3'},'1.43.3',audio),null);
+  assert.equal(speakingPracticeR31For({...l,curriculum1Projection:'1.43.4'},'1.43.4',audio),null);
   assert.equal(speakingPracticeR31For({...l,curriculum1Projection:version},version,{...audio,url:'/wrong.mp3'}),null);
   assert.equal(a.ownerAudioQA,'PASS');assert.equal(a.ownerWebsiteUse,'APPROVED_EXACT_SHA_ONLY');
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public',a.url))).digest('hex'),bound.echo.sha);
@@ -39,6 +39,15 @@ for(const version of ['1.43.0','1.43.1','1.43.2']){
  console.log('PASS exact retained Speaking R3.1 binding '+version+' 6 lessons / 24 scenarios / 6 verified audio assets');
 }
 
+// New R2 exact role-play content, all six original activities/audio retained.
+const r2=require('../content/curriculum-1.43.3-candidate.json');
+for(const l of r2.lessons.filter(x=>x.module==='speaking')){
+ const a=assets.find(x=>x.lessonId===l.id),audio={url:a.url,duration:a.duration};
+ const bound=speakingPracticeR31For({...l,curriculum1Projection:r2.schema_version},r2.schema_version,audio);
+ assert(bound,l.id);assert.deepEqual(bound.rolesByScenario,packet.lessons[l.id].roleplay);
+ assert.deepEqual(l,canonical.lessons.find(x=>x.id===l.id));assert.equal(bound.scenarios.length,4);
+ assert.equal(bound.echo.sha,a.sha256);
+}
 // The separately bound, zero-weight curriculum extension must not be imported as scored SeedActivities.
 const {formativeEntries,formativeCatalog,formativeBinding,formativeLesson,formativeSupplement,formativeTextSupplement}=require('../'+out+'/domain/speaking-formative-r31.js');
 const {unitGuideForCatalog}=require('../'+out+'/domain/unit-guide-60.js');
@@ -80,6 +89,12 @@ for(const unit of ['C1-U09','C2-U09']){
 }
 assert.equal(formativeTextSupplement('B2-U08','B2-U08-TRANSFER-01','1.42.1'),null);
 assert.equal(formativeBinding(formativeLesson('SPE-C2-02','1.42.1')).data.contextAcrossSteps,true);
+const currentFormative=formativeEntries('1.43.3'), currentPacket=require('../content/speaking-r31-formative-20261227.json');
+assert.deepEqual(currentFormative,currentPacket.anchors);
+assert.equal(currentFormative.length,formative.length);
+assert.deepEqual(formativeCatalog('1.43.3'),extra);
+const till=formativeLesson('SPE-A2-03','1.43.3');assert(till&&formativeBinding(till));assert(till.scenarios[0].shared[0].includes('Customer has not paid'));
+assert(formativeLesson('SPE-A2-03','1.43.2').scenarios[0].shared[0].includes('printed receipt'));
 console.log('PASS formative Speaking 24 new/4 optional/96 checks/29 scenarios/204 turns/25 exact assets; 265 historic lesson sources retained');
 
 const voices=[{name:'Compact',voiceURI:'compact',lang:'en-GB',localService:true},{name:'Enhanced',voiceURI:'enh',lang:'en-GB',localService:true},{name:'Premium',voiceURI:'prem',lang:'en-GB',localService:true},{name:'Google',voiceURI:'g',lang:'en-US',localService:false}];

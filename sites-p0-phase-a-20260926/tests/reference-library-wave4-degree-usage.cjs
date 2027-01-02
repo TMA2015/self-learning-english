@@ -61,23 +61,23 @@ for(const e of pack.entries){
 // Hash-lock SIX source files from the accepted 329-entry live release (Git object SHA1).
 const SHA={
  'content/reference-library-pilot-v1.json':'789033dad2b99790b5b4dd3a98c4a3ce28ebeecc',
- 'content/reference-library-v2-wave1-reviewed.json':'9ce5e56951da0bfb3e9d43c12240a1ebeb74ab16',
+ 'content/review-packets/reference-library-v2-wave1-reviewed-1.43.2.json':'9ce5e56951da0bfb3e9d43c12240a1ebeb74ab16',
  'content/reference-library-v2-writing-connectors-wave2-reviewed.json':'465e75e5fe3720ea26ebec4ca51ca48c0cadbd34',
- 'content/reference-library-v2-irregular-candidate.json':'4055186bbb56ba350f410bb3401b905ab8d29cef',
- 'content/reference-library-v2-grammar-writing-reviewed.json':'9357263be6d500631431414e4604a01dfcf246e6',
- 'content/reference-library-v3-cross-skill-reviewed.json':'74cbe17b2586e9bb17fd67335365c0b53fb170d8'
+ 'content/review-packets/reference-library-v2-irregular-candidate-1.43.2.json':'4055186bbb56ba350f410bb3401b905ab8d29cef',
+ 'content/review-packets/reference-library-v2-grammar-writing-reviewed-1.43.2.json':'9357263be6d500631431414e4604a01dfcf246e6',
+ 'content/review-packets/reference-library-v3-cross-skill-reviewed-1.43.2.json':'74cbe17b2586e9bb17fd67335365c0b53fb170d8'
 };
 for(const [p,expected] of Object.entries(SHA)){
- const bytes=Buffer.from(p.endsWith('reference-library-v2-irregular-candidate.json')?read(p).replace('abide by: obey or follow a rule, decision or agreement','continue or tolerate'):read(p),'utf8');
+ const bytes=Buffer.from(p.endsWith('reference-library-v2-irregular-candidate-1.43.2.json')?read(p).replace('abide by: obey or follow a rule, decision or agreement','continue or tolerate'):read(p),'utf8');
  assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),
  expected,'Original reviewed source changed unexpectedly: '+p);
 }
 const pilot=JSON.parse(read('content/reference-library-pilot-v1.json'));
-const w1=JSON.parse(read('content/reference-library-v2-wave1-reviewed.json'));
+const w1=JSON.parse(read('content/review-packets/reference-library-v2-wave1-reviewed-1.43.2.json'));
 const link=JSON.parse(read('content/reference-library-v2-writing-connectors-wave2-reviewed.json'));
-const verbs=JSON.parse(read('content/reference-library-v2-irregular-candidate.json'));
-const w2=JSON.parse(read('content/reference-library-v2-grammar-writing-reviewed.json'));
-const w3=JSON.parse(read('content/reference-library-v3-cross-skill-reviewed.json'));
+const verbs=JSON.parse(read('content/review-packets/reference-library-v2-irregular-candidate-1.43.2.json'));
+const w2=JSON.parse(read('content/review-packets/reference-library-v2-grammar-writing-reviewed-1.43.2.json'));
+const w3=JSON.parse(read('content/review-packets/reference-library-v3-cross-skill-reviewed-1.43.2.json'));
 const old=[...pilot.entries,...w1.entries.filter(e=>e.kind!=='irregular_verbs'),
  ...link.entries,...verbs.new_entries,...w2.entries,...w3.entries];
 assert.equal(old.length,329);

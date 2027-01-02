@@ -60,7 +60,8 @@ class Storage{
   '1.40.1':'eb32d5aefb3caafdce54eb6386ee933b5364b5727d3db3ca28f296cc7beaa400',
   '1.42.0':'0c8f0ec0d752b625017c19d71249e8cba535f8455e7e24d0af77f92e17c0e3da',
   '1.42.1':'10127055c3fd65a294a04aa572d56969cf4a3b9fd5517a5bcb6dd5fafb9d196b',
-  '1.43.2':'7537969f130a4b5bb93197b220fd0ef6cd95fcc7d41f851ebfaddcc110776c14'
+  '1.43.2':'7537969f130a4b5bb93197b220fd0ef6cd95fcc7d41f851ebfaddcc110776c14',
+  '1.43.3':'1d898b729bd3097d3b41169abaef792ffff2a8ac869384de611ea023f56a570b'
  };
  if(Object.hasOwn(reviewedRawDigests,release.version)){
   assert.equal(release.rawSha256,reviewedRawDigests[release.version]);
