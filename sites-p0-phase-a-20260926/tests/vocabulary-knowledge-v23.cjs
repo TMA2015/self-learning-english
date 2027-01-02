@@ -13,7 +13,30 @@ if(process.argv[2]==='--completion'){
  const {validateSeed,mapSeed}=require('../domain/academic.ts'),{validateContent}=require('../domain/content-model.ts');
  const {interactiveReleases}=require('../domain/interactive-release.ts'),{academicService,sourceDigest}=require('../application/academic-service.ts');
  const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts'),{formativePracticeCatalog}=require('../domain/formative-practice-catalog.ts');
- const oldBytes=fs.readFileSync('content/vocabulary-knowledge-v23.json');
+ // Independently reviewed Feedback Recall R1: verify the exact ten approved
+ // additions, then reconstruct the immutable historical source to retain the
+ // original full-blob guard for all other fields.
+ const approvedRecallCriteria={
+  "VOC-A1-01-RECALL-02": "Use lend for giving something temporarily, not borrow. Include the marker and your friend. Both “lend someone something” and “lend something to someone” work.",
+  "VOC-A1-02-RECALL-02": "Describe two activities you do. Use often for the more frequent activity and sometimes for the less frequent one. Put the frequency word in a natural position, for example before the main verb.",
+  "VOC-A1-03-RECALL-02": "Start politely and ask for help finding the market. A request with could or can is suitable. The wording can be different from the model.",
+  "VOC-A1-04-RECALL-02": "Name an object in a living room and say where it is or something true about it. Use a complete sentence, with a suitable article for a singular countable noun if needed.",
+  "VOC-A2-02-RECALL-02": "Describe an activity at the festival and how you travel there. Use at least two suitable phrases from the cards, such as get off the bus and join a group.",
+  "VOC-A2-03-RECALL-02": "Clearly ask for a bag in a shop. Use a polite request such as Could I have ... , please? A different natural polite request is also fine.",
+  "VOC-A2-04-RECALL-02": "Give two distinct ideas: a hobby you enjoy and a duty you have at home. Choose appropriate expressions, for example keen on + noun/-ing and responsible for + noun/-ing.",
+  "VOC-A2-05-RECALL-02": "Give two feasible actions for preparing a cold snack. Use two different cooking verbs and name what each action is done to; for example, wash fruit and add it to yoghurt.",
+  "VOC-A2-06-RECALL-02": "Suggest a practical way for the group to share the single glue stick. Use cautious wording, such as could or might, rather than promising a result.",
+  "VOC-B1-02-RECALL-02": "Use a noun in one sentence and an adjective from the same word family in another. The noun should name a person, thing or idea; the adjective should describe a noun or follow a linking verb. Other suitable word families are welcome."
+};
+ const oldData=structuredClone(data),seen=new Set();
+ for(const lesson of Object.values(oldData.lessons))for(const r of lesson.recalls){
+  if(!Object.hasOwn(approvedRecallCriteria,r.id))continue;
+  assert(!seen.has(r.id));seen.add(r.id);
+  assert.equal(r.mode,'OPEN_UNSCORED');assert.equal(r.accepted,null);
+  assert.equal(r.criteria,approvedRecallCriteria[r.id]);r.criteria='';
+ }
+ assert.equal(seen.size,Object.keys(approvedRecallCriteria).length);
+ const oldBytes=Buffer.from(JSON.stringify(oldData,null,2)+'\n','utf8');
  assert.equal(crypto.createHash('sha1').update('blob '+oldBytes.length+'\0').update(oldBytes).digest('hex'),'65f8c49441ca405581e53a75a0f3d1a82d063847');
  assert.deepEqual(overlay.lessons,delta.lessons);assert.deepEqual(candidate,{...prior,schema_version:'1.43.2'});
  assert.deepEqual(validateSeed(candidate),[]);assert.deepEqual(validateContent(mapSeed(candidate)),[]);

@@ -33,6 +33,9 @@ assert.equal(got.actions[0].advice,'Compare time meaning before choosing the for
 assert.match(got.actions[1].advice,/Compare the rule/);
 assert(!('boundary' in got),'No repeated CEFR disclaimer in every result');
 assert.equal(JSON.stringify(old),original,'Read-only post-review cannot mutate original attempt');
+const repair=buildOfflineLessonReview(lesson,{...old,results:[{id:'GRA-A2-07-Q2',correct:false,explanation:'The first form means a completed action. Repair: Choose the form that matches the reference time.'}]});
+assert.equal(repair.actions[0].advice,'Choose the form that matches the reference time.','Reuse the authored repair, not the generic fallback');
+assert.equal(buildOfflineLessonReview(lesson,{...old,status:'started',results:[{id:'GRA-A2-07-Q2',correct:false,explanation:'Repair: Choose the answer.'}]}),null);
 const good=buildOfflineLessonReview(lesson,{
  ...old,results:old.results.filter(x=>x.correct===true)
 });
@@ -56,6 +59,9 @@ const ui=fs.readFileSync(path.join(root,'app/foundation.tsx'),'utf8');
 assert(ui.includes("!editable&&attempt&&(attempt.results?.length??0)>0&&<OfflineLessonReview"),
  'No feedback must be exposed before submit');
 assert(ui.includes("import {OfflineLessonReview} from './offline-lesson-review'"));
+assert(ui.includes("!editable&&result&&/^[A-D]$/.test(o.id)&&<strong>{o.id}. </strong>"),'Original option label only in saved feedback');
+assert(ui.includes("result&&/^[A-D]$/.test(o.id)?o.id:String.fromCharCode(65+optionIndex)"),'Speaking feedback labels use stable option IDs; draft order remains randomized');
+assert(ui.includes("whiteSpace:'pre-line'"),'Preserve the line boundaries in per-option explanations');
 const display=fs.readFileSync(path.join(root,'app/offline-lesson-review.tsx'),'utf8');
 assert(display.includes('What to practise next'));
 assert(display.includes('Go to question'));

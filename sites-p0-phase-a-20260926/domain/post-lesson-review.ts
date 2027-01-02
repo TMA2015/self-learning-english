@@ -23,7 +23,7 @@ export type OfflineLessonReview={
 };
 const safe=(value:string)=>value.replace(/\s+/g,' ').trim();
 function authoredAction(explanation:string):string|null{
- const match=explanation.match(/(?:^|\.\s+|;\s+|\n)Next step:\s*([\s\S]+)$/i);
+ const match=explanation.match(/(?:^|\.\s+|;\s+|\n)(?:Next step|Repair):\s*([\s\S]+)$/i);
  if(!match)return null;
  const tip=safe(match[1]).slice(0,420);
  return tip.length>=12?tip:null;
