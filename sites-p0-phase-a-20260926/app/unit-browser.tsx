@@ -6,7 +6,7 @@ import {formativeSupplement} from '../domain/speaking-formative-r31';
 import {isFormativePractice} from '../domain/formative-practice-catalog';
 import {UnitTransferPractice,hasUnitTransferPractice} from './curriculum1-unit-transfer';
 import {LessonProgressMark} from './lesson-progress-mark';
-import {unitLearningPathForUnit} from '../domain/unit-learning-path';
+import {unitLearningPathForUnit,relatedUnitPractice,unitCheckpointGuidance,type RelatedUnitPractice} from '../domain/unit-learning-path';
 import {a2Unit10TransferSummary} from '../domain/a2-u10-transfer-summary';
 import {
  UNIT_LEVELS,unitGuideForCatalog,type UnitCatalogLesson,type UnitLevel
@@ -38,15 +38,38 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
  const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder,projectionVersion),[lessons,courseOrder,projectionVersion]);
  const selected=guide.units.find(u=>u.id===selectedId)??null;
  const path=selected?unitLearningPathForUnit(selected):null;
+ const related=selected?relatedUnitPractice(selected,guide.units):[];
+ const independentTransferAvailable=!!selected&&hasUnitTransferPractice(selected.id,projectionVersion);
+ const checkpoint=selected?unitCheckpointGuidance(selected,independentTransferAvailable):null;
  const levelUnits=guide.units.filter(u=>u.level===level);
  const activeUnits=guide.units.filter(u=>u.available).length;
  const transfer=selected?.id==='A2-U10'?a2Unit10TransferSummary(selected.id,selected.lessons,attempts):null;
- const reviewAvailable=!!selected&&(!!transfer?.available||hasUnitTransferPractice(selected.id,projectionVersion)||(selected.id==='C2-U10'&&selected.lessons.some(l=>l.id==='WRI-C2-05')));
  function summary(items:UnitCatalogLesson[]){
   const submitted=items.filter(x=>lessonProgressForLesson(attempts,x.id).kind==='submitted').length;
   const draft=items.filter(x=>lessonProgressForLesson(attempts,x.id).hasDraft).length;
   const practiceOnly=items.filter(x=>isFormativePractice(x.id,projectionVersion)).length;
   return {submitted,draft,practiceOnly};
+ }
+ function lessonRow(item:UnitCatalogLesson,relatedItem?:RelatedUnitPractice){
+  const progress=lessonProgressForLesson(attempts,item.id);
+  const latest=latestAttemptForLesson(attempts,item.id);
+  const practice=isFormativePractice(item.id,projectionVersion);
+  return <div className="unit-lesson-row" key={item.id} data-lesson-id={relatedItem?undefined:item.id} data-related-lesson-id={relatedItem?item.id:undefined}>
+   <div className="unit-lesson-info">
+    <span className="unit-card-id">{item.id}</span>
+    <strong>{item.title}</strong>
+    <small>{item.module.charAt(0).toUpperCase()+item.module.slice(1)} · {item.minutes} min · {practice?'No saved submission':attemptStatusLabel(latest)}
+     {progress.hasDraft&&progress.kind==='submitted'?' · previous submission also saved':''}
+     {practice&&<span className="unit-path-practice-mobile"> · Unscored practice</span>}
+    </small>
+    {relatedItem&&<small>{relatedItem.reason} · From {relatedItem.homeUnit}{showVi&&<span lang="vi"> · {relatedItem.reasonVi}</span>}</small>}
+   </div>
+   <div className="unit-path-status">{practice?<><span className="unit-path-practice">Unscored practice</span><span className="unit-path-practice-dash" aria-hidden="true">—</span></>:<LessonProgressMark {...progress}/>}</div>
+   <button type="button" className="secondary-button" disabled={disabled}
+    onClick={()=>onOpenLesson(item.id,latest)}>
+    {progress.hasDraft?'Resume / Review':progress.kind==='submitted'?'View result':'Open lesson'}
+   </button>
+  </div>;
  }
  return <div className="sle-unit-browser" aria-label="Learn by Units">
   {!selected?<><div className="unit-browser-hero">
@@ -105,33 +128,19 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
   </section>
   <section className="unit-path-list" aria-label={'Lessons in '+selected.id}>
    <div className="unit-path-heading"><h3>Suggested learning path</h3><small>Open any lesson, in any order.</small></div>
+   {checkpoint&&<p className="unit-path-help">{checkpoint.en}{showVi&&<span lang="vi" className="unit-path-goal-vi">{checkpoint.vi}</span>}</p>}
    {selected.lessons.length===0?
     <div className="unit-empty-note">No lesson is mapped to this Unit in the available curriculum. This is a planned learning outcome, not a failed or completed Unit.</div>:
     path?.groups.map(group=><details className="unit-path-group" key={selected.id+'-'+group.key} open>
      <summary><span className="unit-path-group-title">{group.title}{showVi&&<small lang="vi">{group.titleVi}</small>}</span><small className="unit-path-group-count">{group.lessons.length} {group.lessons.length===1?'lesson':'lessons'} · {group.minutes} min</small></summary>
      <div className="unit-path-rows">
-      {group.lessons.map(item=>{
-       const progress=lessonProgressForLesson(attempts,item.id);
-       const latest=latestAttemptForLesson(attempts,item.id);
-       const practice=isFormativePractice(item.id,projectionVersion);
-       return <div className="unit-lesson-row" key={item.id} data-lesson-id={item.id}>
-        <div className="unit-lesson-info">
-         <span className="unit-card-id">{item.id}</span>
-         <strong>{item.title}</strong>
-         <small>{item.module.charAt(0).toUpperCase()+item.module.slice(1)} · {item.minutes} min · {practice?'No saved submission':attemptStatusLabel(latest)}
-          {progress.hasDraft&&progress.kind==='submitted'?' · previous submission also saved':''}
-          {practice&&<span className="unit-path-practice-mobile"> · Unscored practice</span>}
-         </small>
-        </div>
-        <div className="unit-path-status">{practice?<><span className="unit-path-practice">Unscored practice</span><span className="unit-path-practice-dash" aria-hidden="true">—</span></>:<LessonProgressMark {...progress}/>}</div>
-        <button type="button" className="secondary-button" disabled={disabled}
-         onClick={()=>onOpenLesson(item.id,latest)}>
-         {progress.hasDraft?'Resume / Review':progress.kind==='submitted'?'View result':'Open lesson'}
-        </button>
-       </div>;
-      })}
+      {group.lessons.map(item=>lessonRow(item))}
      </div>
     </details>)}
+   {related.length>0&&<details className="unit-path-group" open>
+    <summary><span className="unit-path-group-title">Related practice (optional){showVi&&<small lang="vi">Luyện tập liên quan (tùy chọn)</small>}</span><small className="unit-path-group-count">Not in Unit total</small></summary>
+    <div className="unit-path-rows">{related.map(link=>lessonRow(link.lesson,link))}</div>
+   </details>}
   </section>
   <details className="unit-path-help">
    <summary>How to study this Unit · One learning history</summary>
@@ -143,7 +152,8 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
    </ol>
    <p>The same Lesson ID, answers, draft, grading rubric and submission history are used whether a learner enters from this Unit or the Skill Library.</p>
   </details>
-  {reviewAvailable&&<p className="unit-checkpoint-note">Transfer practice is available below the lesson list.</p>}
+  {!!transfer?.available&&<p className="unit-checkpoint-note">See the transfer learning review below.</p>}
+  {independentTransferAvailable&&!checkpoint&&<p className="unit-checkpoint-note">Transfer practice is available below the lesson list.</p>}
   {transfer&&<section className="panel" aria-label="A2-U10 transfer learning review">
    <h3>A2-U10 · Review your transfer practice</h3>
    <p>Use the existing Reading, Listening and Writing lessons together.
