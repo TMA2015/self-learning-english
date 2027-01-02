@@ -22,11 +22,11 @@ const STAGE_LESSONS=stage01.lessons as unknown as Record<string,Entry>;
 const STAGE_EXTENSIONS=stage01.extensions as unknown as Record<string,Section>;
 export const grammarStage01Version=stage01.sourceVersion;
 export const grammarFinalVersion=finalGrammar.sourceVersion;
-export const isGrammarFinalProjection=(version?:string)=>version===grammarFinalVersion||version==='1.43.2'||version==='1.43.3';
+export const isGrammarFinalProjection=(version?:string)=>version===grammarFinalVersion||version==='1.43.2'||version==='1.43.3'||version==='1.43.4';
 const finalLessons=finalGrammar.lessons as unknown as Record<string,Entry>;
 const finalExtensions=finalGrammar.extensions as unknown as Record<string,Section>;
 const priorFinalLessons=priorFinalGrammar.lessons as unknown as Record<string,Entry>;
-const stageEntries=(version:string)=>isGrammarFinalProjection(version)?(version==='1.43.3'?finalLessons:priorFinalLessons):version===grammarStage01Version?STAGE_LESSONS:undefined;
+const stageEntries=(version:string)=>isGrammarFinalProjection(version)?((version==='1.43.3'||version==='1.43.4')?finalLessons:priorFinalLessons):version===grammarStage01Version?STAGE_LESSONS:undefined;
 const extensionFor=(id:string,version?:string)=>isGrammarFinalProjection(version)?finalExtensions[id]:version===grammarStage01Version?STAGE_EXTENSIONS[id]:undefined;
 export const hasGrammarExtension=(id:string,version:string)=>!!extensionFor(id,version);
 

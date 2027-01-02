@@ -17,7 +17,7 @@ export type SpeakingPracticeR31=Readonly<{echo:OverlayLesson['echo'];guided:Over
 const media=[phase1Media,...phase2Media.assets];
 /** Additive, unscored practice bound to the verified immutable lesson projection. */
 export function speakingPracticeR31For(lesson:Curriculum1ProjectionLesson,version:string,audio:ModelAudio|null):SpeakingPracticeR31|null{
- const selected=version==='1.43.3'?overlay:priorOverlay;
+ const selected=(version==='1.43.3'||version==='1.43.4')?overlay:priorOverlay;
  const lessons:Readonly<Record<string,OverlayLesson>>=selected.lessons;
  if(!matchesReviewedBaseProjection(version,selected.version,'07964c8198713624375ebfa1347bfa052d78bb9997176a780da761aec646b2a8')||selected.evidence_weight!==0||selected.oral_proficiency_weight!==0||lesson.module!=='speaking'||!hasCurriculum1Projection(lesson,version)||!Object.hasOwn(lessons,lesson.id))return null;
  const entry=lessons[lesson.id],activity=lesson.activities.find(a=>a.id===entry.guided.id&&a.type==='extended_response'),asset=media.find(a=>a.lessonId===lesson.id&&a.assetId===entry.echo.id);

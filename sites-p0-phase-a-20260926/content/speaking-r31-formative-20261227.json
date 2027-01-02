@@ -14960,6 +14960,45 @@
               ]
             }
           ]
+        },
+        {
+          "id": "SPE-B2-06-R31-S02",
+          "lessonId": "SPE-B2-06",
+          "level": "B2",
+          "title": "Negotiate quiet time in a shared room",
+          "shared": [
+            "Two people who live together share a living room. One has a live online class from 19:00 to 19:30 and needs the room to be quiet. The class time cannot change. The other wants to practise a portable digital keyboard for 30 minutes, preferably from 19:10 to 19:40, but can choose another slot before 20:00.",
+            "The spare room is initially available, and the keyboard can be moved there. Headphones can stop the electronic sound reaching the room, but the keys themselves may still be heard. Neither person knows whether the remaining noise would disturb the class. The living room is available after 19:30.",
+            "During the conversation, you learn that the spare room will not be free tonight. Find a fair arrangement for tonight and keep both people's needs in mind. No arrangement has yet been agreed."
+          ],
+          "roles": [
+            {
+              "id": "student",
+              "label": "Student",
+              "card": "You have the fixed online class. Explain your need for quiet, listen to the other person's preference, suggest a limited arrangement, and revise it after the new information.",
+              "opening": "I'm planning to practise the keyboard from ten past seven until twenty to eight. Why do you need the living room then?",
+              "criteria": [
+                "Did I explain my position using the actual time and space constraints?",
+                "Did I acknowledge the other person's reasonable concern and respond fairly?",
+                "Did I propose a workable arrangement for tonight without promising that it would succeed?",
+                "Did I update my proposal when the spare room became unavailable?",
+                "Reflection: What did I change, and which important part of my position did I keep?"
+              ]
+            },
+            {
+              "id": "player",
+              "label": "Keyboard player",
+              "card": "You would like to practise the keyboard from 19:10 to 19:40, but another half-hour slot before 20:00 is possible. Make a case for your preference, respond fairly to the quiet-time concern, and revise your proposal after the new information.",
+              "opening": "My online class runs from seven until half past seven, and I need the living room to be quiet. How could we make your practice work as well?",
+              "criteria": [
+                "Did I explain my position using the actual time and space constraints?",
+                "Did I acknowledge the other person's reasonable concern and respond fairly?",
+                "Did I propose a workable arrangement for tonight without promising that it would succeed?",
+                "Did I update my proposal when the spare room became unavailable?",
+                "Reflection: What did I change, and which important part of my position did I keep?"
+              ]
+            }
+          ]
         }
       ],
       "rolesByScenario": {
@@ -15029,6 +15068,84 @@
               "goal": "Acknowledge qualified revision and summarise what remains undecided.",
               "hints": [
                 "So we're not rejecting … / We'd need …"
+              ]
+            }
+          ]
+        },
+        "SPE-B2-06-R31-S02": {
+          "student": [
+            {
+              "partner": "I'm planning to practise the keyboard from ten past seven until twenty to eight. Why do you need the living room then?",
+              "partner_label": "Keyboard player",
+              "goal": "Explain the fixed class time and why you need quiet. Recognise the other person's practice plan; avoid assuming they can simply cancel it.",
+              "hints": [
+                "I'd prefer ... because ...",
+                "I understand you'd like to ..."
+              ]
+            },
+            {
+              "partner": "I can use headphones, but the sound of the keys might still be distracting. What could we try?",
+              "partner_label": "Keyboard player",
+              "goal": "Acknowledge the concern and suggest a limited arrangement using the spare room or a conditional headphone trial. Explain what would need checking.",
+              "hints": [
+                "That's a fair concern. We could ...",
+                "Provided ..."
+              ]
+            },
+            {
+              "partner": "I've just found out that the spare room won't be free tonight.",
+              "partner_label": "Keyboard player",
+              "goal": "Revise the arrangement in light of the new fact. Keep the fixed quiet period; consider changing practice time or using headphones only if the room stays quiet.",
+              "hints": [
+                "In that case, I'd ...",
+                "If ... isn't possible, ..."
+              ]
+            },
+            {
+              "partner": "I can change the start time, but I'd still like half an hour of practice before eight. What would be a fair plan for tonight?",
+              "partner_label": "Keyboard player",
+              "goal": "Offer a feasible plan for tonight and say what original priority remains. Avoid claiming the headphone trial will definitely work or that the other person has agreed.",
+              "hints": [
+                "I'd suggest ... for tonight.",
+                "I'm changing ..., not ..."
+              ]
+            }
+          ],
+          "player": [
+            {
+              "partner": "My online class runs from seven until half past seven, and I need the living room to be quiet. How could we make your practice work as well?",
+              "partner_label": "Student",
+              "goal": "Explain your preferred half-hour practice slot and acknowledge the need for quiet during the fixed class. Use the known time constraints.",
+              "hints": [
+                "I was hoping to ...",
+                "I can see why ..."
+              ]
+            },
+            {
+              "partner": "The spare room is free at the moment. Headphones might help too, but I could still hear the keys. What would you start with?",
+              "partner_label": "Student",
+              "goal": "Suggest a small, practical trial and qualify what headphones can achieve. Do not claim they guarantee silence.",
+              "hints": [
+                "One option would be to ...",
+                "That might work, provided ..."
+              ]
+            },
+            {
+              "partner": "I've just found out that the spare room won't be free tonight. How does that change your suggestion?",
+              "partner_label": "Student",
+              "goal": "Revise your suggestion using the new constraint. Consider a later practice slot or a conditional headphone trial that stops if it disturbs the class.",
+              "hints": [
+                "Given that ..., I'd ...",
+                "We could still ... if ..."
+              ]
+            },
+            {
+              "partner": "I don't want you to miss your practice, but the room needs to stay quiet until half past seven. What should we try tonight?",
+              "partner_label": "Student",
+              "goal": "State a feasible arrangement that preserves both needs and the limit of the trial. Distinguish changing the timing from dropping practice.",
+              "hints": [
+                "I'd go with ... tonight.",
+                "That changes ..., but ..."
               ]
             }
           ]

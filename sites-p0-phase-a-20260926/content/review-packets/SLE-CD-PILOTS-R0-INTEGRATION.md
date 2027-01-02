@@ -1,0 +1,3 @@
+# Context Diversity Pilots R0 integration receipt
+
+Owner handoff 02 Jan 2027; all three pilots Academic PASS, packet SHA256 70f5ad65153d0ee96e60766a37618353a32a0b938f41a464221d2cd8eec2ffa6. Exact approved delta SHA256 183befc0196feed9e7559a972b943f5aebb4a0cab3420e89485844f00b55b7ae. Baseline #317 b5f284c94ec866680b3c4cb68b2e1ec8fe2fd9b9. Guarded applicator PASS (1+1+2 replacements); REA-B1-05 revised only in 1.43.4, unchanged historical sources, preserved 323 lessons / 1881 activities / 60 Units / 863 references / 347 vocabulary cards. New VOC/SPE overlay only on 1.43.4; previous overlays retained. #112 pilot receipt 8305390662. No release authorization in receipt.

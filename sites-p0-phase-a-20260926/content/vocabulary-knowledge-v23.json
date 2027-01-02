@@ -2877,13 +2877,13 @@
       },
       "transfer": {
         "prompt": {
-          "en": "Your club keeps missing messages because chat notifications are off. Explain the problem in one sentence. Then suggest a small change and say how it might help.",
-          "vi": "Câu lạc bộ thường bỏ lỡ tin nhắn vì thông báo trò chuyện đang tắt. Giải thích vấn đề bằng một câu. Sau đó gợi ý một thay đổi nhỏ và nêu lợi ích có thể có."
+          "en": "You have a headache and can't concentrate in class. A teacher is nearby, and the school office can contact your parent or guardian. Write two sentences to the teacher: explain why you need help, ask politely for one practical step, and say how it could help. Optional Reference Library lookup: have a headache; have a sore throat.",
+          "vi": "Bạn bị đau đầu và không thể tập trung trong lớp. Có giáo viên ở gần đó, và văn phòng nhà trường có thể liên hệ với cha mẹ hoặc người giám hộ của bạn. Viết hai câu với giáo viên: giải thích vì sao bạn cần giúp đỡ, lịch sự đề nghị một hành động thiết thực và nêu hành động đó có thể giúp ích như thế nào. Có thể tra thêm trong Reference Library: have a headache (bị đau đầu); have a sore throat (bị đau họng)."
         },
-        "criteria": "Use because to give the reason, a suggestion phrase such as We could, and might or could for a possible benefit.",
+        "criteria": "Use because to explain the difficulty. Use Could you ...? or another polite suggestion or request. Explain the intended or possible benefit (for example, so I can ... or might ...). Do not promise what someone else will do.",
         "model": {
-          "en": "We keep missing messages because our notifications are off. We could turn them on; this might help us see new messages sooner.",
-          "vi": "Chúng ta thường bỏ lỡ tin nhắn vì thông báo đang tắt. Có thể bật lại thông báo; việc đó có thể giúp chúng ta thấy tin nhắn mới sớm hơn."
+          "en": "I can't concentrate because I have a headache. Could you ask the school office to contact my parent so I can get some help?",
+          "vi": "Em không thể tập trung vì em bị đau đầu. Thầy/cô có thể nhờ văn phòng nhà trường liên hệ với cha/mẹ em để em được giúp đỡ không?"
         }
       },
       "groups": [
