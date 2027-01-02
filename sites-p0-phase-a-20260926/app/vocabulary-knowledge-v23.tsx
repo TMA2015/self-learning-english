@@ -3,8 +3,9 @@ import {useState} from 'react';
 import {useBrowserSpeech,BrowserSpeechButton} from './browser-speech';
 import type {SeedLesson} from '../domain/academic';
 import raw from '../content/vocabulary-knowledge-v23.json';
+import priorRaw from '../content/vocabulary-knowledge-v23-1.43.2.json';
 import completion from '../content/vocabulary-knowledge-v23-completion.json';
-import {hasCurriculum1Projection,matchesCurriculum1Package} from '../domain/curriculum1-knowledge-projection';
+import {hasCurriculum1Projection,matchesReviewedBaseProjection} from '../domain/curriculum1-knowledge-projection';
 import {focusedB2Task} from '../domain/curriculum1-focused-transfer';
 import {FocusedTransferPractice} from './curriculum1-focused-transfer';
 import {VocabularyGames} from './vocabulary-games';
@@ -15,9 +16,10 @@ type Recall={id:string;mode:string;accepted:string[]|null;prompt:string;hint:str
 type Quick={id:string;prompt:string;key:string;options:{id:string;text:string;feedbackEn:string;feedbackVi:string}[]};
 type Notes={goal:Pair;context:Pair;notice:Pair;worked:Pair;diagram?:Pair;groups:{heading:string;cardIds:string[]}[];cards:Card[];deck:{cardId:string;front:string}[];recalls:Recall[];quickChecks:Quick[];transfer:{prompt:Pair;criteria:string;model:Pair}};
 const lessons:Record<string,Notes>=raw.lessons;
+const priorLessons:Record<string,Notes>=priorRaw.lessons;
 const completionLessons:Record<string,Notes>=completion.lessons;
 export function vocabularyCompletionAvailable(lesson:SeedLesson,version:string){
- return lesson.module==='vocabulary'&&version===completion.sourceVersion&&matchesCurriculum1Package(version,completion.packageDigest)&&hasCurriculum1Projection(lesson,version)&&Object.prototype.hasOwnProperty.call(completionLessons,lesson.id);
+ return lesson.module==='vocabulary'&&matchesReviewedBaseProjection(version,completion.sourceVersion,completion.packageDigest)&&hasCurriculum1Projection(lesson,version)&&Object.prototype.hasOwnProperty.call(completionLessons,lesson.id);
 }
 export function vocabularyKnowledgeV23Available(lesson:SeedLesson,version:string){
  return vocabularyCompletionAvailable(lesson,version)||(version===raw.version||(raw.version==='1.28.0'&&version==='1.28.1'))&&lesson.module==='vocabulary'&&Object.prototype.hasOwnProperty.call(lessons,lesson.id);
@@ -78,7 +80,7 @@ function VocabularyBody({lesson,showVi,focusedTransfer=false,d,completionMapping
  <p className="sle-ms-hint">Optional self-practice only · no score, no submission, no saved learner record. Speech uses the browser’s available voice.</p>
  </section>;
 }
-export function VocabularyKnowledgeV23({lesson,version,showVi,focusedTransfer=false}:{lesson:SeedLesson;version:string;showVi:boolean;focusedTransfer?:boolean}){
+export function VocabularyKnowledgeV23({lesson,version,showVi,focusedTransfer=false,projectionVersion}:{lesson:SeedLesson;version:string;showVi:boolean;focusedTransfer?:boolean;projectionVersion?:string}){
  if(!vocabularyKnowledgeV23Available(lesson,version))return null;
- return <VocabularyBody key={lesson.id+'@'+version} lesson={lesson} showVi={showVi} focusedTransfer={focusedTransfer} d={vocabularyCompletionAvailable(lesson,version)?completionLessons[lesson.id]:lessons[lesson.id]} completionMapping={vocabularyCompletionAvailable(lesson,version)}/>;
+ return <VocabularyBody key={lesson.id+'@'+version} lesson={lesson} showVi={showVi} focusedTransfer={focusedTransfer} d={vocabularyCompletionAvailable(lesson,version)?completionLessons[lesson.id]:(projectionVersion==='1.43.3'?lessons:priorLessons)[lesson.id]} completionMapping={vocabularyCompletionAvailable(lesson,version)}/>;
 }

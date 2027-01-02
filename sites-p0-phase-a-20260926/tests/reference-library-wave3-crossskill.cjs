@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const src=read('notebooklm/SLE_REF_W3_CROSS_SKILL_VOCAB_R1_20261121.md');
 const verdict=read('notebooklm/SLE_REF_W3_CROSS_SKILL_VOCAB_R1_VERDICT_RECONCILIATION_20261121.md');
-const pack=JSON.parse(read('content/reference-library-v3-cross-skill-reviewed.json'));
+const pack=JSON.parse(read('content/review-packets/reference-library-v3-cross-skill-reviewed-1.43.2.json'));
 assert(src.includes('SLE-REF-W3-CROSS-SKILL-VOCAB-R1-20261121'),'Exact review packet ID must be retained.');
 assert(verdict.includes('ACADEMIC_VERDICT: PASS')&&verdict.includes('NO_TOPIC_LINKS_AUTHORIZED'));
 assert.equal(pack.review_status,'NOTEBOOKLM_PASS_35_OF_35');
@@ -61,21 +61,21 @@ for(const e of pack.entries){
 // Git blob SHA-1 pins every preceding academic source, not only counts.
 const originalFiles={
  'content/reference-library-pilot-v1.json':'789033dad2b99790b5b4dd3a98c4a3ce28ebeecc',
- 'content/reference-library-v2-wave1-reviewed.json':'9ce5e56951da0bfb3e9d43c12240a1ebeb74ab16',
+ 'content/review-packets/reference-library-v2-wave1-reviewed-1.43.2.json':'9ce5e56951da0bfb3e9d43c12240a1ebeb74ab16',
  'content/reference-library-v2-writing-connectors-wave2-reviewed.json':'465e75e5fe3720ea26ebec4ca51ca48c0cadbd34',
- 'content/reference-library-v2-irregular-candidate.json':'4055186bbb56ba350f410bb3401b905ab8d29cef',
- 'content/reference-library-v2-grammar-writing-reviewed.json':'9357263be6d500631431414e4604a01dfcf246e6'
+ 'content/review-packets/reference-library-v2-irregular-candidate-1.43.2.json':'4055186bbb56ba350f410bb3401b905ab8d29cef',
+ 'content/review-packets/reference-library-v2-grammar-writing-reviewed-1.43.2.json':'9357263be6d500631431414e4604a01dfcf246e6'
 };
 for(const [file,expected] of Object.entries(originalFiles)){
- const bytes=Buffer.from(file.endsWith('reference-library-v2-irregular-candidate.json')?read(file).replace('abide by: obey or follow a rule, decision or agreement','continue or tolerate'):read(file),'utf8');
+ const bytes=Buffer.from(file.endsWith('reference-library-v2-irregular-candidate-1.43.2.json')?read(file).replace('abide by: obey or follow a rule, decision or agreement','continue or tolerate'):read(file),'utf8');
  const hash=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
  assert.equal(hash,expected,'Reviewed source must remain byte-for-byte unchanged: '+file);
 }
 const pilot=JSON.parse(read('content/reference-library-pilot-v1.json'));
-const w1=JSON.parse(read('content/reference-library-v2-wave1-reviewed.json'));
+const w1=JSON.parse(read('content/review-packets/reference-library-v2-wave1-reviewed-1.43.2.json'));
 const w2c=JSON.parse(read('content/reference-library-v2-writing-connectors-wave2-reviewed.json'));
-const verbs=JSON.parse(read('content/reference-library-v2-irregular-candidate.json'));
-const w2g=JSON.parse(read('content/reference-library-v2-grammar-writing-reviewed.json'));
+const verbs=JSON.parse(read('content/review-packets/reference-library-v2-irregular-candidate-1.43.2.json'));
+const w2g=JSON.parse(read('content/review-packets/reference-library-v2-grammar-writing-reviewed-1.43.2.json'));
 const previous=[...pilot.entries,...w1.entries.filter(e=>e.kind!=='irregular_verbs'),...w2c.entries,
  ...verbs.new_entries,...w2g.entries];
 assert.equal(previous.length,294,'Preserve 264 previous Wave1 + 30 Wave2 entries.');

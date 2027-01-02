@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typ
 const {renderToStaticMarkup}=require('react-dom/server');
 require.extensions['.ts']=require.extensions['.tsx']=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,resolveJsonModule:true}}).outputText,filename);
 const {VocabularyKnowledgeV23,vocabularyKnowledgeV23Available,normalizeVocabularyRecall}=require('../app/vocabulary-knowledge-v23.tsx');
-const data=require('../content/vocabulary-knowledge-v23.json'),base=require('../content/curriculum-1.28.0-candidate.json');
+const data=require('../content/vocabulary-knowledge-v23-1.43.2.json'),base=require('../content/curriculum-1.28.0-candidate.json');
 // Completion-development delta only. The historic 22-mapping check below remains intact.
 if(process.argv[2]==='--completion'){
  require.extensions['.css']=()=>{}; // SSR fixture only; actual styles verified in browser.
@@ -63,6 +63,14 @@ if(process.argv[2]==='--completion'){
  assert.equal(Object.keys(overlay.lessons).length+Object.keys(data.lessons).length,32);
  const counts=['cards','recalls','quickChecks'].map(k=>Object.values({...data.lessons,...overlay.lessons}).reduce((n,l)=>n+l[k].length,0));assert.deepEqual(counts,[347,64,64]);
  assert.deepEqual(require('../content/interactive-1.43.2.json').lessonDigests,require('../content/interactive-1.43.1.json').lessonDigests);
+ const r2=require('../content/curriculum-1.43.3-candidate.json');
+ for(const l of r2.lessons.filter(l=>l.module==='vocabulary')){
+  const version=r2.schema_version,current={...l,curriculum1Projection:version};
+  assert(curriculum1KnowledgeAvailable(current,version));
+  const html=renderToStaticMarkup(React.createElement(Curriculum1Knowledge,{lesson:current,version,showVi:false}));
+  assert.equal((html.match(/aria-label="Vocabulary Knowledge v2.3"/g)||[]).length,1);
+  if(l.id==='VOC-B1-01')assert(html.includes(require('../content/vocabulary-knowledge-v23.json').lessons[l.id].goal.en));
+ }
  (async()=>{
  const packages=[],attempts=new Map(),owner='synthetic-voc-completion',repo={packages:async()=>packages.slice(),addPackage:async x=>packages.push(x),attempts:async()=>[...attempts.values()],start:async(_,a)=>attempts.set(a.id,a),saveDraft:async(_,id,patch)=>attempts.set(id,{...attempts.get(id),...patch})};
  const svc=academicService(repo,{},owner,interactiveReleases);
@@ -126,5 +134,5 @@ assert(foundation.includes('vocabularyKnowledgeV23Available(lesson,loadedLessonV
 console.log(JSON.stringify({gate:'VOCABULARY_V23_SOURCE_SSR',result:'PASS',lessons:22,cards,recall,quick,deterministic,open,renders,scope:'unscored version pinned'}));
 // The existing Vocabulary gate continues to exercise the historic mappings,
 // then the explicitly bound completion when it is the active package.
-if(require('../content/active-release.json').version===require('../content/vocabulary-knowledge-v23-completion.json').sourceVersion)
+if(['1.43.2','1.43.3'].includes(require('../content/active-release.json').version))
  require('node:child_process').execFileSync(process.execPath,[__filename,'--completion'],{stdio:'inherit'});

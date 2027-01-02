@@ -3165,7 +3165,7 @@
     },
     "VOC-B1-01": {
       "goal": {
-        "en": "Use common environmental collocations Infer meaning from context",
+        "en": "Use common environmental collocations and infer meaning from context.",
         "vi": ""
       },
       "context": {

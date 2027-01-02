@@ -57,7 +57,7 @@ const block=text=>renderToStaticMarkup(React.createElement(TeachingBlocks,{text}
 const render=(lesson,showVi,version)=>renderToStaticMarkup(React.createElement(LessonOverviewNotes,{lesson,showVi,version}));
 // Exercise the exact approved R2 projection on every registered retained
 // package, not just the original release: 1.43.2 exposed a real missing binding.
-const reviewedVersions=[r2.baseline_curriculum,'1.43.0','1.43.1','1.43.2'];
+const reviewedVersions=[r2.baseline_curriculum,'1.43.0','1.43.1','1.43.2','1.43.3'];
 let listeningRenders=0;
 for(const version of reviewedVersions){
  const retained=require('../content/curriculum-'+version+'-candidate.json').lessons.filter(l=>l.module==='listening');
