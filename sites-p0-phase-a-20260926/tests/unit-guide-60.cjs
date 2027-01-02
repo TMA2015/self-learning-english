@@ -117,6 +117,8 @@ assert(unitUi.includes('latestAttemptForLesson(attempts,item.id)'),
  'Unit view must preserve original historic draft and submission');
 assert(css.includes('.sle-unit-browser .unit-card-grid'));
 assert(css.includes('@media(max-width:680px)'));
+// Retain the existing release gate and include the new read-only path regression.
+cp.execFileSync(process.execPath,[path.join(root,'tests/unit-learning-path-r1.cjs')],{cwd:root,stdio:'inherit'});
 console.log(JSON.stringify({result:'PASS',gate:'60-unit-canonical-navigation',
  levels:UNIT_LEVELS.length,plannedUnits:sample.units.length,unit10Mapped:true,
  currentLessons:lessons.length,mappedCurrentLessons:sample.mappedLessonCount,

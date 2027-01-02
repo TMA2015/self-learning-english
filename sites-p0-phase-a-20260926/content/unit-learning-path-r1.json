@@ -1,0 +1,1306 @@
+{
+  "schema": "sle-unit-learning-path-r1",
+  "units": {
+    "A1-U01": {
+      "goal": "Introduce oneself safely, identify people and ask/answer simple personal questions.",
+      "goalVi": "Tự giới thiệu an toàn, nhận diện người và hỏi đáp thông tin cá nhân đơn giản.",
+      "groups": [
+        {
+          "title": "Language foundations",
+          "titleVi": "Nền tảng ngôn ngữ",
+          "lessonIds": [
+            "GRA-A1-01",
+            "GRA-A1-02"
+          ]
+        },
+        {
+          "title": "Listen and communicate",
+          "titleVi": "Nghe và giao tiếp",
+          "lessonIds": [
+            "LIS-A1-07",
+            "SPE-A1-01",
+            "WRI-A1-01"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Luyện phát âm bổ trợ",
+          "lessonIds": [
+            "PRO-A1-06"
+          ]
+        }
+      ]
+    },
+    "A1-U02": {
+      "goal": "Describe family/friends with basic attributes and understand short personal profiles.",
+      "goalVi": "Miêu tả gia đình, bạn bè bằng các đặc điểm cơ bản và hiểu hồ sơ cá nhân ngắn.",
+      "groups": [
+        {
+          "title": "People and belongings",
+          "titleVi": "Con người và đồ vật",
+          "lessonIds": [
+            "GRA-A1-09",
+            "GRA-A1-10",
+            "GRA-A1-13",
+            "GRA-A1-14",
+            "VOC-A1-04",
+            "VOC-A1-07"
+          ]
+        },
+        {
+          "title": "Describe a person or place",
+          "titleVi": "Miêu tả người hoặc nơi chốn",
+          "lessonIds": [
+            "LIS-A1-04",
+            "SPE-A1-02",
+            "WRI-A1-03"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-A1-03"
+          ]
+        }
+      ]
+    },
+    "A1-U03": {
+      "goal": "Read a schedule and state school-day times and recurring actions.",
+      "goalVi": "Đọc thời khóa biểu và nêu thời gian, hoạt động thường ngày ở trường.",
+      "groups": [
+        {
+          "title": "Time and school language",
+          "titleVi": "Thời gian và ngôn ngữ ở trường",
+          "lessonIds": [
+            "GRA-A1-12",
+            "VOC-A1-01"
+          ]
+        },
+        {
+          "title": "Read and discuss a timetable",
+          "titleVi": "Đọc và trao đổi về thời khóa biểu",
+          "lessonIds": [
+            "REA-A1-08",
+            "SPE-A1-03",
+            "WRI-A1-08"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-A1-02"
+          ]
+        }
+      ]
+    },
+    "A1-U04": {
+      "goal": "Write and understand a short account of an ordinary day, including frequency.",
+      "goalVi": "Viết và hiểu đoạn kể ngắn về một ngày bình thường, bao gồm tần suất.",
+      "groups": [
+        {
+          "title": "Daily routines",
+          "titleVi": "Thói quen hằng ngày",
+          "lessonIds": [
+            "GRA-A1-03",
+            "VOC-A1-02",
+            "WRI-A1-04"
+          ]
+        }
+      ]
+    },
+    "A1-U05": {
+      "goal": "Request familiar items and understand simple shopping/menu information.",
+      "goalVi": "Yêu cầu đồ vật quen thuộc và hiểu thông tin mua sắm, thực đơn đơn giản.",
+      "groups": [
+        {
+          "title": "Food and quantities",
+          "titleVi": "Đồ ăn và số lượng",
+          "lessonIds": [
+            "GRA-A1-04",
+            "GRA-A1-15",
+            "VOC-A1-05"
+          ]
+        },
+        {
+          "title": "Order and request items",
+          "titleVi": "Gọi món và yêu cầu đồ vật",
+          "lessonIds": [
+            "LIS-A1-03",
+            "REA-A1-06",
+            "SPE-A1-05",
+            "WRI-A1-06"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-A1-04"
+          ]
+        }
+      ]
+    },
+    "A1-U06": {
+      "goal": "Describe where people/things are and follow simple location instructions.",
+      "goalVi": "Miêu tả vị trí người, vật và làm theo chỉ dẫn vị trí đơn giản.",
+      "groups": [
+        {
+          "title": "Places and location",
+          "titleVi": "Địa điểm và vị trí",
+          "lessonIds": [
+            "GRA-A1-05",
+            "GRA-A1-06",
+            "VOC-A1-03"
+          ]
+        },
+        {
+          "title": "Follow and give directions",
+          "titleVi": "Hiểu và chỉ đường",
+          "lessonIds": [
+            "REA-A1-09",
+            "SPE-A1-06",
+            "WRI-A1-09"
+          ]
+        }
+      ]
+    },
+    "A1-U07": {
+      "goal": "Express ability and preferences, understand simple invitations.",
+      "goalVi": "Diễn đạt khả năng, sở thích và hiểu lời mời đơn giản.",
+      "groups": [
+        {
+          "title": "Ability and interests",
+          "titleVi": "Khả năng và sở thích",
+          "lessonIds": [
+            "GRA-A1-07",
+            "VOC-A1-06"
+          ]
+        },
+        {
+          "title": "Invite and agree",
+          "titleVi": "Mời và thống nhất hoạt động",
+          "lessonIds": [
+            "LIS-A1-08",
+            "SPE-A1-07",
+            "WRI-A1-02"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-A1-05"
+          ]
+        }
+      ]
+    },
+    "A1-U08": {
+      "goal": "Ask for missing information and act on common instructions.",
+      "goalVi": "Hỏi thông tin còn thiếu và thực hiện chỉ dẫn thường gặp.",
+      "groups": [
+        {
+          "title": "Questions and instructions",
+          "titleVi": "Câu hỏi và chỉ dẫn",
+          "lessonIds": [
+            "GRA-A1-08",
+            "GRA-A1-11",
+            "REA-A1-07",
+            "WRI-A1-07"
+          ]
+        }
+      ]
+    },
+    "A1-U09": {
+      "goal": "Interpret a notice or short message using gist and explicitly stated details.",
+      "goalVi": "Hiểu thông báo hoặc tin nhắn ngắn dựa vào ý chính và chi tiết được nêu rõ.",
+      "groups": [
+        {
+          "title": "Read messages and notices",
+          "titleVi": "Đọc tin nhắn và thông báo",
+          "lessonIds": [
+            "REA-A1-01",
+            "REA-A1-02",
+            "REA-A1-03",
+            "REA-A1-04"
+          ]
+        },
+        {
+          "title": "Listen and pass on information",
+          "titleVi": "Nghe và truyền đạt thông tin",
+          "lessonIds": [
+            "LIS-A1-01",
+            "LIS-A1-02",
+            "LIS-A1-05",
+            "SPE-A1-09"
+          ]
+        }
+      ]
+    },
+    "A1-U10": {
+      "goal": "Use several familiar situations in new texts/audio and produce a simple message.",
+      "goalVi": "Vận dụng các tình huống quen thuộc trong văn bản, bài nghe mới và viết thông điệp đơn giản.",
+      "groups": [
+        {
+          "title": "Combine information and write a message",
+          "titleVi": "Kết hợp thông tin và viết tin nhắn",
+          "lessonIds": [
+            "REA-A1-05",
+            "LIS-A1-06",
+            "WRI-A1-05"
+          ]
+        }
+      ]
+    },
+    "A2-U01": {
+      "goal": "Explain actions in progress and contrast them with habits.",
+      "goalVi": "Giải thích hành động đang diễn ra và đối chiếu với thói quen.",
+      "groups": [
+        {
+          "title": "Habits and actions now",
+          "titleVi": "Thói quen và hành động hiện tại",
+          "lessonIds": [
+            "GRA-A2-07",
+            "GRA-A2-01",
+            "VOC-A2-01",
+            "LIS-A2-08",
+            "SPE-A2-01"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-A2-01"
+          ]
+        }
+      ]
+    },
+    "A2-U02": {
+      "goal": "Understand and describe finished events in clear sequence.",
+      "goalVi": "Hiểu và kể các sự kiện đã kết thúc theo trình tự rõ ràng.",
+      "groups": [
+        {
+          "title": "Past events and descriptions",
+          "titleVi": "Sự kiện đã qua và miêu tả",
+          "lessonIds": [
+            "GRA-A2-02",
+            "GRA-A2-08",
+            "GRA-A2-17"
+          ]
+        },
+        {
+          "title": "Understand and retell a story",
+          "titleVi": "Hiểu và kể lại câu chuyện",
+          "lessonIds": [
+            "REA-A2-11",
+            "LIS-A2-09",
+            "SPE-A2-09",
+            "WRI-A2-10"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-A2-02",
+            "PRO-A2-03"
+          ]
+        }
+      ]
+    },
+    "A2-U03": {
+      "goal": "Compare quantities/prices, ask practical questions and resolve a small purchase issue.",
+      "goalVi": "So sánh số lượng, giá cả, đặt câu hỏi thực tế và giải quyết vấn đề mua hàng nhỏ.",
+      "groups": [
+        {
+          "title": "Quantities and references",
+          "titleVi": "Số lượng và cách quy chiếu",
+          "lessonIds": [
+            "GRA-A2-03",
+            "GRA-A2-18",
+            "GRA-A2-19",
+            "VOC-A2-03",
+            "VOC-A2-05"
+          ]
+        },
+        {
+          "title": "Check and correct an order",
+          "titleVi": "Kiểm tra và sửa đơn hàng",
+          "lessonIds": [
+            "REA-A2-09",
+            "LIS-A2-10",
+            "SPE-A2-03",
+            "WRI-A2-08"
+          ]
+        }
+      ]
+    },
+    "A2-U04": {
+      "goal": "Compare places/activities and make a short reasoned choice.",
+      "goalVi": "So sánh địa điểm, hoạt động và đưa ra lựa chọn có lý do ngắn gọn.",
+      "groups": [
+        {
+          "title": "Compare quantities and choices",
+          "titleVi": "So sánh số lượng và lựa chọn",
+          "lessonIds": [
+            "GRA-A2-04",
+            "GRA-A2-20",
+            "GRA-A2-21"
+          ]
+        },
+        {
+          "title": "Compare and recommend an activity",
+          "titleVi": "So sánh và đề xuất hoạt động",
+          "lessonIds": [
+            "LIS-A2-03",
+            "REA-A2-12",
+            "SPE-A2-04",
+            "WRI-A2-11"
+          ]
+        }
+      ]
+    },
+    "A2-U05": {
+      "goal": "Distinguish intentions, arrangements and simple predictions.",
+      "goalVi": "Phân biệt ý định, lịch hẹn và dự đoán đơn giản.",
+      "groups": [
+        {
+          "title": "Future plans and arrangements",
+          "titleVi": "Kế hoạch và lịch hẹn",
+          "lessonIds": [
+            "GRA-A2-05",
+            "GRA-A2-11",
+            "GRA-A2-22",
+            "LIS-A2-02"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-A2-04"
+          ]
+        }
+      ]
+    },
+    "A2-U06": {
+      "goal": "Explain a rule, obligation or simple problem and propose a solution.",
+      "goalVi": "Giải thích quy tắc, nghĩa vụ hoặc vấn đề đơn giản và đề xuất giải pháp.",
+      "groups": [
+        {
+          "title": "Rules, advice and possibilities",
+          "titleVi": "Quy tắc, lời khuyên và khả năng",
+          "lessonIds": [
+            "GRA-A2-06",
+            "GRA-A2-12",
+            "GRA-A2-13",
+            "GRA-A2-14",
+            "GRA-A2-15"
+          ]
+        },
+        {
+          "title": "Explain problems and suggest solutions",
+          "titleVi": "Giải thích vấn đề và đề xuất giải pháp",
+          "lessonIds": [
+            "VOC-A2-04",
+            "VOC-A2-06",
+            "LIS-A2-06",
+            "SPE-A2-02"
+          ]
+        }
+      ]
+    },
+    "A2-U07": {
+      "goal": "Ask about life experience and distinguish completed past from present relevance.",
+      "goalVi": "Hỏi về trải nghiệm và phân biệt sự việc đã kết thúc với ý nghĩa ở hiện tại.",
+      "groups": [
+        {
+          "title": "Experiences and independence",
+          "titleVi": "Trải nghiệm và sự tự lập",
+          "lessonIds": [
+            "GRA-A2-09",
+            "GRA-A2-10",
+            "GRA-A2-23"
+          ]
+        },
+        {
+          "title": "Report experience and progress",
+          "titleVi": "Kể trải nghiệm và cập nhật tiến độ",
+          "lessonIds": [
+            "REA-A2-10",
+            "LIS-A2-11",
+            "SPE-A2-07",
+            "WRI-A2-09"
+          ]
+        }
+      ]
+    },
+    "A2-U08": {
+      "goal": "Extract practical detail and infer simple implications across two sources.",
+      "goalVi": "Rút ra các chi tiết thực tế và suy ra ý nghĩa đơn giản khi đối chiếu hai nguồn thông tin.",
+      "groups": [
+        {
+          "title": "Travel and directions",
+          "titleVi": "Di chuyển và chỉ đường",
+          "lessonIds": [
+            "GRA-A2-24",
+            "GRA-A2-25",
+            "VOC-A2-02",
+            "LIS-A2-04",
+            "SPE-A2-08"
+          ]
+        },
+        {
+          "title": "Notices and changed plans",
+          "titleVi": "Thông báo và thay đổi kế hoạch",
+          "lessonIds": [
+            "REA-A2-02",
+            "REA-A2-03",
+            "REA-A2-04",
+            "REA-A2-05",
+            "REA-A2-07",
+            "LIS-A2-01",
+            "LIS-A2-05"
+          ]
+        },
+        {
+          "title": "Community and activities",
+          "titleVi": "Cộng đồng và hoạt động",
+          "lessonIds": [
+            "REA-A2-01",
+            "REA-A2-06"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Luyện phát âm bổ trợ",
+          "lessonIds": [
+            "PRO-A2-05"
+          ]
+        }
+      ]
+    },
+    "A2-U09": {
+      "goal": "Analyze task requirements, brainstorm relevant support and write a usable message.",
+      "goalVi": "Phân tích yêu cầu, tìm ý hỗ trợ phù hợp và viết thông điệp có thể sử dụng.",
+      "groups": [
+        {
+          "title": "Prepare and organise ideas",
+          "titleVi": "Chuẩn bị và tổ chức ý",
+          "lessonIds": [
+            "GRA-A2-16",
+            "WRI-A2-05",
+            "WRI-A2-06"
+          ]
+        },
+        {
+          "title": "Write everyday messages",
+          "titleVi": "Viết thông điệp hằng ngày",
+          "lessonIds": [
+            "WRI-A2-01",
+            "WRI-A2-02",
+            "WRI-A2-03",
+            "WRI-A2-04"
+          ]
+        }
+      ]
+    },
+    "A2-U10": {
+      "goal": "Use reading/listening evidence to select solutions and draft a short original text.",
+      "goalVi": "Dùng bằng chứng từ bài đọc, nghe để chọn giải pháp và soạn văn bản ngắn của mình.",
+      "groups": [
+        {
+          "title": "Compare conditions and reply",
+          "titleVi": "So sánh điều kiện và trả lời",
+          "lessonIds": [
+            "REA-A2-08",
+            "LIS-A2-07",
+            "WRI-A2-07"
+          ]
+        }
+      ]
+    },
+    "B1-U01": {
+      "goal": "Tell a coherent past story with time relationships and relevant detail.",
+      "goalVi": "Kể câu chuyện quá khứ mạch lạc với quan hệ thời gian và chi tiết phù hợp.",
+      "groups": [
+        {
+          "title": "Time, experience and habits",
+          "titleVi": "Thời gian, trải nghiệm và thói quen",
+          "lessonIds": [
+            "GRA-B1-01",
+            "GRA-B1-02",
+            "GRA-B1-03",
+            "GRA-B1-04",
+            "GRA-B1-13"
+          ]
+        },
+        {
+          "title": "Retell connected events",
+          "titleVi": "Kể lại các sự kiện có liên kết",
+          "lessonIds": [
+            "REA-B1-09",
+            "SPE-B1-08",
+            "WRI-B1-10"
+          ]
+        }
+      ]
+    },
+    "B1-U02": {
+      "goal": "Identify claim/reason/example and build a supported recommendation.",
+      "goalVi": "Xác định nhận định, lý do, ví dụ và xây dựng đề xuất có căn cứ.",
+      "groups": [
+        {
+          "title": "Evidence and qualified claims",
+          "titleVi": "Bằng chứng và nhận định có giới hạn",
+          "lessonIds": [
+            "VOC-B1-04",
+            "VOC-B1-06",
+            "REA-B1-06",
+            "REA-B1-08"
+          ]
+        },
+        {
+          "title": "Express an evidence-based opinion",
+          "titleVi": "Nêu ý kiến dựa trên bằng chứng",
+          "lessonIds": [
+            "SPE-B1-01",
+            "WRI-B1-09"
+          ]
+        }
+      ]
+    },
+    "B1-U03": {
+      "goal": "Differentiate stated facts, inferences, author purpose and text structure.",
+      "goalVi": "Phân biệt sự kiện được nêu, suy luận, mục đích tác giả và cấu trúc văn bản.",
+      "groups": [
+        {
+          "title": "Interpreting detail and implication",
+          "titleVi": "Hiểu chi tiết và hàm ý",
+          "lessonIds": [
+            "GRA-B1-10",
+            "REA-B1-04",
+            "REA-B1-05",
+            "REA-B1-12"
+          ]
+        }
+      ]
+    },
+    "B1-U04": {
+      "goal": "Follow discussion gist, speaker intention, detail and changes of plan.",
+      "goalVi": "Nắm ý chính thảo luận, ý định người nói, chi tiết và thay đổi kế hoạch.",
+      "groups": [
+        {
+          "title": "Language for listening and discussion",
+          "titleVi": "Ngôn ngữ để nghe và thảo luận",
+          "lessonIds": [
+            "GRA-B1-14",
+            "PRO-B1-03"
+          ]
+        },
+        {
+          "title": "Understand viewpoints and agree a plan",
+          "titleVi": "Hiểu quan điểm và thống nhất kế hoạch",
+          "lessonIds": [
+            "LIS-B1-01",
+            "LIS-B1-02",
+            "LIS-B1-03",
+            "LIS-B1-04",
+            "LIS-B1-09",
+            "SPE-B1-04"
+          ]
+        }
+      ]
+    },
+    "B1-U05": {
+      "goal": "Express possibility, conditions and consequences accurately.",
+      "goalVi": "Diễn đạt chính xác khả năng, điều kiện và hệ quả.",
+      "groups": [
+        {
+          "title": "Possibility, conditions and advice",
+          "titleVi": "Khả năng, điều kiện và lời khuyên",
+          "lessonIds": [
+            "GRA-B1-05",
+            "GRA-B1-06",
+            "GRA-B1-07",
+            "GRA-B1-15"
+          ]
+        },
+        {
+          "title": "Make a responsible recommendation",
+          "titleVi": "Đưa ra đề xuất có trách nhiệm",
+          "lessonIds": [
+            "REA-B1-10",
+            "WRI-B1-11"
+          ]
+        }
+      ]
+    },
+    "B1-U06": {
+      "goal": "Understand and explain causes/consequences using coherent facts.",
+      "goalVi": "Hiểu và giải thích nguyên nhân, hệ quả bằng các sự kiện mạch lạc.",
+      "groups": [
+        {
+          "title": "Describe processes, reasons and results",
+          "titleVi": "Mô tả quá trình, lý do và kết quả",
+          "lessonIds": [
+            "GRA-B1-08",
+            "GRA-B1-16",
+            "GRA-B1-17"
+          ]
+        },
+        {
+          "title": "Understand community and environment",
+          "titleVi": "Hiểu thông tin cộng đồng và môi trường",
+          "lessonIds": [
+            "VOC-B1-01",
+            "VOC-B1-07",
+            "REA-B1-02",
+            "LIS-B1-05"
+          ]
+        },
+        {
+          "title": "Evidence and practical suggestions",
+          "titleVi": "Bằng chứng và đề xuất thực tế",
+          "lessonIds": [
+            "REA-B1-01",
+            "LIS-B1-06",
+            "SPE-B1-06",
+            "WRI-B1-12"
+          ]
+        }
+      ]
+    },
+    "B1-U07": {
+      "goal": "Distinguish trustworthy statements, misleading assumptions and source limits.",
+      "goalVi": "Phân biệt thông tin đáng tin, giả định gây hiểu lầm và giới hạn nguồn.",
+      "groups": [
+        {
+          "title": "Evaluate and relay digital information",
+          "titleVi": "Đánh giá và truyền đạt thông tin số",
+          "lessonIds": [
+            "REA-B1-03",
+            "REA-B1-11",
+            "LIS-B1-07",
+            "SPE-B1-07"
+          ]
+        }
+      ]
+    },
+    "B1-U08": {
+      "goal": "Prepare explanations, clarifications and simple summaries for another person.",
+      "goalVi": "Chuẩn bị lời giải thích, làm rõ thông tin và tóm tắt đơn giản cho người khác.",
+      "groups": [
+        {
+          "title": "Interaction and reported language",
+          "titleVi": "Tương tác và lời nói tường thuật",
+          "lessonIds": [
+            "GRA-B1-09",
+            "GRA-B1-18",
+            "GRA-B1-12",
+            "GRA-B1-19"
+          ]
+        },
+        {
+          "title": "Discuss options and solve problems",
+          "titleVi": "Thảo luận lựa chọn và giải quyết vấn đề",
+          "lessonIds": [
+            "VOC-B1-03",
+            "VOC-B1-05",
+            "SPE-B1-02",
+            "SPE-B1-03"
+          ]
+        },
+        {
+          "title": "Pronunciation support",
+          "titleVi": "Hỗ trợ phát âm",
+          "lessonIds": [
+            "PRO-B1-01",
+            "PRO-B1-02"
+          ]
+        }
+      ]
+    },
+    "B1-U09": {
+      "goal": "Plan, draft and improve connected paragraphs with reasons and appropriate links.",
+      "goalVi": "Lập kế hoạch, viết nháp và cải thiện đoạn văn có liên kết, lý do và từ nối phù hợp.",
+      "groups": [
+        {
+          "title": "Language and sentence patterns",
+          "titleVi": "Ngôn ngữ và mẫu câu",
+          "lessonIds": [
+            "GRA-B1-11",
+            "GRA-B1-20",
+            "VOC-B1-02"
+          ]
+        },
+        {
+          "title": "Plan and develop an argument",
+          "titleVi": "Lập kế hoạch và phát triển lập luận",
+          "lessonIds": [
+            "WRI-B1-05",
+            "WRI-B1-01",
+            "WRI-B1-02",
+            "WRI-B1-04",
+            "WRI-B1-03"
+          ]
+        },
+        {
+          "title": "Connect and revise ideas",
+          "titleVi": "Liên kết và chỉnh sửa ý",
+          "lessonIds": [
+            "WRI-B1-06",
+            "WRI-B1-07"
+          ]
+        }
+      ]
+    },
+    "B1-U10": {
+      "goal": "Understand mixed-source arguments and communicate a substantiated position.",
+      "goalVi": "Hiểu lập luận từ nhiều nguồn và trình bày lập trường có căn cứ.",
+      "groups": [
+        {
+          "title": "Evaluate evidence and recommend",
+          "titleVi": "Đánh giá bằng chứng và đề xuất",
+          "lessonIds": [
+            "REA-B1-07",
+            "LIS-B1-08",
+            "WRI-B1-08"
+          ]
+        }
+      ]
+    },
+    "B2-U01": {
+      "goal": "Interpret and use nuanced tense/aspect, modality and complex clauses in context.",
+      "goalVi": "Hiểu và sử dụng sắc thái thì, thể, tình thái và mệnh đề phức trong ngữ cảnh.",
+      "groups": [
+        {
+          "title": "Time, agency and clause structure",
+          "titleVi": "Thời gian, tác nhân và cấu trúc mệnh đề",
+          "lessonIds": [
+            "GRA-B2-03",
+            "GRA-B2-04",
+            "GRA-B2-05"
+          ]
+        },
+        {
+          "title": "Modality and conditional recommendations",
+          "titleVi": "Tình thái và đề xuất có điều kiện",
+          "lessonIds": [
+            "GRA-B2-01",
+            "GRA-B2-02",
+            "REA-B2-02",
+            "WRI-B2-01"
+          ]
+        }
+      ]
+    },
+    "B2-U02": {
+      "goal": "Select suitable collocations, stance/hedging chunks and topic-specific lexis.",
+      "goalVi": "Chọn kết hợp từ, cụm diễn đạt lập trường hoặc mức độ chắc chắn và từ vựng theo chủ đề.",
+      "groups": [
+        {
+          "title": "Precision, stance and register",
+          "titleVi": "Độ chính xác, lập trường và ngữ vực",
+          "lessonIds": [
+            "VOC-B2-01",
+            "VOC-B2-02",
+            "VOC-B2-03",
+            "VOC-B2-05"
+          ]
+        },
+        {
+          "title": "Adapt a message for its audience",
+          "titleVi": "Điều chỉnh thông điệp theo người đọc",
+          "lessonIds": [
+            "REA-B2-03",
+            "WRI-B2-02"
+          ]
+        }
+      ]
+    },
+    "B2-U03": {
+      "goal": "Identify line of argument, unstated assumptions, qualifications and credibility.",
+      "goalVi": "Nhận diện mạch lập luận, giả định ngầm, giới hạn nhận định và độ đáng tin.",
+      "groups": [
+        {
+          "title": "Evaluate arguments and sources",
+          "titleVi": "Đánh giá lập luận và nguồn",
+          "lessonIds": [
+            "VOC-B2-04",
+            "REA-B2-01",
+            "REA-B2-04",
+            "REA-B2-05",
+            "REA-B2-16",
+            "WRI-B2-03"
+          ]
+        }
+      ]
+    },
+    "B2-U04": {
+      "goal": "Follow an extended explanation and distinguish supporting points and attitude.",
+      "goalVi": "Theo dõi lời giải thích dài, phân biệt luận điểm hỗ trợ và thái độ.",
+      "groups": [
+        {
+          "title": "Follow and record spoken evidence",
+          "titleVi": "Theo dõi và ghi lại bằng chứng từ lời nói",
+          "lessonIds": [
+            "LIS-B2-02",
+            "LIS-B2-03",
+            "LIS-B2-04",
+            "LIS-B2-05"
+          ]
+        },
+        {
+          "title": "Explain and answer questions",
+          "titleVi": "Giải thích và trả lời câu hỏi",
+          "lessonIds": [
+            "SPE-B2-04"
+          ]
+        }
+      ]
+    },
+    "B2-U05": {
+      "goal": "Combine relevant ideas from two texts while preserving evidence boundaries.",
+      "goalVi": "Kết hợp ý phù hợp từ hai văn bản và giữ đúng giới hạn bằng chứng.",
+      "groups": [
+        {
+          "title": "Attribute and compare claims",
+          "titleVi": "Quy chiếu và so sánh nhận định",
+          "lessonIds": [
+            "GRA-B2-06",
+            "REA-B2-06",
+            "WRI-B2-04"
+          ]
+        },
+        {
+          "title": "Synthesise differing viewpoints",
+          "titleVi": "Tổng hợp các quan điểm khác nhau",
+          "lessonIds": [
+            "REA-B2-07",
+            "SPE-B2-05",
+            "WRI-B2-05"
+          ]
+        }
+      ]
+    },
+    "B2-U06": {
+      "goal": "Build a defensible position while acknowledging alternative views.",
+      "goalVi": "Xây dựng lập trường có thể bảo vệ, đồng thời thừa nhận quan điểm khác.",
+      "groups": [
+        {
+          "title": "Argument and objection",
+          "titleVi": "Lập luận và phản biện",
+          "lessonIds": [
+            "REA-B2-08",
+            "WRI-B2-06"
+          ]
+        },
+        {
+          "title": "Qualify and defend a position",
+          "titleVi": "Giới hạn và bảo vệ lập trường",
+          "lessonIds": [
+            "REA-B2-09",
+            "SPE-B2-06",
+            "WRI-B2-07"
+          ]
+        }
+      ]
+    },
+    "B2-U07": {
+      "goal": "Plan, draft, revise and source-check a multi-paragraph argument or report.",
+      "goalVi": "Lập kế hoạch, viết, chỉnh sửa và kiểm tra nguồn cho lập luận hoặc báo cáo nhiều đoạn.",
+      "groups": [
+        {
+          "title": "Agreement and cohesion",
+          "titleVi": "Hòa hợp ngữ pháp và liên kết",
+          "lessonIds": [
+            "GRA-B2-07",
+            "GRA-B2-08"
+          ]
+        },
+        {
+          "title": "Reports, arguments and revision",
+          "titleVi": "Báo cáo, lập luận và chỉnh sửa",
+          "lessonIds": [
+            "REA-B2-10",
+            "WRI-B2-08",
+            "WRI-B2-13",
+            "WRI-B2-09"
+          ]
+        }
+      ]
+    },
+    "B2-U08": {
+      "goal": "Prepare clear explanations, compare perspectives and summarise disagreement.",
+      "goalVi": "Chuẩn bị lời giải thích rõ ràng, so sánh quan điểm và tóm tắt bất đồng.",
+      "groups": [
+        {
+          "title": "Interpret discussions and brief others",
+          "titleVi": "Hiểu thảo luận và tóm lược cho người khác",
+          "lessonIds": [
+            "REA-B2-11",
+            "REA-B2-12",
+            "WRI-B2-10"
+          ]
+        }
+      ]
+    },
+    "B2-U09": {
+      "goal": "Evaluate well-supported viewpoints in contextual topic-rich tasks.",
+      "goalVi": "Đánh giá quan điểm có căn cứ trong nhiệm vụ giàu ngữ cảnh chủ đề.",
+      "groups": [
+        {
+          "title": "Evaluate technology and trade-offs",
+          "titleVi": "Đánh giá công nghệ và sự đánh đổi",
+          "lessonIds": [
+            "REA-B2-13",
+            "REA-B2-14",
+            "WRI-B2-11"
+          ]
+        }
+      ]
+    },
+    "B2-U10": {
+      "goal": "Complete integrated reading/listening/writing practice with explicit evidence limits.",
+      "goalVi": "Hoàn thành bài luyện đọc, nghe, viết tích hợp với giới hạn bằng chứng rõ ràng.",
+      "groups": [
+        {
+          "title": "Synthesise evidence and recommend",
+          "titleVi": "Tổng hợp bằng chứng và đề xuất",
+          "lessonIds": [
+            "REA-B2-15",
+            "LIS-B2-01",
+            "WRI-B2-12"
+          ]
+        }
+      ]
+    },
+    "C1-U01": {
+      "goal": "Organise and follow complex explanations and arguments with a clear, flexible line of development.",
+      "goalVi": "Tổ chức và theo dõi lời giải thích, lập luận phức tạp với mạch phát triển rõ ràng, linh hoạt.",
+      "groups": [
+        {
+          "title": "Information flow and coherent briefing",
+          "titleVi": "Mạch thông tin và trình bày mạch lạc",
+          "lessonIds": [
+            "GRA-C1-01",
+            "REA-C1-02",
+            "SPE-C1-01",
+            "WRI-C1-01"
+          ]
+        }
+      ]
+    },
+    "C1-U02": {
+      "goal": "Interpret implicit viewpoints, author stance, purpose and assumptions in demanding extended texts.",
+      "goalVi": "Hiểu quan điểm hàm ẩn, lập trường, mục đích và giả định của tác giả trong văn bản dài, khó.",
+      "groups": [
+        {
+          "title": "Interpret stance and implicit meaning",
+          "titleVi": "Hiểu lập trường và nghĩa hàm ẩn",
+          "lessonIds": [
+            "REA-C1-01",
+            "REA-C1-03",
+            "REA-C1-04",
+            "REA-C1-13"
+          ]
+        }
+      ]
+    },
+    "C1-U03": {
+      "goal": "Follow an extended discussion or lecture and infer how speakers qualify, revise or challenge a position.",
+      "goalVi": "Theo dõi thảo luận hoặc bài giảng dài, suy ra cách người nói giới hạn, sửa đổi hoặc phản bác lập trường.",
+      "groups": [
+        {
+          "title": "Reconstruct spoken arguments",
+          "titleVi": "Tái dựng lập luận trong lời nói",
+          "lessonIds": [
+            "LIS-C1-01",
+            "LIS-C1-02",
+            "LIS-C1-03"
+          ]
+        }
+      ]
+    },
+    "C1-U04": {
+      "goal": "Choose context-appropriate lexical combinations and shades of meaning across familiar and unfamiliar topics.",
+      "goalVi": "Chọn kết hợp từ và sắc thái nghĩa phù hợp ngữ cảnh ở chủ đề quen thuộc và xa lạ.",
+      "groups": [
+        {
+          "title": "Lexical precision and audience",
+          "titleVi": "Độ chính xác từ vựng và đối tượng tiếp nhận",
+          "lessonIds": [
+            "VOC-C1-01",
+            "VOC-C1-02",
+            "VOC-C1-03",
+            "VOC-C1-04"
+          ]
+        }
+      ]
+    },
+    "C1-U05": {
+      "goal": "Use advanced form–meaning choices to express certainty, contrast, conditions and emphasis precisely.",
+      "goalVi": "Dùng lựa chọn hình thức–ý nghĩa nâng cao để diễn đạt chính xác độ chắc chắn, tương phản, điều kiện và nhấn mạnh.",
+      "groups": [
+        {
+          "title": "Scope and information structure",
+          "titleVi": "Phạm vi nghĩa và cấu trúc thông tin",
+          "lessonIds": [
+            "GRA-C1-02",
+            "GRA-C1-03",
+            "GRA-C1-04",
+            "GRA-C1-06"
+          ]
+        },
+        {
+          "title": "Reporting and stance",
+          "titleVi": "Tường thuật và lập trường",
+          "lessonIds": [
+            "GRA-C1-05"
+          ]
+        }
+      ]
+    },
+    "C1-U06": {
+      "goal": "Develop a sustained position, evaluate counterarguments fairly and qualify conclusions appropriately.",
+      "goalVi": "Phát triển lập trường xuyên suốt, đánh giá phản biện công bằng và giới hạn kết luận phù hợp.",
+      "groups": [
+        {
+          "title": "Evaluate and defend a position",
+          "titleVi": "Đánh giá và bảo vệ lập trường",
+          "lessonIds": [
+            "REA-C1-05",
+            "REA-C1-06",
+            "SPE-C1-06",
+            "WRI-C1-02"
+          ]
+        }
+      ]
+    },
+    "C1-U07": {
+      "goal": "Consolidate complex information from multiple texts or recorded sources for a specific reader without misrepresenting key nuances.",
+      "goalVi": "Tổng hợp thông tin phức tạp từ nhiều văn bản hoặc bản ghi cho người đọc cụ thể mà không làm sai lệch sắc thái quan trọng.",
+      "groups": [
+        {
+          "title": "Synthesise and mediate information",
+          "titleVi": "Tổng hợp và diễn giải thông tin",
+          "lessonIds": [
+            "REA-C1-07",
+            "REA-C1-08",
+            "SPE-C1-07",
+            "WRI-C1-03"
+          ]
+        }
+      ]
+    },
+    "C1-U08": {
+      "goal": "Plan and revise detailed, well-structured reports, proposals and extended evaluative texts for a defined audience.",
+      "goalVi": "Lập kế hoạch và chỉnh sửa báo cáo, đề xuất và văn bản đánh giá dài có cấu trúc tốt cho đối tượng xác định.",
+      "groups": [
+        {
+          "title": "Reports and proposals",
+          "titleVi": "Báo cáo và đề xuất",
+          "lessonIds": [
+            "REA-C1-09",
+            "WRI-C1-04",
+            "WRI-C1-05"
+          ]
+        },
+        {
+          "title": "Analyse storytelling choices",
+          "titleVi": "Phân tích cách lựa chọn thủ pháp kể chuyện",
+          "lessonIds": [
+            "WRI-C1-08"
+          ]
+        }
+      ]
+    },
+    "C1-U09": {
+      "goal": "Prepare flexible explanations, respond to disagreement and adapt tone across professional, community and intercultural scenarios.",
+      "goalVi": "Chuẩn bị lời giải thích linh hoạt, phản hồi bất đồng và điều chỉnh giọng điệu trong các tình huống nghề nghiệp, cộng đồng và liên văn hóa.",
+      "groups": [
+        {
+          "title": "Interpret and repair interaction",
+          "titleVi": "Hiểu và xử lý tương tác",
+          "lessonIds": [
+            "REA-C1-10",
+            "REA-C1-11",
+            "WRI-C1-06"
+          ]
+        }
+      ]
+    },
+    "C1-U10": {
+      "goal": "Integrate sustained reading, verified listening, synthesis and original writing to accomplish a complex communicative purpose.",
+      "goalVi": "Kết hợp đọc văn bản dài, nghe đã xác minh, tổng hợp và viết độc lập để đạt mục đích giao tiếp phức tạp.",
+      "groups": [
+        {
+          "title": "Interpret evidence",
+          "titleVi": "Hiểu và xử lý bằng chứng",
+          "lessonIds": [
+            "REA-C1-12",
+            "LIS-C1-04"
+          ]
+        },
+        {
+          "title": "Write and revise",
+          "titleVi": "Viết và chỉnh sửa",
+          "lessonIds": [
+            "WRI-C1-07"
+          ]
+        }
+      ]
+    },
+    "C2-U01": {
+      "goal": "Distinguish and express subtle differences in emphasis, implication, attitude and connotation in varied contexts.",
+      "goalVi": "Phân biệt và diễn đạt sắc thái tinh tế về nhấn mạnh, hàm ý, thái độ và nghĩa liên tưởng trong nhiều ngữ cảnh.",
+      "groups": [
+        {
+          "title": "Pragmatic and lexical precision",
+          "titleVi": "Độ chính xác ngữ dụng và từ vựng",
+          "lessonIds": [
+            "VOC-C2-01",
+            "VOC-C2-02",
+            "VOC-C2-03",
+            "WRI-C2-01"
+          ]
+        }
+      ]
+    },
+    "C2-U02": {
+      "goal": "Analyse complex factual, abstract or literary texts with competing readings, rhetorical effects and implicit intentions.",
+      "goalVi": "Phân tích văn bản sự kiện, trừu tượng hoặc văn học phức tạp với nhiều cách hiểu, hiệu ứng tu từ và ý định hàm ẩn.",
+      "groups": [
+        {
+          "title": "Rhetoric and layered interpretation",
+          "titleVi": "Tu từ và diễn giải nhiều tầng",
+          "lessonIds": [
+            "REA-C2-01",
+            "REA-C2-02",
+            "REA-C2-11",
+            "SPE-C2-02"
+          ]
+        }
+      ]
+    },
+    "C2-U03": {
+      "goal": "Follow subtle implications, rapid exchanges and complex argument development in authentic, intelligible recordings.",
+      "goalVi": "Theo dõi hàm ý tinh tế, trao đổi nhanh và diễn biến lập luận phức tạp trong bản ghi chân thực, nghe hiểu được.",
+      "groups": [
+        {
+          "title": "Recover and synthesise spoken meaning",
+          "titleVi": "Khôi phục và tổng hợp nghĩa trong lời nói",
+          "lessonIds": [
+            "LIS-C2-01",
+            "LIS-C2-02",
+            "LIS-C2-03"
+          ]
+        }
+      ]
+    },
+    "C2-U04": {
+      "goal": "Select discourse structures and rhetorical moves for different complex purposes while preserving precision.",
+      "goalVi": "Chọn cấu trúc diễn ngôn và thủ pháp tu từ cho các mục đích phức tạp khác nhau mà vẫn giữ độ chính xác.",
+      "groups": [
+        {
+          "title": "Adapt a complex case for audiences",
+          "titleVi": "Điều chỉnh vấn đề phức tạp theo đối tượng",
+          "lessonIds": [
+            "REA-C2-03",
+            "SPE-C2-04",
+            "WRI-C2-02"
+          ]
+        }
+      ]
+    },
+    "C2-U05": {
+      "goal": "Use sophisticated syntactic alternatives deliberately to manage clarity, foregrounding, nuance and rhythm.",
+      "goalVi": "Chủ động dùng các cấu trúc cú pháp tinh tế để điều chỉnh độ rõ, trọng tâm, sắc thái và nhịp điệu.",
+      "groups": [
+        {
+          "title": "Syntax, rhythm and nuanced revision",
+          "titleVi": "Cú pháp, nhịp điệu và chỉnh sửa sắc thái",
+          "lessonIds": [
+            "GRA-C2-01",
+            "GRA-C2-02"
+          ]
+        }
+      ]
+    },
+    "C2-U06": {
+      "goal": "Critically examine layered arguments, uncertainty, methodological limits and competing interpretations.",
+      "goalVi": "Xem xét phản biện lập luận nhiều tầng, sự không chắc chắn, giới hạn phương pháp và các cách diễn giải cạnh tranh.",
+      "groups": [
+        {
+          "title": "Assess competing evidence",
+          "titleVi": "Đánh giá bằng chứng mâu thuẫn",
+          "lessonIds": [
+            "REA-C2-04",
+            "REA-C2-05"
+          ]
+        }
+      ]
+    },
+    "C2-U07": {
+      "goal": "Reconstruct complex accounts and arguments from multiple spoken/written sources for a new audience without losing important nuances.",
+      "goalVi": "Tái dựng thông tin và lập luận phức tạp từ nhiều nguồn nói, viết cho đối tượng mới mà không mất sắc thái quan trọng.",
+      "groups": [
+        {
+          "title": "Mediate changing claims and conditions",
+          "titleVi": "Diễn giải nhận định và điều kiện thay đổi",
+          "lessonIds": [
+            "REA-C2-06",
+            "REA-C2-07",
+            "SPE-C2-07"
+          ]
+        }
+      ]
+    },
+    "C2-U08": {
+      "goal": "Produce and revise precise, coherent and appropriately styled extended texts across demanding genres and purposes.",
+      "goalVi": "Viết và chỉnh sửa văn bản dài chính xác, mạch lạc, đúng phong cách trong các thể loại và mục đích khó.",
+      "groups": [
+        {
+          "title": "Critical essay and professional proposal",
+          "titleVi": "Bài luận phản biện và đề xuất chuyên nghiệp",
+          "lessonIds": [
+            "WRI-C2-03",
+            "WRI-C2-04"
+          ]
+        }
+      ]
+    },
+    "C2-U09": {
+      "goal": "Handle complex written/online exchanges and prepare nuanced spoken responses while adapting to differing viewpoints.",
+      "goalVi": "Xử lý trao đổi phức tạp bằng văn bản hoặc trực tuyến, chuẩn bị phản hồi nói tinh tế và thích ứng với quan điểm khác nhau.",
+      "groups": [
+        {
+          "title": "Repair and negotiate disagreement",
+          "titleVi": "Xử lý bất đồng và thương lượng",
+          "lessonIds": [
+            "REA-C2-08",
+            "REA-C2-09"
+          ]
+        }
+      ]
+    },
+    "C2-U10": {
+      "goal": "Apply flexible, precise language across complex sources and contexts with critical self-monitoring and revision.",
+      "goalVi": "Vận dụng ngôn ngữ linh hoạt, chính xác qua nhiều nguồn và ngữ cảnh phức tạp, tự giám sát và chỉnh sửa có phản biện.",
+      "groups": [
+        {
+          "title": "Reconcile evidence and revise a report",
+          "titleVi": "Đối chiếu bằng chứng và chỉnh sửa báo cáo",
+          "lessonIds": [
+            "REA-C2-10",
+            "LIS-C2-04",
+            "WRI-C2-05"
+          ]
+        }
+      ]
+    }
+  }
+}
