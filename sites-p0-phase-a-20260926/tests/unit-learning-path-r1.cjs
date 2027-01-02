@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typ
 require.extensions['.ts']=require.extensions['.tsx']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,f);
 const {unitGuideForCatalog}=require('../domain/unit-guide-60.ts');
 const {formativePracticeCatalog}=require('../domain/formative-practice-catalog.ts');
-const {unitLearningPathForUnit}=require('../domain/unit-learning-path.ts');
+const {unitLearningPathForUnit,relatedUnitPractice,unitCheckpointGuidance}=require('../domain/unit-learning-path.ts');
 require.extensions['.css']=()=>{};
 const {UnitBrowser}=require('../app/unit-browser.tsx');
 const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
@@ -44,12 +44,14 @@ const pilots={
 };
 for(const [id,expected] of Object.entries(pilots))assert.deepEqual(data.units[id].groups.map(g=>g.lessonIds),expected);
 const attempt=(lessonId,status,createdAt)=>({lessonId,status,createdAt,id:lessonId+'-'+createdAt,version:'1.42.1'});
-const attempts=[attempt('VOC-A2-02','scored',1),attempt('REA-A2-02','scored',2),attempt('REA-A2-02','started',3),attempt('REA-A2-03','started',4),attempt('REA-A2-04','unassessed',5)];
-const view=(id,showVi=false)=>renderToStaticMarkup(React.createElement(UnitBrowser,{lessons,projectionVersion:a.schema_version,courseOrder:a.course.sequence,attempts,level:id.slice(0,2),selectedId:id,showVi,onLevel(){},onSelectUnit(){},onOpenLesson(){},disabled:false}));
+const attempts=[attempt('VOC-A2-02','scored',1),attempt('REA-A2-02','scored',2),attempt('REA-A2-02','started',3),attempt('REA-A2-03','started',4),attempt('REA-A2-04','unassessed',5),attempt('WRI-A2-04','scored',6),attempt('WRI-A2-04','started',7),attempt('WRI-B1-03','scored',8)];
+const view=(id,showVi=false,available=lessons)=>renderToStaticMarkup(React.createElement(UnitBrowser,{lessons:available,projectionVersion:a.schema_version,courseOrder:a.course.sequence,attempts,level:id.slice(0,2),selectedId:id,showVi,onLevel(){},onSelectUnit(){},onOpenLesson(){},disabled:false}));
+const expectedRelated={'A2-U05':'WRI-A2-04','B1-U08':'WRI-B1-03'};
 let checked=0;
 for(const unit of guide.units){
  const html=view(unit.id);assert.deepEqual([...html.matchAll(/data-lesson-id="([^"]+)"/g)].map(m=>m[1]),paths.get(unit.id));
  assert(html.includes('Open any lesson, in any order.')&&html.includes('One learning history'));
+ assert.deepEqual([...html.matchAll(/data-related-lesson-id="([^"]+)"/g)].map(m=>m[1]),expectedRelated[unit.id]?[expectedRelated[unit.id]]:[]);
  checked++;
 }
 const html=view('A2-U08',true);
@@ -60,4 +62,39 @@ assert(html.includes('Back to A2 Units'));
 assert(view('A2-U05').includes('Optional Speaking rehearsal'));
 assert(view('A2-U10').includes('A2-U10 · Review your transfer practice'));
 assert(view('C2-U10').includes('Integrated report and revision'));
-console.log(JSON.stringify({result:'PASS',units:checked,groups,lessons:lessons.length,writingContracts:Object.keys(contracts).length,pilotGroups:3,actualReactSSR:true,historyLabels:true,subsetAndFutureFallback:60,browser:'NOT_TESTED'}));
+assert(view('A2-U10').includes('See the transfer learning review below.'));
+assert(!view('A2-U10').includes('Transfer practice is available below the lesson list.'));
+assert(!view('C2-U10').includes('Transfer practice is available below the lesson list.'));
+// Optional reuse links never become primary rows, counts or additional records.
+for(const [unitId,id] of Object.entries(expectedRelated)){
+ const unit=guide.units.find(u=>u.id===unitId);
+ const [link]=relatedUnitPractice(unit,guide.units);
+ assert.equal(link.lesson.id,id);
+ assert(guide.units.find(u=>u.id===link.homeUnit).lessons.includes(link.lesson));
+ assert(!unit.lessons.includes(link.lesson));
+ assert.equal(relatedUnitPractice({...unit,available:false,lessons:[]},guide.units).length,0);
+ assert.equal(relatedUnitPractice(unit,guide.units.filter(u=>u.id!==link.homeUnit)).length,0);
+ const missing=lessons.filter(l=>l.id!==id);
+ assert(!view(unitId,false,missing).includes('data-related-lesson-id'));
+ assert(view(unitId,true).includes('Not in Unit total')&&view(unitId,true).includes(link.reasonVi));
+ assert(view(unitId).includes(unit.lessonCount+' available lessons'));
+ const row=view(unitId).split('data-related-lesson-id="'+id+'"')[1].split('</button>')[0];
+ assert(row.includes(unitId==='A2-U05'?'Resume / Review':'View result'));
+ assert(row.includes('From '+link.homeUnit));
+ assert(view(link.homeUnit).includes('data-lesson-id="'+id+'"'));
+ assert(!view(link.homeUnit).includes('data-related-lesson-id="'+id+'"'));
+}
+for(const level of ['A1','A2','B1']){
+ const u=guide.units.find(u=>u.id===level+'-U10');
+ assert(unitCheckpointGuidance(u,false)?.en.includes('linked Reading and Listening sources'));
+ assert.equal(unitCheckpointGuidance({...u,lessons:u.lessons.filter(l=>l.module!=='listening')},false),null);
+ assert(view(u.id).includes('You can open Writing directly'));
+}
+for(const level of ['B2','C1']){
+ const u=guide.units.find(u=>u.id===level+'-U10');
+ assert(unitCheckpointGuidance(u,true)?.en.includes('separate transfer practice'));
+ assert.equal(unitCheckpointGuidance(u,false),null);
+ assert(view(u.id,true).includes('Phần vận dụng bên dưới là một nhiệm vụ khác'));
+}
+assert.equal(unitCheckpointGuidance(guide.units.find(u=>u.id==='C2-U10'),true),null);
+console.log(JSON.stringify({result:'PASS',units:checked,groups,lessons:lessons.length,writingContracts:Object.keys(contracts).length,pilotGroups:3,actualReactSSR:true,historyLabels:true,subsetAndFutureFallback:60,optionalReuseLinks:2,checkpointGuidance:5,browser:'NOT_TESTED'}));
