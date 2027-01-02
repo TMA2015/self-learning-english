@@ -6,6 +6,7 @@ import {formativeSupplement} from '../domain/speaking-formative-r31';
 import {isFormativePractice} from '../domain/formative-practice-catalog';
 import {UnitTransferPractice,hasUnitTransferPractice} from './curriculum1-unit-transfer';
 import {LessonProgressMark} from './lesson-progress-mark';
+import {unitLearningPathForUnit} from '../domain/unit-learning-path';
 import {a2Unit10TransferSummary} from '../domain/a2-u10-transfer-summary';
 import {
  UNIT_LEVELS,unitGuideForCatalog,type UnitCatalogLesson,type UnitLevel
@@ -36,6 +37,7 @@ type Props={
 export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,courseOrder,level,selectedId,onLevel,onSelectUnit,disabled,onOpenLesson,onOpenGrammarNote}:Props){
  const guide=useMemo(()=>unitGuideForCatalog(lessons,courseOrder,projectionVersion),[lessons,courseOrder,projectionVersion]);
  const selected=guide.units.find(u=>u.id===selectedId)??null;
+ const path=selected?unitLearningPathForUnit(selected):null;
  const levelUnits=guide.units.filter(u=>u.level===level);
  const activeUnits=guide.units.filter(u=>u.available).length;
  const transfer=selected?.id==='A2-U10'?a2Unit10TransferSummary(selected.id,selected.lessons,attempts):null;
@@ -91,55 +93,57 @@ export function UnitBrowser({lessons,projectionVersion,showVi=false,attempts,cou
   <section className="panel unit-detail-heading">
    <span className="eyebrow">{selected.id} · LEARN BY UNITS</span>
    <h2>{selected.title}</h2>
-   <p>Follow a recommended learning sequence, or open any lesson. Units organise study; each lesson has one canonical source and shared saved history.</p>
+   {path?.goal&&<p><strong>Learning goal:</strong> {path.goal}{showVi&&path.goalVi&&<small lang="vi" className="unit-path-goal-vi">{path.goalVi}</small>}</p>}
    <div className="unit-detail-counters">
     <span>{selected.lessonCount} available lessons</span>
+    <span>~{path?.minutes??0} min in total</span>
     <span>{summary(selected.lessons).submitted} submitted</span>
     <span>{summary(selected.lessons).draft} saved drafts</span>
     {summary(selected.lessons).practiceOnly>0&&<span>{summary(selected.lessons).practiceOnly} practice-only</span>}
    </div>
    <small>Submitted means an attempt was saved, not that the Unit or CEFR level has been mastered.</small>
   </section>
-  <div className="unit-detail-grid">
-   <section className="panel unit-lesson-list" aria-label={'Lessons in '+selected.id}>
-    <h3>Study in a suggested order</h3>
-    {selected.lessons.length===0?
-     <div className="unit-empty-note">No lesson is mapped to this Unit in the available curriculum. This is a planned learning outcome, not a failed or completed Unit.</div>:
-     selected.lessons.map((item,index)=>{
-      const progress=lessonProgressForLesson(attempts,item.id);
-      const latest=latestAttemptForLesson(attempts,item.id);
-      return <div className="unit-lesson-row" key={item.id}>
-       <div className="unit-lesson-info">
-        <span className="unit-lesson-status-head"><span className="unit-card-id">LESSON {index+1} · {item.id}</span>{isFormativePractice(item.id,projectionVersion)?<span className="muted">Unscored practice</span>:<LessonProgressMark {...progress}/>}</span>
-        <strong>{item.title}</strong>
-        <small>{item.module} · {item.minutes} min · {isFormativePractice(item.id,projectionVersion)?'No saved submission':attemptStatusLabel(latest)}
-         {progress.hasDraft&&progress.kind==='submitted'?' · previous submission also saved':''}
-        </small>
-       </div>
-       <button type="button" className="secondary-button" disabled={disabled}
-        onClick={()=>onOpenLesson(item.id,latest)}>
-        {progress.hasDraft?'Resume / Review':progress.kind==='submitted'?'View result':'Open lesson'}
-       </button>
-      </div>;
-     })}
-   </section>
-   <aside className="unit-detail-aside" aria-label="Unit learning guidance">
-    <section className="panel">
-     <h3>How to study this Unit</h3>
-     <ol>
-      <li>Learn each available concept and worked example.</li>
-      <li>Complete independent practice at your own pace.</li>
-      <li>Review feedback, mistakes and unfinished drafts.</li>
-      <li>Use an integrated transfer checkpoint when reviewed content is available.</li>
-     </ol>
-     {reviewAvailable&&<p className="unit-checkpoint-note">Transfer practice is available below the lesson list.</p>}
-    </section>
-    <section className="panel">
-     <h3>One learning history</h3>
-     <p>The same Lesson ID, answers, draft, grading rubric and submission history are used whether a learner enters from this Unit or the Skill Library.</p>
-    </section>
-   </aside>
-  </div>
+  <section className="unit-path-list" aria-label={'Lessons in '+selected.id}>
+   <div className="unit-path-heading"><h3>Suggested learning path</h3><small>Open any lesson, in any order.</small></div>
+   {selected.lessons.length===0?
+    <div className="unit-empty-note">No lesson is mapped to this Unit in the available curriculum. This is a planned learning outcome, not a failed or completed Unit.</div>:
+    path?.groups.map(group=><details className="unit-path-group" key={selected.id+'-'+group.key} open>
+     <summary><span className="unit-path-group-title">{group.title}{showVi&&<small lang="vi">{group.titleVi}</small>}</span><small className="unit-path-group-count">{group.lessons.length} {group.lessons.length===1?'lesson':'lessons'} · {group.minutes} min</small></summary>
+     <div className="unit-path-rows">
+      {group.lessons.map(item=>{
+       const progress=lessonProgressForLesson(attempts,item.id);
+       const latest=latestAttemptForLesson(attempts,item.id);
+       const practice=isFormativePractice(item.id,projectionVersion);
+       return <div className="unit-lesson-row" key={item.id} data-lesson-id={item.id}>
+        <div className="unit-lesson-info">
+         <span className="unit-card-id">{item.id}</span>
+         <strong>{item.title}</strong>
+         <small>{item.module.charAt(0).toUpperCase()+item.module.slice(1)} · {item.minutes} min · {practice?'No saved submission':attemptStatusLabel(latest)}
+          {progress.hasDraft&&progress.kind==='submitted'?' · previous submission also saved':''}
+          {practice&&<span className="unit-path-practice-mobile"> · Unscored practice</span>}
+         </small>
+        </div>
+        <div className="unit-path-status">{practice?<><span className="unit-path-practice">Unscored practice</span><span className="unit-path-practice-dash" aria-hidden="true">—</span></>:<LessonProgressMark {...progress}/>}</div>
+        <button type="button" className="secondary-button" disabled={disabled}
+         onClick={()=>onOpenLesson(item.id,latest)}>
+         {progress.hasDraft?'Resume / Review':progress.kind==='submitted'?'View result':'Open lesson'}
+        </button>
+       </div>;
+      })}
+     </div>
+    </details>)}
+  </section>
+  <details className="unit-path-help">
+   <summary>How to study this Unit · One learning history</summary>
+   <ol>
+    <li>Learn each available concept and worked example.</li>
+    <li>Complete independent practice at your own pace.</li>
+    <li>Review feedback, mistakes and unfinished drafts.</li>
+    <li>Use an integrated transfer checkpoint when reviewed content is available.</li>
+   </ol>
+   <p>The same Lesson ID, answers, draft, grading rubric and submission history are used whether a learner enters from this Unit or the Skill Library.</p>
+  </details>
+  {reviewAvailable&&<p className="unit-checkpoint-note">Transfer practice is available below the lesson list.</p>}
   {transfer&&<section className="panel" aria-label="A2-U10 transfer learning review">
    <h3>A2-U10 · Review your transfer practice</h3>
    <p>Use the existing Reading, Listening and Writing lessons together.

@@ -1123,3 +1123,44 @@ body:has(.ref3-dialog[open]){overflow:hidden}
 .study-notebook input[type=search]{display:block;width:100%;max-width:100%;box-sizing:border-box;border:1px solid #c2d3e7;border-radius:9px;padding:10px 12px;margin-top:7px;background:#fff;font:inherit;font-weight:400}
 .study-notebook .notebook-round-complete{padding:12px 0}
 @media(max-width:480px){.study-notebook .notebook-quick-review button{width:100%}}
+
+/* Unit Learning Path R1.2 — exact same lesson and attempt navigation, compact groups. */
+.sle-unit-browser .unit-path-goal-vi{display:block;margin-top:4px;font-size:13px;color:#647b94}
+.sle-unit-browser .unit-path-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.sle-unit-browser .unit-path-heading h3{font-size:19px;font-weight:400;letter-spacing:-.025em;margin:0;color:#193b61}
+.sle-unit-browser .unit-path-heading small,.sle-unit-browser .unit-path-group-count{font-size:12px;color:#647b94}
+.sle-unit-browser .unit-path-group{background:#fff;border:1px solid #dce6f3;border-radius:11px;margin:0 0 11px;min-width:0}
+.sle-unit-browser .unit-path-group summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;padding:11px 15px;min-height:44px}
+.sle-unit-browser .unit-path-group summary::-webkit-details-marker{display:none}
+.sle-unit-browser .unit-path-group summary::before{content:'';width:6px;height:6px;border-right:1px solid #647b94;border-bottom:1px solid #647b94;transform:rotate(-45deg);flex:none}
+.sle-unit-browser .unit-path-group[open] summary::before{transform:rotate(45deg)}
+.sle-unit-browser .unit-path-group[open] summary{border-bottom:1px solid #dce6f3}
+.sle-unit-browser .unit-path-group-title{flex:1;min-width:0;font-size:15px;line-height:1.4;font-weight:700;color:#182b45}
+.sle-unit-browser .unit-path-group-title small{display:block;font-weight:400;font-size:12px;color:#647b94}
+.sle-unit-browser .unit-path-group-count{flex:none;white-space:nowrap}
+.sle-unit-browser .unit-path-list{container-type:inline-size}
+.sle-unit-browser .unit-path-rows{padding:0 15px}
+.sle-unit-browser .unit-path-list .unit-lesson-row{display:grid;grid-template-columns:minmax(0,1fr) 82px 140px;align-items:center;gap:12px;min-height:76px;padding:9px 0}
+.sle-unit-browser .unit-path-list .unit-lesson-info{gap:2px;overflow-wrap:anywhere}
+.sle-unit-browser .unit-path-list .unit-lesson-info strong{color:#182b45}
+.sle-unit-browser .unit-path-list .unit-lesson-info small{line-height:1.4}
+.sle-unit-browser .unit-path-status{display:flex;justify-content:center;align-items:center;text-align:center;min-width:0;font-size:12px;color:#647b94}
+.sle-unit-browser .unit-path-list .unit-lesson-row .secondary-button{width:100%;max-width:none;align-self:center;white-space:normal;text-align:center;line-height:1.3;font-size:14px;font-weight:700;min-height:42px}
+.sle-unit-browser .unit-path-practice-mobile,.sle-unit-browser .unit-path-practice-dash{display:none}
+.sle-unit-browser .unit-path-help{margin:14px 1px;color:#647b94;font-size:13px;line-height:1.55}
+.sle-unit-browser .unit-path-help summary{cursor:pointer;font-weight:700;color:#275899}
+.sle-unit-browser .unit-path-help ol{margin:6px 0;padding-left:20px}
+.sle-unit-browser .unit-path-help p{margin:6px 0}
+@container (max-width:530px){
+ .sle-unit-browser .unit-path-list .unit-lesson-row{grid-template-columns:minmax(0,1fr) 26px 106px;gap:8px;min-height:83px}
+ .sle-unit-browser .unit-path-list .unit-lesson-row .secondary-button{font-size:13px;padding:8px 9px}
+ .sle-unit-browser .unit-path-rows{padding:0 11px}
+ .sle-unit-browser .unit-path-group summary{padding:10px 11px}
+ .sle-unit-browser .unit-path-practice{display:none}
+ .sle-unit-browser .unit-path-practice-mobile,.sle-unit-browser .unit-path-practice-dash{display:inline}
+}
+@container (max-width:300px){
+ .sle-unit-browser .unit-path-list .unit-lesson-row{grid-template-columns:minmax(0,1fr) 26px;row-gap:5px}
+ .sle-unit-browser .unit-path-list .unit-lesson-row .secondary-button{grid-column:1/-1;width:auto;justify-self:end}
+ .sle-unit-browser .unit-path-group summary{flex-wrap:wrap}
+}
