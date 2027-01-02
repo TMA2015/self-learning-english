@@ -257,7 +257,7 @@
             "en": "I lend my friend a marker. / I lend a marker to my friend.",
             "vi": ""
           },
-          "criteria": "",
+          "criteria": "Use lend for giving something temporarily, not borrow. Include the marker and your friend. Both “lend someone something” and “lend something to someone” work.",
           "vi": ""
         }
       ],
@@ -583,7 +583,7 @@
             "en": "I often read comics. I sometimes play badminton.",
             "vi": "Dùng hai hành động khác nhau và đúng mức độ tần suất."
           },
-          "criteria": "",
+          "criteria": "Describe two activities you do. Use often for the more frequent activity and sometimes for the less frequent one. Put the frequency word in a natural position, for example before the main verb.",
           "vi": ""
         }
       ],
@@ -904,7 +904,7 @@
             "en": "Excuse me, could you show me the way to the market?",
             "vi": "Hỏi lịch sự, nêu nơi muốn tới."
           },
-          "criteria": "",
+          "criteria": "Start politely and ask for help finding the market. A request with could or can is suitable. The wording can be different from the model.",
           "vi": ""
         }
       ],
@@ -1225,7 +1225,7 @@
             "en": "There is a lamp next to the sofa.",
             "vi": "Nêu đồ vật và vị trí rõ ràng."
           },
-          "criteria": "",
+          "criteria": "Name an object in a living room and say where it is or something true about it. Use a complete sentence, with a suitable article for a singular countable noun if needed.",
           "vi": ""
         }
       ],
@@ -1863,7 +1863,7 @@
             "en": "I get off the bus near the square and join a group of dancers.",
             "vi": "Đối chiếu: một cụm đi lại và một cụm tham gia."
           },
-          "criteria": "",
+          "criteria": "Describe an activity at the festival and how you travel there. Use at least two suitable phrases from the cards, such as get off the bus and join a group.",
           "vi": ""
         }
       ],
@@ -2189,7 +2189,7 @@
             "en": "Could I have a paper bag, please?",
             "vi": "Đối chiếu: lời hỏi lịch sự và vật cần xin."
           },
-          "criteria": "",
+          "criteria": "Clearly ask for a bag in a shop. Use a polite request such as Could I have ... , please? A different natural polite request is also fine.",
           "vi": ""
         }
       ],
@@ -2494,7 +2494,7 @@
             "en": "I am keen on drawing. I am responsible for watering the plants.",
             "vi": "Đối chiếu: một sở thích, một nhiệm vụ."
           },
-          "criteria": "",
+          "criteria": "Give two distinct ideas: a hobby you enjoy and a duty you have at home. Choose appropriate expressions, for example keen on + noun/-ing and responsible for + noun/-ing.",
           "vi": ""
         }
       ],
@@ -2799,7 +2799,7 @@
             "en": "Wash the grapes. Add the grapes to the yoghurt.",
             "vi": "Đối chiếu: hai hành động khác nhau, đúng nguyên liệu."
           },
-          "criteria": "",
+          "criteria": "Give two feasible actions for preparing a cold snack. Use two different cooking verbs and name what each action is done to; for example, wash fruit and add it to yoghurt.",
           "vi": ""
         }
       ],
@@ -3104,7 +3104,7 @@
             "en": "We could take turns using the glue stick. This might help everyone finish their work.",
             "vi": "Đối chiếu: hành động nhỏ và lợi ích có thể có."
           },
-          "criteria": "",
+          "criteria": "Suggest a practical way for the group to share the single glue stick. Use cautious wording, such as could or might, rather than promising a result.",
           "vi": ""
         }
       ],
@@ -3697,7 +3697,7 @@
             "en": "The club values creativity. Its members are creative.",
             "vi": ""
           },
-          "criteria": "",
+          "criteria": "Use a noun in one sentence and an adjective from the same word family in another. The noun should name a person, thing or idea; the adjective should describe a noun or follow a linking verb. Other suitable word families are welcome.",
           "vi": ""
         }
       ],
