@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.43.3",
-  "sourcePath": "content/curriculum-1.43.3-candidate.json",
-  "reviewedPath": "content/review-packets/curriculum-1.43.3-composite-reviewed-source.json",
-  "reviewReceiptPath": "content/review-packets/SLE-AUTHENTICITY-R2-INTEGRATION.md",
-  "reviewReceiptSha256": "4c197bb67d3650453bedc75cd41c37558932022e02e57e16e3b6a500ff66589d",
-  "rawSha256": "1d898b729bd3097d3b41169abaef792ffff2a8ac869384de611ea023f56a570b",
-  "canonicalSha256": "673f09f507634d563c85be8f1f9c167622cb246a88f844afb0b1ace8b972b40f",
+  "version": "1.43.4",
+  "sourcePath": "content/curriculum-1.43.4-candidate.json",
+  "reviewedPath": "content/review-packets/curriculum-1.43.4-composite-reviewed-source.json",
+  "reviewReceiptPath": "content/review-packets/SLE-CD-PILOTS-R0-INTEGRATION.md",
+  "reviewReceiptSha256": "f1db35f4492929dc793784d8713ee2574d2d1e69f1a4505d60428920d46eaadc",
+  "rawSha256": "f3819616f4304df9c3adf45e1fbe01afa2bd253e7b255a5b490e6d35bcb9ecfe",
+  "canonicalSha256": "e587cb44834af724acaf15f951d280aedce167963662f24472e0458bfb2105ab",
   "lessons": 291,
   "activities": 1881,
-  "bundledAt": "2027-01-02T10:13:00.000Z"
+  "bundledAt": "2027-01-02T13:08:00.000Z"
 }

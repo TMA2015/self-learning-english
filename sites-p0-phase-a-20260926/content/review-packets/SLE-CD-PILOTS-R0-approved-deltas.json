@@ -1,0 +1,780 @@
+{
+  "packet": "SLE-CD-PILOTS-R0-20270102",
+  "baseline": "b4aefee53c369d984f6f3f5d16fa571082cdf644",
+  "voc": {
+    "lesson": "VOC-A2-06",
+    "before": {
+      "prompt": {
+        "en": "Your club keeps missing messages because chat notifications are off. Explain the problem in one sentence. Then suggest a small change and say how it might help.",
+        "vi": "Câu lạc bộ thường bỏ lỡ tin nhắn vì thông báo trò chuyện đang tắt. Giải thích vấn đề bằng một câu. Sau đó gợi ý một thay đổi nhỏ và nêu lợi ích có thể có."
+      },
+      "criteria": "Use because to give the reason, a suggestion phrase such as We could, and might or could for a possible benefit.",
+      "model": {
+        "en": "We keep missing messages because our notifications are off. We could turn them on; this might help us see new messages sooner.",
+        "vi": "Chúng ta thường bỏ lỡ tin nhắn vì thông báo đang tắt. Có thể bật lại thông báo; việc đó có thể giúp chúng ta thấy tin nhắn mới sớm hơn."
+      }
+    },
+    "after": {
+      "prompt": {
+        "en": "You have a headache and can't concentrate in class. A teacher is nearby, and the school office can contact your parent or guardian. Write two sentences to the teacher: explain why you need help, ask politely for one practical step, and say how it could help. Optional Reference Library lookup: have a headache; have a sore throat.",
+        "vi": "Bạn bị đau đầu và không thể tập trung trong lớp. Có giáo viên ở gần đó, và văn phòng nhà trường có thể liên hệ với cha mẹ hoặc người giám hộ của bạn. Viết hai câu với giáo viên: giải thích vì sao bạn cần giúp đỡ, lịch sự đề nghị một hành động thiết thực và nêu hành động đó có thể giúp ích như thế nào. Có thể tra thêm trong Reference Library: have a headache (bị đau đầu); have a sore throat (bị đau họng)."
+      },
+      "criteria": "Use because to explain the difficulty. Use Could you ...? or another polite suggestion or request. Explain the intended or possible benefit (for example, so I can ... or might ...). Do not promise what someone else will do.",
+      "model": {
+        "en": "I can't concentrate because I have a headache. Could you ask the school office to contact my parent so I can get some help?",
+        "vi": "Em không thể tập trung vì em bị đau đầu. Thầy/cô có thể nhờ văn phòng nhà trường liên hệ với cha/mẹ em để em được giúp đỡ không?"
+      }
+    }
+  },
+  "spe": {
+    "lesson": "SPE-B2-06",
+    "scenario": {
+      "id": "SPE-B2-06-R31-S02",
+      "lessonId": "SPE-B2-06",
+      "level": "B2",
+      "title": "Negotiate quiet time in a shared room",
+      "shared": [
+        "Two people who live together share a living room. One has a live online class from 19:00 to 19:30 and needs the room to be quiet. The class time cannot change. The other wants to practise a portable digital keyboard for 30 minutes, preferably from 19:10 to 19:40, but can choose another slot before 20:00.",
+        "The spare room is initially available, and the keyboard can be moved there. Headphones can stop the electronic sound reaching the room, but the keys themselves may still be heard. Neither person knows whether the remaining noise would disturb the class. The living room is available after 19:30.",
+        "During the conversation, you learn that the spare room will not be free tonight. Find a fair arrangement for tonight and keep both people's needs in mind. No arrangement has yet been agreed."
+      ],
+      "roles": [
+        {
+          "id": "student",
+          "label": "Student",
+          "card": "You have the fixed online class. Explain your need for quiet, listen to the other person's preference, suggest a limited arrangement, and revise it after the new information.",
+          "opening": "I'm planning to practise the keyboard from ten past seven until twenty to eight. Why do you need the living room then?",
+          "criteria": [
+            "Did I explain my position using the actual time and space constraints?",
+            "Did I acknowledge the other person's reasonable concern and respond fairly?",
+            "Did I propose a workable arrangement for tonight without promising that it would succeed?",
+            "Did I update my proposal when the spare room became unavailable?",
+            "Reflection: What did I change, and which important part of my position did I keep?"
+          ]
+        },
+        {
+          "id": "player",
+          "label": "Keyboard player",
+          "card": "You would like to practise the keyboard from 19:10 to 19:40, but another half-hour slot before 20:00 is possible. Make a case for your preference, respond fairly to the quiet-time concern, and revise your proposal after the new information.",
+          "opening": "My online class runs from seven until half past seven, and I need the living room to be quiet. How could we make your practice work as well?",
+          "criteria": [
+            "Did I explain my position using the actual time and space constraints?",
+            "Did I acknowledge the other person's reasonable concern and respond fairly?",
+            "Did I propose a workable arrangement for tonight without promising that it would succeed?",
+            "Did I update my proposal when the spare room became unavailable?",
+            "Reflection: What did I change, and which important part of my position did I keep?"
+          ]
+        }
+      ]
+    },
+    "rolesByScenario": {
+      "SPE-B2-06-R31-S02": {
+        "student": [
+          {
+            "partner": "I'm planning to practise the keyboard from ten past seven until twenty to eight. Why do you need the living room then?",
+            "partner_label": "Keyboard player",
+            "goal": "Explain the fixed class time and why you need quiet. Recognise the other person's practice plan; avoid assuming they can simply cancel it.",
+            "hints": [
+              "I'd prefer ... because ...",
+              "I understand you'd like to ..."
+            ]
+          },
+          {
+            "partner": "I can use headphones, but the sound of the keys might still be distracting. What could we try?",
+            "partner_label": "Keyboard player",
+            "goal": "Acknowledge the concern and suggest a limited arrangement using the spare room or a conditional headphone trial. Explain what would need checking.",
+            "hints": [
+              "That's a fair concern. We could ...",
+              "Provided ..."
+            ]
+          },
+          {
+            "partner": "I've just found out that the spare room won't be free tonight.",
+            "partner_label": "Keyboard player",
+            "goal": "Revise the arrangement in light of the new fact. Keep the fixed quiet period; consider changing practice time or using headphones only if the room stays quiet.",
+            "hints": [
+              "In that case, I'd ...",
+              "If ... isn't possible, ..."
+            ]
+          },
+          {
+            "partner": "I can change the start time, but I'd still like half an hour of practice before eight. What would be a fair plan for tonight?",
+            "partner_label": "Keyboard player",
+            "goal": "Offer a feasible plan for tonight and say what original priority remains. Avoid claiming the headphone trial will definitely work or that the other person has agreed.",
+            "hints": [
+              "I'd suggest ... for tonight.",
+              "I'm changing ..., not ..."
+            ]
+          }
+        ],
+        "player": [
+          {
+            "partner": "My online class runs from seven until half past seven, and I need the living room to be quiet. How could we make your practice work as well?",
+            "partner_label": "Student",
+            "goal": "Explain your preferred half-hour practice slot and acknowledge the need for quiet during the fixed class. Use the known time constraints.",
+            "hints": [
+              "I was hoping to ...",
+              "I can see why ..."
+            ]
+          },
+          {
+            "partner": "The spare room is free at the moment. Headphones might help too, but I could still hear the keys. What would you start with?",
+            "partner_label": "Student",
+            "goal": "Suggest a small, practical trial and qualify what headphones can achieve. Do not claim they guarantee silence.",
+            "hints": [
+              "One option would be to ...",
+              "That might work, provided ..."
+            ]
+          },
+          {
+            "partner": "I've just found out that the spare room won't be free tonight. How does that change your suggestion?",
+            "partner_label": "Student",
+            "goal": "Revise your suggestion using the new constraint. Consider a later practice slot or a conditional headphone trial that stops if it disturbs the class.",
+            "hints": [
+              "Given that ..., I'd ...",
+              "We could still ... if ..."
+            ]
+          },
+          {
+            "partner": "I don't want you to miss your practice, but the room needs to stay quiet until half past seven. What should we try tonight?",
+            "partner_label": "Student",
+            "goal": "State a feasible arrangement that preserves both needs and the limit of the trial. Distinguish changing the timing from dropping practice.",
+            "hints": [
+              "I'd go with ... tonight.",
+              "That changes ..., but ..."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rea": {
+    "lesson": "REA-B1-05",
+    "before": {
+      "id": "REA-B1-05",
+      "module": "reading",
+      "cefr_target": "B1",
+      "title": "Can short breaks help you learn?",
+      "estimated_minutes": 25,
+      "objectives": [
+        "identify the main claim of a balanced informational text;",
+        "distinguish supporting reasons from qualifications;",
+        "infer meaning from context;",
+        "use textual evidence to evaluate a recommendation."
+      ],
+      "explanation": {
+        "en": "Learners will:\n1. identify the main claim of a balanced informational text;\n2. distinguish supporting reasons from qualifications;\n3. infer meaning from context;\n4. use textual evidence to evaluate a recommendation."
+      },
+      "examples": [],
+      "activities": [
+        {
+          "id": "REA-B1-05-Q1",
+          "type": "single_choice",
+          "prompt": "What is the writer’s main claim?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Short planned breaks can help attention, but they should fit the task and situation."
+            },
+            {
+              "id": "B",
+              "text": "Every learner should stop studying every five minutes."
+            },
+            {
+              "id": "C",
+              "text": "Phones are the best way to rest during study."
+            },
+            {
+              "id": "D",
+              "text": "Long study sessions never work."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The text supports planned breaks but repeatedly qualifies when and how they are useful."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q2",
+          "type": "single_choice",
+          "prompt": "Why does the writer mention “looking at the page but no longer thinking carefully”?",
+          "options": [
+            {
+              "id": "A",
+              "text": "to describe a sign that attention may be fading"
+            },
+            {
+              "id": "B",
+              "text": "to prove that reading is unnecessary"
+            },
+            {
+              "id": "C",
+              "text": "to show that books are badly designed"
+            },
+            {
+              "id": "D",
+              "text": "to recommend studying without breaks"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The example introduces a situation where a short break may help."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q3",
+          "type": "single_choice",
+          "prompt": "What problem can happen with an unplanned phone break?",
+          "options": [
+            {
+              "id": "A",
+              "text": "It may become longer than intended and make returning harder."
+            },
+            {
+              "id": "B",
+              "text": "It always improves concentration."
+            },
+            {
+              "id": "C",
+              "text": "It makes the study material easier."
+            },
+            {
+              "id": "D",
+              "text": "It guarantees better memory."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The second paragraph explains how one message can lead to a much longer interruption."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q4",
+          "type": "single_choice",
+          "prompt": "In the final paragraph, what does *drift* most nearly mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "gradually move away from focused attention"
+            },
+            {
+              "id": "B",
+              "text": "write faster"
+            },
+            {
+              "id": "C",
+              "text": "become physically stronger"
+            },
+            {
+              "id": "D",
+              "text": "finish a task completely"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The phrase “attention beginning to drift” contrasts with being focused and making progress."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q5",
+          "type": "single_choice",
+          "prompt": "Why does the writer compare a difficult maths problem with vocabulary review?",
+          "options": [
+            {
+              "id": "A",
+              "text": "to show that useful study-block length can depend on the task"
+            },
+            {
+              "id": "B",
+              "text": "to show that maths is always more important"
+            },
+            {
+              "id": "C",
+              "text": "to prove vocabulary should never be reviewed"
+            },
+            {
+              "id": "D",
+              "text": "to say everyone needs the same study schedule"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The paragraph states that exact timing does not need to be the same for everyone or every task."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q6",
+          "type": "single_choice",
+          "prompt": "Which statement would the writer most likely agree with?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A break is useful when it supports concentration, not simply because a timer rings."
+            },
+            {
+              "id": "B",
+              "text": "Learners should stop whenever five minutes have passed."
+            },
+            {
+              "id": "C",
+              "text": "A phone is necessary for every break."
+            },
+            {
+              "id": "D",
+              "text": "Deep focus should always be interrupted."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The final sentence says there may be no reason to stop during deep, productive focus."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q7",
+          "type": "single_choice",
+          "prompt": "Which sentence is a qualification rather than a simple supporting claim?",
+          "options": [
+            {
+              "id": "A",
+              "text": "“However, this does not mean that every interruption is useful.”"
+            },
+            {
+              "id": "B",
+              "text": "“Standing up can be a type of break.”"
+            },
+            {
+              "id": "C",
+              "text": "“Some people study for a long time.”"
+            },
+            {
+              "id": "D",
+              "text": "“Vocabulary is a school subject.”"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "*However* introduces a limitation to the earlier positive point about breaks."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q8",
+          "type": "single_choice",
+          "prompt": "What is the best summary of the third paragraph?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Plan a stopping point, but adjust study-block length to the task and learner."
+            },
+            {
+              "id": "B",
+              "text": "Always use exactly five-minute study sessions."
+            },
+            {
+              "id": "C",
+              "text": "Study only maths and vocabulary."
+            },
+            {
+              "id": "D",
+              "text": "Never use a timer for any reason."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The paragraph recommends a planned stopping point while explicitly rejecting one fixed timing rule."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        }
+      ],
+      "reading_asset": {
+        "id": "READ-REA-B1-05",
+        "title": "CAN SHORT BREAKS HELP YOU LEARN?",
+        "body": "### CAN SHORT BREAKS HELP YOU LEARN?\n\nWhen people study for a long time, they sometimes notice that they are still looking at the page but no longer thinking carefully about it. A short, planned break can help at this point. Standing up, stretching, getting some water or looking away from a screen for a few minutes may help a learner return with better attention.\n\nHowever, this does not mean that every interruption is useful. A break can easily become much longer than planned. For example, checking one message on a phone may lead to ten minutes of videos or group-chat replies. In that case, the learner may find it harder to return to the original task.\n\nOne useful approach is to decide on a clear stopping point before beginning a study session. A learner might work until the end of a short section, then take a five-minute break. The exact timing does not need to be the same for everyone. A difficult maths problem may require a longer period of concentration, while reviewing vocabulary might work well in shorter blocks.\n\nThe important point is that breaks should support the task rather than replace it. If a learner notices attention beginning to drift, a brief planned pause may be useful. But if the learner is deeply focused and making progress, there may be no reason to stop simply because a timer says so.",
+        "display_to_learner": true
+      }
+    },
+    "after": {
+      "id": "REA-B1-05",
+      "module": "reading",
+      "cefr_target": "B1",
+      "title": "When a short message is not enough",
+      "estimated_minutes": 25,
+      "objectives": [
+        "identify the main claim of a balanced informational text;",
+        "distinguish supporting reasons from qualifications;",
+        "infer meaning from context;",
+        "use textual evidence to evaluate a recommendation."
+      ],
+      "explanation": {
+        "en": "Learners will:\n1. identify the main claim of a balanced informational text;\n2. distinguish supporting reasons from qualifications;\n3. infer meaning from context;\n4. use textual evidence to evaluate a recommendation."
+      },
+      "examples": [],
+      "activities": [
+        {
+          "id": "REA-B1-05-Q1",
+          "type": "single_choice",
+          "prompt": "What is the writer's main claim?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Longer messages are usually a better choice because they show more effort."
+            },
+            {
+              "id": "B",
+              "text": "Short messages are useful for simple information, but unclear meaning may need clarification."
+            },
+            {
+              "id": "C",
+              "text": "People should choose calls whenever an arrangement is changed."
+            },
+            {
+              "id": "D",
+              "text": "Brief replies are reliable only when friends have already agreed to meet."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "The first and final paragraphs say brief messages work for simple information; when the meaning is unclear, choose a way to clarify it."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q2",
+          "type": "single_choice",
+          "prompt": "Why does the writer describe Nia and Leo's messages?",
+          "options": [
+            {
+              "id": "A",
+              "text": "To show that changing the time of a meeting often causes an argument."
+            },
+            {
+              "id": "B",
+              "text": "To explain why people should not reply while they are out shopping."
+            },
+            {
+              "id": "C",
+              "text": "To show that written replies are only useful for giving locations."
+            },
+            {
+              "id": "D",
+              "text": "To illustrate how a short reply can confirm a detail without showing the writer's feelings."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "Leo's 'Fine' appears to confirm the time, but Nia cannot tell his feelings from that reply. Optional: look up “misread someone's tone” in the Reference Library after submitting."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q3",
+          "type": "single_choice",
+          "prompt": "What fact does the writer give about Leo's situation when he replies?",
+          "options": [
+            {
+              "id": "A",
+              "text": "He is carrying shopping and writes a quick reply."
+            },
+            {
+              "id": "B",
+              "text": "He is on a noisy bus and cannot read his phone."
+            },
+            {
+              "id": "C",
+              "text": "He is annoyed because Nia wants to change the time."
+            },
+            {
+              "id": "D",
+              "text": "He has arranged another meeting at the same time."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The second paragraph says Leo is carrying shopping and replies quickly. A noisy bus is only a later example of when a call may be inconvenient; Leo's feelings are not stated."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q4",
+          "type": "single_choice",
+          "prompt": "In paragraph 2, what does assumes most nearly mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "asks someone to confirm something"
+            },
+            {
+              "id": "B",
+              "text": "explains why something happened"
+            },
+            {
+              "id": "C",
+              "text": "takes an idea to be true without checking"
+            },
+            {
+              "id": "D",
+              "text": "changes an arrangement before telling someone"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "The phrase 'without checking' shows that Nia could treat her idea about Leo's feelings as true even though she has not confirmed it."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q5",
+          "type": "single_choice",
+          "prompt": "Why does the writer mention a noisy bus?",
+          "options": [
+            {
+              "id": "A",
+              "text": "To explain why Leo was annoyed by the change of time."
+            },
+            {
+              "id": "B",
+              "text": "To show a situation where calling may be less convenient than writing."
+            },
+            {
+              "id": "C",
+              "text": "To suggest that messages cannot be sent on public transport."
+            },
+            {
+              "id": "D",
+              "text": "To show that people should wait until they get home before replying."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "B"
+          },
+          "feedback": {
+            "explanation_en": "The example follows the warning that a call is not always necessary or convenient. In such a situation, a fuller written message may work better."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q6",
+          "type": "single_choice",
+          "prompt": "A friend replies 'OK' when you suggest a different meeting place. You are not sure the new place suits them. What would the writer suggest doing first?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Send a long explanation of why the new place is better."
+            },
+            {
+              "id": "B",
+              "text": "Change the plan again without asking, in case they are unhappy."
+            },
+            {
+              "id": "C",
+              "text": "Call immediately, even if the friend may be unable to speak."
+            },
+            {
+              "id": "D",
+              "text": "Ask a neutral question to check whether the new place works for them."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "D"
+          },
+          "feedback": {
+            "explanation_en": "Paragraph 3 recommends checking the detail that matters before choosing a different way to communicate. The friend has not said the place is unsuitable."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q7",
+          "type": "single_choice",
+          "prompt": "Which sentence limits the recommendation to make a short call?",
+          "options": [
+            {
+              "id": "A",
+              "text": "'One useful step is to check the detail that matters.'"
+            },
+            {
+              "id": "B",
+              "text": "'Nia could ask whether the new time really works for Leo.'"
+            },
+            {
+              "id": "C",
+              "text": "'Yet a call is not always necessary or convenient.'"
+            },
+            {
+              "id": "D",
+              "text": "'A short message is often enough to confirm a simple arrangement.'"
+            }
+          ],
+          "answer": {
+            "correct_option_id": "C"
+          },
+          "feedback": {
+            "explanation_en": "The word 'Yet' marks the qualification: a short call may help but is not suitable in every circumstance. The other sentences make different points."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        },
+        {
+          "id": "REA-B1-05-Q8",
+          "type": "single_choice",
+          "prompt": "What is the best summary of paragraph 3?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Check the important detail first, then choose a call or a fuller message if needed."
+            },
+            {
+              "id": "B",
+              "text": "Make every written message longer so that a call is never needed."
+            },
+            {
+              "id": "C",
+              "text": "Only ask a question after a call has failed to solve the problem."
+            },
+            {
+              "id": "D",
+              "text": "Use a phone call to confirm every change to an arrangement."
+            }
+          ],
+          "answer": {
+            "correct_option_id": "A"
+          },
+          "feedback": {
+            "explanation_en": "The paragraph proposes checking the detail first and explains why either a call or a fuller message may be useful, depending on the situation."
+          },
+          "skill_tags": [
+            "reading.gist",
+            "reading.detail",
+            "reading.inference",
+            "reading.vocabulary_in_context"
+          ],
+          "evidence_weight": 1
+        }
+      ],
+      "reading_asset": {
+        "id": "READ-REA-B1-05",
+        "title": "WHEN A SHORT MESSAGE IS NOT ENOUGH",
+        "body": "### WHEN A SHORT MESSAGE IS NOT ENOUGH\n\nShort messages work well when the information is simple. If a friend asks where you are, 'I'm at the bus stop' may be all they need. However, a few words are not always enough when the other person needs to understand how you feel or what you intend to do.\n\nImagine that Nia and Leo have arranged to meet in the park. Nia suggests meeting half an hour later, and Leo replies, 'Fine.' Nia wonders if he is annoyed. Leo is carrying shopping and replies quickly. His message appears to confirm the new time, but it does not tell Nia how he feels. If she assumes he is angry without checking, an angry reply could create a problem that was not there before.\n\nOne useful step is to check the detail that matters. Nia could ask whether the new time really works for Leo. If they still seem to misunderstand each other, a short call may make the conversation easier. Yet a call is not always necessary or convenient. Leo may be on a noisy bus, for example; a more complete written message might be better.\n\nThe aim is not to make every message long. A short message is often enough to confirm a simple arrangement. If you are unsure what a message means, though, ask a question before deciding what the other person meant. Choose a way to communicate that helps you make the meaning clear.",
+        "display_to_learner": true
+      }
+    }
+  }
+}

@@ -8,7 +8,9 @@ const {source:activeSource,manifest}=require('../scripts/active-release.cjs').ve
 
 // R2 exact guarded delta on the new immutable 1.43.3 package. Retain all
 // earlier release checks against their original snapshots.
-const r2=manifest.version==='1.43.3';
+const cd=manifest.version==='1.43.4';
+const r2=manifest.version==='1.43.3'||cd;
+const r2Source=cd?require('../content/curriculum-1.43.3-candidate.json'):activeSource;
 if(r2){
  const dPath=require.resolve('../content/review-packets/SLE-AUTHENTICITY-R2-guarded-delta.json');
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(dPath)).digest('hex'),'1cf28a4f5e11225ae712c94868aee308ae7521d98b54ebb043cf9d5078e8cd52');
@@ -28,7 +30,8 @@ if(r2){
  assert.equal(d.rows.length,105);assert.equal(new Set(d.rows.map(r=>r.file+JSON.stringify(r.path))).size,105);
  for(const [b,n] of Object.entries({B01:31,B02:13,B03:61}))assert.equal(d.rows.filter(r=>r.batch===b).length,n);
  for(const file of Object.keys(originals)){
-  const now=structuredClone(require('../content/'+file));
+  const historyFile=cd&&['speaking-r31-formative-20261227.json','vocabulary-knowledge-v23.json'].includes(file)?file.replace('.json','-1.43.3.json'):file;
+  const now=structuredClone(file==='active-curriculum.json'?r2Source:require('../content/'+historyFile));
   if(file==='active-curriculum.json')now.schema_version='1.43.2';
   for(const r of d.rows.filter(r=>r.file===file)){
    let x=now;for(const k of r.path.slice(0,-1))x=x[k];const k=r.path.at(-1);
@@ -38,12 +41,12 @@ if(r2){
   assert.equal(hash(now),originals[file],file+' only approved edits');
  }
  const old=require('../content/curriculum-1.43.2-candidate.json'),prev=require('../content/interactive-1.43.2.json'),next=require('../content/interactive-1.43.3.json');
- assert.equal(hash(old),prev.packageDigest);assert.equal(hash(activeSource),next.packageDigest);assert.equal(manifest.canonicalSha256,next.packageDigest);
- assert.deepEqual(next.manifest,{...prev.manifest,baseVersion:old.schema_version,baseDigest:prev.packageDigest,version:manifest.version});
+ assert.equal(hash(old),prev.packageDigest);assert.equal(hash(r2Source),next.packageDigest);if(!cd)assert.equal(manifest.canonicalSha256,next.packageDigest);
+ assert.deepEqual(next.manifest,{...prev.manifest,baseVersion:old.schema_version,baseDigest:prev.packageDigest,version:'1.43.3'});
  assert.equal(hash(next.manifest),next.manifestDigest);
- assert.deepEqual(next.lessonDigests,Object.fromEntries(activeSource.lessons.map(l=>[l.id,hash(l)])));
- assert.deepEqual(activeSource.lessons.map(l=>l.activities),old.lessons.map(l=>l.activities));
- assert.deepEqual(activeSource.course,old.course);assert.deepEqual(activeSource.rubrics,old.rubrics);
+ assert.deepEqual(next.lessonDigests,Object.fromEntries(r2Source.lessons.map(l=>[l.id,hash(l)])));
+ assert.deepEqual(r2Source.lessons.map(l=>l.activities),old.lessons.map(l=>l.activities));
+ assert.deepEqual(r2Source.course,old.course);assert.deepEqual(r2Source.rubrics,old.rubrics);
  for(const f of ['grammar-knowledge-v23-final','speaking-practice-r31','speaking-r31-formative-20261227','vocabulary-knowledge-v23']){
   const bytes=fs.readFileSync(require.resolve('../content/'+f+'-1.43.2.json'));
   assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),d.blobs[f+'.json']);
@@ -53,17 +56,33 @@ if(r2){
   assert.equal(crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),d.blobs[f+'.json']);
  }
  const grammar=require('../content/grammar-knowledge-v23-final.json');
- for(const [id,n] of Object.entries(grammar.lessons))assert.equal(n.baselineExplanation,activeSource.lessons.find(l=>l.id===id).explanation.en,id);
+ for(const [id,n] of Object.entries(grammar.lessons))assert.equal(n.baselineExplanation,r2Source.lessons.find(l=>l.id===id).explanation.en,id);
  console.log(JSON.stringify({gate:'AUTHENTICITY_R2_SOURCE_DELTA',result:'PASS',fields:105,sources:10,lessons:291,activities:1881,grammarMirrors:Object.keys(grammar.lessons).length}));
 }
+if(cd){
+ const crypto=require('node:crypto'),hash=v=>crypto.createHash('sha256').update(JSON.stringify(canonical(v))).digest('hex');
+ const p=require.resolve('../content/review-packets/SLE-CD-PILOTS-R0-approved-deltas.json');
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),'183befc0196feed9e7559a972b943f5aebb4a0cab3420e89485844f00b55b7ae');
+ const d=require(p),prev=require('../content/interactive-1.43.3.json'),next=require('../content/interactive-1.43.4.json');
+ const expected=structuredClone(r2Source),i=expected.lessons.findIndex(l=>l.id===d.rea.lesson);
+ assert.deepEqual(expected.lessons[i],d.rea.before);expected.lessons[i]=d.rea.after;expected.schema_version='1.43.4';assert.deepEqual(activeSource,expected);
+ assert.equal(hash(activeSource),next.packageDigest);assert.equal(manifest.canonicalSha256,next.packageDigest);assert.equal(hash(next.manifest),next.manifestDigest);
+ assert.deepEqual(next.manifest,{...prev.manifest,baseVersion:'1.43.3',baseDigest:prev.packageDigest,version:'1.43.4'});
+ assert.deepEqual(next.lessonDigests,Object.fromEntries(activeSource.lessons.map(l=>[l.id,hash(l)])));assert.deepEqual(Object.keys(next.lessonDigests).filter(id=>next.lessonDigests[id]!==prev.lessonDigests[id]),['REA-B1-05']);
+ const v=structuredClone(require('../content/vocabulary-knowledge-v23-1.43.3.json'));assert.deepEqual(v.lessons[d.voc.lesson].transfer,d.voc.before);v.lessons[d.voc.lesson].transfer=d.voc.after;assert.deepEqual(v,require('../content/vocabulary-knowledge-v23.json'));
+ const sp=structuredClone(require('../content/speaking-r31-formative-20261227-1.43.3.json')),entry=sp.anchors.find(x=>x.lessonId===d.spe.lesson);entry.scenarios.push(d.spe.scenario);Object.assign(entry.rolesByScenario,d.spe.rolesByScenario);assert.deepEqual(sp,require('../content/speaking-r31-formative-20261227.json'));
+ for(const [f,blob] of [['vocabulary-knowledge-v23-1.43.3.json','13459ed607083303c94259bd79ef2954141566e1'],['speaking-r31-formative-20261227-1.43.3.json','b960a2c3a46d5938cf04409ed10ffd7e71c4e55f']]){const b=fs.readFileSync(require.resolve('../content/'+f));assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),blob);}
+ for(const [j,q] of d.rea.after.activities.entries()){const old=d.rea.before.activities[j];for(const k of ['id','type','evidence_weight','skill_tags'])assert.deepEqual(q[k],old[k]);assert.deepEqual(q.options.map(o=>o.id),old.options.map(o=>o.id));}
+ console.log(JSON.stringify({gate:'CONTEXT_DIVERSITY_EXACT_DELTA',result:'PASS',pilots:3,changes:4,authenticity105Preserved:true}));
+}
 const sourceForHistory=r2?require('../content/curriculum-1.43.2-candidate.json'):activeSource;
-const grammarSuccessor=['1.43.0','1.43.1','1.43.2','1.43.3'].includes(manifest.version);
+const grammarSuccessor=['1.43.0','1.43.1','1.43.2','1.43.3','1.43.4'].includes(manifest.version);
 const source=grammarSuccessor?require('../content/curriculum-1.42.1-candidate.json'):activeSource;
 if(grammarSuccessor){
  assert.deepEqual(sourceForHistory.lessons.slice(0,source.lessons.length),source.lessons);
  assert.deepEqual(activeSource.course.sequence.filter(id=>source.course.sequence.includes(id)),source.course.sequence);
  assert.deepEqual(activeSource.rubrics,source.rubrics);
- const counts=['1.43.1','1.43.2','1.43.3'].includes(manifest.version)?[291,1881]:[276,1764];assert.deepEqual([manifest.lessons,manifest.activities],counts);
+ const counts=['1.43.1','1.43.2','1.43.3','1.43.4'].includes(manifest.version)?[291,1881]:[276,1764];assert.deepEqual([manifest.lessons,manifest.activities],counts);
 }
 const base=require('../content/curriculum-1.42.0-candidate.json'), oldConv=require('../content/speaking-conversation-r1.json');
 const deltaPath=require.resolve('../content/review-packets/SLE_1.0_AUTHENTICITY_20261219_R0_delta.json');
@@ -196,12 +215,28 @@ const {conversationsFor}=require('../domain/speaking-conversation-pilot.ts');
   const old=await api.start(oldLesson.id,'r2-old-result');await api.draft(old.id,answer);const submitted=await api.submit(old.id);assert(submitted.results.every(x=>x.correct));
   const draft2=await api.start(oldLesson.id,'r2-old-draft');await api.draft(draft2.id,answer);
   const saved=structuredClone(await r.attempts(o2));
-  pr=await api.preview(activeSource);assert.deepEqual(pr.errors,[]);assert.deepEqual(pr.counts,{add:0,update:15,skip:276,conflict:0});await api.importPackage(activeSource,pr.token,true);
+  pr=await api.preview(r2Source);assert.deepEqual(pr.errors,[]);assert.deepEqual(pr.counts,{add:0,update:15,skip:276,conflict:0});await api.importPackage(r2Source,pr.token,true);
   assert.deepEqual(await r.attempts(o2),saved);assert.deepEqual(await api.lesson(oldLesson.id,previous.schema_version),oldView);
-  const currentView=await api.lesson(oldLesson.id,manifest.version);assert.equal(currentView.lesson.explanation.en,activeSource.lessons.find(l=>l.id===oldLesson.id).explanation.en);
-  const newly=await api.start(oldLesson.id,'r2-current-result');await api.draft(newly.id,answer);const result=await api.submit(newly.id);assert.equal(result.version,manifest.version);assert.deepEqual(result.results,submitted.results);
+  const currentView=await api.lesson(oldLesson.id,'1.43.3');assert.equal(currentView.lesson.explanation.en,r2Source.lessons.find(l=>l.id===oldLesson.id).explanation.en);
+  const newly=await api.start(oldLesson.id,'r2-current-result');await api.draft(newly.id,answer);const result=await api.submit(newly.id);assert.equal(result.version,'1.43.3');assert.deepEqual(result.results,submitted.results);
   assert.deepEqual((await r.attempts(o2)).filter(a=>a.version===previous.schema_version),saved);
-  console.log(JSON.stringify({gate:'AUTHENTICITY_R2_IMPORT_HISTORY',result:'PASS',preview:pr.counts,oldVersion:previous.schema_version,newVersion:manifest.version,oldResultAndDraft:true,newScoreExact:true}));
+  console.log(JSON.stringify({gate:'AUTHENTICITY_R2_IMPORT_HISTORY',result:'PASS',preview:pr.counts,oldVersion:previous.schema_version,newVersion:'1.43.3',oldResultAndDraft:true,newScoreExact:true}));
+ }
+ if(cd){
+  const n3=new SyntheticStorage(20*1024*1024),st=englishNativeBrowserStore(n3),r=new BrowserLocalAcademicRepository(st),lr=new BrowserLocalLearningRepository(st),o='synthetic-context-diversity',api=academicService(r,lr,o,interactiveReleases),lid='REA-B1-05';
+  const previous=r2Source;let pr=await api.preview(previous);await api.importPackage(previous,pr.token,true);
+  const answer=Object.fromEntries(previous.lessons.find(l=>l.id===lid).activities.map(q=>[q.id,'A']));
+  const oldView=await api.lesson(lid,'1.43.3'),a=await api.start(lid,'cd-old-result-001');await api.draft(a.id,answer);const result=await api.submit(a.id);assert.equal(result.results.filter(x=>x.correct).length,8);
+  const draft=await api.start(lid,'cd-old-draft-001');await api.draft(draft.id,answer);const saved=structuredClone(await r.attempts(o));
+  pr=await api.preview(activeSource);assert.deepEqual(pr.errors,[]);assert.deepEqual(pr.counts,{add:0,update:1,skip:290,conflict:0});await api.importPackage(activeSource,pr.token,true);
+  assert.deepEqual(await r.attempts(o),saved);assert.deepEqual(await api.lesson(lid,'1.43.3'),oldView);
+  const view=await api.lesson(lid,'1.43.4');assert.notEqual(view.lesson.title,oldView.lesson.title);assert.notEqual(view.lesson.reading_asset.body,oldView.lesson.reading_asset.body);assert(view.lesson.activities.every(q=>!q.answer&&!q.feedback));
+  const retake=await api.start(lid,'cd-old-retake-001',a.id);await api.draft(retake.id,answer);const oldRetake=await api.submit(retake.id);assert.equal(oldRetake.version,'1.43.3');assert.equal(oldRetake.results.filter(x=>x.correct).length,8);
+  const fresh=await api.start(lid,'cd-fresh-all-a-001');await api.draft(fresh.id,answer);assert.equal((await api.submit(fresh.id)).results.filter(x=>x.correct).length,2);
+  const correct=Object.fromEntries(activeSource.lessons.find(l=>l.id===lid).activities.map(q=>[q.id,q.answer.correct_option_id]));
+  const newAttempt=await api.start(lid,'cd-correct-new-001');await api.draft(newAttempt.id,correct);const newly=await api.submit(newAttempt.id);assert.equal(newly.version,'1.43.4');assert.equal(newly.results.filter(x=>x.correct).length,8);
+  assert.deepEqual((await r.attempts(o)).filter(x=>saved.some(y=>x.id===y.id)),saved);
+  console.log(JSON.stringify({gate:'CONTEXT_DIVERSITY_READING_HISTORY',result:'PASS',preview:pr.counts,oldAllA:8,newAllA:2,newKey:8,oldRetake:8,oldDraftPreserved:true}));
  }
  console.log(JSON.stringify({gate:'AUTHENTICITY_DELTA',result:'PASS',fields:48,lessonsUpdated:19,roleCards:1,preview:preview.counts,unitCount:60,previousDraft:'preserved',mediaAndGuidance:'unchanged',automaticUpgrade:explicitRetention?'PAUSED_SAFELY':'PASS',confirmedRetentionUpgrade:explicitRetention?'PASS':'NOT_NEEDED',quotaFallback:'PASS',reload:'idempotent'}));
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -134,5 +134,5 @@ assert(foundation.includes('vocabularyKnowledgeV23Available(lesson,loadedLessonV
 console.log(JSON.stringify({gate:'VOCABULARY_V23_SOURCE_SSR',result:'PASS',lessons:22,cards,recall,quick,deterministic,open,renders,scope:'unscored version pinned'}));
 // The existing Vocabulary gate continues to exercise the historic mappings,
 // then the explicitly bound completion when it is the active package.
-if(['1.43.2','1.43.3'].includes(require('../content/active-release.json').version))
+if(['1.43.2','1.43.3','1.43.4'].includes(require('../content/active-release.json').version))
  require('node:child_process').execFileSync(process.execPath,[__filename,'--completion'],{stdio:'inherit'});

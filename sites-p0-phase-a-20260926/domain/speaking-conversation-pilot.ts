@@ -6,7 +6,7 @@ export type ConversationRole={id:string;label:string;card:string;opening:string;
 export type ConversationScenario={id:string;lessonId:string;level:string;title:string;shared:readonly string[];roles:readonly ConversationRole[]};
 export const conversationScenarios:readonly ConversationScenario[]=source.scenarios;
 export const MAX_LEARNER_TURNS=6,MAX_REPLY=300;
-export function conversationsFor(lessonId:string,version:string){return (version===source.version||version===previousSource.version||version==='1.43.0'||version==='1.43.1'||version==='1.43.2'||version==='1.43.3')?conversationScenarios.filter(s=>s.lessonId===lessonId):[]}
+export function conversationsFor(lessonId:string,version:string){return (version===source.version||version===previousSource.version||version==='1.43.0'||version==='1.43.1'||version==='1.43.2'||version==='1.43.3'||version==='1.43.4')?conversationScenarios.filter(s=>s.lessonId===lessonId):[]}
 export type PilotTurn={learner:string;partner:string};
 export type PilotCriterion={criterion:number;status:'observed'|'not-yet'|'not-observable';evidence:string;tip:string};
 export type PilotCorrection={original:string;revised:string;why:string};

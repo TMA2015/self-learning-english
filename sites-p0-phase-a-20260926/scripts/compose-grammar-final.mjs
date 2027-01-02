@@ -21,6 +21,6 @@ const sourcePath='content/curriculum-'+version+'-candidate.json',reviewedPath='c
 const bytes=JSON.stringify(source)+'\n';const emit=(p,v)=>process.argv.includes('--write')?write(p,v):assert(read(p).equals(Buffer.from(v)),p);
 emit(sourcePath,bytes);emit(reviewedPath,bytes);if(!process.argv.includes('--historical'))emit('content/active-curriculum.json',bytes);
 emit('content/interactive-'+version+'.json',JSON.stringify({manifest,manifestDigest,packageDigest,lessonDigests},null,2)+'\n');
-emit(process.argv.includes('--historical')&&load('content/active-release.json').version==='1.43.3'?'content/grammar-knowledge-v23-final-1.43.2.json':'content/grammar-knowledge-v23-final.json',JSON.stringify(overlay,null,2)+'\n');
+emit(process.argv.includes('--historical')&&['1.43.3','1.43.4'].includes(load('content/active-release.json').version)?'content/grammar-knowledge-v23-final-1.43.2.json':'content/grammar-knowledge-v23-final.json',JSON.stringify(overlay,null,2)+'\n');
 if(!process.argv.includes('--historical'))emit('content/active-release.json',JSON.stringify({schema:1,version,sourcePath,reviewedPath,reviewReceiptPath,reviewReceiptSha256:sha(read(reviewReceiptPath)),rawSha256:sha(bytes),canonicalSha256:packageDigest,lessons:source.lessons.length,activities:source.lessons.flatMap(l=>l.activities).length,bundledAt:'2026-12-30T09:28:00.000Z'},null,2)+'\n');
 console.log({version,packageDigest,manifestDigest,lessons:source.lessons.length,activities:source.lessons.flatMap(l=>l.activities).length});

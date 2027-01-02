@@ -4,6 +4,7 @@ import {useBrowserSpeech,BrowserSpeechButton} from './browser-speech';
 import type {SeedLesson} from '../domain/academic';
 import raw from '../content/vocabulary-knowledge-v23.json';
 import priorRaw from '../content/vocabulary-knowledge-v23-1.43.2.json';
+import r2Raw from '../content/vocabulary-knowledge-v23-1.43.3.json';
 import completion from '../content/vocabulary-knowledge-v23-completion.json';
 import {hasCurriculum1Projection,matchesReviewedBaseProjection} from '../domain/curriculum1-knowledge-projection';
 import {focusedB2Task} from '../domain/curriculum1-focused-transfer';
@@ -17,6 +18,7 @@ type Quick={id:string;prompt:string;key:string;options:{id:string;text:string;fe
 type Notes={goal:Pair;context:Pair;notice:Pair;worked:Pair;diagram?:Pair;groups:{heading:string;cardIds:string[]}[];cards:Card[];deck:{cardId:string;front:string}[];recalls:Recall[];quickChecks:Quick[];transfer:{prompt:Pair;criteria:string;model:Pair}};
 const lessons:Record<string,Notes>=raw.lessons;
 const priorLessons:Record<string,Notes>=priorRaw.lessons;
+const r2Lessons:Record<string,Notes>=r2Raw.lessons;
 const completionLessons:Record<string,Notes>=completion.lessons;
 export function vocabularyCompletionAvailable(lesson:SeedLesson,version:string){
  return lesson.module==='vocabulary'&&matchesReviewedBaseProjection(version,completion.sourceVersion,completion.packageDigest)&&hasCurriculum1Projection(lesson,version)&&Object.prototype.hasOwnProperty.call(completionLessons,lesson.id);
@@ -82,5 +84,5 @@ function VocabularyBody({lesson,showVi,focusedTransfer=false,d,completionMapping
 }
 export function VocabularyKnowledgeV23({lesson,version,showVi,focusedTransfer=false,projectionVersion}:{lesson:SeedLesson;version:string;showVi:boolean;focusedTransfer?:boolean;projectionVersion?:string}){
  if(!vocabularyKnowledgeV23Available(lesson,version))return null;
- return <VocabularyBody key={lesson.id+'@'+version} lesson={lesson} showVi={showVi} focusedTransfer={focusedTransfer} d={vocabularyCompletionAvailable(lesson,version)?completionLessons[lesson.id]:(projectionVersion==='1.43.3'?lessons:priorLessons)[lesson.id]} completionMapping={vocabularyCompletionAvailable(lesson,version)}/>;
+ return <VocabularyBody key={lesson.id+'@'+version} lesson={lesson} showVi={showVi} focusedTransfer={focusedTransfer} d={vocabularyCompletionAvailable(lesson,version)?completionLessons[lesson.id]:(projectionVersion==='1.43.4'?lessons:projectionVersion==='1.43.3'?r2Lessons:priorLessons)[lesson.id]} completionMapping={vocabularyCompletionAvailable(lesson,version)}/>;
 }
